@@ -1,56 +1,31 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: =?utf-8?q?Kry=C5=A1tof_Baksa?= <62813600+Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rust-motd: Add fail2ban to path
-Date: Wed, 13 Aug 2025 19:43:04 +0000
-Message-ID: <433471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rust-motd: Add fail2ban to path
+Date: Wed, 13 Aug 2025 19:43:05 +0000
+Message-ID: <433471.patch.1d49b8aba6fb@nixpkgs.nixlore.dev>
+In-Reply-To: <433471@nixpkgs.nixlore.dev>
+References: <433471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433471/commits/1d49b8aba6fb8247e6bcc9bc13be2bc19c051240
 X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fail2ban component currently ends with `Fail2Ban error: Command not found: "fail2ban-client"` error.
-This PR adds `fail2ban` to path if `programs.rust-motd.settings.fail_2_ban` is defined.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/programs/rust-motd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433471
-base-commit: 3f0532b0302994a0913fb3f163d872bb54155d34
+diff --git a/nixos/modules/programs/rust-motd.nix b/nixos/modules/programs/rust-motd.nix
+index 8d1eb4a7e5bf..a0b6e19fed73 100644
+--- a/nixos/modules/programs/rust-motd.nix
++++ b/nixos/modules/programs/rust-motd.nix
+@@ -113,7 +113,7 @@ in
+       }
+     ];
+     systemd.services.rust-motd = {
+-      path = with pkgs; [ bash ];
++      path = with pkgs; [ bash ] ++ lib.optional (cfg.settings.fail_2_ban or { } != { }) fail2ban;
+       documentation = [
+         "https://github.com/rust-motd/rust-motd/blob/v${pkgs.rust-motd.version}/README.md"
+       ];
