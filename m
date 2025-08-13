@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.63.1 -> 2.64.0
-Date: Wed, 13 Aug 2025 06:06:42 +0000
-Message-ID: <433284.patch.3fa30baaf378@nixpkgs.nixlore.dev>
-In-Reply-To: <433284@nixpkgs.nixlore.dev>
-References: <433284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] [25.05] telegram-desktop: 5.13.1 -> 6.0.2, tdlib: 1.8.47 -> 1.8.52, update forks
+Date: Wed, 13 Aug 2025 06:10:42 +0000
+Message-ID: <433177.c3182316616@nixpkgs.nixlore.dev>
+In-Reply-To: <433177@nixpkgs.nixlore.dev>
+References: <433177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433284/commits/3fa30baaf378dd761e9082e236db0d58bd12e7c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433177#issuecomment-3182316616
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chezmoi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Have you ever seen [this](https://github.com/NixOS/nixpkgs/actions/runs/16919051177/job/47940968164?pr=433177)? Is there something going wrong with your [script](https://github.com/NixOS/nixpkgs/blob/master/ci/github-script/commits.js) or is this the Github API having problems? 10 minutes is very generous, and I've never seen it time out like that...
 
-diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
-index 1e9211183419..9a76c0b696ee 100644
---- a/pkgs/by-name/ch/chezmoi/package.nix
-+++ b/pkgs/by-name/ch/chezmoi/package.nix
-@@ -8,16 +8,16 @@
- let
-   argset = {
-     pname = "chezmoi";
--    version = "2.63.1";
-+    version = "2.64.0";
- 
-     src = fetchFromGitHub {
-       owner = "twpayne";
-       repo = "chezmoi";
-       rev = "v${argset.version}";
--      hash = "sha256-gf79aJhyN3qrCMg7IZqUxHCl6qj6GY5BOXjoJvpKql4=";
-+      hash = "sha256-MiIZfT2ax5LszSboXOtDp0hOpOJ8gXqeBTXyoacl+BY=";
-     };
- 
--    vendorHash = "sha256-2Pnj5QoCL8B5qF7YlQFJttj4nlOSobJKySnIvg+82Ew=";
-+    vendorHash = "sha256-LVq++K5ElXeArEpXLnSxg+8D9XJoXCHozOPeJrFbDRE=";
- 
-     nativeBuildInputs = [
-       installShellFiles
+Interesting. Indeed 10 minutes should be more than enough, having it time out like that.. is probably exactly what we'd want to catch with that timeout. It could be that this scales with the number of commits... 18 commits to check is definitely more than the regular backport. I will investigate.
