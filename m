@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librenms: 25.6.0 -> 25.7.0
-Date: Wed, 13 Aug 2025 12:22:45 +0000
-Message-ID: <426697.c3183666687@nixpkgs.nixlore.dev>
-In-Reply-To: <426697@nixpkgs.nixlore.dev>
-References: <426697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresql.pg_config: make overrideable
+Date: Wed, 13 Aug 2025 16:01:57 +0000
+Message-ID: <426704.r3116667205@nixpkgs.nixlore.dev>
+In-Reply-To: <426704@nixpkgs.nixlore.dev>
+References: <426704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426697#issuecomment-3183666687
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426704#pullrequestreview-3116667205
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes  CVE-2025-54138.
+Approved.
+
+I'm happy that the messing with multi-out buildEnv can go, thanks! :tada:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
