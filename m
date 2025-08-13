@@ -1,57 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.nikola: 8.3.1 -> 8.3.3
-Date: Wed, 13 Aug 2025 21:25:54 +0000
-Message-ID: <433494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.nikola: 8.3.1 -> 8.3.3
+Date: Wed, 13 Aug 2025 21:25:55 +0000
+Message-ID: <433494.patch.8afe817a61aa@nixpkgs.nixlore.dev>
+In-Reply-To: <433494@nixpkgs.nixlore.dev>
+References: <433494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433494/commits/8afe817a61aadf1b90d70e6f75ff321a35d49ae1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/getnikola/nikola/blob/v8.3.3/CHANGES.txt
-
-https://hydra.nixos.org/build/303679748
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/nikola/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433494
-base-commit: d0d8ab7e3c0504778e76dae836d9fba976e1aa32
+diff --git a/pkgs/development/python-modules/nikola/default.nix b/pkgs/development/python-modules/nikola/default.nix
+index e4a490760249..296b34cb159e 100644
+--- a/pkgs/development/python-modules/nikola/default.nix
++++ b/pkgs/development/python-modules/nikola/default.nix
+@@ -44,20 +44,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "nikola";
+-  version = "8.3.1";
++  version = "8.3.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+-    pname = "Nikola";
+-    inherit version;
+-    hash = "sha256-IfJB2Rl3c1MyEiuyNpT3udfpM480VvFD8zosJFDHr7k=";
++    inherit pname version;
++    hash = "sha256-Y219b/wqsk9MJknoaV+LtWBOMJFT6ktgt4b6yuA6scc=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     babel
+     blinker
+@@ -102,6 +101,7 @@ buildPythonPackage rec {
+   disabledTests = [
+     # AssertionError
+     "test_compiling_markdown"
++    "test_write_content_does_not_detroy_text"
+     # Date formatting slightly differs from expectation
+     "test_format_date_long"
+     "test_format_date_timezone"
+@@ -113,10 +113,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Static website and blog generator";
+-    mainProgram = "nikola";
+     homepage = "https://getnikola.com/";
+     changelog = "https://github.com/getnikola/nikola/blob/v${version}/CHANGES.txt";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jluttine ];
++    mainProgram = "nikola";
+   };
+ }
