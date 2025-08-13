@@ -1,27 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] high-tide: add pipewire build input
-Date: Wed, 13 Aug 2025 10:10:02 +0000
-Message-ID: <433340.c3183127755@nixpkgs.nixlore.dev>
-In-Reply-To: <433340@nixpkgs.nixlore.dev>
-References: <433340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages.tables: init at 0.9.5
+Date: Wed, 13 Aug 2025 10:15:04 +0000
+Message-ID: <433287.c3183148864@nixpkgs.nixlore.dev>
+In-Reply-To: <433287@nixpkgs.nixlore.dev>
+References: <433287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433340#issuecomment-3183127755
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433287#issuecomment-3183148864
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433340`
-Commit: `3b1eea3a6af6e500e781042a68df8f9a0418113c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- high-tide
+@fsagbuya I think commit message be `nextcloudPackages.tables: init at ...`, I do see mixed patterns in the past, but I think it's more consistent with guidelines
