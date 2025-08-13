@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.setuptools-git: hardcode path to git executable
-Date: Wed, 13 Aug 2025 03:21:03 +0000
-Message-ID: <427223.merged.1755055263@nixpkgs.nixlore.dev>
-In-Reply-To: <427223@nixpkgs.nixlore.dev>
-References: <427223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carburetor: 5.0.0 -> 5.1.1
+Date: Wed, 13 Aug 2025 11:41:33 +0000
+Message-ID: <427457.c3183466131@nixpkgs.nixlore.dev>
+In-Reply-To: <427457@nixpkgs.nixlore.dev>
+References: <427457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427223
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427457#issuecomment-3183466131
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4509e75a53a8f20869fd803a28c5c20274f5610f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2510
