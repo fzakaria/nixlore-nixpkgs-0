@@ -1,17 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "gignsky" <gignsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rst2pdf: fix build failure
-Date: Wed, 13 Aug 2025 14:32:52 +0000
-Message-ID: <433143.r3116324454@nixpkgs.nixlore.dev>
-In-Reply-To: <433143@nixpkgs.nixlore.dev>
-References: <433143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.themery-nvim: init at 2025-01-01
+Date: Wed, 13 Aug 2025 14:33:47 +0000
+Message-ID: <433412.c3184189628@nixpkgs.nixlore.dev>
+In-Reply-To: <433412@nixpkgs.nixlore.dev>
+References: <433412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433143#pullrequestreview-3116324454
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433412#issuecomment-3184189628
+X-GitHub-Login: gignsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433412`
+Commit: `20d6c8181319fd74345f728536329def98593e5f`
