@@ -1,15 +1,16 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dropbear: disable wtmp when using musl
-Date: Wed, 13 Aug 2025 11:07:35 +0000
-Message-ID: <431885.merged.1755083255@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 11:08:20 +0000
+Message-ID: <431885.c3183350684@nixpkgs.nixlore.dev>
 In-Reply-To: <431885@nixpkgs.nixlore.dev>
 References: <431885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431885
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431885#issuecomment-3183350684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dbb1040b0a44af8f255155cbb79654f11ad7b9d.
+Successfully created backport PR for `release-25.05`:
+- #433353
