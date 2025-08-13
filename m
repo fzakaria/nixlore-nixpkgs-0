@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airportsdata: 20250706 -> 20250811
-Date: Wed, 13 Aug 2025 20:13:47 +0000
-Message-ID: <433308.merged.1755116027@nixpkgs.nixlore.dev>
-In-Reply-To: <433308@nixpkgs.nixlore.dev>
-References: <433308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ibm: 1.81.0 -> 1.81.1
+Date: Wed, 13 Aug 2025 20:14:04 +0000
+Message-ID: <433306.r3117549472@nixpkgs.nixlore.dev>
+In-Reply-To: <433306@nixpkgs.nixlore.dev>
+References: <433306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433306#pullrequestreview-3117549472
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fadb227722245da012f83acb431b13c35dc44d0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
