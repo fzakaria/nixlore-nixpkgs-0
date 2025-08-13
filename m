@@ -1,88 +1,68 @@
-From: =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?= <radim@krcmar.dev>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sail-riscv: 0.7 -> 0.8
-Date: Wed, 13 Aug 2025 14:25:42 +0000
-Message-ID: <433413.patch.af6fce2f37fc@nixpkgs.nixlore.dev>
-In-Reply-To: <433413@nixpkgs.nixlore.dev>
-References: <433413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 139.0.7258.66 -> 139.0.7258.127
+Date: Wed, 13 Aug 2025 14:26:07 +0000
+Message-ID: <433330.r3116294031@nixpkgs.nixlore.dev>
+In-Reply-To: <433330@nixpkgs.nixlore.dev>
+References: <433330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433413/commits/af6fce2f37fc841119aa56db60df21feae93240e
-X-GitHub-Login: radimkrcmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433330#pullrequestreview-3116294031
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to improved runtime configuration, there is a single binary,
-sail_riscv_sim, instead of a binary for each base architecture.
+Approved.
 
-The zlib dependency actually got dropped in 0.7: fb6dd20fec53 ("Bump
-required sail compiler version to 0.19 and remove zlib dependency")
+~~~bash
+# nix-build -A nixosTests.chromium --system x86_64-linux
+/nix/store/a75ksiwn2409iyksfk5kpg3i7bhan0jj-vm-test-run-chromium-stable
+
+# nix-build -A chromedriver -A nixosTests.chromium --system aarch64-linux
+/nix/store/q9ijv5kxlnxcq1ci61w6z727frg32q1f-chromedriver-unwrapped-139.0.7258.127
+/nix/store/i0kmpb3ahbn333sc1nmm5lc1485695yh-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433330`
+Commit: `c16aec21b142f6bf51b338f9a2859e1f511ac61c`
+
 ---
- doc/release-notes/rl-2511.section.md          |  2 ++
- .../virtualization/sail-riscv/default.nix     | 19 ++++---------------
- 2 files changed, 6 insertions(+), 15 deletions(-)
+### `x86_64-linux`
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 99f2cc2e0f0a..1d469c87dc7d 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -186,6 +186,8 @@
- 
- - `hsd` has been upgraded to version 8. See [their changelog](https://github.com/handshake-org/hsd/blob/v8.0.0/docs/release-notes/release-notes-8.x.md) for important instructions before upgrading.
- 
-+- `sail-riscv` 0.8 follows [upstream](https://github.com/riscv/sail-riscv/blob/7cc4620eb1a57bfe04832baccdcf5727e9459bd4/doc/ChangeLog.md) and provides only a single binary, `sail_riscv_sim`.
-+
- - `podofo` has been updated from `0.9.8` to `1.0.0`. These releases are by nature very incompatible due to major API changes. The legacy versions can be found under `podofo_0_10` and `podofo_0_9`.
-   Changelog: https://github.com/podofo/podofo/blob/1.0.0/CHANGELOG.md, API-Migration-Guide: https://github.com/podofo/podofo/blob/1.0.0/API-MIGRATION.md.
- 
-diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
-index ccc696a739ee..55b11418df81 100644
---- a/pkgs/applications/virtualization/sail-riscv/default.nix
-+++ b/pkgs/applications/virtualization/sail-riscv/default.nix
-@@ -7,19 +7,18 @@
-   pkg-config,
-   sail,
-   ninja,
--  zlib,
-   z3,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "sail-riscv";
--  version = "0.7";
-+  version = "0.8";
- 
-   src = fetchFromGitHub {
-     owner = "riscv";
-     repo = "sail-riscv";
-     rev = version;
--    hash = "sha256-Keu96+yHWUEFO3rRLvF7rzcJmF3y/V/uyK7TIFj0Xw0=";
-+    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,22 +29,12 @@ stdenv.mkDerivation rec {
-     sail
-   ];
-   buildInputs = [
--    zlib
-     gmp
-   ];
-   strictDeps = true;
- 
--  preBuild = ''
--    ninja \
--      riscv_sim_rv32d      \
--      riscv_sim_rv32d_rvfi \
--      riscv_sim_rv32f      \
--      riscv_sim_rv32f_rvfi \
--      riscv_sim_rv64d      \
--      riscv_sim_rv64d_rvfi \
--      riscv_sim_rv64f      \
--      riscv_sim_rv64f_rvfi
--  '';
-+  # sail-riscv 0.8 fails to install without compressed_changelog
-+  ninjaFlags = [ "compressed_changelog" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/riscv/sail-riscv";
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 24 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
