@@ -1,31 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.84.0 -> 1.85.0
-Date: Wed, 13 Aug 2025 19:35:43 +0000
-Message-ID: <433378.r3117410351@nixpkgs.nixlore.dev>
-In-Reply-To: <433378@nixpkgs.nixlore.dev>
-References: <433378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lock: 1.7.0 -> 1.7.1
+Date: Wed, 13 Aug 2025 19:35:45 +0000
+Message-ID: <433466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433378#pullrequestreview-3117410351
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433466
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #433250.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433378`
-Commit: `67ee45bea0205b93f257c9ea5890e234fedccba4`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- komikku
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/433466
+base-commit: d0ada801e0913f1fef7867d7d3754a70350f7d47
