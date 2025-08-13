@@ -1,60 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.scs: 3.2.7.post0 -> 3.2.8
-Date: Wed, 13 Aug 2025 19:28:11 +0000
-Message-ID: <433462.patch.3ddf2d43eb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] scs: add python3Packages.scs to passthru.tests
+Date: Wed, 13 Aug 2025 19:28:12 +0000
+Message-ID: <433462.patch.29f32e573118@nixpkgs.nixlore.dev>
 In-Reply-To: <433462@nixpkgs.nixlore.dev>
 References: <433462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433462/commits/3ddf2d43eb626c83c10960622523e7f88f26ca43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433462/commits/29f32e5731188b90ffb6cf820282010a5c9360ff
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bodono/scs-python/compare/3.2.7.post2...3.2.8
-
-Changelog: https://github.com/bodono/scs-python/releases/tag/3.2.8
 ---
- pkgs/development/python-modules/scs/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scs/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/scs/default.nix b/pkgs/development/python-modules/scs/default.nix
-index 5e53e2c793af..4668c0996151 100644
---- a/pkgs/development/python-modules/scs/default.nix
-+++ b/pkgs/development/python-modules/scs/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  pkgs,
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/sc/scs/package.nix b/pkgs/by-name/sc/scs/package.nix
+index 418f8f15d833..a870e973f4aa 100644
+--- a/pkgs/by-name/sc/scs/package.nix
++++ b/pkgs/by-name/sc/scs/package.nix
+@@ -7,6 +7,7 @@
+   gfortran,
+   fixDarwinDylibNames,
+   nix-update-script,
++  python3Packages,
+ }:
  
-@@ -21,15 +22,15 @@
+ assert (!blas.isILP64) && (!lapack.isILP64);
+@@ -54,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
  
- buildPythonPackage rec {
-   pname = "scs";
--  version = "3.2.7.post2";
-+  inherit (pkgs.scs) version;
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bodono";
-     repo = "scs-python";
-     tag = version;
--    hash = "sha256-A626gK30J4e/TrJMXYc+jMgYw7fNcnWfnTeXlyYQNMM=";
-     fetchSubmodules = true;
-+    hash = "sha256-Dv0LDY6JFFq/dpcDsnU+ErnHJ8RDpaNhrRjEwY31Szk=";
+   passthru = {
+     updateScript = nix-update-script { };
++    tests.scs-python = python3Packages.scs;
    };
  
-   postPatch = ''
-@@ -63,7 +64,7 @@ buildPythonPackage rec {
-       Can solve: linear programs (LPs), second-order cone programs (SOCPs), semidefinite programs (SDPs),
-       exponential cone programs (ECPs), and power cone programs (PCPs), or problems with any combination of those cones.
-     '';
--    homepage = "https://github.com/cvxgrp/scs"; # upstream C package
-+    inherit (pkgs.scs.meta) homepage;
-     downloadPage = "https://github.com/bodono/scs-python";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ drewrisinger ];
+   meta = {
