@@ -1,60 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] openxr-loader: 1.1.47 -> 1.1.50
-Date: Wed, 13 Aug 2025 04:40:49 +0000
-Message-ID: <433254.c3182152120@nixpkgs.nixlore.dev>
-In-Reply-To: <433254@nixpkgs.nixlore.dev>
-References: <433254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-08-05 -> 0-unstable-2025-08-12
+Date: Wed, 13 Aug 2025 04:45:23 +0000
+Message-ID: <433099.r3113912495@nixpkgs.nixlore.dev>
+In-Reply-To: <433099@nixpkgs.nixlore.dev>
+References: <433099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433254#issuecomment-3182152120
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433099#pullrequestreview-3113912495
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433254 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16925485690
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- blender
-- blender-hip
-- blendfarm
-- envision
-- envision-unwrapped
-- motoc
-- openxr-loader
-- openxr-loader.dev
-- openxr-loader.layers
-- oscavmgr
-- stardust-xr-server
-- wivrn
-- wlx-overlay-s
-- xrgears
-- xrizer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- blender
-- blendfarm
-- envision
-- envision-unwrapped
-- motoc
-- openxr-loader
-- openxr-loader.dev
-- openxr-loader.layers
-- oscavmgr
-- stardust-xr-server
-- wlx-overlay-s
-- xrgears
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
