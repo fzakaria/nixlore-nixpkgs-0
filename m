@@ -1,27 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Heroic: fix helper programs
-Date: Wed, 13 Aug 2025 11:56:10 +0000
-Message-ID: <432183.rc2273166703@nixpkgs.nixlore.dev>
-In-Reply-To: <432183@nixpkgs.nixlore.dev>
-References: <432183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.osrf-pycommon: init at 2.1.7
+Date: Wed, 13 Aug 2025 12:43:16 +0000
+Message-ID: <432464.rc2273343604@nixpkgs.nixlore.dev>
+In-Reply-To: <432464.rc2273068015@nixpkgs.nixlore.dev>
+References: <432464@nixpkgs.nixlore.dev> <432464.rc2273068015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2273166703
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432464#discussion_r2273343604
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/galaxy-dummy-service_0_2_0/package.nix b/pkgs/by-name/ga/galaxy-dummy-service_0_2_0/package.nix
+> diff --git a/pkgs/development/python-modules/osrf-pycommon/default.nix b/pkgs/development/python-modules/osrf-pycommon/default.nix
 > @@ -0,0 +1,47 @@
 > [...]
-> +  pname = "galaxy-dummy-service";
-> +  inherit (comet) version src;
-> +  sourceRoot = "${finalAttrs.src.name}/dummy-service";
+> +    pytestCheckHook
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkgsCross.mingwW64.buildPackages.gcc
+> +  pythonImportsCheck = [ "osrf_pycommon" ];
+> +
+> +  meta = {
+> +    description = "Commonly needed Python modules used by Python software developed at OSRF";
+> +    homepage = "http://osrf-pycommon.readthedocs.org/";
 
-Is this using `pkgsCross` (& friends) allowed in nixpkgs? I don't remember the policy...
+done
