@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texlive: allow to add custom mirrors
-Date: Wed, 13 Aug 2025 11:35:13 +0000
-Message-ID: <433354.closed.1755084913@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 11:35:27 +0000
+Message-ID: <433354.reopened.1755084927@nixpkgs.nixlore.dev>
 In-Reply-To: <433354@nixpkgs.nixlore.dev>
 References: <433354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
