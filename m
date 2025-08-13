@@ -1,601 +1,577 @@
-From: "Tom McLaughlin" <tom@codedown.io>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] julia.withPackages: improve weak dependency handling
-Date: Wed, 13 Aug 2025 09:37:04 +0000
-Message-ID: <433332.patch.338b5bde5de8@nixpkgs.nixlore.dev>
-In-Reply-To: <433332@nixpkgs.nixlore.dev>
-References: <433332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.1.1566 -> 9.1.1623
+Date: Wed, 13 Aug 2025 09:39:42 +0000
+Message-ID: <433147.c3183011176@nixpkgs.nixlore.dev>
+In-Reply-To: <433147@nixpkgs.nixlore.dev>
+References: <433147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433332/commits/338b5bde5de829a4d50ba1e94e821ec7d787272c
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433147#issuecomment-3183011176
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/julia-modules/default.nix    |  42 +++++--
- pkgs/development/julia-modules/depot.nix      |  39 +++----
- .../julia-modules/package-closure.nix         |   9 ++
- .../julia-modules/python/extract_artifacts.py |   9 +-
- .../julia-modules/python/minimal_registry.py  |  51 +++++++--
- .../julia-modules/python/project.py           | 104 ++++++++++++++++++
- .../julia-modules/python/sources_nix.py       |   8 +-
- .../julia-modules/resolve_packages.jl         |  50 +--------
- .../julia-modules/stdlib-infos.nix            |  36 ++++++
- 9 files changed, 253 insertions(+), 95 deletions(-)
- create mode 100755 pkgs/development/julia-modules/python/project.py
- create mode 100644 pkgs/development/julia-modules/stdlib-infos.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/julia-modules/default.nix b/pkgs/development/julia-modules/default.nix
-index 8568c70e4c52..1c6d33326f53 100644
---- a/pkgs/development/julia-modules/default.nix
-+++ b/pkgs/development/julia-modules/default.nix
-@@ -11,6 +11,7 @@
- 
-   # Artifacts dependencies
-   fetchurl,
-+  gcc,
-   glibc,
-   pkgs,
-   stdenv,
-@@ -79,7 +80,9 @@ let
-     PythonCall = [ "PyCall" ];
-   };
- 
--  # Invoke Julia resolution logic to determine the full dependency closure
-+  # Invoke Julia resolution logic to determine the full dependency closure. Also
-+  # gather information on the Julia standard libraries, which we'll need to
-+  # generate a Manifest.toml.
-   packageOverridesRepoified = lib.mapAttrs util.repoifySimple packageOverrides;
-   closureYaml = callPackage ./package-closure.nix {
-     inherit
-@@ -90,6 +93,9 @@ let
-       ;
-     packageOverrides = packageOverridesRepoified;
-   };
-+  stdlibInfos = callPackage ./stdlib-infos.nix {
-+    inherit julia;
-+  };
- 
-   # Generate a Nix file consisting of a map from dependency UUID --> package info with fetchgit call:
-   # {
-@@ -181,6 +187,27 @@ let
-           "${dependencyUuidToRepoYaml}" \
-           "$out"
-       '';
-+  project =
-+    runCommand "julia-project"
-+      {
-+        buildInputs = [
-+          (python3.withPackages (
-+            ps: with ps; [
-+              toml
-+              pyyaml
-+            ]
-+          ))
-+          git
-+        ];
-+      }
-+      ''
-+        python ${./python}/project.py \
-+          "${closureYaml}" \
-+          "${stdlibInfos}" \
-+          '${lib.generators.toJSON { } overridesOnly}' \
-+          "${dependencyUuidToRepoYaml}" \
-+          "$out"
-+      '';
- 
-   # Next, deal with artifacts. Scan each artifacts file individually and generate a Nix file that
-   # produces the desired Overrides.toml.
-@@ -220,7 +247,7 @@ let
-         ;
-     }
-     // lib.optionalAttrs (!stdenv.targetPlatform.isDarwin) {
--      inherit glibc;
-+      inherit gcc glibc;
-     }
-   );
-   overridesJson = writeTextFile {
-@@ -235,8 +262,7 @@ let
-           "$out"
-       '';
- 
--  # Build a Julia project and depot. The project contains Project.toml/Manifest.toml, while the
--  # depot contains package build products (including the precompiled libraries, if precompile=true)
-+  # Build a Julia project and depot under $out/project and $out/depot respectively
-   projectAndDepot = callPackage ./depot.nix {
-     inherit
-       closureYaml
-@@ -247,12 +273,8 @@ let
-       precompile
-       ;
-     julia = juliaWrapped;
-+    inherit project;
-     registry = minimalRegistry;
--    packageNames =
--      if makeTransitiveDependenciesImportable then
--        lib.mapAttrsToList (uuid: info: info.name) dependencyUuidToInfo
--      else
--        packageNames;
-   };
- 
- in
-@@ -276,7 +298,9 @@ runCommand "julia-${julia.version}-env"
-       inherit artifactsNix;
-       inherit overridesJson;
-       inherit overridesToml;
-+      inherit project;
-       inherit projectAndDepot;
-+      inherit stdlibInfos;
-     };
-   }
-   (
-diff --git a/pkgs/development/julia-modules/depot.nix b/pkgs/development/julia-modules/depot.nix
-index be5693d2b5d9..bf461f3e3759 100644
---- a/pkgs/development/julia-modules/depot.nix
-+++ b/pkgs/development/julia-modules/depot.nix
-@@ -14,7 +14,7 @@
-   juliaCpuTarget,
-   overridesToml,
-   packageImplications,
--  packageNames,
-+  project,
-   precompile,
-   registry,
- }:
-@@ -44,7 +44,7 @@ runCommand "julia-depot"
-       (python3.withPackages (ps: with ps; [ pyyaml ]))
-     ]
-     ++ extraLibs;
--    inherit precompile registry;
-+    inherit precompile project registry;
-   }
-   (
-     ''
-@@ -52,19 +52,21 @@ runCommand "julia-depot"
- 
-       echo "Building Julia depot and project with the following inputs"
-       echo "Julia: ${julia}"
-+      echo "Project: $project"
-       echo "Registry: $registry"
-       echo "Overrides ${overridesToml}"
- 
-       mkdir -p $out/project
-       export JULIA_PROJECT="$out/project"
-+      cp "$project/Manifest.toml" "$JULIA_PROJECT/Manifest.toml"
-+      cp "$project/Project.toml" "$JULIA_PROJECT/Project.toml"
- 
-       mkdir -p $out/depot/artifacts
-       export JULIA_DEPOT_PATH="$out/depot"
-       cp ${overridesToml} $out/depot/artifacts/Overrides.toml
- 
-       # These can be useful to debug problems
--      # export JULIA_DEBUG=Pkg
--      # export JULIA_DEBUG=loading
-+      # export JULIA_DEBUG=Pkg,loading
- 
-       ${setJuliaSslCaRootsPath}
- 
-@@ -104,26 +106,21 @@ runCommand "julia-depot"
- 
-         Pkg.Registry.add(Pkg.RegistrySpec(path="${registry}"))
- 
--        input = ${lib.generators.toJSON { } packageNames} ::Vector{String}
-+        # No need to Pkg.activate() since we set JULIA_PROJECT above
-+        println("Running Pkg.instantiate()")
-+        Pkg.instantiate()
- 
--        if isfile("extra_package_names.txt")
--          append!(input, readlines("extra_package_names.txt"))
--        end
--
--        input = unique(input)
--
--        if !isempty(input)
--          println("Adding packages: " * join(input, " "))
--          Pkg.add(input; preserve=PRESERVE_NONE)
--          Pkg.instantiate()
-+        # Build is a separate step from instantiate.
-+        # Needed for packages like Conda.jl to set themselves up.
-+        println("Running Pkg.build()")
-+        Pkg.build()
- 
--          if "precompile" in keys(ENV) && ENV["precompile"] != "0" && ENV["precompile"] != ""
--            if isdefined(Sys, :CPU_NAME)
--              println("Precompiling with CPU_NAME = " * Sys.CPU_NAME)
--            end
--
--            Pkg.precompile()
-+        if "precompile" in keys(ENV) && ENV["precompile"] != "0" && ENV["precompile"] != ""
-+          if isdefined(Sys, :CPU_NAME)
-+            println("Precompiling with CPU_NAME = " * Sys.CPU_NAME)
-           end
-+
-+          Pkg.precompile()
-         end
- 
-         # Remove the registry to save space
-diff --git a/pkgs/development/julia-modules/package-closure.nix b/pkgs/development/julia-modules/package-closure.nix
-index a393a2f49427..f0095366455f 100644
---- a/pkgs/development/julia-modules/package-closure.nix
-+++ b/pkgs/development/julia-modules/package-closure.nix
-@@ -43,12 +43,21 @@ let
-             println(io, "- name: " * spec.name)
-             println(io, "  uuid: " * string(spec.uuid))
-             println(io, "  version: " * string(spec.version))
-+            println(io, "  tree_hash: " * string(spec.tree_hash))
-             if endswith(spec.name, "_jll") && haskey(deps_map, spec.uuid)
-                 println(io, "  depends_on: ")
-                 for (dep_name, dep_uuid) in pairs(deps_map[spec.uuid])
-                     println(io, "    \"$(dep_name)\": \"$(dep_uuid)\"")
-                 end
-             end
-+            println(io, "  deps: ")
-+            for (dep_name, dep_uuid) in pairs(deps_map[spec.uuid])
-+                println(io, "  - name: \"$(dep_name)\"")
-+                println(io, "    uuid: \"$(dep_uuid)\"")
-+            end
-+            if spec.name in input
-+                println(io, "  is_input: true")
-+            end
-         end
-     end
-   '';
-diff --git a/pkgs/development/julia-modules/python/extract_artifacts.py b/pkgs/development/julia-modules/python/extract_artifacts.py
-index 134294321f26..642611e029c4 100755
---- a/pkgs/development/julia-modules/python/extract_artifacts.py
-+++ b/pkgs/development/julia-modules/python/extract_artifacts.py
-@@ -47,14 +47,17 @@ def get_archive_derivation(uuid, artifact_name, url, sha256, closure_dependencie
- 
-             ''"""
-   else:
-+    # We provide gcc.cc.lib by default in order to get some common libraries
-+    # like libquadmath.so. A number of packages expect this to be available and
-+    # will give linker errors if it isn't.
-     fixup = f"""fixupPhase = let
-             libs = lib.concatMap (lib.mapAttrsToList (k: v: v.path))
-                                [{" ".join(["uuid-" + x for x in depends_on])}];
-             in ''
-               find $out -type f -executable -exec \
--                patchelf --set-rpath \$ORIGIN:\$ORIGIN/../lib:${{lib.makeLibraryPath (["$out" glibc] ++ libs ++ (with pkgs; [{" ".join(other_libs)}]))}} {{}} \;
-+                patchelf --set-rpath \\$ORIGIN:\\$ORIGIN/../lib:${{lib.makeLibraryPath (["$out" glibc gcc.cc.lib] ++ libs ++ (with pkgs; [{" ".join(other_libs)}]))}} {{}} \\;
-               find $out -type f -executable -exec \
--                patchelf --set-interpreter ${{glibc}}/lib/ld-linux-x86-64.so.2 {{}} \;
-+                patchelf --set-interpreter ${{glibc}}/lib/ld-linux-x86-64.so.2 {{}} \\;
-             ''"""
- 
-   return f"""stdenv.mkDerivation {{
-@@ -145,7 +148,7 @@ def main():
-     if is_darwin:
-       f.write("{ lib, fetchurl, pkgs, stdenv }:\n\n")
-     else:
--      f.write("{ lib, fetchurl, glibc, pkgs, stdenv }:\n\n")
-+      f.write("{ lib, fetchurl, gcc, glibc, pkgs, stdenv }:\n\n")
- 
-     f.write("rec {\n")
- 
-diff --git a/pkgs/development/julia-modules/python/minimal_registry.py b/pkgs/development/julia-modules/python/minimal_registry.py
-index bdab0716ef89..ab33ac366ca8 100755
---- a/pkgs/development/julia-modules/python/minimal_registry.py
-+++ b/pkgs/development/julia-modules/python/minimal_registry.py
-@@ -24,14 +24,15 @@ with open(desired_packages_path, "r") as f:
- 
- uuid_to_versions = defaultdict(list)
- for pkg in desired_packages:
--    uuid_to_versions[pkg["uuid"]].append(pkg["version"])
-+  uuid_to_versions[pkg["uuid"]].append(pkg["version"])
- 
- with open(dependencies_path, "r") as f:
-   uuid_to_store_path = yaml.safe_load(f)
- 
- os.makedirs(out_path)
- 
--registry = toml.load(registry_path / "Registry.toml")
-+full_registry = toml.load(registry_path / "Registry.toml")
-+registry = full_registry.copy()
- registry["packages"] = {k: v for k, v in registry["packages"].items() if k in uuid_to_versions}
- 
- for (uuid, versions) in uuid_to_versions.items():
-@@ -80,20 +81,48 @@ for (uuid, versions) in uuid_to_versions.items():
-       if (registry_path / path / f).exists():
-         shutil.copy2(registry_path / path / f, out_path / path)
- 
--    # Copy the Versions.toml file, trimming down to the versions we care about
-+    # Copy the Versions.toml file, trimming down to the versions we care about.
-+    # In the case where versions=None, this is a weak dep, and we keep all versions.
-     all_versions = toml.load(registry_path / path / "Versions.toml")
--    versions_to_keep = {k: v for k, v in all_versions.items() if k in versions}
-+    versions_to_keep = {k: v for k, v in all_versions.items() if k in versions} if versions != None else all_versions
-     for k, v in versions_to_keep.items():
-       del v["nix-sha256"]
-     with open(out_path / path / "Versions.toml", "w") as f:
-       toml.dump(versions_to_keep, f)
- 
--    # Fill in the local store path for the repo
--    if not uuid in uuid_to_store_path: continue
--    package_toml = toml.load(registry_path / path / "Package.toml")
--    package_toml["repo"] = "file://" + uuid_to_store_path[uuid]
--    with open(out_path / path / "Package.toml", "w") as f:
--      toml.dump(package_toml, f)
--
-+    if versions is None:
-+      # This is a weak dep; just grab the whole Package.toml
-+      shutil.copy2(registry_path / path / "Package.toml", out_path / path / "Package.toml")
-+    elif uuid in uuid_to_store_path:
-+      # Fill in the local store path for the repo
-+      package_toml = toml.load(registry_path / path / "Package.toml")
-+      package_toml["repo"] = "file://" + uuid_to_store_path[uuid]
-+      with open(out_path / path / "Package.toml", "w") as f:
-+        toml.dump(package_toml, f)
-+
-+# Look for missing weak deps and include them. This can happen when our initial
-+# resolve step finds dependencies, but we fail to resolve them at the project.py
-+# stage. Usually this happens because the package that depends on them does so
-+# as a weak dep, but doesn't have a Package.toml in its repo making this clear.
-+for pkg in desired_packages:
-+  for dep in (pkg.get("deps", []) or []):
-+    uuid = dep["uuid"]
-+    if not uuid in uuid_to_versions:
-+      entry = full_registry["packages"].get(uuid)
-+      if not entry:
-+        print(f"""WARNING: found missing UUID but couldn't resolve it: {uuid}""")
-+        continue
-+
-+      # Add this entry back to the minimal Registry.toml
-+      registry["packages"][uuid] = entry
-+
-+      # Bring over the Package.toml
-+      path = Path(entry["path"])
-+      if (out_path / path / "Package.toml").exists():
-+        continue
-+      Path(out_path / path).mkdir(parents=True, exist_ok=True)
-+      shutil.copy2(registry_path / path / "Package.toml", out_path / path / "Package.toml")
-+
-+# Finally, dump the Registry.toml
- with open(out_path / "Registry.toml", "w") as f:
-     toml.dump(registry, f)
-diff --git a/pkgs/development/julia-modules/python/project.py b/pkgs/development/julia-modules/python/project.py
-new file mode 100755
-index 000000000000..4a5f2ae20719
---- /dev/null
-+++ b/pkgs/development/julia-modules/python/project.py
-@@ -0,0 +1,104 @@
-+
-+from collections import defaultdict
-+import json
-+import os
-+from pathlib import Path
-+import sys
-+import toml
-+import yaml
-+
-+
-+desired_packages_path = Path(sys.argv[1])
-+stdlib_infos_path = Path(sys.argv[2])
-+package_overrides = json.loads(sys.argv[3])
-+dependencies_path = Path(sys.argv[4])
-+out_path = Path(sys.argv[5])
-+
-+with open(desired_packages_path, "r") as f:
-+  desired_packages = yaml.safe_load(f) or []
-+
-+with open(stdlib_infos_path, "r") as f:
-+  stdlib_infos = yaml.safe_load(f) or []
-+
-+with open(dependencies_path, "r") as f:
-+  uuid_to_store_path = yaml.safe_load(f)
-+
-+result = {
-+  "deps": defaultdict(list)
-+}
-+
-+for pkg in desired_packages:
-+  if pkg["uuid"] in package_overrides:
-+    info = package_overrides[pkg["uuid"]]
-+    result["deps"][info["name"]].append({
-+      "uuid": pkg["uuid"],
-+      "path": info["src"],
-+    })
-+    continue
-+
-+  path = uuid_to_store_path.get(pkg["uuid"], None)
-+  isStdLib = False
-+  if pkg["uuid"] in stdlib_infos["stdlibs"]:
-+    path = stdlib_infos["stdlib_root"] + "/" + stdlib_infos["stdlibs"][pkg["uuid"]]["name"]
-+    isStdLib = True
-+
-+  if path:
-+    if (Path(path) / "Project.toml").exists():
-+      project_toml = toml.load(Path(path) / "Project.toml")
-+
-+      deps = []
-+      weak_deps = project_toml.get("weakdeps", {})
-+      extensions = project_toml.get("extensions", {})
-+
-+      if "deps" in project_toml:
-+        # Build up deps for the manifest, excluding weak deps
-+        weak_deps_uuids = weak_deps.values()
-+        for (dep_name, dep_uuid) in project_toml["deps"].items():
-+          if not (dep_uuid in weak_deps_uuids):
-+            deps.append(dep_name)
-+    else:
-+      # Not all projects have a Project.toml. In this case, use the deps we
-+      # calculated from the package resolve step. This isn't perfect since it
-+      # will fail to properly split out weak deps, but it's better than nothing.
-+      print(f"""WARNING: package {pkg["name"]} didn't have a Project.toml in {path}""")
-+      deps = [x["name"] for x in pkg.get("deps", [])]
-+      weak_deps = {}
-+      extensions = {}
-+
-+    tree_hash = pkg.get("tree_hash", "")
-+
-+    result["deps"][pkg["name"]].append({
-+      "version": pkg["version"],
-+      "uuid": pkg["uuid"],
-+      "git-tree-sha1": (tree_hash if tree_hash != "nothing" else None) or None,
-+      "deps": deps or None,
-+      "weakdeps": weak_deps or None,
-+      "extensions": extensions or None,
-+
-+      # We *don't* set "path" here, because then Julia will try to use the
-+      # read-only Nix store path instead of cloning to the depot. This will
-+      # cause packages like Conda.jl to fail during the Pkg.build() step.
-+      #
-+      # "path": None if isStdLib else path ,
-+    })
-+  else:
-+    print("WARNING: adding a package that we didn't have a path for, and it doesn't seem to be a stdlib", pkg)
-+    result["deps"][pkg["name"]].append({
-+      "version": pkg["version"],
-+      "uuid": pkg["uuid"],
-+      "deps": [x["name"] for x in pkg["deps"]]
-+    })
-+
-+os.makedirs(out_path)
-+
-+with open(out_path / "Manifest.toml", "w") as f:
-+  f.write(f'julia_version = "{stdlib_infos["julia_version"]}"\n')
-+  f.write('manifest_format = "2.0"\n\n')
-+  toml.dump(result, f)
-+
-+with open(out_path / "Project.toml", "w") as f:
-+  f.write('[deps]\n')
-+
-+  for pkg in desired_packages:
-+    if pkg.get("is_input", False):
-+      f.write(f'''{pkg["name"]} = "{pkg["uuid"]}"\n''')
-diff --git a/pkgs/development/julia-modules/python/sources_nix.py b/pkgs/development/julia-modules/python/sources_nix.py
-index 989bf6bf186f..b0f0a21e3b22 100755
---- a/pkgs/development/julia-modules/python/sources_nix.py
-+++ b/pkgs/development/julia-modules/python/sources_nix.py
-@@ -24,7 +24,7 @@ def ensure_version_valid(version):
-   Ensure a version string is a valid Julia-parsable version.
-   It doesn't really matter what it looks like as it's just used for overrides.
-   """
--  return re.sub('[^0-9\.]','', version)
-+  return re.sub('[^0-9.]','', version)
- 
- with open(out_path, "w") as f:
-   f.write("{fetchgit}:\n")
-@@ -41,6 +41,9 @@ with open(out_path, "w") as f:
-     treehash = "{treehash}";
-   }};\n""")
-     elif uuid in registry["packages"]:
-+      # The treehash is missing for stdlib packages. Don't bother downloading these.
-+      if (not ("tree_hash" in pkg)) or pkg["tree_hash"] == "nothing": continue
-+
-       registry_info = registry["packages"][uuid]
-       path = registry_info["path"]
-       packageToml = toml.load(registry_path / path / "Package.toml")
-@@ -65,7 +68,8 @@ with open(out_path, "w") as f:
-     treehash = "{version_to_use["git-tree-sha1"]}";
-   }};\n""")
-     else:
--      # print("Warning: couldn't figure out what to do with pkg in sources_nix.py", pkg)
-+      # This is probably a stdlib
-+      # print("WARNING: couldn't figure out what to do with pkg in sources_nix.py", pkg)
-       pass
- 
-   f.write("}")
-diff --git a/pkgs/development/julia-modules/resolve_packages.jl b/pkgs/development/julia-modules/resolve_packages.jl
-index fce60035d5f5..c53763827aab 100644
---- a/pkgs/development/julia-modules/resolve_packages.jl
-+++ b/pkgs/development/julia-modules/resolve_packages.jl
-@@ -46,54 +46,6 @@ end
- foreach(pkg -> ctx.env.project.deps[pkg.name] = pkg.uuid, pkgs)
- 
- # Save the original pkgs for later. We might need to augment it with the weak dependencies
--orig_pkgs = pkgs
-+orig_pkgs = deepcopy(pkgs)
- 
- pkgs, deps_map = _resolve(ctx.io, ctx.env, ctx.registries, pkgs, PRESERVE_NONE, ctx.julia_version)
--
--if VERSION >= VersionNumber("1.9")
--    while true
--        # Check for weak dependencies, which appear on the RHS of the deps_map but not in pkgs.
--        # Build up weak_name_to_uuid
--        uuid_to_name = Dict()
--        for pkg in pkgs
--            uuid_to_name[pkg.uuid] = pkg.name
--        end
--        weak_name_to_uuid = Dict()
--        for (uuid, deps) in pairs(deps_map)
--            for (dep_name, dep_uuid) in pairs(deps)
--                if !haskey(uuid_to_name, dep_uuid)
--                    weak_name_to_uuid[dep_name] = dep_uuid
--                end
--            end
--        end
--
--        if isempty(weak_name_to_uuid)
--            break
--        end
--
--        # We have nontrivial weak dependencies, so add each one to the initial pkgs and then re-run _resolve
--        println("Found weak dependencies: $(keys(weak_name_to_uuid))")
--
--        orig_uuids = Set([pkg.uuid for pkg in orig_pkgs])
--
--        for (name, uuid) in pairs(weak_name_to_uuid)
--            if uuid in orig_uuids
--                continue
--            end
--
--            pkg = PackageSpec(name, uuid)
--
--            push!(orig_uuids, uuid)
--            push!(orig_pkgs, pkg)
--            ctx.env.project.deps[name] = uuid
--            entry = Pkg.Types.manifest_info(ctx.env.manifest, uuid)
--            if VERSION >= VersionNumber("1.11")
--                orig_pkgs[length(orig_pkgs)] = update_package_add(ctx, pkg, entry, nothing, nothing, false)
--            else
--                orig_pkgs[length(orig_pkgs)] = update_package_add(ctx, pkg, entry, false)
--            end
--        end
--
--        global pkgs, deps_map = _resolve(ctx.io, ctx.env, ctx.registries, orig_pkgs, PRESERVE_NONE, ctx.julia_version)
--    end
--end
-diff --git a/pkgs/development/julia-modules/stdlib-infos.nix b/pkgs/development/julia-modules/stdlib-infos.nix
-new file mode 100644
-index 000000000000..1b5d10962c2f
---- /dev/null
-+++ b/pkgs/development/julia-modules/stdlib-infos.nix
-@@ -0,0 +1,36 @@
-+{
-+  julia,
-+  runCommand,
-+}:
-+
-+let
-+  juliaExpression = ''
-+    using Pkg
-+    open(ENV["out"], "w") do io
-+        println(io, "stdlib_root: \"$(Sys.STDLIB)\"")
-+
-+        println(io, "julia_version: \"$(string(VERSION))\"")
-+
-+        stdlibs = Pkg.Types.stdlibs()
-+        println(io, "stdlibs:")
-+        for (uuid, (name, version)) in stdlibs
-+            println(io, "  \"$(uuid)\": ")
-+            println(io, "    name: $name")
-+            println(io, "    version: $version")
-+        end
-+    end
-+  '';
-+in
-+
-+runCommand "julia-stdlib-infos.yml"
-+  {
-+    buildInputs = [
-+      julia
-+    ];
-+  }
-+  ''
-+    # Prevent a warning where Julia tries to download package server info
-+    export JULIA_PKG_SERVER=""
-+
-+    julia -e '${juliaExpression}';
-+  ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433147`
+Commit: `a30cf31051307a852a4cb5ec2546d400e718e998`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- vimPlugins.YouCompleteMe
+- vimPlugins.neotest
+- vimPlugins.rustaceanvim
+- vimPlugins.vectorcode-nvim
+
+  :white_check_mark: 518 packages built:
+
+- astroid
+- backintime (backintime-qt)
+- backintime-common
+- byobu
+- cron (isc-cron)
+- ezquake
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- fcron
+- foo2zjs
+- guitarix
+- i3-layout-manager
+- kapitonov-plugins-pack
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.neotest
+- lua51Packages.papis-nvim
+- lua51Packages.sqlite
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.papis-nvim (lua52Packages.papis-nvim)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.neotest
+- lua53Packages.papis-nvim
+- lua53Packages.sqlite
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.neotest
+- luajitPackages.papis-nvim
+- luajitPackages.sqlite
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- open-music-kontrollers.mephisto
+- panvimdoc
+- spacevim
+- tambura
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- timeshift
+- vim
+- vim-full
+- vim-full.xxd
+- vim-startuptime
+- vim.xxd
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bitbake-vim
+- vimPlugins.blink-cmp
+- vimPlugins.blink-pairs
+- vimPlugins.bufresize-nvim
+- vimPlugins.clangd_extensions-nvim
+- vimPlugins.cmp-async-path
+- vimPlugins.coc-basedpyright
+- vimPlugins.coc-clangd
+- vimPlugins.coc-cmake
+- vimPlugins.coc-css
+- vimPlugins.coc-diagnostic
+- vimPlugins.coc-docker
+- vimPlugins.coc-emmet
+- vimPlugins.coc-eslint
+- vimPlugins.coc-explorer
+- vimPlugins.coc-flutter
+- vimPlugins.coc-git
+- vimPlugins.coc-go
+- vimPlugins.coc-haxe
+- vimPlugins.coc-highlight
+- vimPlugins.coc-html
+- vimPlugins.coc-java
+- vimPlugins.coc-jest
+- vimPlugins.coc-json
+- vimPlugins.coc-lists
+- vimPlugins.coc-ltex
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-nginx
+- vimPlugins.coc-pairs
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-r-lsp
+- vimPlugins.coc-rls
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-sh
+- vimPlugins.coc-smartf
+- vimPlugins.coc-snippets
+- vimPlugins.coc-solargraph
+- vimPlugins.coc-spell-checker
+- vimPlugins.coc-sqlfluff
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-sumneko-lua
+- vimPlugins.coc-tabnine
+- vimPlugins.coc-texlab
+- vimPlugins.coc-toml
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-ultisnips
+- vimPlugins.coc-vetur
+- vimPlugins.coc-vimlsp
+- vimPlugins.coc-vimtex
+- vimPlugins.coc-wxml
+- vimPlugins.coc-yaml
+- vimPlugins.coc-yank
+- vimPlugins.codesnap-nvim
+- vimPlugins.cord-nvim
+- vimPlugins.corePlugins
+- vimPlugins.deoplete-khard
+- vimPlugins.ethersync
+- vimPlugins.fcitx-vim
+- vimPlugins.fidget-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.fzfWrapper
+- vimPlugins.gitlab-vim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.grug-far-nvim
+- vimPlugins.hare-vim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hurl
+- vimPlugins.image-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.jsonfly-nvim
+- vimPlugins.lsp-progress-nvim
+- vimPlugins.lsp_lines-nvim
+- vimPlugins.lspecho-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.lush-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.meson
+- vimPlugins.middleclass
+- vimPlugins.mini-test
+- vimPlugins.minsnip-nvim
+- vimPlugins.moveline-nvim
+- vimPlugins.neorg
+- vimPlugins.nui-nvim
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dbee
+- vimPlugins.nvim-julia-autotest
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.agda
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.astro
+- vimPlugins.nvim-treesitter-parsers.authzed
+- vimPlugins.nvim-treesitter-parsers.awk
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.bass
+- vimPlugins.nvim-treesitter-parsers.beancount
+- vimPlugins.nvim-treesitter-parsers.bibtex
+- vimPlugins.nvim-treesitter-parsers.bicep
+- vimPlugins.nvim-treesitter-parsers.bitbake
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.blueprint
+- vimPlugins.nvim-treesitter-parsers.bp
+- vimPlugins.nvim-treesitter-parsers.brightscript
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.caddy
+- vimPlugins.nvim-treesitter-parsers.cairo
+- vimPlugins.nvim-treesitter-parsers.capnp
+- vimPlugins.nvim-treesitter-parsers.chatito
+- vimPlugins.nvim-treesitter-parsers.circom
+- vimPlugins.nvim-treesitter-parsers.clojure
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.comment
+- vimPlugins.nvim-treesitter-parsers.commonlisp
+- vimPlugins.nvim-treesitter-parsers.cooklang
+- vimPlugins.nvim-treesitter-parsers.corn
+- vimPlugins.nvim-treesitter-parsers.cpon
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.css
+- vimPlugins.nvim-treesitter-parsers.csv
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.cylc
+- vimPlugins.nvim-treesitter-parsers.d
+- vimPlugins.nvim-treesitter-parsers.dart
+- vimPlugins.nvim-treesitter-parsers.desktop
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.dhall
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.disassembly
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.dockerfile
+- vimPlugins.nvim-treesitter-parsers.dot
+- vimPlugins.nvim-treesitter-parsers.doxygen
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.ebnf
+- vimPlugins.nvim-treesitter-parsers.editorconfig
+- vimPlugins.nvim-treesitter-parsers.eds
+- vimPlugins.nvim-treesitter-parsers.eex
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.elsa
+- vimPlugins.nvim-treesitter-parsers.elvish
+- vimPlugins.nvim-treesitter-parsers.embedded_template
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.facility
+- vimPlugins.nvim-treesitter-parsers.faust
+- vimPlugins.nvim-treesitter-parsers.fennel
+- vimPlugins.nvim-treesitter-parsers.fidl
+- vimPlugins.nvim-treesitter-parsers.firrtl
+- vimPlugins.nvim-treesitter-parsers.fish
+- vimPlugins.nvim-treesitter-parsers.foam
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.fortran
+- vimPlugins.nvim-treesitter-parsers.fsh
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.func
+- vimPlugins.nvim-treesitter-parsers.fusion
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.gaptst
+- vimPlugins.nvim-treesitter-parsers.gdscript
+- vimPlugins.nvim-treesitter-parsers.gdshader
+- vimPlugins.nvim-treesitter-parsers.git_config
+- vimPlugins.nvim-treesitter-parsers.git_rebase
+- vimPlugins.nvim-treesitter-parsers.gitattributes
+- vimPlugins.nvim-treesitter-parsers.gitcommit
+- vimPlugins.nvim-treesitter-parsers.gitignore
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.glimmer
+- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
+- vimPlugins.nvim-treesitter-parsers.glimmer_typescript
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.gn
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.goctl
+- vimPlugins.nvim-treesitter-parsers.godot_resource
+- vimPlugins.nvim-treesitter-parsers.gomod
+- vimPlugins.nvim-treesitter-parsers.gosum
+- vimPlugins.nvim-treesitter-parsers.gotmpl
+- vimPlugins.nvim-treesitter-parsers.gowork
+- vimPlugins.nvim-treesitter-parsers.gpg
+- vimPlugins.nvim-treesitter-parsers.graphql
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.groovy
+- vimPlugins.nvim-treesitter-parsers.groq
+- vimPlugins.nvim-treesitter-parsers.gstlaunch
+- vimPlugins.nvim-treesitter-parsers.hack
+- vimPlugins.nvim-treesitter-parsers.hare
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.haskell_persistent
+- vimPlugins.nvim-treesitter-parsers.hcl
+- vimPlugins.nvim-treesitter-parsers.heex
+- vimPlugins.nvim-treesitter-parsers.helm
+- vimPlugins.nvim-treesitter-parsers.hjson
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.hlsplaylist
+- vimPlugins.nvim-treesitter-parsers.hocon
+- vimPlugins.nvim-treesitter-parsers.hoon
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.htmldjango
+- vimPlugins.nvim-treesitter-parsers.http
+- vimPlugins.nvim-treesitter-parsers.hurl
+- vimPlugins.nvim-treesitter-parsers.hyprlang
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.idris
+- vimPlugins.nvim-treesitter-parsers.ini
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.ispc
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.jq
+- vimPlugins.nvim-treesitter-parsers.jsdoc
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.jsonc
+- vimPlugins.nvim-treesitter-parsers.jsonnet
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.just
+- vimPlugins.nvim-treesitter-parsers.kcl
+- vimPlugins.nvim-treesitter-parsers.kconfig
+- vimPlugins.nvim-treesitter-parsers.kdl
+- vimPlugins.nvim-treesitter-parsers.kotlin
+- vimPlugins.nvim-treesitter-parsers.koto
+- vimPlugins.nvim-treesitter-parsers.kusto
+- vimPlugins.nvim-treesitter-parsers.lalrpop
+- vimPlugins.nvim-treesitter-parsers.latex
+- vimPlugins.nvim-treesitter-parsers.ledger
+- vimPlugins.nvim-treesitter-parsers.leo
+- vimPlugins.nvim-treesitter-parsers.linkerscript
+- vimPlugins.nvim-treesitter-parsers.liquid
+- vimPlugins.nvim-treesitter-parsers.liquidsoap
+- vimPlugins.nvim-treesitter-parsers.llvm
+- vimPlugins.nvim-treesitter-parsers.lua
+- vimPlugins.nvim-treesitter-parsers.luadoc
+- vimPlugins.nvim-treesitter-parsers.luap
+- vimPlugins.nvim-treesitter-parsers.luau
+- vimPlugins.nvim-treesitter-parsers.m68k
+- vimPlugins.nvim-treesitter-parsers.make
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.menhir
+- vimPlugins.nvim-treesitter-parsers.mermaid
+- vimPlugins.nvim-treesitter-parsers.meson
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.muttrc
+- vimPlugins.nvim-treesitter-parsers.nasm
+- vimPlugins.nvim-treesitter-parsers.nginx
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.nim_format_string
+- vimPlugins.nvim-treesitter-parsers.ninja
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nqc
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.objc
+- vimPlugins.nvim-treesitter-parsers.objdump
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.ocamllex
+- vimPlugins.nvim-treesitter-parsers.odin
+- vimPlugins.nvim-treesitter-parsers.pascal
+- vimPlugins.nvim-treesitter-parsers.passwd
+- vimPlugins.nvim-treesitter-parsers.pem
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.phpdoc
+- vimPlugins.nvim-treesitter-parsers.pioasm
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.po
+- vimPlugins.nvim-treesitter-parsers.pod
+- vimPlugins.nvim-treesitter-parsers.poe_filter
+- vimPlugins.nvim-treesitter-parsers.pony
+- vimPlugins.nvim-treesitter-parsers.powershell
+- vimPlugins.nvim-treesitter-parsers.printf
+- vimPlugins.nvim-treesitter-parsers.prisma
+- vimPlugins.nvim-treesitter-parsers.problog
+- vimPlugins.nvim-treesitter-parsers.prolog
+- vimPlugins.nvim-treesitter-parsers.promql
+- vimPlugins.nvim-treesitter-parsers.properties
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.prql
+- vimPlugins.nvim-treesitter-parsers.psv
+- vimPlugins.nvim-treesitter-parsers.pug
+- vimPlugins.nvim-treesitter-parsers.puppet
+- vimPlugins.nvim-treesitter-parsers.purescript
+- vimPlugins.nvim-treesitter-parsers.pymanifest
+- vimPlugins.nvim-treesitter-parsers.python
+- vimPlugins.nvim-treesitter-parsers.ql
+- vimPlugins.nvim-treesitter-parsers.qmldir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.r
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.ralph
+- vimPlugins.nvim-treesitter-parsers.rasi
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rbs
+- vimPlugins.nvim-treesitter-parsers.re2c
+- vimPlugins.nvim-treesitter-parsers.readline
+- vimPlugins.nvim-treesitter-parsers.regex
+- vimPlugins.nvim-treesitter-parsers.rego
+- vimPlugins.nvim-treesitter-parsers.requirements
+- vimPlugins.nvim-treesitter-parsers.rescript
+- vimPlugins.nvim-treesitter-parsers.rnoweb
+- vimPlugins.nvim-treesitter-parsers.robot
+- vimPlugins.nvim-treesitter-parsers.robots
+- vimPlugins.nvim-treesitter-parsers.roc
+- vimPlugins.nvim-treesitter-parsers.ron
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.ruby
+- vimPlugins.nvim-treesitter-parsers.runescript
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.scfg
+- vimPlugins.nvim-treesitter-parsers.scheme
+- vimPlugins.nvim-treesitter-parsers.scss
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.slim
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.smali
+- vimPlugins.nvim-treesitter-parsers.smithy
+- vimPlugins.nvim-treesitter-parsers.snakemake
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.sourcepawn
+- vimPlugins.nvim-treesitter-parsers.sparql
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.squirrel
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.starlark
+- vimPlugins.nvim-treesitter-parsers.strace
+- vimPlugins.nvim-treesitter-parsers.styled
+- vimPlugins.nvim-treesitter-parsers.supercollider
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.surface
+- vimPlugins.nvim-treesitter-parsers.svelte
+- vimPlugins.nvim-treesitter-parsers.sway
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.sxhkdrc
+- vimPlugins.nvim-treesitter-parsers.systemtap
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.tablegen
+- vimPlugins.nvim-treesitter-parsers.tact
+- vimPlugins.nvim-treesitter-parsers.tcl
+- vimPlugins.nvim-treesitter-parsers.teal
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tera
+- vimPlugins.nvim-treesitter-parsers.terraform
+- vimPlugins.nvim-treesitter-parsers.textproto
+- vimPlugins.nvim-treesitter-parsers.thrift
+- vimPlugins.nvim-treesitter-parsers.tiger
+- vimPlugins.nvim-treesitter-parsers.tlaplus
+- vimPlugins.nvim-treesitter-parsers.tmux
+- vimPlugins.nvim-treesitter-parsers.todotxt
+- vimPlugins.nvim-treesitter-parsers.toml
+- vimPlugins.nvim-treesitter-parsers.tsv
+- vimPlugins.nvim-treesitter-parsers.tsx
+- vimPlugins.nvim-treesitter-parsers.turtle
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.typescript
+- vimPlugins.nvim-treesitter-parsers.typespec
+- vimPlugins.nvim-treesitter-parsers.typoscript
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.udev
+- vimPlugins.nvim-treesitter-parsers.ungrammar
+- vimPlugins.nvim-treesitter-parsers.unison
+- vimPlugins.nvim-treesitter-parsers.usd
+- vimPlugins.nvim-treesitter-parsers.uxntal
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vala
+- vimPlugins.nvim-treesitter-parsers.vento
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vhs
+- vimPlugins.nvim-treesitter-parsers.vim
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.vrl
+- vimPlugins.nvim-treesitter-parsers.vue
+- vimPlugins.nvim-treesitter-parsers.wgsl
+- vimPlugins.nvim-treesitter-parsers.wgsl_bevy
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-parsers.wit
+- vimPlugins.nvim-treesitter-parsers.xcompose
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.yaml
+- vimPlugins.nvim-treesitter-parsers.yang
+- vimPlugins.nvim-treesitter-parsers.yuck
+- vimPlugins.nvim-treesitter-parsers.zathurarc
+- vimPlugins.nvim-treesitter-parsers.zig
+- vimPlugins.nvim-treesitter-parsers.ziggy
+- vimPlugins.nvim-treesitter-parsers.ziggy_schema
+- vimPlugins.nvim-web-devicons
+- vimPlugins.oil-nvim
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.phpactor
+- vimPlugins.plenary-nvim
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.sg-nvim
+- vimPlugins.skim
+- vimPlugins.sniprun
+- vimPlugins.sonarlint-nvim
+- vimPlugins.statix
+- vimPlugins.sved
+- vimPlugins.syntax-tree-surfer
+- vimPlugins.tardis-nvim
+- vimPlugins.taskwarrior2
+- vimPlugins.taskwarrior3
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.tup
+- vimPlugins.vCoolor-vim
+- vimPlugins.vim-clap
+- vimPlugins.vim-hexokinase
+- vimPlugins.vim-stationeers-ic10-syntax
+- vimPlugins.vim-textobj-entire
+- vimPlugins.vim2nix
+- vimPlugins.vimacs
+- vimPlugins.vimsence
+- vimacs
+
+---
+
+Error logs: `x86_64-linux`
+
+vimPlugins.neotest
+<pre>Testing: 	/build/source/tests/unit/client/state_spec.lua
+Success	||	client state position state stores update as root when given first tree
+Success	||	client state position state emits discover_positions event on update
+Success	||	client state position state emits event with new tree
+Success	||	client state position state fills updated dir tree with existing file positions
+Success	||	client state position state updates child dir tree with existing tree
+Success	||	client state results state stores new results
+Success	||	client state results state emits results event on update
+Success	||	client state results state emits event with new results
+Success	||	client state results state sets pos to not running
+Success	||	client state results state overwrites existing result
+Success	||	client state running state stores running
+Success	||	client state running state emits run event on update
+Success	||	client state running state emits event with root and running positions
+Success	||	client state running state removes existing result
+
+Success: 	14
+Failed : 	0
+Errors : 	0
+========================================	</pre>
