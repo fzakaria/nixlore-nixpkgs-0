@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: fix regression in patching of hard links
-Date: Wed, 13 Aug 2025 17:01:11 +0000
-Message-ID: <429609.closed.1755104471@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 17:01:13 +0000
+Message-ID: <429609.reopened.1755104473@nixpkgs.nixlore.dev>
 In-Reply-To: <429609@nixpkgs.nixlore.dev>
 References: <429609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
