@@ -1,33 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.azure-graphrbac: 0.61.1 -> 0.61.2
-Date: Wed, 13 Aug 2025 09:09:07 +0000
-Message-ID: <433317.c3182881324@nixpkgs.nixlore.dev>
-In-Reply-To: <433317@nixpkgs.nixlore.dev>
-References: <433317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] flexoptix-app: 5.21.2-latest -> 5.48.0-latest
+Date: Wed, 13 Aug 2025 09:10:16 +0000
+Message-ID: <433321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433317#issuecomment-3182881324
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433321
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #432791.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433317`
-Commit: `93e6119295f41abfe6458130c0b33d0abcedf0cd`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- azure-cli
-- azure-cli.dist
-- python312Packages.azure-graphrbac
-- python312Packages.azure-graphrbac.dist
-- python313Packages.azure-graphrbac
-- python313Packages.azure-graphrbac.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+GitHub: https://github.com/NixOS/nixpkgs/pull/433321
+base-commit: 7cac58098e641f03ffd537f1934a5b3cd7131fbb
