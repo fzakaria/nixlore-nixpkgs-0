@@ -1,48 +1,33 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Ninja3047" <Ninja3047@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.10.2 -> 0.11.0
-Date: Wed, 13 Aug 2025 00:59:29 +0000
-Message-ID: <431600.c3181854167@nixpkgs.nixlore.dev>
-In-Reply-To: <431600@nixpkgs.nixlore.dev>
-References: <431600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: init at 0-unstable-2025-08-22
+Date: Wed, 13 Aug 2025 02:04:39 +0000
+Message-ID: <432035.rc2271900461@nixpkgs.nixlore.dev>
+In-Reply-To: <432035.patch.4cd81eaad5bd@nixpkgs.nixlore.dev>
+References: <432035@nixpkgs.nixlore.dev> <432035.patch.4cd81eaad5bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431600#issuecomment-3181854167
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432035#discussion_r2271900461
+X-GitHub-Login: Ninja3047
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    mkdir -p $out/bin $out/share/cursor-agent
+> +    cp -r * $out/share/cursor-agent/
+> +    ln -s $out/share/cursor-agent/cursor-agent $out/bin/cursor-agent
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = ./update.sh;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431600`
-Commit: `b8405477fba2aaeef5ef050714db398830d5996d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bottom
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bottom
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bottom
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bottom
+```suggestion
+  passthru = {
+    inherit sources;
+    updateScript = ./update.sh;
+  };
+```
+the sources variable needs to be exported in order for the update script to work
