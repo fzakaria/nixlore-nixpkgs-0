@@ -1,183 +1,155 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "Moritz Heidkamp" <moritz@twoticketsplease.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chickenPackages.chickenEggs: Adapt update script to infrastructure changes
-Date: Wed, 13 Aug 2025 19:10:10 +0000
-Message-ID: <433457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chickenPackages.chickenEggs: Adapt update script to infrastructure changes
+Date: Wed, 13 Aug 2025 19:10:11 +0000
+Message-ID: <433457.patch.ce4514fddcb0@nixpkgs.nixlore.dev>
+In-Reply-To: <433457@nixpkgs.nixlore.dev>
+References: <433457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433457/commits/ce4514fddcb0e45ac00f3913380662396e327f87
 X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Due to the onslaught of LLM crawlers, the CHICKEN project can no longer provide the `gitweb` service](https://lists.nongnu.org/archive/html/chicken-users/2025-03/msg00045.html). The update script relied on that service to fetch a tarball of latest egg releases. Instead, the CHICKEN project now provides an index file via HTTPS which contains all known egg releases at the time. Unlike the `eggs-5-latest` repository, it doesn't contain all the metadata we need to generate `deps.toml`, but since we need to fetch the egg tarballs anyway to calculate their hashes, we can instead extract it from there.
+Due to the onslaught of LLM crawlers, the CHICKEN project can no longer provide the `gitweb`
+service. The update script relied on that service to fetch a tarball of latest egg
+releases. Instead, the CHICKEN project now provides an index file via HTTPS which contains all known
+egg releases at the time. Unlike the `eggs-5-latest` repository, it doesn't contain all the metadata
+we need to generate `deps.toml`, but since we need to fetch the egg tarballs anyway to calculate
+their hashes, we can instead extract it from there.
 
-I made an effort to keep the order of eggs stable to keep update diffs focused.
-
-An update of `deps.toml` using the new script is included as a separate commit. This pulled the new `llama` egg which declares a bogus dependency on `srfi-4` which is already part of CHICKEN itself. To salvage it, I introduced a list of known invalid dependencies which will be removed from egg dependencies. Note that marking it as broken (via `overrides.nix`) is not possible, the invalid attribute reference gets evaluated regardless and thus makes evaluation fail (discovered via `nixpkgs-review`).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `819f42663ee3d037c5ca2b29b946fe164fd66567`
-
+I made an effort to keep the order of eggs stable to keep the diff focused.
 ---
-### `x86_64-linux`
+ .../compilers/chicken/5/read-egg-index.scm    | 64 +++++++++++++++++++
+ .../development/compilers/chicken/5/update.sh | 48 ++++++++++----
+ 2 files changed, 100 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/compilers/chicken/5/read-egg-index.scm
 
-  :fast_forward: 10 packages marked as broken and skipped:
-
-- chickenPackages_5.chickenEggs.F-operator
-- chickenPackages_5.chickenEggs.beaker
-- chickenPackages_5.chickenEggs.chickadee
-- chickenPackages_5.chickenEggs.chicken-doc-admin
-- chickenPackages_5.chickenEggs.coops-utils
-- chickenPackages_5.chickenEggs.gemini
-- chickenPackages_5.chickenEggs.gemini-client
-- chickenPackages_5.chickenEggs.hypergiant
-- chickenPackages_5.chickenEggs.sq
-- chickenPackages_5.chickenEggs.vandusen
-
-  :white_check_mark: 98 packages built:
-
-- chickenPackages_5.chickenEggs.acetone
-- chickenPackages_5.chickenEggs.apropos
-- chickenPackages_5.chickenEggs.awful-salmonella-tar
-- chickenPackages_5.chickenEggs.blas
-- chickenPackages_5.chickenEggs.blob-utils
-- chickenPackages_5.chickenEggs.bloom-filter
-- chickenPackages_5.chickenEggs.box
-- chickenPackages_5.chickenEggs.breadline
-- chickenPackages_5.chickenEggs.brev
-- chickenPackages_5.chickenEggs.chicken-doc
-- chickenPackages_5.chickenEggs.chicken-update
-- chickenPackages_5.chickenEggs.clucker
-- chickenPackages_5.chickenEggs.color
-- chickenPackages_5.chickenEggs.cst
-- chickenPackages_5.chickenEggs.dataframe
-- chickenPackages_5.chickenEggs.dwim-sort
-- chickenPackages_5.chickenEggs.dynamic-import
-- chickenPackages_5.chickenEggs.edn
-- chickenPackages_5.chickenEggs.edward
-- chickenPackages_5.chickenEggs.endian-port
-- chickenPackages_5.chickenEggs.expand-full
-- chickenPackages_5.chickenEggs.fcp
-- chickenPackages_5.chickenEggs.fmt
-- chickenPackages_5.chickenEggs.geminih
-- chickenPackages_5.chickenEggs.gemrefinder
-- chickenPackages_5.chickenEggs.generalized-arrays
-- chickenPackages_5.chickenEggs.glls
-- chickenPackages_5.chickenEggs.glut
-- chickenPackages_5.chickenEggs.hmac
-- chickenPackages_5.chickenEggs.integer-map
-- chickenPackages_5.chickenEggs.ipfs
-- chickenPackages_5.chickenEggs.json-rpc
-- chickenPackages_5.chickenEggs.llama
-- chickenPackages_5.chickenEggs.lsp-server
-- chickenPackages_5.chickenEggs.match-generics
-- chickenPackages_5.chickenEggs.math-utils
-- chickenPackages_5.chickenEggs.md2
-- chickenPackages_5.chickenEggs.mdh
-- chickenPackages_5.chickenEggs.message-digest
-- chickenPackages_5.chickenEggs.message-digest-type
-- chickenPackages_5.chickenEggs.message-digest-utils
-- chickenPackages_5.chickenEggs.minissh
-- chickenPackages_5.chickenEggs.noise
-- chickenPackages_5.chickenEggs.number-limits
-- chickenPackages_5.chickenEggs.oauth
-- chickenPackages_5.chickenEggs.opengl
-- chickenPackages_5.chickenEggs.pandoc
-- chickenPackages_5.chickenEggs.pbkdf2
-- chickenPackages_5.chickenEggs.posix-regex
-- chickenPackages_5.chickenEggs.pstk
-- chickenPackages_5.chickenEggs.r7rs
-- chickenPackages_5.chickenEggs.r7rs-tools
-- chickenPackages_5.chickenEggs.redis
-- chickenPackages_5.chickenEggs.s9fes-char-graphics
-- chickenPackages_5.chickenEggs.s9fes-char-graphics-shapes
-- chickenPackages_5.chickenEggs.salt
-- chickenPackages_5.chickenEggs.schematic
-- chickenPackages_5.chickenEggs.scsh-process
-- chickenPackages_5.chickenEggs.sexpc
-- chickenPackages_5.chickenEggs.slib-charplot
-- chickenPackages_5.chickenEggs.srfi-105
-- chickenPackages_5.chickenEggs.srfi-111
-- chickenPackages_5.chickenEggs.srfi-113
-- chickenPackages_5.chickenEggs.srfi-123
-- chickenPackages_5.chickenEggs.srfi-134
-- chickenPackages_5.chickenEggs.srfi-135
-- chickenPackages_5.chickenEggs.srfi-143
-- chickenPackages_5.chickenEggs.srfi-144
-- chickenPackages_5.chickenEggs.srfi-174
-- chickenPackages_5.chickenEggs.srfi-19
-- chickenPackages_5.chickenEggs.srfi-194
-- chickenPackages_5.chickenEggs.srfi-195
-- chickenPackages_5.chickenEggs.srfi-207
-- chickenPackages_5.chickenEggs.srfi-209
-- chickenPackages_5.chickenEggs.srfi-214
-- chickenPackages_5.chickenEggs.srfi-217
-- chickenPackages_5.chickenEggs.srfi-225
-- chickenPackages_5.chickenEggs.srfi-228
-- chickenPackages_5.chickenEggs.srfi-252
-- chickenPackages_5.chickenEggs.srfi-253
-- chickenPackages_5.chickenEggs.srfi-259
-- chickenPackages_5.chickenEggs.srfi-27
-- chickenPackages_5.chickenEggs.srfi-41
-- chickenPackages_5.chickenEggs.srfi-67
-- chickenPackages_5.chickenEggs.srfi-69-weak
-- chickenPackages_5.chickenEggs.srfi-90
-- chickenPackages_5.chickenEggs.string-utils
-- chickenPackages_5.chickenEggs.svgpath
-- chickenPackages_5.chickenEggs.test-utils
-- chickenPackages_5.chickenEggs.thread-utils
-- chickenPackages_5.chickenEggs.timed-resource
-- chickenPackages_5.chickenEggs.toml
-- chickenPackages_5.chickenEggs.transducers
-- chickenPackages_5.chickenEggs.transmission
-- chickenPackages_5.chickenEggs.unitex-named-chars
-- chickenPackages_5.chickenEggs.ws-client
-- chickenPackages_5.chickenEggs.xj
-- chickenPackages_5.chickenEggs.zshbrev
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433457
-base-commit: e56c89b28136bedf878028fe3dbbf009bf5707e8
+diff --git a/pkgs/development/compilers/chicken/5/read-egg-index.scm b/pkgs/development/compilers/chicken/5/read-egg-index.scm
+new file mode 100644
+index 000000000000..382776a52bc3
+--- /dev/null
++++ b/pkgs/development/compilers/chicken/5/read-egg-index.scm
+@@ -0,0 +1,64 @@
++(import (chicken io)
++        (chicken irregex)
++        (chicken sort)
++        (chicken string))
++
++(let ((format-version (read (current-input-port))))
++  (when (not (equal? "2" format-version))
++    (error (string-append "Only supported index format version is 2 but got " format-version))))
++
++;; Copied from chicken-install.scm since it's unfortunately not exported by a core module anymore
++(define (version>=? v1 v2)
++  (define (version->list v)
++    (map (lambda (x) (or (string->number x) x))
++	 (irregex-split "[-\\._]" (->string v))))
++  (let loop ((p1 (version->list v1))
++	     (p2 (version->list v2)))
++    (cond ((null? p1) (null? p2))
++	  ((null? p2))
++	  ((number? (car p1))
++	   (and (number? (car p2))
++		(or (> (car p1) (car p2))
++		    (and (= (car p1) (car p2))
++			 (loop (cdr p1) (cdr p2))))))
++	  ((number? (car p2)))
++	  ((string>? (car p1) (car p2)))
++	  (else
++	   (and (string=? (car p1) (car p2))
++		(loop (cdr p1) (cdr p2)))))))
++
++(define egg-name car)
++(define egg-version cadr)
++(define egg-sha1 cadddr)
++
++(define latest-releases
++  (let loop ((eggs '()))
++    (let ((egg (read)))
++      (if (eof-object? egg)
++          eggs
++          (let* ((name (egg-name egg))
++                 (existing (assq name eggs)))
++            (loop (if (or (not existing)
++                          (version>=? (egg-version egg)
++                                      (egg-version existing)))
++                      (alist-update! name (cdr egg) eggs)
++                      eggs)))))))
++
++(define (string-prefix? a b)
++  (let ((i (substring-index a b)))
++    (and i (zero? i))))
++
++(for-each
++ (lambda  (egg)
++   (print (egg-name egg)
++          "\t"
++          (egg-version egg)
++          "\t"
++          (egg-sha1 egg)))
++ (sort latest-releases
++       (lambda (a b)
++         (let ((a (symbol->string (egg-name a)))
++               (b (symbol->string (egg-name b))))
++           (or (string-prefix? (string-append b "-") a)
++               (and (not (string-prefix? (string-append a "-") b))
++                    (string<? a b)))))))
+diff --git a/pkgs/development/compilers/chicken/5/update.sh b/pkgs/development/compilers/chicken/5/update.sh
+index 2dcceef456dd..2cc05f21b573 100755
+--- a/pkgs/development/compilers/chicken/5/update.sh
++++ b/pkgs/development/compilers/chicken/5/update.sh
+@@ -1,16 +1,40 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -I nixpkgs=../../../../.. -i ysh -p oils-for-unix chicken
++#! nix-shell -I nixpkgs=../../../../.. -i ysh -p oils-for-unix chickenPackages_5.chicken nix gzip gnutar
+ 
+-setglobal ENV.URL_PREFIX="https://code.call-cc.org/egg-tarballs/5/"
+-cd $(nix-prefetch-url \
+-     'https://code.call-cc.org/cgi-bin/gitweb.cgi?p=eggs-5-latest.git;a=snapshot;h=master;sf=tgz' \
+-     --name chicken-eggs-5-latest --unpack --print-path | tail -1)
++const egg_base_url = "https://code.call-cc.org/egg-tarballs/5/"
++
++const _, index_file = \
++      @(nix-prefetch-url \
++          'https://code.call-cc.org/egg-tarballs/5/index.gz' \
++          --name chicken-eggs-5-index \
++          --print-path)
+ 
+ echo "# THIS IS A GENERATED FILE.  DO NOT EDIT!" > $_this_dir/deps.toml
+-for i, item in */*/*.egg {
+-  setglobal ENV.EGG_NAME=$(dirname $(dirname $item))
+-  setglobal ENV.EGG_VERSION=$(basename $(dirname $item))
+-  setglobal ENV.EGG_URL="$[ENV.URL_PREFIX]$[ENV.EGG_NAME]/$[ENV.EGG_NAME]-$[ENV.EGG_VERSION].tar.gz"
+-  setglobal ENV.EGG_SHA256=$(nix-prefetch-url $[ENV.EGG_URL])
+-  csi -s $_this_dir/read-egg.scm < $item
+-} >> $_this_dir/deps.toml
++
++gzip -dc $index_file |
++  csi -s $_this_dir/read-egg-index.scm |
++  for egg in (io.stdin) {
++    const egg_name, egg_version, egg_sha1 = split(egg, b'\t')
++    const egg_url = "${egg_base_url}${egg_name}/${egg_name}-${egg_version}.tar.gz"
++
++    const _, egg_tarball = \
++          @(nix-prefetch-url $egg_url \
++                             $egg_sha1 \
++                             --type sha1 \
++                             --name "${egg_name}.tar.gz" \
++                             --print-path)
++
++    const egg_sha256 = \
++          $(nix-hash \
++              --type sha256 \
++              --base32 \
++              --flat \
++              $egg_tarball)
++
++    tar xOf $egg_tarball "${egg_name}-${egg_version}/${egg_name}.egg" | (
++      EGG_NAME=$egg_name \
++        EGG_SHA256=$egg_sha256 \
++        EGG_VERSION=$egg_version \
++        csi -s $_this_dir/read-egg.scm
++    )
++  } >> $_this_dir/deps.toml
