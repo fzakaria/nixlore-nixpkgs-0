@@ -1,17 +1,17 @@
-From: "Vonsild" <Vonsild@users.noreply.github.com>
+From: "rake5k" <rake5k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maestral-gui: v1.9.4 thinks it is v1.9.3 and wants to update
-Date: Wed, 13 Aug 2025 11:48:30 +0000
-Message-ID: <433048.c3183493202@nixpkgs.nixlore.dev>
-In-Reply-To: <433048@nixpkgs.nixlore.dev>
-References: <433048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protopedal: init at 2.5
+Date: Wed, 13 Aug 2025 11:54:37 +0000
+Message-ID: <432559.c3183515569@nixpkgs.nixlore.dev>
+In-Reply-To: <432559@nixpkgs.nixlore.dev>
+References: <432559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433048#issuecomment-3183493202
-X-GitHub-Login: Vonsild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432559#issuecomment-3183515569
+X-GitHub-Login: rake5k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Investigation shows that `.config/autostart/maestral-maestral.desktop` has the line `Exec=/nix/store/bj53cya5wg1lmjywlwc9dygfdb204k22-maestral-qt-1.9.4/bin/maestral_qt --config-name maestral`. I assume that's the issue - linking directly to a specific store entry. I changed it to `Exec=maestral_qt --config-name maestral` and restarted my system. Everything seems to work, so I assume it will keep doing so, even after future updates.
+> @ofborg build protopedal.passthru.tests
 
-Every day, I learn something new.
+I can't get the tests to be run, I think. Is there something I can do about it?
