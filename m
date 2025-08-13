@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-release: 0.10.1-unstable-2024-06-25 -> 0.11.0
-Date: Fri, 08 Aug 2025 08:32:05 +0000
-Message-ID: <427519.merged.1754641925@nixpkgs.nixlore.dev>
-In-Reply-To: <427519@nixpkgs.nixlore.dev>
-References: <427519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] junixsocket{,-native}-common: init at 2.10.1
+Date: Wed, 13 Aug 2025 20:20:57 +0000
+Message-ID: <427538.c3185598638@nixpkgs.nixlore.dev>
+In-Reply-To: <427538@nixpkgs.nixlore.dev>
+References: <427538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427519
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427538#issuecomment-3185598638
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 573e402f3388da2f1dcee803a37b307d5f05d440.
+@Infinidoge @NickCao Do you have any decision on that topic? Should I reduce my PR, or should we keep the out-of-the-box unix socket support for all postgresql-jdbc consumers and keycloak.
