@@ -1,27 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
-Date: Wed, 13 Aug 2025 04:36:41 +0000
-Message-ID: <432872.rc2272046059@nixpkgs.nixlore.dev>
-In-Reply-To: <432872.rc2271938787@nixpkgs.nixlore.dev>
-References: <432872@nixpkgs.nixlore.dev> <432872.rc2271938787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter335: init at 3.35.0-0.3.pre
+Date: Wed, 13 Aug 2025 05:00:22 +0000
+Message-ID: <432951.c3182183046@nixpkgs.nixlore.dev>
+In-Reply-To: <432951@nixpkgs.nixlore.dev>
+References: <432951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2272046059
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432951#issuecomment-3182183046
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymp4/default.nix b/pkgs/development/python-modules/pymp4/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  pname = "pymp4";
-> +  version = "1.4.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "beardypig";
-> +    repo = "pymp4";
-> +    rev = "v${version}";
+## `nixpkgs-review` result
 
-@bdim404 I don't really know how to patch that lib, sorry
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432951`
+Commit: `16479566674882c88e9af32af0889931fc2254ab`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flutter335 (flutterPackages-bin.beta, flutterPackages-bin.v3_35, flutterPackages.beta, flutterPackages.v3_35)
+- flutterPackages-source.beta (flutterPackages-source.v3_35)
