@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: adjust updateScript & ofborg builds
-Date: Wed, 13 Aug 2025 13:54:19 +0000
-Message-ID: <433303.rc2273559555@nixpkgs.nixlore.dev>
-In-Reply-To: <433303.patch.11a309f03519@nixpkgs.nixlore.dev>
-References: <433303@nixpkgs.nixlore.dev> <433303.patch.11a309f03519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vors: 3.1.0 -> 5.0.0
+Date: Wed, 13 Aug 2025 13:54:42 +0000
+Message-ID: <433161.rc2273560975@nixpkgs.nixlore.dev>
+In-Reply-To: <433161.rc2272708929@nixpkgs.nixlore.dev>
+References: <433161@nixpkgs.nixlore.dev> <433161.rc2272708929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433303#discussion_r2273559555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433161#discussion_r2273560975
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-> @@ -122,26 +126,36 @@ buildGoModule (finalAttrs: {
+> diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
+> @@ -36,21 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->    passthru = {
-> -    tests = {
-> -      nixos = nixosTests.netbird;
-> -      withUI = netbird-ui;
-> -    };
-> +    tests =
-> +      { }
-> +      // lib.attrsets.optionalAttrs (componentName == "client") {
+> -    runHook postBuild
+>    '';
+>  
+> +  tags = [ "nolibopusfile" ];
+> +
+>    installPhase = ''
+>      runHook preInstall
+>      mkdir -p "$out"/bin
 
-```suggestion
-      lib.attrsets.optionalAttrs (componentName == "client") {
-```
-optionalAttrs returns { } when the condition is false
+> What do you mean? I think this is needed so that it will not try to build libopusfile which it bundles in the sources.
+
+Really? That's very peculiar. If so it should be explained in a comment.
