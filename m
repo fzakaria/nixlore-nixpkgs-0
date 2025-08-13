@@ -1,55 +1,48 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.mitmproxy: test mitmproxy2swagger
-Date: Wed, 13 Aug 2025 07:16:45 +0000
-Message-ID: <433299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.mitmproxy: test mitmproxy2swagger
+Date: Wed, 13 Aug 2025 07:16:46 +0000
+Message-ID: <433299.patch.6e14ef3d438d@nixpkgs.nixlore.dev>
+In-Reply-To: <433299@nixpkgs.nixlore.dev>
+References: <433299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433299/commits/6e14ef3d438d27418574b235b017aec76203c865
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/ngi-nix/projects/issues/77.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/mitmproxy.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433299
-base-commit: 7bc4991713787536074bc14fd3d66859f37cb633
+diff --git a/nixos/tests/mitmproxy.nix b/nixos/tests/mitmproxy.nix
+index aa71d64cea18..fe571bc430d0 100644
+--- a/nixos/tests/mitmproxy.nix
++++ b/nixos/tests/mitmproxy.nix
+@@ -71,6 +71,7 @@ in
+         [
+           counter
+           pkgs.mitmproxy
++          pkgs.mitmproxy2swagger
+         ];
+     };
+ 
+@@ -130,5 +131,17 @@ in
+       machine.succeed("mitmdump -C /root/replay")
+ 
+       t.assertEqual("2", curl("http://localhost:8000/counter"))
++
++      # create a OpenAPI 3.0 spec from captured flow
++      # https://github.com/alufers/mitmproxy2swagger
++
++      # create a initial spec
++      machine.succeed("mitmproxy2swagger -i /root/replay -f flow -o /root/spec -p http://localhost:8000")
++      # don't ignore any endpoint
++      machine.succeed("sed -i -e 's/- ignore:/- /' /root/spec")
++      # generate the actual spec
++      machine.succeed("mitmproxy2swagger -i /root/replay -f flow -o /root/spec -p http://localhost:8000")
++      # check for endpoint /counter
++      machine.succeed("grep '/counter:' /root/spec")
+     '';
+ }
