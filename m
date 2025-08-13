@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycayennelpp: init at 2.4.0
-Date: Wed, 13 Aug 2025 04:57:30 +0000
-Message-ID: <432342.merged.1755061050@nixpkgs.nixlore.dev>
-In-Reply-To: <432342@nixpkgs.nixlore.dev>
-References: <432342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fladder: init at 0.9.0
+Date: Wed, 13 Aug 2025 05:59:50 +0000
+Message-ID: <432313.c3182296070@nixpkgs.nixlore.dev>
+In-Reply-To: <432313@nixpkgs.nixlore.dev>
+References: <432313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432342
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432313#issuecomment-3182296070
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bab3b9a1189bb12da9f0ef4f019091956c578ecf.
+Can you add support for the Linux platform?
