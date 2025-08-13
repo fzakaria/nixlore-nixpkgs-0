@@ -1,86 +1,40 @@
 From: "Andrew Pan" <a@tny.town>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.lib3mf: init at 2.4.1.post1
-Date: Wed, 13 Aug 2025 00:57:28 +0000
-Message-ID: <433247.patch.e639fdfb9b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] opencascade-occt_7_8_1: init
+Date: Wed, 13 Aug 2025 00:57:29 +0000
+Message-ID: <433247.patch.6a60f5a1c38e@nixpkgs.nixlore.dev>
 In-Reply-To: <433247@nixpkgs.nixlore.dev>
 References: <433247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247/commits/e639fdfb9b45123ce2951c1467a9d299e476f978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247/commits/6a60f5a1c38e00e2a111025eee340e288a8e3bb5
 X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lib3mf/default.nix         | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/lib3mf/default.nix
+ pkgs/top-level/all-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/lib3mf/default.nix b/pkgs/development/python-modules/lib3mf/default.nix
-new file mode 100644
-index 000000000000..a009add7ae95
---- /dev/null
-+++ b/pkgs/development/python-modules/lib3mf/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  pkgs,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  setuptools,
-+}:
-+
-+let
-+  version = "2.4.1.post1";
-+  soext = stdenv.hostPlatform.extensions.sharedLibrary;
-+  lib3mf-lib = pkgs.lib3mf;
-+in
-+buildPythonPackage {
-+  pname = "lib3mf";
-+  inherit version;
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "3MFConsortium";
-+    repo = "lib3mf_python";
-+    rev = "v${version}";
-+    hash = "sha256-2rj/dk4fpld9+EBI9fmYY5LLiuwoAGmMU8ar0f5Zwd8=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5ba614c0639..e232971c61c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7281,6 +7281,17 @@ with pkgs;
+     };
+   };
+ 
++  opencascade-occt_7_8_1 = opencascade-occt.overrideAttrs {
++    pname = "opencascade-occt";
++    version = "7.8.1";
++    src = fetchFromGitHub {
++      owner = "Open-Cascade-SAS";
++      repo = "OCCT";
++      rev = "V7_8_1";
++      sha256 = "sha256-tg71cFx9HZ471T/3No9CeEHi8VSo0ZITIuNfTSNB2qU=";
++    };
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  postPatch = ''
-+    echo "include lib3mf/lib3mf${soext}" > MANIFEST.in
-+  '';
-+
-+  pythonImportsCheck = [ "lib3mf" ];
-+
-+  prePatch = ''
-+    rm lib3mf/lib3mf.{dll,dylib,so}
-+    cp -L ${lib.getLib lib3mf-lib}/lib/lib3mf${soext} lib3mf/
-+  '';
-+
-+  meta = {
-+    broken = (lib.versions.majorMinor version) != (lib.versions.majorMinor lib3mf-lib.version);
-+    description = "Python bindings to lib3mf";
-+    homepage = "https://github.com/3MFConsortium/lib3mf_python";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ tnytown ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3332c2b9fc2f..dbfa2a84d9a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8489,6 +8489,8 @@ self: super: with self; {
- 
-   lhapdf = toPythonModule (pkgs.lhapdf.override { python3 = python; });
- 
-+  lib3mf = callPackage ../development/python-modules/lib3mf { };
-+
-   lib4package = callPackage ../development/python-modules/lib4package { };
- 
-   lib4sbom = callPackage ../development/python-modules/lib4sbom { };
+   opencv4 = callPackage ../development/libraries/opencv/4.x.nix {
+     pythonPackages = python3Packages;
+     # TODO: LTO does not work.
