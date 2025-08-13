@@ -1,15 +1,35 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport release-25.05] microcode-intel: 20250512 -> 20250812
-Date: Wed, 13 Aug 2025 02:30:43 +0000
-Message-ID: <433260.c3181980354@nixpkgs.nixlore.dev>
-In-Reply-To: <433260@nixpkgs.nixlore.dev>
-References: <433260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-to-sops: init at 2.0.0
+Date: Wed, 13 Aug 2025 02:31:05 +0000
+Message-ID: <433178.rc2271925089@nixpkgs.nixlore.dev>
+In-Reply-To: <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
+References: <433178@nixpkgs.nixlore.dev> <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433260#issuecomment-3181980354
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433178#discussion_r2271925089
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Original pull request #433151
+> diff --git a/pkgs/by-name/gi/github-to-sops/package.nix b/pkgs/by-name/gi/github-to-sops/package.nix
+> @@ -0,0 +1,47 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  python3Packages,
+> +  sops,
+> +  ...
+> +}:
+
+```suggestion
+  python3Packages,
+  sops,
+  versionCheckHook,
+  nix-update-script,
+}:
+
+```
+
+Cleanup
