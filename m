@@ -1,50 +1,28 @@
-From: "Frank Moda" <fmoda3@mac.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebridge-config-ui-x: 5.1.0 -> 5.4.1
-Date: Wed, 13 Aug 2025 18:20:10 +0000
-Message-ID: <433449.patch.154035e205b2@nixpkgs.nixlore.dev>
-In-Reply-To: <433449@nixpkgs.nixlore.dev>
-References: <433449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-machete: 3.36.3 -> 3.36.4
+Date: Wed, 13 Aug 2025 18:23:21 +0000
+Message-ID: <433411.c3185017625@nixpkgs.nixlore.dev>
+In-Reply-To: <433411@nixpkgs.nixlore.dev>
+References: <433411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433449/commits/154035e205b242061f2329f832a84f9abe216b39
-X-GitHub-Login: fmoda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433411#issuecomment-3185017625
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebridge-config-ui-x/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
-index 98a41f89a2e9..a789d454011c 100644
---- a/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
-+++ b/pkgs/by-name/ho/homebridge-config-ui-x/package.nix
-@@ -11,23 +11,23 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "homebridge-config-ui-x";
--  version = "5.1.0";
-+  version = "5.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "homebridge";
-     repo = "homebridge-config-ui-x";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-asyNIiNv0bGD6fT4VTSp1W6f3dudkdZsVOc3KKOi4OY=";
-+    hash = "sha256-EF2dluZ23lK4CGhpJtB24iWfzw0OM8hPNJMrOEulHCU=";
-   };
- 
-   # Deps hash for the root package
--  npmDepsHash = "sha256-XkdpR8yDNuP+681JIsKwHnY/Us83JGaAXJNBnGIU2UI=";
-+  npmDepsHash = "sha256-a19A7j2lGjmkuIL4BVFYq1jSe4PLcnKTBkrEtVnYyTg=";
- 
-   # Deps src and hash for ui subdirectory
-   npmDeps_ui = fetchNpmDeps {
-     name = "npm-deps-ui";
-     src = "${finalAttrs.src}/ui";
--    hash = "sha256-vwJcls72nzbbtC4YXasgGWtgIVV4AMuNwIkEJuubP2Q=";
-+    hash = "sha256-zKEsXxNEqCYm6LjKU6gr7QBNBJcdY22bod3CBf/8mHw=";
-   };
- 
-   # Need to also run npm ci in the ui subdirectory
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433411`
+Commit: `300c2f6d29d7262e0bd60abb7f578ccfeac11b5e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- git-machete
+- git-machete.dist
