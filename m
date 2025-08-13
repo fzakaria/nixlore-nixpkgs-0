@@ -1,81 +1,76 @@
 From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.colombe: init at 0.12.0
-Date: Wed, 13 Aug 2025 09:32:52 +0000
-Message-ID: <433329.patch.775d71dda3e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.sendmail: init at 0.12.0
+Date: Wed, 13 Aug 2025 09:32:53 +0000
+Message-ID: <433329.patch.013b209010d5@nixpkgs.nixlore.dev>
 In-Reply-To: <433329@nixpkgs.nixlore.dev>
 References: <433329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433329/commits/775d71dda3e3b13d8c4e5564cd86f1660fa8e58f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433329/commits/013b209010d568e91ca7025d4b0d019d1a1f8143
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92375e4bc96f330075ff5d201fb2f5d70ab57434)
+(cherry picked from commit 8c5b5260ecc17fdfd2c41e816b46ff43af91bf61)
 ---
- .../ocaml-modules/colombe/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/colombe/default.nix
+ .../ocaml-modules/colombe/sendmail.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/colombe/sendmail.nix
 
-diff --git a/pkgs/development/ocaml-modules/colombe/default.nix b/pkgs/development/ocaml-modules/colombe/default.nix
+diff --git a/pkgs/development/ocaml-modules/colombe/sendmail.nix b/pkgs/development/ocaml-modules/colombe/sendmail.nix
 new file mode 100644
-index 000000000000..d0ed2b870e54
+index 000000000000..639102d95f96
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/colombe/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/ocaml-modules/colombe/sendmail.nix
+@@ -0,0 +1,36 @@
 +{
 +  alcotest,
 +  angstrom,
++  base64,
 +  buildDunePackage,
-+  crowbar,
-+  emile,
-+  fetchurl,
-+  fmt,
-+  ipaddr,
++  colombe,
++  hxd,
++  ke,
 +  lib,
++  logs,
++  mrmime,
++  rresult,
++  tls,
 +}:
 +
-+let
-+  pname = "colombe";
-+  version = "0.12.0";
-+in
 +buildDunePackage {
-+  inherit pname version;
-+  minimalOCamlVersion = "4.03";
-+  src = fetchurl {
-+    url = "https://github.com/mirage/colombe/releases/download/v${version}/colombe-${version}.tbz";
-+    hash = "sha256-9g9l0wTzlXtESNeoBxhjMxlX0bRFY19T2+PN1lZ7ojE=";
-+  };
++  pname = "sendmail";
++  inherit (colombe) version src;
 +  propagatedBuildInputs = [
-+    angstrom
-+    emile
-+    fmt
-+    ipaddr
++    base64
++    colombe
++    logs
++    rresult
++    hxd
++    ke
++    tls
 +  ];
 +  doCheck = true;
 +  checkInputs = [
 +    alcotest
-+    crowbar
++    mrmime
 +  ];
-+  meta = {
-+    description = "SMTP protocol according to RFC5321 without extensions";
-+    homepage = "https://github.com/mirage/colombe";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.vog ];
++  meta = colombe.meta // {
++    description = "Library to be able to send an email";
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8b631b7cbc5e..928a9f74b7c8 100644
+index 928a9f74b7c8..8574d7e5816b 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -246,6 +246,8 @@ let
+@@ -1953,6 +1953,8 @@ let
  
-         coin = callPackage ../development/ocaml-modules/coin { };
+         semver = callPackage ../development/ocaml-modules/semver { };
  
-+        colombe = callPackage ../development/ocaml-modules/colombe { };
++        sendmail = callPackage ../development/ocaml-modules/colombe/sendmail.nix { };
 +
-         color = callPackage ../development/ocaml-modules/color { };
+         seq = callPackage ../development/ocaml-modules/seq { };
  
-         colors = callPackage ../development/ocaml-modules/colors { };
+         seqes = callPackage ../development/ocaml-modules/seqes { };
