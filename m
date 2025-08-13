@@ -1,34 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-to-sops: init at 2.0.0
-Date: Wed, 13 Aug 2025 02:32:05 +0000
-Message-ID: <433178.rc2271926084@nixpkgs.nixlore.dev>
-In-Reply-To: <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
-References: <433178@nixpkgs.nixlore.dev> <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.censys: refactor
+Date: Wed, 13 Aug 2025 02:33:58 +0000
+Message-ID: <433233.rc2271927926@nixpkgs.nixlore.dev>
+In-Reply-To: <433233.patch.280ea773edd4@nixpkgs.nixlore.dev>
+References: <433233@nixpkgs.nixlore.dev> <433233.patch.280ea773edd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433178#discussion_r2271926084
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433233#discussion_r2271927926
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-to-sops/package.nix b/pkgs/by-name/gi/github-to-sops/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+> @@ -15,14 +15,15 @@
 > [...]
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace 'license = {text = "MIT"}' 'license = "MIT"' \
-> +      --replace 'classifiers = [
-> +        "License :: OSI Approved :: MIT License"
-> +    ]' ""
-> +  '';
-> +
+>  
+>  buildPythonPackage rec {
+>    pname = "censys";
+>    version = "2.2.18";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.7";
+> +  disabled = pythonOlder "3.8";
 
-```suggestion
-
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
-
-```
-
-Ensure the correct version is installed
+There is a discussion about this in #426616, can you take a look at it?
