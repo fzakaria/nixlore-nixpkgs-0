@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 4.0.5 -> 4.0.7
-Date: Wed, 13 Aug 2025 20:05:41 +0000
-Message-ID: <433066.c3185515833@nixpkgs.nixlore.dev>
-In-Reply-To: <433066@nixpkgs.nixlore.dev>
-References: <433066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.67.0.20250516 -> 4.67.0.20250809
+Date: Wed, 13 Aug 2025 20:05:44 +0000
+Message-ID: <433467.r3117524628@nixpkgs.nixlore.dev>
+In-Reply-To: <433467@nixpkgs.nixlore.dev>
+References: <433467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433066#issuecomment-3185515833
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433467#pullrequestreview-3117524628
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I Forgot to Backport the previous bump:
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/426139
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
