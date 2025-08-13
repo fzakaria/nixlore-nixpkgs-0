@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harbor-cli: 0.0.8 -> 0.0.9
-Date: Wed, 13 Aug 2025 09:21:21 +0000
-Message-ID: <433112.c3182924956@nixpkgs.nixlore.dev>
-In-Reply-To: <433112@nixpkgs.nixlore.dev>
-References: <433112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch: 1.7.1 -> 1.7.2
+Date: Wed, 13 Aug 2025 09:21:41 +0000
+Message-ID: <433106.c3182926032@nixpkgs.nixlore.dev>
+In-Reply-To: <433106@nixpkgs.nixlore.dev>
+References: <433106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433112#issuecomment-3182924956
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433106#issuecomment-3182926032
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+huh.
