@@ -1,13 +1,13 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Heroic: fix helper programs
-Date: Wed, 13 Aug 2025 21:45:11 +0000
-Message-ID: <432183.rc2274717167@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 21:46:56 +0000
+Message-ID: <432183.rc2274722047@nixpkgs.nixlore.dev>
 In-Reply-To: <432183.rc2273166703@nixpkgs.nixlore.dev>
 References: <432183@nixpkgs.nixlore.dev> <432183.rc2273166703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2274717167
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2274722047
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ninja
 > +    pkgsCross.mingwW64.buildPackages.gcc
 
-That I was not sure about, and was hoping to get a reviewer who could say for sure one way or the other.  If not, then we need to figure out how we *should* be packaging these.
+You might be able to find an answer if you ask in the Nix Cross matrix channel
