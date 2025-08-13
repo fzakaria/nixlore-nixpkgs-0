@@ -1,55 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.azure-mgmt-msi: 7.0.0 -> 7.1.0
-Date: Wed, 13 Aug 2025 09:28:23 +0000
-Message-ID: <433325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.azure-mgmt-msi: 7.0.0 -> 7.1.0
+Date: Wed, 13 Aug 2025 09:28:24 +0000
+Message-ID: <433325.patch.fa91a2cac8c8@nixpkgs.nixlore.dev>
+In-Reply-To: <433325@nixpkgs.nixlore.dev>
+References: <433325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433325/commits/fa91a2cac8c84e128115d9d4372119e708dba65b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-msi_7.1.0/sdk/resources/azure-mgmt-msi/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/azure-mgmt-msi/default.nix  | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433325
-base-commit: 01d430030ff30a5e11fda20a5431047a5bb18474
+diff --git a/pkgs/development/python-modules/azure-mgmt-msi/default.nix b/pkgs/development/python-modules/azure-mgmt-msi/default.nix
+index 5c2fb8aeb572..56ee1d7820ff 100644
+--- a/pkgs/development/python-modules/azure-mgmt-msi/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-msi/default.nix
+@@ -6,23 +6,23 @@
+   msrest,
+   azure-common,
+   azure-mgmt-core,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-msi";
+-  version = "7.0.0";
+-
+-  disabled = pythonOlder "3.6";
+-
+-  format = "setuptools";
++  version = "7.1.0";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-ctRsmmJ4PsTqthm+nRt4/+u9qhZNQG/TA/FjA/NyVrI=";
++    pname = "azure_mgmt_msi";
++    inherit version;
++    hash = "sha256-GgGgifH2bLDUsohmA9W6QV82Dv8L5vaFc37N1Zx4Ils=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     msrest
+     azure-common
+     azure-mgmt-core
