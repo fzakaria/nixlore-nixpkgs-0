@@ -1,45 +1,45 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.CryptSysRandom: init at 0.007
-Date: Wed, 13 Aug 2025 13:05:28 +0000
-Message-ID: <433389.patch.c78e5ada0eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.CatalystAuthenticationCredentialHTTP: apply patch for CVE-2025-40920
+Date: Wed, 13 Aug 2025 13:05:29 +0000
+Message-ID: <433389.patch.ad8f238ec412@nixpkgs.nixlore.dev>
 In-Reply-To: <433389@nixpkgs.nixlore.dev>
 References: <433389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433389/commits/c78e5ada0eba746a0cd470a6151b6de420a4ac9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433389/commits/ad8f238ec41203d8e3d3737c2f9e4885a9a7296e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/perl-catalyst/Catalyst-Authentication-Credential-HTTP/pull/1
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/perl-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c198c0a327d6..d4f2e060924d 100644
+index d4f2e060924d..ebab49fabf7c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7476,6 +7476,22 @@ with self;
+@@ -3307,6 +3307,13 @@ with self;
+       url = "mirror://cpan/authors/id/E/ET/ETHER/Catalyst-Authentication-Credential-HTTP-1.018.tar.gz";
+       hash = "sha256-b6GBbe5kSw216gzBXF5xHcLO0gg2JavOcJZSHx1lpSk=";
      };
-   };
- 
-+  CryptSysRandom = buildPerlPackage {
-+    pname = "Crypt-SysRandom";
-+    version = "0.007";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-SysRandom-0.007.tar.gz";
-+      hash = "sha256-pdSemPyjxSZsea6YmoXsoik0sFiAPuSz5usI78pO70Y=";
-+    };
-+    meta = {
-+      description = "Perl interface to system randomness";
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-+    };
-+  };
-+
-   CryptTwofish = buildPerlPackage {
-     pname = "Crypt-Twofish";
-     version = "2.18";
++    patches = [
++      (fetchpatch {
++        name = "CVE-2025-40920.patch";
++        url = "https://github.com/perl-catalyst/Catalyst-Authentication-Credential-HTTP/commit/ad2c03aad95406db4ce35dfb670664ebde004c18.patch";
++        hash = "sha256-WI6JwvY6i3KkQO9HbbSvHPX8mgM8I2cF0UTjF1D14T4=";
++      })
++    ];
+     buildInputs = [
+       ModuleBuildTiny
+       TestException
+@@ -3316,6 +3323,7 @@ with self;
+     propagatedBuildInputs = [
+       CatalystPluginAuthentication
+       ClassAccessor
++      CryptSysRandom
+       DataUUID
+       StringEscape
+     ];
