@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wezterm: 0-unstable-2025-07-10 -> 0-unstable-2025-07-30
-Date: Wed, 13 Aug 2025 12:37:14 +0000
-Message-ID: <433379.patch.1f3ae37aeeec@nixpkgs.nixlore.dev>
-In-Reply-To: <433379@nixpkgs.nixlore.dev>
-References: <433379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go,buildGoModule: 1.24 -> 1.25; go_1_23,buildGo123Module: remove
+Date: Wed, 13 Aug 2025 12:38:07 +0000
+Message-ID: <433348.rc2273329533@nixpkgs.nixlore.dev>
+In-Reply-To: <433348.rc2273056786@nixpkgs.nixlore.dev>
+References: <433348@nixpkgs.nixlore.dev> <433348.rc2273056786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433379/commits/1f3ae37aeeec21ba10d93ef85adc865346a1abc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433348#discussion_r2273329533
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wezterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9644,8 +9644,8 @@ with pkgs;
+> [...]
+>    # the unversioned attributes should always point to the same go version
+> -  go = go_1_24;
+> -  buildGoModule = buildGo124Module;
+> +  go = go_1_25;
+> +  buildGoModule = buildGo125Module;
+>  
+>    go_latest = go_1_24;
+>    buildGoLatestModule = buildGo124Module;
 
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index aaf098d19d35..493757e0ef3b 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -28,14 +28,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wezterm";
--  version = "0-unstable-2025-07-10";
-+  version = "0-unstable-2025-07-30";
- 
-   src = fetchFromGitHub {
-     owner = "wez";
-     repo = "wezterm";
--    rev = "85c587f9f3d8be49dfa252da116fc9ca290df113";
-+    rev = "6a493f88fab06a792308e0c704790390fd3c6232";
-     fetchSubmodules = true;
--    hash = "sha256-hyyKC5BXeIbgP+bXxtvIz1LZUDoUJ6+em/PrX/TEg4k=";
-+    hash = "sha256-ilDUBkXKo3N83ew3I+Ic48SBjraCs3OyjVXlTItX0mU=";
-   };
- 
-   postPatch = ''
+Thanks, rebased.
