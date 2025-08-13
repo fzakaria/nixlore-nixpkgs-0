@@ -1,21 +1,18 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slock: 1.5 -> 1.6
-Date: Wed, 13 Aug 2025 20:06:31 +0000
-Message-ID: <432713.c3185519636@nixpkgs.nixlore.dev>
-In-Reply-To: <432713@nixpkgs.nixlore.dev>
-References: <432713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05]: nixos/slurm: remove mysql/InnoDB tuning settings, unbreak test
+Date: Wed, 13 Aug 2025 20:06:48 +0000
+Message-ID: <432790.c3185520708@nixpkgs.nixlore.dev>
+In-Reply-To: <432790@nixpkgs.nixlore.dev>
+References: <432790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432713#issuecomment-3185519636
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432790#issuecomment-3185520708
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @SigmaSquadron,
+That didn't work out the first time, ofborg had internal problems. Let's try again.
 
-The conflict comes from #432977 where I migrated the package to `by-name` folder.
-
-I don't think I have permission to update this branch. Should we close this PR and wait for the bot to open a new one? Or is there any way to trigger a rebase/update for the bot?
-
-Thanks!
+@ofborg build slurm
+@ofborg test slurm
