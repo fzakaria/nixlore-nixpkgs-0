@@ -1,54 +1,55 @@
 From: "gignsky" <gignsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.themery-nvim: init at 2025-01-01
-Date: Wed, 13 Aug 2025 14:22:52 +0000
-Message-ID: <433412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.themery-nvim: init at 2025-01-01
+Date: Wed, 13 Aug 2025 14:22:53 +0000
+Message-ID: <433412.patch.20d6c8181319@nixpkgs.nixlore.dev>
+In-Reply-To: <433412@nixpkgs.nixlore.dev>
+References: <433412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433412/commits/20d6c8181319fd74345f728536329def98593e5f
 X-GitHub-Login: gignsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Adding themery.nvim vimPlugin, [source](https://github.com/zaldih/themery.nvim/)
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433412
-base-commit: 5233294b08d1a621f28a309431aa9e9848b75495
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index f2187dc4616b..01d4f3ec8adf 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15025,6 +15025,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  themery-nvim = buildVimPlugin {
++    pname = "themery.nvim";
++    version = "2025-01-01";
++    src = fetchFromGitHub {
++      owner = "zaldih";
++      repo = "themery.nvim";
++      rev = "bfa58f4b279d21cb515b28023e1b68ec908584b2";
++      sha256 = "0wrd3965wss9qzz4qfy5ryfj71napm5ckx98lwxrxszah6pmz3fl";
++    };
++    meta.homepage = "https://github.com/zaldih/themery.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   thesaurus_query-vim = buildVimPlugin {
+     pname = "thesaurus_query.vim";
+     version = "2022-12-11";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index eba42c9df0f0..ca7c4ead54e4 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1153,6 +1153,7 @@ https://github.com/let-def/texpresso.vim/,HEAD,
+ https://github.com/johmsalas/text-case.nvim/,HEAD,
+ https://github.com/jsongerber/thanks.nvim/,HEAD,
+ https://github.com/vhsconnect/themed-tabs.nvim/,HEAD,
++https://github.com/zaldih/themery.nvim/,HEAD,
+ https://github.com/ron89/thesaurus_query.vim/,,
+ https://github.com/itchyny/thumbnail.vim/,,
+ https://github.com/nvzone/timerly/,HEAD,
