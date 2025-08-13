@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.angular.ng-template: 20.1.1 -> 20.2.1
-Date: Wed, 13 Aug 2025 16:36:58 +0000
-Message-ID: <433372.merged.1755103018@nixpkgs.nixlore.dev>
-In-Reply-To: <433372@nixpkgs.nixlore.dev>
-References: <433372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 14.11.2 -> 14.12.0
+Date: Wed, 13 Aug 2025 16:37:10 +0000
+Message-ID: <433272.c3184634939@nixpkgs.nixlore.dev>
+In-Reply-To: <433272@nixpkgs.nixlore.dev>
+References: <433272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433372
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433272#issuecomment-3184634939
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 934b921e5bab9aa297ae83715e573aa9587f723b.
+@NixOS/nixpkgs-merge-bot merge
