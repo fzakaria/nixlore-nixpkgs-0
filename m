@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-docutils: 0.21.0.20250728 -> 0.21.0.20250809
-Date: Wed, 13 Aug 2025 03:49:18 +0000
-Message-ID: <433270.patch.cf04c2bcda08@nixpkgs.nixlore.dev>
-In-Reply-To: <433270@nixpkgs.nixlore.dev>
-References: <433270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
+Date: Wed, 13 Aug 2025 03:53:44 +0000
+Message-ID: <433247.rc2272003369@nixpkgs.nixlore.dev>
+In-Reply-To: <433247.patch.7525696a1193@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev> <433247.patch.7525696a1193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433270/commits/cf04c2bcda080e3384a2f5137cf6acb529ebc105
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2272003369
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/trianglesolver/default.nix b/pkgs/development/python-modules/trianglesolver/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  build-system = [ setuptools ];
+> +
+> +  checkPhase = ''
+> +    python -c 'import trianglesolver; trianglesolver.run_lots_of_tests()'
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Finds all the sides and angles of a triangle, if you know some of the sides and/or angles.";
 
-diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
-index 8f1d8edd525b..052de2aac69a 100644
---- a/pkgs/development/python-modules/types-docutils/default.nix
-+++ b/pkgs/development/python-modules/types-docutils/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-docutils";
--  version = "0.21.0.20250728";
-+  version = "0.21.0.20250809";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_docutils";
-     inherit version;
--    hash = "sha256-+/5ESWyYxxQ3zZrCDXHfLqRIeAhPYElgr3zzaW1WK6s=";
-+    hash = "sha256-zCRTyH3HKbWq5JlZdJbk9ptEql/MsnBR7Yu1WwvV4xs=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+    description = "Finds all the sides and angles of a triangle, if you know some of the sides and/or angles";
+```
