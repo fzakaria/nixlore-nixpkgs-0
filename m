@@ -1,15 +1,27 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_matrix-continuwuity_0.5.0-rc.6_=E2=86=92_0.?= =?utf-8?q?5.0-rc.7?=
-Date: Wed, 13 Aug 2025 11:22:36 +0000
-Message-ID: <433356.c3183399805@nixpkgs.nixlore.dev>
-In-Reply-To: <433356@nixpkgs.nixlore.dev>
-References: <433356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go,buildGoModule: 1.24 -> 1.25; go_1_23,buildGo123Module: remove
+Date: Wed, 13 Aug 2025 11:23:05 +0000
+Message-ID: <433348.rc2273056786@nixpkgs.nixlore.dev>
+In-Reply-To: <433348.patch.f4d727e4ff1b@nixpkgs.nixlore.dev>
+References: <433348@nixpkgs.nixlore.dev> <433348.patch.f4d727e4ff1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433356#issuecomment-3183399805
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433348#discussion_r2273056786
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also noticed that it's currently using the wrong rocksdb, which has caused issues for me (I've had to switch to [continuwuity's fork](https://forgejo.ellis.link/continuwuation/continuwuity/src/branch/main/flake.nix#L19-L22) to fix a hang on startup).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9644,8 +9644,8 @@ with pkgs;
+> [...]
+>    # the unversioned attributes should always point to the same go version
+> -  go = go_1_24;
+> -  buildGoModule = buildGo124Module;
+> +  go = go_1_25;
+> +  buildGoModule = buildGo125Module;
+>  
+>    go_latest = go_1_24;
+>    buildGoLatestModule = buildGo124Module;
+
+According to https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/go.section.md#versioned-toolchains-and-builders-ssec-go-toolchain-versions, should we not update latest, too? 😅
