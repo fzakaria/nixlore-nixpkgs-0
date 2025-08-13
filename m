@@ -1,33 +1,42 @@
-From: =?utf-8?q?Lo=C3=AFs_Postula?= <lois@postu.la>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: update fslabs team
+Subject: [PATCH 1/1] cinny: 4.8.1 -> 4.9.0
 Date: Wed, 13 Aug 2025 06:45:39 +0000
-Message-ID: <433289.patch.9cbf6a09eefd@nixpkgs.nixlore.dev>
-In-Reply-To: <433289@nixpkgs.nixlore.dev>
-References: <433289@nixpkgs.nixlore.dev>
+Message-ID: <433290.patch.633ac6307435@nixpkgs.nixlore.dev>
+In-Reply-To: <433290@nixpkgs.nixlore.dev>
+References: <433290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433289/commits/9cbf6a09eefd1e7683201a27b6f34d3ad8870441
-X-GitHub-Login: loispostula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433290/commits/633ac63074354629c8c012c86085a25cb483bfa2
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 06436b41b626..0a710c3dd49f 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -451,8 +451,9 @@ with lib.maintainers;
-   fslabs = {
-     # Verify additions to this team with at least one already existing member of the team.
-     members = [
--      greaka
-       lpostula
-+      mockersf
-+      NthTensor
-     ];
-     scope = "Group registration for packages maintained by Foresight Spatial Labs.";
-     shortName = "Foresight Spatial Labs employees";
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index 2fd7b23861af..99b9a061cd15 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -13,16 +13,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "cinny-unwrapped";
+-  version = "4.8.1";
++  version = "4.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     tag = "v${version}";
+-    hash = "sha256-1F49KHAfCtvcqMeRYI8r6Ke7oz+EQqOfkgdgn5E1DU4=";
++    hash = "sha256-tvBaONJwfkCK77aHmWJ/UAAZHq2WIc7geNT2tEFKuZ0=";
+   };
+ 
+-  npmDepsHash = "sha256-Tx+08NrbFolI7agC6AtNvkOgCJWJa4fsY0CFC02h4r0=";
++  npmDepsHash = "sha256-9faffTlXEI1lMrVrkSyso/tfjs/4W+TVzmiv+bZAv18=";
+ 
+   nativeBuildInputs = [
+     python3
