@@ -1,29 +1,15 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] xen: 4.19.3-unstable-2025-07-09 -> 4.19.3
-Date: Wed, 13 Aug 2025 08:13:12 +0000
-Message-ID: <431344.c3182684850@nixpkgs.nixlore.dev>
-In-Reply-To: <431344@nixpkgs.nixlore.dev>
-References: <431344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vista-fonts: Strip bitmaps out of Calibri and Cambria fonts
+Date: Wed, 13 Aug 2025 09:21:49 +0000
+Message-ID: <431335.c3182926495@nixpkgs.nixlore.dev>
+In-Reply-To: <431335@nixpkgs.nixlore.dev>
+References: <431335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431344#issuecomment-3182684850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431335#issuecomment-3182926495
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, that sold me on the commit message idea, haha. So, here are the possible situations:
-- PRs with one commit:
-  - commit cherry-picked from `master`, no special commit message:
-    - CI runs, checks commits, sets the `4.workflow: backport` label.
-  - unique commit, no special commit message:
-    - CI runs, fails, warns that the commit could not be found.
-  - unique commit, special commit message.
-    - CI runs, and sends a non-blocking message about the unique commits.
-- PR with two commits:
-  - two commits cherry-picked from `master`, no special commit message:
-    - CI runs, checks commits, sets the `4.workflow: backport` label. 
-  - one cherry-picked, one unique, special commit message:
-    - CI runs, check commits, sets the `4.workflow: backport` label, and sends a non-blocking message about the unique commits.
-  - two unique commits, special commit message:
-    - CI runs, and sends a non-blocking message about the unique commits.
+Regardless of the rules, the fact that the bitmaps are low-quality means that it's best to remove them by default, and let users generate their own (high-quality) bitmaps if they need them.
