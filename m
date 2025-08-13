@@ -1,27 +1,19 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] high-tide: add pipewire build input
-Date: Wed, 13 Aug 2025 13:48:40 +0000
-Message-ID: <433340.c3184016522@nixpkgs.nixlore.dev>
-In-Reply-To: <433340@nixpkgs.nixlore.dev>
-References: <433340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vors: 3.1.0 -> 5.0.0
+Date: Wed, 13 Aug 2025 13:50:18 +0000
+Message-ID: <433161.rc2273543515@nixpkgs.nixlore.dev>
+In-Reply-To: <433161.rc2272707406@nixpkgs.nixlore.dev>
+References: <433161@nixpkgs.nixlore.dev> <433161.rc2272707406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433340#issuecomment-3184016522
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433161#discussion_r2273543515
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
+> @@ -36,21 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
+>      makeWrapper
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433340`
-Commit: `3b1eea3a6af6e500e781042a68df8f9a0418113c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- high-tide
+If I remove makeWrapper then `wrapProgram` is not found
