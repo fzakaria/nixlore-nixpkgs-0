@@ -1,35 +1,47 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] rmfakecloud: 0.0.24 -> 0.0.25
-Date: Wed, 13 Aug 2025 13:11:18 +0000
-Message-ID: <433368.r3115961896@nixpkgs.nixlore.dev>
-In-Reply-To: <433368@nixpkgs.nixlore.dev>
-References: <433368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.102.3 -> 1.102.4
+Date: Wed, 13 Aug 2025 13:12:36 +0000
+Message-ID: <433352.c3183873535@nixpkgs.nixlore.dev>
+In-Reply-To: <433352@nixpkgs.nixlore.dev>
+References: <433352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433368#pullrequestreview-3115961896
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433352#issuecomment-3183873535
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks like ofborg is down, so that'd explain why passthru didn't work...
-
-Ran nixosTests.rmfakecloud manually (passed) + nixpkgs-review for good measure.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 433368`
-Commit: `4e534b5a24e5f6044487fd5b408976e62cdbee02`
+Command: `nixpkgs-review pr 433352`
 
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/16938173206
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-433352-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://cache.ysun.co/public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  public:Y9EARSt+KLUY1JrY4X8XWmzs6uD+Zh2hRqN9eCUg55U=
+  ' \
+  /nix/store/m07gyhnvh4n2vn4xz9qxsyslhapbf55m-raycast-1.102.4
+```
 ---
-### `x86_64-linux`
+### `x86_64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- rmfakecloud
+- raycast
 
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- raycast
