@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] inframap: 0.7.0 -> 0.8.0
-Date: Wed, 13 Aug 2025 10:01:55 +0000
-Message-ID: <433338.patch.2868267937de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] inframap: add changelog to meta
+Date: Wed, 13 Aug 2025 10:01:56 +0000
+Message-ID: <433338.patch.96eb5b2ae654@nixpkgs.nixlore.dev>
 In-Reply-To: <433338@nixpkgs.nixlore.dev>
 References: <433338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433338/commits/2868267937de3e59a53c4670fc3b818a10800f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433338/commits/96eb5b2ae6549ec0938f992c7bcdd805f43591c1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/inframap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/in/inframap/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/in/inframap/package.nix b/pkgs/by-name/in/inframap/package.nix
-index d8af2a520da9..56a9bdac425d 100644
+index 56a9bdac425d..c1ef9fb76f4b 100644
 --- a/pkgs/by-name/in/inframap/package.nix
 +++ b/pkgs/by-name/in/inframap/package.nix
-@@ -5,13 +5,13 @@
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   lib,
  }:
++
  buildGoModule rec {
    pname = "inframap";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
+   version = "0.8.0";
+@@ -10,14 +11,14 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "cycloidio";
      repo = "inframap";
-     rev = "v${version}";
--    hash = "sha256-jV9mMJNSsRWdbvHr7OvF1cF2KVqxUEjlM9AaVMxNqBI=";
-+    hash = "sha256-IdXP/gw81rQsaHz+uwEB9ThtHlbPYLXcYTYdwJynpVU=";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-IdXP/gw81rQsaHz+uwEB9ThtHlbPYLXcYTYdwJynpVU=";
    };
  
    ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/cycloidio/inframap/cmd.Version=${version}"
++    "-X=github.com/cycloidio/inframap/cmd.Version=${version}"
+   ];
+ 
+   vendorHash = "sha256-cEKrxuuksMEEVJEZ9/ZU2/MMxWZKlO05DkNX4n3ug/0=";
+@@ -25,6 +26,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Read your tfstate or HCL to generate a graph specific for each provider, showing only the resources that are most important/relevant";
+     homepage = "https://github.com/cycloidio/inframap";
++    changelog = "https://github.com/cycloidio/inframap/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ urandom ];
+   };
