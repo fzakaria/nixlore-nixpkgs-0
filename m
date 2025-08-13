@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
-Date: Wed, 13 Aug 2025 02:13:05 +0000
-Message-ID: <433199.rc2271908512@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 02:14:00 +0000
+Message-ID: <433199.rc2271909429@nixpkgs.nixlore.dev>
 In-Reply-To: <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
 References: <433199@nixpkgs.nixlore.dev> <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2271908512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2271909429
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
 > @@ -0,0 +1,51 @@
-> [...]
+> +{
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  lib,
+> +  nix-update-script,
+> +}:
 > +buildGoModule rec {
-> +  pname = "helm-schema";
-> +  version = "2.2.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "losisin";
-> +    repo = "helm-values-schema-json";
-> +    rev = "v${version}";
 
-```suggestion
-    tag = "v${version}";
-```
+Use `finalAttrs`
