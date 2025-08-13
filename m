@@ -1,28 +1,17 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutter335: init at 3.35.0-0.3.pre
-Date: Wed, 13 Aug 2025 05:00:22 +0000
-Message-ID: <432951.c3182183046@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 05:00:26 +0000
+Message-ID: <432951.r3113933587@nixpkgs.nixlore.dev>
 In-Reply-To: <432951@nixpkgs.nixlore.dev>
 References: <432951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432951#issuecomment-3182183046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432951#pullrequestreview-3113933587
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432951`
-Commit: `16479566674882c88e9af32af0889931fc2254ab`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- flutter335 (flutterPackages-bin.beta, flutterPackages-bin.v3_35, flutterPackages.beta, flutterPackages.v3_35)
-- flutterPackages-source.beta (flutterPackages-source.v3_35)
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
