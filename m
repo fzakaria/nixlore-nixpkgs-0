@@ -1,29 +1,20 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-to-sops: init at 2.0.0
-Date: Wed, 13 Aug 2025 02:16:13 +0000
-Message-ID: <433178.rc2271911638@nixpkgs.nixlore.dev>
-In-Reply-To: <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
-References: <433178@nixpkgs.nixlore.dev> <433178.patch.12312b94c439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
+Date: Wed, 13 Aug 2025 02:16:45 +0000
+Message-ID: <433252.c3181961157@nixpkgs.nixlore.dev>
+In-Reply-To: <433252@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433178#discussion_r2271911638
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#issuecomment-3181961157
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-to-sops/package.nix b/pkgs/by-name/gi/github-to-sops/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "github-to-sops";
-> +  version = "2.0.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tarasglek";
-> +    repo = "github-to-sops";
-> +    rev = "v${version}";
+Thanks, I will take some time to build occtWithVtk and review this PR.
+I am a bit confused about the final recipe for OCCT used in build123d.
 
-```suggestion
-    tag = "v${version}";
-```
+When setting withVtk = true and enableException = true, occtWithVtk differs from the one defined in
+https://github.com/NixOS/nixpkgs/blob/ff42ecd0607f402e0bc0e2e91d5958c3917661db/pkgs/development/python-modules/cadquery-ocp/default.nix#L50-L63
+in that it uses a different VTK build with pythonSupport enabled.
