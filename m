@@ -1,43 +1,21 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faiss: 1.11.0 -> 1.12.0
-Date: Wed, 13 Aug 2025 18:58:43 +0000
-Message-ID: <433453.patch.615a66121729@nixpkgs.nixlore.dev>
-In-Reply-To: <433453@nixpkgs.nixlore.dev>
-References: <433453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.templateflow: 24.2.2 -> 25.0.1
+Date: Wed, 13 Aug 2025 19:00:19 +0000
+Message-ID: <433446.r3117307216@nixpkgs.nixlore.dev>
+In-Reply-To: <433446@nixpkgs.nixlore.dev>
+References: <433446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433453/commits/615a66121729566e5ea68eda42db84993b3b7722
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433446#pullrequestreview-3117307216
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebookresearch/faiss/compare/v1.11.0...v1.12.0
+Approved.
 
-Changelog: https://github.com/facebookresearch/faiss/blob/v1.12.0/CHANGELOG.md
----
- pkgs/by-name/fa/faiss/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LGTM - Darwin build has not finished yet but that's unlikely to detect any breakage since the tests don't run for this package due to network access reasons.
 
-diff --git a/pkgs/by-name/fa/faiss/package.nix b/pkgs/by-name/fa/faiss/package.nix
-index d8bbc97f50af..3941e85d9a03 100644
---- a/pkgs/by-name/fa/faiss/package.nix
-+++ b/pkgs/by-name/fa/faiss/package.nix
-@@ -25,7 +25,7 @@
- 
- let
-   pname = "faiss";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   inherit (cudaPackages) flags backendStdenv;
- 
-@@ -50,7 +50,7 @@ stdenv.mkDerivation {
-     owner = "facebookresearch";
-     repo = "faiss";
-     tag = "v${version}";
--    hash = "sha256-N8UkL+KS9Da6RtaHI9pY5gAzFtTSMJ9R5h4RSX9b1Ro=";
-+    hash = "sha256-VYryu70qu3JA0euPSD2xp2oJcACr7gXvssyZs1VBnSU=";
-   };
- 
-   nativeBuildInputs = [
+Also feel free to update pythonOlder "3.7" -> "3.9" or remove.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
