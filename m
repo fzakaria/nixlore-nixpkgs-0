@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: 20.1.1 -> 20.2.1
-Date: Wed, 13 Aug 2025 08:10:15 +0000
-Message-ID: <433000.c3182675879@nixpkgs.nixlore.dev>
-In-Reply-To: <433000@nixpkgs.nixlore.dev>
-References: <433000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05]: nixos/slurm: remove mysql/InnoDB tuning settings, unbreak test
+Date: Wed, 13 Aug 2025 08:24:04 +0000
+Message-ID: <432790.c3182720920@nixpkgs.nixlore.dev>
+In-Reply-To: <432790@nixpkgs.nixlore.dev>
+References: <432790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433000#issuecomment-3182675879
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432790#issuecomment-3182720920
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@ofborg build slurm
+@ofborg test slurm
