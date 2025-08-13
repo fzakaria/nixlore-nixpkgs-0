@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "respiranto" <respiranto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] rustfmt: fix on x86_64-darwin
-Date: Tue, 12 Aug 2025 21:56:48 +0000
-Message-ID: <427702.closed.1755035808@nixpkgs.nixlore.dev>
-In-Reply-To: <427702@nixpkgs.nixlore.dev>
-References: <427702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
+Date: Wed, 13 Aug 2025 12:50:38 +0000
+Message-ID: <427615.c3183790156@nixpkgs.nixlore.dev>
+In-Reply-To: <427615@nixpkgs.nixlore.dev>
+References: <427615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427702
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#issuecomment-3183790156
+X-GitHub-Login: respiranto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have added licensing information on the sedfiles and such in the AUR package.
