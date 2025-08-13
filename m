@@ -1,108 +1,55 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/check: use regular checkout
-Date: Wed, 13 Aug 2025 11:53:55 +0000
-Message-ID: <433370.patch.0dff5ad6c5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <433370@nixpkgs.nixlore.dev>
-References: <433370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.aws: 5.99.1 -> 6.8.0
+Date: Wed, 13 Aug 2025 11:54:36 +0000
+Message-ID: <433371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433370/commits/0dff5ad6c5eeeb0e767513edbf4c7d3afd9154cf
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433371
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The filtered checkout we used before was a nice idea, but only worked
-for small numbers of commits in a PR. It would fetch the whole history
-initially, but only fetch objects on demand. This turns out to be much
-too slow in a PR with 18 commits, regularly hitting the 10 minute
-timeout, even when running it locally.
+## Things done
 
-The new approach uses regular checkouts again. In contrast to the old
-style, before we switched to the filtered checkout, this only fetches
-exactly the commits we need - and all of them at once. This is
-significantly faster than both other approaches, and scales much better.
-A bigger number of commits doesn't have much of an effect, if any at
-all.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .github/workflows/check.yml |  6 +++---
- ci/github-script/commits.js | 31 +++++++++++++++++++++++++++++--
- 2 files changed, 32 insertions(+), 5 deletions(-)
 
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index 368a10eee78c..ece7a287eaae 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -38,13 +38,13 @@ jobs:
-     permissions:
-       pull-requests: write
-     runs-on: ubuntu-24.04-arm
--    timeout-minutes: 10
-+    timeout-minutes: 3
-     steps:
-       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
--          fetch-depth: 0
--          filter: tree:0
-           path: trusted
-+          sparse-checkout: |
-+            ci/github-script
- 
-       - name: Install dependencies
-         run: npm install bottleneck
-diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
-index e5553c59ce7f..f22034ea788d 100644
---- a/ci/github-script/commits.js
-+++ b/ci/github-script/commits.js
-@@ -22,7 +22,7 @@ module.exports = async function ({ github, context, core, dry }) {
-         '?pr=' +
-         pull_number
- 
--    async function handle({ sha, commit }) {
-+    async function extract({ sha, commit }) {
-       // Using the last line with "cherry" + hash, because a chained backport
-       // can result in multiple of those lines. Only the last one counts.
-       const match = Array.from(
-@@ -68,6 +68,14 @@ module.exports = async function ({ github, context, core, dry }) {
-           message: `${original_sha} given in ${sha} not found in any pickable branch.`,
-         }
- 
-+      return {
-+        sha,
-+        commit,
-+        original_sha,
-+      }
-+    }
-+
-+    function diff({ sha, commit, original_sha }) {
-       const diff = execFileSync('git', [
-         '-C',
-         __dirname,
-@@ -121,7 +129,26 @@ module.exports = async function ({ github, context, core, dry }) {
-       pull_number,
-     })
- 
--    const results = await Promise.all(commits.map(handle))
-+    const extracted = await Promise.all(commits.map(extract))
-+
-+    const fetch = extracted
-+      .filter(({ severity }) => !severity)
-+      .map(({ sha, original_sha }) => [ sha, original_sha ])
-+      .flat()
-+
-+    if (fetch.length > 0) {
-+      // Fetching all commits we need for diff at once is much faster than any other method.
-+      execFileSync('git', [
-+        '-C',
-+        __dirname,
-+        'fetch',
-+        '--depth=2',
-+        'origin',
-+        ...fetch,
-+      ])
-+    }
-+
-+    const results = extracted.map(result => result.severity ? result : diff(result))
- 
-     // Log all results without truncation, with better highlighting and all whitespace changes to the job log.
-     results.forEach(({ sha, commit, severity, message, colored_diff }) => {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+cc @katexochen @tomberek @yovko
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433371
+base-commit: 2e37ab61069f944cd7e6374f76241fe244267d62
