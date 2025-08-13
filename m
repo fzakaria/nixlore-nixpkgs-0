@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antora-ui-default: deprecate phases
-Date: Wed, 13 Aug 2025 19:52:30 +0000
-Message-ID: <433193.merged.1755114750@nixpkgs.nixlore.dev>
-In-Reply-To: <433193@nixpkgs.nixlore.dev>
-References: <433193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urn-timer: 0-unstable-2025-07-21 -> 0-unstable-2025-08-07
+Date: Wed, 13 Aug 2025 19:52:34 +0000
+Message-ID: <433078.r3117486355@nixpkgs.nixlore.dev>
+In-Reply-To: <433078@nixpkgs.nixlore.dev>
+References: <433078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433193
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433078#pullrequestreview-3117486355
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cca4db8071e5ad6e790827a686bcca9872f886f4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
