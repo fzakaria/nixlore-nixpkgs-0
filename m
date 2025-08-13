@@ -1,8 +1,8 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nyxt: init nixos test
-Date: Wed, 13 Aug 2025 19:03:31 +0000
-Message-ID: <427912.closed.1755111811@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 19:03:34 +0000
+Message-ID: <427912.reopened.1755111814@nixpkgs.nixlore.dev>
 In-Reply-To: <427912@nixpkgs.nixlore.dev>
 References: <427912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
