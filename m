@@ -1,35 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubstaff: 1.7.3-6c31e21a -> 1.7.4-d4458b13
-Date: Wed, 13 Aug 2025 04:53:00 +0000
-Message-ID: <433276.patch.9662fc850b23@nixpkgs.nixlore.dev>
-In-Reply-To: <433276@nixpkgs.nixlore.dev>
-References: <433276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcap-cli: 0.0.46 -> 0.0.54
+Date: Wed, 13 Aug 2025 04:53:38 +0000
+Message-ID: <433277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433276/commits/9662fc850b23601ddd1e6970417524291cbf45b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433277
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hu/hubstaff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updating MCAP CLI to v0.0.54. Some bugfixes in the more recent releases.
 
-diff --git a/pkgs/by-name/hu/hubstaff/package.nix b/pkgs/by-name/hu/hubstaff/package.nix
-index faa2527c7e1c..6fa289874cbf 100644
---- a/pkgs/by-name/hu/hubstaff/package.nix
-+++ b/pkgs/by-name/hu/hubstaff/package.nix
-@@ -29,9 +29,9 @@
- }:
- 
- let
--  url = "https://app.hubstaff.com/download/9979-standard-linux-1-7-3-release/sh";
--  version = "1.7.3-6c31e21a";
--  sha256 = "sha256:1gvdw4inz3vcbx5b0swi64b9i7sglvd6lx2jk40wf4r57rhsdkiw";
-+  url = "https://app.hubstaff.com/download/10276-standard-linux-1-7-4-release/sh";
-+  version = "1.7.4-d4458b13";
-+  sha256 = "sha256:16ml8ykhrlis2fa3a01cqy5xs6l423ljfsal7gxdnqza7vphayhw";
- 
-   rpath = lib.makeLibraryPath [
-     libX11
+Most recent changelog: https://github.com/foxglove/mcap/releases/tag/releases%2Fmcap-cli%2Fv0.0.54
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433277
+base-commit: ad68b53d2cf84c07886d487462446b607dfdac93
