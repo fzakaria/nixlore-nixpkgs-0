@@ -1,36 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager-openvpn: 1.12.0 -> 1.12.2
-Date: Wed, 13 Aug 2025 11:26:53 +0000
-Message-ID: <433358.patch.a72c704caa4d@nixpkgs.nixlore.dev>
-In-Reply-To: <433358@nixpkgs.nixlore.dev>
-References: <433358@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_matrix-conduit_0.10.7_=E2=86=92_0.10.8?=
+Date: Wed, 13 Aug 2025 11:27:07 +0000
+Message-ID: <433359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433358/commits/a72c704caa4d5f3a7efca286f3ff790edb007999
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433359
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/networkmanager-openvpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ne/networkmanager-openvpn/package.nix b/pkgs/by-name/ne/networkmanager-openvpn/package.nix
-index 56e02c52ea7b..0271e693bde8 100644
---- a/pkgs/by-name/ne/networkmanager-openvpn/package.nix
-+++ b/pkgs/by-name/ne/networkmanager-openvpn/package.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "NetworkManager-openvpn";
--  version = "1.12.0";
-+  version = "1.12.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager-openvpn/${lib.versions.majorMinor finalAttrs.version}/NetworkManager-openvpn-${finalAttrs.version}.tar.xz";
--    sha256 = "kD/UwK69KqescMnYwr7Y35ImVdItdkUUQDVmrom36IY=";
-+    sha256 = "qhtfmt341kvIxFk2HPDV4+uZ8Utg6oKjUAYxkor2Km8=";
-   };
- 
-   patches = [
+- Unstable (25.11)
+
+### Package name
+
+matrix-conduit
+
+### Upstream version
+
+0.10.8
+
+### Nixpkgs version
+
+0.10.7
+
+### Changelog
+
+https://gitlab.com/famedly/conduit/-/releases/v0.10.8
+
+### Additional context
+
+room version 12 is added in the new version with a CVE fix. Some rooms cannot work on old conduit.
+
+### Notify maintainers
+@pstn @SchweGELBin 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433359
