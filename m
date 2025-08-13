@@ -1,15 +1,15 @@
-From: "elektrischermoench" <elektrischermoench@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PANIC: Cannot find AVD system path. Please define ANDROID_SDK_ROOT
-Date: Wed, 13 Aug 2025 06:36:21 +0000
-Message-ID: <428766.c3182369139@nixpkgs.nixlore.dev>
-In-Reply-To: <428766@nixpkgs.nixlore.dev>
-References: <428766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.4.4 -> 3.5.0
+Date: Wed, 13 Aug 2025 08:21:52 +0000
+Message-ID: <428667.merged.1755073312@nixpkgs.nixlore.dev>
+In-Reply-To: <428667@nixpkgs.nixlore.dev>
+References: <428667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428766#issuecomment-3182369139
-X-GitHub-Login: elektrischermoench
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428667
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same issue. Is there some workaround available already?
+Merged into master as d9544c6f0640f79a8439bb3fe5b2185ab252d43b.
