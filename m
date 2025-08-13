@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keras: 3.11.1 -> 3.11.2
-Date: Wed, 13 Aug 2025 22:10:24 +0000
-Message-ID: <433480.c3185995148@nixpkgs.nixlore.dev>
-In-Reply-To: <433480@nixpkgs.nixlore.dev>
-References: <433480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu: 5.3 -> 5.4
+Date: Wed, 13 Aug 2025 22:11:34 +0000
+Message-ID: <433504.c3185997793@nixpkgs.nixlore.dev>
+In-Reply-To: <433504@nixpkgs.nixlore.dev>
+References: <433504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433480#issuecomment-3185995148
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433504#issuecomment-3185997793
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,85 +16,51 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433480`
-Commit: `345f7406c60999c2bbbc8e01c78919f938759629`
+Command: `nixpkgs-review pr 433504`
+Commit: `c4d077646b4a147fa239a2a099730019e09ce79d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 74 packages built:
+  :white_check_mark: 40 packages built:
 
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.viser
-- python312Packages.viser.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
+- connman_dmenu
+- dmensamenu
+- dmensamenu.dist
+- dmenu
+- dmenu-bluetooth
+- emojipick
+- git-credential-manager
+- j4-dmenu-desktop
+- keepmenu
+- keepmenu.dist
+- krunner-pass
+- pass
+- pass-wayland
+- passExtensions.pass-audit
+- passExtensions.pass-audit.dist
+- passExtensions.pass-audit.man
+- passExtensions.pass-import
+- passExtensions.pass-import.dist
+- passff-host
+- python312Packages.bundlewrap-pass
+- python312Packages.bundlewrap-pass.dist
+- python312Packages.dmenu-python
+- python312Packages.dmenu-python.dist
+- python312Packages.keyring-pass
+- python312Packages.keyring-pass.dist
+- python313Packages.bundlewrap-pass
+- python313Packages.bundlewrap-pass.dist
+- python313Packages.dmenu-python
+- python313Packages.dmenu-python.dist
+- python313Packages.keyring-pass
+- python313Packages.keyring-pass.dist
+- qtpass
+- rofi-pass
+- rofi-pass-wayland
+- tessen
+- tmuxPlugins.pass
+- uwsm
+- uwsm.man
+- wofi-pass
+- ytfzf
