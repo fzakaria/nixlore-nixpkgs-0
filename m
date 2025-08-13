@@ -1,21 +1,15 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
-Date: Wed, 13 Aug 2025 06:48:58 +0000
-Message-ID: <432872.c3182398209@nixpkgs.nixlore.dev>
-In-Reply-To: <432872@nixpkgs.nixlore.dev>
-References: <432872@nixpkgs.nixlore.dev>
+Subject: Re: radicale: Should be packaged as Python library, rather than application, to allow adding plugins
+Date: Wed, 13 Aug 2025 06:57:46 +0000
+Message-ID: <433040.c3182421393@nixpkgs.nixlore.dev>
+In-Reply-To: <433040@nixpkgs.nixlore.dev>
+References: <433040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#issuecomment-3182398209
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433040#issuecomment-3182421393
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bdim404 I tried to cleanup a bit the pr for you. Unfortunately, pymp4 tests are still failing. After some investigation, this is caused by construct dependency, being not compatible with the one expected. There is https://github.com/beardypig/pymp4/pull/24, but it seems that more work it needed to make it work with python 3.13
-
-@Stzx  @yzhou216 You can find here.
-
-and 
-
-> a patch that makes pymp4 works properly with the latest version of constructs would be great
+I just looked at `pkgs/by-name/po/poetry/package.nix` and from what I can tell it *does* package poetry as a Python *package* and then uses `toPythonApplication` with some override feature exposed as `passthrough.withPlugins`?
