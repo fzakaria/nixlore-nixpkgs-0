@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifile: 0.9.11.2 -> 0.9.12.0
-Date: Wed, 13 Aug 2025 14:55:32 +0000
-Message-ID: <433044.c3184271559@nixpkgs.nixlore.dev>
-In-Reply-To: <433044@nixpkgs.nixlore.dev>
-References: <433044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gost: 3.2.0 -> 3.2.3
+Date: Wed, 13 Aug 2025 14:56:42 +0000
+Message-ID: <432847.r3116420919@nixpkgs.nixlore.dev>
+In-Reply-To: <432847@nixpkgs.nixlore.dev>
+References: <432847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433044#issuecomment-3184271559
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432847#pullrequestreview-3116420919
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>
