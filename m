@@ -1,21 +1,33 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "treewide: drop usage of nixfmt-rfc-style alias"
-Date: Wed, 13 Aug 2025 17:59:12 +0000
-Message-ID: <433437.c3184912146@nixpkgs.nixlore.dev>
-In-Reply-To: <433437@nixpkgs.nixlore.dev>
-References: <433437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.azure-mgmt-advisor: refactor
+Date: Wed, 13 Aug 2025 18:05:42 +0000
+Message-ID: <433438.c3184964640@nixpkgs.nixlore.dev>
+In-Reply-To: <433438@nixpkgs.nixlore.dev>
+References: <433438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433437#issuecomment-3184912146
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433438#issuecomment-3184964640
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are probably a few individual cases of documentation that could refer to "nixfmt" the project instead of nixfmt hhe package.
+## `nixpkgs-review` result
 
-I skimmed the diff and didn't see any situations in docs where we're clearing disambiguating between the project and the executable name. So I left these entirely reverted. But please feel free to leave comments on individual lines where you think they should change.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> but there are also cases of update scripts - and IIRC, these have been changed already.
+Command: `nixpkgs-review pr 433438`
+Commit: `5f672f1a999940cda728dfdfaa33c182c57b5c82`
 
-I've added a commit that drops usage of nixfmt-rfc-style alias in update scripts.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python312Packages.azure-mgmt-advisor
+- python312Packages.azure-mgmt-advisor.dist
+- python313Packages.azure-mgmt-advisor
+- python313Packages.azure-mgmt-advisor.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
