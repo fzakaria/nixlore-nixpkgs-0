@@ -1,27 +1,27 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "gignsky" <gignsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vors: 3.1.0 -> 5.0.0
-Date: Wed, 13 Aug 2025 14:33:48 +0000
-Message-ID: <433161.rc2273667536@nixpkgs.nixlore.dev>
-In-Reply-To: <433161.rc2272708929@nixpkgs.nixlore.dev>
-References: <433161@nixpkgs.nixlore.dev> <433161.rc2272708929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.themery-nvim: init at 2025-01-01
+Date: Wed, 13 Aug 2025 14:35:50 +0000
+Message-ID: <433412.c3184197219@nixpkgs.nixlore.dev>
+In-Reply-To: <433412@nixpkgs.nixlore.dev>
+References: <433412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433161#discussion_r2273667536
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433412#issuecomment-3184197219
+X-GitHub-Login: gignsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
-> @@ -36,21 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    runHook postBuild
->    '';
->  
-> +  tags = [ "nolibopusfile" ];
-> +
->    installPhase = ''
->      runHook preInstall
->      mkdir -p "$out"/bin
+## `nixpkgs-review` result
 
-I tried without, but it complains that the bin dir doesn't exist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433412 --package vimPlugins.themery-nvim`
+Commit: `20d6c8181319fd74345f728536329def98593e5f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.themery-nvim
