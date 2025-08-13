@@ -1,25 +1,58 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go,buildGoModule: 1.24 -> 1.25; go_1_23,buildGo123Module: remove
-Date: Wed, 13 Aug 2025 13:29:13 +0000
-Message-ID: <433348.c3183933222@nixpkgs.nixlore.dev>
-In-Reply-To: <433348@nixpkgs.nixlore.dev>
-References: <433348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kcc: add wayland support
+Date: Wed, 13 Aug 2025 13:29:20 +0000
+Message-ID: <433395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433348#issuecomment-3183933222
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433395
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * I worry etcd will be (continuously) one release delayed than the expectation here.
 
-I don't think we should block on that. Go's toolchain support policy and release schedule is pretty clear. If the upstream etcd maintainers can't manage to keep up with it but rely on Go internals, it can't be helped. Maybe we can add a `etcd-bin` package if we can't get it build downstream with a supported Go toolchain.
+closure size goes from 4.8G to 4.9 which I find ok (2%) to support the present/future of linux
 
-Edit:
+(if you wanna see a rumbling man https://github.com/NixOS/nixpkgs/issues/433392 )
 
-According to their own maintenance policy, etcd should use a supported Go version at any time: 
+## Things done
 
-> Stable etcd release branches will be maintained to stay on the latest patch release of a supported Go version. Upgrading minor versions will be completed before the minor version in use currently is no longer supported. Refer to the [Go release policy](https://go.dev/doc/devel/release).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-from https://github.com/etcd-io/etcd/blob/main/Documentation/contributor-guide/dependency_management.md#golang-versions
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433395
+base-commit: 430d6408789d4b368431fee69ab2cd1122a5e524
