@@ -1,47 +1,39 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bmaptool: 3.8.0 -> 3.9.0
-Date: Wed, 13 Aug 2025 14:07:05 +0000
-Message-ID: <433408.patch.9316ea2eeb81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bmaptool: no with lib; in meta
+Date: Wed, 13 Aug 2025 14:07:06 +0000
+Message-ID: <433408.patch.c1d71b2d02b0@nixpkgs.nixlore.dev>
 In-Reply-To: <433408@nixpkgs.nixlore.dev>
 References: <433408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433408/commits/9316ea2eeb81143dc730d5fa5c487697f1fce8c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433408/commits/c1d71b2d02b07748c57cc5ed53edf12758d2bd88
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yoctoproject/bmaptool/compare/v3.8.0...v3.9.0
 ---
- pkgs/by-name/bm/bmaptool/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/bm/bmaptool/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/bm/bmaptool/package.nix b/pkgs/by-name/bm/bmaptool/package.nix
-index dbdb003173d7..ed13ebe1550f 100644
+index ed13ebe1550f..4677a64c4d0a 100644
 --- a/pkgs/by-name/bm/bmaptool/package.nix
 +++ b/pkgs/by-name/bm/bmaptool/package.nix
-@@ -6,16 +6,20 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bmaptool";
--  version = "3.8.0";
--  format = "setuptools";
-+  version = "3.9.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yoctoproject";
-     repo = "bmaptool";
-     rev = "v${version}";
--    hash = "sha256-YPY3sNuZ/TASNBPH94iqG6AuBRq5KjioKiuxAcu94+I=";
-+    hash = "sha256-9KSBv420HJvK5fUg7paFJqA2MCw36BfaeAG4NME/co8=";
-   };
- 
-+  build-system = [
-+    python3Packages.hatchling
-+  ];
-+
-   propagatedBuildInputs = with python3Packages; [ six ];
- 
+@@ -25,12 +25,12 @@ python3Packages.buildPythonApplication rec {
    # tests fail only on hydra.
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "BMAP Tools";
+     homepage = "https://github.com/yoctoproject/bmaptool";
+-    license = licenses.gpl2Only;
+-    maintainers = [ maintainers.dezgeg ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ dezgeg ];
++    platforms = lib.platforms.linux;
+     mainProgram = "bmaptool";
+   };
+ }
