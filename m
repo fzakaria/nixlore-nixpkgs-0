@@ -1,17 +1,29 @@
-From: "jim3692" <jim3692@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: 25.6.1 -> 25.8
-Date: Wed, 13 Aug 2025 12:40:54 +0000
-Message-ID: <432804.c3183758658@nixpkgs.nixlore.dev>
-In-Reply-To: <432804@nixpkgs.nixlore.dev>
-References: <432804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butterfly: 2.3.2 -> 2.3.3
+Date: Wed, 13 Aug 2025 13:04:16 +0000
+Message-ID: <432668.c3183839127@nixpkgs.nixlore.dev>
+In-Reply-To: <432668@nixpkgs.nixlore.dev>
+References: <432668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432804#issuecomment-3183758658
-X-GitHub-Login: jim3692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432668#issuecomment-3183839127
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that the package works with my Quest 2. I run it like this, so I am not sure about the service part.
+## `nixpkgs-review` result
 
-`nix run --no-write-lock-file github:PassiveLemon/nixpkgs/wivrn-2580#wivrn`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432668`
+Commit: `e0437c2e5d51dacd6f4229705d6465a05ba78d92`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- butterfly
+- butterfly.debug
+- butterfly.pubcache
