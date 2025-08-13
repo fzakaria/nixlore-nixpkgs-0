@@ -1,19 +1,17 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra, ghidra-bin: 11.3.2 -> 11.4.2
-Date: Wed, 13 Aug 2025 14:04:41 +0000
-Message-ID: <427883.r3116206877@nixpkgs.nixlore.dev>
-In-Reply-To: <427883@nixpkgs.nixlore.dev>
-References: <427883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
+Date: Wed, 13 Aug 2025 17:08:56 +0000
+Message-ID: <427944.c3184759166@nixpkgs.nixlore.dev>
+In-Reply-To: <427944@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427883#pullrequestreview-3116206877
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#issuecomment-3184759166
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Topic adjacent question; can we get a Matrix chat in the NixOS space similar to the Cuda chat, so there is a place to ask simple questions like my overlay one? Increasing ROCm visibility and communication like this would be a boon.
 
-As far as pkgs.ghidra goes (I don't use ghidra-bin, can't test it), LGTM.
-
-Reviewed-by: roblabla <roblabla@users.noreply.github.com>
+There is now a [ROCm room](https://matrix.to/#/#ROCm:nixos.org) in the NixOS Matrix Space!
