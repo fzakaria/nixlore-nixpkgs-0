@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.eaf-browser: init at 0-unstable-2025-06-14
-Date: Wed, 13 Aug 2025 09:26:01 +0000
-Message-ID: <432986.r3114802453@nixpkgs.nixlore.dev>
-In-Reply-To: <432986@nixpkgs.nixlore.dev>
-References: <432986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.baidu-aip: init at 4.16.1
+Date: Wed, 13 Aug 2025 09:28:10 +0000
+Message-ID: <432691.merged.1755077290@nixpkgs.nixlore.dev>
+In-Reply-To: <432691@nixpkgs.nixlore.dev>
+References: <432691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432986#pullrequestreview-3114802453
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432691
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as feb3c1205fc4a15e5a2bf51f3ce41d294590e5a5.
