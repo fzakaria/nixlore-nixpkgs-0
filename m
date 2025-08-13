@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plus-jakarta-sans: init at 2.7.1
-Date: Wed, 13 Aug 2025 03:24:52 +0000
-Message-ID: <432478.merged.1755055492@nixpkgs.nixlore.dev>
-In-Reply-To: <432478@nixpkgs.nixlore.dev>
-References: <432478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-audio-idle-inhibit: 0.1.2 -> 0.2.0
+Date: Wed, 13 Aug 2025 03:41:13 +0000
+Message-ID: <432287.merged.1755056473@nixpkgs.nixlore.dev>
+In-Reply-To: <432287@nixpkgs.nixlore.dev>
+References: <432287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432287
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26352a263a5423e1f5907e629c75afd30a5b17b4.
+Merged into master as 68a0724ecce0d896517b73868aa7f53bc3288aea.
