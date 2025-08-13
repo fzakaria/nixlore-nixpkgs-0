@@ -1,19 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jf-uu" <jf-uu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 3cpio: remove useFetchCargoVendor
-Date: Wed, 13 Aug 2025 11:20:32 +0000
-Message-ID: <433355.r3115369918@nixpkgs.nixlore.dev>
-In-Reply-To: <433355@nixpkgs.nixlore.dev>
-References: <433355@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_matrix-continuwuity_0.5.0-rc.6_=E2=86=92_0.5.0-?= =?utf-8?q?rc.7?=
+Date: Wed, 13 Aug 2025 11:21:13 +0000
+Message-ID: <433356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433355#pullrequestreview-3115369918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433356
+X-GitHub-Login: jf-uu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-this should fix eval on master
+- Unstable (25.11)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+### Package name
+
+matrix-continuwuity
+
+### Upstream version
+
+0.5.0-rc.7
+
+### Nixpkgs version
+
+0.5.0-rc.6
+
+### Changelog
+
+https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v0.5.0-rc.7
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@nyabinary @snaakey
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433356
