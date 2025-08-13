@@ -1,27 +1,49 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-desktop: 4.8.1 -> 4.9.0
-Date: Wed, 13 Aug 2025 14:50:47 +0000
-Message-ID: <433402.c3184255154@nixpkgs.nixlore.dev>
-In-Reply-To: <433402@nixpkgs.nixlore.dev>
-References: <433402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cloudflare-ddns: init at 2.0
+Date: Wed, 13 Aug 2025 14:53:44 +0000
+Message-ID: <433367.c3184265471@nixpkgs.nixlore.dev>
+In-Reply-To: <433367@nixpkgs.nixlore.dev>
+References: <433367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433402#issuecomment-3184255154
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433367#issuecomment-3184265471
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 433402`
-Commit: `d1eff3796634f67d40e7b3f7b6f5145048739e10`
+Command: `nixpkgs-review pr 433367`
+
+Logs: https://github.com/bdim404/nixpkgs-review-gha/actions/runs/16940680830
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- cinny-desktop
+- cloudflare-ddns
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-ddns
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-ddns
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-ddns
