@@ -1,19 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: respect separateDebugInfo setting
-Date: Wed, 13 Aug 2025 01:15:37 +0000
-Message-ID: <433122.r3113674945@nixpkgs.nixlore.dev>
-In-Reply-To: <433122@nixpkgs.nixlore.dev>
-References: <433122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
+Date: Wed, 13 Aug 2025 01:21:37 +0000
+Message-ID: <433247.c3181888926@nixpkgs.nixlore.dev>
+In-Reply-To: <433247@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433122#pullrequestreview-3113674945
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#issuecomment-3181888926
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm surprised this is not already the case. Diff LGTM!
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Fixing the cyclic dependency of occt and vtk is a good point.
+Please spilit the first two commits in a individiual pull request.
