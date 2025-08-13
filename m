@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] workflows/check: use regular checkout
-Date: Wed, 13 Aug 2025 19:19:56 +0000
-Message-ID: <433458.merged.1755112796@nixpkgs.nixlore.dev>
-In-Reply-To: <433458@nixpkgs.nixlore.dev>
-References: <433458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bearer: 1.50.0 -> 1.50.1
+Date: Wed, 13 Aug 2025 19:20:13 +0000
+Message-ID: <433450.r3117360684@nixpkgs.nixlore.dev>
+In-Reply-To: <433450@nixpkgs.nixlore.dev>
+References: <433450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433458
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433450#pullrequestreview-3117360684
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6c426480617e171b756b11d7ad733f17898ccdce.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
