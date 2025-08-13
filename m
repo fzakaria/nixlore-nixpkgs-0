@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audiofile: add many CVE patches
-Date: Wed, 13 Aug 2025 22:21:34 +0000
-Message-ID: <433160.closed.1755123694@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 22:21:35 +0000
+Message-ID: <433160.reopened.1755123695@nixpkgs.nixlore.dev>
 In-Reply-To: <433160@nixpkgs.nixlore.dev>
 References: <433160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
