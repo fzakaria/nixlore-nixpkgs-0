@@ -1,27 +1,22 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Wed, 13 Aug 2025 06:53:01 +0000
-Message-ID: <432526.rc2272252593@nixpkgs.nixlore.dev>
-In-Reply-To: <432526.rc2271595330@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev> <432526.rc2271595330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: jailbreak and patch tests
+Date: Wed, 13 Aug 2025 07:35:15 +0000
+Message-ID: <432513.rc2272350094@nixpkgs.nixlore.dev>
+In-Reply-To: <432513.rc2265276528@nixpkgs.nixlore.dev>
+References: <432513@nixpkgs.nixlore.dev> <432513.rc2265276528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r2272252593
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432513#discussion_r2272350094
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +    fi
-> +  '';
-> +
-> +  meta = {
-> +    description = "Math classes and functions for robot applications";
-> +    homepage = "https://gazebosim.org/home";
-> +    license = lib.licenses.asl20;
-> +    platforms = lib.platforms.unix ++ lib.platforms.windows;
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -83,6 +83,15 @@ in
+>    ormolu = doDistribute self.ormolu_0_7_7_0;
+>    stylish-haskell = doDistribute self.stylish-haskell_0_15_0_1;
+>  
+> +  # 2025-08-10: Tests fail, but fix is not released yet https://github.com/clash-lang/ghc-typelits-natnormalise/issues/89
 
-done
+nixpkgs fetchpatch has arguments to ignore certain files from the patch. Makes total sense that CI config is not part of the hackage tarball.
