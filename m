@@ -1,55 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inframap: add changelog to meta
-Date: Wed, 13 Aug 2025 10:01:56 +0000
-Message-ID: <433338.patch.96eb5b2ae654@nixpkgs.nixlore.dev>
-In-Reply-To: <433338@nixpkgs.nixlore.dev>
-References: <433338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] opensnitch: 1.7.1 -> 1.7.2
+Date: Wed, 13 Aug 2025 10:02:03 +0000
+Message-ID: <433331.c3183101011@nixpkgs.nixlore.dev>
+In-Reply-To: <433331@nixpkgs.nixlore.dev>
+References: <433331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433338/commits/96eb5b2ae6549ec0938f992c7bcdd805f43591c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433331#issuecomment-3183101011
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inframap/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/inframap/package.nix b/pkgs/by-name/in/inframap/package.nix
-index 56a9bdac425d..c1ef9fb76f4b 100644
---- a/pkgs/by-name/in/inframap/package.nix
-+++ b/pkgs/by-name/in/inframap/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   lib,
- }:
-+
- buildGoModule rec {
-   pname = "inframap";
-   version = "0.8.0";
-@@ -10,14 +11,14 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "cycloidio";
-     repo = "inframap";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-IdXP/gw81rQsaHz+uwEB9ThtHlbPYLXcYTYdwJynpVU=";
-   };
- 
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/cycloidio/inframap/cmd.Version=${version}"
-+    "-X=github.com/cycloidio/inframap/cmd.Version=${version}"
-   ];
- 
-   vendorHash = "sha256-cEKrxuuksMEEVJEZ9/ZU2/MMxWZKlO05DkNX4n3ug/0=";
-@@ -25,6 +26,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Read your tfstate or HCL to generate a graph specific for each provider, showing only the resources that are most important/relevant";
-     homepage = "https://github.com/cycloidio/inframap";
-+    changelog = "https://github.com/cycloidio/inframap/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ urandom ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433331`
+Commit: `13100b889d72db4187b7ca538807560c3c31939e`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- linuxPackages_latest-libre.opensnitch-ebpf (linuxKernel.packages.linux_latest_libre.opensnitch-ebpf)
+- linuxPackages-libre.opensnitch-ebpf (linuxKernel.packages.linux_libre.opensnitch-ebpf)
+
+  :white_check_mark: 19 packages built:
+
+- linuxKernel.packages.linux_5_10.opensnitch-ebpf
+- linuxPackages_5_10_hardened.opensnitch-ebpf (linuxKernel.packages.linux_5_10_hardened.opensnitch-ebpf)
+- linuxKernel.packages.linux_5_15.opensnitch-ebpf
+- linuxPackages_5_15_hardened.opensnitch-ebpf (linuxKernel.packages.linux_5_15_hardened.opensnitch-ebpf)
+- linuxKernel.packages.linux_6_1.opensnitch-ebpf
+- linuxPackages.opensnitch-ebpf (linuxKernel.packages.linux_6_12.opensnitch-ebpf)
+- linuxPackages_hardened.opensnitch-ebpf (linuxPackages_6_12_hardened.opensnitch-ebpf)
+- linuxKernel.packages.linux_6_15.opensnitch-ebpf
+- linuxPackages_latest.opensnitch-ebpf (linuxKernel.packages.linux_6_16.opensnitch-ebpf)
+- linuxPackages_6_1_hardened.opensnitch-ebpf (linuxKernel.packages.linux_6_1_hardened.opensnitch-ebpf)
+- linuxKernel.packages.linux_6_6.opensnitch-ebpf
+- linuxPackages_6_6_hardened.opensnitch-ebpf (linuxKernel.packages.linux_6_6_hardened.opensnitch-ebpf)
+- linuxPackages_lqx.opensnitch-ebpf (linuxKernel.packages.linux_lqx.opensnitch-ebpf)
+- linuxPackages_xanmod.opensnitch-ebpf (linuxKernel.packages.linux_xanmod.opensnitch-ebpf)
+- linuxPackages_xanmod_latest.opensnitch-ebpf (linuxKernel.packages.linux_xanmod_latest.opensnitch-ebpf, linuxPackages_xanmod_stable.opensnitch-ebpf)
+- linuxPackages_zen.opensnitch-ebpf (linuxKernel.packages.linux_zen.opensnitch-ebpf)
+- opensnitch
+- opensnitch-ui
+- opensnitch-ui.dist
