@@ -1,69 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.nikola: 8.3.1 -> 8.3.3
-Date: Wed, 13 Aug 2025 21:25:55 +0000
-Message-ID: <433494.patch.8afe817a61aa@nixpkgs.nixlore.dev>
-In-Reply-To: <433494@nixpkgs.nixlore.dev>
-References: <433494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lanraragi: 0.9.21 -> 0.9.41
+Date: Wed, 13 Aug 2025 21:29:11 +0000
+Message-ID: <433491.c3185891552@nixpkgs.nixlore.dev>
+In-Reply-To: <433491@nixpkgs.nixlore.dev>
+References: <433491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433494/commits/8afe817a61aadf1b90d70e6f75ff321a35d49ae1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433491#issuecomment-3185891552
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getnikola/nikola/blob/v8.3.3/CHANGES.txt
----
- pkgs/development/python-modules/nikola/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> Thanks for this, I'll test it out soon
+> 
+> I'll check if #337669 is still an issue, but I'm assuming it still is.
 
-diff --git a/pkgs/development/python-modules/nikola/default.nix b/pkgs/development/python-modules/nikola/default.nix
-index e4a490760249..296b34cb159e 100644
---- a/pkgs/development/python-modules/nikola/default.nix
-+++ b/pkgs/development/python-modules/nikola/default.nix
-@@ -44,20 +44,19 @@
- 
- buildPythonPackage rec {
-   pname = "nikola";
--  version = "8.3.1";
-+  version = "8.3.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
--    pname = "Nikola";
--    inherit version;
--    hash = "sha256-IfJB2Rl3c1MyEiuyNpT3udfpM480VvFD8zosJFDHr7k=";
-+    inherit pname version;
-+    hash = "sha256-Y219b/wqsk9MJknoaV+LtWBOMJFT6ktgt4b6yuA6scc=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     babel
-     blinker
-@@ -102,6 +101,7 @@ buildPythonPackage rec {
-   disabledTests = [
-     # AssertionError
-     "test_compiling_markdown"
-+    "test_write_content_does_not_detroy_text"
-     # Date formatting slightly differs from expectation
-     "test_format_date_long"
-     "test_format_date_timezone"
-@@ -113,10 +113,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Static website and blog generator";
--    mainProgram = "nikola";
-     homepage = "https://getnikola.com/";
-     changelog = "https://github.com/getnikola/nikola/blob/v${version}/CHANGES.txt";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jluttine ];
-+    mainProgram = "nikola";
-   };
- }
+Just want to present my trial and error for reference.
+
+I had that issue when manually changing the content folder from the default to elsewhere.
+Doing a symlink to desired location also had the same issue.
+
+A bindmount of the default to the desired location did work.
