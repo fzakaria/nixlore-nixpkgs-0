@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clorinde: 1.0.1 -> 1.1.0
-Date: Wed, 13 Aug 2025 14:43:47 +0000
-Message-ID: <433334.merged.1755096227@nixpkgs.nixlore.dev>
-In-Reply-To: <433334@nixpkgs.nixlore.dev>
-References: <433334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check: use regular checkout
+Date: Wed, 13 Aug 2025 14:45:06 +0000
+Message-ID: <433370.r3116375835@nixpkgs.nixlore.dev>
+In-Reply-To: <433370@nixpkgs.nixlore.dev>
+References: <433370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433334
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433370#pullrequestreview-3116375835
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 197b76d2b1d7b1ff33aa97f9bf05e2447d14f737.
+Approved.
+
+LGTM, thanks for figuring it out!
+
+Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
