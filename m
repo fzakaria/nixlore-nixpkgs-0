@@ -1,60 +1,31 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "applejag" <applejag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_matrix-conduit_0.10.7_=E2=86=92_0.10.8?=
-Date: Wed, 13 Aug 2025 11:27:07 +0000
-Message-ID: <433359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
+Date: Wed, 13 Aug 2025 11:27:49 +0000
+Message-ID: <433199.rc2273071255@nixpkgs.nixlore.dev>
+In-Reply-To: <433199.rc2272921250@nixpkgs.nixlore.dev>
+References: <433199@nixpkgs.nixlore.dev> <433199.rc2272921250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433359
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2273071255
+X-GitHub-Login: applejag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    patchShebangs $out/${finalAttrs.pname}/plugin.complete
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    platforms = lib.platforms.all;
+> +    mainProgram = "schema";
 
-- Unstable (25.11)
+It is more conventional to use `/bin`, but the path must match what's written in the `plugin.yaml`: https://github.com/losisin/helm-values-schema-json/blob/340f6cf3c7b3e7e5206d1d8183cc40c8ec0cf918/plugin.yaml#L6-L13
 
-### Package name
+Most plugins specify `bin` dir in their command, such as helm-diff here: https://github.com/databus23/helm-diff/blob/af5a97ed82f0d88e4014de44ac5fc9412ef6a354/plugin.yaml#L8
 
-matrix-conduit
-
-### Upstream version
-
-0.10.8
-
-### Nixpkgs version
-
-0.10.7
-
-### Changelog
-
-https://gitlab.com/famedly/conduit/-/releases/v0.10.8
-
-### Additional context
-
-room version 12 is added in the new version with a CVE fix. Some rooms cannot work on old conduit.
-
-### Notify maintainers
-@pstn @SchweGELBin 
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/433359
+But losisin/helm-values-schema-json does not specify that
