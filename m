@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openxr-loader: 1.1.49 -> 1.1.50
-Date: Wed, 13 Aug 2025 01:58:59 +0000
-Message-ID: <433254.patch.bea0e02fc851@nixpkgs.nixlore.dev>
-In-Reply-To: <433254@nixpkgs.nixlore.dev>
-References: <433254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] rustdesk-flutter: 1.3.9 -> 1.4.1
+Date: Wed, 13 Aug 2025 02:04:57 +0000
+Message-ID: <433255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433254/commits/bea0e02fc85107f3e9d8dc6f2613d8470dc28697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433255
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 643032ea4fdfc92b01d20826e04abecfb4592adb)
----
- pkgs/by-name/op/openxr-loader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manual backport of #406034 #431192 to `release-25.05`.
 
-diff --git a/pkgs/by-name/op/openxr-loader/package.nix b/pkgs/by-name/op/openxr-loader/package.nix
-index 4605a1ba0e1a..08131917a964 100644
---- a/pkgs/by-name/op/openxr-loader/package.nix
-+++ b/pkgs/by-name/op/openxr-loader/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openxr-loader";
--  version = "1.1.49";
-+  version = "1.1.50";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenXR-SDK-Source";
-     tag = "release-${version}";
--    hash = "sha256-fQmS8oJZ7Oy/miKCtOQGSvZFDIEMFOcUyz2D6P8hNZY=";
-+    hash = "sha256-/5zw9tj7F0cxhzyIRf8njoYB9moJFYLEjDeqe0OBr34=";
-   };
- 
-   nativeBuildInputs = [
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433255
+base-commit: 5f062e9ee7c23840f499046b55b7512d9c202a70
