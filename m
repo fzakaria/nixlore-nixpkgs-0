@@ -1,56 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.azure-storage-blob: 12.25.1 -> 12.26.0, python313Packages.azure-storage-file-datalake: 12.17.0 -> 12.21.0
-Date: Wed, 13 Aug 2025 11:00:58 +0000
-Message-ID: <433349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.azure-storage-blob: 12.25.1 -> 12.26.0
+Date: Wed, 13 Aug 2025 11:00:59 +0000
+Message-ID: <433349.patch.b8fd1bd9798e@nixpkgs.nixlore.dev>
+In-Reply-To: <433349@nixpkgs.nixlore.dev>
+References: <433349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433349/commits/b8fd1bd9798e8e70d509e9b22de06e5d1246695f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-storage-blob_12.26.0/sdk/storage/azure-storage-blob/CHANGELOG.md
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-storage-file-datalake_12.21.0/sdk/storage/azure-storage-file-datalake/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/azure-storage-blob/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433349
-base-commit: d74de548348c46cf25cb1fcc4b74f38103a4590d
+diff --git a/pkgs/development/python-modules/azure-storage-blob/default.nix b/pkgs/development/python-modules/azure-storage-blob/default.nix
+index abe4710cf0c9..491f35a9c797 100644
+--- a/pkgs/development/python-modules/azure-storage-blob/default.nix
++++ b/pkgs/development/python-modules/azure-storage-blob/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-storage-blob";
+-  version = "12.25.1";
++  version = "12.26.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "azure_storage_blob";
+     inherit version;
+-    hash = "sha256-TylN3JvEeQmsZriTS9JrUNIAAnixCtgswQl2T9xuDjs=";
++    hash = "sha256-XdfXgkIk994Av+sDJ1NgHJgmVRcwYeJC8Tvm4m141x8=";
+   };
+ 
+   build-system = [ setuptools ];
