@@ -1,27 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "noisesfromspace" <noisesfromspace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: 1.6.9 -> 1.6.10
-Date: Wed, 13 Aug 2025 15:48:58 +0000
-Message-ID: <432694.rc2273881938@nixpkgs.nixlore.dev>
-In-Reply-To: <432694.rc2268109551@nixpkgs.nixlore.dev>
-References: <432694@nixpkgs.nixlore.dev> <432694.rc2268109551@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: plex
+Date: Wed, 13 Aug 2025 16:03:00 +0000
+Message-ID: <433054.c3184515018@nixpkgs.nixlore.dev>
+In-Reply-To: <433054@nixpkgs.nixlore.dev>
+References: <433054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432694#discussion_r2273881938
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433054#issuecomment-3184515018
+X-GitHub-Login: noisesfromspace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
-> @@ -31,61 +40,73 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    passthru.updateScript = ./update.sh;
->  
->    meta = {
->      description = "Another Mihomo GUI";
->      homepage = "https://github.com/xishang0128/sparkle";
-> +    license = lib.licenses.gpl3Plus;
->      mainProgram = "sparkle";
-> +    maintainers = with lib.maintainers; [ ];
+I see I'm not the only one. If you want to update to the newer version using overlays this works for me: 
 
-I’m asking because others have already said they can’t continue the review. No worries at all if you’d prefer not to — sorry for bothering you.
+```
+    customplex = prev.plex.override {
+      plexRaw = prev.plexRaw.overrideAttrs (old: rec {
+        pname = "plexmediaserver";
+        version = "1.42.1.10060-4e8b05daf";
+        src = prev.fetchurl {
+          url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
+          sha256 = "sha256:1x4ph6m519y0xj2x153b4svqqsnrvhq9n2cxjl50b9h8dny2v0is";
+        };
+        passthru = old.passthru // {
+          inherit version;
+        };
+      });
+    };
+```
+And then setting `services.plex.package = pkgs.customplex`. Can also be done inline if you replace prev with pkgs.
