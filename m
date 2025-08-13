@@ -1,66 +1,60 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] scs: 3.2.7 -> 3.2.8
-Date: Wed, 13 Aug 2025 19:28:10 +0000
-Message-ID: <433462.patch.c0081b124718@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.scs: 3.2.7.post0 -> 3.2.8
+Date: Wed, 13 Aug 2025 19:28:11 +0000
+Message-ID: <433462.patch.3ddf2d43eb62@nixpkgs.nixlore.dev>
 In-Reply-To: <433462@nixpkgs.nixlore.dev>
 References: <433462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433462/commits/c0081b1247183f6c91ffda0e1058bc667c2864fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433462/commits/3ddf2d43eb626c83c10960622523e7f88f26ca43
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cvxgrp/scs/compare/3.2.7...3.2.8
+Diff: https://github.com/bodono/scs-python/compare/3.2.7.post2...3.2.8
 
-Changelog: https://github.com/cvxgrp/scs/releases/tag/3.2.8
+Changelog: https://github.com/bodono/scs-python/releases/tag/3.2.8
 ---
- pkgs/by-name/sc/scs/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/scs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scs/package.nix b/pkgs/by-name/sc/scs/package.nix
-index d35c737408bb..418f8f15d833 100644
---- a/pkgs/by-name/sc/scs/package.nix
-+++ b/pkgs/by-name/sc/scs/package.nix
-@@ -11,22 +11,22 @@
+diff --git a/pkgs/development/python-modules/scs/default.nix b/pkgs/development/python-modules/scs/default.nix
+index 5e53e2c793af..4668c0996151 100644
+--- a/pkgs/development/python-modules/scs/default.nix
++++ b/pkgs/development/python-modules/scs/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  pkgs,
+   buildPythonPackage,
+   fetchFromGitHub,
  
- assert (!blas.isILP64) && (!lapack.isILP64);
+@@ -21,15 +22,15 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ buildPythonPackage rec {
    pname = "scs";
--  version = "3.2.7";
-+  version = "3.2.8";
+-  version = "3.2.7.post2";
++  inherit (pkgs.scs) version;
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "cvxgrp";
-     repo = "scs";
--    tag = version;
--    hash = "sha256-Y28LrYUuDaXPO8sce1pJIfG3A03rw7BumVgxCIKRn+U=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-BPVuihxLUuBbavKVhgdo1MdzkkDq2Nm/EYiAY/jwiqU=";
+     owner = "bodono";
+     repo = "scs-python";
+     tag = version;
+-    hash = "sha256-A626gK30J4e/TrJMXYc+jMgYw7fNcnWfnTeXlyYQNMM=";
+     fetchSubmodules = true;
++    hash = "sha256-Dv0LDY6JFFq/dpcDsnU+ErnHJ8RDpaNhrRjEwY31Szk=";
    };
  
-   # Actually link and add libgfortran to the rpath
    postPatch = ''
-     substituteInPlace scs.mk \
--      --replace "#-lgfortran" "-lgfortran" \
--      --replace "gcc" "cc"
-+      --replace-fail "# -lgfortran" "-lgfortran" \
-+      --replace-fail "gcc" "cc"
-   '';
- 
-   nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-@@ -62,9 +62,9 @@ stdenv.mkDerivation rec {
-       Numerical optimization package for solving large-scale convex cone problems
+@@ -63,7 +64,7 @@ buildPythonPackage rec {
+       Can solve: linear programs (LPs), second-order cone programs (SOCPs), semidefinite programs (SDPs),
+       exponential cone programs (ECPs), and power cone programs (PCPs), or problems with any combination of those cones.
      '';
-     homepage = "https://github.com/cvxgrp/scs";
--    changelog = "https://github.com/cvxgrp/scs/releases/tag/${version}";
-+    changelog = "https://github.com/cvxgrp/scs/releases/tag/${finalAttrs.version}";
+-    homepage = "https://github.com/cvxgrp/scs"; # upstream C package
++    inherit (pkgs.scs.meta) homepage;
+     downloadPage = "https://github.com/bodono/scs-python";
      license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ bhipple ];
-   };
--}
-+})
+     maintainers = with lib.maintainers; [ drewrisinger ];
