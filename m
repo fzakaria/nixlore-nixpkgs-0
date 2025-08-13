@@ -1,21 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-08-04 -> 2025-08-11
-Date: Wed, 13 Aug 2025 05:34:37 +0000
-Message-ID: <432742.c3182252016@nixpkgs.nixlore.dev>
-In-Reply-To: <432742@nixpkgs.nixlore.dev>
-References: <432742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
+Date: Wed, 13 Aug 2025 05:41:57 +0000
+Message-ID: <432872.rc2272134186@nixpkgs.nixlore.dev>
+In-Reply-To: <432872.patch.b8e9157fafa4@nixpkgs.nixlore.dev>
+References: <432872@nixpkgs.nixlore.dev> <432872.patch.b8e9157fafa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432742#issuecomment-3182252016
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r2272134186
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpkgs-update-logs.nix-community.org/rust-analyzer-unwrapped/2025-08-11.log is the bot's update process. It did manage to build `rust-analyzer-unwrapped`. I think it's a strong hint of upstream  re-release happened that day.
+> diff --git a/pkgs/development/python-modules/pywidevine/default.nix b/pkgs/development/python-modules/pywidevine/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +buildPythonPackage {
+> +  pname = "pywidevine";
+> +  version = "1.8.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    pname = "pywidevine";
+> +    version = "1.8.0";
 
-Looking at https://github.com/rust-lang/rust-analyzer/actions/workflows/release.yaml there were at least 2 manual actions to push release that day (the merge-related entries):
-- https://github.com/rust-lang/rust-analyzer/actions/runs/16888438764/job/47843886150
-- https://github.com/rust-lang/rust-analyzer/actions/runs/16878518397/job/47810529036
-
-Both updated the `2025-08-11` tag
+are the name/ver here out of sync? `inherit`
