@@ -1,55 +1,45 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Cleanup spandsp package
-Date: Wed, 13 Aug 2025 23:49:49 +0000
-Message-ID: <433519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spandsp: simplify build and remove unused audiofile dependency
+Date: Wed, 13 Aug 2025 23:49:50 +0000
+Message-ID: <433519.patch.edbfaca62b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <433519@nixpkgs.nixlore.dev>
+References: <433519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433519/commits/edbfaca62b9a2b21fb98f36acfb9601b93ebf95f
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`audiofile` dependency was only used in tests which we don't build anyway. Package also had unessecary `propagatedBuildInputs` and `makeFlags` flags.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/spandsp/common.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433519
-base-commit: de770cf00eaecfd29d3b48f23b9b5bac2ed0098d
+diff --git a/pkgs/development/libraries/spandsp/common.nix b/pkgs/development/libraries/spandsp/common.nix
+index 7abfee0668c5..e96d1ab1d121 100644
+--- a/pkgs/development/libraries/spandsp/common.nix
++++ b/pkgs/development/libraries/spandsp/common.nix
+@@ -25,9 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  propagatedBuildInputs = [
+-    audiofile
++  buildInputs = [
+     libtiff
+   ];
+ 
+@@ -40,11 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-    "CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/cc"
+-  ];
+-
+   strictDeps = true;
+ 
+   meta = {
