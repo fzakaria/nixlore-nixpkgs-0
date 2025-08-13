@@ -1,36 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mxnet: refactor
-Date: Wed, 13 Aug 2025 19:19:08 +0000
-Message-ID: <433447.c3185208943@nixpkgs.nixlore.dev>
-In-Reply-To: <433447@nixpkgs.nixlore.dev>
-References: <433447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] workflows/check: use regular checkout
+Date: Wed, 13 Aug 2025 19:19:56 +0000
+Message-ID: <433458.merged.1755112796@nixpkgs.nixlore.dev>
+In-Reply-To: <433458@nixpkgs.nixlore.dev>
+References: <433458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433447#issuecomment-3185208943
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433458
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433447`
-Commit: `e14190dcd56b4a25077e616424860fe9de701ea1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- immich-machine-learning
-- immich-machine-learning.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.mxnet
-- python312Packages.mxnet.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
-- python313Packages.mxnet
-- python313Packages.mxnet.dist
+Merged into release-25.05 as 6c426480617e171b756b11d7ad733f17898ccdce.
