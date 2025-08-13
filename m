@@ -1,20 +1,19 @@
-From: "fmoda3" <fmoda3@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebridge-config-ui-x: 5.1.0 -> 5.4.1
-Date: Wed, 13 Aug 2025 19:26:31 +0000
-Message-ID: <433449.c3185249059@nixpkgs.nixlore.dev>
-In-Reply-To: <433449@nixpkgs.nixlore.dev>
-References: <433449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.90.3 -> 3.90.4
+Date: Wed, 13 Aug 2025 19:27:23 +0000
+Message-ID: <433459.r3117378528@nixpkgs.nixlore.dev>
+In-Reply-To: <433459@nixpkgs.nixlore.dev>
+References: <433459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433449#issuecomment-3185249059
-X-GitHub-Login: fmoda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433459#pullrequestreview-3117378528
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 433449`
-Commit: `154035e205b242061f2329f832a84f9abe216b39`
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
