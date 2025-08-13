@@ -1,15 +1,15 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: drop devpikachu
-Date: Wed, 13 Aug 2025 19:29:05 +0000
-Message-ID: <433439.c3185261613@nixpkgs.nixlore.dev>
-In-Reply-To: <433439@nixpkgs.nixlore.dev>
-References: <433439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] fractal: 11.2 -> 12
+Date: Wed, 13 Aug 2025 19:31:36 +0000
+Message-ID: <433094.c3185281335@nixpkgs.nixlore.dev>
+In-Reply-To: <433094@nixpkgs.nixlore.dev>
+References: <433094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433439#issuecomment-3185261613
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433094#issuecomment-3185281335
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should you also remove yourself from `maintainer-list.nix` then?
+OK. Just for information, Element company is saying they will update all their rooms to v12 in septembre, so, users on stable won't be able to use fractal passes septembre.
