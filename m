@@ -1,32 +1,17 @@
-From: "noisesfromspace" <noisesfromspace@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: plex
-Date: Wed, 13 Aug 2025 16:03:00 +0000
-Message-ID: <433054.c3184515018@nixpkgs.nixlore.dev>
-In-Reply-To: <433054@nixpkgs.nixlore.dev>
-References: <433054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-08-04 -> 2025-08-11
+Date: Wed, 13 Aug 2025 16:08:41 +0000
+Message-ID: <432742.c3184535419@nixpkgs.nixlore.dev>
+In-Reply-To: <432742@nixpkgs.nixlore.dev>
+References: <432742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433054#issuecomment-3184515018
-X-GitHub-Login: noisesfromspace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432742#issuecomment-3184535419
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see I'm not the only one. If you want to update to the newer version using overlays this works for me: 
+I can confirm the original hash `sha256-otzv/l7c1rL+eH1cuJnUZVp4DR2dMdEIfhtLxTelIBY=` matches source of https://github.com/rust-lang/rust-analyzer/commit/4e147e787987fdb1baf081bd5c60bedfb0aabe16
 
-```
-    customplex = prev.plex.override {
-      plexRaw = prev.plexRaw.overrideAttrs (old: rec {
-        pname = "plexmediaserver";
-        version = "1.42.1.10060-4e8b05daf";
-        src = prev.fetchurl {
-          url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
-          sha256 = "sha256:1x4ph6m519y0xj2x153b4svqqsnrvhq9n2cxjl50b9h8dny2v0is";
-        };
-        passthru = old.passthru // {
-          inherit version;
-        };
-      });
-    };
-```
-And then setting `services.plex.package = pkgs.customplex`. Can also be done inline if you replace prev with pkgs.
+Diff between it and the current rev: https://github.com/rust-lang/rust-analyzer/compare/4e147e787987fdb1baf081bd5c60bedfb0aabe16..9db05508ed08a4c952017769b45b57c4ad505872
