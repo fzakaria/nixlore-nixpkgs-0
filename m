@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-snoo: 0.7.0 -> 0.8.3
-Date: Wed, 13 Aug 2025 07:10:48 +0000
-Message-ID: <433293.c3182454193@nixpkgs.nixlore.dev>
-In-Reply-To: <433293@nixpkgs.nixlore.dev>
-References: <433293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.yolink-api: 0.5.7 -> 0.5.8
+Date: Wed, 13 Aug 2025 07:11:28 +0000
+Message-ID: <433294.c3182455814@nixpkgs.nixlore.dev>
+In-Reply-To: <433294@nixpkgs.nixlore.dev>
+References: <433294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433293#issuecomment-3182454193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433294#issuecomment-3182455814
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,45 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433293`
-Commit: `639021e6c7cbcccf79d16f79d3f8f36308c698d5`
+Command: `nixpkgs-review pr 433294`
+Commit: `721991064961125b1a0f33680ab31ab0163a8cd9`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.snoo
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-snoo
-- python312Packages.python-snoo.dist
-- python313Packages.python-snoo
-- python313Packages.python-snoo.dist
-
----
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.snoo
-<pre>ERROR tests/components/snoo/test_binary_sensor.py::test_binary_sensors - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_config_flow.py::test_config_flow_success - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_config_flow.py::test_form_auth_issues[InvalidSnooAuth-invalid_auth] - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_config_flow.py::test_form_auth_issues[SnooAuthException-cannot_connect] - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_config_flow.py::test_form_auth_issues[Exception-unknown] - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_config_flow.py::test_account_already_configured - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_event.py::test_events - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_event.py::test_events_data_on_startup - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_init.py::test_async_setup_entry - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_init.py::test_cannot_auth - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_init.py::test_failed_devices - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_select.py::test_select - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_select.py::test_update_success - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_select.py::test_update_failed - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_sensor.py::test_sensors - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_switch.py::test_switch - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_switch.py::test_update_success - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_switch.py::test_update_failed[turn_on-Turning Sleepytime sounds on failed] - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-ERROR tests/components/snoo/test_switch.py::test_update_failed[turn_off-Turning Sleepytime sounds off failed] - mashumaro.exceptions.InvalidFieldValue: Field "awsIoT" of type Optional[Aws...
-============================== 19 errors in 0.76s ==============================</pre>
+- home-assistant-component-tests.yolink
+- python312Packages.yolink-api
+- python312Packages.yolink-api.dist
+- python313Packages.yolink-api
+- python313Packages.yolink-api.dist
