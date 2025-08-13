@@ -1,17 +1,35 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_go_1.24_=E2=86=92_1.25?=
-Date: Wed, 13 Aug 2025 10:25:36 +0000
-Message-ID: <433341.c3183189962@nixpkgs.nixlore.dev>
-In-Reply-To: <433341@nixpkgs.nixlore.dev>
-References: <433341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: 0.8.4 -> 0.8.5
+Date: Wed, 13 Aug 2025 10:26:02 +0000
+Message-ID: <433336.c3183191353@nixpkgs.nixlore.dev>
+In-Reply-To: <433336@nixpkgs.nixlore.dev>
+References: <433336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433341#issuecomment-3183189962
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433336#issuecomment-3183191353
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go 1.25 is already on master as per https://github.com/NixOS/nixpkgs/pull/433239/commits/eae238e32a7f2e508367158697fc47e06885156c (`go_1_25`).
+## `nixpkgs-review` result
 
-I'm working on a PR to switch the default Go version.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433336`
+Commit: `c9a03b77708872ca9a19b549a8a44cb18ec370b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- high-tide
+- mopidy-tidal
+- mopidy-tidal.dist
+- python312Packages.tidalapi
+- python312Packages.tidalapi.dist
+- python313Packages.tidalapi
+- python313Packages.tidalapi.dist
+- tauon
+- tauon.dist
