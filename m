@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.azure-mgmt-search: 9.1.0 -> 9.2.0
-Date: Wed, 13 Aug 2025 09:43:55 +0000
-Message-ID: <433328.c3183028344@nixpkgs.nixlore.dev>
-In-Reply-To: <433328@nixpkgs.nixlore.dev>
-References: <433328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.azure-mgmt-recoveryservices: 3.0.0 -> 3.1.0
+Date: Wed, 13 Aug 2025 09:44:17 +0000
+Message-ID: <433326.c3183029623@nixpkgs.nixlore.dev>
+In-Reply-To: <433326@nixpkgs.nixlore.dev>
+References: <433326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433328#issuecomment-3183028344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433326#issuecomment-3183029623
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433328`
-Commit: `ecdc0dbf5050d0c38f95249c48acace8a812fd5a`
+Command: `nixpkgs-review pr 433326`
+Commit: `3a5d02ef5d27478410baf49a04660b74042dcbac`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 7 packages built:
 
 - azure-cli
 - azure-cli.dist
-- prowler
-- prowler.dist
-- python312Packages.azure-mgmt-search
-- python312Packages.azure-mgmt-search.dist
-- python313Packages.azure-mgmt-search
-- python313Packages.azure-mgmt-search.dist
+- python312Packages.azure-mgmt-recoveryservices
+- python312Packages.azure-mgmt-recoveryservices.dist
+- python313Packages.azure-mgmt-recoveryservices
+- python313Packages.azure-mgmt-recoveryservices.dist
 - vscode-extensions.ms-azuretools.vscode-bicep
