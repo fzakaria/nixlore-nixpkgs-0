@@ -1,53 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-nixos: 1.0.0 -> 1.0.1
-Date: Wed, 13 Aug 2025 16:34:40 +0000
-Message-ID: <433431.c3184627011@nixpkgs.nixlore.dev>
-In-Reply-To: <433431@nixpkgs.nixlore.dev>
-References: <433431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 14.11.2 -> 14.12.0
+Date: Wed, 13 Aug 2025 16:36:44 +0000
+Message-ID: <433272.r3116785825@nixpkgs.nixlore.dev>
+In-Reply-To: <433272@nixpkgs.nixlore.dev>
+References: <433272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433431#issuecomment-3184627011
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433272#pullrequestreview-3116785825
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433431`
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/16943345258
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
