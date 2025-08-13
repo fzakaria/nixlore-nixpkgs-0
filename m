@@ -1,15 +1,17 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taschenrechner: 1.5.0 -> 2.0.0
-Date: Wed, 13 Aug 2025 14:17:34 +0000
-Message-ID: <432961.merged.1755094654@nixpkgs.nixlore.dev>
-In-Reply-To: <432961@nixpkgs.nixlore.dev>
-References: <432961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paretosecurity: Add support for declarative linking
+Date: Wed, 13 Aug 2025 14:18:32 +0000
+Message-ID: <432756.r3116259111@nixpkgs.nixlore.dev>
+In-Reply-To: <432756@nixpkgs.nixlore.dev>
+References: <432756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432961
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432756#pullrequestreview-3116259111
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5233294b08d1a621f28a309431aa9e9848b75495.
+I think this would really be way better suited as a home-manager module (which can be included into your main NixOS configuration), creating systemd user services for the given user.
+
+We don't really have a concept of per-user settings in nixpkgs / NixOS itself.
