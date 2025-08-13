@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: fix installation of OCaml libraries
+Subject: [PATCH 0/1] [Backport release-25.05] fstar: fix installation of OCaml libraries
 Date: Wed, 13 Aug 2025 04:59:32 +0000
-Message-ID: <433124.c3182181845@nixpkgs.nixlore.dev>
-In-Reply-To: <433124@nixpkgs.nixlore.dev>
-References: <433124@nixpkgs.nixlore.dev>
+Message-ID: <433279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433124#issuecomment-3182181845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433279
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #433279
+Bot-based backport to `release-25.05`, triggered by a label in #433124.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433279
+base-commit: 62391815818d8e16e0e09335c1406b24aea8ddcd
