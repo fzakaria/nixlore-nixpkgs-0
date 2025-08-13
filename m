@@ -1,44 +1,25 @@
-From: "ralf" <RalfKagelmann@aol.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kardolus-chatgpt-cli: 1.8.6 -> 1.8.7
-Date: Wed, 13 Aug 2025 13:28:19 +0000
-Message-ID: <433394.patch.aa859f43f27c@nixpkgs.nixlore.dev>
-In-Reply-To: <433394@nixpkgs.nixlore.dev>
-References: <433394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] go,buildGoModule: 1.24 -> 1.25; go_1_23,buildGo123Module: remove
+Date: Wed, 13 Aug 2025 13:29:13 +0000
+Message-ID: <433348.c3183933222@nixpkgs.nixlore.dev>
+In-Reply-To: <433348@nixpkgs.nixlore.dev>
+References: <433348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433394/commits/aa859f43f27c59cf5d53dc5be4cf71a9338b5f47
-X-GitHub-Login: RalleKa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433348#issuecomment-3183933222
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kardolus-chatgpt-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> * I worry etcd will be (continuously) one release delayed than the expectation here.
 
-diff --git a/pkgs/by-name/ka/kardolus-chatgpt-cli/package.nix b/pkgs/by-name/ka/kardolus-chatgpt-cli/package.nix
-index e19b7bac83b0..a2f3995b0976 100644
---- a/pkgs/by-name/ka/kardolus-chatgpt-cli/package.nix
-+++ b/pkgs/by-name/ka/kardolus-chatgpt-cli/package.nix
-@@ -9,18 +9,18 @@ buildGoModule (finalAttrs: {
-   # "chatgpt-cli" is taken by another package with the same upsteam name.
-   # To keep "pname" and "package attribute name" identical, the owners name (kardolus) gets prefixed as identifier.
-   pname = "kardolus-chatgpt-cli";
--  version = "1.8.6";
-+  version = "1.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "kardolus";
-     repo = "chatgpt-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ggakrfeV6guGhBbA45A78oMFQSMqh9+yvJK+cic1JdY=";
-+    hash = "sha256-NQoWUF5AcDejkricC7+aP30nGqh/xEwSdb8JWtbd1+w=";
-   };
- 
-   vendorHash = null;
-   # The tests of kardolus/chatgpt-cli require an OpenAI API Key to be present in the environment,
--  # (e.g. https://github.com/kardolus/chatgpt-cli/blob/v1.8.6/test/contract/contract_test.go#L35)
-+  # (e.g. https://github.com/kardolus/chatgpt-cli/blob/v1.8.7/test/contract/contract_test.go#L35)
-   # which will not be the case in the pipeline.
-   # Therefore, tests must be skipped.
-   doCheck = false;
+I don't think we should block on that. Go's toolchain support policy and release schedule is pretty clear. If the upstream etcd maintainers can't manage to keep up with it but rely on Go internals, it can't be helped. Maybe we can add a `etcd-bin` package if we can't get it build downstream with a supported Go toolchain.
+
+Edit:
+
+According to their own maintenance policy, etcd should use a supported Go version at any time: 
+
+> Stable etcd release branches will be maintained to stay on the latest patch release of a supported Go version. Upgrading minor versions will be completed before the minor version in use currently is no longer supported. Refer to the [Go release policy](https://go.dev/doc/devel/release).
+
+from https://github.com/etcd-io/etcd/blob/main/Documentation/contributor-guide/dependency_management.md#golang-versions
