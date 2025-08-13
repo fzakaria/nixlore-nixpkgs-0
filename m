@@ -1,21 +1,38 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] [25.05] telegram-desktop: 5.13.1 -> 6.0.2, tdlib: 1.8.47 -> 1.8.52, update forks
+Subject: [PATCH 13/17] libuiohook: depend on libxcb independently of libx11 propagating it
 Date: Wed, 13 Aug 2025 15:08:05 +0000
-Message-ID: <433177.c3184317815@nixpkgs.nixlore.dev>
-In-Reply-To: <433177@nixpkgs.nixlore.dev>
-References: <433177@nixpkgs.nixlore.dev>
+Message-ID: <433420.patch.cd9c0b99e592@nixpkgs.nixlore.dev>
+In-Reply-To: <433420@nixpkgs.nixlore.dev>
+References: <433420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433177#issuecomment-3184317815
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433420/commits/cd9c0b99e592420f5a20a607031fcc572b57ac23
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah... but that's required I guess if I want to get `telegram-desktop` all the way up to 6.0.2.
+---
+ pkgs/by-name/li/libuiohook/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Yes, absolutely. My comment was meant more along the way "that's why we didn't notice it, so far".
-
-> Edit: I guess your PR isn't merged yet, so that would not fix everything but at least we have ruled that one out 😅
-
-Correct. In fact, because `h` is an invalid character for the hash, I think the regex even picked up the correct hash. But the commit hash was not clickable in the commit message.. ;)
+diff --git a/pkgs/by-name/li/libuiohook/package.nix b/pkgs/by-name/li/libuiohook/package.nix
+index faaeaf9ce7cf..16a4ef27ff60 100644
+--- a/pkgs/by-name/li/libuiohook/package.nix
++++ b/pkgs/by-name/li/libuiohook/package.nix
+@@ -6,6 +6,7 @@
+   cmake,
+   pkg-config,
+   libX11,
++  libxcb,
+   libxkbcommon,
+   xinput,
+   xorg,
+@@ -30,6 +31,7 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) (
+     [
+       libX11
++      libxcb
+       libxkbcommon
+       xinput
+     ]
