@@ -1,19 +1,17 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chickenPackages.chickenEggs: Preserve version info
-Date: Thu, 14 Aug 2025 20:13:53 +0000
-Message-ID: <433689.r3122001529@nixpkgs.nixlore.dev>
-In-Reply-To: <433689@nixpkgs.nixlore.dev>
-References: <433689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/tests/test-with-nix: run misc.nix and fetchers.nix tests in the derivation
+Date: Thu, 14 Aug 2025 20:15:17 +0000
+Message-ID: <433729.c3189756419@nixpkgs.nixlore.dev>
+In-Reply-To: <433729@nixpkgs.nixlore.dev>
+References: <433729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433689#pullrequestreview-3122001529
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729#issuecomment-3189756419
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> but maybe we should just drop check-eval.nix entirely.
 
-Looks great, thank you.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+I suppose it makes sense, since there are no other in-tree users of this. Dropped the file.
