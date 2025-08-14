@@ -1,55 +1,60 @@
-From: "flacks" <flacks@users.noreply.github.com>
+From: "Jean Lucas" <jean@4ray.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.google.geminicodeassist: init at 2.48.0
-Date: Thu, 14 Aug 2025 15:25:20 +0000
-Message-ID: <433711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.google.geminicodeassist: init at 2.48.0
+Date: Thu, 14 Aug 2025 15:25:21 +0000
+Message-ID: <433711.patch.728fb48f4859@nixpkgs.nixlore.dev>
+In-Reply-To: <433711@nixpkgs.nixlore.dev>
+References: <433711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433711/commits/728fb48f48594f67e3b8dcbc2a2e96d2ea2c98d3
 X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add VSCode extension geminicodeassist at 2.48.0.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../Google.geminicodeassist/default.nix       | 21 +++++++++++++++++++
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/Google.geminicodeassist/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433711
-base-commit: 60bfd9f7d412d164545fcd350ab0842417e4aa33
+diff --git a/pkgs/applications/editors/vscode/extensions/Google.geminicodeassist/default.nix b/pkgs/applications/editors/vscode/extensions/Google.geminicodeassist/default.nix
+new file mode 100644
+index 000000000000..ad9a999ec7c1
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/Google.geminicodeassist/default.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  vscode-utils,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "geminicodeassist";
++    publisher = "Google";
++    version = "2.48.0";
++    hash = "sha256-Pcq8NpfgokmyQmMO6fA0AU8/ytjdUFYBcIG2HsEBLaU=";
++  };
++  meta = {
++    changelog = "https://marketplace.visualstudio.com/items/Google.geminicodeassist/changelog";
++    description = "AI-assisted development powered by Gemini";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=Google.geminicodeassist";
++    homepage = "https://gemini.google.com";
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.flacks ];
++  };
++}
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 3900df43fb75..8f81fc1e858d 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2031,6 +2031,8 @@ let
+ 
+       Google.gemini-cli-vscode-ide-companion = callPackage ./Google.gemini-cli-vscode-ide-companion { };
+ 
++      Google.geminicodeassist = callPackage ./Google.geminicodeassist { };
++
+       grapecity.gc-excelviewer = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "gc-excelviewer";
