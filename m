@@ -1,80 +1,119 @@
 From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rumno: init at 0-unstable-2025-08-13
-Date: Thu, 14 Aug 2025 02:28:07 +0000
-Message-ID: <433540.patch.b822353e11d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/rumno: init module
+Date: Thu, 14 Aug 2025 02:28:08 +0000
+Message-ID: <433540.patch.5338dc64c253@nixpkgs.nixlore.dev>
 In-Reply-To: <433540@nixpkgs.nixlore.dev>
 References: <433540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433540/commits/b822353e11d7ceafe74cc5eec70de5562908313c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433540/commits/5338dc64c253c159126b455e22c4655682db01bc
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add a NixOS module for rumno, a visual pop-up notification manager.
+The service runs as a systemd user service and registers itself as a
+D-Bus notification daemon.
 ---
- pkgs/by-name/ru/rumno/package.nix | 55 +++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/ru/rumno/package.nix
+ .../manual/release-notes/rl-2511.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/misc/rumno.nix         | 64 +++++++++++++++++++
+ 3 files changed, 67 insertions(+)
+ create mode 100644 nixos/modules/services/misc/rumno.nix
 
-diff --git a/pkgs/by-name/ru/rumno/package.nix b/pkgs/by-name/ru/rumno/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 4b0b58028e7b..043a277b8c03 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -205,6 +205,8 @@
+ 
+ - [ErsatzTV](https://ersatztv.org), a personal IPTV server. Available as [services.ersatztv](#opt-services.ersatztv.enable)
+ 
++- [rumno](https://gitlab.com/ivanmalison/rumno), a visual pop-up notification manager. Available as [services.rumno](#opt-services.rumno.enable).
++
+ ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0e27de7945bf..fdcad28d70aa 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -928,6 +928,7 @@
+   ./services/misc/rmfakecloud.nix
+   ./services/misc/rshim.nix
+   ./services/misc/rsync.nix
++  ./services/misc/rumno.nix
+   ./services/misc/safeeyes.nix
+   ./services/misc/sdrplay.nix
+   ./services/misc/servarr/lidarr.nix
+diff --git a/nixos/modules/services/misc/rumno.nix b/nixos/modules/services/misc/rumno.nix
 new file mode 100644
-index 000000000000..561627b2bdb8
+index 000000000000..d0c07e460f67
 --- /dev/null
-+++ b/pkgs/by-name/ru/rumno/package.nix
-@@ -0,0 +1,55 @@
++++ b/nixos/modules/services/misc/rumno.nix
+@@ -0,0 +1,64 @@
 +{
++  config,
 +  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+  pkg-config,
-+  dbus,
-+  gdk-pixbuf,
-+  glib,
-+  gtk3,
-+  cairo,
-+  atk,
-+  pango,
-+  harfbuzz,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
 +
-+rustPlatform.buildRustPackage {
-+  pname = "rumno";
-+  version = "0-unstable-2025-08-13";
++let
++  cfg = config.services.rumno;
++in
++{
++  meta.maintainers = with lib.maintainers; [ imalison ];
 +
-+  src = fetchFromGitLab {
-+    owner = "ivanmalison";
-+    repo = "rumno";
-+    rev = "a70bf6f05976b07ae5fdced2ab80d2b9e684fb92";
-+    hash = "sha256-reJIYlTR6fI42EcYGwb5BmEPVtls+s1+mFd7/34oXBw=";
++  options.services.rumno = {
++    enable = lib.mkEnableOption "rumno visual pop-up notification manager";
++
++    package = lib.mkPackageOption pkgs "rumno" { };
++
++    extraArgs = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      example = [
++        "--verbose"
++        "--config"
++        "/etc/rumno/config.toml"
++      ];
++      description = ''
++        Extra command-line arguments to pass to the rumno daemon.
++      '';
++    };
 +  };
 +
-+  cargoHash = "sha256-z9nGePcVc+RPSMPb7CAPOfUMoVlP1MKo57aVFkd1DmE=";
++  config = lib.mkIf cfg.enable {
++    systemd.user.services.rumno = {
++      description = "Rumno visual pop-up notification manager";
++      wantedBy = [ "graphical-session.target" ];
++      partOf = [ "graphical-session.target" ];
++      after = [ "graphical-session-pre.target" ];
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
++      serviceConfig = {
++        Type = "dbus";
++        BusName = "de.rumno.v1";
++        ExecStart = "${cfg.package}/bin/rumno daemon --foreground ${lib.escapeShellArgs cfg.extraArgs}";
++        Restart = "on-failure";
++        RestartSec = 1;
 +
-+  buildInputs = [
-+    dbus
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    cairo
-+    atk
-+    pango
-+    harfbuzz
-+  ];
++        # Environment for GTK/GUI applications
++        PassEnvironment = [
++          "DISPLAY"
++          "WAYLAND_DISPLAY"
++          "XDG_RUNTIME_DIR"
++        ];
++      };
 +
-+  passthru.updateScript = nix-update-script { };
++      environment = {
++        # Set GTK theme environment variables if needed
++        GTK_THEME = lib.mkDefault "";
++      };
++    };
 +
-+  meta = {
-+    description = "Visual pop-up notification manager";
-+    homepage = "https://gitlab.com/ivanmalison/rumno";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ imalison ];
-+    mainProgram = "rumno";
-+    platforms = lib.platforms.linux;
++    # Ensure dbus service file is installed
++    environment.systemPackages = [ cfg.package ];
 +  };
 +}
