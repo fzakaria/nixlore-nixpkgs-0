@@ -1,15 +1,30 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.14 -> 0.3.15
-Date: Thu, 14 Aug 2025 23:49:15 +0000
-Message-ID: <433601.merged.1755215355@nixpkgs.nixlore.dev>
-In-Reply-To: <433601@nixpkgs.nixlore.dev>
-References: <433601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.model-checker: 0.9.36 -> 0.9.40
+Date: Thu, 14 Aug 2025 23:49:47 +0000
+Message-ID: <433826.c3190222761@nixpkgs.nixlore.dev>
+In-Reply-To: <433826@nixpkgs.nixlore.dev>
+References: <433826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433601
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433826#issuecomment-3190222761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c56c223dbfa2230a7e74a8887be529c3ed43a82.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433826`
+Commit: `b06f26c50cdcf43a867f7584dbddc49c9c87c6d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.model-checker
+- python312Packages.model-checker.dist
+- python313Packages.model-checker
+- python313Packages.model-checker.dist
