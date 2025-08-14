@@ -1,57 +1,34 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "lzcunt" <lzcunt@rawr.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: fetch SSH submodules as HTTPS
-Date: Thu, 14 Aug 2025 14:00:52 +0000
-Message-ID: <433681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: fetch SSH submodules as HTTPS
+Date: Thu, 14 Aug 2025 14:00:53 +0000
+Message-ID: <433681.patch.54b2a476bf6f@nixpkgs.nixlore.dev>
+In-Reply-To: <433681@nixpkgs.nixlore.dev>
+References: <433681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433681/commits/54b2a476bf6fb6ab6bf6fc17db782385421462db
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it so that SSH URLs in .gitmodules will be replaced with HTTPS equivalents. This removes the unnecessary dependency on OpenSSH just to fetch submodules.
-
-I haven't tested this for anything other than GDSiON, where I encountered this issue while packaging. Needs more testing
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This makes it so that SSH URLs in .gitmodules will be replaced with
+HTTPS equivalents. This removes the unnecessary dependency on OpenSSH
+just to fetch submodules.
 ---
+ pkgs/build-support/fetchgit/nix-prefetch-git | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433681
-base-commit: 398b3c2490a08061d559ef3dcea8ee3b7394e64c
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 7f3616af92fc..b61345ddb2d4 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -225,6 +225,8 @@ checkout_ref(){
+ 
+ # Update submodules
+ init_submodules(){
++    sed -i -E 's,url = [^@]+@([^:]+):([^/]+)/([^ ]+)\.git,url = https://\1/\2/\3.git,g' .gitmodules
++
+     # shallow with leaveDotGit will change hashes
+     [[ -z "$deepClone" ]] && [[ -z "$leaveDotGit" ]] && \
+     clean_git submodule update --init --recursive --checkout -j ${NIX_BUILD_CORES:-1} --progress --depth 1 || \
