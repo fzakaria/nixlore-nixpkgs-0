@@ -1,84 +1,57 @@
-From: "David Falk" <spreetin@protonmail.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gophertube: init at 2.8.0
-Date: Thu, 14 Aug 2025 19:19:33 +0000
-Message-ID: <433755.patch.d80652857e53@nixpkgs.nixlore.dev>
-In-Reply-To: <433755@nixpkgs.nixlore.dev>
-References: <433755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] postgresql: CVE-2025-8714 + CVE-2025-8715
+Date: Thu, 14 Aug 2025 19:20:22 +0000
+Message-ID: <433756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433755/commits/d80652857e5376b4edc82186d426f0cd547934e7
-X-GitHub-Login: spreetin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433756
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yiyu Zhou <yiyuzhou19@gmail.com>
-Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
----
- pkgs/by-name/go/gophertube/package.nix | 57 ++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/go/gophertube/package.nix
+CVE-2025-8714 + CVE-2025-8715
 
-diff --git a/pkgs/by-name/go/gophertube/package.nix b/pkgs/by-name/go/gophertube/package.nix
-new file mode 100644
-index 000000000000..63d6932baf68
---- /dev/null
-+++ b/pkgs/by-name/go/gophertube/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  yt-dlp,
-+  mpv,
-+  fzf,
-+  chafa,
-+  makeBinaryWrapper,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "gophertube";
-+  version = "2.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "KrishnaSSH";
-+    repo = "GopherTube";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0TStXYghfRR11ETJcK2lnkBtS2IUy/YgeFFn0wXpeOU=";
-+  };
-+
-+  vendorHash = "sha256-WfVoCxzMk+h4AP1zgTNRXTpj8Ltu71YrsQ7OoU3Y4tg=";
-+
-+  ldflags = [
-+    "-X gophertube/internal/app.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "-v";
-+
-+  propagatedUserEnvPkgs = [
-+    yt-dlp
-+    mpv
-+    fzf
-+    chafa
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/gophertube \
-+      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
-+  '';
-+
-+  meta = {
-+    description = "Terminal user interface for search and watching YouTube videos using mpv and chafa";
-+    homepage = "https://github.com/KrishnaSSh/GopherTube";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      spreetin
-+      yiyu
-+    ];
-+    mainProgram = "gophertube";
-+  };
-+})
+please backport to 25,05 as well
+
+Release Notes:
+- https://www.postgresql.org/docs/release/17.6/
+- https://www.postgresql.org/docs/release/16.10/
+- https://www.postgresql.org/docs/release/15.14/
+- https://www.postgresql.org/docs/release/14.19/
+- https://www.postgresql.org/docs/release/13.22/
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433756
+base-commit: 594272550d4926f803926288b2f441ad93fafe00
