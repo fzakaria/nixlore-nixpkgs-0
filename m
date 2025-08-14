@@ -1,60 +1,56 @@
-From: "Jean Lucas" <jean@4ray.co>
+From: "GKHWB" <GKHWB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.anthropic.claude-code: init at 1.0.79
-Date: Thu, 14 Aug 2025 14:45:50 +0000
-Message-ID: <433699.patch.a1bc53007187@nixpkgs.nixlore.dev>
-In-Reply-To: <433699@nixpkgs.nixlore.dev>
-References: <433699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-tui: install desktop entry in postInstall
+Date: Thu, 14 Aug 2025 14:48:16 +0000
+Message-ID: <433700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433699/commits/a1bc53007187aaf9c0b360b6db4622312cde2dcd
-X-GitHub-Login: flacks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433700
+X-GitHub-Login: GKHWB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../anthropic.claude-code/default.nix         | 21 +++++++++++++++++++
- .../editors/vscode/extensions/default.nix     |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+Added a postInstall phase to install the desktop entry that jellyfin-tui added in the 1.2.4 update, which I didn't notice before.
+Resolves #433436
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-new file mode 100644
-index 000000000000..4bea15a33f12
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "claude-code";
-+    publisher = "anthropic";
-+    version = "1.0.79";
-+    hash = "sha256-/hAIBbQCuvV9PkKZxDLZ8UxHQ9zJLhl09sg6VHXBdwI=";
-+  };
-+  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/anthropic.claude-code";
-+    description = "Claude Code for VS Code: Harness the power of Claude Code without leaving your IDE";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code";
-+    homepage = "https://claude.ai/code";
-+    license = lib.licenses.unfree;
-+    maintainers = [ lib.maintainers.flacks ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 185f48bfdd96..a9b7521364cf 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -297,6 +297,8 @@ let
-         };
-       };
- 
-+      anthropic.claude-code = callPackage ./anthropic.claude-code { };
-+
-       antyos.openscad = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "openscad";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433700
+base-commit: 2436e4e2afa8848177b239ddb0dc1c7d83a5741a
