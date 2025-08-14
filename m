@@ -1,42 +1,15 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: fix systemdLibs dependency
-Date: Thu, 14 Aug 2025 18:11:56 +0000
-Message-ID: <433749.patch.b17f8f14edf1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: fix systemdLibs dependency
+Date: Thu, 14 Aug 2025 18:12:19 +0000
+Message-ID: <433749.c3189429855@nixpkgs.nixlore.dev>
 In-Reply-To: <433749@nixpkgs.nixlore.dev>
 References: <433749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433749/commits/b17f8f14edf1937dc6957d2156a959ae1afbf2d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433749#issuecomment-3189429855
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/at-spi2-core/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index 461d2002ddf7..97efa5cc60e4 100644
---- a/pkgs/by-name/at/at-spi2-core/package.nix
-+++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -21,8 +21,8 @@
-   libXi,
-   libXext,
-   gnome,
--  systemd,
--  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+  systemdLibs,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals systemdSupport [
-     # libsystemd is a needed for dbus-broker support
--    systemd
-+    systemdLibs
-   ];
- 
-   # In atspi-2.pc dbus-1 glib-2.0
+Related: #433640,  #433641.
