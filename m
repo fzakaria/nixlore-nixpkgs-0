@@ -1,33 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igs-client: init at 0-unstable-2025-07-14
-Date: Thu, 14 Aug 2025 00:50:31 +0000
-Message-ID: <431563.rc2274954434@nixpkgs.nixlore.dev>
-In-Reply-To: <431563.patch.eb35de5aa898@nixpkgs.nixlore.dev>
-References: <431563@nixpkgs.nixlore.dev> <431563.patch.eb35de5aa898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
+Date: Thu, 14 Aug 2025 01:26:09 +0000
+Message-ID: <431646.c3186374627@nixpkgs.nixlore.dev>
+In-Reply-To: <431646@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431563#discussion_r2274954434
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#issuecomment-3186374627
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ig/igs-client/package.nix b/pkgs/by-name/ig/igs-client/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/share/igs-client
-> +    cp -r ./* $out/share/igs-client
-> +
-> +    install -Dm644 $src/assets/pandanet.png $out/share/icons/hicolor/32x32/apps/igs-client.png
+> > @yzhou216 I noticed that version 0.4.3 was [released 2 days ago](https://github.com/fulm-o/uroman-rs/releases/tag/v0.4.3). Mind updating this to that latest version?
+> 
+> Done
 
-```suggestion
-    install -Dm644 $src/assets/pandanet.png $out/share/icons/hicolor/32x32/apps/igs-client.png
-
-    cp -r . $out/share/igs-client
-```
-
-Cleanup
+Thanks! Mind bumping the commit message and PR title to match?
