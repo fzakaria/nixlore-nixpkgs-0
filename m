@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harper: 0.56.0 -> 0.57.0
-Date: Thu, 14 Aug 2025 18:51:50 +0000
-Message-ID: <433752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harper: 0.56.0 -> 0.57.0
+Date: Thu, 14 Aug 2025 18:51:51 +0000
+Message-ID: <433752.patch.b881572712d7@nixpkgs.nixlore.dev>
+In-Reply-To: <433752@nixpkgs.nixlore.dev>
+References: <433752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433752/commits/b881572712d70fbe369a8834c4cbf9f20cc59883
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Automattic/harper/releases/tag/v0.57.0
 Diff: https://github.com/Automattic/harper/compare/v0.56.0...v0.57.0
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ha/harper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433752
-base-commit: 9fb5ce36c9154835feea0c3961b2b457010596c4
+diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
+index 23d2a3671884..8a0cd15bf724 100644
+--- a/pkgs/by-name/ha/harper/package.nix
++++ b/pkgs/by-name/ha/harper/package.nix
+@@ -7,18 +7,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "harper";
+-  version = "0.56.0";
++  version = "0.57.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Automattic";
+     repo = "harper";
+     rev = "v${version}";
+-    hash = "sha256-Ih3L+wLISnoiurqPTSQns9IBuxIJCjLbS0OQjtc3n8Q=";
++    hash = "sha256-w9nDvjAFPd2cVJhOigGW61RZAsqo64EN1AFdeAIiAQ0=";
+   };
+ 
+   buildAndTestSubdir = "harper-ls";
+ 
+-  cargoHash = "sha256-Ir7EDjN1+cFOc0Sm59LPmChbDwCuF6f17vg+5vwjEoo=";
++  cargoHash = "sha256-Ljkrpk1O+WXL0GDBv7sJbSllJuhoLXMLgFfi4sI50fE=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
