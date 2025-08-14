@@ -1,42 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpq: 17.5 -> 17.6
-Date: Thu, 14 Aug 2025 20:05:16 +0000
-Message-ID: <433766.patch.4c70fc087ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <433766@nixpkgs.nixlore.dev>
-References: <433766@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: immich
+Date: Thu, 14 Aug 2025 20:06:11 +0000
+Message-ID: <433721.closed.1755201971@nixpkgs.nixlore.dev>
+In-Reply-To: <433721@nixpkgs.nixlore.dev>
+References: <433721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433766/commits/4c70fc087ac99bc302648333b3b125aa575bdaff
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433721
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://www.postgresql.org/docs/release/17.6/
----
- pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index d3f3da989186..ab9c930adce2 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -31,14 +31,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpq";
--  version = "17.5";
-+  version = "17.6";
- 
-   src = fetchFromGitHub {
-     owner = "postgres";
-     repo = "postgres";
-     # rev, not tag, on purpose: see generic.nix.
--    rev = "refs/tags/REL_17_5";
--    hash = "sha256-jWV7hglu7IPMZbqHrZVZHLbZYjVuDeut7nH50aSQIBc=";
-+    rev = "refs/tags/REL_17_6";
-+    hash = "sha256-/7C+bjmiJ0/CvoAc8vzTC50vP7OsrM6o0w+lmmHvKvU=";
-   };
- 
-   __structuredAttrs = true;
+Closed.
