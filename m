@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch-lightning: 2.5.2 -> 2.5.3
-Date: Thu, 14 Aug 2025 08:45:35 +0000
-Message-ID: <433497.r3119616970@nixpkgs.nixlore.dev>
-In-Reply-To: <433497@nixpkgs.nixlore.dev>
-References: <433497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: remove with lib and rec
+Date: Thu, 14 Aug 2025 08:52:27 +0000
+Message-ID: <433311.merged.1755161547@nixpkgs.nixlore.dev>
+In-Reply-To: <433311@nixpkgs.nixlore.dev>
+References: <433311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433497#pullrequestreview-3119616970
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433311
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as d32ba1a0ccd47279ac813620d897acc8b6074bfe.
