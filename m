@@ -1,24 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
-Date: Thu, 14 Aug 2025 15:03:54 +0000
-Message-ID: <429745.rc2276898647@nixpkgs.nixlore.dev>
-In-Reply-To: <429745.rc2251320166@nixpkgs.nixlore.dev>
-References: <429745@nixpkgs.nixlore.dev> <429745.rc2251320166@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 15:31:19 +0000
+Message-ID: <429745.r3121057778@nixpkgs.nixlore.dev>
+In-Reply-To: <429745@nixpkgs.nixlore.dev>
+References: <429745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#discussion_r2276898647
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#pullrequestreview-3121057778
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -101,7 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
->          (stdenv.hostPlatform.isLinux && !withBundledLLVM && !stdenv.targetPlatform.isFreeBSD && useLLVM)
->          "--push-state --as-needed -L${llvmPackages.libcxx}/lib -lc++ -lc++abi -lLLVM-${lib.versions.major llvmPackages.llvm.version} --pop-state"
->      ++ optional (stdenv.hostPlatform.isDarwin && !withBundledLLVM) "-lc++ -lc++abi"
-> -    ++ optional stdenv.hostPlatform.isFreeBSD "-rpath ${llvmPackages.libunwind}/lib"
-> +    ++ optional (
-> +      with stdenv.hostPlatform; isFreeBSD || (isLinux && useLLVM && !withBundledLLVM)
+Changes requested.
 
-Done
+Can the commit message please explain why each of these changes is being made?
