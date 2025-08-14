@@ -1,25 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "tiled: 1.11.2 -> 1.11.90", disable auto update
-Date: Thu, 14 Aug 2025 08:29:15 +0000
-Message-ID: <433572.c3187472498@nixpkgs.nixlore.dev>
-In-Reply-To: <433572@nixpkgs.nixlore.dev>
-References: <433572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-serve: 2024-09-18 -> 2024-09-20
+Date: Thu, 14 Aug 2025 08:35:38 +0000
+Message-ID: <433594.c3187492558@nixpkgs.nixlore.dev>
+In-Reply-To: <433594@nixpkgs.nixlore.dev>
+References: <433594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433572#issuecomment-3187472498
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433594#issuecomment-3187492558
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ideally the package maintainer catches the version and acts accordingly
+## `nixpkgs-review` result
 
-This won't really work, because auto bumps are often merged by non-maintainers after a while.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You could add an assert to guard against this specific version, so that eval will fail. But that would effectively just disable auto-updates until v1.12 is released.  You could also directly disable auto updates via a `# nixpkgs-update: no auto update` comment somewhere.
+Command: `nixpkgs-review pr 433594`
+Commit: `fb9ceb585b2707035ed298b121321f5481d9a31f`
 
-Or, you can write a custom update script to guard against this odd upstream behavior. Maybe using `nix-update-script` with a custom version regex is already enough - it should work for quite a while to use a regex to match only single-digit-patch versions.
+---
+### `x86_64-linux`
 
-> Maybe the bot can compare the date when the version tag was released as a safety feature?
+  :white_check_mark: 1 package built:
 
-That won't work for any package that releases multiple major/minor versions and could also lead to downgrades.
+- nix-serve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-serve
