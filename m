@@ -1,55 +1,55 @@
 From: "Arne-Zillhardt" <Arne-Zillhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.fine-cmdline-nvim: init at 2025-06-15
-Date: Thu, 14 Aug 2025 04:04:32 +0000
-Message-ID: <433552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.fine-cmdline-nvim: init at 2025-06-15
+Date: Thu, 14 Aug 2025 04:04:33 +0000
+Message-ID: <433552.patch.20f95217d5e1@nixpkgs.nixlore.dev>
+In-Reply-To: <433552@nixpkgs.nixlore.dev>
+References: <433552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433552/commits/20f95217d5e15d8f4597c1079e5ffa9394f2b8bd
 X-GitHub-Login: Arne-Zillhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added [fine-cmdline.nvim](https://github.com/VonHeikemen/fine-cmdline.nvim?tab=readme-ov-file) via vimPluginsUpdater
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433552
-base-commit: 89723d1c9c8e4230dd067813d3cd56b70cb8e719
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index fe343e2881de..cee0dbe08594 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4838,6 +4838,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  fine-cmdline-nvim = buildVimPlugin {
++    pname = "fine-cmdline.nvim";
++    version = "2025-06-15";
++    src = fetchFromGitHub {
++      owner = "VonHeikemen";
++      repo = "fine-cmdline.nvim";
++      rev = "7db181d1cb294581b12a036eadffffde762a118f";
++      sha256 = "0991l33f37vpc5plw3c5rwm92sn08gfrlzqy8y1cn06f4p6ll78b";
++    };
++    meta.homepage = "https://github.com/VonHeikemen/fine-cmdline.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   firenvim = buildVimPlugin {
+     pname = "firenvim";
+     version = "2025-03-22";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 1b622615869f..9ecd045dfb5c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -370,6 +370,7 @@ https://github.com/bakpakin/fennel.vim/,,
+ https://github.com/wincent/ferret/,,
+ https://github.com/bogado/file-line/,,
+ https://github.com/lewis6991/fileline.nvim/,,
++https://github.com/VonHeikemen/fine-cmdline.nvim/,HEAD,
+ https://github.com/glacambre/firenvim/,HEAD,
+ https://github.com/andviro/flake8-vim/,,
+ https://github.com/folke/flash.nvim/,HEAD,
