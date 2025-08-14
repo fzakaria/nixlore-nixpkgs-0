@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tbudd" <tbudd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.15.70 -> 2.15.77
-Date: Thu, 14 Aug 2025 20:47:30 +0000
-Message-ID: <433737.merged.1755204450@nixpkgs.nixlore.dev>
-In-Reply-To: <433737@nixpkgs.nixlore.dev>
-References: <433737@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: immich
+Date: Thu, 14 Aug 2025 20:47:59 +0000
+Message-ID: <433721.c3189832060@nixpkgs.nixlore.dev>
+In-Reply-To: <433721@nixpkgs.nixlore.dev>
+References: <433721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433737
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433721#issuecomment-3189832060
+X-GitHub-Login: tbudd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c7583913e0630a123f142a6ead876698ae4afdb.
+My apologies. I don't fully understand how all this works.
+Thank you.
