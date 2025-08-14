@@ -1,17 +1,15 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxPackages.prl-tools: 20.4.0-55980 -> 20.4.1-55996
-Date: Thu, 14 Aug 2025 08:55:13 +0000
-Message-ID: <433597.r3119664289@nixpkgs.nixlore.dev>
-In-Reply-To: <433597@nixpkgs.nixlore.dev>
-References: <433597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screenly-cli: 1.0.3 -> 1.0.4
+Date: Thu, 14 Aug 2025 09:00:58 +0000
+Message-ID: <433587.merged.1755162058@nixpkgs.nixlore.dev>
+In-Reply-To: <433587@nixpkgs.nixlore.dev>
+References: <433587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433597#pullrequestreview-3119664289
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433587
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+Merged into master as 8cd4568957cf7141b74e32e3d87c6220c3390f20.
