@@ -1,60 +1,17 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_plex_1.41.9.9961-46083195d_=E2=86=92_1.42.1.100?= =?utf-8?q?60-4e8b05daf?=
-Date: Thu, 14 Aug 2025 20:02:54 +0000
-Message-ID: <433765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: fix overflowing `fromHexString` tests and example
+Date: Thu, 14 Aug 2025 20:04:52 +0000
+Message-ID: <433710.c3189728351@nixpkgs.nixlore.dev>
+In-Reply-To: <433710@nixpkgs.nixlore.dev>
+References: <433710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433765
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433710#issuecomment-3189728351
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+I’ve fixed that and added some more tests for some really bad behaviour of this function.
 
-- Unstable (25.11)
-
-### Package name
-
-plex
-
-### Upstream version
-
-1.42.1.10060-4e8b05daf
-
-### Nixpkgs version
-
-1.41.9.9961-46083195d
-
-### Changelog
-
-https://forums.plex.tv/t/plex-media-server/30447/687
-
-### Additional context
-
-Plex recently sent out an email and posted an announcement about a vulnerability in the current version: https://forums.plex.tv/t/plex-media-server-security-update/928341
-
-### Notify maintainers
-
-@badmutex @Forkk @LnL7 @pjones @thoughtpolice @MayNiklas
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/433765
+@woojiq @Janik-Haag I think it is unfortunate that this was merged as part of https://github.com/NixOS/nixpkgs/pull/318712, despite the PR it was cherry‐picked from having [a blocking review](https://github.com/NixOS/nixpkgs/pull/266705#pullrequestreview-1726432295) from @infinisil from half a year prior pointing out serious problems with this function. If those had been addressed this wouldn’t be blocking correctness fixes in Nix implementations and an update of our toml11 package, and we wouldn’t have shipped behaviour like `lib.fromHexString "1\nwhoops = {}" == 1` as public API in two Nixpkgs releases. Not sure what to do now. I lean towards deprecating the function for eventual removal; its name is inconsistent with other functions like `lib.toIntBase10`, we would have to make breaking changes anyway to give it reasonable behaviour, and its only in‐tree user restricts the format much more heavily and could have this implementation inlined at no real cost.
