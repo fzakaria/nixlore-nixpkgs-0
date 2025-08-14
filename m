@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] python3Packages.ansible: 11.4.0 -> 11.8.0
-Date: Thu, 14 Aug 2025 07:02:03 +0000
-Message-ID: <431635.merged.1755154923@nixpkgs.nixlore.dev>
-In-Reply-To: <431635@nixpkgs.nixlore.dev>
-References: <431635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aegis-rs: init at 0.4.0
+Date: Thu, 14 Aug 2025 07:23:51 +0000
+Message-ID: <431714.rc2275715845@nixpkgs.nixlore.dev>
+In-Reply-To: <431714.patch.7ba7edad0309@nixpkgs.nixlore.dev>
+References: <431714@nixpkgs.nixlore.dev> <431714.patch.7ba7edad0309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431635
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431714#discussion_r2275715845
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e8dc9544f077612083fddf70043d3c37fc06b04f.
+> diff --git a/pkgs/by-name/ae/aegis-rs/package.nix b/pkgs/by-name/ae/aegis-rs/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    homepage = "https://github.com/Granddave/aegis-rs";
+> +    changelog = "https://github.com/Granddave/aegis-rs/releases/tag/v${version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ tennox ];
+> +    mainProgram = "aegis-rs";
+> +    platforms = lib.platforms.all;
+> +  };
+> +}
+
+```suggestion
+})
+```
