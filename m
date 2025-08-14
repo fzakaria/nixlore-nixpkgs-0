@@ -1,19 +1,28 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0.20250717_=E2=86=92_2.3.0-untagged-20?= =?utf-8?q?25-08-14?=
-Date: Thu, 14 Aug 2025 07:20:14 +0000
-Message-ID: <433400.r3119314444@nixpkgs.nixlore.dev>
-In-Reply-To: <433400@nixpkgs.nixlore.dev>
-References: <433400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rumno: init at 0-unstable-2025-08-13
+Date: Thu, 14 Aug 2025 07:27:47 +0000
+Message-ID: <433540.rc2275725502@nixpkgs.nixlore.dev>
+In-Reply-To: <433540.patch.5338dc64c253@nixpkgs.nixlore.dev>
+References: <433540@nixpkgs.nixlore.dev> <433540.patch.5338dc64c253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433400#pullrequestreview-3119314444
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433540#discussion_r2275725502
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/rumno.nix b/nixos/modules/services/misc/rumno.nix
+> @@ -0,0 +1,66 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib;
 
-Version bump
+https://nix.dev/guides/best-practices#with-scopes
 
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+I don't think you need `with lib;` here.
