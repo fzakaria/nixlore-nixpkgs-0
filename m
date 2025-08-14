@@ -1,49 +1,22 @@
-From: "bdim404" <bdim404@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloudflare-ddns: init at 2.0
-Date: Thu, 14 Aug 2025 05:43:57 +0000
-Message-ID: <433367.c3187029529@nixpkgs.nixlore.dev>
-In-Reply-To: <433367@nixpkgs.nixlore.dev>
-References: <433367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rumno: init at 0-unstable-2025-08-13
+Date: Thu, 14 Aug 2025 05:44:40 +0000
+Message-ID: <433540.rc2275541269@nixpkgs.nixlore.dev>
+In-Reply-To: <433540.patch.b822353e11d7@nixpkgs.nixlore.dev>
+References: <433540@nixpkgs.nixlore.dev> <433540.patch.b822353e11d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433367#issuecomment-3187029529
-X-GitHub-Login: bdim404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433540#discussion_r2275541269
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ru/rumno/package.nix b/pkgs/by-name/ru/rumno/package.nix
+> @@ -0,0 +1,53 @@
+> +{
+> +  lib,
+> +  stdenv,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433367`
-
-Logs: https://github.com/bdim404/nixpkgs-review-gha/actions/runs/16956881503
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cloudflare-ddns
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cloudflare-ddns
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cloudflare-ddns
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cloudflare-ddns
+```suggestion
+```
