@@ -1,17 +1,31 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
-Date: Thu, 14 Aug 2025 02:47:13 +0000
-Message-ID: <433252.c3186566532@nixpkgs.nixlore.dev>
-In-Reply-To: <433252@nixpkgs.nixlore.dev>
-References: <433252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cloudflare-ddns: init at 2.0
+Date: Thu, 14 Aug 2025 02:53:55 +0000
+Message-ID: <433367.rc2275204274@nixpkgs.nixlore.dev>
+In-Reply-To: <433367.patch.5b42f3cb95bb@nixpkgs.nixlore.dev>
+References: <433367@nixpkgs.nixlore.dev> <433367.patch.5b42f3cb95bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#issuecomment-3186566532
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433367#discussion_r2275204274
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should add an variant of opencascade-occt built with vtk support in all-packages.nix that can be used by build123d. Maybe occtWithVtk？ not sure if it is good compared with opencascade-occtWithVtk or other form.
+> diff --git a/pkgs/by-name/cl/cloudflare-ddns/package.nix b/pkgs/by-name/cl/cloudflare-ddns/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +          gawk
+> +          gnugrep
+> +        ]
+> +      }
+> +
+> +    runHook postInstall
+> +  '';
+> +
 
-I agree! I think I would prefer `opencascade-occtWithVtk` if only for the reason that it'll be grouped with the other `opencascade` packages.
+```suggestion
+
+  passthru.updateScript = nix-update-script { };
+
+```
