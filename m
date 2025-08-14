@@ -1,27 +1,29 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] home-assistant-custom-components.octopus_energy: init at 16.0.2
-Date: Thu, 14 Aug 2025 14:56:05 +0000
-Message-ID: <433673.c3188761252@nixpkgs.nixlore.dev>
-In-Reply-To: <433673@nixpkgs.nixlore.dev>
-References: <433673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: fetch SSH submodules as HTTPS
+Date: Thu, 14 Aug 2025 14:58:10 +0000
+Message-ID: <433681.c3188768434@nixpkgs.nixlore.dev>
+In-Reply-To: <433681@nixpkgs.nixlore.dev>
+References: <433681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433673#issuecomment-3188761252
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433681#issuecomment-3188768434
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm not interested merging any on-by-default config for these insteadOf URLs; however, I **am** interested in merging something that would let you set these options in your specific derivation that involves submodules, so if the upstream remote had inconvenient or misshapen remotes, you could fix it up.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Something like this (very not attached to the specific names, syntax, etc):
 
-Command: `nixpkgs-review pr 433673`
-Commit: `00aa298fa0659b4db8af11d664a1d10c029a8453`
+```nix
+fetchgit {
+  ...
+  postInit = ''
+    git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+    git config --global url."https://gitlab.com/".insteadOf ssh://git@gitlab.com/
+  '';
+}
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.octopus_energy
+This derivation-specific code would then run as a hook in `clone` between `init_remote` and `checkout_ref`.
