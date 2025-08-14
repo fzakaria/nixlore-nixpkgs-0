@@ -1,15 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: init at 0.3.4
-Date: Thu, 14 Aug 2025 06:41:35 +0000
-Message-ID: <432759.r3119204204@nixpkgs.nixlore.dev>
-In-Reply-To: <432759@nixpkgs.nixlore.dev>
-References: <432759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-etherscan-api: init at 2.1.0
+Date: Thu, 14 Aug 2025 06:48:33 +0000
+Message-ID: <432996.c3187168148@nixpkgs.nixlore.dev>
+In-Reply-To: <432996@nixpkgs.nixlore.dev>
+References: <432996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432759#pullrequestreview-3119204204
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432996#issuecomment-3187168148
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432996`
+Commit: `a00ce53c43338806925ce6fd371e7c3432c3c655`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-etherscan-api
+- python312Packages.python-etherscan-api.dist
+- python313Packages.python-etherscan-api
+- python313Packages.python-etherscan-api.dist
