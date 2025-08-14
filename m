@@ -1,20 +1,60 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "jf-uu" <jf-uu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plex: Urgent Update
-Date: Thu, 14 Aug 2025 20:02:38 +0000
-Message-ID: <433764@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_plex_1.41.9.9961-46083195d_=E2=86=92_1.42.1.100?= =?utf-8?q?60-4e8b05daf?=
+Date: Thu, 14 Aug 2025 20:02:54 +0000
+Message-ID: <433765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433764
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433765
+X-GitHub-Login: jf-uu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/09698584-1966-4451-93f6-782e7449f4ca
+### Nixpkgs version
 
-Plex just sent out this email, and the versions of Plex on Stable and Unstable both fall within this range.
+- Unstable (25.11)
+
+### Package name
+
+plex
+
+### Upstream version
+
+1.42.1.10060-4e8b05daf
+
+### Nixpkgs version
+
+1.41.9.9961-46083195d
+
+### Changelog
+
+https://forums.plex.tv/t/plex-media-server/30447/687
+
+### Additional context
+
+Plex recently sent out an email and posted an announcement about a vulnerability in the current version: https://forums.plex.tv/t/plex-media-server-security-update/928341
+
+### Notify maintainers
 
 @badmutex @Forkk @LnL7 @pjones @thoughtpolice @MayNiklas
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/433764
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433765
