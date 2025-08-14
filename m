@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gruvbox-plus-icons: 6.2.0 -> 6.3.0
-Date: Thu, 14 Aug 2025 08:41:35 +0000
-Message-ID: <433596.patch.75a97f79c2f5@nixpkgs.nixlore.dev>
-In-Reply-To: <433596@nixpkgs.nixlore.dev>
-References: <433596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-serve: 2024-09-18 -> 2024-09-20
+Date: Thu, 14 Aug 2025 08:42:40 +0000
+Message-ID: <433594.rc2275924884@nixpkgs.nixlore.dev>
+In-Reply-To: <433594.rc2275911986@nixpkgs.nixlore.dev>
+References: <433594@nixpkgs.nixlore.dev> <433594.rc2275911986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433596/commits/75a97f79c2f52fffe4e098c2c6a01b4b60fc632c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433594#discussion_r2275924884
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gruvbox-plus-icons/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-serve/package.nix b/pkgs/by-name/ni/nix-serve/package.nix
+> @@ -6,14 +6,13 @@
+> [...]
+>  let
+> -  rev = "77ffa33d83d2c7c6551c5e420e938e92d72fec24";
+> -  sha256 = "sha256-MJRdVO2pt7wjOu5Hk0eVeNbk5bK5+Uo/Gh9XfO4OlMY=";
+> -  nix = nixVersions.nix_2_24;
+> -  inherit (nix.perl-bindings) perl;
+> +  rev = "a7e046db4b29d422fc9aac60ea6b82b31399951a";
+> +  sha256 = "sha256-6ZQ0OLijq6UtOtUqRdFC19+helhU0Av6MvGCZf6XmcQ=";
+> +  nix = nixVersions.stable;
 
-diff --git a/pkgs/by-name/gr/gruvbox-plus-icons/package.nix b/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
-index a0e610a6d52c..b0b8591bca1b 100644
---- a/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
-+++ b/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gruvbox-plus-icons";
--  version = "6.2.0";
-+  version = "6.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "SylEleuth";
-     repo = "gruvbox-plus-icon-pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MCof2CFQfh/ChFNlsxw9BmrFf1A804HzWoHJdNsrW74=";
-+    hash = "sha256-4UJOiDdw5BxtOjLQjCpkQnUwQRs49GZTShpcElWjAU8=";
-   };
- 
-   patches = [ ./folder-color.patch ];
+Well, that would be on lix folks to resolve, but I'm also thinking overriding with a different Nix version in principle. (not that I'd need it, feel free to ignore)
