@@ -1,15 +1,24 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rustrland: init at 0.3.2
-Date: Thu, 14 Aug 2025 01:25:15 +0000
-Message-ID: <433510.c3186373260@nixpkgs.nixlore.dev>
-In-Reply-To: <433510@nixpkgs.nixlore.dev>
-References: <433510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: remove libxcrypt on 3.13 and newer
+Date: Thu, 14 Aug 2025 01:29:58 +0000
+Message-ID: <433475.c3186381760@nixpkgs.nixlore.dev>
+In-Reply-To: <433475@nixpkgs.nixlore.dev>
+References: <433475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433510#issuecomment-3186373260
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433475#issuecomment-3186381760
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please go through: [How to become a maintainer](https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-become-a-maintainer) and add yourself as a maintainer first.
+Backport failed for `staging-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-25.05
+git worktree add -d .worktree/backport-433475-to-staging-25.05 origin/staging-25.05
+cd .worktree/backport-433475-to-staging-25.05
+git switch --create backport-433475-to-staging-25.05
+git cherry-pick -x 8dbf0b34233f0c8da3d584c591f57d6ce1a3e5c3
+```
