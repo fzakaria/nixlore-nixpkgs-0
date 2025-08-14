@@ -1,44 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dataset: modernize
-Date: Thu, 14 Aug 2025 08:18:01 +0000
-Message-ID: <433476.c3187435313@nixpkgs.nixlore.dev>
-In-Reply-To: <433476@nixpkgs.nixlore.dev>
-References: <433476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-init: init at 0.1.0
+Date: Thu, 14 Aug 2025 08:19:06 +0000
+Message-ID: <433154.c3187439230@nixpkgs.nixlore.dev>
+In-Reply-To: <433154@nixpkgs.nixlore.dev>
+References: <433154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433476#issuecomment-3187435313
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154#issuecomment-3187439230
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433476`
-Commit: `85bde34d9b6e711c8ce14fc728f7263b0bf817ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- androguard (python313Packages.androguard)
-- androguard.dist (python313Packages.androguard.dist)
-- apkleaks
-- apkleaks.dist
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- fdroidserver
-- fdroidserver.dist
-- jadx
-- python312Packages.androguard
-- python312Packages.androguard.dist
-- python312Packages.dataset
-- python312Packages.dataset.dist
-- python313Packages.dataset
-- python313Packages.dataset.dist
-- quark-engine
-- quark-engine.dist
+I booted my laptop with this patch included and everything looks fine. One weird thing is that none of the `log::info!` calls from the switch-root service made it into the system journal. I do see a log line from the `find-etc` service though. I didn't yet figure out the difference between the two services.
