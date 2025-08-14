@@ -1,15 +1,29 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-addr2line: init at 0.25.0
-Date: Thu, 14 Aug 2025 07:59:41 +0000
-Message-ID: <431216.r3119442896@nixpkgs.nixlore.dev>
-In-Reply-To: <431216@nixpkgs.nixlore.dev>
-References: <431216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onlyoffice-desktopeditors-unwrapped: init at 9.0.4
+Date: Thu, 14 Aug 2025 08:10:02 +0000
+Message-ID: <431070.rc2275823786@nixpkgs.nixlore.dev>
+In-Reply-To: <431070.patch.2f3acb0f3369@nixpkgs.nixlore.dev>
+References: <431070@nixpkgs.nixlore.dev> <431070.patch.2f3acb0f3369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431216#pullrequestreview-3119442896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431070#discussion_r2275823786
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/on/onlyoffice-desktopeditors-unwrapped/package.nix b/pkgs/by-name/on/onlyoffice-desktopeditors-unwrapped/package.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +    glibc
+> +    gcc-unwrapped.lib
+> +    libudev0-shim
+> +    pulseaudio
+> +  ];
+> +
+> +in
+> +stdenv.mkDerivation (self: {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
