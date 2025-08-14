@@ -1,57 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf_32: init at 32.0
-Date: Thu, 14 Aug 2025 20:26:15 +0000
-Message-ID: <433770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf_32: init at 32.0
+Date: Thu, 14 Aug 2025 20:26:16 +0000
+Message-ID: <433770.patch.198a30ffaa96@nixpkgs.nixlore.dev>
+In-Reply-To: <433770@nixpkgs.nixlore.dev>
+References: <433770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433770/commits/198a30ffaa961bd5992ca9f77ab54f546a4a7ad7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v32.0
-
-Diff: https://github.com/protocolbuffers/protobuf/compare/v31.1...v32.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/protobuf/32.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix            | 2 ++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/32.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433770
-base-commit: 03e7d593018ee953459c483f2c29d002f378b5d5
+diff --git a/pkgs/development/libraries/protobuf/32.nix b/pkgs/development/libraries/protobuf/32.nix
+new file mode 100644
+index 000000000000..6e01d419168e
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/32.nix
+@@ -0,0 +1,9 @@
++{ callPackage, ... }@args:
++
++callPackage ./generic.nix (
++  {
++    version = "32.0";
++    hash = "sha256-kiA0P6ZU0i9vxpNjlusyMsFkvDb5DkoiH6FwE/q8FMI=";
++  }
++  // args
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82f13ae44c9a..5bedb82a6d4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9056,6 +9056,7 @@ with pkgs;
+ 
+   inherit
+     ({
++      protobuf_32 = callPackage ../development/libraries/protobuf/32.nix { };
+       protobuf_31 = callPackage ../development/libraries/protobuf/31.nix { };
+       protobuf_30 = callPackage ../development/libraries/protobuf/30.nix { };
+       protobuf_29 = callPackage ../development/libraries/protobuf/29.nix {
+@@ -9068,6 +9069,7 @@ with pkgs;
+         abseil-cpp = abseil-cpp_202103;
+       };
+     })
++    protobuf_32
+     protobuf_31
+     protobuf_30
+     protobuf_29
