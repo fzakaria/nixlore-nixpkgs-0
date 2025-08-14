@@ -1,29 +1,53 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove nixfmt from update scripts' shebangs
-Date: Thu, 14 Aug 2025 11:18:27 +0000
-Message-ID: <433588.c3188086997@nixpkgs.nixlore.dev>
-In-Reply-To: <433588@nixpkgs.nixlore.dev>
-References: <433588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mangayomi: 0.6.3 -> 0.6.35
+Date: Thu, 14 Aug 2025 11:20:13 +0000
+Message-ID: <433632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433588#issuecomment-3188086997
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433632
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike more user-interactive workflows and/or git hooks where copying nixpkgs to store would be noticeable and frustrating, an update script could probably get away it as it does other slow actions anyway. But the perfectionist in me would still like to explore other options before resorting to an unnecessary copy-to-store.
+## Things done
 
-That said, `nix --extra-experimental-features 'flakes nix-command' fmt` could turn out to be the best simple solution to making the correct formatter available to update scripts.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I believe it is also compatible with https://github.com/NixOS/nixpkgs/issues/425551, so long as the CWD is _somewhere_ within the nixpkgs working tree? It wouldn't work if the user was trying to run update scripts from outside their nixpkgs repo, of course.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Include an additional shebang to load the nixpkgs shell is another option, but isn't really compatible with https://github.com/NixOS/nixpkgs/issues/425551 because it'd have to reference the CWD.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-For me _I think_ the ideal solution looks like some combination of `-E 'with import ../../../.. {}; mkShell { packages = [ <list of packages> ]; }'` (proposed in https://github.com/NixOS/nixpkgs/issues/425551), together with exposing some CI-pinned stuff in the main `pkgs` tree, so that something like `ci.treefmt` could be included in such a shell.
+Add a :+1: [reaction] to [pull requests you find important].
 
-That said, `-E 'with import ../../../.. {}; mkShell { packages = [ <list of packages> ]; }'` is much more verbose than `-p <list of packages>`, so I think we may struggle to get update-script authors & maintainers on board...
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Or maybe we could expose the nixpkgs shell itself in the `pkgs` tree (`pkgs.dev-shell`)? This could then be overridden by update-scripts to add additional input packages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433632
+base-commit: a88351569f8d9f2c2d2e53d7147355f4dc3ba4e3
