@@ -1,39 +1,52 @@
 From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib/tests/test-with-nix: run misc.nix tests in the derivation
-Date: Thu, 14 Aug 2025 16:29:03 +0000
-Message-ID: <433729.patch.67ef2657ff6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib/tests/test-with-nix: remove broken import ./check-eval
+Date: Thu, 14 Aug 2025 16:29:04 +0000
+Message-ID: <433729.patch.c2698371ef82@nixpkgs.nixlore.dev>
 In-Reply-To: <433729@nixpkgs.nixlore.dev>
 References: <433729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729/commits/67ef2657ff6e3e8ece62a7a08b4231573a052a15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729/commits/c2698371ef823bb2158015a39347576ce0fcffe3
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would have allowed us to catch to fromTOML regression in
-[1] without waiting for the dogfooding on master, since previously
-these tests [2] were not run for the Nix/Lix under test - only the host
-nix.
-
-[1]: https://github.com/NixOS/nix/pull/13741
-[2]: https://github.com/NixOS/nixpkgs/pull/433710
+This doesn't do the right thing here, because it evaluates
+the test with nix that is evaluating the `nixpkgs-lib-tests-nix-${nix.version}`
+derivation, not the Nix/Lix under test. This was just really busted for a long
+time.
 ---
- lib/tests/test-with-nix.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ lib/tests/check-eval.nix    | 10 ----------
+ lib/tests/test-with-nix.nix |  1 -
+ 2 files changed, 11 deletions(-)
+ delete mode 100644 lib/tests/check-eval.nix
 
+diff --git a/lib/tests/check-eval.nix b/lib/tests/check-eval.nix
+deleted file mode 100644
+index 2ef7580e5857..000000000000
+--- a/lib/tests/check-eval.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# Throws an error if any of our lib tests fail.
+-
+-let
+-  tests = [
+-    "misc"
+-    "systems"
+-  ];
+-  all = builtins.concatLists (map (f: import (./. + "/${f}.nix")) tests);
+-in
+-if all == [ ] then null else throw (builtins.toJSON all)
 diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
-index ebbe5e0ae5cd..36db15ab32c8 100644
+index 36db15ab32c8..4e13eef4c5b1 100644
 --- a/lib/tests/test-with-nix.nix
 +++ b/lib/tests/test-with-nix.nix
-@@ -71,6 +71,9 @@ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
-     echo "Running lib/tests/systems.nix"
-     [[ $(nix-instantiate --eval --strict lib/tests/systems.nix | tee /dev/stderr) == '[ ]' ]];
- 
-+    echo "Running lib/tests/misc.nix"
-+    [[ $(nix-instantiate --eval --strict lib/tests/misc.nix | tee /dev/stderr) == '[ ]' ]];
-+
-     mkdir $out
-     echo success > $out/${nix.version}
-   ''
+@@ -18,7 +18,6 @@
+ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
+   {
+     buildInputs = [
+-      (import ./check-eval.nix)
+       (import ./fetchers.nix)
+       (import ../path/tests {
+         inherit pkgs;
