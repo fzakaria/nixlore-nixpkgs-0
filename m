@@ -1,17 +1,34 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] komikku: 1.84.0 -> 1.85.0
-Date: Thu, 14 Aug 2025 06:07:13 +0000
-Message-ID: <433468.r3119143159@nixpkgs.nixlore.dev>
-In-Reply-To: <433468@nixpkgs.nixlore.dev>
-References: <433468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ohsome-planet: init at 1.1.0
+Date: Thu, 14 Aug 2025 06:08:29 +0000
+Message-ID: <433363.rc2275579131@nixpkgs.nixlore.dev>
+In-Reply-To: <433363.patch.2eb7d7cae355@nixpkgs.nixlore.dev>
+References: <433363@nixpkgs.nixlore.dev> <433363.patch.2eb7d7cae355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433468#pullrequestreview-3119143159
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433363#discussion_r2275579131
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/oh/ohsome-planet/package.nix b/pkgs/by-name/oh/ohsome-planet/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    description = "Tool to transform OSM (history) PBF files into GeoParquet";
+> +    homepage = "https://github.com/GIScience/ohsome-planet";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [
+> +      onnimonni
+> +    ];
+> +    platforms = platforms.all;
+> +  };
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+```suggestion
+  meta = {
+    description = "Tool to transform OSM (history) PBF files into GeoParquet";
+    homepage = "https://github.com/GIScience/ohsome-planet";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ onnimonni ];
+  };
+```
