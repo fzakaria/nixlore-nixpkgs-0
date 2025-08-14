@@ -1,46 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.symbolic: 12.16.1 -> 12.16.2
-Date: Thu, 14 Aug 2025 12:10:45 +0000
-Message-ID: <433642.patch.69ccc37f2cfb@nixpkgs.nixlore.dev>
-In-Reply-To: <433642@nixpkgs.nixlore.dev>
-References: <433642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vimPlugins.themery-nvim: init at 2025-01-01
+Date: Thu, 14 Aug 2025 12:12:23 +0000
+Message-ID: <433595.r3120357246@nixpkgs.nixlore.dev>
+In-Reply-To: <433595@nixpkgs.nixlore.dev>
+References: <433595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433642/commits/69ccc37f2cfb8781db4e64f7776761f41109358d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433595#pullrequestreview-3120357246
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/symbolic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/development/python-modules/symbolic/default.nix b/pkgs/development/python-modules/symbolic/default.nix
-index 2c81f6870591..85ddd66bbb1b 100644
---- a/pkgs/development/python-modules/symbolic/default.nix
-+++ b/pkgs/development/python-modules/symbolic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "symbolic";
--  version = "12.16.1";
-+  version = "12.16.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -23,12 +23,12 @@ buildPythonPackage rec {
-     tag = version;
-     # the `py` directory is not included in the tarball, so we fetch the source via git instead
-     forceFetchGit = true;
--    hash = "sha256-Y24IreRP/YZEugvro8PxMh32qAdEbFWhMxQLfeR1clM=";
-+    hash = "sha256-1auaIvm9y6iIhRC+mU6PX7vsPok0CDVJHLd4nx5j5wU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-IUh+6lKGsVqrmbYKEu0kahiQeMGJ3cN5lu1DIj9Hd48=";
-+    hash = "sha256-uHRgV+wcdOsFqcYBMCJqy4CADN8XpXeKuVAsjI54Y9I=";
-   };
- 
-   nativeBuildInputs = [
+This is a backport from release-25.05 that adds the themery.nvim plugin to the Nixpkgs vim plugins collection. The plugin is a Neovim theme manager that allows users to easily switch between different colorschemes.
+
+- Adds themery.nvim plugin entry to the vim-plugin-names list
+- Generates the corresponding Nix package definition for the plugin
+
+### Reviewed Changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/applications/editors/vim/plugins/vim-plugin-names | Adds the GitHub repository URL for themery.nvim to the plugin list |
+| pkgs/applications/editors/vim/plugins/generated.nix | Adds the generated Nix package definition for themery-nvim plugin |
+
+---
+
+**Tip:** Customize your code reviews with copilot-instructions.md. Create the file </NixOS/nixpkgs/new/master/.github?filename=copilot-instructions.md> or learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+You can also share your feedback on Copilot code review for a chance to win a $100 gift card. [Take the survey](https://survey.alchemer.com/s3/8395654/ccr-ips).
