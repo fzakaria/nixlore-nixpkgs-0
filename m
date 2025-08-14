@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-psx: 0-unstable-2025-08-01 -> 0-unstable-2025-08-06
-Date: Thu, 14 Aug 2025 12:28:52 +0000
-Message-ID: <433645.patch.961f0bc0da5b@nixpkgs.nixlore.dev>
-In-Reply-To: <433645@nixpkgs.nixlore.dev>
-References: <433645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
+Date: Thu, 14 Aug 2025 12:29:37 +0000
+Message-ID: <433639.rc2276494564@nixpkgs.nixlore.dev>
+In-Reply-To: <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
+References: <433639@nixpkgs.nixlore.dev> <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433645/commits/961f0bc0da5b2875d7795ac9d92c05a4e9cfd4eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#discussion_r2276494564
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/beetle-psx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/libvfn/package.nix b/pkgs/by-name/li/libvfn/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  postPatch = ''
+> +    patchShebangs scripts/trace.pl scripts/ctags.sh scripts/sparse.py
+> +  '';
+> +
+> +  mesonFlags = [
+> +    "-Ddocs=disabled"
+> +    "-Dlibnvme=disabled"
+> +    "-Dprofiling=false"
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-index cbbcb4b8c0ca..000bf36786c7 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-psx" + lib.optionalString withHw "-hw";
--  version = "0-unstable-2025-08-01";
-+  version = "0-unstable-2025-08-06";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-psx-libretro";
--    rev = "6eafe85d672ace484bd6b29eeb94eb84f0b41ee1";
--    hash = "sha256-+gja4vMD+o78BxCR1SY4wLks6zOjKfU7M3a7cYg+2lc=";
-+    rev = "1e42a9076ab1ec5756d3f72e6d61923080fb2128";
-+    hash = "sha256-3k2qgAgyo3o/qwNQZsc0J1dKueZqM7jYvm9gzNkEShw=";
-   };
- 
-   extraBuildInputs = lib.optionals withHw [
+Some people might want to enable these features and it's better to make that an overridable option (if that shouldn't be done, then explain why with a comment). To make this easier you can use the `lib.strings.meson{Bool,Enable,Option}` functions to form those flags programatically.
+
+```suggestion
+    (lib.strings.mesonEnable "docs" enableDocs)
+    (lib.strings.mesonEnable "libnvme" withLibnvme)
+    # e.g. Only useful for debugging
+    (lib.strings.mesonBool "profiling" false)
+```
