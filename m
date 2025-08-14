@@ -1,19 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Lippiece" <Lippiece@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.17 -> 0.0.1-alpha.18
-Date: Thu, 14 Aug 2025 11:56:48 +0000
-Message-ID: <433635.r3120306526@nixpkgs.nixlore.dev>
-In-Reply-To: <433635@nixpkgs.nixlore.dev>
-References: <433635@nixpkgs.nixlore.dev>
+Subject: Re: v2rayn: fails to launch on x86_64-linux
+Date: Thu, 14 Aug 2025 11:57:00 +0000
+Message-ID: <433629.c3188191656@nixpkgs.nixlore.dev>
+In-Reply-To: <433629@nixpkgs.nixlore.dev>
+References: <433629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433635#pullrequestreview-3120306526
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433629#issuecomment-3188191656
+X-GitHub-Login: Lippiece
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> fixed in master
 
-I may have beaten you to updating ty one PR sooner 😂 https://github.com/NixOS/nixpkgs/pull/433634
-
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+Was it fixed by https://github.com/NixOS/nixpkgs/pull/432846, previously broken by https://github.com/NixOS/nixpkgs/pull/420536?
