@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.80.8 -> 2.82.9
-Date: Thu, 14 Aug 2025 09:22:14 +0000
-Message-ID: <433607.patch.b86faa824fac@nixpkgs.nixlore.dev>
-In-Reply-To: <433607@nixpkgs.nixlore.dev>
-References: <433607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tomcat9: 9.0.107 -> 9.0.108
+Date: Thu, 14 Aug 2025 09:27:57 +0000
+Message-ID: <433608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433607/commits/b86faa824fac2d098dd958126df9986356eb335f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #432223.
 
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index 059e5a267a1d..ac0a876710d0 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.80.8";
-+  version = "2.82.9";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ssOytMvL8Qtc8F2e7Rcd1HwllKCtncutFNFl5df2DoU=";
-+    hash = "sha256-2eexWmrVNjfOnK+upPJfUMxE+Xuo5dOyJrEFNGuCapc=";
-   };
- 
-   postPatch = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433608
+base-commit: 24abdf2e78ed067bd735380abf37156f894bad89
