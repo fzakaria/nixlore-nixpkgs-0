@@ -1,20 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: bump oldest supported nix version to 2_28
-Date: Thu, 14 Aug 2025 10:31:39 +0000
-Message-ID: <433599.c3187955565@nixpkgs.nixlore.dev>
-In-Reply-To: <433599@nixpkgs.nixlore.dev>
-References: <433599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.influxdb3-python: 0.14.0 -> 0.15.0
+Date: Thu, 14 Aug 2025 10:34:48 +0000
+Message-ID: <433606.r3120053863@nixpkgs.nixlore.dev>
+In-Reply-To: <433606@nixpkgs.nixlore.dev>
+References: <433606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433599#issuecomment-3187955565
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433606#pullrequestreview-3120053863
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 433599`
-Commit: `1a89f3c5bbd382ae2d216765bc3dfa9c338c97d3`
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
