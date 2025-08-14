@@ -1,48 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_32: init at 32.0
-Date: Thu, 14 Aug 2025 21:16:50 +0000
-Message-ID: <433770.c3189897255@nixpkgs.nixlore.dev>
-In-Reply-To: <433770@nixpkgs.nixlore.dev>
-References: <433770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] agenix-cli: 0.1.0 -> 0.1.2
+Date: Thu, 14 Aug 2025 21:16:54 +0000
+Message-ID: <433785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433770#issuecomment-3189897255
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433785
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Manual backport of #432199 (and part of a treewide) to `release-25.05`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433770`
-Commit: `198a30ffaa961bd5992ca9f77ab54f546a4a7ad7`
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- protobuf_32
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- protobuf_32
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- protobuf_32
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- protobuf_32
+GitHub: https://github.com/NixOS/nixpkgs/pull/433785
+base-commit: 8180017069637f3598d6310cd8830429bc961824
