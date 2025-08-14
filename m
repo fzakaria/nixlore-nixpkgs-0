@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.qtpbfimageplugin: 4.4 -> 4.5
-Date: Thu, 14 Aug 2025 01:30:23 +0000
-Message-ID: <433529.patch.ade504b0ec9b@nixpkgs.nixlore.dev>
-In-Reply-To: <433529@nixpkgs.nixlore.dev>
-References: <433529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sointu: init at 0.4.1-unstable-2025-08-13
+Date: Thu, 14 Aug 2025 01:30:35 +0000
+Message-ID: <433507.rc2275036135@nixpkgs.nixlore.dev>
+In-Reply-To: <433507.patch.b976804e14c6@nixpkgs.nixlore.dev>
+References: <433507@nixpkgs.nixlore.dev> <433507.patch.b976804e14c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433529/commits/ade504b0ec9baaba4aad919ae33b636e7d356e56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433507#discussion_r2275036135
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qtpbfimageplugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/so/sointu/package.nix b/pkgs/by-name/so/sointu/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Fork of 4klang that can target 386, amd64 and WebAssembly. Tools run on Windows, Mac & Linux";
+> +    mainProgram = "sointu-track";
+> +    homepage = "https://github.com/vsariola/sointu";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ martinimoe ];
+> +    platforms = platforms.linux;
 
-diff --git a/pkgs/development/libraries/qtpbfimageplugin/default.nix b/pkgs/development/libraries/qtpbfimageplugin/default.nix
-index f79ea2200196..d69a009f30e4 100644
---- a/pkgs/development/libraries/qtpbfimageplugin/default.nix
-+++ b/pkgs/development/libraries/qtpbfimageplugin/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qtpbfimageplugin";
--  version = "4.4";
-+  version = "4.5";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "QtPBFImagePlugin";
-     tag = version;
--    hash = "sha256-WcqhYDfirMfNtUJBvhZ1559NnJun9OuhhVg6o8IcVGQ=";
-+    hash = "sha256-uhlm2ELRsWwm2V87ANKT9LdhUdlbfu1I8K98npryq2I=";
-   };
- 
-   nativeBuildInputs = [
+So does it work on Darwin?
+
+> `description = "Fork of 4klang that can target 386, amd64 and WebAssembly. Tools run on Windows, Mac & Linux";`
