@@ -1,23 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet: august 2025 releases
-Date: Thu, 14 Aug 2025 07:57:37 +0000
-Message-ID: <431468.rc2275796878@nixpkgs.nixlore.dev>
-In-Reply-To: <431468.patch.51dddde44869@nixpkgs.nixlore.dev>
-References: <431468@nixpkgs.nixlore.dev> <431468.patch.51dddde44869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-addr2line: init at 0.25.0
+Date: Thu, 14 Aug 2025 07:58:34 +0000
+Message-ID: <431216.rc2275798959@nixpkgs.nixlore.dev>
+In-Reply-To: <431216.patch.07b697da7f30@nixpkgs.nixlore.dev>
+References: <431216@nixpkgs.nixlore.dev> <431216.patch.07b697da7f30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431468#discussion_r2275796878
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431216#discussion_r2275798959
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -I nixpkgs=./. -i bash -p curl jq nix gnused
-> +#!nix-shell -I nixpkgs=./. -i bash -p curl jq nix gnused nixfmt
+> diff --git a/pkgs/by-name/ru/rust-addr2line/package.nix b/pkgs/by-name/ru/rust-addr2line/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  cargoBuildFlags = "--bin addr2line --features bin";
+> +
+> +  cargoHash = "sha256-IJ+hZ36QL5Awq4vI+ajTTHwbRU4paG+bnB/TZU9bCCk=";
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
 
-`nixfmt` was removed on purpose from update scripts' shebangs in https://github.com/NixOS/nixpkgs/commit/b68cc636d3d150925699486e3122a1d8da4e4984. This is expected to be available via nixpkgs' nix-shell environment / treefmt configuration instead.
+```suggestion
 
-Removed again in #433588.
+  passthru.updateScript = nix-update-script { };
+
+```
