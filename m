@@ -1,33 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: install desktop entry in postInstall
-Date: Thu, 14 Aug 2025 15:53:56 +0000
-Message-ID: <433700.r3121134878@nixpkgs.nixlore.dev>
-In-Reply-To: <433700@nixpkgs.nixlore.dev>
-References: <433700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-08-05 -> 0-nightly-2025-08-14
+Date: Thu, 14 Aug 2025 15:56:06 +0000
+Message-ID: <433589.c3188970381@nixpkgs.nixlore.dev>
+In-Reply-To: <433589@nixpkgs.nixlore.dev>
+References: <433589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433700#pullrequestreview-3121134878
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433589#issuecomment-3188970381
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changelog: https://github.com/ruffle-rs/ruffle/compare/nightly-2025-08-05...nightly-2025-08-14
 
-## `nixpkgs-review` result
+Oh, this is interesting: https://github.com/ruffle-rs/ruffle/commit/1192cc62baa9f1acc60d8875f9fd2524f08a4b69
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433700`
-Commit: `ce4172fe8419840195357f99b6b01d8eef8e4156`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jellyfin-tui
-
-LGTM, left a non-blocking comment
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Cargo.toml lists 0.2.0 as the version, so I think we should change the `0-` prefix to that then in a follow-up PR.
