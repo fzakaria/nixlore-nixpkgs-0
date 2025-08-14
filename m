@@ -1,21 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "levigross" <levigross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.torch: 2.7.1 -> 2.8.0
-Date: Thu, 14 Aug 2025 17:12:16 +0000
-Message-ID: <431973.c3189230682@nixpkgs.nixlore.dev>
-In-Reply-To: <431973@nixpkgs.nixlore.dev>
-References: <431973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.temporalio:_1.12.0_=E2=86=92_1.?= =?utf-8?q?15.0?=
+Date: Thu, 14 Aug 2025 18:40:05 +0000
+Message-ID: <431733.r3121750886@nixpkgs.nixlore.dev>
+In-Reply-To: <431733@nixpkgs.nixlore.dev>
+References: <431733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431973#issuecomment-3189230682
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431733#pullrequestreview-3121750886
+X-GitHub-Login: levigross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Any idea?
-> 
-> It fails fetching the submodule `external/cutlass` of `https://github.com/pytorch/fbgemm`. The branch `FBGEMM` of `https://github.com/jwfromm/cutlass` (referenced from `.gitmodules`) does not provide the `3ed8d2ec4ba35ef5d9d8353826209b6f868f63d3` commit (as expected by `git submodule status`).
-> 
-> Looking further for a good way to mitigate this.
+Approved.
 
-Thanks a lot!
+Reviewed-by: levigross <levigross@users.noreply.github.com>
