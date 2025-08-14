@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] phosh: 0.44.1 -> 0.48.0
-Date: Thu, 14 Aug 2025 17:38:42 +0000
-Message-ID: <433732.c3189325183@nixpkgs.nixlore.dev>
-In-Reply-To: <433732@nixpkgs.nixlore.dev>
-References: <433732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coinmetrics-api-client: 2025.5.6.13 -> 2025.8.8.16
+Date: Thu, 14 Aug 2025 17:39:18 +0000
+Message-ID: <433713.r3121573743@nixpkgs.nixlore.dev>
+In-Reply-To: <433713@nixpkgs.nixlore.dev>
+References: <433713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433732#issuecomment-3189325183
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433713#pullrequestreview-3121573743
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change the title of this post to follow our standard `phosh: 0.44.1 -> 0.48.0` (and the commit should be named the same way.) Do the same for the other upgrade commits in this PR. See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Approved.
 
-If you haven't read https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md yet, please do.
+Reviewed-by: centromere <centromere@users.noreply.github.com>
