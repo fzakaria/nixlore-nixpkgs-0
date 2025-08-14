@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 4.0.3 -> 4.0.5
-Date: Wed, 13 Aug 2025 20:06:03 +0000
-Message-ID: <426139.c3185517083@nixpkgs.nixlore.dev>
-In-Reply-To: <426139@nixpkgs.nixlore.dev>
-References: <426139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opam: 2.3.0 -> 2.4.1
+Date: Thu, 14 Aug 2025 06:51:32 +0000
+Message-ID: <426371.c3187174659@nixpkgs.nixlore.dev>
+In-Reply-To: <426371@nixpkgs.nixlore.dev>
+References: <426371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426139#issuecomment-3185517083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426371#issuecomment-3187174659
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #433477
+We should probably fix `raylib` here as well, or what do you think @vbgl? Since @kit-ty-kate already have the patch ready it seems like it would be simple enough to do it
