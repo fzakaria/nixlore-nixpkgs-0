@@ -1,17 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "wilhelmines" <wilhelmines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pragtical: 3.6.0 -> 3.7.0
-Date: Thu, 14 Aug 2025 14:18:02 +0000
-Message-ID: <433493.r3120785303@nixpkgs.nixlore.dev>
-In-Reply-To: <433493@nixpkgs.nixlore.dev>
-References: <433493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 0.15.6 -> 0.15.7
+Date: Thu, 14 Aug 2025 14:35:34 +0000
+Message-ID: <433262.c3188686615@nixpkgs.nixlore.dev>
+In-Reply-To: <433262@nixpkgs.nixlore.dev>
+References: <433262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433493#pullrequestreview-3120785303
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433262#issuecomment-3188686615
+X-GitHub-Login: wilhelmines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: suhr <suhr@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
