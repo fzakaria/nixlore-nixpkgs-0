@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.18.3 -> 0.18.4
-Date: Thu, 14 Aug 2025 20:45:00 +0000
-Message-ID: <433692.merged.1755204300@nixpkgs.nixlore.dev>
-In-Reply-To: <433692@nixpkgs.nixlore.dev>
-References: <433692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosec: 2.22.7 -> 2.22.8
+Date: Thu, 14 Aug 2025 20:45:37 +0000
+Message-ID: <433683.r3122075034@nixpkgs.nixlore.dev>
+In-Reply-To: <433683@nixpkgs.nixlore.dev>
+References: <433683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433683#pullrequestreview-3122075034
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2944cc0850fbf211403c9b939046f3c1bd9851e7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
