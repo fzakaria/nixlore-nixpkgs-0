@@ -1,49 +1,49 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: fix systemdLibs dependency
-Date: Thu, 14 Aug 2025 11:59:49 +0000
-Message-ID: <433641.patch.0456b29ff803@nixpkgs.nixlore.dev>
-In-Reply-To: <433641@nixpkgs.nixlore.dev>
-References: <433641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gemini-cli: 0.1.18 -> 0.1.21
+Date: Thu, 14 Aug 2025 12:10:36 +0000
+Message-ID: <433591.c3188230579@nixpkgs.nixlore.dev>
+In-Reply-To: <433591@nixpkgs.nixlore.dev>
+References: <433591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433641/commits/0456b29ff803e9337002fa62113f96fc271f4c95
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433591#issuecomment-3188230579
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 22e8b68e8b05..7c31b2670255 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -24,7 +24,7 @@ let
-       libargon2,
-       libxml2,
-       pcre2,
--      systemd,
-+      systemdLibs,
-       system-sendmail,
-       valgrind,
-       xcbuild,
-@@ -58,7 +58,7 @@ let
-       ipv6Support ? true,
-       zendSignalsSupport ? true,
-       zendMaxExecutionTimersSupport ? false,
--      systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+      systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-       valgrindSupport ?
-         !stdenv.hostPlatform.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind,
-       ztsSupport ? apxs2Support,
-@@ -250,7 +250,7 @@ let
-             # Misc deps
-             ++ lib.optional apxs2Support apacheHttpd
-             ++ lib.optional argon2Support libargon2
--            ++ lib.optional systemdSupport systemd
-+            ++ lib.optional systemdSupport systemdLibs
-             ++ lib.optional valgrindSupport valgrind;
- 
-           CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 433591`
+
+Logs: https://github.com/bdim404/nixpkgs-review-gha/actions/runs/16964606583
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli
