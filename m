@@ -1,48 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sing-box: 1.11.15 -> 1.12.3, nixos/sing-box: add user and group, nixosTests.sing-box: migrate config
-Date: Thu, 14 Aug 2025 03:18:44 +0000
-Message-ID: <430835.c3186634996@nixpkgs.nixlore.dev>
-In-Reply-To: <430835@nixpkgs.nixlore.dev>
-References: <430835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cloud: 0.1.34 -> 0.1.36
+Date: Thu, 14 Aug 2025 06:54:05 +0000
+Message-ID: <430966.r3119241384@nixpkgs.nixlore.dev>
+In-Reply-To: <430966@nixpkgs.nixlore.dev>
+References: <430966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430835#issuecomment-3186634996
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430966#pullrequestreview-3119241384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are we sure the polkit/dbus rules work with dynamic user?
+Approved.
 
-Not sure, the rules are for the new resolved service that doesn't seem to work, with sing-box complaining that a default interface is missing.
+Change looks good to me.
 
-```diff
---- a/nixos/tests/sing-box.nix
-+++ b/nixos/tests/sing-box.nix
-@@ -450,6 +450,12 @@ in
-                   tag = "dns:fakeip";
-                   inet4_range = "198.18.0.0/16";
-                 }
-+                {
-+                  type = "resolved";
-+                  tag = "dns:resolved";
-+                  service = "service:resolved";
-+                  accept_default_resolvers = true;
-+                }
-               ];
-               rules = [
-                 {
-@@ -491,6 +497,12 @@ in
-                 }
-               ];
-             };
-+            services = [
-+              {
-+                type = "resolved";
-+                tag = "service:resolved";
-+              }
-+            ];
-           };
-         };
-       };
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
