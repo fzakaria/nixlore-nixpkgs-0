@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo-party: 1.7.6 -> 1.8.3
-Date: Thu, 14 Aug 2025 13:55:48 +0000
-Message-ID: <429963.merged.1755179748@nixpkgs.nixlore.dev>
-In-Reply-To: <429963@nixpkgs.nixlore.dev>
-References: <429963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
+Date: Thu, 14 Aug 2025 14:28:21 +0000
+Message-ID: <429745.rc2276801538@nixpkgs.nixlore.dev>
+In-Reply-To: <429745.rc2251320166@nixpkgs.nixlore.dev>
+References: <429745@nixpkgs.nixlore.dev> <429745.rc2251320166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429963
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#discussion_r2276801538
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9957763c49faa500869037236f049f59dc3a61c9.
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -101,7 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
+>          (stdenv.hostPlatform.isLinux && !withBundledLLVM && !stdenv.targetPlatform.isFreeBSD && useLLVM)
+>          "--push-state --as-needed -L${llvmPackages.libcxx}/lib -lc++ -lc++abi -lLLVM-${lib.versions.major llvmPackages.llvm.version} --pop-state"
+>      ++ optional (stdenv.hostPlatform.isDarwin && !withBundledLLVM) "-lc++ -lc++abi"
+> -    ++ optional stdenv.hostPlatform.isFreeBSD "-rpath ${llvmPackages.libunwind}/lib"
+> +    ++ optional (
+> +      with stdenv.hostPlatform; isFreeBSD || (isLinux && useLLVM && !withBundledLLVM)
+
+Then let's be optimistic, and just set it to `useLLVM && !withBundledLLVM`.
