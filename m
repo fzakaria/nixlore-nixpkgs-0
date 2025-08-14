@@ -1,88 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.27.5 -> 1.29.1
-Date: Thu, 14 Aug 2025 08:49:18 +0000
-Message-ID: <433600.patch.a93581ee44ee@nixpkgs.nixlore.dev>
-In-Reply-To: <433600@nixpkgs.nixlore.dev>
-References: <433600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-serve: 2024-09-18 -> 2024-09-20
+Date: Thu, 14 Aug 2025 08:54:46 +0000
+Message-ID: <433594.rc2275966846@nixpkgs.nixlore.dev>
+In-Reply-To: <433594.rc2275911986@nixpkgs.nixlore.dev>
+References: <433594@nixpkgs.nixlore.dev> <433594.rc2275911986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433600/commits/a93581ee44ee4236a5b3c52f7a22682af7652447
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433594#discussion_r2275966846
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-53859
+> diff --git a/pkgs/by-name/ni/nix-serve/package.nix b/pkgs/by-name/ni/nix-serve/package.nix
+> @@ -6,14 +6,13 @@
+> [...]
+>  let
+> -  rev = "77ffa33d83d2c7c6551c5e420e938e92d72fec24";
+> -  sha256 = "sha256-MJRdVO2pt7wjOu5Hk0eVeNbk5bK5+Uo/Gh9XfO4OlMY=";
+> -  nix = nixVersions.nix_2_24;
+> -  inherit (nix.perl-bindings) perl;
+> +  rev = "a7e046db4b29d422fc9aac60ea6b82b31399951a";
+> +  sha256 = "sha256-6ZQ0OLijq6UtOtUqRdFC19+helhU0Av6MvGCZf6XmcQ=";
+> +  nix = nixVersions.stable;
 
-Changes:
-```
-Changes with nginx 1.29.1                                        13 Aug 2025
-
-    *) Security: processing of a specially crafted login/password when using
-       the "none" authentication method in the ngx_mail_smtp_module might
-       cause worker process memory disclosure to the authentication server
-       (CVE-2025-53859).
-
-    *) Change: now TLSv1.3 certificate compression is disabled by default.
-
-    *) Feature: the "ssl_certificate_compression" directive.
-
-    *) Feature: support for 0-RTT in QUIC when using OpenSSL 3.5.1 or newer.
-
-    *) Bugfix: the 103 response might be buffered when using HTTP/2 and the
-       "early_hints" directive.
-
-    *) Bugfix: in handling "Host" and ":authority" header lines with equal
-       values when using HTTP/2; the bug had appeared in 1.17.9.
-
-    *) Bugfix: in handling "Host" header lines with a port when using
-       HTTP/3.
-
-    *) Bugfix: nginx could not be built on NetBSD 10.0.
-
-    *) Bugfix: in the "none" parameter of the "smtp_auth" directive.
-
-Changes with nginx 1.29.0                                        24 Jun 2025
-
-    *) Feature: support for response code 103 from proxy and gRPC backends;
-       the "early_hints" directive.
-
-    *) Feature: loading of secret keys from hardware tokens with OpenSSL
-       provider.
-
-    *) Feature: support for the "so_keepalive" parameter of the "listen"
-       directive on macOS.
-
-    *) Change: the logging level of SSL errors in a QUIC handshake has been
-       changed from "error" to "crit" for critical errors, and to "info" for
-       the rest; the logging level of unsupported QUIC transport parameters
-       has been lowered from "info" to "debug".
-
-    *) Change: the native nginx/Windows binary release is now built using
-       Windows SDK 10.
-
-    *) Bugfix: nginx could not be built by gcc 15 if ngx_http_v2_module or
-       ngx_http_v3_module modules were used.
-
-    *) Bugfix: nginx might not be built by gcc 14 or newer with -O3 -flto
-       optimization if ngx_http_v3_module was used.
-
-    *) Bugfixes and improvements in HTTP/3.
-```
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index e4ece30ec374..dece0210839e 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.27.5";
--  hash = "sha256-6WrOu5wqbbigAMPdGzLsuhuBDwzVhiMtTZIeN2Z03Q4=";
-+  version = "1.29.1";
-+  hash = "sha256-xYn35+2AHdvZBK+/PeJq4k6wzOJ8dxei6U33+xLWrSc=";
- }
+Ok. Works for me.
