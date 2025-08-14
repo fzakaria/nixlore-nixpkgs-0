@@ -1,30 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aegis-rs: init at 0.4.0
-Date: Thu, 14 Aug 2025 11:17:39 +0000
-Message-ID: <431714.rc2276335916@nixpkgs.nixlore.dev>
-In-Reply-To: <431714.patch.7ba7edad0309@nixpkgs.nixlore.dev>
-References: <431714@nixpkgs.nixlore.dev> <431714.patch.7ba7edad0309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.dotnet_{8..10}.vmr: enable separateDebugInfo
+Date: Thu, 14 Aug 2025 12:00:17 +0000
+Message-ID: <432003.r3120317404@nixpkgs.nixlore.dev>
+In-Reply-To: <432003@nixpkgs.nixlore.dev>
+References: <432003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431714#discussion_r2276335916
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432003#pullrequestreview-3120317404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aegis-rs/package.nix b/pkgs/by-name/ae/aegis-rs/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  meta = {
-> +    description = "CLI tool for generating OTP codes from Aegis Authenticator vault backups";
-> +    homepage = "https://github.com/Granddave/aegis-rs";
-> +    changelog = "https://github.com/Granddave/aegis-rs/releases/tag/v${version}";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ tennox ];
-> +    mainProgram = "aegis-rs";
-> +    platforms = lib.platforms.all;
+Approved.
 
-`rustPlatform.buildRustPackage` provides a good default for this attribute
-
-```suggestion
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
