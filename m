@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomretro: 5.7.1 -> 5.7.2
-Date: Thu, 14 Aug 2025 11:07:03 +0000
-Message-ID: <431629.merged.1755169623@nixpkgs.nixlore.dev>
-In-Reply-To: <431629@nixpkgs.nixlore.dev>
-References: <431629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aegis-rs: init at 0.4.0
+Date: Thu, 14 Aug 2025 11:16:52 +0000
+Message-ID: <431714.rc2276334238@nixpkgs.nixlore.dev>
+In-Reply-To: <431714.rc2260393445@nixpkgs.nixlore.dev>
+References: <431714@nixpkgs.nixlore.dev> <431714.rc2260393445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431629
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431714#discussion_r2276334238
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8064bd582a68b41944aec3c74a4ad191494fd60a.
+> diff --git a/pkgs/by-name/ae/aegis-rs/package.nix b/pkgs/by-name/ae/aegis-rs/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    openssl
+> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    darwin.apple_sdk.frameworks.Security
+> +    darwin.apple_sdk.frameworks.SystemConfiguration
+
+you shouldn't need to add `darwin.apple-sdk` either, its in the darwin stdenv
