@@ -1,15 +1,15 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
-Date: Thu, 14 Aug 2025 12:10:41 +0000
-Message-ID: <431307.c3188230767@nixpkgs.nixlore.dev>
-In-Reply-To: <431307@nixpkgs.nixlore.dev>
-References: <431307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teamviewer: 15.67.4 -> 15.68.5 and updateScript fix
+Date: Thu, 14 Aug 2025 13:46:44 +0000
+Message-ID: <431523.c3188521006@nixpkgs.nixlore.dev>
+In-Reply-To: <431523@nixpkgs.nixlore.dev>
+References: <431523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#issuecomment-3188230767
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431523#issuecomment-3188521006
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird I wasn't able to replicate your issues on X11 (at least, not on i3wm), whether via executing the binary or passing the PR package to the Home-manager module. However, that was prior to reverting some changes which I pushed just earlier, particularly regarding Qt wrapping. That resolved the issue with invisible icons on Darwin, I wonder if it also addresses your case.
+@gador would it be possible to get this merged?
