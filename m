@@ -1,55 +1,89 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "Silvio Ankermann" <silvio.ankermann@cloudandheat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.environ-config: init at 24.1.0
-Date: Thu, 14 Aug 2025 14:16:58 +0000
-Message-ID: <433686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.environ-config: init at 24.1.0
+Date: Thu, 14 Aug 2025 14:16:59 +0000
+Message-ID: <433686.patch.60bfdc0572e2@nixpkgs.nixlore.dev>
+In-Reply-To: <433686@nixpkgs.nixlore.dev>
+References: <433686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433686/commits/60bfdc0572e2f35e706027b390b44739b7fa78a1
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-add environ-config, Python Application Configuration With Environment Variables
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/environ-config/default.nix | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/environ-config/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433686
-base-commit: bd5bf85912f001eb99bbf0e20b04b1c116a69498
+diff --git a/pkgs/development/python-modules/environ-config/default.nix b/pkgs/development/python-modules/environ-config/default.nix
+new file mode 100644
+index 000000000000..06e82efea86c
+--- /dev/null
++++ b/pkgs/development/python-modules/environ-config/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  hatch-vcs,
++  hatch-fancy-pypi-readme,
++  attrs,
++  importlib-metadata,
++  pytestCheckHook,
++  moto,
++}:
++buildPythonPackage rec {
++  pname = "environ-config";
++  version = "24.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    repo = "environ-config";
++    owner = "hynek";
++    tag = version;
++    hash = "sha256-XiJNLQgKhf9hXQfIMsfiEaHx7IHaExhphpYfOBgIT+s=";
++  };
++
++  build-system = [
++    hatchling
++    hatch-vcs
++    hatch-fancy-pypi-readme
++  ];
++
++  dependencies = [
++    attrs
++    importlib-metadata
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    moto
++  ];
++
++  pythonImportsCheck = [ "environ" ];
++
++  meta = {
++    description = "Python Application Configuration With Environment Variables";
++    homepage = "https://github.com/hynek/environ-config";
++    changelog = "https://github.com/hynek/environ-config/releases/tag/${version}";
++    license = lib.licenses.apsl20;
++    maintainers = with lib.maintainers; [ lykos153 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6f07217d973d..cac1f55f9e80 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4683,6 +4683,8 @@ self: super: with self; {
+ 
+   env-canada = callPackage ../development/python-modules/env-canada { };
+ 
++  environ-config = callPackage ../development/python-modules/environ-config { };
++
+   environmental-override = callPackage ../development/python-modules/environmental-override { };
+ 
+   environs = callPackage ../development/python-modules/environs { };
