@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shim-unsigned: 16.0 -> 16.1
-Date: Thu, 14 Aug 2025 04:05:29 +0000
-Message-ID: <433553.patch.d7224193a795@nixpkgs.nixlore.dev>
-In-Reply-To: <433553@nixpkgs.nixlore.dev>
-References: <433553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slock: 1.5 -> 1.6
+Date: Thu, 14 Aug 2025 04:08:32 +0000
+Message-ID: <433542.r3118687148@nixpkgs.nixlore.dev>
+In-Reply-To: <433542@nixpkgs.nixlore.dev>
+References: <433542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433553/commits/d7224193a795a304454ea0fa0a20a996559a42f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433542#pullrequestreview-3118687148
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shim-unsigned/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sh/shim-unsigned/package.nix b/pkgs/by-name/sh/shim-unsigned/package.nix
-index 0c0fd8d790c6..37646180c9b9 100644
---- a/pkgs/by-name/sh/shim-unsigned/package.nix
-+++ b/pkgs/by-name/sh/shim-unsigned/package.nix
-@@ -21,13 +21,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "shim";
--  version = "16.0";
-+  version = "16.1";
- 
-   src = fetchFromGitHub {
-     owner = "rhboot";
-     repo = "shim";
-     tag = version;
--    hash = "sha256-KFpt//A4/T0FRBSPuTKQH/mEIqLVEiE+Lpvuq7ec6eo=";
-+    hash = "sha256-qHZfr7ncJOsb1Cijlp6eJSMzxa34H1h4lACqceOzg+s=";
-     fetchSubmodules = true;
-   };
- 
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
