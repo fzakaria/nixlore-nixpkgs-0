@@ -1,15 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 1.7.4 -> 1.7.5
-Date: Thu, 14 Aug 2025 10:49:54 +0000
-Message-ID: <432369.c3188004775@nixpkgs.nixlore.dev>
-In-Reply-To: <432369@nixpkgs.nixlore.dev>
-References: <432369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.8.6 -> 0.8.11
+Date: Thu, 14 Aug 2025 11:09:00 +0000
+Message-ID: <432133.c3188060176@nixpkgs.nixlore.dev>
+In-Reply-To: <432133@nixpkgs.nixlore.dev>
+References: <432133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432369#issuecomment-3188004775
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432133#issuecomment-3188060176
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be replaced by #433626
+> Do you think of any reason a user would like to provide a specific version/variant of the uv binary?
+
+The `--with` that [this changelog](https://github.com/astral-sh/uv/releases/tag/0.8.7) points at allows for different uv python modules (and thereby binaries) to be installed in the project. 
+
+```console
+$ uv run --with uv==0.8.7 python -c "import uv; print(uv.find_uv_bin())"
+/Users/ben/.cache/uv/archive-v0/jMT09b3iUDPdxVVVGd_qw/bin/uv
+
+$ PYTHONPATH=./result/lib/python3.13/site-packages/ python 
+Python 3.12.11 (main, Jun  3 2025, 15:41:47) [Clang 19.1.7 ] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import uv
+>>> uv.find_uv_bin()
+'$HOME/coding/nixpkgs/result/bin/uv'
+```
