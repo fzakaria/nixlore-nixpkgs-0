@@ -1,22 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: cannot use new nix CLI without flakes
-Date: Thu, 14 Aug 2025 07:08:15 +0000
-Message-ID: <433516.c3187217587@nixpkgs.nixlore.dev>
-In-Reply-To: <433516@nixpkgs.nixlore.dev>
-References: <433516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/github-script/commits: allow reason for not cherry-picking
+Date: Thu, 14 Aug 2025 07:11:15 +0000
+Message-ID: <433387.rc2275687856@nixpkgs.nixlore.dev>
+In-Reply-To: <433387.rc2274589353@nixpkgs.nixlore.dev>
+References: <433387@nixpkgs.nixlore.dev> <433387.rc2274589353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433516#issuecomment-3187217587
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433387#discussion_r2275687856
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your "steps to reproduce" shows `nixos-rebuild --flake --file`, which should give an error because they're mutually exclusive. In the absence of flakes, `nix-build` and `nix build` will do the same thing. Why is it important which one `nixos-rebuild-ng` uses internally?
+> diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
+> @@ -175,10 +214,29 @@ module.exports = async function ({ github, context, core, dry }) {
+> [...]
+> +      core.summary.addRaw('This requires changes to the unstable `master` and `staging` branches first, before backporting them.', true)
+> +      core.summary.addRaw('', true)
+> +      core.summary.addRaw('Occasionally, commits are not cherry-picked at all, for example when updating minor versions of packages which have already advanced to the next major on unstable.', true)
+> +      core.summary.addRaw('These commits can optionally be marked with a `No-Cherry-Pick: <reason>` footer.', true)
+> +      core.summary.addRaw('', true)
+> +    }
+> +
+> +    if (results.some(({ severity, diff }) => severity == 'warning' && diff)) {
 
-Oh ok, thanks, that makes more sense. I was also confused by what was the actual objective here and assumed that what was requested is that `--flake --file` to be supported.
-
-> They have different UI.
-It doesn't really matter, but I don't see why it shouldn't be an option
-
-This is not a strong argument to migrate to the new CLI. It is very likely that someone out there depends on the output format of the old CLI (believe in me that people depend on some really weird behaviors of `nixos-rebuild`), and keeping 2 separate code paths because "the UI is different" doesn't seem to be a good motivation.
+I gave each (relevant) result a `type` - these can now easily be checked in this condition. Should be much easier to understand.
