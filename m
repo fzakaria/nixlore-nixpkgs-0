@@ -1,20 +1,41 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] aide: 0.19 -> 0.19.2
-Date: Thu, 14 Aug 2025 21:21:53 +0000
-Message-ID: <433786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aide: remove with lib
+Date: Thu, 14 Aug 2025 21:21:54 +0000
+Message-ID: <433786.patch.7322af6d5700@nixpkgs.nixlore.dev>
+In-Reply-To: <433786@nixpkgs.nixlore.dev>
+References: <433786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433786/commits/7322af6d570080b5eee2bd8b846d6da35a52b275
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #422866 and #433706 (and part of a treewide) to `release-25.05`.
-
-- [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 51104bca6e7b853662b31699baf526a57da5f2a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/433786
-base-commit: 8180017069637f3598d6310cd8830429bc961824
+ pkgs/by-name/ai/aide/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ai/aide/package.nix b/pkgs/by-name/ai/aide/package.nix
+index 9ec1e6d05692..ca594035403c 100644
+--- a/pkgs/by-name/ai/aide/package.nix
++++ b/pkgs/by-name/ai/aide/package.nix
+@@ -44,13 +44,13 @@ stdenv.mkDerivation rec {
+     "--sysconfdir=/etc"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://aide.github.io/";
+     changelog = "https://github.com/aide/aide/blob/v${version}/ChangeLog";
+     description = "File and directory integrity checker";
+     mainProgram = "aide";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ happysalada ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ happysalada ];
++    platforms = lib.platforms.linux;
+   };
+ }
