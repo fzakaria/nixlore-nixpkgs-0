@@ -1,64 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pre-commit-hooks: 5.0.0 -> 6.0.0
-Date: Thu, 14 Aug 2025 08:28:48 +0000
-Message-ID: <433593.patch.7b3b1efb477b@nixpkgs.nixlore.dev>
-In-Reply-To: <433593@nixpkgs.nixlore.dev>
-References: <433593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-serve: 2024-09-18 -> 2024-09-20
+Date: Thu, 14 Aug 2025 08:29:07 +0000
+Message-ID: <433594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433593/commits/7b3b1efb477bcba1398a7638b242707c52ec8e70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433594
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pre-commit-hooks/default.nix   | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+we don't need to pin nix, because perl bindings are stable enough.
 
-diff --git a/pkgs/development/python-modules/pre-commit-hooks/default.nix b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-index e75265573a6c..a105ca7f21e8 100644
---- a/pkgs/development/python-modules/pre-commit-hooks/default.nix
-+++ b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-@@ -7,24 +7,27 @@
-   pytestCheckHook,
-   pythonOlder,
-   ruamel-yaml,
-+  setuptools,
-   tomli,
- }:
- 
- buildPythonPackage rec {
-   pname = "pre-commit-hooks";
--  version = "5.0.0";
--  format = "setuptools";
-+  version = "6.0.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "pre-commit";
-     repo = "pre-commit-hooks";
-     tag = "v${version}";
--    hash = "sha256-BYNi/xtdichqsn55hqr1MSFwWpH+7cCbLfqmpn9cxto=";
-+    hash = "sha256-pxtsnRryTguNGYbdiQ55UhuRyJTQvFfaqVOTcCz2jgk=";
-   };
- 
--  propagatedBuildInputs = [ ruamel-yaml ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ ruamel-yaml ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
- 
-   nativeCheckInputs = [
-     gitMinimal
-@@ -50,7 +53,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Some out-of-the-box hooks for pre-commit";
-     homepage = "https://github.com/pre-commit/pre-commit-hooks";
--    changelog = "https://github.com/pre-commit/pre-commit-hooks/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/pre-commit/pre-commit-hooks/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kalbasit ];
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433594
+base-commit: d32ba1a0ccd47279ac813620d897acc8b6074bfe
