@@ -1,49 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [Backport release-25.05] amazon-q-cli: 1.12.1 -> 1.13.1; add darwin to supported platforms
-Date: Thu, 14 Aug 2025 00:37:04 +0000
-Message-ID: <428466.c3186280445@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 07:01:26 +0000
+Message-ID: <428466.merged.1755154886@nixpkgs.nixlore.dev>
 In-Reply-To: <428466@nixpkgs.nixlore.dev>
 References: <428466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428466#issuecomment-3186280445
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428466
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 428466 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16952001336
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- amazon-q-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- amazon-q-cli
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- amazon-q-cli
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- amazon-q-cli
+Merged into release-25.05 as de09b42d516192456653a8690a5820b01cad0e82.
