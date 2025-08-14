@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] galene: 0.96.3 -> 1.0
-Date: Thu, 14 Aug 2025 00:03:59 +0000
-Message-ID: <433520.patch.c42bf01655c5@nixpkgs.nixlore.dev>
-In-Reply-To: <433520@nixpkgs.nixlore.dev>
-References: <433520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
+Date: Thu, 14 Aug 2025 00:05:02 +0000
+Message-ID: <433199.rc2274902435@nixpkgs.nixlore.dev>
+In-Reply-To: <433199.rc2273313939@nixpkgs.nixlore.dev>
+References: <433199@nixpkgs.nixlore.dev> <433199.rc2273313939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433520/commits/c42bf01655c5a46f5e352e40e428ec51acdceabf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2274902435
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/galene/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    mv $out/bin/{helm-values-schema-json,schema}
+> +    mkdir $out/${finalAttrs.pname}
+> +    mv $out/bin $out/${finalAttrs.pname}/bin
+> +    install -D plugin.complete --target-directory=$out/${finalAttrs.pname}
+> +    install --mode=644 plugin.yaml --target-directory=$out/${finalAttrs.pname}
 
-diff --git a/pkgs/by-name/ga/galene/package.nix b/pkgs/by-name/ga/galene/package.nix
-index 4462e0b61321..c4fcffc2c263 100644
---- a/pkgs/by-name/ga/galene/package.nix
-+++ b/pkgs/by-name/ga/galene/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "galene";
--  version = "0.96.3";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "jech";
-     repo = "galene";
-     tag = "galene-${finalAttrs.version}";
--    hash = "sha256-loAiPfwTyPi4BKn4TNgVVde2mO119h443A+HwlLvi4g=";
-+    hash = "sha256-+ERoH2DsEMJNs3eGTBr4I+2+EdEKBfWnVRFKZ8igA6g=";
-   };
- 
--  vendorHash = "sha256-LDLKjD4qYn/Aae6GUX6gZ57+MUfKc058H+YHM0bNZV0=";
-+  vendorHash = "sha256-r9W/2Uead/EHKWnnJLL9bdA/MazLbe1UsgVXkPNFnxM=";
- 
-   ldflags = [
-     "-s"
+Sounds good, as long as this is the convention for other helm plugins.  Have you checked?
