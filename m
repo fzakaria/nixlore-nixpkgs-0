@@ -1,42 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tbudd" <tbudd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flax: 0.11.0 -> 0.11.1
-Date: Thu, 14 Aug 2025 20:31:33 +0000
-Message-ID: <433772.patch.41e856761439@nixpkgs.nixlore.dev>
-In-Reply-To: <433772@nixpkgs.nixlore.dev>
-References: <433772@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: immich
+Date: Thu, 14 Aug 2025 20:31:42 +0000
+Message-ID: <433721.c3189794915@nixpkgs.nixlore.dev>
+In-Reply-To: <433721@nixpkgs.nixlore.dev>
+References: <433721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433772/commits/41e8567614398196c8cd1ba30dc2ea1dea3d0851
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433721#issuecomment-3189794915
+X-GitHub-Login: tbudd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/flax/compare/v0.11.0...v0.11.1
+I just updated the flake and tried the build again. Same error.
 
-Changelog: https://github.com/google/flax/releases/tag/v0.11.1
----
- pkgs/development/python-modules/flax/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Thu, Aug 14, 2025 at 4:06 PM Diogo Correia ***@***.***>
+wrote:
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index ce7938805cca..82f59385f85a 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage rec {
-   pname = "flax";
--  version = "0.11.0";
-+  version = "0.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "flax";
-     tag = "v${version}";
--    hash = "sha256-Epc7o8JoDkvNMbSH4D0cGyNJtg88qsDDbE881UVBxX4=";
-+    hash = "sha256-XZ9a8wpT+XpRsg8va/OnlccSYhLVV57/kz/sVdWkE3E=";
-   };
- 
-   build-system = [
+> Closed #433721 <https://github.com/NixOS/nixpkgs/issues/433721> as
+> completed.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/433721#event-19166253711>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABESGA2R2OSAFKUTSR46AEL3NTT4TAVCNFSM6AAAAACD5GGLWGVHI2DSMVQWIX3LMV45UABCJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XDWMJZGE3DMMRVGM3TCMI>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
