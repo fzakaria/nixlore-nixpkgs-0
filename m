@@ -1,57 +1,30 @@
-From: "k2on" <k2on@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request: nixos/zero-cache
-Date: Thu, 14 Aug 2025 23:03:58 +0000
-Message-ID: <433823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pynamecheap: refactor
+Date: Thu, 14 Aug 2025 23:05:06 +0000
+Message-ID: <433818.c3190123649@nixpkgs.nixlore.dev>
+In-Reply-To: <433818@nixpkgs.nixlore.dev>
+References: <433818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433823
-X-GitHub-Login: k2on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433818#issuecomment-3190123649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the proposed module
-
-https://zero.rocicorp.dev/
-https://github.com/rocicorp/mono
-
-Zero-cache is an open source sync engine and would be great to allow applications to easily enable it, or better, have a single zero-cache instance, with multiple applications connecting to it.
-
-It connects to PostgreSQL and client user interfaces for real time updates and data syncing.
-
-### Additional context
-
-Currently there is a docker image but I am wondering if its possible to do without Docker.
-
-Here it is on Docker Hub: https://hub.docker.com/r/rocicorp/zero
-Here is the Dockerfile: https://github.com/rocicorp/mono/blob/5948f22ae60fd6dce6d62125a37f59c1d8479d78/packages/zero/Dockerfile
-
-
-### Notify maintainers
-
-
+Command: `nixpkgs-review pr 433818`
+Commit: `b0136fbe26d927b8c82219438a7bfeb774fca611`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/433823
+- python312Packages.pynamecheap
+- python312Packages.pynamecheap.dist
+- python313Packages.pynamecheap
+- python313Packages.pynamecheap.dist
