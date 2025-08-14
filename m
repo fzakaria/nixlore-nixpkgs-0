@@ -1,27 +1,19 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jspecify: init at 1.0.0
-Date: Thu, 14 Aug 2025 23:39:24 +0000
-Message-ID: <433781.rc2277950680@nixpkgs.nixlore.dev>
-In-Reply-To: <433781.rc2277940953@nixpkgs.nixlore.dev>
-References: <433781@nixpkgs.nixlore.dev> <433781.rc2277940953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awscrt: 0.27.5 -> 0.27.6
+Date: Thu, 14 Aug 2025 23:40:46 +0000
+Message-ID: <433746.r3122443256@nixpkgs.nixlore.dev>
+In-Reply-To: <433746@nixpkgs.nixlore.dev>
+References: <433746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433781#discussion_r2277950680
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433746#pullrequestreview-3122443256
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/jspecify/package.nix b/pkgs/by-name/js/jspecify/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    groupId = "org.jspecify";
-> +    artifactId = "jspecify";
-> +    inherit version;
-> +    hash = "sha256-H61ua+dVd4Hk0zcp1Jrhzcj92m/kd7sMxozjUer9+6s=";
-> +  };
-> +
-> +  installPhase = ''
-> +    install -m444 -D ${src}/share/java/*${pname}-${version}.jar "$out/share/java/${pname}-${version}.jar"
+Approved.
 
-Fixed, amended, and force-pushed.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
