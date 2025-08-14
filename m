@@ -1,70 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.click-shell: refactor
-Date: Thu, 14 Aug 2025 22:33:39 +0000
-Message-ID: <433811.patch.c8f4bb8170d4@nixpkgs.nixlore.dev>
-In-Reply-To: <433811@nixpkgs.nixlore.dev>
-References: <433811@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
+Date: Thu, 14 Aug 2025 22:33:46 +0000
+Message-ID: <433812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433811/commits/c8f4bb8170d4a0064c2178d341fc537746ec843a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433812
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/click-shell/default.nix          | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/click-shell/default.nix b/pkgs/development/python-modules/click-shell/default.nix
-index fa95216a3267..5f4536439d3e 100644
---- a/pkgs/development/python-modules/click-shell/default.nix
-+++ b/pkgs/development/python-modules/click-shell/default.nix
-@@ -5,14 +5,15 @@
-   click,
-   pytestCheckHook,
-   pytest-click,
-+  setuptools,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "click-shell";
-   version = "2.1";
--  format = "setuptools";
-+  pyproject = true;
- 
--  # PyPi release is missing tests
-   src = fetchFromGitHub {
-     owner = "clarkperkins";
-     repo = "click-shell";
-@@ -20,17 +21,18 @@ buildPythonPackage rec {
-     hash = "sha256-4QpQzg0yFuOFymGiTI+A8o6LyX78iTJMqr0ernYbilI=";
-   };
- 
--  propagatedBuildInputs = [ click ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ click ];
- 
-   nativeCheckInputs = [
-     pytest-click
-     pytestCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
-   pythonImportsCheck = [ "click_shell" ];
- 
--  preCheck = "export HOME=$(mktemp -d)";
--
-   meta = with lib; {
-     description = "Extension to click that easily turns your click app into a shell utility";
-     longDescription = ''
-@@ -40,6 +42,7 @@ buildPythonPackage rec {
-       with command completion to any click app.
-     '';
-     homepage = "https://github.com/clarkperkins/click-shell";
-+    changelog = "https://github.com/clarkperkins/click-shell/releases/tag/${src.tag}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ binsky ];
-   };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433812
+base-commit: ab475572f48faef46a675a8036ba9fbc9db30f30
