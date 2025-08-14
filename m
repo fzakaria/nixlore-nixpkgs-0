@@ -1,30 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: install desktop entry in postInstall
-Date: Thu, 14 Aug 2025 15:53:33 +0000
-Message-ID: <433700.rc2277031798@nixpkgs.nixlore.dev>
-In-Reply-To: <433700.patch.04c558495a0e@nixpkgs.nixlore.dev>
-References: <433700@nixpkgs.nixlore.dev> <433700.patch.04c558495a0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] shipwright: 9.0.2 -> 9.0.5
+Date: Thu, 14 Aug 2025 15:53:35 +0000
+Message-ID: <433677.r3121135074@nixpkgs.nixlore.dev>
+In-Reply-To: <433677@nixpkgs.nixlore.dev>
+References: <433677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433700#discussion_r2277031798
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433677#pullrequestreview-3121135074
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyfin-tui/package.nix b/pkgs/by-name/je/jellyfin-tui/package.nix
-> @@ -43,6 +43,10 @@ rustPlatform.buildRustPackage rec {
->    '';
->    doInstallCheck = true;
->  
-> +  postInstall = ''
-> +    install -Dm644 src/extra/jellyfin-tui.desktop $out/share/applications/jellyfin-tui.desktop
-> +  '';
-> +
+Approved.
 
-```suggestion
-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-    install -Dm644 src/extra/jellyfin-tui.desktop $out/share/applications/jellyfin-tui.desktop
-  '';
+You're right! Confirmed working with the environment variable.
 
-```
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
