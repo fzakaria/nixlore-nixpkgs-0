@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alexrosette" <alexrosette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mprisence: init at 1.2.4
-Date: Thu, 14 Aug 2025 20:37:52 +0000
-Message-ID: <433565.merged.1755203872@nixpkgs.nixlore.dev>
-In-Reply-To: <433565@nixpkgs.nixlore.dev>
-References: <433565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
+Date: Thu, 14 Aug 2025 20:40:09 +0000
+Message-ID: <433774.rc2277679350@nixpkgs.nixlore.dev>
+In-Reply-To: <433774.rc2277674008@nixpkgs.nixlore.dev>
+References: <433774@nixpkgs.nixlore.dev> <433774.rc2277674008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433565
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#discussion_r2277679350
+X-GitHub-Login: alexrosette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 53ced1d3fd4cc000f474ca46c04fe674f73d2d5a.
+> diff --git a/pkgs/by-name/ar/arashi/package.nix b/pkgs/by-name/ar/arashi/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Arashi icon theme";
+> +    homepage = "https://github.com/0hStormy/Arashi";
+> +    license = lib.licenses.cc-by-sa-40;
+> +    platforms = lib.platforms.all;
+> +    maintainers = with lib.maintainers; [ ];
+
+How can I become a maintainer if this is my first attempt to contribute to nixpkgs? and it's a failure at that(((
