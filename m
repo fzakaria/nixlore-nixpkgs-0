@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresql.pg_config: make overrideable
-Date: Wed, 13 Aug 2025 16:02:42 +0000
-Message-ID: <426704.merged.1755100962@nixpkgs.nixlore.dev>
-In-Reply-To: <426704@nixpkgs.nixlore.dev>
-References: <426704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mhabit: init at 1.21.0+118
+Date: Thu, 14 Aug 2025 00:37:01 +0000
+Message-ID: <426803.c3186280364@nixpkgs.nixlore.dev>
+In-Reply-To: <426803@nixpkgs.nixlore.dev>
+References: <426803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426704
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426803#issuecomment-3186280364
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9024fc95dd5b28171fb659931332cd8ae7a86eee.
+please add
+```
+  postPatch = ''
+    substituteInPlace pubspec.yaml \
+      --replace-fail "generate: true" "generate: false"
+  '';
+
+  preBuild = ''
+    substituteInPlace pubspec.yaml \
+      --replace-fail "generate: false" "generate: true"
+  '';
+```
+
+related code
+https://github.com/NixOS/nixpkgs/blob/84ac628079fb0174624475f29d75207a1357cd20/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix#L112C1-L127C9
