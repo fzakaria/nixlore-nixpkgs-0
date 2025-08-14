@@ -1,46 +1,24 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 0.56.0 -> 0.57.0
-Date: Thu, 14 Aug 2025 18:51:51 +0000
-Message-ID: <433752.patch.b881572712d7@nixpkgs.nixlore.dev>
-In-Reply-To: <433752@nixpkgs.nixlore.dev>
-References: <433752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update maintainer-list.nix
+Date: Thu, 14 Aug 2025 18:54:31 +0000
+Message-ID: <433704.c3189543737@nixpkgs.nixlore.dev>
+In-Reply-To: <433704@nixpkgs.nixlore.dev>
+References: <433704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433752/commits/b881572712d70fbe369a8834c4cbf9f20cc59883
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433704#issuecomment-3189543737
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v0.57.0
-Diff: https://github.com/Automattic/harper/compare/v0.56.0...v0.57.0
----
- pkgs/by-name/ha/harper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+From https://github.com/mattdef/nixpkgs/tree/add-rustrland it looks like you are planning to add a package. The maintainer list update should be part of the same PR in which you add your first package. It would be the first commit on that PR with title `maintainers: add mattdef`, and the change that introduces the package would be the second commit on that PR
 
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index 23d2a3671884..8a0cd15bf724 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "harper";
--  version = "0.56.0";
-+  version = "0.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${version}";
--    hash = "sha256-Ih3L+wLISnoiurqPTSQns9IBuxIJCjLbS0OQjtc3n8Q=";
-+    hash = "sha256-w9nDvjAFPd2cVJhOigGW61RZAsqo64EN1AFdeAIiAQ0=";
-   };
- 
-   buildAndTestSubdir = "harper-ls";
- 
--  cargoHash = "sha256-Ir7EDjN1+cFOc0Sm59LPmChbDwCuF6f17vg+5vwjEoo=";
-+  cargoHash = "sha256-Ljkrpk1O+WXL0GDBv7sJbSllJuhoLXMLgFfi4sI50fE=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+You can just update this PR and change the title, there is no need to close and open anew
+
+Also, looking at https://github.com/mattdef/nixpkgs/commit/13d88f9d4db24a49442fe81546a026e7d03e503b, which I assume is the commit you'd add to this PR
+
+- please use `tag` rather than `rev`
+- `with lib` is deprecated #208242 
+- `mattdef` should be a maintainer in the meta section (again, no `with`). It will build fine as long as the commit adding the maintainer preceeds the package commit
+- ideally `hash = ` rather than `sha256 = ` as the hash itself specifies the algorithm
