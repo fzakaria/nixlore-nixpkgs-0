@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzip3: 1.5.2 -> 1.5.3
-Date: Thu, 14 Aug 2025 20:09:30 +0000
-Message-ID: <433384.r3121985565@nixpkgs.nixlore.dev>
-In-Reply-To: <433384@nixpkgs.nixlore.dev>
-References: <433384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.desktop-notifier: 6.1.1 -> 6.2.0
+Date: Thu, 14 Aug 2025 20:10:19 +0000
+Message-ID: <433360.r3121988663@nixpkgs.nixlore.dev>
+In-Reply-To: <433360@nixpkgs.nixlore.dev>
+References: <433360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433384#pullrequestreview-3121985565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433360#pullrequestreview-3121988663
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Repo owner changed to `iczelial`?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
