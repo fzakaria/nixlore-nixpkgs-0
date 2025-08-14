@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.mopidyapi: init at 1.1.0
-Date: Thu, 14 Aug 2025 14:24:46 +0000
-Message-ID: <433691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.mopidyapi: init at 1.1.0
+Date: Thu, 14 Aug 2025 14:24:47 +0000
+Message-ID: <433691.patch.0d12a403da64@nixpkgs.nixlore.dev>
+In-Reply-To: <433691@nixpkgs.nixlore.dev>
+References: <433691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433691/commits/0d12a403da64c42f82e7b13182e50bf11df36136
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,72 @@ Content-Transfer-Encoding: 8bit
 Module for interacting with Mopidy via its JSON RPC API
 
 https://github.com/AsbjornOlling/mopidyapi
-
-Closes #310131
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/mopidyapi/default.nix      | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mopidyapi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433691
-base-commit: 5e67e7be9f7280632dde099ba99c45205cf6626f
+diff --git a/pkgs/development/python-modules/mopidyapi/default.nix b/pkgs/development/python-modules/mopidyapi/default.nix
+new file mode 100644
+index 000000000000..aacd9fcf7adc
+--- /dev/null
++++ b/pkgs/development/python-modules/mopidyapi/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  flit-core,
++  requests,
++  websockets,
++}:
++
++buildPythonPackage rec {
++  pname = "mopidyapi";
++  version = "1.1.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-n1BJGHFZvuGSSumEXWIjH/CiHs5w/8skhz7yfR7Jplw=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"flit"' '"flit_core"' \
++      --replace-fail "flit.buildapi" "flit_core.buildapi"
++  '';
++
++  build-system = [ flit-core ];
++
++  dependencies = [
++    requests
++    websockets
++  ];
++
++  pythonImportsCheck = [ "mopidyapi" ];
++
++  # PyPi does not include tests
++  doCheck = false;
++
++  meta = {
++    description = "Module for interacting with Mopidy via its JSON RPC API";
++    homepage = "https://github.com/AsbjornOlling/mopidyapi";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6f07217d973d..ac82de55eee1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9526,6 +9526,8 @@ self: super: with self; {
+ 
+   mopeka-iot-ble = callPackage ../development/python-modules/mopeka-iot-ble { };
+ 
++  mopidyapi = callPackage ../development/python-modules/mopidyapi { };
++
+   more-itertools = callPackage ../development/python-modules/more-itertools { };
+ 
+   more-properties = callPackage ../development/python-modules/more-properties { };
