@@ -1,63 +1,47 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] scmpuff: 0.5.0 -> 0.6.0, some quality-of-life changes
-Date: Thu, 14 Aug 2025 22:16:40 +0000
-Message-ID: <433801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] scmpuff: switch to versionCheckHook
+Date: Thu, 14 Aug 2025 22:16:41 +0000
+Message-ID: <433801.patch.82cb3f1c8a4e@nixpkgs.nixlore.dev>
+In-Reply-To: <433801@nixpkgs.nixlore.dev>
+References: <433801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433801/commits/82cb3f1c8a4ed8cf4e135424b4a9e39435e0bc8f
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces #429689.
-
-Some quality-of-life changes to the module are also done along the way:
-
-- use `finalAttrs` pattern instead of `rec`
-- update meta.description
-- add meta.changelog
-
-@cpcloud: Are you still using/interested in maintaining this package?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
+ pkgs/by-name/sc/scmpuff/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433801
-base-commit: ab475572f48faef46a675a8036ba9fbc9db30f30
+diff --git a/pkgs/by-name/sc/scmpuff/package.nix b/pkgs/by-name/sc/scmpuff/package.nix
+index 3a8045cb002c..cbc5be6638b8 100644
+--- a/pkgs/by-name/sc/scmpuff/package.nix
++++ b/pkgs/by-name/sc/scmpuff/package.nix
+@@ -2,8 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  testers,
+-  scmpuff,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule rec {
+@@ -25,10 +24,9 @@ buildGoModule rec {
+     "-X main.VERSION=${version}"
+   ];
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = scmpuff;
+-    command = "scmpuff version";
+-  };
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
+ 
+   meta = with lib; {
+     description = "Add numbered shortcuts to common git commands";
