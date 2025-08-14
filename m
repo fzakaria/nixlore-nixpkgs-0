@@ -1,17 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib-ng: 2.2.4 -> 2.2.5
-Date: Thu, 14 Aug 2025 19:00:37 +0000
-Message-ID: <431738.r3121804278@nixpkgs.nixlore.dev>
-In-Reply-To: <431738@nixpkgs.nixlore.dev>
-References: <431738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-completion-language-server: 2025-01-31 -> 2025-07-29
+Date: Thu, 14 Aug 2025 19:53:50 +0000
+Message-ID: <431724.c3189700939@nixpkgs.nixlore.dev>
+In-Reply-To: <431724@nixpkgs.nixlore.dev>
+References: <431724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431738#pullrequestreview-3121804278
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431724#issuecomment-3189700939
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431724`
+Commit: `e31f105463f586b97bfd716438ab4a48fa999b9d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- simple-completion-language-server
