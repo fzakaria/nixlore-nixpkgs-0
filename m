@@ -1,42 +1,85 @@
-From: "Jack Rosenberg" <github@jackr.eu>
+From: "ettom" <ettom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-newt: 1.4.0 -> 1.4.1
-Date: Thu, 14 Aug 2025 16:18:49 +0000
-Message-ID: <433725.patch.598dab6c942d@nixpkgs.nixlore.dev>
-In-Reply-To: <433725@nixpkgs.nixlore.dev>
-References: <433725@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild-ng: relative flake path not working
+Date: Thu, 14 Aug 2025 16:21:04 +0000
+Message-ID: <433726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433725/commits/598dab6c942d62f02c30ba50aecc1f762405bb77
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433726
+X-GitHub-Login: ettom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-newt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
-index d821bf01ba71..f5d6ead99a37 100644
---- a/pkgs/by-name/fo/fosrl-newt/package.nix
-+++ b/pkgs/by-name/fo/fosrl-newt/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "newt";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "newt";
-     tag = version;
--    hash = "sha256-t1MqcrbYa5vojMOyn+iyExsUDQ1FQYlmZBFqyOkotyw=";
-+    hash = "sha256-rRieo1olWwTSx5p7HpDE0eMY4d2/GcU0o0wIFyXetzI=";
-   };
- 
--  vendorHash = "sha256-V8sq7XD/HJFKjhggrDWPdEEq3hjz0IHzpybQXA8Z/pg=";
-+  vendorHash = "sha256-PENsCO2yFxLVZNPgx2OP+gWVNfjJAfXkwWS7tzlm490=";
- 
-   postPatch = ''
-     substituteInPlace main.go \
+- Unstable (25.11)
+
+### Describe the bug
+
+With the old nixos-rebuild I can do
+`nixos-rebuild --flake ./foo/bar#baz build`
+With nixos-rebuild-ng, this fails with
+`error: cannot find flake 'flake:foo/bar' in the flake registries`
+
+Looks like nixos-rebuild-ng loses the `./` in front which causes Nix to not treat it as a relative path.
+
+### Steps to reproduce
+
+```
+mkdir -p foo/bar
+cd foo/bar
+nix flake init
+cd ../..
+nixos-rebuild --flake ./foo/bar#baz build
+```
+
+### Expected behaviour
+
+Same as `nixos-rebuild`, relative paths work.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.11 (Xantusia), 25.11.20250812.005433b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+
+### Notify maintainers
+
+@thiagokokada 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433726
