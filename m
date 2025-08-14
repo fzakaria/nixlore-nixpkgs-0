@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Thu, 14 Aug 2025 16:59:13 +0000
-Message-ID: <432957.c3189192503@nixpkgs.nixlore.dev>
-In-Reply-To: <432957@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2025.07.21 -> 2025.08.11
+Date: Thu, 14 Aug 2025 17:12:15 +0000
+Message-ID: <432712.r3121426446@nixpkgs.nixlore.dev>
+In-Reply-To: <432712@nixpkgs.nixlore.dev>
+References: <432712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3189192503
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432712#pullrequestreview-3121426446
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also interested in how we deprecate and remove the `lib.makeOverrideable` call.
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>
