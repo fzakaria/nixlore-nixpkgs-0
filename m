@@ -1,51 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.netbox-napalm-plugin: 0.3.1 -> 0.3.2
-Date: Thu, 14 Aug 2025 20:15:47 +0000
-Message-ID: <433767.patch.64400a1ca553@nixpkgs.nixlore.dev>
-In-Reply-To: <433767@nixpkgs.nixlore.dev>
-References: <433767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] audiofile: add many CVE patches
+Date: Thu, 14 Aug 2025 20:18:58 +0000
+Message-ID: <433768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433767/commits/64400a1ca553bf7babe31c6f598555b15f2ce462
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/netbox-napalm-plugin/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `staging-25.05`, triggered by a label in #433160.
 
-diff --git a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
-index 1eb1fc6923ee..b80c7e1fd449 100644
---- a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
-+++ b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
-@@ -10,7 +10,7 @@
- }:
- buildPythonPackage rec {
-   pname = "netbox-napalm-plugin";
--  version = "0.3.1";
-+  version = "0.3.2";
-   pyproject = true;
- 
-   disabled = python.pythonVersion != netbox.python.pythonVersion;
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "netbox-community";
-     repo = "netbox-napalm-plugin";
--    rev = "v${version}";
--    hash = "sha256-nog6DymnnD0ABzG21jy00yNWhSTHfd7vJ4vo1DjsfKs=";
-+    tag = "v${version}";
-+    hash = "sha256-gaoAFToMHszCtn56Y6nczwemIAAeaijRPVW2aSt+8C4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Netbox plugin for Napalm integration";
-     homepage = "https://github.com/netbox-community/netbox-napalm-plugin";
--    changelog = "https://github.com/netbox-community/netbox-napalm-plugin/releases/tag/${src.rev}";
-+    changelog = "https://github.com/netbox-community/netbox-napalm-plugin/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ felbinger ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433768
+base-commit: 4c0a23bb354fe2c5b03e44b9d728e378d7b8e6c3
