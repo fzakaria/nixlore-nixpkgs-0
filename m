@@ -1,37 +1,28 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: apply patch for CVE-2025-53859
-Date: Thu, 14 Aug 2025 09:06:42 +0000
-Message-ID: <433604.patch.cca6e62d329a@nixpkgs.nixlore.dev>
-In-Reply-To: <433604@nixpkgs.nixlore.dev>
-References: <433604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: enable separateDebugInfo (on non-static builds)
+Date: Thu, 14 Aug 2025 09:12:13 +0000
+Message-ID: <433603.rc2276033268@nixpkgs.nixlore.dev>
+In-Reply-To: <433603.patch.2abdb7f7e701@nixpkgs.nixlore.dev>
+References: <433603@nixpkgs.nixlore.dev> <433603.patch.2abdb7f7e701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433604/commits/cca6e62d329a8ca9d701682a5678bc8b5ebc75b8
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433603#discussion_r2276033268
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2025/08/13/5
----
- pkgs/servers/http/nginx/generic.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/tools/package-management/nix/common-meson.nix b/pkgs/tools/package-management/nix/common-meson.nix
+> @@ -230,7 +230,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        export MANPATH=$man/share/man:$MANPATH
+>      '';
+>  
+> -  separateDebugInfo = stdenv.hostPlatform.isLinux && enableStatic;
+> +  separateDebugInfo = stdenv.hostPlatform.isLinux && !enableStatic;
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 34356f77fab4..d339daba8b9f 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -218,6 +218,13 @@ stdenv.mkDerivation {
-         ./nix-etag-1.15.4.patch
-         ./nix-skip-check-logs-path.patch
-       ]
-+      ++ lib.optionals (!lib.versionAtLeast version "1.29.1") [
-+        (fetchpatch {
-+          name = "CVE-2025-53859.patch";
-+          url = "https://nginx.org/download/patch.2025.smtp.txt";
-+          hash = "sha256-v49sLskFNMoKuG8HQISw8ST7ga6DS+ngJiL0D3sUyGk=";
-+        })
-+      ]
-       ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-         (fetchpatch {
-           url = "https://raw.githubusercontent.com/openwrt/packages/c057dfb09c7027287c7862afab965a4cd95293a3/net/nginx/patches/102-sizeof_test_fix.patch";
+Do we know why this was disabled on macOS?
+In the nix repo we do something like this:
+
+```suggestion
+  separateDebugInfo = !enableStatic;
+```
