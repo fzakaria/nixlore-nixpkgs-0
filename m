@@ -1,58 +1,62 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qrtool: 0.11.8 -> 0.12.1
-Date: Thu, 14 Aug 2025 14:15:46 +0000
-Message-ID: <433685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qrtool: 0.11.8 -> 0.12.1
+Date: Thu, 14 Aug 2025 14:15:47 +0000
+Message-ID: <433685.patch.efec599fe91d@nixpkgs.nixlore.dev>
+In-Reply-To: <433685@nixpkgs.nixlore.dev>
+References: <433685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433685/commits/efec599fe91d7073e52393f49511ec39a6e24d7b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/sorairolake/qrtool/compare/v0.11.8...v0.12.1
+
 Changelog: https://sorairolake.github.io/qrtool/book/changelog.html
-
-Resolves #433624.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qr/qrtool/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433685
-base-commit: 15cf127009f4d717265b4328805cd394238aabe7
+diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+index 9d653306d5f2..e37319207474 100644
+--- a/pkgs/by-name/qr/qrtool/package.nix
++++ b/pkgs/by-name/qr/qrtool/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "qrtool";
+-  version = "0.11.8";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sorairolake";
+     repo = "qrtool";
+     rev = "v${version}";
+-    hash = "sha256-f/2AaNnojtZMhJod6ukLwEq+Bsu6O2oTD9OWGL8IS80=";
++    hash = "sha256-I/LyDHV3pbRj+utzJBLvkgstEOodLkvfQT6uMLnOEgM=";
+   };
+ 
+-  cargoHash = "sha256-wXs3Y0g+inUU3Qho5UhZOJhNDs65HS6FjPdZQBuwLM0=";
++  cargoHash = "sha256-c1sw0zyJZDvJe3Hcn1W4UPkqTKqRhywHpR6HLrqAN+A=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
+@@ -28,13 +28,12 @@ rustPlatform.buildRustPackage rec {
+   postInstall = ''
+     # Built by ./build.rs using `asciidoctor`
+     installManPage ./target/*/release/build/qrtool*/out/*.?
+-
+   ''
+   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd qrtool \
+-      --bash <($out/bin/qrtool --generate-completion bash) \
+-      --fish <($out/bin/qrtool --generate-completion fish) \
+-      --zsh <($out/bin/qrtool --generate-completion zsh)
++      --bash <($out/bin/qrtool completion bash) \
++      --fish <($out/bin/qrtool completion fish) \
++      --zsh <($out/bin/qrtool completion zsh)
+   '';
+ 
+   meta = with lib; {
