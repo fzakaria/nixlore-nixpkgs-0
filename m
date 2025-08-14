@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] shipwright: 9.0.2 -> 9.0.5
-Date: Thu, 14 Aug 2025 20:28:56 +0000
-Message-ID: <433677.merged.1755203336@nixpkgs.nixlore.dev>
-In-Reply-To: <433677@nixpkgs.nixlore.dev>
-References: <433677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.41.9.9961-46083195d -> 1.42.1.10060-4e8b05daf
+Date: Thu, 14 Aug 2025 20:29:02 +0000
+Message-ID: <433769.c3189787950@nixpkgs.nixlore.dev>
+In-Reply-To: <433769@nixpkgs.nixlore.dev>
+References: <433769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433677
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433769#issuecomment-3189787950
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5c051207612bca5907c4b3fa74f06f1a19ebf1c8.
+Updated issue description to have the close fix
