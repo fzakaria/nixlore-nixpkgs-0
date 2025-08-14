@@ -1,33 +1,30 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.attrsets.foldAttrs': init
-Date: Thu, 14 Aug 2025 13:22:11 +0000
-Message-ID: <427473.rc2276623381@nixpkgs.nixlore.dev>
-In-Reply-To: <427473.patch.d5af9fbb0817@nixpkgs.nixlore.dev>
-References: <427473@nixpkgs.nixlore.dev> <427473.patch.d5af9fbb0817@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 13:37:12 +0000
+Message-ID: <427473.r3120580101@nixpkgs.nixlore.dev>
+In-Reply-To: <427473@nixpkgs.nixlore.dev>
+References: <427473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427473#discussion_r2276623381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427473#pullrequestreview-3120580101
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -826,6 +826,48 @@ rec {
-> [...]
-> +    ```
-> +
-> +    # Examples
-> +    :::{.example}
-> +    ## `lib.attrsets.foldAttrs'` usage example
-> +
-> +    ```nix
-> +    foldAttrs' (name: item: acc: ["${name}${toString item}"] ++ acc) [] [{ a = 2; b = 3; } { a = 4; }]
+Changes requested.
 
-This example is equivalent to the existing
+Most of the functionality can already be achieved with `zipAttrsWith`. If you just want one `accumulator` per attribute name.
+You can use `zipAttrsWith` and do one fold operation with an accumulator like this
 
 ```nix
-    zipAttrsWith (name: values: map (v: name + toString v) values) [{ a = 2; b = 3; } { a = 4; }]
+builtins.zipAttrsWith (name: values: foldl' (acc: v: ..) null values)  [ { a = 1; } { a = 2; } ] 
 ```
 
-Only missing feature would be the accumulator. But the mentioned use-cases didn't really convince the need for that.
+For your `assertUniqueAttrs` you could even skip the inner fold and directly throw (or assert) the error
+
+```nix
+builtins.zipAttrsWith (name: values: if builtins.length values > 1 then throw "this" else lib.head values)  [ { a = 1; } { a = 2; } ]
+```
+
+I'd open considering this if more convincing use-cases would be presented but as is this function doesn't really introduce a newer or cleaner way to do zipping and folding
