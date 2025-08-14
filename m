@@ -1,27 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
-Date: Thu, 14 Aug 2025 00:05:02 +0000
-Message-ID: <433199.rc2274902435@nixpkgs.nixlore.dev>
-In-Reply-To: <433199.rc2273313939@nixpkgs.nixlore.dev>
-References: <433199@nixpkgs.nixlore.dev> <433199.rc2273313939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lanraragi: 0.9.21 -> 0.9.41
+Date: Thu, 14 Aug 2025 00:06:15 +0000
+Message-ID: <433491.c3186235299@nixpkgs.nixlore.dev>
+In-Reply-To: <433491@nixpkgs.nixlore.dev>
+References: <433491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2274902435
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433491#issuecomment-3186235299
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  '';
-> +
-> +  postInstall = ''
-> +    mv $out/bin/{helm-values-schema-json,schema}
-> +    mkdir $out/${finalAttrs.pname}
-> +    mv $out/bin $out/${finalAttrs.pname}/bin
-> +    install -D plugin.complete --target-directory=$out/${finalAttrs.pname}
-> +    install --mode=644 plugin.yaml --target-directory=$out/${finalAttrs.pname}
+> Btw in this version the thumbnail generation issue in #337669 seems to be fixed on the default settings. (for me)
+> 
+> Previously, the thumbnails didn't load even on the default settings.
+> 
+> As for changing the data directory, I think we'll have to rewrite the service definitions, because it is currently using `DynamicUser` which is pretty restrictive.
+> 
+> Sadly I don't have much experience writing systemd services & NixOS modules (the lanraragi module is the only non-trivial one I've written).
 
-Sounds good, as long as this is the convention for other helm plugins.  Have you checked?
+I did notice that and i tried to mess around with the service and the WorkingDirectory and Home of the user, in vain.
+
+If we're ending up changing the module, may I also suggest the patches to allow /lib/LANraragi/Plugin to be also copied to /var/private/lanraragi? The way it's done, it's impossible for a custom plugin to be added.
+
+I admit I haven't looked into the code much but it sounds simple.
