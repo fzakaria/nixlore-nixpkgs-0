@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 2.21.2 -> 2.21.3
-Date: Thu, 14 Aug 2025 06:49:44 +0000
-Message-ID: <433578.patch.b02f2218db4c@nixpkgs.nixlore.dev>
-In-Reply-To: <433578@nixpkgs.nixlore.dev>
-References: <433578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nclib: 1.0.5 -> 1.0.7
+Date: Thu, 14 Aug 2025 06:50:43 +0000
+Message-ID: <433560.c3187172845@nixpkgs.nixlore.dev>
+In-Reply-To: <433560@nixpkgs.nixlore.dev>
+References: <433560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433578/commits/b02f2218db4c51a7654b59406a79845ca01ee9d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433560#issuecomment-3187172845
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 22ce07df097c..1c46a5f52ffd 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,13 +13,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.21.2";
-+  version = "2.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
-     tag = finalAttrs.version;
--    hash = "sha256-pNF75Wh8WMXqxjU19KBiH/jYzT/4uBYuUMH1vRilU94=";
-+    hash = "sha256-u6xa8Tgb17pz0FSgbw06J6FOeFHROX9agXK4sUK1G9k=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -106,7 +106,7 @@ postgresqlBuildExtension (finalAttrs: {
-       ||
-         # PostgreSQL 18 support issue upstream: https://github.com/timescale/timescaledb/issues/8233
-         # Check after next package update.
--        lib.warnIf (finalAttrs.version != "2.21.2") "Is postgresql18Packages.timescaledb still broken?" (
-+        lib.warnIf (finalAttrs.version != "2.21.3") "Is postgresql18Packages.timescaledb still broken?" (
-           lib.versionAtLeast postgresql.version "18"
-         );
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433560`
+Commit: `d7f5793ecaef8d7041da4b50ef251891593f1e1a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nclib
+- python312Packages.nclib.dist
+- python313Packages.nclib
+- python313Packages.nclib.dist
