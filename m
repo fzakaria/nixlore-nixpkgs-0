@@ -1,54 +1,46 @@
 From: "Armel Cloarec" <armel@armelclo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] phosh: 0.44.1 -> 0.48.0 Change fetchurl to FetchFromGitlab Fix Automatic package updates: directoryListingUpdater -> nix-update-script
-Date: Thu, 14 Aug 2025 16:31:29 +0000
-Message-ID: <433732.patch.e2330fbedc84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] phosh-mobile-settings: 0.41.0 -> 0.48.0 Fix Automatic package updates: directoryListingUpdater -> nix-update-script
+Date: Thu, 14 Aug 2025 16:31:30 +0000
+Message-ID: <433732.patch.b5bd9a647b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <433732@nixpkgs.nixlore.dev>
 References: <433732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433732/commits/e2330fbedc847b1cef81837a563c5fa65407c956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433732/commits/b5bd9a647b6f6c7b28d5f8991bf4c20208b6260f
 X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/phosh/default.nix         | 48 +++++++++++++++----
- 1 file changed, 39 insertions(+), 9 deletions(-)
+ .../phosh/phosh-mobile-settings.nix           | 33 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-index 825b34dd58b2..ff3b60e5ad35 100644
---- a/pkgs/applications/window-managers/phosh/default.nix
-+++ b/pkgs/applications/window-managers/phosh/default.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
+diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+index a795eb8e26fd..399ddbb94857 100644
+--- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
++++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+@@ -3,7 +3,7 @@
    stdenv,
--  fetchurl,
+   fetchFromGitLab,
+   nixosTests,
 -  directoryListingUpdater,
-+  fetchFromGitLab,
 +  nix-update-script,
    meson,
    ninja,
    pkg-config,
-@@ -39,16 +39,40 @@
-   evolution-data-server,
-   nixosTests,
+@@ -20,11 +20,26 @@
+   json-glib,
+   gsound,
    gmobile,
-+  appstream,
++  gnome-desktop,
++  libpulseaudio,
++  libportal,
++  libportal-gtk4,
++  glib,
  }:
  
 +let
-+  # Derived from subprojects/libcall-ui.wrap
-+  libcall-ui = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    group = "World";
-+    owner = "Phosh";
-+    repo = "libcall-ui";
-+    tag = "v0.1.4";
-+    hash = "sha256-6fiqdvagcMnvaZ9UxC05haBwObcsqwgJL/V03LuSMF8=";
-+  };
-+
 +  # Derived from subprojects/gvc.wrap
 +  gvc = fetchFromGitLab {
 +    domain = "gitlab.gnome.org";
@@ -58,64 +50,57 @@ index 825b34dd58b2..ff3b60e5ad35 100644
 +    hash = "sha256-gdgTnxzH8BeYQAsvv++Yq/8wHi7ISk2LTBfU8hk12NM=";
 +  };
 +in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "phosh";
--  version = "0.44.1";
+ stdenv.mkDerivation rec {
+   pname = "phosh-mobile-settings";
+-  version = "0.41.0";
 +  version = "0.48.0";
  
--  src = fetchurl {
--    # Release tarball which includes subprojects gvc and libcall-ui
--    url = with finalAttrs; "https://sources.phosh.mobi/releases/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-rczGr7YSmVFu13oa3iSTmSQ4jsjl7lv38zQtD7WmDis=";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    group = "World";
-+    owner = "Phosh";
-+    repo = "phosh";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HnjR0hVjkGfoD8RYCJqpGjRhl0W+QO8tYwSo71XFL6A=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -32,7 +47,7 @@ stdenv.mkDerivation rec {
+     owner = "Phosh";
+     repo = "phosh-mobile-settings";
+     rev = "v${version}";
+-    hash = "sha256-t5qngjQcjPltUGbcZ+CF5FbZtZkV/cD3xUhuApQbKHo=";
++    hash = "sha256-XnXwTjZnPlGNUmqizcIQdJ6SmrQ0dq9jNEhNsmDPzyM=";
    };
  
    nativeBuildInputs = [
-@@ -71,7 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
-     callaudiod
-     evolution-data-server
-     pulseaudio
--    glib
-     modemmanager
-     gcr
-     networkmanager
-@@ -87,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
-     upower
-     wayland
-     feedbackd
-+    appstream
+@@ -42,6 +57,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     wayland-scanner
+     wrapGAppsHook4
++    glib.dev
    ];
  
-   nativeCheckInputs = [
-@@ -97,10 +121,16 @@ stdenv.mkDerivation (finalAttrs: {
-   # Temporarily disabled - Test is broken (SIGABRT)
-   doCheck = false;
+   buildInputs = [
+@@ -55,22 +71,25 @@ stdenv.mkDerivation rec {
+     json-glib
+     gsound
+     gmobile
++    gnome-desktop
++    libpulseaudio
++    libportal
++    libportal-gtk4
+   ];
  
-+  postPatch = ''
-+    ln -s ${libcall-ui} subprojects/libcall-ui
+   postPatch = ''
+-    # There are no schemas to compile.
+-    substituteInPlace meson.build \
+-      --replace 'glib_compile_schemas: true' 'glib_compile_schemas: false'
 +    ln -s ${gvc} subprojects/gvc
-+  '';
-+
-   mesonFlags = [
-     "-Dcompositor=${phoc}/bin/phoc"
-     # Save some time building if tests are disabled
-     "-Dtests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
-+    "-Dc_args=-I${glib.dev}/include/gio-unix-2.0/"
-   ];
+   '';
  
-   checkPhase = ''
-@@ -123,7 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     # this is optional, but without it phosh-mobile-settings won't know about lock screen plugins
+     ln -s '${phosh}/lib/phosh' "$out/lib/phosh"
++    glib-compile-schemas "$out/share/glib-2.0/schemas"
+   '';
+ 
    passthru = {
-     providedSessions = [ "phosh" ];
      tests.phosh = nixosTests.phosh;
 -    updateScript = directoryListingUpdater { };
 +    updateScript = nix-update-script { };
    };
  
-   meta = with lib; {
+   meta = {
