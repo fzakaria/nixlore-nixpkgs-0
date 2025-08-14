@@ -1,31 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-desktop: 4.8.1 -> 4.9.0
-Date: Thu, 14 Aug 2025 12:04:18 +0000
-Message-ID: <433402.r3120329903@nixpkgs.nixlore.dev>
-In-Reply-To: <433402@nixpkgs.nixlore.dev>
-References: <433402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] [25.05] telegram-desktop: 5.13.1 -> 6.0.2, tdlib: 1.8.47 -> 1.8.52, update forks
+Date: Thu, 14 Aug 2025 12:07:08 +0000
+Message-ID: <433177.c3188220279@nixpkgs.nixlore.dev>
+In-Reply-To: <433177@nixpkgs.nixlore.dev>
+References: <433177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433402#pullrequestreview-3120329903
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433177#issuecomment-3188220279
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do we have a consensus on the binary renames? I don't see this as a huge problem as the majority of users would launch them via .desktop anyway.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433402 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `d1eff3796634f67d40e7b3f7b6f5145048739e10`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cinny-desktop
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
++1. I think I said that before when I did https://github.com/NixOS/nixpkgs/pull/414062... But then someone asked me to document is as a breaking change for 25.11, so I did. But if this counts as breaking for the next release, we should probably temporarily do the [workaround you suggested](https://github.com/NixOS/nixpkgs/pull/414062#pullrequestreview-2906416191) for the current release...
