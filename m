@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaru-theme: 25.04.2 -> 25.10.1
-Date: Thu, 14 Aug 2025 13:17:49 +0000
-Message-ID: <426320.merged.1755177469@nixpkgs.nixlore.dev>
-In-Reply-To: <426320@nixpkgs.nixlore.dev>
-References: <426320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: 2025.7 -> 2026.1
+Date: Thu, 14 Aug 2025 13:21:40 +0000
+Message-ID: <426555.r3120578043@nixpkgs.nixlore.dev>
+In-Reply-To: <426555@nixpkgs.nixlore.dev>
+References: <426555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426555#pullrequestreview-3120578043
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aac2e07a02edb11e04c41f1e4a5de84c19f70a8f.
+passthru tests are failing, going to ping maintainers of some reverse dependencies
