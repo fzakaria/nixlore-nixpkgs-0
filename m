@@ -1,17 +1,22 @@
-From: "gignsky" <gignsky@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vimPlugins.themery-nvim: init at 2025-01-01
-Date: Thu, 14 Aug 2025 17:31:25 +0000
-Message-ID: <433595.c3189303867@nixpkgs.nixlore.dev>
-In-Reply-To: <433595@nixpkgs.nixlore.dev>
-References: <433595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] phosh: 0.44.1 -> 0.48.0
+Date: Thu, 14 Aug 2025 17:31:35 +0000
+Message-ID: <433732.rc2277298224@nixpkgs.nixlore.dev>
+In-Reply-To: <433732.patch.97c7fb1c7f16@nixpkgs.nixlore.dev>
+References: <433732@nixpkgs.nixlore.dev> <433732.patch.97c7fb1c7f16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433595#issuecomment-3189303867
-X-GitHub-Login: gignsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433732#discussion_r2277298224
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! You all are wonderful people dedicating so much effort to software for the peoples!
+> diff --git a/pkgs/by-name/gm/gmobile/package.nix b/pkgs/by-name/gm/gmobile/package.nix
+> @@ -32,13 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      ninja
+>      pkg-config
+>      gobject-introspection
+> -    udevCheckHook
 
-I wish you all a wonderful day/night!
+Doesn't this project emit udev files?
