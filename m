@@ -1,15 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: v4l2loopback
-Date: Wed, 13 Aug 2025 16:22:59 +0000
-Message-ID: <430066.closed.1755102179@nixpkgs.nixlore.dev>
-In-Reply-To: <430066@nixpkgs.nixlore.dev>
-References: <430066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar-lyric: 0.10.0 -> 0.11.0
+Date: Thu, 14 Aug 2025 13:56:10 +0000
+Message-ID: <430056.merged.1755179770@nixpkgs.nixlore.dev>
+In-Reply-To: <430056@nixpkgs.nixlore.dev>
+References: <430056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430066
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430056
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4e185bd6320e80c61e57b41a57e831decc5f2d49.
