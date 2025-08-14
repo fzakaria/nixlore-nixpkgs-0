@@ -1,18 +1,21 @@
-From: "respiranto" <respiranto@users.noreply.github.com>
+From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Wed, 13 Aug 2025 21:09:28 +0000
-Message-ID: <427615.c3185838594@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 02:39:40 +0000
+Message-ID: <427615.c3186556336@nixpkgs.nixlore.dev>
 In-Reply-To: <427615@nixpkgs.nixlore.dev>
 References: <427615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#issuecomment-3185838594
-X-GitHub-Login: respiranto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#issuecomment-3186556336
+X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@S0AndS0:
+Ah thanks for clarifying where other changes be from, and I'll try bumping the version here tomorrow to `0.54` as it my have been a rate-limiting thing that caused time-outs :shrug:
 
-* You may have used an older version of the AUR package; my commits from today definitely only added licensing.  The previous commit is from 2025-07-14.
-* The current state of the sedfiles is specifically adapted to version 0.54; it may work for 0.53, but I actually removed many no-longer-needed fixes on update for version 0.54.
+---
+
+## Update 2025-08-14 20:36 UTC
+
+I was being dumb about the time-outs :facepalm: `version` and `hash` be updated in the latest force-push and I'll get to updating the title for this PR in a moment
