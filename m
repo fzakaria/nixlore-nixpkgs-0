@@ -1,44 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3.pkgs.nox: use writableTmpDirAsHomeHook
-Date: Thu, 14 Aug 2025 22:33:35 +0000
-Message-ID: <433810.patch.1ca9ac0b6215@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3.pkgs.nox: use src.tag in meta
+Date: Thu, 14 Aug 2025 22:33:36 +0000
+Message-ID: <433810.patch.cc080e4e5791@nixpkgs.nixlore.dev>
 In-Reply-To: <433810@nixpkgs.nixlore.dev>
 References: <433810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433810/commits/1ca9ac0b6215959786874aaabdfe7f585dca7c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433810/commits/cc080e4e579102182b9c9e18221d2abe94472b3c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nox/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/nox/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/nox/default.nix b/pkgs/development/python-modules/nox/default.nix
-index b22a79fe7383..6bb39ea3985e 100644
+index 6bb39ea3985e..481cd7287483 100644
 --- a/pkgs/development/python-modules/nox/default.nix
 +++ b/pkgs/development/python-modules/nox/default.nix
-@@ -16,6 +16,7 @@
- 
-   # tests
-   pytestCheckHook,
-+  writableTmpDirAsHomeHook,
- 
-   # passthru
-   tox,
-@@ -64,12 +65,9 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
--
-   pythonImportsCheck = [ "nox" ];
- 
-   disabledTests = [
+@@ -85,7 +85,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Flexible test automation for Python";
+     homepage = "https://nox.thea.codes/";
+-    changelog = "https://github.com/wntrblm/nox/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/wntrblm/nox/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       doronbehar
