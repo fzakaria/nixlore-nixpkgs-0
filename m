@@ -1,44 +1,36 @@
-From: "Morgan Helton" <morgan@flox.dev>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubectl-gadget: remove version test
-Date: Thu, 14 Aug 2025 00:14:16 +0000
-Message-ID: <433523.patch.e893dd78fe10@nixpkgs.nixlore.dev>
-In-Reply-To: <433523@nixpkgs.nixlore.dev>
-References: <433523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
+Date: Thu, 14 Aug 2025 00:17:46 +0000
+Message-ID: <433199.rc2274913650@nixpkgs.nixlore.dev>
+In-Reply-To: <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
+References: <433199@nixpkgs.nixlore.dev> <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433523/commits/e893dd78fe10422e869b2d53dc7103c9508a9fd1
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2274913650
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-gadget/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  versionCheckProgram = "${placeholder "out"}/${finalAttrs.pname}/bin/schema";
+> +  versionCheckProgramArg = "--version";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    mainProgram = "schema";
+> +    description = "Helm plugin for generating values.schema.json from multiple values files";
 
-diff --git a/pkgs/by-name/ku/kubectl-gadget/package.nix b/pkgs/by-name/ku/kubectl-gadget/package.nix
-index e5a8e4239258..3b4f6a48571f 100644
---- a/pkgs/by-name/ku/kubectl-gadget/package.nix
-+++ b/pkgs/by-name/ku/kubectl-gadget/package.nix
-@@ -2,8 +2,6 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  kubectl-gadget,
--  testers,
- }:
- 
- buildGoModule rec {
-@@ -35,12 +33,6 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/kubectl-gadget" ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = kubectl-gadget;
--    command = "kubectl-gadget version";
--    version = "v${version}";
--  };
--
-   meta = with lib; {
-     description = "Collection of gadgets for troubleshooting Kubernetes applications using eBPF";
-     mainProgram = "kubectl-gadget";
+```suggestion
+    description = "Helm plugin for generating values.schema.json from multiple values files";
+    longDescription = ''
+      Helm plugin for generating `values.schema.json` from single or
+      multiple values files. Schema can be enriched by reading
+      annotations from comments. Works only with Helm3 charts.
+    '';
+```
+
+Add `longDescription`
