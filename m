@@ -1,27 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-mcp-server: add `passthru.updateScript`, 0.10.0 -> 0.13.0
-Date: Thu, 14 Aug 2025 16:07:03 +0000
-Message-ID: <433715.c3189010046@nixpkgs.nixlore.dev>
-In-Reply-To: <433715@nixpkgs.nixlore.dev>
-References: <433715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ki: refactor and modernize
+Date: Thu, 14 Aug 2025 16:08:56 +0000
+Message-ID: <433717.r3121187852@nixpkgs.nixlore.dev>
+In-Reply-To: <433717@nixpkgs.nixlore.dev>
+References: <433717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433715#issuecomment-3189010046
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433717#pullrequestreview-3121187852
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, thank you!
 
-Command: `nixpkgs-review pr 433715`
-Commit: `fb9b845751aa18a115cdca174082927edece2375`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- github-mcp-server
+Reviewed-by: euank <euank@users.noreply.github.com>
