@@ -1,121 +1,140 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "mlafois" <mlafois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gemini-cli: make patch vendored
-Date: Thu, 14 Aug 2025 08:24:12 +0000
-Message-ID: <433591.patch.8e0e82f023ad@nixpkgs.nixlore.dev>
-In-Reply-To: <433591@nixpkgs.nixlore.dev>
-References: <433591@nixpkgs.nixlore.dev>
+Subject: gnome-keyring: not able to create login keyring (bad path ?)
+Date: Thu, 14 Aug 2025 08:27:34 +0000
+Message-ID: <433592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433591/commits/8e0e82f023ad613deb3d153d1a612cfb3c667dd3
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433592
+X-GitHub-Login: mlafois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix        |  8 +--
- .../restore-missing-dependencies-fields.patch | 69 +++++++++++++++++++
- 2 files changed, 71 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ge/gemini-cli/restore-missing-dependencies-fields.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 515729bdab2d..5526698a89ab 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   gitUpdater,
- }:
- 
-@@ -18,11 +17,8 @@ buildNpmPackage (finalAttrs: {
-   };
- 
-   patches = [
--    (fetchpatch {
--      url = "https://github.com/google-gemini/gemini-cli/pull/5336/commits/c1aef417d559237bf4d147c584449b74d6fbc1f8.patch";
--      name = "restore-missing-dependencies-fields.patch";
--      hash = "sha256-euRoLpbv075KIpYF9QPMba5FxG4+h/kxwLRetaay33s=";
--    })
-+    # FIXME: remove once https://github.com/google-gemini/gemini-cli/pull/5336 is merged
-+    ./restore-missing-dependencies-fields.patch
-   ];
- 
-   npmDepsHash = "sha256-5pFnxZFhVNxYLPJClYq+pe4wAX5623Y3hFj8lIq00+E=";
-diff --git a/pkgs/by-name/ge/gemini-cli/restore-missing-dependencies-fields.patch b/pkgs/by-name/ge/gemini-cli/restore-missing-dependencies-fields.patch
-new file mode 100644
-index 000000000000..ed50554e645e
---- /dev/null
-+++ b/pkgs/by-name/ge/gemini-cli/restore-missing-dependencies-fields.patch
-@@ -0,0 +1,69 @@
-+From c1aef417d559237bf4d147c584449b74d6fbc1f8 Mon Sep 17 00:00:00 2001
-+From: ljxfstorm <ljxf.storm@live.cn>
-+Date: Fri, 1 Aug 2025 10:23:11 +0800
-+Subject: [PATCH] build(deps): restore missing `resolved` and `integrity` of
-+ some dependencies
-+
-+---
-+ package-lock.json | 12 ++++++++++++
-+ 1 file changed, 12 insertions(+)
-+
-+diff --git a/package-lock.json b/package-lock.json
-+index 3938c5e32b..99590b8a9b 100644
-+--- a/package-lock.json
-++++ b/package-lock.json
-+@@ -11738,6 +11738,8 @@
-+     },
-+     "packages/cli/node_modules/@testing-library/dom": {
-+       "version": "10.4.0",
-++      "resolved": "https://registry.npmjs.org/@testing-library/dom/-/dom-10.4.0.tgz",
-++      "integrity": "sha512-pemlzrSESWbdAloYml3bAJMEfNh1Z7EduzqPKprCH5S341frlpYnUEW0H72dLxa6IsYr+mPno20GiSm+h9dEdQ==",
-+       "dev": true,
-+       "license": "MIT",
-+       "peer": true,
-+@@ -11773,6 +11775,8 @@
-+     },
-+     "packages/cli/node_modules/@testing-library/react": {
-+       "version": "16.3.0",
-++      "resolved": "https://registry.npmjs.org/@testing-library/react/-/react-16.3.0.tgz",
-++      "integrity": "sha512-kFSyxiEDwv1WLl2fgsq6pPBbw5aWKrsY2/noi1Id0TK0UParSF62oFQFGHXIyaG4pp2tEub/Zlel+fjjZILDsw==",
-+       "dev": true,
-+       "license": "MIT",
-+       "dependencies": {
-+@@ -11824,6 +11828,8 @@
-+     },
-+     "packages/cli/node_modules/aria-query": {
-+       "version": "5.3.0",
-++      "resolved": "https://registry.npmjs.org/aria-query/-/aria-query-5.3.0.tgz",
-++      "integrity": "sha512-b0P0sZPKtyu8HkeRAfCq0IfURZK+SuwMjY1UXGBU27wpAiTwQAIlq56IbIO+ytk/JjS1fMR14ee5WBBfKi5J6A==",
-+       "dev": true,
-+       "license": "Apache-2.0",
-+       "peer": true,
-+@@ -11833,6 +11839,8 @@
-+     },
-+     "packages/cli/node_modules/emoji-regex": {
-+       "version": "10.4.0",
-++      "resolved": "https://registry.npmjs.org/emoji-regex/-/emoji-regex-10.4.0.tgz",
-++      "integrity": "sha512-EC+0oUMY1Rqm4O6LLrgjtYDvcVYTy7chDnM4Q7030tP4Kwj3u/pR6gP9ygnp2CJMK5Gq+9Q2oqmrFJAz01DXjw==",
-+       "license": "MIT"
-+     },
-+     "packages/cli/node_modules/react-is": {
-+@@ -11845,6 +11853,8 @@
-+     },
-+     "packages/cli/node_modules/string-width": {
-+       "version": "7.2.0",
-++      "resolved": "https://registry.npmjs.org/string-width/-/string-width-7.2.0.tgz",
-++      "integrity": "sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==",
-+       "license": "MIT",
-+       "dependencies": {
-+         "emoji-regex": "^10.3.0",
-+@@ -11942,6 +11952,8 @@
-+     },
-+     "packages/core/node_modules/ignore": {
-+       "version": "7.0.5",
-++      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.5.tgz",
-++      "integrity": "sha512-Hs59xBNfUIunMFgWAbGX5cq6893IbWg4KnrjbYwX3tx0ztorVgTDA6B2sxf8ejHJ4wz8BqGUMYlnzNBer5NvGg==",
-+       "license": "MIT",
-+       "engines": {
-+         "node": ">= 4"
-+
+- Stable (25.05)
+
+### Describe the bug
+
+when trying to enable gnome keyring with the options bellow, the service can't start and seem to try to write in a bad location (relative to root dir).
+
+So far I tried with the same result : 
+
+to create/remove the .local/share/keryngs dir (with and without the login.keyring inside)
+to remove all pam.services
+try to create a new keyring file with seahorse (failed on creation. Message: "No such secret collection at path : /"
+
+It seems that the service is not able to create the login.keyring file. I'm not sure if it is relevant to the bug but the path in the log is questionning me. The service seems indicate " /.local/share/keyrings" it is supposed to be relative to my home or it is indicating the root path (absolute path) ?
+
+I literally read all the topics in reddit and dicourse.nixos and tried a hundred configuration with no result so far. My configuration is not that crazy and should work I think this is why I decided to create an issue.
+
+Regards
+
+
+
+### Steps to reproduce
+
+Use the below code in nix configuration : 
+
+```nix
+  programs.seahorse.enable = true; # enable the graphical frontend
+  environment.systemPackages = with pkgs; [ 
+    libsecret 
+  ];
+  security = {
+    polkit.enable = true;
+    pam.services ={
+
+      ssdm = {
+       enableGnomeKeyring = true;
+      };
+      hyprland = {
+        enableGnomeKeyring = true;
+      };
+    };
+  };
+  services.dbus.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+  services.accounts-daemon.enable = true;
+```
+
+### Expected behaviour
+
+the service should start normally
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+journalctl -b | grep gnome-keyring
+
+
+Return : 
+
+
+août 14 09:57:08 mlanix dbus-broker-launch[1073]: Ignoring duplicate name 'org.freedesktop.impl.portal.Secret' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.impl.portal.Secret.service'
+août 14 09:57:08 mlanix dbus-broker-launch[1073]: Ignoring duplicate name 'org.freedesktop.secrets' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.secrets.service'
+août 14 09:57:08 mlanix dbus-broker-launch[1073]: Ignoring duplicate name 'org.gnome.keyring' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.gnome.keyring.service'
+août 14 09:57:08 mlanix dbus-broker-launch[1073]: Ignoring duplicate name 'org.freedesktop.impl.portal.Secret' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.impl.portal.Secret.service'
+août 14 09:57:08 mlanix dbus-broker-launch[1073]: Ignoring duplicate name 'org.freedesktop.secrets' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.secrets.service'
+août 14 09:57:08 mlanix dbus-broker-launch[1073]: Ignoring duplicate name 'org.gnome.keyring' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.gnome.keyring.service'
+août 14 09:57:14 mlanix sddm-helper[1262]: gkr-pam: gnome-keyring-daemon started properly and unlocked keyring
+août 14 09:57:14 mlanix dbus-broker-launch[1302]: Ignoring duplicate name 'org.freedesktop.impl.portal.Secret' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.impl.portal.Secret.service'
+août 14 09:57:14 mlanix dbus-broker-launch[1302]: Ignoring duplicate name 'org.freedesktop.secrets' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.secrets.service'
+août 14 09:57:14 mlanix dbus-broker-launch[1302]: Ignoring duplicate name 'org.gnome.keyring' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.gnome.keyring.service'
+août 14 09:57:14 mlanix dbus-broker-launch[1302]: Ignoring duplicate name 'org.freedesktop.impl.portal.Secret' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.impl.portal.Secret.service'
+août 14 09:57:14 mlanix dbus-broker-launch[1302]: Ignoring duplicate name 'org.freedesktop.secrets' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.freedesktop.secrets.service'
+août 14 09:57:14 mlanix dbus-broker-launch[1302]: Ignoring duplicate name 'org.gnome.keyring' in service file '/nix/store/50sj4l0yj9ip94khqba7diyn9gb48p6c-gnome-keyring-48.0/share/dbus-1/services/org.gnome.keyring.service'
+août 14 09:57:21 mlanix gnome-keyring-daemon[1296]: unable to create keyring dir: /.local/share/keyrings
+août 14 09:57:21 mlanix gnome-keyring-daemon[1296]: unable to create keyring dir: /.local/share/keyrings
+août 14 09:57:21 mlanix gnome-keyring-daemon[1296]: couldn't write to file: /.local/share/keyrings/login.keyring: No such file or directory
+août 14 09:57:21 mlanix gnome-keyring-daemon[1296]: couldn't delete aborted file, data may be lost: /.local/share/keyrings/login.keyring: No such file or directory
+août 14 09:57:21 mlanix gnome-keyring-daemon[1296]: couldn't create login keyring: An error occurred on the device
+août 14 09:57:21 mlanix gnome-keyring-daemon[1296]: failed to unlock login keyring on startup
+août 14 09:57:21 mlanix gnome-keyring-daemon[1955]: discover_other_daemon: 1
+```
+
+### Additional context
+
+OS: nixos (no home manager)
+DM: SSDM
+Compositor: Hyprland
+
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05.20250804.ce01dae`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos, unstable"`
+ - nixpkgs: `/nix/store/5jrv34dcsm9zjl666ann69sw5k4rv30w-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433592
