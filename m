@@ -1,27 +1,74 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.censys: refactor
-Date: Thu, 14 Aug 2025 04:09:20 +0000
-Message-ID: <433233.rc2275294614@nixpkgs.nixlore.dev>
-In-Reply-To: <433233.rc2271927926@nixpkgs.nixlore.dev>
-References: <433233@nixpkgs.nixlore.dev> <433233.rc2271927926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace rev with tag
+Date: Thu, 14 Aug 2025 04:12:47 +0000
+Message-ID: <433268.c3186770747@nixpkgs.nixlore.dev>
+In-Reply-To: <433268@nixpkgs.nixlore.dev>
+References: <433268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433233#discussion_r2275294614
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433268#issuecomment-3186770747
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
-> @@ -15,14 +15,15 @@
-> [...]
->  
->  buildPythonPackage rec {
->    pname = "censys";
->    version = "2.2.18";
->    pyproject = true;
->  
-> -  disabled = pythonOlder "3.7";
-> +  disabled = pythonOlder "3.8";
+## `nixpkgs-review` result
 
-I think they wanted to heard your opinion on it!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433268`
+Commit: `5c3aae0a0493c0a29a8f9df9c6fcdc599b8f5af2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-simple
+- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
+- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
+- tests.fetchtorrent.http-link-rqbit-unflattened
+- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
+- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
+- tests.fetchtorrent.magnet-link-rqbit-unflattened
+- tests.fetchurl.header
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.testers.runCommand.bork
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-simple
+- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
+- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
+- tests.fetchtorrent.http-link-rqbit-unflattened
+- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
+- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
+- tests.fetchtorrent.magnet-link-rqbit-unflattened
+- tests.fetchurl.header
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.testers.runCommand.bork
