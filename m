@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckstation-unofficial: init at 0.1-9483
-Date: Thu, 14 Aug 2025 18:12:54 +0000
-Message-ID: <433242.c3189431239@nixpkgs.nixlore.dev>
-In-Reply-To: <433242@nixpkgs.nixlore.dev>
-References: <433242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataset: modernize
+Date: Thu, 14 Aug 2025 18:31:24 +0000
+Message-ID: <433476.merged.1755196284@nixpkgs.nixlore.dev>
+In-Reply-To: <433476@nixpkgs.nixlore.dev>
+References: <433476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433242#issuecomment-3189431239
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433476
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed: `pname` didn't match `by-name` directory
+Merged into master as ac0157da89924c535993a3bc9cf66e29e5a8b8b1.
