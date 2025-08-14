@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qogir-cursors-recolored: init at 0-unstable-2023-10-03
-Date: Thu, 14 Aug 2025 09:15:31 +0000
-Message-ID: <432364.r3119761858@nixpkgs.nixlore.dev>
-In-Reply-To: <432364@nixpkgs.nixlore.dev>
-References: <432364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat9: 9.0.107 -> 9.0.108
+Date: Thu, 14 Aug 2025 09:26:58 +0000
+Message-ID: <432223.c3187742804@nixpkgs.nixlore.dev>
+In-Reply-To: <432223@nixpkgs.nixlore.dev>
+References: <432223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432364#pullrequestreview-3119761858
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432223#issuecomment-3187742804
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Fixes CVE-2025-48989.
