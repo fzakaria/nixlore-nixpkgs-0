@@ -1,15 +1,97 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Thu, 14 Aug 2025 16:19:23 +0000
-Message-ID: <432957.c3189050889@nixpkgs.nixlore.dev>
-In-Reply-To: <432957@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyoprf: init at 0.7.1
+Date: Thu, 14 Aug 2025 16:20:49 +0000
+Message-ID: <432855.r3121228193@nixpkgs.nixlore.dev>
+In-Reply-To: <432855@nixpkgs.nixlore.dev>
+References: <432855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3189050889
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432855#pullrequestreview-3121228193
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking a look. Is there a version of these that doesn't rebuild everything?
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432855`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16970507998
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pyoprf
+- python312Packages.pyoprf.dist
+- python312Packages.pysodium
+- python312Packages.pysodium.dist
+- python312Packages.securestring
+- python312Packages.securestring.dist
+- python313Packages.pyoprf
+- python313Packages.pyoprf.dist
+- python313Packages.pysodium
+- python313Packages.pysodium.dist
+- python313Packages.securestring
+- python313Packages.securestring.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pyoprf
+- python312Packages.pyoprf.dist
+- python312Packages.pysodium
+- python312Packages.pysodium.dist
+- python312Packages.securestring
+- python312Packages.securestring.dist
+- python313Packages.pyoprf
+- python313Packages.pyoprf.dist
+- python313Packages.pysodium
+- python313Packages.pysodium.dist
+- python313Packages.securestring
+- python313Packages.securestring.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pyoprf
+- python312Packages.pyoprf.dist
+- python312Packages.pysodium
+- python312Packages.pysodium.dist
+- python312Packages.securestring
+- python312Packages.securestring.dist
+- python313Packages.pyoprf
+- python313Packages.pyoprf.dist
+- python313Packages.pysodium
+- python313Packages.pysodium.dist
+- python313Packages.securestring
+- python313Packages.securestring.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.pyoprf
+- python312Packages.pyoprf.dist
+- python312Packages.pysodium
+- python312Packages.pysodium.dist
+- python312Packages.securestring
+- python312Packages.securestring.dist
+- python313Packages.pyoprf
+- python313Packages.pyoprf.dist
+- python313Packages.pysodium
+- python313Packages.pysodium.dist
+- python313Packages.securestring
+- python313Packages.securestring.dist
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
