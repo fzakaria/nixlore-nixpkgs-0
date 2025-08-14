@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarg: 0.12.6 -> 0.13.0
-Date: Thu, 14 Aug 2025 22:54:24 +0000
-Message-ID: <433808.closed.1755212064@nixpkgs.nixlore.dev>
-In-Reply-To: <433808@nixpkgs.nixlore.dev>
-References: <433808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 5.0.4 -> 6.0.1
+Date: Thu, 14 Aug 2025 22:56:27 +0000
+Message-ID: <433805.c3190098905@nixpkgs.nixlore.dev>
+In-Reply-To: <433805@nixpkgs.nixlore.dev>
+References: <433805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433808
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433805#issuecomment-3190098905
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closes https://github.com/NixOS/nixpkgs/pull/405782 and https://github.com/NixOS/nixpkgs/issues/403981, with capi built and installed.
