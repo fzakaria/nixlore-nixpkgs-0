@@ -1,57 +1,55 @@
-From: "Lin Jian" <me@linj.tech>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: 30.1 -> 30.2
-Date: Thu, 14 Aug 2025 19:30:16 +0000
-Message-ID: <433757.patch.256102ec3d62@nixpkgs.nixlore.dev>
-In-Reply-To: <433757@nixpkgs.nixlore.dev>
-References: <433757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] re2: 2025-08-05 -> 2025-08-12
+Date: Thu, 14 Aug 2025 19:34:12 +0000
+Message-ID: <433758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433757/commits/256102ec3d621b2e08627038fea6c23d6ccf3622
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433758
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/emacs-devel/2025-08/msg00493.html
+Changes: https://github.com/google/re2/compare/2025-08-05...2025-08-12
 
-Two patches are removed.  The first one is backported[1] to 30.2.  The
-second one is contained in 30.2.
+## Things done
 
-[1]: 6cac92928a99a2cf33aeeeddf295cf981750391c
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/applications/editors/emacs/sources.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 77c66d758491..c706d8ecc276 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -105,25 +105,15 @@ in
- {
-   emacs30 = import ./make-emacs.nix (mkArgs {
-     pname = "emacs";
--    version = "30.1";
-+    version = "30.2";
-     variant = "mainline";
--    rev = "30.1";
--    hash = "sha256-wBuWLuFzwB77FqAYAUuNe3CuJFutjqp0XGt5srt7jAo=";
-+    rev = "30.2";
-+    hash = "sha256-3Lfb3HqdlXqSnwJfxe7npa4GGR9djldy8bKRpkQCdSA=";
-     patches = fetchpatch: [
-       (builtins.path {
-         name = "inhibit-lexical-cookie-warning-67916.patch";
-         path = ./inhibit-lexical-cookie-warning-67916-30.patch;
-       })
--      (fetchpatch {
--        # bug#63288 and bug#76523
--        url = "https://git.savannah.gnu.org/cgit/emacs.git/patch/?id=53a5dada413662389a17c551a00d215e51f5049f";
--        hash = "sha256-AEvsQfpdR18z6VroJkWoC3sBoApIYQQgeF/P2DprPQ8=";
--      })
--      (fetchpatch {
--        # bug#76573
--        url = "https://git.savannah.gnu.org/cgit/emacs.git/patch/?id=05ecb2b8f0216aa3f391ee661aad4d61fd6aed0e";
--        hash = "sha256-fvnHMvuqwQseVrDpVpnzSaoWfXrR5tsjIib7+lhRGII=";
--      })
-     ];
-   });
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433758
+base-commit: 4d93764f963a2fdc91b04a66a2444ed2596e6a8c
