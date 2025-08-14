@@ -1,38 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Thu, 14 Aug 2025 17:57:07 +0000
-Message-ID: <432957.c3189388921@nixpkgs.nixlore.dev>
-In-Reply-To: <432957@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: 1.4.40 -> 1.4.41
+Date: Thu, 14 Aug 2025 18:00:20 +0000
+Message-ID: <432962.c3189396633@nixpkgs.nixlore.dev>
+In-Reply-To: <432962@nixpkgs.nixlore.dev>
+References: <432962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3189388921
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432962#issuecomment-3189396633
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would take a look. But it is first time reviewing the core of the Nix builtin function,
+## `nixpkgs-review` result
 
-Thank you for helping out! To be precise, `buildEnv` is provided by Nixpkgs instead of Nix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> are there any ways that I can test with this change? Would building derivations with the change be helpful?
+Command: `nixpkgs-review pr 432962`
+Commit: `85a6d0069f6e7170fa8b4f5f753d0908de277516`
 
-Maybe we could build some packages given `buildEnv`'s wide adoption, or build some custom packages constructed by `buildEnv`.
+---
+### `x86_64-linux`
 
-For example,
+  :white_check_mark: 1 package built:
 
-```
-nix build --no-link --print-out-paths -L --impure --expr "
-  let
-    pkgs = import ./. { };
-  in
-  pkgs.buildEnv (finalAttrs: {
-    paths = with pkgs; [ hello figlet ];
-  })
-"
-```
-
-and compare its output contents with that of `hello` and `figlet`.
-
-I have little idea how to test it thoroughly, either. I tried to write some test cases when working on `ignoreSingleFileOutputs`, but it turned out to be harder than I had thought.
+- remmina
