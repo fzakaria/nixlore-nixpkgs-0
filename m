@@ -1,29 +1,49 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ohsome-planet: init at 1.1.0
-Date: Thu, 14 Aug 2025 06:47:10 +0000
-Message-ID: <433363.rc2275639969@nixpkgs.nixlore.dev>
-In-Reply-To: <433363.rc2275572221@nixpkgs.nixlore.dev>
-References: <433363@nixpkgs.nixlore.dev> <433363.rc2275572221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusternet: 0.17.3 -> 0.18.1
+Date: Thu, 14 Aug 2025 06:48:14 +0000
+Message-ID: <433501.c3187167420@nixpkgs.nixlore.dev>
+In-Reply-To: <433501@nixpkgs.nixlore.dev>
+References: <433501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433363#discussion_r2275639969
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433501#issuecomment-3187167420
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oh/ohsome-planet/package.nix b/pkgs/by-name/oh/ohsome-planet/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  version = "1.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "GIScience";
-> +    repo = pname;
-> +    rev = "${version}";
-> +    # FIXME: I didn't realize how to get the sha256 hash for the source
-> +    sha256 = null;
+## `nixpkgs-review` result
 
-> You can feed them the hashes manually, but this isn't doing anyone any favours. This isn't being merged into Nixpkgs if we aren't sure that the maintainer of this package can actually maintain it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I agree with you.  Would it help if I'm added as an additional maintainer of this package?
+Command: `nixpkgs-review pr 433501`
+
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16957763967
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clusternet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clusternet
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clusternet
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- clusternet
