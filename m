@@ -1,19 +1,17 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dataset: modernize
-Date: Thu, 14 Aug 2025 14:11:33 +0000
-Message-ID: <433476.r3120689776@nixpkgs.nixlore.dev>
-In-Reply-To: <433476@nixpkgs.nixlore.dev>
-References: <433476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pragtical: 3.6.0 -> 3.7.0
+Date: Thu, 14 Aug 2025 14:18:02 +0000
+Message-ID: <433493.r3120785303@nixpkgs.nixlore.dev>
+In-Reply-To: <433493@nixpkgs.nixlore.dev>
+References: <433493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433476#pullrequestreview-3120689776
-X-GitHub-Login: xfnw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433493#pullrequestreview-3120785303
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-seems reasonable to me, just a little nitpick
-
-Reviewed-by: xfnw <xfnw@users.noreply.github.com>
+Reviewed-by: suhr <suhr@users.noreply.github.com>
