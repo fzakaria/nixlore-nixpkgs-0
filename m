@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Roshanjossey" <Roshanjossey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clusternet: 0.17.3 -> 0.18.1
-Date: Thu, 14 Aug 2025 06:57:36 +0000
-Message-ID: <433501.merged.1755154656@nixpkgs.nixlore.dev>
-In-Reply-To: <433501@nixpkgs.nixlore.dev>
-References: <433501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: use GitHub markdown formatting for note in readme
+Date: Thu, 14 Aug 2025 07:07:04 +0000
+Message-ID: <433503.c3187214617@nixpkgs.nixlore.dev>
+In-Reply-To: <433503@nixpkgs.nixlore.dev>
+References: <433503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433501
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433503#issuecomment-3187214617
+X-GitHub-Login: Roshanjossey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa6eab08d9f79f2318b465c0667a1f6600607bab.
+Thank you for quick review @SigmaSquadron.
+
+I'll try to engage more
