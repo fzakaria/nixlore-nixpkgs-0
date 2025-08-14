@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: CVE-2025-8714 + CVE-2025-8715
-Date: Thu, 14 Aug 2025 19:24:00 +0000
-Message-ID: <433756.reopened.1755199440@nixpkgs.nixlore.dev>
-In-Reply-To: <433756@nixpkgs.nixlore.dev>
-References: <433756@nixpkgs.nixlore.dev>
+Subject: Re: postgresql: CVE-2025-8715 + CVE-2025-8714
+Date: Thu, 14 Aug 2025 19:24:02 +0000
+Message-ID: <433753.c3189624238@nixpkgs.nixlore.dev>
+In-Reply-To: <433753@nixpkgs.nixlore.dev>
+References: <433753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433753#issuecomment-3189624238
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://github.com/NixOS/nixpkgs/pull/433756
