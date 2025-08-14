@@ -1,80 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flax: 0.11.0 -> 0.11.1
-Date: Thu, 14 Aug 2025 21:26:42 +0000
-Message-ID: <433772.c3189916702@nixpkgs.nixlore.dev>
-In-Reply-To: <433772@nixpkgs.nixlore.dev>
-References: <433772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peergos: 1.8.0 -> 1.9.0
+Date: Thu, 14 Aug 2025 21:27:24 +0000
+Message-ID: <433708.r3122160630@nixpkgs.nixlore.dev>
+In-Reply-To: <433708@nixpkgs.nixlore.dev>
+References: <433708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433772#issuecomment-3189916702
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433708#pullrequestreview-3122160630
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Did a quick smoke test, nothing odd.
 
-Command: `nixpkgs-review pr 433772`
-Commit: `41e8567614398196c8cd1ba30dc2ea1dea3d0851`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 54 packages built:
-
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.viser
-- python312Packages.viser.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.flaxlib
-- python313Packages.flaxlib.dist
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
