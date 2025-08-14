@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.10.2 -> 0.11.0
-Date: Wed, 13 Aug 2025 23:09:48 +0000
-Message-ID: <431600.merged.1755126588@nixpkgs.nixlore.dev>
-In-Reply-To: <431600@nixpkgs.nixlore.dev>
-References: <431600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uroman-rs: init at 0.7.0
+Date: Thu, 14 Aug 2025 00:29:41 +0000
+Message-ID: <431646.c3186268295@nixpkgs.nixlore.dev>
+In-Reply-To: <431646@nixpkgs.nixlore.dev>
+References: <431646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431600
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431646#issuecomment-3186268295
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f4f68b73796c4bb02c81d11e86810845b90e385.
+> @yzhou216 I noticed that version 0.4.3 was [released 2 days ago](https://github.com/fulm-o/uroman-rs/releases/tag/v0.4.3). Mind updating this to that latest version?
+
+Done
