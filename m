@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 3.2.3 -> 3.2.4
-Date: Thu, 14 Aug 2025 01:52:06 +0000
-Message-ID: <433536.patch.b17cd6eb9d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <433536@nixpkgs.nixlore.dev>
-References: <433536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cctv-viewer: init at 0.1.9-unstable-2025-06-13
+Date: Thu, 14 Aug 2025 01:53:39 +0000
+Message-ID: <433424.rc2275089467@nixpkgs.nixlore.dev>
+In-Reply-To: <433424.patch.d068f46f9173@nixpkgs.nixlore.dev>
+References: <433424@nixpkgs.nixlore.dev> <433424.patch.d068f46f9173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433536/commits/b17cd6eb9d0b2e114c8f2d71cd0c1b5fe746d1db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433424#discussion_r2275089467
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/haproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cc/cctv-viewer/package.nix b/pkgs/by-name/cc/cctv-viewer/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 cctv-viewer $out/bin/cctv-viewer
+> +    install -Dm644 $src/cctv-viewer.desktop $out/share/applications/cctv-viewer.desktop
+> +    install -d $out/share/icons/hicolor/scalable/apps
+> +    install -Dm644 $src/images/cctv-viewer.svg $out/share/icons/hicolor/scalable/apps/cctv-viewer.svg
 
-diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
-index 805bfcf8d1bb..40e2ecd9bd45 100644
---- a/pkgs/by-name/ha/haproxy/package.nix
-+++ b/pkgs/by-name/ha/haproxy/package.nix
-@@ -42,11 +42,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "3.2.3";
-+  version = "3.2.4";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-r472Qoa93ckyMsXb5OpDaozLXchBfPoeiFvsUohPk0c=";
-+    hash = "sha256-XUsu5v5WuAmOu5yRqJnXKPh9ZM176IBNLdzF+TdJjB0=";
-   };
- 
-   buildInputs = [
+```suggestion
+    install -D cctv-viewer --target-directory=$out/bin
+    install -Dm644 $src/cctv-viewer.desktop --target-directory=$out/share/applications
+    install -Dm644 $src/images/cctv-viewer.svg --target-directory=$out/share/icons/hicolor/scalable/apps
+```
+
+Cleanup
