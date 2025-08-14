@@ -1,52 +1,42 @@
 From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lib/tests/test-with-nix: remove broken import ./check-eval
-Date: Thu, 14 Aug 2025 16:29:04 +0000
-Message-ID: <433729.patch.c2698371ef82@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lib/tests/test-with-nix: run lib/tests/fetchers.nix in the derivation
+Date: Thu, 14 Aug 2025 16:29:05 +0000
+Message-ID: <433729.patch.609c8799fa2f@nixpkgs.nixlore.dev>
 In-Reply-To: <433729@nixpkgs.nixlore.dev>
 References: <433729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729/commits/c2698371ef823bb2158015a39347576ce0fcffe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729/commits/609c8799fa2f2d85d4d709f826f740b69cbdaba9
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't do the right thing here, because it evaluates
-the test with nix that is evaluating the `nixpkgs-lib-tests-nix-${nix.version}`
-derivation, not the Nix/Lix under test. This was just really busted for a long
-time.
+This suffers from the same issue as misc.nix tests, because they
+were evaluated by the host nix, not the one that is being tested.
 ---
- lib/tests/check-eval.nix    | 10 ----------
- lib/tests/test-with-nix.nix |  1 -
- 2 files changed, 11 deletions(-)
- delete mode 100644 lib/tests/check-eval.nix
+ lib/tests/test-with-nix.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/lib/tests/check-eval.nix b/lib/tests/check-eval.nix
-deleted file mode 100644
-index 2ef7580e5857..000000000000
---- a/lib/tests/check-eval.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--# Throws an error if any of our lib tests fail.
--
--let
--  tests = [
--    "misc"
--    "systems"
--  ];
--  all = builtins.concatLists (map (f: import (./. + "/${f}.nix")) tests);
--in
--if all == [ ] then null else throw (builtins.toJSON all)
 diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
-index 36db15ab32c8..4e13eef4c5b1 100644
+index 4e13eef4c5b1..4fc65010b878 100644
 --- a/lib/tests/test-with-nix.nix
 +++ b/lib/tests/test-with-nix.nix
 @@ -18,7 +18,6 @@
  pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
    {
      buildInputs = [
--      (import ./check-eval.nix)
-       (import ./fetchers.nix)
+-      (import ./fetchers.nix)
        (import ../path/tests {
          inherit pkgs;
+       })
+@@ -73,6 +72,9 @@ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
+     echo "Running lib/tests/misc.nix"
+     [[ $(nix-instantiate --eval --strict lib/tests/misc.nix | tee /dev/stderr) == '[ ]' ]];
+ 
++    echo "Running lib/tests/fetchers.nix"
++    [[ $(nix-instantiate --eval --strict lib/tests/fetchers.nix | tee /dev/stderr) == '[ ]' ]];
++
+     mkdir $out
+     echo success > $out/${nix.version}
+   ''
