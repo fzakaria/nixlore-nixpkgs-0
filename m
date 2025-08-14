@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.liblp: init at 1.0.2
-Date: Thu, 14 Aug 2025 06:52:18 +0000
-Message-ID: <433030.merged.1755154338@nixpkgs.nixlore.dev>
-In-Reply-To: <433030@nixpkgs.nixlore.dev>
-References: <433030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kylin-virtual-keyboard: init at 4.20.1.0
+Date: Thu, 14 Aug 2025 06:58:35 +0000
+Message-ID: <432767.rc2275662249@nixpkgs.nixlore.dev>
+In-Reply-To: <432767.patch.98ebf2c4c45a@nixpkgs.nixlore.dev>
+References: <432767@nixpkgs.nixlore.dev> <432767.patch.98ebf2c4c45a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432767#discussion_r2275662249
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a106cf6193f24ef0a72f59da2fb2c7000ca97bd1.
+> diff --git a/pkgs/by-name/ky/kylin-virtual-keyboard/package.nix b/pkgs/by-name/ky/kylin-virtual-keyboard/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  fcitx5,
+> +  libsForQt5,
+> +  gsettings-qt,
+> +  glib,
+> +  pkg-config,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
