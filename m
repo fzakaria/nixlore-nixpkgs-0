@@ -1,53 +1,49 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: fix systemdLibs dependency
-Date: Thu, 14 Aug 2025 11:59:48 +0000
-Message-ID: <433641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: fix systemdLibs dependency
+Date: Thu, 14 Aug 2025 11:59:49 +0000
+Message-ID: <433641.patch.0456b29ff803@nixpkgs.nixlore.dev>
+In-Reply-To: <433641@nixpkgs.nixlore.dev>
+References: <433641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433641/commits/0456b29ff803e9337002fa62113f96fc271f4c95
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/interpreters/php/generic.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433641
-base-commit: fc627b6a75a8772c3502b60904829d98db387b91
+diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+index 22e8b68e8b05..7c31b2670255 100644
+--- a/pkgs/development/interpreters/php/generic.nix
++++ b/pkgs/development/interpreters/php/generic.nix
+@@ -24,7 +24,7 @@ let
+       libargon2,
+       libxml2,
+       pcre2,
+-      systemd,
++      systemdLibs,
+       system-sendmail,
+       valgrind,
+       xcbuild,
+@@ -58,7 +58,7 @@ let
+       ipv6Support ? true,
+       zendSignalsSupport ? true,
+       zendMaxExecutionTimersSupport ? false,
+-      systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
++      systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+       valgrindSupport ?
+         !stdenv.hostPlatform.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind,
+       ztsSupport ? apxs2Support,
+@@ -250,7 +250,7 @@ let
+             # Misc deps
+             ++ lib.optional apxs2Support apacheHttpd
+             ++ lib.optional argon2Support libargon2
+-            ++ lib.optional systemdSupport systemd
++            ++ lib.optional systemdSupport systemdLibs
+             ++ lib.optional valgrindSupport valgrind;
+ 
+           CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
