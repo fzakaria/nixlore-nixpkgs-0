@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitFull: fix cross compilation evaluate and build
-Date: Thu, 14 Aug 2025 22:06:55 +0000
-Message-ID: <432788.closed.1755209215@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 22:06:58 +0000
+Message-ID: <432788.reopened.1755209218@nixpkgs.nixlore.dev>
 In-Reply-To: <432788@nixpkgs.nixlore.dev>
 References: <432788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
