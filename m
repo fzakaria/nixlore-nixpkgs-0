@@ -1,71 +1,75 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "romek-codes" <romek-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nexusmods-app: wrap the update scripts
-Date: Thu, 14 Aug 2025 12:47:37 +0000
-Message-ID: <433654.patch.ba60a124f4ad@nixpkgs.nixlore.dev>
-In-Reply-To: <433654@nixpkgs.nixlore.dev>
-References: <433654@nixpkgs.nixlore.dev>
+Subject: dbgate: fails to launch on x86_64-linux
+Date: Thu, 14 Aug 2025 12:47:51 +0000
+Message-ID: <433655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654/commits/ba60a124f4adbf527b61a6171c6850b488f6ea0c
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433655
+X-GitHub-Login: romek-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nexusmods-app/package.nix |  3 +--
- pkgs/by-name/ne/nexusmods-app/update.sh   | 24 +++++++++++++++++++++++
- 2 files changed, 25 insertions(+), 2 deletions(-)
- create mode 100755 pkgs/by-name/ne/nexusmods-app/update.sh
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index e251dfe9e0e1..fe535fac7774 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -9,7 +9,6 @@
-   imagemagick,
-   lib,
-   xdg-utils,
--  nix-update-script,
-   pname ? "nexusmods-app",
- }:
- let
-@@ -192,7 +191,7 @@ buildDotnetModule (finalAttrs: {
-     };
-   };
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = ./update.sh;
- 
-   meta = {
-     mainProgram = "NexusMods.App";
-diff --git a/pkgs/by-name/ne/nexusmods-app/update.sh b/pkgs/by-name/ne/nexusmods-app/update.sh
-new file mode 100755
-index 000000000000..8f9e74304345
---- /dev/null
-+++ b/pkgs/by-name/ne/nexusmods-app/update.sh
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env nix-shell
-+#! nix-shell -i bash -p bash nix-update
-+
-+set -eu -o pipefail
-+
-+# Set a default attrpath to allow running this update script directly
-+export UPDATE_NIX_ATTR_PATH="${UPDATE_NIX_ATTR_PATH:-"nexusmods-app"}"
-+
-+self=$(realpath "$0")
-+dir=$(dirname "$self")
-+cd "$dir"/../../../../
-+
-+# Update vendored files
-+"$dir"/vendored/update.sh
-+
-+# Update game_hashes_db
-+UPDATE_NIX_ATTR_PATH="$UPDATE_NIX_ATTR_PATH.gameHashes" \
-+  "$dir"/game-hashes/update.sh
-+
-+url=$(
-+  nix-instantiate --eval --raw \
-+    --attr "$UPDATE_NIX_ATTR_PATH.meta.homepage"
-+)
-+nix-update --url "$url"
+- Unstable (25.11)
+
+### Describe the bug
+
+Throws error when launching
+
+### Steps to reproduce
+
+Use the latest version and try to launch, maybe hyprland specific?
+
+### Expected behaviour
+
+DBGate launches
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[0814/143805.904351:FATAL:v8_initializer.cc(620)] Error mapping V8 startup snapshot file
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11.20250806.c2ae88e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/l98x43ylm65fckcml3fmcsxlyf748qkc-source`
+
+### Notify maintainers
+
+@luftmensch-luftmensch 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433655
