@@ -1,17 +1,15 @@
-From: "yueneiqi" <yueneiqi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectl: init at 4.3.20.1
-Date: Thu, 14 Aug 2025 12:42:01 +0000
-Message-ID: <433364.c3188318784@nixpkgs.nixlore.dev>
-In-Reply-To: <433364@nixpkgs.nixlore.dev>
-References: <433364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.13.2 -> 7.14.0
+Date: Thu, 14 Aug 2025 12:45:40 +0000
+Message-ID: <433197.merged.1755175540@nixpkgs.nixlore.dev>
+In-Reply-To: <433197@nixpkgs.nixlore.dev>
+References: <433197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433364#issuecomment-3188318784
-X-GitHub-Login: yueneiqi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, I've just noticed that this was indeed written by AI. Please familiarise yourself (actually read our documentation, and don't just ask AI) with our [procedures](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) for adding new packages.
-
-Thank you for the feedback and my apologies. You are correct, I did use an AI assistant a lot in my last submission, and I can now see how that caused it to fall short of the required standards. I went back and carefully re-read the documentation for adding new packages and resubmit a new version, hope that is compliant with the procedures.
+Merged into master as a595dde4d0d31606e19dcec73db02279db59d201.
