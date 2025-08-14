@@ -1,18 +1,18 @@
-From: "i-can-not-program" <i-can-not-program@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: cannot use new nix CLI without flakes
-Date: Thu, 14 Aug 2025 00:08:18 +0000
-Message-ID: <433516.c3186238187@nixpkgs.nixlore.dev>
-In-Reply-To: <433516@nixpkgs.nixlore.dev>
-References: <433516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lanraragi: 0.9.21 -> 0.9.41
+Date: Thu, 14 Aug 2025 00:10:51 +0000
+Message-ID: <433491.c3186242846@nixpkgs.nixlore.dev>
+In-Reply-To: <433491@nixpkgs.nixlore.dev>
+References: <433491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433516#issuecomment-3186238187
-X-GitHub-Login: i-can-not-program
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433491#issuecomment-3186242846
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your "steps to reproduce" shows `nixos-rebuild --flake --file`, which should give an error because they're mutually exclusive. In the absence of flakes, `nix-build` and `nix build` will do the same thing. Why is it important which one `nixos-rebuild-ng` uses internally?
+You could add the plugin during build time if you wanted to, I guess.
+That seems the simplest to me, as things are currently.
 
-They have different UI.
-It doesn't really matter, but I don't see why it shouldn't be an option.
+Though I need to double check this first, I might be wrong.
