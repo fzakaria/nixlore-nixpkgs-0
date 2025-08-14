@@ -1,15 +1,16 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _010editor: 15.0.2 -> 16.0
-Date: Thu, 14 Aug 2025 20:18:16 +0000
-Message-ID: <433455.c3189763170@nixpkgs.nixlore.dev>
-In-Reply-To: <433455@nixpkgs.nixlore.dev>
-References: <433455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiofile: add many CVE patches
+Date: Thu, 14 Aug 2025 20:18:59 +0000
+Message-ID: <433160.c3189764835@nixpkgs.nixlore.dev>
+In-Reply-To: <433160@nixpkgs.nixlore.dev>
+References: <433160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433455#issuecomment-3189763170
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433160#issuecomment-3189764835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't work for me, unfortunately. Same issue with the socket.
+Successfully created backport PR for `staging-25.05`:
+- #433768
