@@ -1,17 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.32.1 -> 0.33.0
-Date: Thu, 14 Aug 2025 11:40:31 +0000
-Message-ID: <433621.r3120253278@nixpkgs.nixlore.dev>
-In-Reply-To: <433621@nixpkgs.nixlore.dev>
-References: <433621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 6.2.0 -> 6.3.0
+Date: Thu, 14 Aug 2025 11:42:22 +0000
+Message-ID: <433596.r3120258030@nixpkgs.nixlore.dev>
+In-Reply-To: <433596@nixpkgs.nixlore.dev>
+References: <433596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433621#pullrequestreview-3120253278
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433596#pullrequestreview-3120258030
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Diff LGTM and I have been using this version for a few days.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
