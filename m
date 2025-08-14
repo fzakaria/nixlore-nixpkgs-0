@@ -1,53 +1,35 @@
-From: "alexrosette" <alexrosette@users.noreply.github.com>
+From: "ritascarlet" <sashasafonov080@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add ritascarlet.
-Date: Thu, 14 Aug 2025 21:34:10 +0000
-Message-ID: <433790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add ritascarlet
+Date: Thu, 14 Aug 2025 21:34:11 +0000
+Message-ID: <433790.patch.6af8a691f0bd@nixpkgs.nixlore.dev>
+In-Reply-To: <433790@nixpkgs.nixlore.dev>
+References: <433790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433790/commits/6af8a691f0bd955b7de1e44c0dcd949553bd7b73
 X-GitHub-Login: alexrosette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433790
-base-commit: d7cb63ff94524b49f77911b92730fadb2ce7a176
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c4eac5567b54..b224650c4ecd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21623,6 +21623,12 @@
+       { fingerprint = "C0A7 A9BB 115B C857 4D75  EA99 BBB7 A680 1DF1 E03F"; }
+     ];
+   };
++  ritascarlet = {
++    email = "sashasafonov080@gmail.com";
++    github = "ritascarlet";
++    githubId = 137996547;
++    name = "Alex Safonov";
++  };
+   ritiek = {
+     name = "Ritiek Malhotra";
+     email = "ritiekmalhotra123@gmail.com";
