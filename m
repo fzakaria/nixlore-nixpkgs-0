@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.digitalocean: 2.62.0 -> 2.65.0
-Date: Thu, 14 Aug 2025 10:16:05 +0000
-Message-ID: <433619.patch.d81767a8119f@nixpkgs.nixlore.dev>
-In-Reply-To: <433619@nixpkgs.nixlore.dev>
-References: <433619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixForLinking: drop alias
+Date: Thu, 14 Aug 2025 10:16:40 +0000
+Message-ID: <433617.rc2276206852@nixpkgs.nixlore.dev>
+In-Reply-To: <433617.patch.e5f5e4064233@nixpkgs.nixlore.dev>
+References: <433617@nixpkgs.nixlore.dev> <433617.patch.e5f5e4064233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433619/commits/d81767a8119f3d2c7158e30a4e97118122eb9407
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433617#discussion_r2276206852
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/nu/nurl/package.nix b/pkgs/by-name/nu/nurl/package.nix
+> @@ -36,7 +36,10 @@ rustPlatform.buildRustPackage rec {
+>          lib.makeBinPath [
+>            gitMinimal
+>            mercurial
+> -          nixForLinking
+> +          # This was migrated from `nixForLinking` also it doesn't actually link?
+> +          # Just pinning it to stable nix in case there is some cli incompatibility
+> +          # with other nix versions.
+> +          nixVersions.stable
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 292ec19d68a7..77278639267a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -372,11 +372,11 @@
-     "vendorHash": "sha256-quoFrJbB1vjz+MdV+jnr7FPACHuUe5Gx9POLubD2IaM="
-   },
-   "digitalocean": {
--    "hash": "sha256-Bdc28nkev+i91ze/oyPSPeVegw/+eEn2FleaosCvDE0=",
-+    "hash": "sha256-kqJVwh3Myu8pfNfO2uVQFO/aU/7trDKktRdXdFQvnOg=",
-     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
-     "owner": "digitalocean",
-     "repo": "terraform-provider-digitalocean",
--    "rev": "v2.62.0",
-+    "rev": "v2.65.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Looking through the code a bit, I think this would only be problematic with Nix 2.3, because of `--extra-experimental-features nix-command` (that was not a thing back then, right?). Since Nix 2.3 is removed, I'd say it should be fine to use `nix` instead of `nixVersions`.
+
+Nix 2.3 would also be problematic because of https://github.com/nix-community/nurl/blob/3a3ba7f0d14d92e1266395d826c6e229797d0044/src/prefetch.rs#L59 (submodules). According to the changes in #433101, these were introduced in Nix 2.4.
