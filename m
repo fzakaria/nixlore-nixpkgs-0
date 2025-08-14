@@ -1,31 +1,36 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.censys: refactor
-Date: Thu, 14 Aug 2025 05:54:11 +0000
-Message-ID: <433233.rc2275557763@nixpkgs.nixlore.dev>
-In-Reply-To: <433233.rc2271927926@nixpkgs.nixlore.dev>
-References: <433233@nixpkgs.nixlore.dev> <433233.rc2271927926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reprepro: init at 5.4.7
+Date: Thu, 14 Aug 2025 05:54:44 +0000
+Message-ID: <433545.rc2275558607@nixpkgs.nixlore.dev>
+In-Reply-To: <433545.patch.e102e8f63bc8@nixpkgs.nixlore.dev>
+References: <433545@nixpkgs.nixlore.dev> <433545.patch.e102e8f63bc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433233#discussion_r2275557763
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433545#discussion_r2275558607
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
-> @@ -15,14 +15,15 @@
+> diff --git a/pkgs/by-name/re/reprepro/package.nix b/pkgs/by-name/re/reprepro/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
->  
->  buildPythonPackage rec {
->    pname = "censys";
->    version = "2.2.18";
->    pyproject = true;
->  
-> -  disabled = pythonOlder "3.7";
-> +  disabled = pythonOlder "3.8";
+> +    xz
+> +    zlib
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +  ];
+> +
 
-> Till there is an agreement on #426616 I will keep it to follow the guidelines.
+```suggestion
 
-Nobody in that issue argued otherwise, so there is agreement, at least right now. If you have a different opinion *please* post there.
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
-Also: could you point me at these guidelines? I can't find a guideline about `disabled`.
+  passthru.updateScript = nix-update-script { };
+
+```
+
+`nix-update-script` and ensure correct version of the build
