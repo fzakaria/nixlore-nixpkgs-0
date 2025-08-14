@@ -1,23 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitFull: fix cross compilation evaluate and build
-Date: Thu, 14 Aug 2025 23:22:41 +0000
-Message-ID: <432788.rc2277933322@nixpkgs.nixlore.dev>
-In-Reply-To: <432788.rc2277850954@nixpkgs.nixlore.dev>
-References: <432788@nixpkgs.nixlore.dev> <432788.rc2277850954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet: fix problems with --runtime flags
+Date: Thu, 14 Aug 2025 23:54:58 +0000
+Message-ID: <432571.rc2277964953@nixpkgs.nixlore.dev>
+In-Reply-To: <432571.patch.4910a4d3948d@nixpkgs.nixlore.dev>
+References: <432571@nixpkgs.nixlore.dev> <432571.patch.4910a4d3948d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432788#discussion_r2277933322
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432571#discussion_r2277964953
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1202,9 +1202,9 @@ with pkgs;
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hook/dotnet-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hook/dotnet-hook.sh
+> @@ -1,5 +1,9 @@
+>  # shellcheck shell=bash
 >  
->    # The full-featured Git.
->    gitFull = git.override {
-> -    svnSupport = true;
-> +    svnSupport = stdenv.buildPlatform == stdenv.hostPlatform;
+> +_dotnetIsSolution() {
+> +  dotnet sln ${1:+"$1"} list 2>/dev/null
 
-Yeah, makes sense. Not blocking. Just a bit shocking to me.
+@js6pak reminded me of .slnx, so I switched this to use `dotnet sln list` to avoid duplicating that internal logic.  There's also .slnf and various differences between versions.
