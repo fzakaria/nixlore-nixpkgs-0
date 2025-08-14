@@ -1,27 +1,23 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: init at 0.3.4
-Date: Thu, 14 Aug 2025 07:56:58 +0000
-Message-ID: <432759.c3187359918@nixpkgs.nixlore.dev>
-In-Reply-To: <432759@nixpkgs.nixlore.dev>
-References: <432759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: 2025.8.0 -> 2025.8.1
+Date: Thu, 14 Aug 2025 07:58:22 +0000
+Message-ID: <432915.rc2275798551@nixpkgs.nixlore.dev>
+In-Reply-To: <432915.patch.cde65a831166@nixpkgs.nixlore.dev>
+References: <432915@nixpkgs.nixlore.dev> <432915.patch.cde65a831166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432759#issuecomment-3187359918
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432915#discussion_r2275798551
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
+> @@ -1,5 +1,5 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ packaging rich ])" -p pyright ruff isort
+> +#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ packaging rich ])" -p pyright ruff isort nixfmt
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`nixfmt` was removed on purpose from update scripts' shebangs in https://github.com/NixOS/nixpkgs/commit/b68cc636d3d150925699486e3122a1d8da4e4984. This is expected to be available via nixpkgs' nix-shell environment / treefmt configuration instead.
 
-Command: `nixpkgs-review pr 432759`
-Commit: `474e713210bc5f660c7858a3573c671267c75d68`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
+Removed again in #433588.
