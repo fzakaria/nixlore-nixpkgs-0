@@ -1,104 +1,97 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "aporro1" <aporro1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastfetch: 2.49.0 -> 2.50.1
-Date: Thu, 14 Aug 2025 11:12:36 +0000
-Message-ID: <433628.c3188071269@nixpkgs.nixlore.dev>
-In-Reply-To: <433628@nixpkgs.nixlore.dev>
-References: <433628@nixpkgs.nixlore.dev>
+Subject: nixos/podman: doesn't replace the docker socket with a symlink to its own
+Date: Thu, 14 Aug 2025 11:12:49 +0000
+Message-ID: <433630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433628#issuecomment-3188071269
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433630
+X-GitHub-Login: aporro1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 433628`
-Commit: [`adc6ebb6e4a6ebdafe56cb152d75b6f93d09c559`](https://github.com/NixOS/nixpkgs/commit/adc6ebb6e4a6ebdafe56cb152d75b6f93d09c559) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/adc6ebb6e4a6ebdafe56cb152d75b6f93d09c559..pull/433628/head))
-Merge: [`21e54e9fcc0ee36c478b652890a16dec07046f8f`](https://github.com/NixOS/nixpkgs/commit/21e54e9fcc0ee36c478b652890a16dec07046f8f)
+### Describe the bug
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16963319885
+When switching a machine that previously had docker set up to podman with the docker compatibility option the podman.socket service fails.  This does not happen to systems that never had docker installed in the first place resulting in builds influenced by state, this to my limited understanding is either an issue of the docker module not cleaning up after itself when removed or the podman module not more assertively cleaning up the file and replacing it with its own symlink 
 
-Download packages from cache:
+### Steps to reproduce
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-433628-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/pxivijhqxgj1wfd2b2ac2h8zcylm4v2f-fastfetch-2.50.0 \
-  /nix/store/09v5fp2zks7p4ng9w47nx69gxamnlb9k-fastfetch-2.50.0-man \
-  /nix/store/9b3i7c4bzdarn25blvkm09i99a3xkaps-fastfetch-2.50.0 \
-  /nix/store/cdkf21rp9cr1arbf9i6i3nr6hk30a7h0-fastfetch-2.50.0-man
+1) create a machine with the latest stable nixos version
+2) add the option virtualisation.docker.enable = true; and rebuild
+3) run sudo docker ps (or docker ps if you add your user to the docker group)
+4) replace virtualisation.docker.enable = true; with virtualisation.docker.enable = false; virtualisation.podman.enable = true; and virtualisation.podman.dockerSocket.enable = true; while also adding the docker-client package and rebuild
+5) at this point sudo docker ps should be unable to connect to the daemon and journalctl -u podman.socket should show the provided output
+
+
+### Expected behaviour
+
+for the podman.socket service to replace the /var/run/docker.sock file with a symlink to its own socket maintaining docker cli/docker compose functionality
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+journalctl -u podman.socket
+Aug 14 09:57:12 nixos systemd[1]: podman.socket: Failed to create symlink /run/podman/podman.sock → /run/docker.sock, ignoring: File exists
+Aug 14 09:57:12 nixos systemd[1]: Starting Podman API Socket...
+Aug 14 09:57:12 nixos systemd[1]: Listening on Podman API Socket.
+
+
+
+
+sudo docker ps
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+
+sudo podman ps
+CONTAINER ID  IMAGE       COMMAND     CREATED     STATUS      PORTS       NAMES
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-433628-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/wcf8i1wvbcxig0xha58f5ks62g8xvkax-fastfetch-2.50.0 \
-  /nix/store/b4r99p3icr334ghr2pszd5hsdkvi725l-fastfetch-2.50.0-man \
-  /nix/store/l1jlmymfgmm0yaj5h2br1qqgc148a158-fastfetch-2.50.0 \
-  /nix/store/zq2hy8li9d159zr1ckzhys09vdp8973w-fastfetch-2.50.0-man
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-433628-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/qnmm5srx7f5qk7yl6y1j6fbxv2m0b5va-fastfetch-2.50.0 \
-  /nix/store/wza10474qsndbcyzwq3l3n93igyyd5bn-fastfetch-2.50.0-man \
-  /nix/store/3sflw56ghqfq68wpxcqypn7frrdf0dfg-fastfetch-2.50.0 \
-  /nix/store/fh4p0v2yx3kj51fxi38ncw7ax0la6bph-fastfetch-2.50.0-man
-```
----
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+### Additional context
 
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+_No response_
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.79, NixOS, 25.05 (Warbler), 25.05.807027.3ff0e34b1383`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/gg344cnr9d46w26d1mz6fp9q2xglhsab-nixos-24.11.714876.5d7db4668d7a/nixos`
+
+
+
+
+
+### Notify maintainers
+
+
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
 
----
-### `x86_64-darwin` (sandbox = true)
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 4 packages built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- fastfetch
-- fastfetch.man
-- fastfetchMinimal
-- fastfetchMinimal.man
+GitHub: https://github.com/NixOS/nixpkgs/issues/433630
