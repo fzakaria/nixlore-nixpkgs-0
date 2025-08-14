@@ -1,12 +1,12 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] varnish60: 6.0.14 -> 6.0.15
-Date: Thu, 14 Aug 2025 09:44:10 +0000
-Message-ID: <433613.patch.4076dea28de6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] varnish77: 7.7.1 -> 7.7.2
+Date: Thu, 14 Aug 2025 09:44:11 +0000
+Message-ID: <433613.patch.134bc5057c88@nixpkgs.nixlore.dev>
 In-Reply-To: <433613@nixpkgs.nixlore.dev>
 References: <433613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433613/commits/4076dea28de6a94ba258d2dd0862dca6fdd8c179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433613/commits/134bc5057c88c5babde60ea61b5a074eb38324ee
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,22 @@ Fixes CVE-2025-8671
 https://varnish-cache.org/security/VSV00017.html
 
 Changes:
-https://github.com/varnishcache/varnish-cache/blob/6.0/doc/changes.rst#varnish-cache-6014-2025-05-12
+https://github.com/varnishcache/varnish-cache/blob/7.7/doc/changes.rst#varnish-cache-772-2025-08-05
 ---
  pkgs/servers/varnish/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 39d92a8f9bc3..2875bf5877e7 100644
+index 2875bf5877e7..719bbf9a20e8 100644
 --- a/pkgs/servers/varnish/default.nix
 +++ b/pkgs/servers/varnish/default.nix
-@@ -109,8 +109,8 @@ in
- {
-   # EOL (LTS) TBA
-   varnish60 = common {
--    version = "6.0.14";
--    hash = "sha256-tZlBf3ppntxxYSufEJ86ot6ujvnbfIyZOu9B3kDJ72k=";
-+    version = "6.0.15";
-+    hash = "sha256-VV0G10Glo+svBju+3G8gmRMF3w4nz8oj6X1v/28q5qw=";
+@@ -114,7 +114,7 @@ in
    };
    # EOL 2026-03-15
    varnish77 = common {
+-    version = "7.7.1";
+-    hash = "sha256-TAbFyZaApCm3KTT5/VE5Y/fhuoVTszyn7BLIWlwrdRo=";
++    version = "7.7.2";
++    hash = "sha256-/ad1DhKBog6czMbGZkgdJDf6fA2BZZLIbk+3un/EZK0=";
+   };
+ }
