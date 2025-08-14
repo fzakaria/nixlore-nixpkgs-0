@@ -1,24 +1,21 @@
-From: "howtonotwin" <howtonotwin@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfs3g: use external FUSE, set meta.mainProgram
-Date: Thu, 14 Aug 2025 11:13:25 +0000
-Message-ID: <433527.rc2276326532@nixpkgs.nixlore.dev>
-In-Reply-To: <433527.rc2275655289@nixpkgs.nixlore.dev>
-References: <433527@nixpkgs.nixlore.dev> <433527.rc2275655289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.69 -> 0.9.71
+Date: Thu, 14 Aug 2025 11:13:38 +0000
+Message-ID: <433153.r3120170268@nixpkgs.nixlore.dev>
+In-Reply-To: <433153@nixpkgs.nixlore.dev>
+References: <433153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433527#discussion_r2276326532
-X-GitHub-Login: howtonotwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433153#pullrequestreview-3120170268
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nt/ntfs3g/package.nix b/pkgs/by-name/nt/ntfs3g/package.nix
-> @@ -68,6 +72,7 @@ stdenv.mkDerivation rec {
->      "--enable-extras"
->      "--with-mount-helper=${mount}/bin/mount"
->      "--with-umount-helper=${mount}/bin/umount"
-> +    "--with-fuse=external"
+Approved.
 
-`--with-fuse` only accepts the values `internal` and `external`. `external` is the default on all platforms except Linux (and Solaris) already.
+I wanted to try the new Koreader sync feature with a [custom sync server](https://github.com/koreader/koreader-sync-server), but readest fails to connect with `Authorization failed with status: 500`. I'm also observing the same result with the release AppImage, so this is likely an issue with readest itself.
 
-When `--with-fuse=external`, ntfs-3g uses pkg-config to look for libfuse. That should find the one in the store as long as `fuse` is in `buildInputs`, right?
+Aside from this, everything looks good.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
