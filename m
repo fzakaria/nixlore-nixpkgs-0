@@ -1,19 +1,22 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
-Date: Thu, 14 Aug 2025 00:20:29 +0000
-Message-ID: <433199.r3118070844@nixpkgs.nixlore.dev>
-In-Reply-To: <433199@nixpkgs.nixlore.dev>
-References: <433199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
+Date: Thu, 14 Aug 2025 00:26:45 +0000
+Message-ID: <433252.rc2274921498@nixpkgs.nixlore.dev>
+In-Reply-To: <433252.rc2273330636@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev> <433252.rc2273330636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#pullrequestreview-3118070844
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2274921498
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+> @@ -51,8 +58,19 @@ stdenv.mkDerivation rec {
+>      rapidjson
+>    ];
+>  
+> +  propagatedBuildInputs = lib.optional withVtk vtkWithoutOcct;
 
-Looks good.  Some minor cleanup.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+I was under the impression that propagation was necessary to make the CMake modules appear for transitive dependencies, but maybe that is not the case. I will test it out and report back
