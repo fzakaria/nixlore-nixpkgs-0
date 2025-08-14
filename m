@@ -1,19 +1,18 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.noisereduce: init at 3.0.3
-Date: Thu, 14 Aug 2025 07:00:59 +0000
-Message-ID: <433574.r3119257735@nixpkgs.nixlore.dev>
-In-Reply-To: <433574@nixpkgs.nixlore.dev>
-References: <433574@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lasuite-docs: minimal enableNginx configuration has CORS problems
+Date: Thu, 14 Aug 2025 07:03:56 +0000
+Message-ID: <433567.c3187206351@nixpkgs.nixlore.dev>
+In-Reply-To: <433567@nixpkgs.nixlore.dev>
+References: <433567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433574#pullrequestreview-3119257735
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433567#issuecomment-3187206351
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi, thanks for the report !
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+This is because default settings in Docs always redirect a HTTP connection to a HTTPS one. Hopefully, Docs was [patched](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/la/lasuite-docs/secure_settings.patch) inside NixOS to be able to override those default settings.
+You can see what is done here: https://github.com/NixOS/nixpkgs/blob/aa6eab08d9f79f2318b465c0667a1f6600607bab/nixos/tests/web-apps/lasuite-docs.nix#L64-L68
