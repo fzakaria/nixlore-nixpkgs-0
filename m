@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pymodbus: 3.11.0 -> 3.11.1
-Date: Thu, 14 Aug 2025 13:22:13 +0000
-Message-ID: <433650.c3188442430@nixpkgs.nixlore.dev>
-In-Reply-To: <433650@nixpkgs.nixlore.dev>
-References: <433650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pymiele: 0.5.3 -> 0.5.4
+Date: Thu, 14 Aug 2025 13:23:49 +0000
+Message-ID: <433651.c3188447397@nixpkgs.nixlore.dev>
+In-Reply-To: <433651@nixpkgs.nixlore.dev>
+References: <433651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433650#issuecomment-3188442430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433651#issuecomment-3188447397
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433650`
-Commit: `915ab1affce0bc671ed969277279eb622353faaf`
+Command: `nixpkgs-review pr 433651`
+Commit: `216a5a8b338ac529981539e984fc1854ed200c7d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 22 packages built:
+  :white_check_mark: 3 packages built:
 
-- expliot
-- expliot.dist
-- home-assistant-component-tests.iskra
-- home-assistant-component-tests.modbus
-- home-assistant-component-tests.stiebel_eltron
-- home-assistant-custom-components.solax_modbus
-- python312Packages.pyiskra
-- python312Packages.pyiskra.dist
-- python312Packages.pymodbus
-- python312Packages.pymodbus.dist
-- python312Packages.pystiebeleltron
-- python312Packages.pystiebeleltron.dist
-- python312Packages.python-dali
-- python312Packages.python-dali.dist
-- python313Packages.pyiskra
-- python313Packages.pyiskra.dist
-- python313Packages.pymodbus
-- python313Packages.pymodbus.dist
-- python313Packages.pystiebeleltron
-- python313Packages.pystiebeleltron.dist
-- python313Packages.python-dali
-- python313Packages.python-dali.dist
+- home-assistant-component-tests.miele
+- python313Packages.pymiele
+- python313Packages.pymiele.dist
