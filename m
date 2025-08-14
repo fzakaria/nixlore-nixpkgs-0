@@ -1,27 +1,19 @@
-From: "alexrosette" <alexrosette@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
-Date: Thu, 14 Aug 2025 20:40:09 +0000
-Message-ID: <433774.rc2277679350@nixpkgs.nixlore.dev>
-In-Reply-To: <433774.rc2277674008@nixpkgs.nixlore.dev>
-References: <433774@nixpkgs.nixlore.dev> <433774.rc2277674008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-warp: 1.2.0 -> 1.3.0
+Date: Thu, 14 Aug 2025 20:40:41 +0000
+Message-ID: <433698.r3122063795@nixpkgs.nixlore.dev>
+In-Reply-To: <433698@nixpkgs.nixlore.dev>
+References: <433698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#discussion_r2277679350
-X-GitHub-Login: alexrosette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433698#pullrequestreview-3122063795
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arashi/package.nix b/pkgs/by-name/ar/arashi/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Arashi icon theme";
-> +    homepage = "https://github.com/0hStormy/Arashi";
-> +    license = lib.licenses.cc-by-sa-40;
-> +    platforms = lib.platforms.all;
-> +    maintainers = with lib.maintainers; [ ];
+Approved.
 
-How can I become a maintainer if this is my first attempt to contribute to nixpkgs? and it's a failure at that(((
+Had a quick smoke-test, looks good.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
