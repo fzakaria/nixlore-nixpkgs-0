@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2025-08-01 -> 0-unstable-2025-08-06
-Date: Thu, 14 Aug 2025 14:06:52 +0000
-Message-ID: <433645.merged.1755180412@nixpkgs.nixlore.dev>
-In-Reply-To: <433645@nixpkgs.nixlore.dev>
-References: <433645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3cpio: 0.8.0 -> 0.10.2
+Date: Thu, 14 Aug 2025 14:06:57 +0000
+Message-ID: <433658.c3188589652@nixpkgs.nixlore.dev>
+In-Reply-To: <433658@nixpkgs.nixlore.dev>
+References: <433658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433645
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433658#issuecomment-3188589652
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc380efabb0420a07fdee229f08ab4cf9597327e.
+@NixOS/nixpkgs-merge-bot merge
