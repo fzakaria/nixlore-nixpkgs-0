@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: apply patch for CVE-2025-53859
-Date: Thu, 14 Aug 2025 21:55:13 +0000
-Message-ID: <433604.merged.1755208513@nixpkgs.nixlore.dev>
-In-Reply-To: <433604@nixpkgs.nixlore.dev>
-References: <433604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nginx: apply patch for CVE-2025-53859
+Date: Thu, 14 Aug 2025 21:55:49 +0000
+Message-ID: <433792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433604
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433792
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbf7c69d784bb846b39491a3e4db75bfb0ba2d30.
+Bot-based backport to `release-25.05`, triggered by a label in #433604.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433792
+base-commit: 3634657dc244b3e4868a9b37b7243ea33aa786ec
