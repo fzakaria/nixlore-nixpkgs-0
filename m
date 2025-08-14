@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.32.1 -> 0.33.0
-Date: Thu, 14 Aug 2025 16:36:17 +0000
-Message-ID: <433621.merged.1755189377@nixpkgs.nixlore.dev>
-In-Reply-To: <433621@nixpkgs.nixlore.dev>
-References: <433621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] ci/github-script/commits: allow reason for not cherry-picking
+Date: Thu, 14 Aug 2025 16:38:11 +0000
+Message-ID: <433735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433621
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c56c4cc864bdab86feda7ffe501380525e9eb4e.
+Bot-based backport to `release-25.05`, triggered by a label in #433387.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433735
+base-commit: 2dadd74ba0519bedbce64814f54b026d91b3bcc1
