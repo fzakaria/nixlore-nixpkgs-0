@@ -1,19 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-08-10
-Date: Thu, 14 Aug 2025 06:08:01 +0000
-Message-ID: <432489.c3187083325@nixpkgs.nixlore.dev>
-In-Reply-To: <432489@nixpkgs.nixlore.dev>
-References: <432489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-azuretools.vscode-bicep: 0.36.1 -> 0.37.4
+Date: Thu, 14 Aug 2025 06:52:27 +0000
+Message-ID: <432144.r3119237514@nixpkgs.nixlore.dev>
+In-Reply-To: <432144@nixpkgs.nixlore.dev>
+References: <432144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3187083325
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432144#pullrequestreview-3119237514
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval failure wasn't from the merge conflict.
+Approved.
 
-Both 01c4d563f1535 and caf7e71f074b9 added `pythonRelaxDeps = [ "httpx-sse" ];` to the same package, prefering the older commit and deleting the most recent one.
-
-cc @mweinelt / @fabaff
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
