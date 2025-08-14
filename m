@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixForLinking: drop alias
-Date: Thu, 14 Aug 2025 10:40:51 +0000
-Message-ID: <433617.merged.1755168051@nixpkgs.nixlore.dev>
-In-Reply-To: <433617@nixpkgs.nixlore.dev>
-References: <433617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove nixfmt from update scripts' shebangs
+Date: Thu, 14 Aug 2025 10:41:50 +0000
+Message-ID: <433588.c3187982416@nixpkgs.nixlore.dev>
+In-Reply-To: <433588@nixpkgs.nixlore.dev>
+References: <433588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433617
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433588#issuecomment-3187982416
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c2bf37b319c792c5a58dfedeca68ed2a0e6766a.
+Maybe it would be possible to replace the calls to `nixfmt` in these update scripts with `nix fmt`? This would not require the shell, right?
