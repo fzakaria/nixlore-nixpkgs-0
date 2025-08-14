@@ -1,40 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python313Packages.boto3-stubs: 1.40.9 -> 1.40.10
-Date: Thu, 14 Aug 2025 22:33:56 +0000
-Message-ID: <433812.patch.df105076de5a@nixpkgs.nixlore.dev>
-In-Reply-To: <433812@nixpkgs.nixlore.dev>
-References: <433812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.reflex: 0.7.14 -> 0.8.6
+Date: Thu, 14 Aug 2025 22:38:50 +0000
+Message-ID: <433806.c3190060710@nixpkgs.nixlore.dev>
+In-Reply-To: <433806@nixpkgs.nixlore.dev>
+References: <433806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433812/commits/df105076de5a70cee307cc3b1bc2f82b32b4b3f5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433806#issuecomment-3190060710
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 5980155417d0..debd4dd0e90a 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.40.9";
-+  version = "1.40.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-nRaC/EpTUgtB3zc5iP3n7xYR8rPoTzPuxUKjzCOaemw=";
-+    hash = "sha256-XBWJ7fk+0DN8jfO6f52akkdwvGwJ6axrDfDALs82csM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433806`
+Commit: `74513b33dda766924fd5dd6a6517b6ebdd1c9f2f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
