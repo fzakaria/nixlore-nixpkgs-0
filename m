@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.deviceTree: mention nixos-hardware for a better raspberrypi implementation
-Date: Thu, 14 Aug 2025 07:42:04 +0000
-Message-ID: <432917.c3187315000@nixpkgs.nixlore.dev>
-In-Reply-To: <432917@nixpkgs.nixlore.dev>
-References: <432917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: init at 0.3.4
+Date: Thu, 14 Aug 2025 07:44:27 +0000
+Message-ID: <432759.rc2275765506@nixpkgs.nixlore.dev>
+In-Reply-To: <432759.rc2275623854@nixpkgs.nixlore.dev>
+References: <432759@nixpkgs.nixlore.dev> <432759.rc2275623854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432917#issuecomment-3187315000
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432759#discussion_r2275765506
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for sharing @i-can-not-program . I will follow that issue and figure out a solution for myself. Indeed since this is a very RPI specific issue, it'd be better to focus on the implementation there. I still think though that it'd have been nice if the Nixpkgs docs have contained raspberry pi specific recommendation to use nixos-hardware for device tree parameters - The raspberry pi is already sort of mentioned in the docs as an example here:
+> diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  version = "0.1.21";
+> +
+> +  owner = "google-gemini";
+> +  repo = "gemini-cli";
+> +  asset = "gemini.js";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${asset}";
 
-https://github.com/NixOS/nixpkgs/blob/aa6eab08d9f79f2318b465c0667a1f6600607bab/nixos/modules/hardware/device-tree.nix#L38-L50
-
-Hence I changed the title of this issue to reflect that.
+Done. Refactored `rec` with `finalAttrs`.
