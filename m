@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: CVE-2025-8714 + CVE-2025-8715
-Date: Thu, 14 Aug 2025 20:02:25 +0000
-Message-ID: <433756.reopened.1755201745@nixpkgs.nixlore.dev>
-In-Reply-To: <433756@nixpkgs.nixlore.dev>
-References: <433756@nixpkgs.nixlore.dev>
+Subject: Plex: Urgent Update
+Date: Thu, 14 Aug 2025 20:02:38 +0000
+Message-ID: <433764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433764
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://github.com/user-attachments/assets/09698584-1966-4451-93f6-782e7449f4ca
+
+Plex just sent out this email, and the versions of Plex on Stable and Unstable both fall within this range.
+
+@badmutex @Forkk @LnL7 @pjones @thoughtpolice @MayNiklas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433764
