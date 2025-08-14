@@ -1,59 +1,72 @@
-From: "astrobeastie" <astrobeastie@users.noreply.github.com>
+From: "Vincent Fischer" <fischervincent98@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isabelle: add option to build with emacs integration
-Date: Thu, 14 Aug 2025 17:56:56 +0000
-Message-ID: <433747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isabelle: add option to build with emacs integration
+Date: Thu, 14 Aug 2025 17:56:57 +0000
+Message-ID: <433747.patch.22e2d0f27357@nixpkgs.nixlore.dev>
+In-Reply-To: <433747@nixpkgs.nixlore.dev>
+References: <433747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433747/commits/22e2d0f27357f6fc19c06ce0c4643aa14ee1999c
 X-GitHub-Login: astrobeastie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an option to the isabelle package to enable the emacs-lsp support patched in by
-https://github.com/m-fleury/isabelle-emacs
-
-Since the isabelle source tarball contains some things that are not included in this repository, it is not sufficient
-to override the src attribute.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/is/isabelle/package.nix | 15 +++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433747
-base-commit: e56c89b28136bedf878028fe3dbbf009bf5707e8
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index e9d3ec865eca..571d4e1d6a74 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -18,6 +18,7 @@
+   isabelle-components,
+   symlinkJoin,
+   fetchhg,
++  withEmacsIntegration ? false,
+ }:
+ 
+ let
+@@ -53,6 +54,13 @@ let
+     '';
+   };
+ 
++  isabelle-emacs-src = fetchFromGitHub {
++    owner = "m-fleury";
++    repo = "isabelle-emacs";
++    rev = "Isabelle2025-vsce";
++    hash = "sha256-L9yKm0qrK/BJzoTTwlaX30actZTg6P4+gt2j+JKQ+oo=";
++  };
++
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "isabelle";
+@@ -99,6 +107,13 @@ stdenv.mkDerivation (finalAttrs: {
+     sourceRoot=${finalAttrs.dirname}
+   '';
+ 
++  prePatch = lib.optionalString withEmacsIntegration ''
++    rm -rf src/
++    cp -r ${isabelle-emacs-src}/src ./
++    cp ${isabelle-emacs-src}/etc/build.props etc/
++    chmod -R +w ./src
++  '';
++
+   postPatch = ''
+     patchShebangs lib/Tools/ bin/
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a7a5c9e0ecf..6117abfa0965 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15242,6 +15242,8 @@ with pkgs;
+   };
+   isabelle-components = recurseIntoAttrs (callPackage ../by-name/is/isabelle/components { });
+ 
++  isabelle-emacs = isabelle.override { withEmacsIntegration = true; };
++
+   lean3 = lean;
+ 
+   leo2 = callPackage ../applications/science/logic/leo2 {
