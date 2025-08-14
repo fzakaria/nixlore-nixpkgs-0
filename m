@@ -1,123 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mkdocs-material: 9.6.15 -> 9.6.16
-Date: Thu, 14 Aug 2025 07:35:31 +0000
-Message-ID: <433582.c3187293401@nixpkgs.nixlore.dev>
-In-Reply-To: <433582@nixpkgs.nixlore.dev>
-References: <433582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/python: fix commit prefix instructions (refer to pkgs/README)
+Date: Thu, 14 Aug 2025 07:35:59 +0000
+Message-ID: <433585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433582#issuecomment-3187293401
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433585
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A followup to:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/pull/431688#discussion_r2274409327
 
-Command: `nixpkgs-review pr 433582`
-Commit: `2231bee8731d2188d07bedcf224c5ec06b2314e0`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- netbox_4_1
-- netbox_4_2
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 92 packages built:
-
-- copier (python313Packages.copier)
-- copier.dist (python313Packages.copier.dist)
-- hydrus
-- hydrus.doc
-- netbox (netbox_4_3)
-- ntfy-sh
-- payloadsallthethings
-- payloadsallthethings.doc
-- python312Packages.canals
-- python312Packages.canals.dist
-- python312Packages.copier
-- python312Packages.copier-template-tester
-- python312Packages.copier-template-tester.dist
-- python312Packages.copier.dist
-- python312Packages.mkdocs-autorefs
-- python312Packages.mkdocs-autorefs.dist
-- python312Packages.mkdocs-awesome-nav
-- python312Packages.mkdocs-awesome-nav.dist
-- python312Packages.mkdocs-glightbox
-- python312Packages.mkdocs-glightbox.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-- python312Packages.mkdocs-material
-- python312Packages.mkdocs-material.dist
-- python312Packages.mkdocs-mermaid2-plugin
-- python312Packages.mkdocs-mermaid2-plugin.dist
-- python312Packages.mkdocs-redoc-tag
-- python312Packages.mkdocs-redoc-tag.dist
-- python312Packages.mkdocstrings
-- python312Packages.mkdocstrings-python
-- python312Packages.mkdocstrings-python.dist
-- python312Packages.mkdocstrings.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python313Packages.canals
-- python313Packages.canals.dist
-- python313Packages.copier-template-tester
-- python313Packages.copier-template-tester.dist
-- python313Packages.mkdocs-autorefs
-- python313Packages.mkdocs-autorefs.dist
-- python313Packages.mkdocs-awesome-nav
-- python313Packages.mkdocs-awesome-nav.dist
-- python313Packages.mkdocs-glightbox
-- python313Packages.mkdocs-glightbox.dist
-- python313Packages.mkdocs-jupyter
-- python313Packages.mkdocs-jupyter.dist
-- python313Packages.mkdocs-material
-- python313Packages.mkdocs-material.dist
-- python313Packages.mkdocs-mermaid2-plugin
-- python313Packages.mkdocs-mermaid2-plugin.dist
-- python313Packages.mkdocs-redoc-tag
-- python313Packages.mkdocs-redoc-tag.dist
-- python313Packages.mkdocstrings
-- python313Packages.mkdocstrings-python
-- python313Packages.mkdocstrings-python.dist
-- python313Packages.mkdocstrings.dist
-- python313Packages.netbox-attachments
-- python313Packages.netbox-attachments.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-contract
-- python313Packages.netbox-contract.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-floorplan-plugin
-- python313Packages.netbox-floorplan-plugin.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-napalm-plugin
-- python313Packages.netbox-napalm-plugin.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
-- python313Packages.netbox-topology-views
-- python313Packages.netbox-topology-views.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433585
+base-commit: b98f14778e56009596fc9c806e9bd665f065c6be
