@@ -1,68 +1,62 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.reflex: 0.7.14 -> 0.8.6
-Date: Thu, 14 Aug 2025 22:29:03 +0000
-Message-ID: <433806.patch.328363ddbf1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.reflex-chakra: 0.7.1 -> 0.8.2post1
+Date: Thu, 14 Aug 2025 22:29:04 +0000
+Message-ID: <433806.patch.4b94daa08cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <433806@nixpkgs.nixlore.dev>
 References: <433806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433806/commits/328363ddbf1ece00603ba0d53cb79b8c5b439346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433806/commits/4b94daa08cddeae24a1af4e1a3f529687fc48fea
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/reflex-dev/reflex/releases/tag/v0.8.6
+Changelog: https://github.com/reflex-dev/reflex-chakra/releases/tag/v0.8.2post1
 ---
- pkgs/development/python-modules/reflex/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/reflex-chakra/default.nix      | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index 83c179a05136..4a826e65aa47 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -7,7 +7,6 @@
-   build,
-   ruff,
-   dill,
--  fastapi,
-   granian,
+diff --git a/pkgs/development/python-modules/reflex-chakra/default.nix b/pkgs/development/python-modules/reflex-chakra/default.nix
+index 188c96298e7e..9aa21d479820 100644
+--- a/pkgs/development/python-modules/reflex-chakra/default.nix
++++ b/pkgs/development/python-modules/reflex-chakra/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    hatchling,
-   httpx,
-@@ -43,14 +42,14 @@
++  uv-dynamic-versioning,
+   pythonOlder,
+   reflex,
+   pytestCheckHook,
+@@ -10,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "reflex";
--  version = "0.7.14";
-+  version = "0.8.6";
+   pname = "reflex-chakra";
+-  version = "0.7.1";
++  version = "0.8.2post1";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.9";
+@@ -19,11 +20,19 @@ buildPythonPackage rec {
      owner = "reflex-dev";
-     repo = "reflex";
+     repo = "reflex-chakra";
      tag = "v${version}";
--    hash = "sha256-yuVBQYP0YlvAIWF/+oSfCLbfj1GLtnYajU3WoolyTjY=";
-+    hash = "sha256-Tas67x9UEFSR7yyENvixzCWbbKgP+OBMw6prnxWgCQo=";
+-    hash = "sha256-dAenwsFhRj9BzdGyaC38TwBWog95H0mSA0ullt4otHA=";
++    hash = "sha256-DugZRZpGP90EFkBjpAS1XkjrNPG6WWwCQPUcEZJ0ff8=";
    };
  
-   # 'rich' is also somehow checked when building the wheel,
-@@ -59,9 +58,9 @@ buildPythonPackage rec {
+-  build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "uv-dynamic-versioning"' "" \
++      --replace-fail 'source = "uv-dynamic-versioning"' 'source = "env"${"\n"}variable = "version"'
++  '';
  
-   pythonRelaxDeps = [
-     # needed
-+    "click"
-+    "starlette"
-     "rich"
--    # preventative
--    "fastapi"
-   ];
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
++  ];
+   dependencies = [ reflex ];
  
-   build-system = [ hatchling ];
-@@ -70,7 +69,6 @@ buildPythonPackage rec {
-     alembic
-     build # used in custom_components/custom_components.py
-     dill # used in state.py
--    fastapi
-     granian
-     granian.optional-dependencies.reload
-     httpx
+   pythonImportsCheck = [ "reflex_chakra" ];
