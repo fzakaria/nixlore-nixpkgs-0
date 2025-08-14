@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgsrip: 0.1.11 -> 0.1.12; python3Packages.trakit: 0.2.2 -> 0.2.5; python3Packages.cleanit: 0.4.8 -> 0.4.9
-Date: Thu, 14 Aug 2025 16:32:02 +0000
-Message-ID: <429285.c3189090265@nixpkgs.nixlore.dev>
-In-Reply-To: <429285@nixpkgs.nixlore.dev>
-References: <429285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql: 0.275.5 -> 0.278.0
+Date: Thu, 14 Aug 2025 17:44:52 +0000
+Message-ID: <429315.r3121595260@nixpkgs.nixlore.dev>
+In-Reply-To: <429315@nixpkgs.nixlore.dev>
+References: <429315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429285#issuecomment-3189090265
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429315#pullrequestreview-3121595260
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5769
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
