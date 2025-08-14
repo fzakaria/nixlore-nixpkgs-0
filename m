@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] passt: 2025_06_11.0293c6f -> 2025_08_05.309eefd
-Date: Thu, 14 Aug 2025 14:05:55 +0000
-Message-ID: <431995.closed.1755180355@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 14:06:00 +0000
+Message-ID: <431995.reopened.1755180360@nixpkgs.nixlore.dev>
 In-Reply-To: <431995@nixpkgs.nixlore.dev>
 References: <431995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
