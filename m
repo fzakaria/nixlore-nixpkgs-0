@@ -1,15 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] saga: 9.7.2 -> 9.9.1
-Date: Wed, 13 Aug 2025 20:32:29 +0000
-Message-ID: <428465.merged.1755117149@nixpkgs.nixlore.dev>
-In-Reply-To: <428465@nixpkgs.nixlore.dev>
-References: <428465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] amazon-q-cli: 1.12.1 -> 1.13.1; add darwin to supported platforms
+Date: Thu, 14 Aug 2025 00:37:04 +0000
+Message-ID: <428466.c3186280445@nixpkgs.nixlore.dev>
+In-Reply-To: <428466@nixpkgs.nixlore.dev>
+References: <428466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428465
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428466#issuecomment-3186280445
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5074a1a8e0db9e20bdf4b84b8ae00a51be67fa2e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 428466 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16952001336
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- amazon-q-cli
