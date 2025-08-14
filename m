@@ -1,53 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.vultr: refactor
-Date: Thu, 14 Aug 2025 23:45:41 +0000
-Message-ID: <433836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.vultr: refactor
+Date: Thu, 14 Aug 2025 23:45:42 +0000
+Message-ID: <433836.patch.2b048f87101b@nixpkgs.nixlore.dev>
+In-Reply-To: <433836@nixpkgs.nixlore.dev>
+References: <433836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433836/commits/2b048f87101b03a45b792482e1e996f149018176
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/vultr/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433836
-base-commit: 292c82778d8271c9653940f2168be068b4d52ebe
+diff --git a/pkgs/development/python-modules/vultr/default.nix b/pkgs/development/python-modules/vultr/default.nix
+index 4e10e0144243..79c4f1060722 100644
+--- a/pkgs/development/python-modules/vultr/default.nix
++++ b/pkgs/development/python-modules/vultr/default.nix
+@@ -3,21 +3,24 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   requests,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.0.1";
+-  format = "setuptools";
+   pname = "vultr";
++  version = "1.0.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "spry-group";
+     repo = "python-vultr";
+-    rev = "v${version}";
+-    sha256 = "00lc5hdhchvm0472p03019bp9541d8y2773xkjy8vblq9qhys8q7";
++    tag = "v${version}";
++    hash = "sha256-ByPtIU6Yro28nH2cIzxqgZR0VwpggCsOAXVDBhssjAI=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
+ 
+   # Tests disabled. They fail because they try to access the network
+   doCheck = false;
+@@ -27,6 +30,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Vultr.com API Client";
+     homepage = "https://github.com/spry-group/python-vultr";
++    changelog = "https://github.com/spry-group/python-vultr/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ lihop ];
+   };
