@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 25.7.0-0 -> 25.7.1-0
-Date: Thu, 14 Aug 2025 10:16:22 +0000
-Message-ID: <433554.c3187914731@nixpkgs.nixlore.dev>
-In-Reply-To: <433554@nixpkgs.nixlore.dev>
-References: <433554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.transformers: 4.55.0 -> 4.55.2
+Date: Thu, 14 Aug 2025 10:19:45 +0000
+Message-ID: <433499.r3120010551@nixpkgs.nixlore.dev>
+In-Reply-To: <433499@nixpkgs.nixlore.dev>
+References: <433499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433554#issuecomment-3187914731
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433499#pullrequestreview-3120010551
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
