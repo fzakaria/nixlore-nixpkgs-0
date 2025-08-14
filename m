@@ -1,83 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.hyper-connections: init at 0.2.1
-Date: Thu, 14 Aug 2025 06:23:23 +0000
-Message-ID: <433568.patch.efbf097c9b1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.local-attention: init at 1.11.2
+Date: Thu, 14 Aug 2025 06:23:24 +0000
+Message-ID: <433568.patch.03fe4efc3794@nixpkgs.nixlore.dev>
 In-Reply-To: <433568@nixpkgs.nixlore.dev>
 References: <433568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433568/commits/efbf097c9b1e698b64f5d1ec290a2cc1093db52b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433568/commits/03fe4efc3794fd7fcedf818d365f725e589ef9b3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to make multiple residual streams
+Module for local windowed attention for language modeling
 
-https://github.com/lucidrains/hyper-connections
+https://github.com/lucidrains/local-attention
 ---
- .../hyper-connections/default.nix             | 41 +++++++++++++++++++
+ .../local-attention/default.nix               | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/hyper-connections/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/local-attention/default.nix
 
-diff --git a/pkgs/development/python-modules/hyper-connections/default.nix b/pkgs/development/python-modules/hyper-connections/default.nix
+diff --git a/pkgs/development/python-modules/local-attention/default.nix b/pkgs/development/python-modules/local-attention/default.nix
 new file mode 100644
-index 000000000000..326afc16d2bc
+index 000000000000..1b1ae04a48e4
 --- /dev/null
-+++ b/pkgs/development/python-modules/hyper-connections/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/local-attention/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  einops,
 +  fetchFromGitHub,
-+  hatchling,
++  hyper-connections,
 +  pytestCheckHook,
++  setuptools,
 +  torch,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hyper-connections";
-+  version = "0.2.1";
++  pname = "local-attention";
++  version = "1.11.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "lucidrains";
-+    repo = "hyper-connections";
++    repo = "local-attention";
 +    tag = version;
-+    hash = "sha256-9dMiyxzrZBlDxKeehXjoIjbzAkGSkAFxQZZX3LJJAig=";
++    hash = "sha256-2gBPALJAflLf7Y8L5wnNw4fHcvIOKjOncLsebkhrYkU=";
 +  };
 +
-+  build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "'pytest-runner'," ""
++  '';
++
++  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    einops
++    hyper-connections
 +    torch
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "hyper_connections" ];
++  pythonImportsCheck = [ "local_attention" ];
 +
 +  meta = {
-+    description = "Module to make multiple residual streams";
-+    homepage = "https://github.com/lucidrains/hyper-connections";
-+    changelog = "https://github.com/lucidrains/hyper-connections/releases/tag/${src.tag}";
++    description = "Module for local windowed attention for language modeling";
++    homepage = "https://github.com/lucidrains/local-attention";
++    changelog = "https://github.com/lucidrains/local-attention/releases/tag/${src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 075037751fe6..984198fbcbd5 100644
+index 984198fbcbd5..8833c43d5e0b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6796,6 +6796,8 @@ self: super: with self; {
+@@ -8645,6 +8645,8 @@ self: super: with self; {
  
-   hypchat = callPackage ../development/python-modules/hypchat { };
+   loca = callPackage ../development/python-modules/loca { };
  
-+  hyper-connections = callPackage ../development/python-modules/hyper-connections { };
++  local-attention = callPackage ../development/python-modules/local-attention { };
 +
-   hypercorn = callPackage ../development/python-modules/hypercorn { };
+   localimport = callPackage ../development/python-modules/localimport { };
  
-   hyperframe = callPackage ../development/python-modules/hyperframe { };
+   localstack-client = callPackage ../development/python-modules/localstack-client { };
