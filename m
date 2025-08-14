@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grandorgue: 3.15.4-1 -> 3.16.0-1
-Date: Thu, 14 Aug 2025 17:24:20 +0000
-Message-ID: <430680.merged.1755192260@nixpkgs.nixlore.dev>
-In-Reply-To: <430680@nixpkgs.nixlore.dev>
-References: <430680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl3w: 0-unstable-2025-04-08 -> 0-unstable-2025-08-02
+Date: Thu, 14 Aug 2025 18:33:27 +0000
+Message-ID: <430579.merged.1755196407@nixpkgs.nixlore.dev>
+In-Reply-To: <430579@nixpkgs.nixlore.dev>
+References: <430579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430579
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e56c89b28136bedf878028fe3dbbf009bf5707e8.
+Merged into master as 2421bd183cd5bd95bd061e9f91f79f23e544fdb6.
