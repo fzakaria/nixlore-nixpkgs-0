@@ -1,33 +1,31 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.5.0 -> 24.6.0
-Date: Thu, 14 Aug 2025 21:25:27 +0000
-Message-ID: <433787.patch.1587a343c9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <433787@nixpkgs.nixlore.dev>
-References: <433787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: 1.0.9-1 -> 1.0.10
+Date: Thu, 14 Aug 2025 21:25:56 +0000
+Message-ID: <433761.c3189915119@nixpkgs.nixlore.dev>
+In-Reply-To: <433761@nixpkgs.nixlore.dev>
+References: <433761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433787/commits/1587a343c9bb07ac94dd3d331b6a97422379a47e
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433761#issuecomment-3189915119
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm - swapped the package order, but `nix-update-script` doesn't seem to even see `v1.0.10` as a newer version:
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 5fd447dd5031..39db9d1328bf 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.5.0";
--  sha256 = "f1ba96204724bd1c6de7758e08b3718ba0b45d87fb3bebd7e30097874ccc8130";
-+  version = "24.6.0";
-+  sha256 = "8ad5c387b5d55d8f3b783b0f1b21bae03a3b3b10ac89a25d266cffa7b795e842";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+```
+nix_update.errors.VersionError: No version matched the regex. The following versions were found:
+v1.0.11-pre.11
+v1.0.11-pre.10
+v1.0.11-pre.9
+v1.0.11-pre.8
+v1.0.11-pre.7
+v1.0.11-pre.6
+v1.0.11-pre.5
+v1.0.11-pre.3
+v1.0.11-pre.2
+v1.0.11-pre.1
+```
+
+Maybe it's only fetching the first page of releases? Or only grabbing releases from the last month?
