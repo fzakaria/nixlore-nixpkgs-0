@@ -1,29 +1,70 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arashi: init at unstable-2025-08-14
-Date: Thu, 14 Aug 2025 19:07:58 +0000
-Message-ID: <433675.rc2277503178@nixpkgs.nixlore.dev>
-In-Reply-To: <433675.patch.ce3fd0217d10@nixpkgs.nixlore.dev>
-References: <433675@nixpkgs.nixlore.dev> <433675.patch.ce3fd0217d10@nixpkgs.nixlore.dev>
+Subject: postgresql: CVE-2025-8715 + CVE-2025-8714
+Date: Thu, 14 Aug 2025 19:08:17 +0000
+Message-ID: <433753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433675#discussion_r2277503178
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433753
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/arashi-icon-theme/default.nix b/pkgs/data/icons/arashi-icon-theme/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Arashi icon theme";
-> +    homepage = "https://github.com/0hStormy/Arashi";
-> +    license = licenses.gpl3;
+### Nixpkgs version
 
-This license is not correct: https://github.com/0hStormy/Arashi/blob/main/LICENSE
+- Stable (25.05)
 
-This makes me believe you copy&pasted the whole thing and didn't really go through the detail. Please do so.
+### Describe the bug
+
+CVE-2025-8715 +  CVE-2025-8714
+
+### Steps to reproduce
+
+CVE-2025-8715 +  CVE-2025-8714
+
+### Expected behaviour
+
+update to fixed version
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+all
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433753
