@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ciscoPacketTracer{7,8}: use libxml2_13 that has patches for CVEs, fix desktop icons, refactor
-Date: Thu, 14 Aug 2025 21:59:17 +0000
-Message-ID: <426866.c3189977416@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 22:03:43 +0000
+Message-ID: <426866.c3189985221@nixpkgs.nixlore.dev>
 In-Reply-To: <426866@nixpkgs.nixlore.dev>
 References: <426866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426866#issuecomment-3189977416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426866#issuecomment-3189985221
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
