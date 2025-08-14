@@ -1,15 +1,31 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cctv-viewer: init at 0.1.9-unstable-2025-06-13
-Date: Thu, 14 Aug 2025 01:53:53 +0000
-Message-ID: <433424.r3118300994@nixpkgs.nixlore.dev>
-In-Reply-To: <433424@nixpkgs.nixlore.dev>
-References: <433424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cloudflare-ddns: init at 2.0
+Date: Thu, 14 Aug 2025 01:59:10 +0000
+Message-ID: <433367.rc2275109683@nixpkgs.nixlore.dev>
+In-Reply-To: <433367.patch.5b42f3cb95bb@nixpkgs.nixlore.dev>
+References: <433367@nixpkgs.nixlore.dev> <433367.patch.5b42f3cb95bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433424#pullrequestreview-3118300994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433367#discussion_r2275109683
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/cl/cloudflare-ddns/package.nix b/pkgs/by-name/cl/cloudflare-ddns/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  curl,
+> +  jq,
+> +  coreutils,
+> +  gawk,
+> +  gnugrep,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
+
+Use `finalAttrs` pattern
