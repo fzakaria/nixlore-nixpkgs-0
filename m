@@ -1,28 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rumno: init at 0-unstable-2025-08-13
+Subject: Re: [PATCH 0/1] vimPlugins.fine-cmdline-nvim: init at 2025-06-15
 Date: Thu, 14 Aug 2025 07:27:47 +0000
-Message-ID: <433540.rc2275725502@nixpkgs.nixlore.dev>
-In-Reply-To: <433540.patch.5338dc64c253@nixpkgs.nixlore.dev>
-References: <433540@nixpkgs.nixlore.dev> <433540.patch.5338dc64c253@nixpkgs.nixlore.dev>
+Message-ID: <433552.c3187268348@nixpkgs.nixlore.dev>
+In-Reply-To: <433552@nixpkgs.nixlore.dev>
+References: <433552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433540#discussion_r2275725502
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433552#issuecomment-3187268348
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rumno.nix b/nixos/modules/services/misc/rumno.nix
-> @@ -0,0 +1,66 @@
-> +{
-> +  config,
-> +  lib,
-> +  pkgs,
-> +  ...
-> +}:
-> +
-> +with lib;
+## `nixpkgs-review` result
 
-https://nix.dev/guides/best-practices#with-scopes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I don't think you need `with lib;` here.
+Command: `nixpkgs-review pr 433552 --package vimPlugins.fine-cmdline-nvim`
+Commit: `20f95217d5e15d8f4597c1079e5ffa9394f2b8bd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fine-cmdline-nvim
