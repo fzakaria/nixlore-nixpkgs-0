@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] e-imzo: change maintainership to a team
-Date: Thu, 14 Aug 2025 16:55:42 +0000
-Message-ID: <433705.merged.1755190542@nixpkgs.nixlore.dev>
-In-Reply-To: <433705@nixpkgs.nixlore.dev>
-References: <433705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: fix overflowing `fromHexString` tests and example
+Date: Thu, 14 Aug 2025 16:57:45 +0000
+Message-ID: <433710.r3121377451@nixpkgs.nixlore.dev>
+In-Reply-To: <433710@nixpkgs.nixlore.dev>
+References: <433710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433705
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433710#pullrequestreview-3121377451
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6386f3bca9d45ffe4f4dcbe005fe48b45d9b5d03.
+Approved.
+
+oh yeah that is ..... a nasty thing to throw into a test in nixpkgs tbh. thanks for fixing it. lossful encoding is not ideal.
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>
