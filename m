@@ -1,34 +1,70 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "tbudd" <tbudd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-mcp-server: add `passthru.updateScript`, 0.10.0 -> 0.13.0
-Date: Thu, 14 Aug 2025 16:06:02 +0000
-Message-ID: <433715.c3189006915@nixpkgs.nixlore.dev>
-In-Reply-To: <433715@nixpkgs.nixlore.dev>
-References: <433715@nixpkgs.nixlore.dev>
+Subject: Build failure: immich
+Date: Thu, 14 Aug 2025 16:06:03 +0000
+Message-ID: <433721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433715#issuecomment-3189006915
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433721
+X-GitHub-Login: tbudd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 433715`
-Commit: `fb9b845751aa18a115cdca174082927edece2375`
+### Steps to reproduce
+
+On nixos-rebuild swich --flake . , build fails with error:
+
+error: hash mismatch in fixed-output derivation '/nix/store/hi399b25qd4vi0ggdll705bwwn5gh7kh-immich-geodata.drv':
+┃          specified: sha256-1ZvFkaNdG5s25YwP5CsblvIFT4rlvNrCBiPNR+lAPTQ=
+┃             got:    sha256-02ADfg5wHT1R3vu6imPP22BbT5Y5315eRGmI0mEryGc=
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+none
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+not relevant
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- github-mcp-server
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- github-mcp-server
+GitHub: https://github.com/NixOS/nixpkgs/issues/433721
