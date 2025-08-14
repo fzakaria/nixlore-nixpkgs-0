@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: drop devpikachu
-Date: Thu, 14 Aug 2025 19:45:11 +0000
-Message-ID: <433439.merged.1755200711@nixpkgs.nixlore.dev>
-In-Reply-To: <433439@nixpkgs.nixlore.dev>
-References: <433439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c-blosc2: 2.19.1 -> 2.21.1
+Date: Thu, 14 Aug 2025 19:47:36 +0000
+Message-ID: <433169.c3189685171@nixpkgs.nixlore.dev>
+In-Reply-To: <433169@nixpkgs.nixlore.dev>
+References: <433169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433439
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433169#issuecomment-3189685171
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96cd175b63b222c394f4952d2d3f1b8ecbf976cc.
+Looks like this might need https://github.com/Blosc/python-blosc2/releases/tag/v3.7.0 ?
