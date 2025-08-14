@@ -1,34 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
-Date: Thu, 14 Aug 2025 12:29:37 +0000
-Message-ID: <433639.rc2276494564@nixpkgs.nixlore.dev>
-In-Reply-To: <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
-References: <433639@nixpkgs.nixlore.dev> <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] perlPackages.CatalystAuthenticationCredentialHTTP: apply patch for CVE-2025-40920
+Date: Thu, 14 Aug 2025 12:30:24 +0000
+Message-ID: <433646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#discussion_r2276494564
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvfn/package.nix b/pkgs/by-name/li/libvfn/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  postPatch = ''
-> +    patchShebangs scripts/trace.pl scripts/ctags.sh scripts/sparse.py
-> +  '';
-> +
-> +  mesonFlags = [
-> +    "-Ddocs=disabled"
-> +    "-Dlibnvme=disabled"
-> +    "-Dprofiling=false"
+Bot-based backport to `release-25.05`, triggered by a label in #433389.
 
-Some people might want to enable these features and it's better to make that an overridable option (if that shouldn't be done, then explain why with a comment). To make this easier you can use the `lib.strings.meson{Bool,Enable,Option}` functions to form those flags programatically.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```suggestion
-    (lib.strings.mesonEnable "docs" enableDocs)
-    (lib.strings.mesonEnable "libnvme" withLibnvme)
-    # e.g. Only useful for debugging
-    (lib.strings.mesonBool "profiling" false)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433646
+base-commit: f63ce10dfa928ebb6425f5418e967ce2bd8df356
