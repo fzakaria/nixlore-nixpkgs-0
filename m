@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-serve: 2024-09-18 -> 2024-09-20
-Date: Thu, 14 Aug 2025 08:37:03 +0000
-Message-ID: <433594.rc2275911986@nixpkgs.nixlore.dev>
-In-Reply-To: <433594.patch.67656c9d3b36@nixpkgs.nixlore.dev>
-References: <433594@nixpkgs.nixlore.dev> <433594.patch.67656c9d3b36@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 08:39:45 +0000
+Message-ID: <433594.rc2275917987@nixpkgs.nixlore.dev>
+In-Reply-To: <433594.rc2275911986@nixpkgs.nixlore.dev>
+References: <433594@nixpkgs.nixlore.dev> <433594.rc2275911986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433594#discussion_r2275911986
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433594#discussion_r2275917987
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +  sha256 = "sha256-6ZQ0OLijq6UtOtUqRdFC19+helhU0Av6MvGCZf6XmcQ=";
 > +  nix = nixVersions.stable;
 
-Wouldn't that be the same as using `nix` as argument instead of `nixVersions` directly, just that using `nix` would be better for overriding?
+Can be a footgun, not sure if lix still doing the overlay thing because:
+
+```
+% nix-build -A lix.perl-bindings
+error: attribute 'perl-bindings' in selection path 'lix.perl-bindings' not found
+┏━ 1 Errors:
+┃ error: attribute 'perl-bindings' in selection path 'lix.perl-bindings' not found
+┣━━━
+┗━ ∑ ⚠ Exited with 1 errors reported by nix at 10:38:31 after 0s
+```
+
+Had some bug reports coming up in other projects because of that overlay.
