@@ -1,27 +1,33 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyoprf: init at 0.7.1
-Date: Thu, 14 Aug 2025 15:16:38 +0000
-Message-ID: <432855.rc2276933006@nixpkgs.nixlore.dev>
-In-Reply-To: <432855.rc2275809111@nixpkgs.nixlore.dev>
-References: <432855@nixpkgs.nixlore.dev> <432855.rc2275809111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitFull: fix cross compilation evaluate and build
+Date: Thu, 14 Aug 2025 15:38:17 +0000
+Message-ID: <432788.r3121079981@nixpkgs.nixlore.dev>
+In-Reply-To: <432788@nixpkgs.nixlore.dev>
+References: <432788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432855#discussion_r2276933006
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432788#pullrequestreview-3121079981
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyoprf/default.nix b/pkgs/development/python-modules/pyoprf/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "pyoprf";
-> +  pyproject = true;
-> +
-> +  inherit (liboprf)
-> +    version
-> +    src
-> +    meta
+Approved.
 
-nice catch, thanks.
+doesn't build yet, but failed build is better than failed eval IMO.
+```
+$ nix-build -A pkgsCross.aarch64-multiplatform.gitFull
+make: Entering directory '/build/git-2.50.1/contrib/credential/libsecret'
+/nix/store/gkwbw9nzbkbz298njbn3577zmrnglbbi-bash-5.3p0/bin/bash: line 1: pkg-config: command not found
+/nix/store/gkwbw9nzbkbz298njbn3577zmrnglbbi-bash-5.3p0/bin/bash: line 1: pkg-config: command not found
+aarch64-unknown-linux-gnu-gcc -g -O2   -o git-credential-libsecret.o -c git-credential-libsecret.c
+git-credential-libsecret.c:29:10: fatal error: glib.h: No such file or directory
+   29 | #include <glib.h>
+      |          ^~~~~~~~
+compilation terminated.
+make: *** [Makefile:22: git-credential-libsecret.o] Error 1
+make: Leaving directory '/build/git-2.50.1/contrib/credential/libsecret'
+error: build of '/nix/store/795445jzkw1ilfwhscwvn30klndb39cf-git-aarch64-unknown-linux-gnu-2.50.1.drv' failed with exit code 2;
+```
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
