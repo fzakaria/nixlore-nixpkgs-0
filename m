@@ -1,17 +1,15 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nfs-ganesha: Build with Ceph and DBus support
-Date: Thu, 14 Aug 2025 16:08:51 +0000
-Message-ID: <432492.c3189015835@nixpkgs.nixlore.dev>
-In-Reply-To: <432492@nixpkgs.nixlore.dev>
-References: <432492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacemaker: 3.0.0 -> 3.0.1
+Date: Thu, 14 Aug 2025 16:32:52 +0000
+Message-ID: <432432.merged.1755189172@nixpkgs.nixlore.dev>
+In-Reply-To: <432432@nixpkgs.nixlore.dev>
+References: <432432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432492#issuecomment-3189015835
-X-GitHub-Login: dsg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432432
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I noticed the ceph build breakage. I tested this by using the module from master on 25.05. Sorry, should have mentioned that.
-
-It turns out my project won't end up using nfs-ganesha after all, so I don't have a need for this functionality anymore. I'll still try to update the PR to make the ceph dependency optional when I have some free time. Thanks for taking the time to look at it.
+Merged into master as b90df9c95f163a310e5983f8a0262a19a41a8f05.
