@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "k2on" <k2on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.qtutilities: 6.17.0 -> 6.18.0
-Date: Thu, 14 Aug 2025 23:03:09 +0000
-Message-ID: <433822.patch.4ecefb733e45@nixpkgs.nixlore.dev>
-In-Reply-To: <433822@nixpkgs.nixlore.dev>
-References: <433822@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/zero-cache
+Date: Thu, 14 Aug 2025 23:03:58 +0000
+Message-ID: <433823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433822/commits/4ecefb733e458c7b33faf1c57d7a0c4dddb6990d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433823
+X-GitHub-Login: k2on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qtutilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index 2814c9bc6da6..20e2fb5ac02c 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qtutilities";
--  version = "6.17.0";
-+  version = "6.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "qtutilities";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oPC4/JXqsCCX9DsUBeqYSvQeBGXYKBScaNSBCosugnY=";
-+    hash = "sha256-2KEzuYUFmOeDzBU5UX9MknTNvTLX0we7QiUtg5SVUCc=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.11)
+
+### Describe the proposed module
+
+https://zero.rocicorp.dev/
+https://github.com/rocicorp/mono
+
+Zero-cache is an open source sync engine and would be great to allow applications to easily enable it, or better, have a single zero-cache instance, with multiple applications connecting to it.
+
+It connects to PostgreSQL and client user interfaces for real time updates and data syncing.
+
+### Additional context
+
+Currently there is a docker image but I am wondering if its possible to do without Docker.
+
+Here it is on Docker Hub: https://hub.docker.com/r/rocicorp/zero
+Here is the Dockerfile: https://github.com/rocicorp/mono/blob/5948f22ae60fd6dce6d62125a37f59c1d8479d78/packages/zero/Dockerfile
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433823
