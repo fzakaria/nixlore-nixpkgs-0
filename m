@@ -1,23 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: 2025.8.0 -> 2025.8.1
-Date: Thu, 14 Aug 2025 11:22:46 +0000
-Message-ID: <432915.rc2276347924@nixpkgs.nixlore.dev>
-In-Reply-To: <432915.rc2275798551@nixpkgs.nixlore.dev>
-References: <432915@nixpkgs.nixlore.dev> <432915.rc2275798551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-clash: 1.9.7 -> 1.9.8
+Date: Thu, 14 Aug 2025 11:23:15 +0000
+Message-ID: <432670.r3120200813@nixpkgs.nixlore.dev>
+In-Reply-To: <432670@nixpkgs.nixlore.dev>
+References: <432670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432915#discussion_r2276347924
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432670#pullrequestreview-3120200813
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
-> @@ -1,5 +1,5 @@
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ packaging rich ])" -p pyright ruff isort
-> +#! nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ packaging rich ])" -p pyright ruff isort nixfmt
+Approved.
 
-I don't know. There is #325793 which added the file to .gitignore. I didn't read through it, but it refers to some other issues / PRs.. I assume this would have been controversial? Dunno.
+## `nixpkgs-review` result
 
-I think it should really be set up by default. It's annoying to have to do it manually. If you're not running direnv, it won't bother you anyway.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432670`
+Commit: `0a6d780f76af3a06f1f70fc9b512a790bfb0b583`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gui-for-clash
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
