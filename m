@@ -1,25 +1,20 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _010editor: 15.0.2 -> 16.0
-Date: Thu, 14 Aug 2025 21:24:07 +0000
-Message-ID: <433455.rc2277749683@nixpkgs.nixlore.dev>
-In-Reply-To: <433455.patch.e2881bf54c92@nixpkgs.nixlore.dev>
-References: <433455@nixpkgs.nixlore.dev> <433455.patch.e2881bf54c92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages.tables: init at 0.9.5
+Date: Thu, 14 Aug 2025 21:24:47 +0000
+Message-ID: <433287.c3189912443@nixpkgs.nixlore.dev>
+In-Reply-To: <433287@nixpkgs.nixlore.dev>
+References: <433287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433455#discussion_r2277749683
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433287#issuecomment-3189912443
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
-> @@ -8,23 +8,24 @@
->    makeDesktopItem,
->    cups,
->    qt5,
-> +  xorg,
+@fsagbuya how do you build/test it ? 
 
-This is unused.
-
-```suggestion
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-433287/nixpkgs]$ nix-build -A nextcloud30Packages.packages.tables
+error: the expression selected by the selection path 'nextcloud30Packages.packages.tables' should be a set but is a function
 ```
