@@ -1,27 +1,15 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: init at 0.3.4
-Date: Thu, 14 Aug 2025 07:47:56 +0000
-Message-ID: <432759.rc2275773896@nixpkgs.nixlore.dev>
-In-Reply-To: <432759.rc2275626074@nixpkgs.nixlore.dev>
-References: <432759@nixpkgs.nixlore.dev> <432759.rc2275626074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-unit: 2.24.1 -> 2.30.0
+Date: Thu, 14 Aug 2025 07:48:02 +0000
+Message-ID: <433021.merged.1755157682@nixpkgs.nixlore.dev>
+In-Reply-To: <433021@nixpkgs.nixlore.dev>
+References: <433021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432759#discussion_r2275773896
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433021
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [ nodejs ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D -m755 "$src" "$out/bin/gemini"
-
-Done. Removed the redundant mode setting. But kept the quotes for the shell variables
+Merged into master as 5c09e7c195618e30d26610d7aebb2752af7e38e6.
