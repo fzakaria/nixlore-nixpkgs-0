@@ -1,27 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.17 -> 0.0.1-alpha.18
-Date: Thu, 14 Aug 2025 11:39:53 +0000
-Message-ID: <433634.c3188145078@nixpkgs.nixlore.dev>
-In-Reply-To: <433634@nixpkgs.nixlore.dev>
-References: <433634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.32.1 -> 0.33.0
+Date: Thu, 14 Aug 2025 11:40:31 +0000
+Message-ID: <433621.r3120253278@nixpkgs.nixlore.dev>
+In-Reply-To: <433621@nixpkgs.nixlore.dev>
+References: <433621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433634#issuecomment-3188145078
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433621#pullrequestreview-3120253278
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433634`
-Commit: `27b14482991e24f8efa46e029fbd4b2473fd9e4d`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
