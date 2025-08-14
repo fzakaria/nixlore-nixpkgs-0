@@ -1,21 +1,15 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.dictd: init gcide at 0.54
-Date: Thu, 14 Aug 2025 02:39:40 +0000
-Message-ID: <427615.c3186556336@nixpkgs.nixlore.dev>
-In-Reply-To: <427615@nixpkgs.nixlore.dev>
-References: <427615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-polystat-panel: 2.1.14 -> 2.1.15
+Date: Thu, 14 Aug 2025 10:58:24 +0000
+Message-ID: <427727.merged.1755169104@nixpkgs.nixlore.dev>
+In-Reply-To: <427727@nixpkgs.nixlore.dev>
+References: <427727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427615#issuecomment-3186556336
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427727
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah thanks for clarifying where other changes be from, and I'll try bumping the version here tomorrow to `0.54` as it my have been a rate-limiting thing that caused time-outs :shrug:
-
----
-
-## Update 2025-08-14 20:36 UTC
-
-I was being dumb about the time-outs :facepalm: `version` and `hash` be updated in the latest force-push and I'll get to updating the title for this PR in a moment
+Merged into master as e20d4e5aa5f46a0aab4d39692eabb3f236fbdd9a.
