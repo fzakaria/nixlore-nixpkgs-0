@@ -1,15 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.octopus_energy: init at 16.0.2
-Date: Thu, 14 Aug 2025 09:52:01 +0000
-Message-ID: <433511.c3187840203@nixpkgs.nixlore.dev>
-In-Reply-To: <433511@nixpkgs.nixlore.dev>
-References: <433511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cctv-viewer: init at 0.1.9-unstable-2025-06-13
+Date: Thu, 14 Aug 2025 10:00:49 +0000
+Message-ID: <433424.c3187866889@nixpkgs.nixlore.dev>
+In-Reply-To: <433424@nixpkgs.nixlore.dev>
+References: <433424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433511#issuecomment-3187840203
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433424#issuecomment-3187866889
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Thanks for the inputs, ready for re-review
+> Thank you for corrections - I'll keep them in mind for the future. Re-checked everything again, builds and runs correctly.
+> 
+> ```
+> --------- Report for 'x86_64-linux' ---------    
+> 1 package built:                                                                                                       
+> cctv-viewer    
+> ```
+
+Np.  Please squash the commits.  Also, update the commit message and the PR title to match the version in the derivation.
