@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uclibc-ng: 1.0.52 -> 1.0.54
-Date: Thu, 14 Aug 2025 13:30:22 +0000
-Message-ID: <428452.merged.1755178222@nixpkgs.nixlore.dev>
-In-Reply-To: <428452@nixpkgs.nixlore.dev>
-References: <428452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gtk{3,4}: get X11 out of the closure on Darwin
+Date: Thu, 14 Aug 2025 16:34:59 +0000
+Message-ID: <428426.r3121282206@nixpkgs.nixlore.dev>
+In-Reply-To: <428426@nixpkgs.nixlore.dev>
+References: <428426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428452
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428426#pullrequestreview-3121282206
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 084ec946d9a3f0169ebed3c4fe7aa2b7e9457f6c.
+Approved.
+
+This diff LGTM. What sort of testing do you need? Are there further patches you are planning?
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
