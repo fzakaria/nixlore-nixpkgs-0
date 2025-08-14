@@ -1,35 +1,40 @@
 From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] quickgui: pin flutter to flutter332
-Date: Thu, 14 Aug 2025 22:22:03 +0000
-Message-ID: <433803.patch.96047df611bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] multipass-gui: pin flutter to flutter332
+Date: Thu, 14 Aug 2025 22:22:04 +0000
+Message-ID: <433803.patch.efd8935cf869@nixpkgs.nixlore.dev>
 In-Reply-To: <433803@nixpkgs.nixlore.dev>
 References: <433803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433803/commits/96047df611bf10c7726a8bc050d4f68ac63eafb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433803/commits/efd8935cf8694765cd7b01bb25af208158f4bbeb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qu/quickgui/package.nix | 4 ++--
+ pkgs/by-name/mu/multipass/gui.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quickgui/package.nix b/pkgs/by-name/qu/quickgui/package.nix
-index 2080dc8be4e5..e8a91a6d31f7 100644
---- a/pkgs/by-name/qu/quickgui/package.nix
-+++ b/pkgs/by-name/qu/quickgui/package.nix
-@@ -3,10 +3,10 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   lib,
+diff --git a/pkgs/by-name/mu/multipass/gui.nix b/pkgs/by-name/mu/multipass/gui.nix
+index 39fa7dd2ab16..eacb8962aa7b 100644
+--- a/pkgs/by-name/mu/multipass/gui.nix
++++ b/pkgs/by-name/mu/multipass/gui.nix
+@@ -5,7 +5,7 @@
+   version,
+ 
+   autoPatchelfHook,
 -  flutter,
 +  flutter332,
-   quickemu,
+   gtkmm3,
+   keybinder3,
+   lib,
+@@ -15,7 +15,7 @@
+   protoc-gen-dart,
+   qt6,
  }:
--flutter.buildFlutterApplication rec {
-+flutter332.buildFlutterApplication rec {
-   pname = "quickgui";
-   version = "1.2.10";
-   src = fetchFromGitHub {
+-flutter.buildFlutterApplication {
++flutter332.buildFlutterApplication {
+   inherit version;
+   pname = "multipass-gui";
+   src = multipass_src;
