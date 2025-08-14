@@ -1,19 +1,65 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava-dashboards: init at 0.0.0.dev20250929
-Date: Thu, 14 Aug 2025 08:14:52 +0000
-Message-ID: <432770.c3187417298@nixpkgs.nixlore.dev>
-In-Reply-To: <432770@nixpkgs.nixlore.dev>
-References: <432770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qrcodegen: init at 1.8.0
+Date: Thu, 14 Aug 2025 08:19:12 +0000
+Message-ID: <432987.r3119513139@nixpkgs.nixlore.dev>
+In-Reply-To: <432987@nixpkgs.nixlore.dev>
+References: <432987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432770#issuecomment-3187417298
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432987#pullrequestreview-3119513139
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Squash the commits please
-> 
-> Sure, I am on it. Thanks a lot for the changes btw!
+Approved.
 
-Np
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432987`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16959546717
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.qrcodegen
+- python312Packages.qrcodegen.dist
+- python313Packages.qrcodegen
+- python313Packages.qrcodegen.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.qrcodegen
+- python312Packages.qrcodegen.dist
+- python313Packages.qrcodegen
+- python313Packages.qrcodegen.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.qrcodegen
+- python312Packages.qrcodegen.dist
+- python313Packages.qrcodegen
+- python313Packages.qrcodegen.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.qrcodegen
+- python312Packages.qrcodegen.dist
+- python313Packages.qrcodegen
+- python313Packages.qrcodegen.dist
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
