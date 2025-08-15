@@ -1,53 +1,264 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Minio cleanup
-Date: Fri, 15 Aug 2025 11:38:58 +0000
-Message-ID: <433966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/minio: cleanup module
+Date: Fri, 15 Aug 2025 11:38:59 +0000
+Message-ID: <433966.patch.5962cd4d13f0@nixpkgs.nixlore.dev>
+In-Reply-To: <433966@nixpkgs.nixlore.dev>
+References: <433966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433966/commits/5962cd4d13f0c9ad86e8ba186fbe1775b8b7e274
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- remove deprecated configDir option
+- add extraEnvironment as replacement
+- remove deprecated accessKey and secretKey
+- rename rootCredentialsFile to environmentFiles
 ---
+ .../manual/release-notes/rl-2511.section.md   |   2 +
+ nixos/modules/services/web-servers/minio.nix  | 122 +++++++++---------
+ nixos/tests/minio.nix                         |   6 +-
+ 3 files changed, 66 insertions(+), 64 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433966
-base-commit: 41a26e79e2785fcf0ff0b1a6aa7791ee93246d1d
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index 168b2d74b2f6..51acf95ce1da 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -223,6 +223,8 @@
+ 
+ - [](#opt-services.gnome.gnome-keyring.enable) does not ship with an SSH agent anymore, as this is now handled by the `gcr_4` package instead of `gnome-keyring`. A new module has been added to support this, under [](#opt-services.gnome.gcr-ssh-agent.enable) (its default value has been set to [](#opt-services.gnome.gnome-keyring.enable) to ensure a smooth transition). See the [relevant upstream PR](https://gitlab.gnome.org/GNOME/gcr/-/merge_requests/67) for more details.
+ 
++- `services.minio` removed deprecated credential options: `accessKey`, `secretKey` and `rootCredentialsFile`. Use `environmentFile` instead. Further the `--config-dir` parameter was deprecated by minio and thus the `configDir` option has been remove. Use the new `extraEnvironment` option to configure minio.
++
+ - The `nettools` package (ifconfig, arp, mii-tool, netstat, route) is not installed by default anymore. The suite is unmaintained and users should migrate to `iproute2` and `ethtool` instead.
+ 
+ - `sparkleshare` has been removed as it no longer builds and has been abandoned upstream.
+diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+index 42f76ced850b..b76fff1a5ab8 100644
+--- a/nixos/modules/services/web-servers/minio.nix
++++ b/nixos/modules/services/web-servers/minio.nix
+@@ -9,15 +9,35 @@ with lib;
+ 
+ let
+   cfg = config.services.minio;
+-
+-  legacyCredentials =
+-    cfg:
+-    pkgs.writeText "minio-legacy-credentials" ''
+-      MINIO_ROOT_USER=${cfg.accessKey}
+-      MINIO_ROOT_PASSWORD=${cfg.secretKey}
+-    '';
+ in
+ {
++
++  imports = [
++    (mkRemovedOptionModule [
++      "services"
++      "minio"
++      "configDir"
++    ] "The `--config-dir` argument is deprecated in minio. Use `certificatesDir` and `settings`.")
++
++    (mkRemovedOptionModule [
++      "services"
++      "minio"
++      "accessKey"
++    ] "Use `MINIO_ROOT_USER` in `environmentFile` or instead.")
++
++    (mkRemovedOptionModule [
++      "services"
++      "minio"
++      "secretKey"
++    ] "Use `MINIO_ROOT_PASSWORD` in `environmentFile` or instead.")
++
++    (mkRenamedOptionModule
++      [ "services" "minio" "rootCredentialsFile" ]
++      [ "services" "minio" "environmentFile" ]
++    )
++
++  ];
++
+   meta.maintainers = with maintainers; [
+     bachp
+     ryan4yin
+@@ -44,49 +64,12 @@ in
+       description = "The list of data directories or nodes for storing the objects. Use one path for regular operation and the minimum of 4 endpoints for Erasure Code mode.";
+     };
+ 
+-    configDir = mkOption {
+-      default = "/var/lib/minio/config";
+-      type = types.path;
+-      description = "The config directory, for the access keys and other settings.";
+-    };
+-
+     certificatesDir = mkOption {
+       default = "/var/lib/minio/certs";
+       type = types.path;
+       description = "The directory where TLS certificates are stored.";
+     };
+ 
+-    accessKey = mkOption {
+-      default = "";
+-      type = types.str;
+-      description = ''
+-        Access key of 5 to 20 characters in length that clients use to access the server.
+-        This overrides the access key that is generated by minio on first startup and stored inside the
+-        `configDir` directory.
+-      '';
+-    };
+-
+-    secretKey = mkOption {
+-      default = "";
+-      type = types.str;
+-      description = ''
+-        Specify the Secret key of 8 to 40 characters in length that clients use to access the server.
+-        This overrides the secret key that is generated by minio on first startup and stored inside the
+-        `configDir` directory.
+-      '';
+-    };
+-
+-    rootCredentialsFile = mkOption {
+-      type = types.nullOr types.path;
+-      default = null;
+-      description = ''
+-        File containing the MINIO_ROOT_USER, default is "minioadmin", and
+-        MINIO_ROOT_PASSWORD (length >= 8), default is "minioadmin"; in the format of
+-        an EnvironmentFile=, as described by {manpage}`systemd.exec(5)`.
+-      '';
+-      example = "/etc/nixos/minio-root-credentials";
+-    };
+-
+     region = mkOption {
+       default = "us-east-1";
+       type = types.str;
+@@ -102,17 +85,39 @@ in
+     };
+ 
+     package = mkPackageOption pkgs "minio" { };
++
++    extraEnvironment = lib.mkOption {
++      description = ''
++        Environment variables to pass to Minio. This is how most settings
++        can be configured.
++
++        See https://github.com/minio/minio/blob/master/docs/config/README.md
++      '';
++      type = lib.types.attrsOf lib.types.str;
++      default = { };
++      example = {
++        MINIO_SITE_REGION = "us-west-0";
++        MINIO_SITE_NAME = "sfo-rack-1";
++      };
++    };
++
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      description = ''
++        An optional path to an environment file that will be used in the web and workers
++        services. This is useful for loading secrets like `MINIO_ROOT_PASSWORD`.
++      '';
++      example = "/etc/nixos/minio-root-credentials";
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+-    warnings =
+-      optional ((cfg.accessKey != "") || (cfg.secretKey != ""))
+-        "services.minio.`accessKey` and services.minio.`secretKey` are deprecated, please use services.minio.`rootCredentialsFile` instead.";
+ 
+     systemd = lib.mkMerge [
+       {
+         tmpfiles.rules = [
+-          "d '${cfg.configDir}' - minio minio - -"
++          "d '${cfg.certificatesDir}' - minio minio - -"
+         ]
+         ++ (map (x: "d '" + x + "' - minio minio - - ") (builtins.filter lib.types.path.check cfg.dataDir));
+ 
+@@ -122,18 +127,12 @@ in
+           after = [ "network-online.target" ];
+           wantedBy = [ "multi-user.target" ];
+           serviceConfig = {
+-            ExecStart = "${cfg.package}/bin/minio server --json --address ${cfg.listenAddress} --console-address ${cfg.consoleAddress} --config-dir=${cfg.configDir} --certs-dir=${cfg.certificatesDir} ${toString cfg.dataDir}";
++            ExecStart = "${cfg.package}/bin/minio server --json --address ${cfg.listenAddress} --console-address ${cfg.consoleAddress} --certs-dir=${cfg.certificatesDir} ${toString cfg.dataDir}";
+             Type = "simple";
+             User = "minio";
+             Group = "minio";
+             LimitNOFILE = 65536;
+-            EnvironmentFile =
+-              if (cfg.rootCredentialsFile != null) then
+-                cfg.rootCredentialsFile
+-              else if ((cfg.accessKey != "") || (cfg.secretKey != "")) then
+-                (legacyCredentials cfg)
+-              else
+-                null;
++            EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+ 
+             # hardening
+             DevicePolicy = "closed";
+@@ -176,13 +175,14 @@ in
+           environment = {
+             MINIO_REGION = "${cfg.region}";
+             MINIO_BROWSER = "${if cfg.browser then "on" else "off"}";
+-          };
++          }
++          // cfg.extraEnvironment;
+         };
+       }
+ 
+-      (lib.mkIf (cfg.rootCredentialsFile != null) {
++      (lib.mkIf (cfg.environmentFile != null) {
+         # The service will fail if the credentials file is missing
+-        services.minio.unitConfig.ConditionPathExists = cfg.rootCredentialsFile;
++        services.minio.unitConfig.ConditionPathExists = cfg.environmentFile;
+ 
+         # The service will not restart if the credentials file has
+         # been changed. This can cause stale root credentials.
+@@ -190,13 +190,13 @@ in
+           wantedBy = [ "multi-user.target" ];
+ 
+           pathConfig = {
+-            PathChanged = [ cfg.rootCredentialsFile ];
++            PathChanged = [ cfg.environmentFile ];
+             Unit = "minio-restart.service";
+           };
+         };
+ 
+         services.minio-restart = {
+-          description = "Restart MinIO";
++          description = "Restart MinIO if environment file changes";
+ 
+           script = ''
+             systemctl restart minio.service
+diff --git a/nixos/tests/minio.nix b/nixos/tests/minio.nix
+index bf3a74e6330d..d1869767f208 100644
+--- a/nixos/tests/minio.nix
++++ b/nixos/tests/minio.nix
+@@ -36,7 +36,7 @@ let
+     sio.seek(0)
+     minioClient.put_object('test-bucket', 'test.txt', sio, sio_len, content_type='text/plain')
+   '';
+-  rootCredentialsFile = "/etc/nixos/minio-root-credentials";
++  environmentFile = "/etc/nixos/minio-root-credentials";
+   credsPartial = pkgs.writeText "minio-credentials-partial" ''
+     MINIO_ROOT_USER=${accessKey}
+   '';
+@@ -60,7 +60,7 @@ in
+       {
+         services.minio = {
+           enable = true;
+-          inherit rootCredentialsFile;
++          inherit environmentFile;
+         };
+         environment.systemPackages = [ pkgs.minio-client ];
+ 
+@@ -77,7 +77,7 @@ in
+     start_all()
+     # simulate manually editing root credentials file
+     machine.wait_for_unit("multi-user.target")
+-    machine.copy_from_host("${credsFull}", "${rootCredentialsFile}")
++    machine.copy_from_host("${credsFull}", "${environmentFile}")
+ 
+     # Test non-TLS server
+     machine.wait_for_unit("minio.service")
