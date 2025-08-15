@@ -1,19 +1,27 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.finetuning-scheduler: 2.5.1 -> 2.5.3
-Date: Fri, 15 Aug 2025 14:52:47 +0000
-Message-ID: <433933.r3124050996@nixpkgs.nixlore.dev>
-In-Reply-To: <433933@nixpkgs.nixlore.dev>
-References: <433933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.scanpy: init at 1.11.4
+Date: Fri, 15 Aug 2025 14:54:13 +0000
+Message-ID: <433795.rc2279139581@nixpkgs.nixlore.dev>
+In-Reply-To: <433795.rc2278211675@nixpkgs.nixlore.dev>
+References: <433795@nixpkgs.nixlore.dev> <433795.rc2278211675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433933#pullrequestreview-3124050996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433795#discussion_r2279139581
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/anndata/default.nix b/pkgs/development/python-modules/anndata/default.nix
+> @@ -72,51 +72,31 @@ buildPythonPackage rec {
+> [...]
+> -    "src/anndata/experimental/multi_files/_anncollection.py"
+> -    "src/anndata/utils.py"
+> -  ];
+> +  preCheck = ''
+> +    export NUMBA_CACHE_DIR=$(mktemp -d);
+> +  '';
+> +
+> +  doCheck = false;
 
-LGTM.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Into passthru.tests (just below)
