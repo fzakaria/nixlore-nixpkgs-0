@@ -1,17 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
-Date: Fri, 15 Aug 2025 13:36:04 +0000
-Message-ID: <429189.r3123873357@nixpkgs.nixlore.dev>
-In-Reply-To: <429189@nixpkgs.nixlore.dev>
-References: <429189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.530 -> 8.3.541
+Date: Fri, 15 Aug 2025 14:07:50 +0000
+Message-ID: <429082.merged.1755266870@nixpkgs.nixlore.dev>
+In-Reply-To: <429082@nixpkgs.nixlore.dev>
+References: <429082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#pullrequestreview-3123873357
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429082
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i kind of like this change because it opens up the possibility to properly mimic the open submodules type. freeformType is nice, but has its problems, with infinite recursion when refering to config.
-
-The same change could also be applied to listOf but thats a bit harder because of the list merging not ensuring the index stays constant after merging :thinking:
+Merged into master as 48d39291774da00860da7cbef11aa0e2a79f1e15.
