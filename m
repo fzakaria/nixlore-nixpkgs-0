@@ -1,27 +1,27 @@
-From: "yueneiqi" <yueneiqi@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectl: init at 4.3.20.1
-Date: Fri, 15 Aug 2025 05:56:51 +0000
-Message-ID: <433364.rc2278353302@nixpkgs.nixlore.dev>
-In-Reply-To: <433364.rc2277999939@nixpkgs.nixlore.dev>
-References: <433364@nixpkgs.nixlore.dev> <433364.rc2277999939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
+Date: Fri, 15 Aug 2025 06:35:14 +0000
+Message-ID: <433247.rc2278396810@nixpkgs.nixlore.dev>
+In-Reply-To: <433247.patch.5a204b9df5b8@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev> <433247.patch.5a204b9df5b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433364#discussion_r2278353302
-X-GitHub-Login: yueneiqi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2278396810
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/collectl/package.nix b/pkgs/by-name/co/collectl/package.nix
-> @@ -0,0 +1,162 @@
+> diff --git a/pkgs/development/python-modules/cadquery-ocp/default.nix b/pkgs/development/python-modules/cadquery-ocp/default.nix
+> @@ -0,0 +1,227 @@
 > [...]
-> +      infiniband, lustre, memory, network, nfs, process, quadrics, slabs and more
-> +      in easy to read format.
-> +
-> +      The --config option allows specifying a custom configuration file path,
-> +      overriding the default search locations.
-> +    '';
-> +    homepage = "https://sourceforge.net/projects/collectl/";
-> +    downloadPage = "https://github.com/sharkcz/collectl/releases";
+> +      nlohmann_json
+> +      occt
+> +      pybind11
+> +      rapidjson
+> +      tbb_2021
+> +      utf8cpp
+> +      xorgproto
+> +    ];
 
-The collectl project has migrated from its old [SourceForge page](https://sourceforge.net/projects/collectl/) to an active [repository on GitHub](https://github.com/sharkcz/collectl). The latest version on SourceForge is 4.3.1 (from 2023), while the current version on GitHub is 4.3.20.1 (from 2025). The migration is noted on the project's homepage and confirmed by the author in https://github.com/sharkcz/collectl/issues/1.
+vtk should be in the buildInputs and not be propagated by occt.
