@@ -1,30 +1,16 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 10:27:30 +0000
-Message-ID: <433895.rc2278760940@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpq: 17.5 -> 17.6
+Date: Fri, 15 Aug 2025 10:27:48 +0000
+Message-ID: <433766.c3191205439@nixpkgs.nixlore.dev>
+In-Reply-To: <433766@nixpkgs.nixlore.dev>
+References: <433766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278760940
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433766#issuecomment-3191205439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  gdk-pixbuf,
-> +  glib,
-> +  adwaita-icon-theme,
-> +  gtk4,
-> +  libadwaita,
-> +  openssl,
-> +  nix-update-script,
-> +}:
-
-```suggestion
-  e-imzo,
-}:
-```
+Successfully created backport PR for `staging-25.05`:
+- #433956
