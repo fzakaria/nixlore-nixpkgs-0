@@ -1,69 +1,30 @@
-From: "ldare373" <ldare373@users.noreply.github.com>
+From: "sorairolake" <sorairolake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: immich.geodata: Frequent hash mismatches
-Date: Fri, 15 Aug 2025 00:05:48 +0000
-Message-ID: <433846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.11.8 -> 0.12.1
+Date: Fri, 15 Aug 2025 00:06:04 +0000
+Message-ID: <433685.rc2277978858@nixpkgs.nixlore.dev>
+In-Reply-To: <433685.patch.751f92d3c8fb@nixpkgs.nixlore.dev>
+References: <433685@nixpkgs.nixlore.dev> <433685.patch.751f92d3c8fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433846
-X-GitHub-Login: ldare373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433685#discussion_r2277978858
+X-GitHub-Login: sorairolake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+> @@ -28,21 +28,20 @@ rustPlatform.buildRustPackage rec {
+>    postInstall = ''
+>      # Built by ./build.rs using `asciidoctor`
+>      installManPage ./target/*/release/build/qrtool*/out/*.?
 
-Please select a version.
+@philiptaron `build.rs` was removed in version 0.12.1 so this no longer works. To generate man pages, run `asciidoctor` directly.
 
-### Describe the bug
+Example:
 
-
-`immich.geodata` needs to fetch three different files at [download.geonames.org/export/dump](https://download.geonames.org/export/dump), via the Wayback Machine for reproducibility. Currently, only one timestamp is stored, assuming that there is a snapshot available for all three at that time; However, this is not always the case. When a snapshot is not available for a resource at the given timestamp, the Wayback Machine redirects to the latest snapshot for that resource, which may contain different data. When this happens, builds fail with a hash mismatch.
-#433721 #433024 #386396 
-
-### Steps to reproduce
-
-Success of building the packages varies depending on Wayback Machine snapshot availability of the three files.
 ```sh
-nix build nixpkgs#immich.geodata
+# In the project root directory
+asciidoctor -b manpage docs/man/man1/*.1.adoc
 ```
 
-### Expected behaviour
-
-A reliably successful build
-
-### Additional context
-
-Using separate timestamps for each file may be enough to solve the issue.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.11, NixOS, 25.11 (Xantusia), 25.11.20250809.85dbfc7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/c39q7pww80997lz0fyqxpvsr29q6f7ld-source`
-
-### Notify maintainers
-
-@dotlambda @jvanbruegge @Scrumplex @titaniumtown
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/433846
+See also: sorairolake/qrtool@4350eb4ff7a3250e1ba8063a81da61dcd0c38074
