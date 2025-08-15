@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Fri, 15 Aug 2025 06:42:03 +0000
-Message-ID: <433247.rc2278404262@nixpkgs.nixlore.dev>
-In-Reply-To: <433247.patch.5a204b9df5b8@nixpkgs.nixlore.dev>
-References: <433247@nixpkgs.nixlore.dev> <433247.patch.5a204b9df5b8@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 06:49:54 +0000
+Message-ID: <433247.rc2278412473@nixpkgs.nixlore.dev>
+In-Reply-To: <433247.rc2278404262@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev> <433247.rc2278404262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2278404262
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2278412473
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-How about setting the final goal of https://github.com/NixOS/nixpkgs/pull/433853 and https://github.com/NixOS/nixpkgs/pull/433252 to provide
-```
-opencascade-occt' = opencascade-occt.override {
-    inherit vtk; # indeed the python3Packages.vtk here
-    withVtk = true;
-}
-```
-note opencascade-occt should not override the vtk attrs. i.e. no withOcct=false. Hence we can reuse binary of python3Packages.vtk.
+this works for me, in this case would we still want a `opencascade-occtWithVtk` in #433252?
