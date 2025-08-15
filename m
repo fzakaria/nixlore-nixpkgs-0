@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish-lsp: 1.0.9-1 -> 1.0.10
-Date: Fri, 15 Aug 2025 17:19:46 +0000
-Message-ID: <433761.merged.1755278386@nixpkgs.nixlore.dev>
-In-Reply-To: <433761@nixpkgs.nixlore.dev>
-References: <433761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.05] Kernel updates for 2025-08-15
+Date: Fri, 15 Aug 2025 17:20:37 +0000
+Message-ID: <434025.merged.1755278437@nixpkgs.nixlore.dev>
+In-Reply-To: <434025@nixpkgs.nixlore.dev>
+References: <434025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433761
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434025
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cd124cf3cb90b5a0cdc0be3cc3889955daa8846.
+Merged into release-25.05 as f2574f1f983c52baccbe2ce03e596dbd6f3f6575.
