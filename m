@@ -1,27 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "sh4k095" <sh4k095@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectl: init at 4.3.20.1
-Date: Fri, 15 Aug 2025 12:15:07 +0000
-Message-ID: <433364.rc2278887707@nixpkgs.nixlore.dev>
-In-Reply-To: <433364.rc2277999939@nixpkgs.nixlore.dev>
-References: <433364@nixpkgs.nixlore.dev> <433364.rc2277999939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: add matscipy (build failing)
+Date: Fri, 15 Aug 2025 12:42:30 +0000
+Message-ID: <433184.c3191416507@nixpkgs.nixlore.dev>
+In-Reply-To: <433184@nixpkgs.nixlore.dev>
+References: <433184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433364#discussion_r2278887707
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433184#issuecomment-3191416507
+X-GitHub-Login: sh4k095
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/collectl/package.nix b/pkgs/by-name/co/collectl/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +      infiniband, lustre, memory, network, nfs, process, quadrics, slabs and more
-> +      in easy to read format.
-> +
-> +      The --config option allows specifying a custom configuration file path,
-> +      overriding the default search locations.
-> +    '';
-> +    homepage = "https://sourceforge.net/projects/collectl/";
-> +    downloadPage = "https://github.com/sharkcz/collectl/releases";
-
-Then the homepage should be set to the GitHub repo as well.
+@Sigmanificient, I added the dependencies as requested. I am trying to build the package, but I face failure due to a script (`discorver_version.py`, in the original repository, [here](https://github.com/libAtoms/matscipy/blob/master/discover_version.py)) being unable to parse the package version. The script is trying to parse the package version either from git or from the first line of a file '`PKG-INFO`' and fails. Is there a way to get around this? Perhaps creating a `PKG-INFO` containing the version string upon building?
