@@ -1,17 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanidm_1_7: 1.7.1 -> 1.7.3
-Date: Fri, 15 Aug 2025 20:43:51 +0000
-Message-ID: <434044.c3192693538@nixpkgs.nixlore.dev>
-In-Reply-To: <434044@nixpkgs.nixlore.dev>
-References: <434044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.yandex: 0.148.0 -> 0.150.0
+Date: Fri, 15 Aug 2025 20:44:12 +0000
+Message-ID: <433967.r3125106036@nixpkgs.nixlore.dev>
+In-Reply-To: <433967@nixpkgs.nixlore.dev>
+References: <433967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434044#issuecomment-3192693538
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433967#pullrequestreview-3125106036
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @oddlama patches are failing on 1.7.2
+Approved.
 
-On it :)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
