@@ -1,19 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.7 -> 0.10.8
-Date: Fri, 15 Aug 2025 11:55:31 +0000
-Message-ID: <433559.r3123691414@nixpkgs.nixlore.dev>
-In-Reply-To: <433559@nixpkgs.nixlore.dev>
-References: <433559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.20.8 -> 4.22.3
+Date: Fri, 15 Aug 2025 11:57:30 +0000
+Message-ID: <433796.c3191344607@nixpkgs.nixlore.dev>
+In-Reply-To: <433796@nixpkgs.nixlore.dev>
+References: <433796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433559#pullrequestreview-3123691414
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433796#issuecomment-3191344607
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Its forced private in https://gitlab.com/samba-team/samba/-/blob/7b5cc7d37f11347a606a4a9fe7f44ae43193318d/buildtools/wafsamba/wafsamba.py#L185
 
-I'm running this here for a couple of hours now without issues. Would be good if this could be merged somewhat swiftly since it fixes a CVE.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+The reason is this commit: https://gitlab.com/samba-team/samba/-/commit/096d3807b058
