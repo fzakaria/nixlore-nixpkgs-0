@@ -1,19 +1,17 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 10:01:20 +0000
-Message-ID: <433895.c3191145553@nixpkgs.nixlore.dev>
-In-Reply-To: <433895@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.51.0 -> 0.52.0
+Date: Fri, 15 Aug 2025 10:04:24 +0000
+Message-ID: <433938.r3123516030@nixpkgs.nixlore.dev>
+In-Reply-To: <433938@nixpkgs.nixlore.dev>
+References: <433938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#issuecomment-3191145553
-X-GitHub-Login: bahrom04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433938#pullrequestreview-3123516030
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM
-> 
-> Happy hacking!
+Approved.
 
-Thank you. Appreciate it 👍
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
