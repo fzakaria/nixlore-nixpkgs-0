@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-08-15
-Date: Fri, 15 Aug 2025 19:45:13 +0000
-Message-ID: <433893.c3192554342@nixpkgs.nixlore.dev>
-In-Reply-To: <433893@nixpkgs.nixlore.dev>
-References: <433893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youki: 0.5.4 -> 0.5.5
+Date: Fri, 15 Aug 2025 19:45:19 +0000
+Message-ID: <433656.r3124948620@nixpkgs.nixlore.dev>
+In-Reply-To: <433656@nixpkgs.nixlore.dev>
+References: <433656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433893#issuecomment-3192554342
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433656#pullrequestreview-3124948620
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ❌ 1 package failed to build:
-> > ```
-> > * vimPlugins.switch-vim
-> > ```
-> 
-> That wasn't part of this update set and I was able to build it.
+Approved.
 
-Probably a flaky one.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
