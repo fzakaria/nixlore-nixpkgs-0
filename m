@@ -1,49 +1,20 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ai: 0.0.20 -> 0.0.22
-Date: Fri, 15 Aug 2025 06:27:03 +0000
-Message-ID: <433828.c3190755782@nixpkgs.nixlore.dev>
-In-Reply-To: <433828@nixpkgs.nixlore.dev>
-References: <433828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] postgresql: CVE-2025-8714 + CVE-2025-8715
+Date: Fri, 15 Aug 2025 06:27:05 +0000
+Message-ID: <433908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433828#issuecomment-3190755782
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #433756.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433828`
-
-Logs: https://github.com/pilz0/nixpkgs-review-gha/actions/runs/16984334312
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kubectl-ai
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kubectl-ai
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- kubectl-ai
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- kubectl-ai
+GitHub: https://github.com/NixOS/nixpkgs/pull/433908
+base-commit: 0dea88a4e21f1e2db23ec4dcff906e1aa1d8eb90
