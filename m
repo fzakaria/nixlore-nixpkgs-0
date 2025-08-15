@@ -1,34 +1,17 @@
-From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql: 13.21 -> 13.22
-Date: Fri, 15 Aug 2025 06:27:10 +0000
-Message-ID: <433908.patch.5b255259e6b2@nixpkgs.nixlore.dev>
-In-Reply-To: <433908@nixpkgs.nixlore.dev>
-References: <433908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-ai: 0.0.20 -> 0.0.22
+Date: Fri, 15 Aug 2025 06:27:18 +0000
+Message-ID: <433828.r3123063118@nixpkgs.nixlore.dev>
+In-Reply-To: <433828@nixpkgs.nixlore.dev>
+References: <433828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433908/commits/5b255259e6b2fea398627c25191998daaa737e97
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433828#pullrequestreview-3123063118
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 447e957dd060a0fee68fa0a1d968a421c1316c65)
----
- pkgs/servers/sql/postgresql/13.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/sql/postgresql/13.nix b/pkgs/servers/sql/postgresql/13.nix
-index 45a38d9ff765..53aa3ea5e44e 100644
---- a/pkgs/servers/sql/postgresql/13.nix
-+++ b/pkgs/servers/sql/postgresql/13.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  version = "13.21";
--  rev = "refs/tags/REL_13_21";
--  hash = "sha256-je3nC8zymK9pIISWSv/hMNeloYuiB7ulLinWFzqAWFc=";
-+  version = "13.22";
-+  rev = "refs/tags/REL_13_22";
-+  hash = "sha256-6zHA+WU1FroUbGJcTAeEbPKBVQY7SKpT5+Kxe9ZhtoM=";
-   muslPatches = {
-     disable-test-collate-icu-utf8 = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql13/disable-test-collate.icu.utf8.patch?id=69faa146ec9fff3b981511068f17f9e629d4688b";
+Reviewed-by: pilz0 <pilz0@users.noreply.github.com>
