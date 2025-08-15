@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 11:58:08 +0000
-Message-ID: <433895.rc2278869007@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.20.8 -> 4.22.3
+Date: Fri, 15 Aug 2025 12:00:51 +0000
+Message-ID: <433796.c3191349823@nixpkgs.nixlore.dev>
+In-Reply-To: <433796@nixpkgs.nixlore.dev>
+References: <433796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278869007
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433796#issuecomment-3191349823
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    rustPlatform.bindgenHook
-> +    polkit
-> +  ];
-> +
-> +  propagatedUserEnvPkgs = [ polkit ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/E-IMZO-Manager \
-
-use gappsWrapperArgs
+The way i see it, we remove the removed pc files from our meta and hit it with `nixpkgs-review` to see if anything breaks. We do not have `OpenChange` (i think?), so this should be safe.
