@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: plex
-Date: Fri, 15 Aug 2025 13:15:06 +0000
-Message-ID: <433054.c3191475648@nixpkgs.nixlore.dev>
-In-Reply-To: <433054@nixpkgs.nixlore.dev>
-References: <433054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.84.3 -> 2.84.4
+Date: Fri, 15 Aug 2025 13:32:39 +0000
+Message-ID: <432703.merged.1755264759@nixpkgs.nixlore.dev>
+In-Reply-To: <432703@nixpkgs.nixlore.dev>
+References: <432703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433054#issuecomment-3191475648
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432703
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/433769
-
-https://nixpk.gs/pr-tracker.html?pr=433769
+Merged into staging as e528959d6f5b8e17b9f60bdd862b0c06798dc1f5.
