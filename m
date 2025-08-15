@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] zipline: 4.2.1 -> 4.2.3, prune node_modules
-Date: Fri, 15 Aug 2025 10:55:16 +0000
-Message-ID: <433960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zipline: prune node_modules
+Date: Fri, 15 Aug 2025 10:55:17 +0000
+Message-ID: <433960.patch.775069d70c80@nixpkgs.nixlore.dev>
+In-Reply-To: <433960@nixpkgs.nixlore.dev>
+References: <433960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433960/commits/775069d70c80a047d2aa9ad0bb7cd0a84730d6ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #432028.
+This reduces the closure size from 3.7 GiB to 2.4 GiB.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit bedeb5bb275a9de61c26db998f33630f7c56556e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/433960
-base-commit: 5e399536fd85526e8d8d587631426a0f16ce6679
+ pkgs/by-name/zi/zipline/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index dbc471813148..cd8d868bc2a5 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -85,6 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
++    pnpm prune --prod
++    find node_modules -xtype l -delete
++
+     mkdir -p $out/{bin,share/zipline}
+ 
+     cp -r build generated node_modules prisma .next mimes.json code.json package.json $out/share/zipline
