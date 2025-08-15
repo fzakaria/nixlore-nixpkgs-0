@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] huenicorn: init at 1.0.11
-Date: Fri, 15 Aug 2025 01:02:48 +0000
-Message-ID: <432136.r3122547775@nixpkgs.nixlore.dev>
-In-Reply-To: <432136@nixpkgs.nixlore.dev>
-References: <432136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.8.6 -> 0.8.11
+Date: Fri, 15 Aug 2025 04:48:29 +0000
+Message-ID: <432133.c3190601003@nixpkgs.nixlore.dev>
+In-Reply-To: <432133@nixpkgs.nixlore.dev>
+References: <432133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432136#pullrequestreview-3122547775
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432133#issuecomment-3190601003
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Please squash all version bumps into one commit.
