@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lortane" <lortane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmypaint: fix build by pre-loading autotools tool resolution
-Date: Fri, 15 Aug 2025 06:29:48 +0000
-Message-ID: <432779.merged.1755239388@nixpkgs.nixlore.dev>
-In-Reply-To: <432779@nixpkgs.nixlore.dev>
-References: <432779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vital: add desktop entry, set license to unfree
+Date: Fri, 15 Aug 2025 07:03:08 +0000
+Message-ID: <433015.c3190803217@nixpkgs.nixlore.dev>
+In-Reply-To: <433015@nixpkgs.nixlore.dev>
+References: <433015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432779
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433015#issuecomment-3190803217
+X-GitHub-Login: lortane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 281c9189d4b015a8f0f405690463489d6bdd3f1b.
+I just realized that EULA does not explicitly allow distribution. I'm not an expert on licenses by any means but I don't think this package can be included in nixpkgs.
