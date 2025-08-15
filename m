@@ -1,61 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] home-assistant: 2025.8.1 -> 2025.8.2
-Date: Fri, 15 Aug 2025 21:15:58 +0000
-Message-ID: <434078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.aiodhcpwatcher: 1.2.0 -> 1.2.1
+Date: Fri, 15 Aug 2025 21:15:59 +0000
+Message-ID: <434078.patch.48aed744d9c8@nixpkgs.nixlore.dev>
+In-Reply-To: <434078@nixpkgs.nixlore.dev>
+References: <434078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434078/commits/48aed744d9c85ea59c56ab8fc4c7849eb6d1e82e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    https://github.com/home-assistant/core/releases/tag/2025.8.2
-    https://github.com/uilibs/uiprotect/blob/v7.21.1/CHANGELOG.md
-    https://github.com/Lash-L/python-snoo/blob/v0.8.3/CHANGELOG.md
-    https://github.com/miaucl/cookidoo-api/releases/tag/0.14.0
-    https://github.com/bluetooth-devices/bleak-retry-connector/blob/v4.0.1/CHANGELOG.md
-    https://github.com/CoMPaTech/python-airos/releases/tag/v0.2.11
-    https://github.com/bdraco/aiodhcpwatcher/blob/v1.2.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/bdraco/aiodhcpwatcher/blob/v1.2.1/CHANGELOG.md
 ---
+ pkgs/development/python-modules/aiodhcpwatcher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434078
-base-commit: 8e1dc2270fb192c7f2aa31c113f8758e1c7c4e09
+diff --git a/pkgs/development/python-modules/aiodhcpwatcher/default.nix b/pkgs/development/python-modules/aiodhcpwatcher/default.nix
+index 4237f39248b5..3f957988254d 100644
+--- a/pkgs/development/python-modules/aiodhcpwatcher/default.nix
++++ b/pkgs/development/python-modules/aiodhcpwatcher/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiodhcpwatcher";
+-  version = "1.2.0";
++  version = "1.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "aiodhcpwatcher";
+     rev = "v${version}";
+-    hash = "sha256-Jyaxqs3vckXmqUNhYFA912abDhtZ9UBgGnm+qw/N9Ws=";
++    hash = "sha256-+BF3sBam8O9I4tY7QqnA4iNcJFsK9+imS8pY3N/v1HY=";
+   };
+ 
+   postPatch = ''
