@@ -1,23 +1,25 @@
-From: "gignsky" <gignsky@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] carapace: 1.3.3 -> 1.4.1
-Date: Fri, 15 Aug 2025 07:25:57 +0000
-Message-ID: <433904.rc2278451217@nixpkgs.nixlore.dev>
-In-Reply-To: <433904.rc2278443452@nixpkgs.nixlore.dev>
-References: <433904@nixpkgs.nixlore.dev> <433904.rc2278443452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: CVE-2025-8714 + CVE-2025-8715
+Date: Fri, 15 Aug 2025 07:31:51 +0000
+Message-ID: <433756.c3190844588@nixpkgs.nixlore.dev>
+In-Reply-To: <433756@nixpkgs.nixlore.dev>
+References: <433756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433904#discussion_r2278451217
-X-GitHub-Login: gignsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433756#issuecomment-3190844588
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-> @@ -23,7 +23,7 @@ let
->    # NOTE: when updating this to a new non-patch version, please also try to
->    # update the plugins. Plugins only work if they are compiled for the same
->    # major/minor version.
-> -  version = "0.104.0";
-> +  version = "0.106.1";
+> The `postgresql-backup-all-postgresql` nixos test is failing, not sure yet whether that's caused by this update or is already present on master.
 
-I don't think this is a good suggestion since I am simply following the update commit from nixpkgs/master
+nixos tests are passing on master, but failing after this update. They fail with:
+```
+!!! Test "Backup service removes prev files" failed with error: "command `cmp /var/backup/postgresql/postgres.sql.gz /var/backup/postgresql/postgres.prev.sql.gz` failed (exit code 1)"
+!!! Traceback (most recent call last):
+!!!   File "<string>", line 41, in <module>
+!!!     machine.succeed(
+!!!
+!!! RequestedAssertionFailed: command `cmp /var/backup/postgresql/postgres.sql.gz /var/backup/postgresql/postgres.prev.sql.gz` failed (exit code 1)
+```
