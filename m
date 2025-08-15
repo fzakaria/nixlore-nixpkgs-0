@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwin: 0.6.6 -> 0.6.7
-Date: Fri, 15 Aug 2025 16:17:34 +0000
-Message-ID: <433970.c3192068345@nixpkgs.nixlore.dev>
-In-Reply-To: <433970@nixpkgs.nixlore.dev>
-References: <433970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.4.3 -> 2.4.4
+Date: Fri, 15 Aug 2025 16:18:12 +0000
+Message-ID: <433579.c3192069939@nixpkgs.nixlore.dev>
+In-Reply-To: <433579@nixpkgs.nixlore.dev>
+References: <433579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433970#issuecomment-3192068345
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433579#issuecomment-3192069939
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Trying again, because ofborg was broken yesterday:
+
+@ofborg build deno deno.passthru.tests
