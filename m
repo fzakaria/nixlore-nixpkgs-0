@@ -1,15 +1,20 @@
-From: "gignsky" <gignsky@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] carapace: 1.3.3 -> 1.4.1
-Date: Fri, 15 Aug 2025 09:28:27 +0000
-Message-ID: <433904.c3191086321@nixpkgs.nixlore.dev>
-In-Reply-To: <433904@nixpkgs.nixlore.dev>
-References: <433904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] matrix-synapse-plugins.synapse-http-antispam: 0.4.0 -> 0.5.0
+Date: Fri, 15 Aug 2025 09:31:56 +0000
+Message-ID: <433948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433904#issuecomment-3191086321
-X-GitHub-Login: gignsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nytelife26 nushell update has been removed from this PR, now the only changes are the backport of carapace, I am rerunning nixpkgs-review now.
+Bot-based backport to `release-25.05`, triggered by a label in #420565.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433948
+base-commit: 3c0c81cb05263777fbd30d5c357f6189201d4df0
