@@ -1,27 +1,27 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 13:50:13 +0000
-Message-ID: <433895.rc2279029022@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.rc2278760940@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.rc2278760940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] litestream: fix CVE-2024-41254 by adding SSH host key verification
+Date: Fri, 15 Aug 2025 13:50:20 +0000
+Message-ID: <433985.c3191550383@nixpkgs.nixlore.dev>
+In-Reply-To: <433985@nixpkgs.nixlore.dev>
+References: <433985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2279029022
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433985#issuecomment-3191550383
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  gdk-pixbuf,
-> +  glib,
-> +  adwaita-icon-theme,
-> +  gtk4,
-> +  libadwaita,
-> +  openssl,
-> +  nix-update-script,
-> +}:
+## `nixpkgs-review` result
 
-I believe this is related to the issue above, closing, but if it was a mistake, please feel free to re-open.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433985`
+Commit: `8589100487c7c61042443bf0c6e2dfab42413392`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- litestream
