@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jx: 3.16.16 -> 3.16.20
-Date: Fri, 15 Aug 2025 20:23:42 +0000
-Message-ID: <433882.merged.1755289422@nixpkgs.nixlore.dev>
-In-Reply-To: <433882@nixpkgs.nixlore.dev>
-References: <433882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerlab: 0.69.2 -> 0.69.3
+Date: Fri, 15 Aug 2025 20:24:03 +0000
+Message-ID: <433880.r3125048458@nixpkgs.nixlore.dev>
+In-Reply-To: <433880@nixpkgs.nixlore.dev>
+References: <433880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433880#pullrequestreview-3125048458
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddec2321983ba2c9acf40b5bb674658c5eb025a9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
