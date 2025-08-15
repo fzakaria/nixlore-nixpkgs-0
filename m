@@ -1,27 +1,21 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
-Date: Fri, 15 Aug 2025 09:40:53 +0000
-Message-ID: <433639.rc2278699247@nixpkgs.nixlore.dev>
-In-Reply-To: <433639.rc2276504532@nixpkgs.nixlore.dev>
-References: <433639@nixpkgs.nixlore.dev> <433639.rc2276504532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: fix overflowing `fromHexString` tests and example
+Date: Fri, 15 Aug 2025 09:41:40 +0000
+Message-ID: <433710.c3191111937@nixpkgs.nixlore.dev>
+In-Reply-To: <433710@nixpkgs.nixlore.dev>
+References: <433710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#discussion_r2278699247
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433710#issuecomment-3191111937
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvfn/package.nix b/pkgs/by-name/li/libvfn/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    '';
-> +    homepage = "https://github.com/SamsungDS/libvfn";
-> +    license = lib.licenses.lgpl21Plus;
-> +    maintainers = with lib.maintainers; [ joelgranados ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
+> And what is this new lib.network?
 
-I suggest setting platforms to be `lib.platforms.linux`, and then if you discover one doesn't work, add that platform to `badPlatforms`.
+Network library that was planned to be implemented as part of the "google summer of code" project. But after implementation I didn't see much activity in pull-requests (no reviews, suggestions, etc), and probably no one really needed it, so it wasn't fully merged and finished.
+
+This happened because of some "political" nixpkgs stuff (that I haven't tried to understand), after which my mentor left the nixpkgs community.
+
+P.S. My bad for not fixing blocking threads in cherry-picked commit. I'll take this as a lesson.
