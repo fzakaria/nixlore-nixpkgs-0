@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfmigrate: 0.4.2 -> 0.4.3
-Date: Fri, 15 Aug 2025 08:39:32 +0000
-Message-ID: <433885.c3190959252@nixpkgs.nixlore.dev>
-In-Reply-To: <433885@nixpkgs.nixlore.dev>
-References: <433885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waytrogen: migrate to finalAttrs
+Date: Fri, 15 Aug 2025 08:40:12 +0000
+Message-ID: <433927.r3123264281@nixpkgs.nixlore.dev>
+In-Reply-To: <433927@nixpkgs.nixlore.dev>
+References: <433927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433885#issuecomment-3190959252
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433927#pullrequestreview-3123264281
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
