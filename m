@@ -1,132 +1,29 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonmail-export: init at 1.0.5
-Date: Fri, 15 Aug 2025 01:31:33 +0000
-Message-ID: <433866.patch.4c7d59644931@nixpkgs.nixlore.dev>
-In-Reply-To: <433866@nixpkgs.nixlore.dev>
-References: <433866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jspecify: init at 1.0.0
+Date: Fri, 15 Aug 2025 01:31:37 +0000
+Message-ID: <433781.rc2278052224@nixpkgs.nixlore.dev>
+In-Reply-To: <433781.patch.6098ce731ce1@nixpkgs.nixlore.dev>
+References: <433781@nixpkgs.nixlore.dev> <433781.patch.6098ce731ce1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433866/commits/4c7d596449319fb46a995b64ce9c0a02e5207620
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433781#discussion_r2278052224
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4349f8ca760b28e4b83c69d9895a501f2830ce92)
----
- pkgs/by-name/pr/protonmail-export/package.nix | 106 ++++++++++++++++++
- 1 file changed, 106 insertions(+)
- create mode 100644 pkgs/by-name/pr/protonmail-export/package.nix
+> diff --git a/pkgs/by-name/js/jspecify/package.nix b/pkgs/by-name/js/jspecify/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "jspecify";
+> +  version = "1.0.0";
+> +
+> +  src = fetchMavenArtifact {
+> +    groupId = "org.jspecify";
+> +    artifactId = "jspecify";
+> +    inherit version;
 
-diff --git a/pkgs/by-name/pr/protonmail-export/package.nix b/pkgs/by-name/pr/protonmail-export/package.nix
-new file mode 100644
-index 000000000000..5197b511a2dd
---- /dev/null
-+++ b/pkgs/by-name/pr/protonmail-export/package.nix
-@@ -0,0 +1,106 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildGoModule,
-+
-+  cmake,
-+  curl,
-+  go,
-+  unzip,
-+  zip,
-+
-+  catch2,
-+  cxxopts,
-+  fmt,
-+
-+  versionCheckHook,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "protonmail-export";
-+  version = "1.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "ProtonMail";
-+    repo = "proton-mail-export";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-rpfTI3vcZlEK1TrxRMMHFKutwC/YqAZrZCFiUsfMafc=";
-+  };
-+
-+  goModules =
-+    (buildGoModule {
-+      pname = "protonmail-export-go-modules";
-+      inherit (finalAttrs) src version;
-+      sourceRoot = "${finalAttrs.src.name}/go-lib";
-+      vendorHash = "sha256-rKi3PNsYsZA+MLcLTVrVI3T2SUBZCiq9Zxtf+1SGArk=";
-+
-+      nativeBuildInputs = [ unzip ];
-+
-+      proxyVendor = true;
-+    }).goModules;
-+
-+  postPatch = ''
-+    echo "" > vcpkg/scripts/buildsystems/vcpkg.cmake
-+
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'include(clang_tidy)' ''' \
-+      --replace-fail 'include(clang_format)' '''
-+
-+    substituteInPlace lib/CMakeLists.txt \
-+      --replace-fail 'add_subdirectory(tests)' '''
-+
-+    substituteInPlace cli/bin/main.cpp --replace-fail \
-+      'execPath = etcpp::getExecutableDir();' 'execPath = std::filesystem::u8path(std::getenv("HOME")) / ".config" / "protonmail-export";'
-+  '';
-+
-+  preConfigure = ''
-+    export GOCACHE=$TMPDIR/go-cache
-+    export GOPATH=$TMPDIR/go
-+    export GOPROXY=file://$goModules
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    curl
-+    go
-+    unzip
-+    zip
-+  ];
-+
-+  buildInputs = [
-+    fmt
-+    catch2
-+    cxxopts
-+  ];
-+
-+  postInstall =
-+    let
-+      so = "proton-mail-export${stdenv.hostPlatform.extensions.library}";
-+    in
-+    ''
-+      install -Dm644 $out/bin/${so} -t $out/lib
-+      rm -f $out/bin/${so}
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      install_name_tool -change @loader_path/${so} \
-+        $out/lib/${so} \
-+        $out/bin/proton-mail-export-cli
-+    '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/proton-mail-export-cli";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Export your Proton Mail emails as eml files";
-+    homepage = "https://github.com/ProtonMail/proton-mail-export";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.ryand56 ];
-+    mainProgram = "proton-mail-export-cli";
-+  };
-+})
+```suggestion
+    version = finalAttrs.version;
+```
