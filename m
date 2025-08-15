@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ai: 0.0.20 -> 0.0.22
-Date: Fri, 15 Aug 2025 06:27:51 +0000
-Message-ID: <433828.c3190756710@nixpkgs.nixlore.dev>
-In-Reply-To: <433828@nixpkgs.nixlore.dev>
-References: <433828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] postgresql: CVE-2025-8714 + CVE-2025-8715
+Date: Fri, 15 Aug 2025 06:28:04 +0000
+Message-ID: <433908.closed.1755239284@nixpkgs.nixlore.dev>
+In-Reply-To: <433908@nixpkgs.nixlore.dev>
+References: <433908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433828#issuecomment-3190756710
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed without merging.
