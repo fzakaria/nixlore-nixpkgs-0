@@ -1,37 +1,46 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.vtk: disable mpiSupport/qtSupport
-Date: Fri, 15 Aug 2025 00:40:06 +0000
-Message-ID: <433853.patch.e92102e909e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.vtk: use pythonRecompileBytecodeHook
+Date: Fri, 15 Aug 2025 00:40:07 +0000
+Message-ID: <433853.patch.8833a76d2c55@nixpkgs.nixlore.dev>
 In-Reply-To: <433853@nixpkgs.nixlore.dev>
 References: <433853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433853/commits/e92102e909e6b6f25cf9dd6a31dc4bf61d81d4ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433853/commits/8833a76d2c555f81a0b6dee8ab65592f461044ad
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Align with official PyPI wheel build.
 ---
- pkgs/top-level/python-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/vtk/generic.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8dc9e021d2e5..d3eaa7d9f1db 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19559,7 +19559,12 @@ self: super: with self; {
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 85d60a996121..a0f4d42a5a13 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -140,7 +140,10 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     pkg-config # required for finding MySQl
+   ]
+-  ++ lib.optional pythonSupport python3Packages.python
++  ++ lib.optionals pythonSupport [
++    python3Packages.python
++    python3Packages.pythonRecompileBytecodeHook
++  ]
+   ++ lib.optional (
+     pythonSupport && stdenv.buildPlatform == stdenv.hostPlatform
+   ) python3Packages.pythonImportsCheckHook;
+@@ -288,11 +291,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (vtkBool "VTK_GROUP_ENABLE_MPI" mpiSupport)
+   ];
  
-   vtjp = callPackage ../development/python-modules/vtjp { };
+-  # byte-compile python modules since the CMake build does not do it
+-  postInstall = lib.optionalString pythonSupport ''
+-    python -m compileall -s $out $out/${python3Packages.python.sitePackages}
+-  '';
+-
+   pythonImportsCheck = [ "vtk" ];
  
--  vtk = toPythonModule (pkgs.vtk-full.override { python3Packages = self; });
-+  vtk = toPythonModule (
-+    pkgs.vtk.override {
-+      pythonSupport = true;
-+      python3Packages = self;
-+    }
-+  );
- 
-   vttlib = callPackage ../development/python-modules/vttlib { };
- 
+   dontWrapQtApps = true;
