@@ -1,27 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.scanpy: init at 1.11.4
-Date: Fri, 15 Aug 2025 14:59:24 +0000
-Message-ID: <433795.rc2279149402@nixpkgs.nixlore.dev>
-In-Reply-To: <433795.rc2278208552@nixpkgs.nixlore.dev>
-References: <433795@nixpkgs.nixlore.dev> <433795.rc2278208552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.11.7 -> 2.11.8
+Date: Fri, 15 Aug 2025 15:00:28 +0000
+Message-ID: <433783.r3124068997@nixpkgs.nixlore.dev>
+In-Reply-To: <433783@nixpkgs.nixlore.dev>
+References: <433783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433795#discussion_r2279149402
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433783#pullrequestreview-3124068997
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anndata/default.nix b/pkgs/development/python-modules/anndata/default.nix
-> @@ -72,51 +72,31 @@ buildPythonPackage rec {
-> [...]
-> -    "anndata._core.anndata.AnnData.var_names_make_unique"
-> -    "anndata._core.extensions.register_anndata_namespac"
-> -    "anndata._core.merge.concat"
-> -    "anndata._core.merge.gen_reindexer"
-> -    "anndata._core.sparse_dataset.sparse_dataset"
-> -    "anndata._io.specs.registry.read_elem_as_dask"
-> +    # try to download data:
-> +
+Approved.
 
-Done.
+LGTM
+
+Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
