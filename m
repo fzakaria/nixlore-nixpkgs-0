@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.80.8 -> 2.82.9
-Date: Fri, 15 Aug 2025 19:49:37 +0000
-Message-ID: <433607.merged.1755287377@nixpkgs.nixlore.dev>
-In-Reply-To: <433607@nixpkgs.nixlore.dev>
-References: <433607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.114 -> 3.115
+Date: Fri, 15 Aug 2025 19:49:40 +0000
+Message-ID: <434050.c3192562390@nixpkgs.nixlore.dev>
+In-Reply-To: <434050@nixpkgs.nixlore.dev>
+References: <434050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433607
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434050#issuecomment-3192562390
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa999d646e048b7a2097cf717d148e9ff1a7e007.
+C.f. https://github.com/ocaml/opam-repository/pull/28346. Sha256 matches.
