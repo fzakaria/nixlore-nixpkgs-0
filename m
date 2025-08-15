@@ -1,29 +1,17 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] flutter335: 3.35.0-0.3.pre -> 3.35.1
-Date: Fri, 15 Aug 2025 02:30:43 +0000
-Message-ID: <433803.c3190435135@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 02:31:18 +0000
+Message-ID: <433803.r3122651291@nixpkgs.nixlore.dev>
 In-Reply-To: <433803@nixpkgs.nixlore.dev>
 References: <433803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433803#issuecomment-3190435135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433803#pullrequestreview-3122651291
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433803`
-Commit: `96047df611bf10c7726a8bc050d4f68ac63eafb5`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
-- flutterPackages-source.v3_35 (flutterPackages-source.stable)
-- hover
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
