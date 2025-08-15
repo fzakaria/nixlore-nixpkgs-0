@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxide-rs: 0.12.0+20250604.0.0 -> 0.13.0+20250730.0.0
-Date: Fri, 15 Aug 2025 15:55:00 +0000
-Message-ID: <433779.c3191998496@nixpkgs.nixlore.dev>
-In-Reply-To: <433779@nixpkgs.nixlore.dev>
-References: <433779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.41.9.9961-46083195d -> 1.42.1.10060-4e8b05daf
+Date: Fri, 15 Aug 2025 16:01:00 +0000
+Message-ID: <433769.merged.1755273660@nixpkgs.nixlore.dev>
+In-Reply-To: <433769@nixpkgs.nixlore.dev>
+References: <433769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433779#issuecomment-3191998496
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433769
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 8f0683b64e1d8081729724bb82b233e993193ff5.
