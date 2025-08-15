@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows.sdk: 17.14.10+36327.8 -> 17.14.13+36414.22
-Date: Fri, 15 Aug 2025 16:45:20 +0000
-Message-ID: <434017.c3192129117@nixpkgs.nixlore.dev>
-In-Reply-To: <434017@nixpkgs.nixlore.dev>
-References: <434017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
+Date: Fri, 15 Aug 2025 16:46:11 +0000
+Message-ID: <433774.c3192132265@nixpkgs.nixlore.dev>
+In-Reply-To: <433774@nixpkgs.nixlore.dev>
+References: <433774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434017#issuecomment-3192129117
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#issuecomment-3192132265
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/e7cdb5d7-d630-43be-b98a-39211aed4920
+> Please forgive me for making so many mistakes.
+
+No worries, all good.
