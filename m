@@ -1,59 +1,34 @@
-From: "bmrips" <bmrips@users.noreply.github.com>
+From: "Benedikt Rips" <benedikt.rips@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] davmail: enable its internal browser
-Date: Fri, 15 Aug 2025 04:06:32 +0000
-Message-ID: <433883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davmail: enable its internal browser
+Date: Fri, 15 Aug 2025 04:06:33 +0000
+Message-ID: <433883.patch.a0c979de3d72@nixpkgs.nixlore.dev>
+In-Reply-To: <433883@nixpkgs.nixlore.dev>
+References: <433883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433883/commits/a0c979de3d7280c4115c578afca6a3c60eb7a7df
 X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As explained in #417433, davmail's internal browser relies on JavaFX. This PR enables the latter for davmail.
-
-I have run davmail with these overrides on my own system and can confirm that the internal browser works with these changes but not without.
-
-Closes #417433.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The internal browser relies on JavaFX. Since the latter is not included
+by default, we have to enable it explicitly.
 ---
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433883
-base-commit: c202cddaf0aa39c9200af733cc088433b5c3406f
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d659083ebca..796b4ba3ee84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6255,7 +6255,8 @@ with pkgs;
+   jpm = callPackage ../development/interpreters/janet/jpm.nix { };
+ 
+   davmail = callPackage ../applications/networking/davmail {
+-    zulu = zulu11;
++    jre = jdk11.override { enableJavaFX = true; };
++    zulu = zulu11.override { enableJavaFX = true; };
+   };
+ 
+   lambda-lisp-blc = lambda-lisp;
