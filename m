@@ -1,61 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.finetuning-scheduler: 2.5.1 -> 2.5.3
-Date: Fri, 15 Aug 2025 08:55:03 +0000
-Message-ID: <433933.c3190990706@nixpkgs.nixlore.dev>
-In-Reply-To: <433933@nixpkgs.nixlore.dev>
-References: <433933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Full: obsolete and remove
+Date: Fri, 15 Aug 2025 08:56:19 +0000
+Message-ID: <433833.rc2278567407@nixpkgs.nixlore.dev>
+In-Reply-To: <433833.patch.39df3445b6f2@nixpkgs.nixlore.dev>
+References: <433833@nixpkgs.nixlore.dev> <433833.patch.39df3445b6f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433933#issuecomment-3190990706
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433833#discussion_r2278567407
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
+> @@ -1,34 +1,86 @@
+> [...]
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    xvfb-run -w 10 -s "-screen 0 1920x1080x24" \
+> +      python -m unittest test.test_tkinter
+> +
+> +    runHook postCheck
+> +  '';
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433933`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16986554884
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
+```suggestion
+  pythonImportsCheck = [ "tkinter" ];
+```
+Imports check might be nice
