@@ -1,23 +1,48 @@
-From: "gignsky" <gignsky@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] carapace: 1.3.3 -> 1.4.1
-Date: Fri, 15 Aug 2025 09:00:45 +0000
-Message-ID: <433904.c3191003176@nixpkgs.nixlore.dev>
-In-Reply-To: <433904@nixpkgs.nixlore.dev>
-References: <433904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] protonmail-export: init at 1.0.5
+Date: Fri, 15 Aug 2025 09:01:50 +0000
+Message-ID: <433866.c3191005983@nixpkgs.nixlore.dev>
+In-Reply-To: <433866@nixpkgs.nixlore.dev>
+References: <433866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433904#issuecomment-3191003176
-X-GitHub-Login: gignsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433866#issuecomment-3191005983
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since carapace v1.3.3 is not compatible with 25.05's nushell version (0.104) I elected to also update nushell in the backport.
+## `nixpkgs-review` result
 
-Request for clarification in nixpkgs procedures:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I have been reading the contributing readme files all over the repo in an attempt to make the best contributions possible, however I am curious if there is a preferred way of submitting changes that effect multiple packages when they work together. 
+Command: `nixpkgs-review pr 433866`
+Commit: `4c7d596449319fb46a995b64ce9c0a02e5207620`
 
-Would it have been preferred to submit two prs that rely on each other merging at the same time in order to work together, or is there some other method that I am simply ignorant of?
+---
+### `x86_64-linux`
 
-Thanks for the help!
+  :white_check_mark: 1 package built:
+
+- protonmail-export
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonmail-export
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- protonmail-export
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- protonmail-export
