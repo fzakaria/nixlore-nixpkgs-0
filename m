@@ -1,19 +1,60 @@
-From: "alexrosette" <alexrosette@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
-Date: Fri, 15 Aug 2025 16:42:07 +0000
-Message-ID: <433774.c3192120235@nixpkgs.nixlore.dev>
-In-Reply-To: <433774@nixpkgs.nixlore.dev>
-References: <433774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] windows.sdk: 17.14.10+36327.8 -> 17.14.13+36414.22
+Date: Fri, 15 Aug 2025 16:44:07 +0000
+Message-ID: <434017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#issuecomment-3192120235
-X-GitHub-Login: alexrosette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434017
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Вижу, что вы удалили `.`из сообщения о коммите. Но у вас всё ещё три коммита, и они расположены не в правильном порядке.
-> 
-> (извините, мое одобрение было слишком быстрым)
+## Things done
 
-Please forgive me for making so many mistakes. I'm just still learning and working with such CI systems for the first time. Now I'll check everything again and fix it.
+1. Jake-Shadle/xwin#126
+2. #433970
+3. Remove aarch64 as being broken
+4. Fix the update script. Oops
+
+I'm unsure about the `config.microsoftVisualStudioLicenseAccepted` anymore. Mainly because it is annoying to work with when running the updateScript with `maintainers/scripts/update.nix`. But I'm not sure what to do with it.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434017
+base-commit: 53203bd286108e01e4321728323e25bdb37e6c32
