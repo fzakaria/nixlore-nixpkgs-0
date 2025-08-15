@@ -1,13 +1,13 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Heroic: fix helper programs
-Date: Fri, 15 Aug 2025 18:31:08 +0000
-Message-ID: <432183.rc2279646658@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 19:07:38 +0000
+Message-ID: <432183.rc2279707970@nixpkgs.nixlore.dev>
 In-Reply-To: <432183.rc2273166703@nixpkgs.nixlore.dev>
 References: <432183@nixpkgs.nixlore.dev> <432183.rc2273166703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2279646658
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2279707970
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ninja
 > +    pkgsCross.mingwW64.buildPackages.gcc
 
-The answer I got in the Nix Cross matrix channel is that because it depends on the win32 API, this is probably the way to do it.
+Alright
