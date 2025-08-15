@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.timezonefinder: 7.0.1 -> 8.0.0
-Date: Fri, 15 Aug 2025 19:36:22 +0000
-Message-ID: <434038.merged.1755286582@nixpkgs.nixlore.dev>
-In-Reply-To: <434038@nixpkgs.nixlore.dev>
-References: <434038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.11.0 -> 0.11.1
+Date: Fri, 15 Aug 2025 19:36:49 +0000
+Message-ID: <433929.c3192535629@nixpkgs.nixlore.dev>
+In-Reply-To: <433929@nixpkgs.nixlore.dev>
+References: <433929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434038
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433929#issuecomment-3192535629
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 246ac322c08a7eb28511b8b6ceb533885332dee0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433929`
+Commit: `c04eb740c56caf9f3bf07f124861d2905268caad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bottom
