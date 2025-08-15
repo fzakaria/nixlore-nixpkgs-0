@@ -1,27 +1,27 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Fri, 15 Aug 2025 16:47:59 +0000
-Message-ID: <427944.rc2279471892@nixpkgs.nixlore.dev>
-In-Reply-To: <427944.rc2278217282@nixpkgs.nixlore.dev>
-References: <427944@nixpkgs.nixlore.dev> <427944.rc2278217282@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 16:48:48 +0000
+Message-ID: <427944.rc2279474886@nixpkgs.nixlore.dev>
+In-Reply-To: <427944.rc2278243197@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev> <427944.rc2278243197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2279471892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2279474886
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
-> @@ -52,10 +52,53 @@ let
+> diff --git a/pkgs/development/rocm-modules/6/triton/default.nix b/pkgs/development/rocm-modules/6/triton/default.nix
+> @@ -29,23 +29,13 @@
 > [...]
-> +      "gfx906"
-> +      "gfx908"
-> +      "gfx90a"
-> +    ];
-> +    "gfx9-4-generic" = [
-> +      "gfx942" # 7.x "gfx950"
-> +    ];
-> +    "gfx10-1-generic" = [
+> -        --replace-fail "add_subdirectory(test)" ""
+> -      sed -i '/nvidia\|NVGPU\|registerConvertTritonGPUToLLVMPass\|mlir::test::/Id' bin/RegisterTritonDialects.h
+> -      sed -i '/TritonTestAnalysis/Id' bin/CMakeLists.txt
+> -      substituteInPlace python/setup.py \
+> -        --replace-fail 'backends = [*BackendInstaller.copy(["nvidia", "amd"]), *BackendInstaller.copy_externals()]' \
+> -        'backends = [*BackendInstaller.copy(["amd"]), *BackendInstaller.copy_externals()]'
+> -      find . -type f -exec sed -i 's|[<]cupti.h[>]|"cupti.h"|g' {} +
+> -      find . -type f -exec sed -i 's|[<]cuda.h[>]|"cuda.h"|g' {} +
 
-These match the LLVM target names: https://github.com/llvm/llvm-project/blob/2c20a9bfb3ce7a22b040b4a2694f19beeb616cd0/clang/lib/Basic/OffloadArch.cpp#L56-L94
+Yeah, https://github.com/triton-lang/triton/pull/5492.
