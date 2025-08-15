@@ -1,23 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove nixfmt from update scripts' shebangs
-Date: Fri, 15 Aug 2025 19:45:12 +0000
-Message-ID: <433588.rc2279763063@nixpkgs.nixlore.dev>
-In-Reply-To: <433588.rc2276602604@nixpkgs.nixlore.dev>
-References: <433588@nixpkgs.nixlore.dev> <433588.rc2276602604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-08-15
+Date: Fri, 15 Aug 2025 19:45:13 +0000
+Message-ID: <433893.c3192554342@nixpkgs.nixlore.dev>
+In-Reply-To: <433893@nixpkgs.nixlore.dev>
+References: <433893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433588#discussion_r2279763063
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433893#issuecomment-3192554342
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -I nixpkgs=./. -i bash -p curl jq nix gnused nixfmt
-> +#!nix-shell -I nixpkgs=./. -i bash -p curl jq nix gnused
+> > ❌ 1 package failed to build:
+> > ```
+> > * vimPlugins.switch-vim
+> > ```
+> 
+> That wasn't part of this update set and I was able to build it.
 
-> This will break dotnet updates because this is called from a pure shell.
-
-Would an alternative be to remove `--pure` from the other shell?
+Probably a flaky one.
