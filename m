@@ -1,47 +1,68 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] word-snatchers-cli: init at 4.3.0
-Date: Fri, 15 Aug 2025 02:58:28 +0000
-Message-ID: <433876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] word-snatchers-cli: init at 4.3.0
+Date: Fri, 15 Aug 2025 02:58:29 +0000
+Message-ID: <433876.patch.20e03ac84e5d@nixpkgs.nixlore.dev>
+In-Reply-To: <433876@nixpkgs.nixlore.dev>
+References: <433876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433876/commits/20e03ac84e5dd0e55a1053eb9f7e42584fe5975c
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../by-name/wo/word-snatchers-cli/package.nix | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/wo/word-snatchers-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433876
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/wo/word-snatchers-cli/package.nix b/pkgs/by-name/wo/word-snatchers-cli/package.nix
+new file mode 100644
+index 000000000000..194a99e24462
+--- /dev/null
++++ b/pkgs/by-name/wo/word-snatchers-cli/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "word-snatchers-cli";
++  version = "4.3.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "akgondber";
++    repo = "word-snatchers-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-aZWtyKFMYsN9V/ihNfCBEv8K7tfdD+Ipp/ftiWOw2IE=";
++  };
++
++  npmDepsHash = "sha256-h67H78p3ASZY1r70xyG7jBhBbER6r2WnVgP17Wkay+g=";
++
++  # cli.js still hard-codes 4.1.0 as the version string
++  postPatch = ''
++    substituteInPlace cli.js \
++      --replace-fail 'cli.version("4.1.0")' 'cli.version("${finalAttrs.version}")'
++  '';
++
++  dontNpmBuild = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Console game of unscrambling letters to spell a word that fits a given definition";
++    homepage = "https://github.com/akgondber/word-snatchers-cli";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "word-snatchers-cli";
++  };
++})
