@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chickenPackages.chickenEggs: Adapt update script to infrastructure changes
-Date: Fri, 15 Aug 2025 17:38:03 +0000
-Message-ID: <433457.c3192276759@nixpkgs.nixlore.dev>
-In-Reply-To: <433457@nixpkgs.nixlore.dev>
-References: <433457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperrogue: 13.0y -> 13.1c
+Date: Fri, 15 Aug 2025 17:57:24 +0000
+Message-ID: <433362.c3192315677@nixpkgs.nixlore.dev>
+In-Reply-To: <433362@nixpkgs.nixlore.dev>
+References: <433362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433457#issuecomment-3192276759
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433362#issuecomment-3192315677
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi. I maintain the index file and the generation of egg tarballs. They have been available for years now and are not a temporary solution.
-
-Good to know and thank you for your work. What would you suggest is the best way to fetch all eggs? Preferably in the most maintainable way.
+@ofborg build hyperrogue hyperrogue.passthru.tests
