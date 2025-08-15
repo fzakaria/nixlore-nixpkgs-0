@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xcbuild: fix crash when home directory is missing
-Date: Fri, 15 Aug 2025 12:51:55 +0000
-Message-ID: <433977.closed.1755262315@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 12:51:57 +0000
+Message-ID: <433977.reopened.1755262317@nixpkgs.nixlore.dev>
 In-Reply-To: <433977@nixpkgs.nixlore.dev>
 References: <433977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
