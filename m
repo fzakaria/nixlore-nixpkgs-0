@@ -1,56 +1,53 @@
-From: "Mitchell Skaggs" <skaggsm333@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] recordbox: add workaround for `glycin-loaders` to allow discovery by `glycin` Rust crate
-Date: Fri, 15 Aug 2025 16:47:57 +0000
-Message-ID: <434018.patch.8a9041308ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <434018@nixpkgs.nixlore.dev>
-References: <434018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hedgewars: 1.0.2-unstable-2024-09-24 -> 1.0.3
+Date: Fri, 15 Aug 2025 16:49:51 +0000
+Message-ID: <434019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434018/commits/8a9041308cccd3c9ee4ad29b43ff510bd7de4932
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434019
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround taken from `loupe` here: https://github.com/NixOS/nixpkgs/blob/e39fe935fc7537bee0440935c12f5c847735a291/pkgs/by-name/lo/loupe/package.nix#L60-L74
+## Things done
 
-May be related to: https://github.com/NixOS/nixpkgs/issues/364390 https://github.com/NixOS/nixpkgs/pull/364572
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/recordbox/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/by-name/re/recordbox/package.nix b/pkgs/by-name/re/recordbox/package.nix
-index a704844310aa..cc5f6b7c69b3 100644
---- a/pkgs/by-name/re/recordbox/package.nix
-+++ b/pkgs/by-name/re/recordbox/package.nix
-@@ -8,6 +8,7 @@
-   desktop-file-utils,
-   fetchFromGitea,
-   glib,
-+  glycin-loaders,
-   gst_all_1,
-   gtk4,
-   hicolor-icon-theme,
-@@ -84,6 +85,22 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   cargoCheckType = if (finalAttrs.mesonBuildType != "debug") then "release" else "debug";
- 
-+  # Workaround copied from https://github.com/NixOS/nixpkgs/blob/e39fe935fc7537bee0440935c12f5c847735a291/pkgs/by-name/lo/loupe/package.nix#L60-L74
-+  preConfigure = ''
-+    # Dirty approach to add patches after cargoSetupPostUnpackHook
-+    # We should eventually use a cargo vendor patch hook instead
-+    pushd ../$(stripHash $cargoDeps)/glycin-2.*
-+      patch -p3 < ${glycin-loaders.passthru.glycinPathsPatch}
-+    popd
-+  '';
-+  preFixup = ''
-+    # Needed for the glycin crate to find loaders.
-+    # https://gitlab.gnome.org/sophie-h/glycin/-/blob/0.1.beta.2/glycin/src/config.rs#L44
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
-+    )
-+  '';
-+
-   checkPhase = ''
-     runHook preCheck
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434019
+base-commit: 80a43adb8f13935b4d731a6eb5ee86b88dc27a9e
