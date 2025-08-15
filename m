@@ -1,17 +1,17 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.google.geminicodeassist: init at 2.48.0
-Date: Fri, 15 Aug 2025 20:36:23 +0000
-Message-ID: <433711.r3125082110@nixpkgs.nixlore.dev>
-In-Reply-To: <433711@nixpkgs.nixlore.dev>
-References: <433711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.alicloud: 1.256.0 -> 1.257.0
+Date: Fri, 15 Aug 2025 20:37:34 +0000
+Message-ID: <433930.r3125085343@nixpkgs.nixlore.dev>
+In-Reply-To: <433930@nixpkgs.nixlore.dev>
+References: <433930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433711#pullrequestreview-3125082110
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433930#pullrequestreview-3125085343
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: r4v3n6101 <r4v3n6101@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
