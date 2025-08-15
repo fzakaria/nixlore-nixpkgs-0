@@ -1,27 +1,17 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 08:14:56 +0000
-Message-ID: <433895.rc2278511505@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.rc2278412025@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.rc2278412025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 2.8.1 -> 2.9.1
+Date: Fri, 15 Aug 2025 08:14:58 +0000
+Message-ID: <433851.c3190912556@nixpkgs.nixlore.dev>
+In-Reply-To: <433851@nixpkgs.nixlore.dev>
+References: <433851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278511505
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433851#issuecomment-3190912556
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  gdk-pixbuf,
-> +  glib,
-> +  adwaita-icon-theme,
-> +  gtk4,
-> +  libadwaita,
-> +  openssl,
-> +}:
-> +stdenv.mkDerivation rec {
+I added it to the same commit @gepbird, since it felt weird to separate a change like this between two packages that depended on the same source.
 
-Resolved. Thank you very much for your time and awesome feedback!
+Seems to launch the CLI fine and run basic requests after I added it.
