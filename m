@@ -1,33 +1,31 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qwen-code: add taranarmo as maintainer
-Date: Fri, 15 Aug 2025 07:51:36 +0000
-Message-ID: <433926.patch.15e9b1286860@nixpkgs.nixlore.dev>
-In-Reply-To: <433926@nixpkgs.nixlore.dev>
-References: <433926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.timetagger: refactor
+Date: Fri, 15 Aug 2025 07:51:51 +0000
+Message-ID: <433920.c3190874024@nixpkgs.nixlore.dev>
+In-Reply-To: <433920@nixpkgs.nixlore.dev>
+References: <433920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433926/commits/15e9b1286860d769d2fc5bf750df1c077c22bcea
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433920#issuecomment-3190874024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qw/qwen-code/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-index eb1bf2f7e070..77f6d6dc0c0e 100644
---- a/pkgs/by-name/qw/qwen-code/package.nix
-+++ b/pkgs/by-name/qw/qwen-code/package.nix
-@@ -50,6 +50,9 @@ buildNpmPackage (finalAttrs: {
-     mainProgram = "qwen";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ lonerOrz ];
-+    maintainers = with lib.maintainers; [
-+      lonerOrz
-+      taranarmo
-+    ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433920`
+Commit: `29364e1c301aa5199bb12104234ddd5e8321227e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.timetagger
+- python312Packages.timetagger.dist
+- python313Packages.timetagger
+- python313Packages.timetagger.dist
+- timetagger
