@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2025-08-01 -> 0-unstable-2025-08-08
-Date: Fri, 15 Aug 2025 12:54:36 +0000
-Message-ID: <433897.c3191437172@nixpkgs.nixlore.dev>
-In-Reply-To: <433897@nixpkgs.nixlore.dev>
-References: <433897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.4.3 -> 1.4.4
+Date: Fri, 15 Aug 2025 12:56:39 +0000
+Message-ID: <433961.c3191440798@nixpkgs.nixlore.dev>
+In-Reply-To: <433961@nixpkgs.nixlore.dev>
+References: <433961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433897#issuecomment-3191437172
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433961#issuecomment-3191440798
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge
