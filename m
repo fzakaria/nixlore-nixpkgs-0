@@ -1,37 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nexusmods-app: 0.14.3 -> 0.15.2
-Date: Fri, 15 Aug 2025 20:44:21 +0000
-Message-ID: <433654.c3192696367@nixpkgs.nixlore.dev>
-In-Reply-To: <433654@nixpkgs.nixlore.dev>
-References: <433654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.pagerduty: 3.27.3 -> 3.28.1
+Date: Fri, 15 Aug 2025 20:44:30 +0000
+Message-ID: <433965.r3125107059@nixpkgs.nixlore.dev>
+In-Reply-To: <433965@nixpkgs.nixlore.dev>
+References: <433965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#issuecomment-3192696367
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433965#pullrequestreview-3125107059
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433654`
-
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/16998873832
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
