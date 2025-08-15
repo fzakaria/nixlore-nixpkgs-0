@@ -1,27 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.scanpy: init at 1.11.4
-Date: Fri, 15 Aug 2025 15:30:47 +0000
-Message-ID: <433795.rc2279273515@nixpkgs.nixlore.dev>
-In-Reply-To: <433795.rc2278209999@nixpkgs.nixlore.dev>
-References: <433795@nixpkgs.nixlore.dev> <433795.rc2278209999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-machete: 0.8.0 -> 0.9.0
+Date: Fri, 15 Aug 2025 15:36:21 +0000
+Message-ID: <433997.r3124271183@nixpkgs.nixlore.dev>
+In-Reply-To: <433997@nixpkgs.nixlore.dev>
+References: <433997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433795#discussion_r2279273515
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433997#pullrequestreview-3124271183
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
-> @@ -0,0 +1,182 @@
-> [...]
-> +    "scanpy.plotting._tools.scatterplots.spatial"
-> +    "test_clip"
-> +    "test_download_failure"
-> +    "test_mean_var"
-> +    "test_regress_out_int"
-> +    "test_score_with_reference"
-> +
-> +    # failure, unclear reason:
+Approved.
 
-So one of them was another data download issue and the other is some violated assumption about the filesystem. I didn't bother to solve it but updated the comment at least.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
