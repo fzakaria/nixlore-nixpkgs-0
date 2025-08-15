@@ -1,25 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
-Date: Fri, 15 Aug 2025 15:30:12 +0000
-Message-ID: <433774.r3124232244@nixpkgs.nixlore.dev>
-In-Reply-To: <433774@nixpkgs.nixlore.dev>
-References: <433774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.scanpy: init at 1.11.4
+Date: Fri, 15 Aug 2025 15:30:47 +0000
+Message-ID: <433795.rc2279273515@nixpkgs.nixlore.dev>
+In-Reply-To: <433795.rc2278209999@nixpkgs.nixlore.dev>
+References: <433795@nixpkgs.nixlore.dev> <433795.rc2278209999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#pullrequestreview-3124232244
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433795#discussion_r2279273515
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
+> @@ -0,0 +1,182 @@
+> [...]
+> +    "scanpy.plotting._tools.scatterplots.spatial"
+> +    "test_clip"
+> +    "test_download_failure"
+> +    "test_mean_var"
+> +    "test_regress_out_int"
+> +    "test_score_with_reference"
+> +
+> +    # failure, unclear reason:
 
-Please change the order of commits via interactive rebase.
-
-The first commit needs to be `maintainers: add ritascarlet` (also remove the `.` at the end of that subject line).
-
-The second commit needs to be `arashi: init at 25.08.3`.
-
-Format each commit properly with `treefmt` already, there should not be a third commit.
-
-The reason is that commits need to be atomic, valid changes. Right now the first commit refers to `ritascarlet`, which doesn't exist at that time.
+So one of them was another data download issue and the other is some violated assumption about the filesystem. I didn't bother to solve it but updated the comment at least.
