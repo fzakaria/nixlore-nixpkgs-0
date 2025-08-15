@@ -1,15 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.3.5 -> 0.4.1
-Date: Fri, 15 Aug 2025 20:03:04 +0000
-Message-ID: <431918.merged.1755288184@nixpkgs.nixlore.dev>
-In-Reply-To: <431918@nixpkgs.nixlore.dev>
-References: <431918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {scotch, mumps}: fix musl and static, remove perl by default
+Date: Fri, 15 Aug 2025 20:52:31 +0000
+Message-ID: <431612.rc2279869097@nixpkgs.nixlore.dev>
+In-Reply-To: <431612.rc2261289785@nixpkgs.nixlore.dev>
+References: <431612@nixpkgs.nixlore.dev> <431612.rc2261289785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431918
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431612#discussion_r2279869097
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ea9b272466684a32a06a6cbe2c27f954c0904d.
+> diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
+> @@ -17,9 +17,12 @@
+>    withParmetis ? false, # default to false due to unfree license
+>    withPtScotch ? mpiSupport,
+>  }:
+> +
+> +assert mpiSupport -> !stdenv.hostPlatform.isMusl;
+
+> actually we can probably delete this assert completely
+
+Then let's just remove it? Or add a comment explaining why so we know to remove it later when mpi is fixed.
