@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
-Date: Fri, 15 Aug 2025 14:24:22 +0000
-Message-ID: <429745.c3191627564@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 14:28:44 +0000
+Message-ID: <429745.c3191637613@nixpkgs.nixlore.dev>
 In-Reply-To: <429745@nixpkgs.nixlore.dev>
 References: <429745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#issuecomment-3191627564
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#issuecomment-3191637613
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think it should be necessary to do any of this `llvmPackages` or `llvmSharedFor` stuff at all. Why wouldn't `llvmPackages` just work, even in `pkgsLLVM`?
-
-Because when rust is a dependency, it comes from `buildPackages`. When that happens, `llvmPackages` comes from another stage. The problem which made the special `llvmPackages` is because things were linking to libstdc++ instead of libc++. This is because things were being accessed too deep.
-
-I did find an easier solution to the `cc` for one of the overridden dependencies which prompted the first change. However, the libunwind stuff broke since `lib.optional` was used which made libunwind not discoverable.
+If `buildPackages` uses libstdc++, then it's correct for the Rust compiler to link against it, right? Is this the problem where Rust can't distinguish between a build and host platform with the same target triple, or something else? It probably makes sense for `pkgsLLVM` to arrange for its `buildPackages` to use libc++, if it's intended to provide a "native" experience.
