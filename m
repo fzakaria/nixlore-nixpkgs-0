@@ -1,32 +1,29 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanidm_1_7: 1.7.1 -> 1.7.3
-Date: Fri, 15 Aug 2025 20:59:22 +0000
-Message-ID: <434044.c3192742337@nixpkgs.nixlore.dev>
-In-Reply-To: <434044@nixpkgs.nixlore.dev>
-References: <434044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bili-live-tool: init at 0.3.9
+Date: Fri, 15 Aug 2025 21:00:32 +0000
+Message-ID: <433889.rc2279880649@nixpkgs.nixlore.dev>
+In-Reply-To: <433889.patch.33fba9b6ba43@nixpkgs.nixlore.dev>
+References: <433889@nixpkgs.nixlore.dev> <433889.patch.33fba9b6ba43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434044#issuecomment-3192742337
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433889#discussion_r2279880649
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't push to your branch so I'll leave this here:
-```diff
-diff --git a/pkgs/by-name/ka/kanidm/provision-patches/1_7/recover-account.patch b/pkgs/by-name/ka/kanidm/provision-patches/1_7/recover-account.patch
-index 1892cdf63a19..d022d87d00aa 100644
---- a/pkgs/by-name/ka/kanidm/provision-patches/1_7/recover-account.patch
-+++ b/pkgs/by-name/ka/kanidm/provision-patches/1_7/recover-account.patch
-@@ -45,9 +45,9 @@ index 90ccb1927..85e31ddef 100644
-  pub enum AdminTaskRequest {
- -    RecoverAccount { name: String },
- +    RecoverAccount { name: String, password: Option<String> },
-+     DisableAccount { name: String },
-      ShowReplicationCertificate,
-      RenewReplicationCertificate,
--     RefreshReplicationConsumer,
- @@ -309,8 +309,8 @@ async fn handle_client(
-  
-          let resp = async {
+> diff --git a/pkgs/by-name/bi/bili-live-tool/package.nix b/pkgs/by-name/bi/bili-live-tool/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    [tool.setuptools]
+> +    packages = ["src"]
+> +    TOML
+> +  '';
+> +
+> +  pyproject = true;
+> +
+> +  nativeBuildInputs = with python3Packages; [ setuptools ];
+
+```suggestion
+  build-system = with python3Packages; [ setuptools ];
 ```
