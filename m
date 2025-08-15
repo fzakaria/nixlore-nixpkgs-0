@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] matrix-synapse-plugins.synapse-http-antispam: 0.4.0 -> 0.5.0
-Date: Fri, 15 Aug 2025 09:31:56 +0000
-Message-ID: <433948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse-plugins.synapse-http-antispam: 0.4.0 -> 0.5.0
+Date: Fri, 15 Aug 2025 09:31:57 +0000
+Message-ID: <433948.patch.38da02cfa03f@nixpkgs.nixlore.dev>
+In-Reply-To: <433948@nixpkgs.nixlore.dev>
+References: <433948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433948/commits/38da02cfa03fd4a20d2d5f4a90b750b10f7899c6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420565.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 65a7e5e637e5364ed6e2e76335bfec08b5c893a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/433948
-base-commit: 3c0c81cb05263777fbd30d5c357f6189201d4df0
+ .../plugins/synapse-http-antispam.nix                         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
+index 35cc6fcf54a3..358ec737a326 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "synapse-http-antispam";
+-  version = "0.4.0";
++  version = "0.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "maunium";
+     repo = "synapse-http-antispam";
+     tag = "v${version}";
+-    hash = "sha256-YvgHIZ5Kr9WsX30QN8W5OJ4sxLB7EsLqUmCye3x+JQA=";
++    hash = "sha256-hACoTd3qhmw4jfCphCYKm0lJzda4HVlRjyKjql6fte8=";
+   };
+ 
+   build-system = [ hatchling ];
