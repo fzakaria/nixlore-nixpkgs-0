@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectl: init at 4.3.20.1
-Date: Fri, 15 Aug 2025 00:30:12 +0000
-Message-ID: <433364.r3122492279@nixpkgs.nixlore.dev>
-In-Reply-To: <433364@nixpkgs.nixlore.dev>
-References: <433364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
+Date: Fri, 15 Aug 2025 00:52:46 +0000
+Message-ID: <433252.rc2278019625@nixpkgs.nixlore.dev>
+In-Reply-To: <433252.patch.205d89f72385@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev> <433252.patch.205d89f72385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433364#pullrequestreview-3122492279
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2278019625
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+> @@ -49,10 +54,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "-DUSE_RAPIDJSON=ON"
+> +  ]
+> +  ++ lib.optionals withVtk [
+> +    (lib.cmakeBool "USE_VTK" true)
+> +    (lib.cmakeFeature "3RDPARTY_VTK_INCLUDE_DIR" "${lib.getDev vtk'}/include/vtk")
+> +  ];
+> +
+> +  passthru = lib.optionalAttrs withVtk { vtk = vtk'; };
+
+Let's use vtk directly and remove passthru.vtk
