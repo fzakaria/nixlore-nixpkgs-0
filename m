@@ -1,17 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] protonmail-export: init at 1.0.5
-Date: Fri, 15 Aug 2025 08:59:55 +0000
-Message-ID: <433866.r3123303309@nixpkgs.nixlore.dev>
-In-Reply-To: <433866@nixpkgs.nixlore.dev>
-References: <433866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
+Date: Fri, 15 Aug 2025 09:00:26 +0000
+Message-ID: <433895.rc2278575034@nixpkgs.nixlore.dev>
+In-Reply-To: <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
+References: <433895@nixpkgs.nixlore.dev> <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433866#pullrequestreview-3123303309
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278575034
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    polkit.dev
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  LD_LIBRARY_PATH = lib.makeLibraryPath [
+> +    polkit.dev
+> +  ];
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I'm not sure if this is necessary, since the program should already link to `polkit`.
+
+Do you know if `E-IMZO-Manager` uses `polkit` via D-Bus?
