@@ -1,161 +1,125 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.135.2 -> 1.136.0
-Date: Fri, 15 Aug 2025 22:12:11 +0000
-Message-ID: <433164.c3192877692@nixpkgs.nixlore.dev>
-In-Reply-To: <433164@nixpkgs.nixlore.dev>
-References: <433164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow: 2.19.0 -> 2.19.1
+Date: Fri, 15 Aug 2025 22:22:57 +0000
+Message-ID: <433487.c3192900085@nixpkgs.nixlore.dev>
+In-Reply-To: <433487@nixpkgs.nixlore.dev>
+References: <433487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433164#issuecomment-3192877692
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433487#issuecomment-3192900085
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433164`
-Commit: [`df7d67cf28156b1efbdb035ac5e987ab8496b579`](https://github.com/NixOS/nixpkgs/commit/df7d67cf28156b1efbdb035ac5e987ab8496b579) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df7d67cf28156b1efbdb035ac5e987ab8496b579..pull/433164/head))
-Merge: [`41b8dc76ef8e8c56a38746d62e94f5e418e1cf98`](https://github.com/NixOS/nixpkgs/commit/41b8dc76ef8e8c56a38746d62e94f5e418e1cf98)
-
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/17000104802
+Command: `nixpkgs-review pr 433487`
+Commit: `ceb4a75110d552993f6c0d0cbe3b186731565b42`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 99 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 13 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 13 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-
-  :white_check_mark: 8 packages built:
-
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-matrix-synapse-plugins.matrix-synapse-ldap3
-<pre>  /nix/store/687kifjxwa82s2j015iv8zqr1xjhz92c-matrix-synapse-1.136.0/lib/python3.13/site-packages/synapse/http/connectproxyclient.py:265: DeprecationWarning: twisted.web.http.HTTPClient was deprecated in Twisted 24.7.0: Use twisted.web.client.Agent instead.
-    class HTTPConnectSetupClient(http.HTTPClient):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_correct_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_email_login - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_incorrect_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_single_email - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryDefaultDomainTestCase::test_correct_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryDefaultDomainTestCase::test_email_login - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryDefaultDomainTestCase::test_incorrect_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_correct_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_incorrect_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_no_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_unknown_user - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSearchTestCase::test_correct_pwd_search_mode - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSearchTestCase::test_incorrect_pwd_search_mode - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSearchTestCase::test_unknown_user_search_mode - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-======================== 14 failed, 8 warnings in 4.27s ========================</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-
-  :white_check_mark: 8 packages built:
-
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-matrix-synapse-plugins.matrix-synapse-ldap3
-<pre>  /nix/store/1ky5msqwvjz46qv72zqipsibz3rd85q8-matrix-synapse-1.136.0/lib/python3.13/site-packages/synapse/http/connectproxyclient.py:265: DeprecationWarning: twisted.web.http.HTTPClient was deprecated in Twisted 24.7.0: Use twisted.web.client.Agent instead.
-    class HTTPConnectSetupClient(http.HTTPClient):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_correct_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_email_login - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_incorrect_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryTestCase::test_single_email - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryDefaultDomainTestCase::test_correct_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryDefaultDomainTestCase::test_email_login - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_ad.py::LdapActiveDirectoryDefaultDomainTestCase::test_incorrect_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_correct_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_incorrect_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_no_pwd - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSimpleTestCase::test_unknown_user - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSearchTestCase::test_correct_pwd_search_mode - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSearchTestCase::test_incorrect_pwd_search_mode - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-FAILED tests/test_simple.py::LdapSearchTestCase::test_unknown_user_search_mode - twisted.internet.error.CannotListenError: Couldn&#x27;t listen on any:0: [Errno ...
-======================== 14 failed, 8 warnings in 2.45s ========================</pre>
+- frigate
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow (python312Packages.tensorflow-bin, python312Packages.tensorflowWithoutCuda)
+- python312Packages.tensorflow.dist (python312Packages.tensorflow-bin.dist, python312Packages.tensorflowWithoutCuda.dist)
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tensorflowWithCuda
+- python312Packages.tensorflowWithCuda.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.viser
+- python312Packages.viser.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
