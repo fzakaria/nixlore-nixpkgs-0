@@ -1,19 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pypy: make CFFI builds find libsqlite3
-Date: Fri, 15 Aug 2025 14:23:00 +0000
-Message-ID: <431707.c3191624510@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 14:40:32 +0000
+Message-ID: <431707.c3191663630@nixpkgs.nixlore.dev>
 In-Reply-To: <431707@nixpkgs.nixlore.dev>
 References: <431707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431707#issuecomment-3191624510
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431707#issuecomment-3191663630
+X-GitHub-Login: MaxWipfli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * abandoning PyPy 2.7 fully and buildling PyPy 3.X using CPython 2.7 (but this [apparently can take 2-3 times longer](https://doc.pypy.org/en/latest/build.html)), or
+> PyPy considers their 2.7 implementation a going concern, right? I assume they means they're taking maintenance responsibility for the standard library too? Has this been reported upstream for them to backport the fix?
 
-This isn't an option - we only have our CPython 2.7 package around for resholve at this point and it is due for removal as soon as that is sorted one way or another.
+Yes, they say: ["PyPy will always support 2.7 since RPython is written for it."](https://doc.pypy.org/en/latest/faq.html#which-python-versions-does-pypy-implement) No, I have not reported this upstream. I will look into that.
 
-PyPy considers their 2.7 implementation a going concern, right? I assume they means they're taking maintenance responsibility for the standard library too? Has this been reported upstream for them to backport the fix?
+Probably, I should also look into the other CPython 2.7 patches we have and check which of those apply to the standard library (and are thus potentially relevant for PyPy).
