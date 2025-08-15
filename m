@@ -1,28 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake: split into multiple files
-Date: Fri, 15 Aug 2025 10:59:44 +0000
-Message-ID: <433695.rc2278796589@nixpkgs.nixlore.dev>
-In-Reply-To: <433695.patch.af366f391d85@nixpkgs.nixlore.dev>
-References: <433695@nixpkgs.nixlore.dev> <433695.patch.af366f391d85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/tests/test-with-nix: run misc.nix and fetchers.nix tests in the derivation
+Date: Fri, 15 Aug 2025 11:05:11 +0000
+Message-ID: <433729.rc2278802497@nixpkgs.nixlore.dev>
+In-Reply-To: <433729.patch.609c8799fa2f@nixpkgs.nixlore.dev>
+References: <433729@nixpkgs.nixlore.dev> <433729.patch.609c8799fa2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433695#discussion_r2278796589
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729#discussion_r2278802497
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -1,256 +1,44 @@
-> [...]
-> -                  ];
-> -                }).config.system.build.toplevel;
-> -            }
-> -      );
-> -
-> +      inherit (imports.lib.outputs) lib;
-> +      inherit (imports.pkgs.outputs) legacyPackages;
-> +      checks = lib.zipAttrsWith (name: lib.foldl lib.mergeAttrs { }) [
+> diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
+> @@ -18,8 +18,6 @@
+>  pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
+>    {
+>      buildInputs = [
+> -      (import ./check-eval.nix)
 
-thought: A function that merges attrs and requires no conflicts would be an improvement over this or what we had with `//`. `unsafeGetAttrPos` can help provide a good error message.
-Out of scope though.
+I'm not sure about this change. I understood `test-with-nix.nix` as the *entrypoint* for Nix / Lix CI. Are these other CIs making sure to run the complete nixpkgs lib tests with their nix version under test as well?
+
+As it stands right now, just using this entrypoint won't cover all of the lib tests anymore, correct?
