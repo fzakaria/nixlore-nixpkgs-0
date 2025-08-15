@@ -1,30 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 07:00:37 +0000
-Message-ID: <433895.rc2278423718@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.22.1 -> 0.3.23.3
+Date: Fri, 15 Aug 2025 07:07:32 +0000
+Message-ID: <433900.merged.1755241652@nixpkgs.nixlore.dev>
+In-Reply-To: <433900@nixpkgs.nixlore.dev>
+References: <433900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278423718
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433900
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  wrapGAppsHook4,
-> +  gdk-pixbuf,
-> +  glib,
-> +  adwaita-icon-theme,
-> +  gtk4,
-> +  libadwaita,
-> +  openssl,
-> +}:
-
-```suggestion
-  nix-update-script,
-}:
-```
+Merged into release-25.05 as 4a931a7a7ca81747d66a6695db57f06748ba6e67.
