@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows.sdk: 17.14.10+36327.8 -> 17.14.13+36414.22
-Date: Fri, 15 Aug 2025 16:49:56 +0000
-Message-ID: <434017.c3192146819@nixpkgs.nixlore.dev>
-In-Reply-To: <434017@nixpkgs.nixlore.dev>
-References: <434017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.7 -> 0.10.8
+Date: Fri, 15 Aug 2025 16:54:04 +0000
+Message-ID: <433559.c3192159164@nixpkgs.nixlore.dev>
+In-Reply-To: <433559@nixpkgs.nixlore.dev>
+References: <433559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434017#issuecomment-3192146819
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433559#issuecomment-3192159164
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running `pkgsCross.aarch64-multiplatform.windows.sdk.tests`, but it doesn't seem to provide the aarch64 llvm to the passthru tests
+> Would be good if this could be merged somewhat swiftly since it fixes a CVE.
+
+I don't quite understand... why don't *you* merge it when you already confirmed that it's OK?
