@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] emacs: 30.1 -> 30.2
-Date: Fri, 15 Aug 2025 01:21:18 +0000
-Message-ID: <433863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: 30.1 -> 30.2
+Date: Fri, 15 Aug 2025 01:21:19 +0000
+Message-ID: <433863.patch.e28af20f2d5e@nixpkgs.nixlore.dev>
+In-Reply-To: <433863@nixpkgs.nixlore.dev>
+References: <433863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433863/commits/e28af20f2d5ed464d321b2f47a3f71032b5ff4f8
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,47 +19,35 @@ One patch is removed because it is backported[1] to 30.2.
 [1]: 6cac92928a99a2cf33aeeeddf295cf981750391c
 
 (cherry picked from commit 256102ec3d621b2e08627038fea6c23d6ccf3622)
-
-manual backport of #433757
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/emacs/sources.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433863
-base-commit: 3634657dc244b3e4868a9b37b7243ea33aa786ec
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 7a326ec644d0..c706d8ecc276 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -105,20 +105,15 @@ in
+ {
+   emacs30 = import ./make-emacs.nix (mkArgs {
+     pname = "emacs";
+-    version = "30.1";
++    version = "30.2";
+     variant = "mainline";
+-    rev = "30.1";
+-    hash = "sha256-wBuWLuFzwB77FqAYAUuNe3CuJFutjqp0XGt5srt7jAo=";
++    rev = "30.2";
++    hash = "sha256-3Lfb3HqdlXqSnwJfxe7npa4GGR9djldy8bKRpkQCdSA=";
+     patches = fetchpatch: [
+       (builtins.path {
+         name = "inhibit-lexical-cookie-warning-67916.patch";
+         path = ./inhibit-lexical-cookie-warning-67916-30.patch;
+       })
+-      (fetchpatch {
+-        # bug#63288 and bug#76523
+-        url = "https://git.savannah.gnu.org/cgit/emacs.git/patch/?id=53a5dada413662389a17c551a00d215e51f5049f";
+-        hash = "sha256-AEvsQfpdR18z6VroJkWoC3sBoApIYQQgeF/P2DprPQ8=";
+-      })
+     ];
+   });
+ 
