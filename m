@@ -1,31 +1,40 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zenmap: add setuptools-gettext to build-system
-Date: Fri, 15 Aug 2025 13:09:53 +0000
-Message-ID: <433979.patch.09e89b60bbdc@nixpkgs.nixlore.dev>
-In-Reply-To: <433979@nixpkgs.nixlore.dev>
-References: <433979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.81.131 -> 1.81.135
+Date: Fri, 15 Aug 2025 13:14:37 +0000
+Message-ID: <433892.r3123827836@nixpkgs.nixlore.dev>
+In-Reply-To: <433892@nixpkgs.nixlore.dev>
+References: <433892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433979/commits/09e89b60bbdc3d3d40f1f7649b63391fc5d6f3b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433892#pullrequestreview-3123827836
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92a5b4d3112410100a9a01b5bf533316369c949a)
----
- pkgs/by-name/ze/zenmap/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ze/zenmap/package.nix b/pkgs/by-name/ze/zenmap/package.nix
-index 71253709da5e..702ec89a866f 100644
---- a/pkgs/by-name/ze/zenmap/package.nix
-+++ b/pkgs/by-name/ze/zenmap/package.nix
-@@ -21,6 +21,7 @@ python3Packages.buildPythonApplication rec {
- 
-   build-system = with python3Packages; [
-     setuptools
-+    setuptools-gettext
-   ];
- 
-   buildInputs = [
+LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433892`
+Commit: `f707925c98ed0fc058c98064b5545cee1226d471`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
