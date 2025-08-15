@@ -1,73 +1,100 @@
-From: "Ratakor" <ratakor@disroot.org>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pmount: Update patches from debian
-Date: Fri, 15 Aug 2025 00:10:38 +0000
-Message-ID: <433847.patch.64df704a2504@nixpkgs.nixlore.dev>
-In-Reply-To: <433847@nixpkgs.nixlore.dev>
-References: <433847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] radicle-node: 1.2.0 -> 1.3.0
+Date: Fri, 15 Aug 2025 00:10:54 +0000
+Message-ID: <433840.c3190252598@nixpkgs.nixlore.dev>
+In-Reply-To: <433840@nixpkgs.nixlore.dev>
+References: <433840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433847/commits/64df704a2504e738f7fcdb205257bbff949def3c
-X-GitHub-Login: Ratakor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433840#issuecomment-3190252598
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pm/pmount/package.nix | 34 ++++++++++++++++++++++--------
- 1 file changed, 25 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pm/pmount/package.nix b/pkgs/by-name/pm/pmount/package.nix
-index b1b56d4a6a7f..30f3ec0a8c70 100644
---- a/pkgs/by-name/pm/pmount/package.nix
-+++ b/pkgs/by-name/pm/pmount/package.nix
-@@ -31,25 +31,41 @@ stdenv.mkDerivation rec {
-         { name, hash }:
-         fetchpatch {
-           inherit name hash;
--          url = "https://salsa.debian.org/debian/pmount/-/raw/ba05283d4a53aba5349d4397a98d9f45206fb29f/debian/patches/${name}";
-+          url = "https://salsa.debian.org/debian/pmount/-/raw/430e4634aa7a2e6a5a91852c5b0fd3698b186000/debian/patches/${name}";
-         };
-     in
-     map fetchDebPatch [
-       {
--        name = "10_fix-spelling-binary-errors.patch";
--        hash = "sha256-G4GsUe1ZdYB7Qv333X1hUjOELITR8A2pqyfEnMDTwHI=";
-+        name = "02-fix-spelling-binary-errors.patch";
-+        hash = "sha256-ukGHDqsG3Eo/0bhv2GPwX0N6uZOI+3BowMY+l1wtd9o=";
-       }
-       {
--        name = "20_fix-spelling-manpage-error.patch";
--        hash = "sha256-9phF8s7MFSjkhPP24cipeBUps5W1L7YmAE0B1QPx5jk=";
-+        name = "03-fix-spelling-manpage-error.patch";
-+        hash = "sha256-rsa3t165+yWBOnRV3SnOMmYSuNuydZtnOdydUzcjDaQ=";
-       }
-       {
--        name = "fix-implicit-function-declaration.patch";
--        hash = "sha256-kdwdS9G1X5RtQFKzF6oMIUubGNP7n1ZQNHu8sN1oV4Q=";
-+        name = "04-fix-implicit-function-declaration.patch";
-+        hash = "sha256-Le8gVIW72oZGymN7gM5uOGNEhrzOTirnilNedUkSpco=";
-       }
-       {
--        name = "30_exfat-support.patch";
--        hash = "sha256-kg9gLhOtdrEDlZfUnT910xI5rNR1zgKKRx2kvFQjbi8=";
-+        name = "05-exfat-support.patch";
-+        hash = "sha256-Yl9QuA8tMIej4nQIbYibcUVFJdgnVaN+34/xoJp5NbU=";
-+      }
-+      {
-+        name = "06-C99-implicit-function-declaration-fixes.patch";
-+        hash = "sha256-xFFfl9BkBqbUSAKaJwvKNgHyWbxUO5wKyEpwz3anwdM=";
-+      }
-+      {
-+        name = "07-Add-probing-for-Btrfs.patch";
-+        hash = "sha256-9SKyLAVmZTGgsAi9aCxkw1OzWVcegoZy2DaupiS9kPA=";
-+      }
-+      {
-+        name = "08-Support-btlkOpen-alongside-of-luksOpen.patch";
-+        hash = "sha256-2PJky3lRUKkOB2Js86XN8gqmYMxpsUbLJ39XnrirCDw=";
-+      }
-+      {
-+        name = "09-Probe-for-f2fs.patch";
-+        hash = "sha256-VMnrSEaIPwEfbUi+Q88vQdSBQgq4+jJ19Bjc/ueemnw=";
-       }
-     ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 433840 -a nixosTests.radicle`
+Commit: [`d62d8d54fa3e6a0a26ff0642f91c0cad2d222330`](https://github.com/NixOS/nixpkgs/commit/d62d8d54fa3e6a0a26ff0642f91c0cad2d222330) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d62d8d54fa3e6a0a26ff0642f91c0cad2d222330..pull/433840/head))
+Merge: [`2eac60d7b05057b87295a12b16b25c4aaf2f1e73`](https://github.com/NixOS/nixpkgs/commit/2eac60d7b05057b87295a12b16b25c4aaf2f1e73)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16979359556
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-433840-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/mrip3kcsqmqh1qjjq526pzkk1vfsjzdp-vm-test-run-radicle \
+  /nix/store/ygr5ji1k6li18l9im018fnrg42ccrj9z-radicle-node-1.3.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-433840-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/7hi0s7mzbmxsihrs7bd4njrb33jg9bp0-radicle-node-1.3.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-433840-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/9bv7knalldyil5bcsihdzwfc6kjii7gs-radicle-node-1.3.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.radicle
+
+  :white_check_mark: 1 package built:
+
+- radicle-node
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radicle-node
+
+  :grey_question: 1 package not supported by the current system:
+
+- nixosTests.radicle
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- radicle-node
+
+  :grey_question: 1 package not supported by the current system:
+
+- nixosTests.radicle
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- radicle-node
+
+  :grey_question: 1 package not supported by the current system:
+
+- nixosTests.radicle
