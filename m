@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.nextdns: 4.0.0 -> 4.1.0
-Date: Fri, 15 Aug 2025 19:21:15 +0000
-Message-ID: <434045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.tilt-ble: 0.2.4 -> 0.3.1
+Date: Fri, 15 Aug 2025 19:21:22 +0000
+Message-ID: <434046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434046
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/nextdns/compare/refs/tags/4.0.0...refs/tags/4.1.0
+Diff: https://github.com/Bluetooth-Devices/tilt-ble/compare/refs/tags/v0.2.4...refs/tags/v0.3.1
 
-Changelog: https://github.com/bieniu/nextdns/releases/tag/4.1.0
+Changelog: https://github.com/Bluetooth-Devices/tilt-ble/releases/tag/v0.3.1
 
 ## Things done
 
@@ -53,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/434045
-base-commit: 406d65ce02a976b90570971c5cd0bb69a75c9c9a
+GitHub: https://github.com/NixOS/nixpkgs/pull/434046
+base-commit: 7dea03304eecb37a65e12233c4abe9ea2fcfaee6
