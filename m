@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oslo-db: 17.3.0 -> 17.4.0
-Date: Fri, 15 Aug 2025 23:37:51 +0000
-Message-ID: <434104.patch.1abce1cdd781@nixpkgs.nixlore.dev>
-In-Reply-To: <434104@nixpkgs.nixlore.dev>
-References: <434104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Fri, 15 Aug 2025 23:41:13 +0000
+Message-ID: <434081.rc2280030954@nixpkgs.nixlore.dev>
+In-Reply-To: <434081.patch.342d1b05d683@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev> <434081.patch.342d1b05d683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434104/commits/1abce1cdd781fc9b551991ced3e4c745e2e20f7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#discussion_r2280030954
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "radicle-tui";
+> +  version = "0.6.0";
+> +
+> +  src = fetchgit {
+> +    url = "https://seed.radicle.xyz/z39mP9rQAaGmERfUMPULfPUi473tY.git";
+> +    rev = "refs/namespaces/z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM/refs/tags/${finalAttrs.version}";
+> +    hash = "sha256-11114ECqOJ9wnYxCbEFHXo3PlhbPdeOnF+Pf1MzX25c=";
 
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index 016245962815..b41153433575 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -22,13 +22,13 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-db";
--  version = "17.3.0";
-+  version = "17.4.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "oslo_db";
-     inherit version;
--    hash = "sha256-IzDiHVDqwVi8xVzmzR2XwZfVrFj5/TkmMRAJ2SKh1v0=";
-+    hash = "sha256-FLYvWMQWMwy7GIpTKbFNlQF2Ye+K6h1yoP+STuz5EKk=";
-   };
- 
-   build-system = [
+```suggestion
+    rev = "refs/namespaces/z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V/refs/tags/${finalAttrs.version}";
+    hash = "sha256-rz9l9GtycqZoROUI6Hn0Fv5Br0YCIrcHlEWLMP4hasQ=";
+```
+
+Simply used `git ls-remote | grep refs/tags/` to get a list of all tags. This probably needs to be kept up-to-date though in case a future version is published by a different delegate.
