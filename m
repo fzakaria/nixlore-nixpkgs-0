@@ -1,19 +1,60 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] emacs: 30.1 -> 30.2
-Date: Fri, 15 Aug 2025 06:38:09 +0000
-Message-ID: <433863.c3190769685@nixpkgs.nixlore.dev>
-In-Reply-To: <433863@nixpkgs.nixlore.dev>
-References: <433863@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vscodium_1.103.05312_=E2=86=92_1.103.15418?=
+Date: Fri, 15 Aug 2025 06:39:04 +0000
+Message-ID: <433910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433863#issuecomment-3190769685
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433910
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I wonder if we should forward-port the remaining patch to `nixos-unstable` 🤔.
-> 
-> Which patch do you mean? And what do you mean by forward-port?
+### Nixpkgs version
 
-Sorry, my mistake. I thought that `inhibit-lexical-cookie-warning-67916.patch` was only present in `stable`, but I can see now that (unsurprisingly) is also present in `nixos-unstable`.
+- Unstable (25.11)
+
+### Package name
+
+vscodium
+
+### Upstream version
+
+1.103.15418
+
+### Nixpkgs version
+
+1.103.05312
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Synthetica9 @bobby285271 @ludovicopiero
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/433910
