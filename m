@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nmap: 7.97 -> 7.98
+Subject: [PATCH 1/2] nmap: 7.97 -> 7.98
 Date: Fri, 15 Aug 2025 13:09:52 +0000
-Message-ID: <433857.c3191466016@nixpkgs.nixlore.dev>
-In-Reply-To: <433857@nixpkgs.nixlore.dev>
-References: <433857@nixpkgs.nixlore.dev>
+Message-ID: <433979.patch.8de22e83436f@nixpkgs.nixlore.dev>
+In-Reply-To: <433979@nixpkgs.nixlore.dev>
+References: <433979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433857#issuecomment-3191466016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433979/commits/8de22e83436ffb1b733296e4300637611ef30f8b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #433979
+(cherry picked from commit 93f300afb7a39cf809f0d6266280613d0548afed)
+---
+ pkgs/by-name/nm/nmap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nm/nmap/package.nix b/pkgs/by-name/nm/nmap/package.nix
+index 7593868d50d0..d16274c7342b 100644
+--- a/pkgs/by-name/nm/nmap/package.nix
++++ b/pkgs/by-name/nm/nmap/package.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nmap";
+-  version = "7.97";
++  version = "7.98";
+ 
+   src = fetchurl {
+     url = "https://nmap.org/dist/nmap-${version}.tar.bz2";
+-    hash = "sha256-r5jyeSXGcMJX3Zap3fJyTgbLebL9Hg0IySBjFr4WRcA=";
++    hash = "sha256-zoRzE+qunlyfIXCOQtKre1bH4OuIA3KaMJL1iIbYl+Y=";
+   };
+ 
+   prePatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
