@@ -1,18 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Heroic: fix helper programs
-Date: Fri, 15 Aug 2025 20:02:44 +0000
-Message-ID: <432183.c3192587090@nixpkgs.nixlore.dev>
-In-Reply-To: <432183@nixpkgs.nixlore.dev>
-References: <432183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uv: 0.8.6 -> 0.8.11
+Date: Fri, 15 Aug 2025 20:31:49 +0000
+Message-ID: <432133.c3192666195@nixpkgs.nixlore.dev>
+In-Reply-To: <432133@nixpkgs.nixlore.dev>
+References: <432133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#issuecomment-3192587090
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432133#issuecomment-3192666195
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`heroic-epic-intergration`, IMO should be just defined next to `package.nix` and then `callPackage`-ed directly from `heroic`'s `package.nix`.
+> that would force always using our nixpkgs version I think; `--with` is intended for explicitly using other versions of the module.
 
-For `gogdl` maybe something similar could be done to what I did with `comet-gog` in my PR.
-Though it'll be a bit weird that the pinned version is the same as the latest version.
+Ok got it.
