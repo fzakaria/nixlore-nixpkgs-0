@@ -1,31 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: fix version
-Date: Fri, 15 Aug 2025 22:44:09 +0000
-Message-ID: <434094.patch.3fa3c6b09d92@nixpkgs.nixlore.dev>
-In-Reply-To: <434094@nixpkgs.nixlore.dev>
-References: <434094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: 2025.8.1 -> 2025.8.2
+Date: Fri, 15 Aug 2025 22:47:25 +0000
+Message-ID: <434078.r3125312416@nixpkgs.nixlore.dev>
+In-Reply-To: <434078@nixpkgs.nixlore.dev>
+References: <434078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434094/commits/3fa3c6b09d92d652d450daa0d81217719da25df7
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434078#pullrequestreview-3125312416
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index 28c8762b45ac..f4437154988d 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "2.23.7";
-+  version = "2.33.9";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
