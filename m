@@ -1,27 +1,15 @@
-From: "Joelgranados" <Joelgranados@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
-Date: Fri, 15 Aug 2025 08:39:01 +0000
-Message-ID: <433639.rc2278543286@nixpkgs.nixlore.dev>
-In-Reply-To: <433639.rc2276494564@nixpkgs.nixlore.dev>
-References: <433639@nixpkgs.nixlore.dev> <433639.rc2276494564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfmigrate: 0.4.2 -> 0.4.3
+Date: Fri, 15 Aug 2025 08:39:15 +0000
+Message-ID: <433885.c3190958789@nixpkgs.nixlore.dev>
+In-Reply-To: <433885@nixpkgs.nixlore.dev>
+References: <433885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#discussion_r2278543286
-X-GitHub-Login: Joelgranados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433885#issuecomment-3190958789
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libvfn/package.nix b/pkgs/by-name/li/libvfn/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  postPatch = ''
-> +    patchShebangs scripts/trace.pl scripts/ctags.sh scripts/sparse.py
-> +  '';
-> +
-> +  mesonFlags = [
-> +    "-Ddocs=disabled"
-> +    "-Dlibnvme=disabled"
-> +    "-Dprofiling=false"
-
-solved this in my latest push
+@NixOS/nixpkgs-merge-bot merge
