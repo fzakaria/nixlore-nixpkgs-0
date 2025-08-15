@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.05] libpq: 17.5 -> 17.6
-Date: Fri, 15 Aug 2025 10:27:48 +0000
-Message-ID: <433956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpq: 17.5 -> 17.6
+Date: Fri, 15 Aug 2025 10:27:49 +0000
+Message-ID: <433956.patch.717624dad37f@nixpkgs.nixlore.dev>
+In-Reply-To: <433956@nixpkgs.nixlore.dev>
+References: <433956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433956/commits/717624dad37f550bb8d5a0afa2984b37529ad193
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.05`, triggered by a label in #433766.
+Release Notes:
+https://www.postgresql.org/docs/release/17.6/
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4c70fc087ac99bc302648333b3b125aa575bdaff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/433956
-base-commit: 7dffec5dec41473bd63b3619ea89b2e22a36f0c0
+ pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index d3f3da989186..ab9c930adce2 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -31,14 +31,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpq";
+-  version = "17.5";
++  version = "17.6";
+ 
+   src = fetchFromGitHub {
+     owner = "postgres";
+     repo = "postgres";
+     # rev, not tag, on purpose: see generic.nix.
+-    rev = "refs/tags/REL_17_5";
+-    hash = "sha256-jWV7hglu7IPMZbqHrZVZHLbZYjVuDeut7nH50aSQIBc=";
++    rev = "refs/tags/REL_17_6";
++    hash = "sha256-/7C+bjmiJ0/CvoAc8vzTC50vP7OsrM6o0w+lmmHvKvU=";
+   };
+ 
+   __structuredAttrs = true;
