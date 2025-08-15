@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250812 -> 1.0.2.20250814
-Date: Fri, 15 Aug 2025 07:19:52 +0000
-Message-ID: <433798.merged.1755242392@nixpkgs.nixlore.dev>
-In-Reply-To: <433798@nixpkgs.nixlore.dev>
-References: <433798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1443 -> 3.0.1444
+Date: Fri, 15 Aug 2025 07:20:05 +0000
+Message-ID: <433797.merged.1755242405@nixpkgs.nixlore.dev>
+In-Reply-To: <433797@nixpkgs.nixlore.dev>
+References: <433797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433797
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ad38f2b779a14543092ded0484dcbc664268718.
+Merged into master as ecf630d774a09e66b5872cbbedf3064f0371f551.
