@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.114 -> 3.115
-Date: Fri, 15 Aug 2025 19:49:40 +0000
-Message-ID: <434050.c3192562390@nixpkgs.nixlore.dev>
-In-Reply-To: <434050@nixpkgs.nixlore.dev>
-References: <434050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-docviewer-app: 3.1.1 -> 3.1.2
+Date: Fri, 15 Aug 2025 19:50:45 +0000
+Message-ID: <433598.r3124961265@nixpkgs.nixlore.dev>
+In-Reply-To: <433598@nixpkgs.nixlore.dev>
+References: <433598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434050#issuecomment-3192562390
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433598#pullrequestreview-3124961265
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-C.f. https://github.com/ocaml/opam-repository/pull/28346. Sha256 matches.
+Approved.
+
+Diff: https://gitlab.com/ubports/development/apps/lomiri-docviewer-app/-/compare/v3.1.1...v3.1.2
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
