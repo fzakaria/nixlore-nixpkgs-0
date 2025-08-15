@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ckb: init at 0.202.0
-Date: Fri, 15 Aug 2025 22:06:38 +0000
-Message-ID: <430842.rc2279959565@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 22:12:00 +0000
+Message-ID: <430842.rc2279963803@nixpkgs.nixlore.dev>
 In-Reply-To: <430842.patch.ecbf80d159ec@nixpkgs.nixlore.dev>
 References: <430842@nixpkgs.nixlore.dev> <430842.patch.ecbf80d159ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430842#discussion_r2279959565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430842#discussion_r2279963803
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,28 +15,28 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ck/ckb/package.nix b/pkgs/by-name/ck/ckb/package.nix
 > @@ -0,0 +1,56 @@
 > [...]
-> +    repo = "ckb";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-LE+w5RHkDk+1Zu2RZgPyHbHJ92C1oAxGEcVc3Qo2lQc=";
-> +  };
+> +  env.OPENSSL_NO_VENDOR = true;
+> +  __darwinAllowLocalNetworking = true;
 > +
-> +  cargoHash = "sha256-R7XV//e6n6afbad7HgwlcNwQRdO0xFZ0UGy1SU294Fs=";
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 > +
-> +  buildFeatures = lib.optionals (stdenv.hostPlatform.isDarwin) [ "portable" ];
+> +  meta = {
+> +    description = "The Nervos CKB is a public permissionless blockchain, and the layer 1 of Nervos network.";
 
-No need to have parens around a single value:
+This is minor, but blocking:
 
 ```suggestion
-  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "portable" ];
+    description = "Public permissionless blockchain, and the layer 1 of Nervos network";
 ```
 
-Personally, I'd format this with a multiline list, in anticipation of additional build features being specified in the future:
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
 
+> - Not start with the definite or an indefinite article.
+> - Not start with the package name.
+>   - More generally, it should not refer to the package name.
+> - Not end with a period (or any punctuation for that matter).
 
-```suggestion
-  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [
-    "portable"
-  ];
-```
+In this case "the" is a definite article.
 
-But these are both nits (and/or preferences), and aren't critical.
+(Note, if needed you can include more detail and/or examples in `meta.longDescription`)
