@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muffet: 2.10.9 -> 2.11.0
-Date: Fri, 15 Aug 2025 02:24:04 +0000
-Message-ID: <433874.patch.59a40b33627f@nixpkgs.nixlore.dev>
-In-Reply-To: <433874@nixpkgs.nixlore.dev>
-References: <433874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter335: 3.35.0-0.3.pre -> 3.35.1
+Date: Fri, 15 Aug 2025 02:30:43 +0000
+Message-ID: <433803.c3190435135@nixpkgs.nixlore.dev>
+In-Reply-To: <433803@nixpkgs.nixlore.dev>
+References: <433803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433874/commits/59a40b33627fe352b8ad4a182caf3c2a976075be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433803#issuecomment-3190435135
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/muffet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/muffet/package.nix b/pkgs/by-name/mu/muffet/package.nix
-index b746678f57bc..3d2a2952e70c 100644
---- a/pkgs/by-name/mu/muffet/package.nix
-+++ b/pkgs/by-name/mu/muffet/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "muffet";
--  version = "2.10.9";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "raviqqe";
-     repo = "muffet";
-     rev = "v${version}";
--    hash = "sha256-I4xLa4R9vxP+bHa1wP4ci5r4ZIlH2KUif+udSVLUsNk=";
-+    hash = "sha256-GfRR+9PdfY63Pzv2XZenKs8XXAKRr9qMzcHOVhl+hv4=";
-   };
- 
--  vendorHash = "sha256-scma8hrm8e/KU2x+TIGOvaUk6nYxKIZ1eaGqs/W2I0I=";
-+  vendorHash = "sha256-oidOSV8y0VwTabipe7XwurUAra9F65nkTXslwXJ94Jw=";
- 
-   meta = {
-     description = "Website link checker which scrapes and inspects all pages in a website recursively";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433803`
+Commit: `96047df611bf10c7726a8bc050d4f68ac63eafb5`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- hover
