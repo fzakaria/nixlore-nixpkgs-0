@@ -1,146 +1,59 @@
-From: "frantathefranta" <fb@franta.us>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/conman: init module
-Date: Fri, 15 Aug 2025 22:23:59 +0000
-Message-ID: <434092.patch.361f6a6354a2@nixpkgs.nixlore.dev>
-In-Reply-To: <434092@nixpkgs.nixlore.dev>
-References: <434092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klipper-flash: fix build
+Date: Fri, 15 Aug 2025 22:25:49 +0000
+Message-ID: <434093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434092/commits/361f6a6354a2da7a331c321cd9beed1a8b02233b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434093
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a service for the conman package
+Otherwise the build fails with:
 
-Changes to conman service as per review
+> SC2068 (error): Double quote array expansions to avoid re-splitting elements.
 
-(cherry picked from commit 8b9723146053ce5b4b067567f679e08098cb1512)
+Did not try flashing, but at the least the script/firmware builds for an AVR Ender3Pro board.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux (via binfmt)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../manual/release-notes/rl-2511.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/misc/conman.nix        | 89 +++++++++++++++++++
- 3 files changed, 92 insertions(+)
- create mode 100644 nixos/modules/services/misc/conman.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 9f300ffdade3..ad47d63f8b14 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -18,6 +18,8 @@
- 
- - [qBittorrent](https://www.qbittorrent.org/), is a bittorrent client programmed in C++ / Qt that uses libtorrent by Arvid Norberg. Available as [services.qbittorrent](#opt-services.qbittorrent.enable).
- 
-+- [conman](https://github.com/dun/conman), a serial console management program. Available as [services.conman](#opt-services.conman.enable).
-+
- ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c8b9d1ed2dc7..a7f2c53a1b2c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -797,6 +797,7 @@
-   ./services/misc/clipcat.nix
-   ./services/misc/clipmenu.nix
-   ./services/misc/confd.nix
-+  ./services/misc/conman.nix
-   ./services/misc/cpuminer-cryptonight.nix
-   ./services/misc/db-rest.nix
-   ./services/misc/devmon.nix
-diff --git a/nixos/modules/services/misc/conman.nix b/nixos/modules/services/misc/conman.nix
-new file mode 100644
-index 000000000000..8d00b0353d6d
---- /dev/null
-+++ b/nixos/modules/services/misc/conman.nix
-@@ -0,0 +1,89 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+{
-+  options = {
-+    services.conman = {
-+      enable = lib.mkEnableOption ''
-+        Enable the conman Console manager.
-+
-+        Either `configFile` or `config` must be specified.
-+      '';
-+      package = lib.mkPackageOption pkgs "conman" { };
-+
-+      configFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        example = "/run/secrets/conman.conf";
-+        description = ''
-+          The absolute path to the configuration file.
-+
-+          Either `configFile` or `config` must be specified.
-+
-+          See <https://github.com/dun/conman/wiki/Man-5-conman.conf#files>.
-+        '';
-+      };
-+      config = lib.mkOption {
-+        type = lib.types.nullOr lib.types.lines;
-+        default = null;
-+        example = ''
-+          server coredump=off
-+          server keepalive=on
-+          server loopback=off
-+          server timestamp=1h
-+
-+          # global config
-+          global log="/var/log/conman/%N.log"
-+          global seropts="9600,8n1"
-+          global ipmiopts="U:<user>,P:<password>"
-+        '';
-+        description = ''
-+          The configuration object.
-+
-+          Either `configFile` or `config` must be specified.
-+
-+          See <https://github.com/dun/conman/wiki/Man-5-conman.conf#files>.
-+        '';
-+      };
-+    };
-+  };
-+  meta.maintainers = with lib.maintainers; [
-+    frantathefranta
-+  ];
-+
-+  config =
-+    let
-+      cfg = config.services.conman;
-+      configFile =
-+        if cfg.configFile != null then
-+          cfg.configFile
-+        else
-+          pkgs.writeTextFile {
-+            name = "conman.conf";
-+            text = cfg.config;
-+          };
-+    in
-+    lib.mkIf cfg.enable {
-+      assertions = [
-+        {
-+          assertion =
-+            (cfg.configFile != null) && (cfg.config == null) || (cfg.configFile == null && cfg.config != null);
-+          message = "Either but not both `configFile` and `config` must be specified for conman.";
-+        }
-+      ];
-+      environment.systemPackages = [ cfg.package ];
-+      systemd.services.conmand = {
-+        description = "serial console management program";
-+        documentation = [ "man:conman(8)" ];
-+        wantedBy = [ "multi-user.target" ];
-+        serviceConfig = {
-+          ExecStart = "${cfg.package}/bin/conmand -F -c ${configFile}";
-+          KillMode = "process";
-+        };
-+      };
-+    };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434093
+base-commit: bb88741603a603c5621a4f5fc178e6989312df27
