@@ -1,29 +1,40 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "tbudd" <tbudd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jspecify: init at 1.0.0
-Date: Thu, 14 Aug 2025 23:59:16 +0000
-Message-ID: <433781.rc2277972990@nixpkgs.nixlore.dev>
-In-Reply-To: <433781.rc2277940953@nixpkgs.nixlore.dev>
-References: <433781@nixpkgs.nixlore.dev> <433781.rc2277940953@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: immich
+Date: Fri, 15 Aug 2025 00:00:17 +0000
+Message-ID: <433721.c3190236208@nixpkgs.nixlore.dev>
+In-Reply-To: <433721@nixpkgs.nixlore.dev>
+References: <433721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433781#discussion_r2277972990
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433721#issuecomment-3190236208
+X-GitHub-Login: tbudd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/jspecify/package.nix b/pkgs/by-name/js/jspecify/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    groupId = "org.jspecify";
-> +    artifactId = "jspecify";
-> +    inherit version;
-> +    hash = "sha256-H61ua+dVd4Hk0zcp1Jrhzcj92m/kd7sMxozjUer9+6s=";
-> +  };
-> +
-> +  installPhase = ''
-> +    install -m444 -D ${src}/share/java/*${pname}-${version}.jar "$out/share/java/${pname}-${version}.jar"
+Thank you!
 
-> Missing the middle part?
+On Thu, Aug 14, 2025, 5:51 PM Diogo Correia ***@***.***>
+wrote:
 
-Missing the whole change -- I pushed the update to the wrong remote repo. Sorry for the confusion.
+> *diogotcorreia* left a comment (NixOS/nixpkgs#433721)
+> <https://github.com/NixOS/nixpkgs/issues/433721#issuecomment-3189961777>
+>
+> @tbudd <https://github.com/tbudd> I recommend reading the wiki page about
+> channel branches: https://wiki.nixos.org/wiki/Channel_branches
+>
+> TL;DR (and somewhat simplifying): Basically all commits merged into master
+> are then built by Hydra (the CI), and when that's done they get merged into
+> nixos-unstable. The -small channels are quicker to update, with the
+> tradeoff that not everything might be cached yet, so you might have to
+> build more packages than usual.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/433721#issuecomment-3189961777>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABESGA4YG2ZGTZOTMZONM2D3NUAEJAVCNFSM6AAAAACD5GGLWGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTCOBZHE3DCNZXG4>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>
