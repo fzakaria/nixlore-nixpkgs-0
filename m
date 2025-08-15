@@ -1,50 +1,56 @@
 From: "Mitchell Skaggs" <skaggsm333@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] recordbox: 0.10.3 -> 0.10.4
-Date: Fri, 15 Aug 2025 16:47:56 +0000
-Message-ID: <434018.patch.91f0f77b1e49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] recordbox: add workaround for `glycin-loaders` to allow discovery by `glycin` Rust crate
+Date: Fri, 15 Aug 2025 16:47:57 +0000
+Message-ID: <434018.patch.8a9041308ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <434018@nixpkgs.nixlore.dev>
 References: <434018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434018/commits/91f0f77b1e4974c48e64449a0c92ce8c061257a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434018/commits/8a9041308cccd3c9ee4ad29b43ff510bd7de4932
 X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/edestcroix/Recordbox/compare/v0.10.3...v0.10.4
+Workaround taken from `loupe` here: https://github.com/NixOS/nixpkgs/blob/e39fe935fc7537bee0440935c12f5c847735a291/pkgs/by-name/lo/loupe/package.nix#L60-L74
 
-Changelog: https://codeberg.org/edestcroix/Recordbox/releases/tag/v0.10.4
-
-Fixes crash on startup when album titles contain quotes: https://codeberg.org/edestcroix/Recordbox/issues/182
+May be related to: https://github.com/NixOS/nixpkgs/issues/364390 https://github.com/NixOS/nixpkgs/pull/364572
 ---
- pkgs/by-name/re/recordbox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/recordbox/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/by-name/re/recordbox/package.nix b/pkgs/by-name/re/recordbox/package.nix
-index d5be70da5d91..a704844310aa 100644
+index a704844310aa..cc5f6b7c69b3 100644
 --- a/pkgs/by-name/re/recordbox/package.nix
 +++ b/pkgs/by-name/re/recordbox/package.nix
-@@ -27,19 +27,19 @@
+@@ -8,6 +8,7 @@
+   desktop-file-utils,
+   fetchFromGitea,
+   glib,
++  glycin-loaders,
+   gst_all_1,
+   gtk4,
+   hicolor-icon-theme,
+@@ -84,6 +85,22 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   cargoCheckType = if (finalAttrs.mesonBuildType != "debug") then "release" else "debug";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "recordbox";
--  version = "0.10.3";
-+  version = "0.10.4";
++  # Workaround copied from https://github.com/NixOS/nixpkgs/blob/e39fe935fc7537bee0440935c12f5c847735a291/pkgs/by-name/lo/loupe/package.nix#L60-L74
++  preConfigure = ''
++    # Dirty approach to add patches after cargoSetupPostUnpackHook
++    # We should eventually use a cargo vendor patch hook instead
++    pushd ../$(stripHash $cargoDeps)/glycin-2.*
++      patch -p3 < ${glycin-loaders.passthru.glycinPathsPatch}
++    popd
++  '';
++  preFixup = ''
++    # Needed for the glycin crate to find loaders.
++    # https://gitlab.gnome.org/sophie-h/glycin/-/blob/0.1.beta.2/glycin/src/config.rs#L44
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
++    )
++  '';
++
+   checkPhase = ''
+     runHook preCheck
  
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "edestcroix";
-     repo = "Recordbox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o2cKVRpuAwE+/TI5mwtSvkCFaXN349GP9dDlgdh3Luk=";
-+    hash = "sha256-9rrVlD+ODl+U9bPzbXGLQBLkbnfAm4SmJHRcVife33A=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-0/tKL5UW1QuhsddivU/r8n3T3xyRaGLRVpKuXcc4fmU=";
-+    hash = "sha256-W60X69/fEq/X6AK1sbT6rb+SsF/oPzfUvrar0fihr88=";
-   };
- 
-   strictDeps = true;
