@@ -1,19 +1,15 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bruno: 2.8.1 -> 2.9.1
-Date: Fri, 15 Aug 2025 20:58:52 +0000
-Message-ID: <433851.r3125149507@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 20:59:09 +0000
+Message-ID: <433851.merged.1755291549@nixpkgs.nixlore.dev>
 In-Reply-To: <433851@nixpkgs.nixlore.dev>
 References: <433851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433851#pullrequestreview-3125149507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433851
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Merged into master as 12149b9f70737cbc7c457e146f8e66d967d8fc05.
