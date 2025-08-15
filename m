@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weasis: 4.6.2 -> 4.6.3
-Date: Fri, 15 Aug 2025 18:48:33 +0000
-Message-ID: <434036.patch.b740ed7d4753@nixpkgs.nixlore.dev>
-In-Reply-To: <434036@nixpkgs.nixlore.dev>
-References: <434036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clippy: fix cross linting
+Date: Fri, 15 Aug 2025 18:50:44 +0000
+Message-ID: <434028.c3192433860@nixpkgs.nixlore.dev>
+In-Reply-To: <434028@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434036/commits/b740ed7d4753506552fa30654f796e13613e2132
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#issuecomment-3192433860
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weasis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/we/weasis/package.nix b/pkgs/by-name/we/weasis/package.nix
-index 9df26fccdeeb..0f513759f20c 100644
---- a/pkgs/by-name/we/weasis/package.nix
-+++ b/pkgs/by-name/we/weasis/package.nix
-@@ -18,12 +18,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "weasis";
--  version = "4.6.2";
-+  version = "4.6.3";
- 
-   # Their build instructions indicate to use the packaging script
-   src = fetchzip {
-     url = "https://github.com/nroduit/Weasis/releases/download/v${finalAttrs.version}/weasis-native.zip";
--    hash = "sha256-7oYrUNj9BBcFh+1CQQ4PJW8ln+fd5Ed9y9tMoixc5Mc=";
-+    hash = "sha256-1dvBKxInuk8FpZjo59+LkIuEBTr57wkLaHfvvvT6bOg=";
-     stripRoot = false;
-   };
- 
+Thats actually what I did first, something else broke (but I think I fixed that again), I can try to get it to reuse the rustc wrapper again
