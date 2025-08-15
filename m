@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpq: 17.5 -> 17.6
+Subject: [PATCH 0/1] [Backport staging-25.05] libpq: 17.5 -> 17.6
 Date: Fri, 15 Aug 2025 10:27:48 +0000
-Message-ID: <433766.c3191205439@nixpkgs.nixlore.dev>
-In-Reply-To: <433766@nixpkgs.nixlore.dev>
-References: <433766@nixpkgs.nixlore.dev>
+Message-ID: <433956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433766#issuecomment-3191205439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433956
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #433956
+Bot-based backport to `staging-25.05`, triggered by a label in #433766.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433956
+base-commit: 7dffec5dec41473bd63b3619ea89b2e22a36f0c0
