@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tkrev: 9.4.1 -> 9.6.1
-Date: Fri, 15 Aug 2025 17:34:34 +0000
-Message-ID: <433383.merged.1755279274@nixpkgs.nixlore.dev>
-In-Reply-To: <433383@nixpkgs.nixlore.dev>
-References: <433383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chickenPackages.chickenEggs: Adapt update script to infrastructure changes
+Date: Fri, 15 Aug 2025 17:38:03 +0000
+Message-ID: <433457.c3192276759@nixpkgs.nixlore.dev>
+In-Reply-To: <433457@nixpkgs.nixlore.dev>
+References: <433457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433383
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433457#issuecomment-3192276759
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42a63d6a63c0ae7d715e46450fe5a5f69394525d.
+> Hi. I maintain the index file and the generation of egg tarballs. They have been available for years now and are not a temporary solution.
+
+Good to know and thank you for your work. What would you suggest is the best way to fetch all eggs? Preferably in the most maintainable way.
