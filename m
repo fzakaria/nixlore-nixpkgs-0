@@ -1,45 +1,53 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: CVE-2025-8714 + CVE-2025-8715
-Date: Fri, 15 Aug 2025 07:51:52 +0000
-Message-ID: <433756.c3190874033@nixpkgs.nixlore.dev>
-In-Reply-To: <433756@nixpkgs.nixlore.dev>
-References: <433756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waytrogen: migrate to finalAttrs
+Date: Fri, 15 Aug 2025 07:52:30 +0000
+Message-ID: <433927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433756#issuecomment-3190874033
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433927
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the backup test, we are comparing two dumps of the database. The `.sql` files are expected to be exactly the same:
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/b4516d45cfdf4b37c1643eafcefe8620896a8aeb/nixos/tests/postgresql/postgresql.nix#L127-L130
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-With the fix for [CVE-2025-8714](https://www.postgresql.org/support/security/CVE-2025-8714/), they introduced a [`\restrict`](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMAND-RESTRICT) psql meta command. `pg_dump` seems to create random keys for this command, thus the comparison in our test fails. With a few changes in the test, I get this diff for the dump files:
-```
-< \restrict aWZ3xMixAq6bCzESY9O4eMnffesXHK0d18IqyAfCZuqPFXtqnBp9u9ZVO89xtMc
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-> \restrict 4tTxhowz3ucLITQFkng06WZUM0GajxPiIg4Dt3s1FNtgzYtIV9MHDv3P2iePjkH
-30c30
-< \unrestrict aWZ3xMixAq6bCzESY9O4eMnffesXHK0d18IqyAfCZuqPFXtqnBp9u9ZVO89xtMc
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
-> \unrestrict 4tTxhowz3ucLITQFkng06WZUM0GajxPiIg4Dt3s1FNtgzYtIV9MHDv3P2iePjkH
-46c46
-< \restrict jWGHj2suBgSKcUROVhfVIJZ0vGzZfbWuad3DgCQMF7rkv31VM5A7vzEYv2oz24R
----
-> \restrict hTb5dPXLKBWaUvqNWixgdmyH7yoZr5VvaZF0kyn0uArM2prvaRBdqAuCVbQ2zyN
-67c67
-< \unrestrict jWGHj2suBgSKcUROVhfVIJZ0vGzZfbWuad3DgCQMF7rkv31VM5A7vzEYv2oz24R
----
-> \unrestrict hTb5dPXLKBWaUvqNWixgdmyH7yoZr5VvaZF0kyn0uArM2prvaRBdqAuCVbQ2zyN
-79c79
-< \restrict V9daRBLkGujDuUjzon9JmTALMHAzdKIGHisOtsFHozBowxHubIa5Tvuch5vyl6K
----
-> \restrict YfYqOBEWO4PhHEjOM8eSRVJ28wCaiQOaJjXjh1lXHQxV20fSWETz8Wtk7L4HMqE
-176c176
-< \unrestrict V9daRBLkGujDuUjzon9JmTALMHAzdKIGHisOtsFHozBowxHubIa5Tvuch5vyl6K
----
-> \unrestrict YfYqOBEWO4PhHEjOM8eSRVJ28wCaiQOaJjXjh1lXHQxV20fSWETz8Wtk7L4HMqE
-```
-This means that `.sql` dump files created by `pg_dump` are not reproducible anymore. That's quite annoying, but only relevant for our tests. Will look into a fix later, but this is uncritical for using the new versions.
+GitHub: https://github.com/NixOS/nixpkgs/pull/433927
+base-commit: b4516d45cfdf4b37c1643eafcefe8620896a8aeb
