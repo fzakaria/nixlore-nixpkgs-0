@@ -1,18 +1,60 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sane-backends-1.4.0: hang on lt-scanimage: trying to stop scanner
-Date: Fri, 15 Aug 2025 08:55:59 +0000
-Message-ID: <431528.c3190992498@nixpkgs.nixlore.dev>
-In-Reply-To: <431528@nixpkgs.nixlore.dev>
-References: <431528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flameshot: 12.1.0-unstable-2025-05-04 -> 13.0.1
+Date: Fri, 15 Aug 2025 10:28:21 +0000
+Message-ID: <431307.c3191206194@nixpkgs.nixlore.dev>
+In-Reply-To: <431307@nixpkgs.nixlore.dev>
+References: <431307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431528#issuecomment-3190992498
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431307#issuecomment-3191206194
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you for mentioning you use the scansnap option. To obtain the same derivation as the original report, one needs to build `NIXPKGS_ALLOW_UNFREE=1 nix-build -E "with import ./. {}; sane-backends.override { scanSnapDriversUnfree = true; }" ` on top of commit 18b83096918e5a6a4ca0a0801cb29c8d7edd9584 of nixpkgs.
-However I build this derivation 4 times with ` nix-build /nix/store/cilq9pfa8rlkl81wwnrmszcrrar2h2rr-sane-backends-1.4.0.drv --check` and it simply builds for me.
+> Note: 13.0.1 is out since last week.
 
-In the meantime the PR I linked earlier reached nixos-unstable https://nixpk.gs/pr-tracker.html?pr=432780 Can you upgrade and report it it fixes the issue for you ?
+Updated and checked it.
+## `nixpkgs-review` result for [#431307](https://github.com/NixOS/nixpkgs/pull/431307)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 431307`
+
+Logs: https://github.com/dmkhitaryan/nixpkgs-review-gha/actions/runs/16987875874
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- flameshot
+- kdePackages.qhotkey (qt6Packages.qhotkey)
+- kdePackages.qt-color-widgets (qt6Packages.qt-color-widgets)
