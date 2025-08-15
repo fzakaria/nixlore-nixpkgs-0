@@ -1,17 +1,52 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.9 -> 3.16.12
-Date: Fri, 15 Aug 2025 16:29:58 +0000
-Message-ID: <434014.r3124481516@nixpkgs.nixlore.dev>
-In-Reply-To: <434014@nixpkgs.nixlore.dev>
-References: <434014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
+Date: Fri, 15 Aug 2025 16:39:05 +0000
+Message-ID: <433774.r3124499175@nixpkgs.nixlore.dev>
+In-Reply-To: <433774@nixpkgs.nixlore.dev>
+References: <433774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434014#pullrequestreview-3124481516
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#pullrequestreview-3124499175
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433774`
+Commit: `0bdd30a3b44cea96f5dab4a2e541f94557359bbb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arashi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arashi
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arashi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arashi
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
