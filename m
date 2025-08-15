@@ -1,15 +1,25 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kbd: link compression libs directly
-Date: Fri, 15 Aug 2025 15:28:53 +0000
-Message-ID: <434001.c3191819120@nixpkgs.nixlore.dev>
-In-Reply-To: <434001@nixpkgs.nixlore.dev>
-References: <434001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
+Date: Fri, 15 Aug 2025 15:30:12 +0000
+Message-ID: <433774.r3124232244@nixpkgs.nixlore.dev>
+In-Reply-To: <433774@nixpkgs.nixlore.dev>
+References: <433774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434001#issuecomment-3191819120
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#pullrequestreview-3124232244
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @flokli
+Changes requested.
+
+Please change the order of commits via interactive rebase.
+
+The first commit needs to be `maintainers: add ritascarlet` (also remove the `.` at the end of that subject line).
+
+The second commit needs to be `arashi: init at 25.08.3`.
+
+Format each commit properly with `treefmt` already, there should not be a third commit.
+
+The reason is that commits need to be atomic, valid changes. Right now the first commit refers to `ritascarlet`, which doesn't exist at that time.
