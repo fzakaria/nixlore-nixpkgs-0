@@ -1,53 +1,69 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hedgewars: 1.0.2-unstable-2024-09-24 -> 1.0.3
-Date: Fri, 15 Aug 2025 16:49:51 +0000
-Message-ID: <434019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hedgewars: 1.0.2-unstable-2024-09-24 -> 1.0.3
+Date: Fri, 15 Aug 2025 16:49:52 +0000
+Message-ID: <434019.patch.64833f9d7c42@nixpkgs.nixlore.dev>
+In-Reply-To: <434019@nixpkgs.nixlore.dev>
+References: <434019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434019/commits/64833f9d7c42a6fb6fef25b6e265ed0e12c8befc
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/he/hedgewars/package.nix | 25 +++++++------------------
+ 1 file changed, 7 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434019
-base-commit: 80a43adb8f13935b4d731a6eb5ee86b88dc27a9e
+diff --git a/pkgs/by-name/he/hedgewars/package.nix b/pkgs/by-name/he/hedgewars/package.nix
+index 685e1e5c9109..403e77124c23 100644
+--- a/pkgs/by-name/he/hedgewars/package.nix
++++ b/pkgs/by-name/he/hedgewars/package.nix
+@@ -8,8 +8,7 @@
+   ffmpeg,
+   libglut,
+   lib,
+-  fetchhg,
+-  fetchpatch,
++  fetchurl,
+   cmake,
+   pkg-config,
+   lua5_1,
+@@ -43,25 +42,15 @@ let
+     ]
+   );
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "hedgewars";
+-  version = "1.0.2-unstable-2024-03-24";
++  version = "1.0.3";
+ 
+-  src = fetchhg {
+-    url = "https://hg.hedgewars.org/hedgewars/";
+-    rev = "fcc98c953b5e";
+-    hash = "sha256-bUmyYXmhOYjvbd0elyNnaUx3X1QJl3w2/hpxFK9KQCE=";
++  src = fetchurl {
++    url = "https://hedgewars.org/download/releases/hedgewars-src-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-xcGHfAuuE1THXSuVJ7b5qfeemZMuXQix9vfeFwgGYTA=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/hedgewars/hw/pull/74
+-      name = "Add support for ffmpeg 6.0";
+-      url = "https://github.com/hedgewars/hw/pull/74/commits/71691fad8654031328f4af077fc32aaf29cdb7d0.patch";
+-      hash = "sha256-nPfSQCc4eGCa4lCGl3gDx8fJp47N0lgVeDU5A5qb1yo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -156,4 +145,4 @@ stdenv.mkDerivation {
+     ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
