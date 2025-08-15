@@ -1,10 +1,12 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixi: 0.51.0 -> 0.52.0
-Date: Fri, 15 Aug 2025 08:43:55 +0000
-Message-ID: <433938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixi: 0.51.0 -> 0.52.0
+Date: Fri, 15 Aug 2025 08:43:56 +0000
+Message-ID: <433938.patch.73fb7c43a218@nixpkgs.nixlore.dev>
+In-Reply-To: <433938@nixpkgs.nixlore.dev>
+References: <433938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433938/commits/73fb7c43a2187897b66388bbe799d4a0de575a14
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/prefix-dev/pixi/releases/tag/v0.52.0
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/by-name/pi/pixi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433938
-base-commit: e8356d2784e09a8e852b32aeceb9f60dba859abf
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index aa43a843407f..98224216e377 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pixi";
+-  version = "0.51.0";
++  version = "0.52.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prefix-dev";
+     repo = "pixi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DuYfDy87HoJc+LL/vL91Omx6Spy7wO4HKI3Uary2DGs=";
++    hash = "sha256-zmFoIoyTYq/xqPNBuy90aK/Ao1DGx+3Jb1zzatNY7+Q=";
+   };
+ 
+-  cargoHash = "sha256-pqhoEWWEjgMDz9G4Bhom0cdP1R3fWydAI9Z3aX4sQD4=";
++  cargoHash = "sha256-FWjZiBMSUFBIi+Sx5FTp2UZa12b+pmtx1eqVETHQWEQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
