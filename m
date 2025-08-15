@@ -1,41 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 09:23:42 +0000
-Message-ID: <433895.rc2278672889@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: 0.2.0 -> 0.4.1
+Date: Fri, 15 Aug 2025 09:27:20 +0000
+Message-ID: <433762.c3191083098@nixpkgs.nixlore.dev>
+In-Reply-To: <433762@nixpkgs.nixlore.dev>
+References: <433762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278672889
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433762#issuecomment-3191083098
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    polkit.dev
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  LD_LIBRARY_PATH = lib.makeLibraryPath [
-> +    polkit.dev
-> +  ];
+## `nixpkgs-review` result
 
-```suggestion
-    polkit
-  ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  propagatedUserEnvPkgs = [ polkit ];
+Command: `nixpkgs-review pr 433762`
+Commit: `bbe2b8a46e51f95c7fe0d724700d388e31d57b30`
 
-  postInstall = ''
-    wrapProgram $out/bin/E-IMZO-Manager \
-      --prefix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
-  '';
+---
+### `x86_64-linux`
 
-  passthru.updateScript = nix-update-script { };
-```
+  :white_check_mark: 1 package built:
 
-This is enough to pull in `polkit` as a runtime dependency in the system `PATH`.
+- tdf
