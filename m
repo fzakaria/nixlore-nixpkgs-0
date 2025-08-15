@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-panel: 4.20.4 -> 4.20.5
-Date: Fri, 15 Aug 2025 13:48:00 +0000
-Message-ID: <433731.merged.1755265680@nixpkgs.nixlore.dev>
-In-Reply-To: <433731@nixpkgs.nixlore.dev>
-References: <433731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
+Date: Fri, 15 Aug 2025 13:49:06 +0000
+Message-ID: <433895.rc2279026952@nixpkgs.nixlore.dev>
+In-Reply-To: <433895.rc2278760669@nixpkgs.nixlore.dev>
+References: <433895@nixpkgs.nixlore.dev> <433895.rc2278760669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433731
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2279026952
+X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0ddab50e0b2950d32b37f8edcef713a4a0bc4bf.
+> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    homepage = "https://github.com/xinux-org/e-imzo";
+> +    mainProgram = "E-IMZO-Manager";
+> +    description = "GTK application for managing E-IMZO keys";
+> +    license = with lib.licenses; [
+> +      asl20
+> +      mit
+> +    ];
+> +    platforms = lib.platforms.linux;
+
+Closing as it's not darwin compatible.
