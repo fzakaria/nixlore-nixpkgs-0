@@ -1,79 +1,86 @@
 From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.image: init at 1.5.33
-Date: Fri, 15 Aug 2025 04:37:57 +0000
-Message-ID: <433889.patch.b93cba9d953f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bili-live-tool: init at 0.3.9
+Date: Fri, 15 Aug 2025 04:37:58 +0000
+Message-ID: <433889.patch.33fba9b6ba43@nixpkgs.nixlore.dev>
 In-Reply-To: <433889@nixpkgs.nixlore.dev>
 References: <433889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433889/commits/b93cba9d953f1273cfd57361b6c49b9ec66311fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433889/commits/33fba9b6ba43838fa6b01fbc0733e04d4ec2174b
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/image/default.nix          | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/image/default.nix
+ pkgs/by-name/bi/bili-live-tool/package.nix | 61 ++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bili-live-tool/package.nix
 
-diff --git a/pkgs/development/python-modules/image/default.nix b/pkgs/development/python-modules/image/default.nix
+diff --git a/pkgs/by-name/bi/bili-live-tool/package.nix b/pkgs/by-name/bi/bili-live-tool/package.nix
 new file mode 100644
-index 000000000000..f2b53e280dd8
+index 000000000000..4e00973669dd
 --- /dev/null
-+++ b/pkgs/development/python-modules/image/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/bi/bili-live-tool/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  pillow,
-+  django,
-+  six,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
 +}:
 +
 +let
-+  pname = "image";
-+  version = "1.5.33";
++  version = "0.3.9";
 +in
-+buildPythonPackage rec {
-+  inherit pname version;
++python3Packages.buildPythonApplication {
++  pname = "bili-live-tool";
++  inherit version;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-uqLgkXgnfapQ8i/W0dUex48ZwSaIkhy5q1gIdD8JcSY=";
++  src = fetchFromGitHub {
++    owner = "chenxi-Eumenides";
++    repo = "bilibili_live_tool";
++    tag = "v${version}";
++    hash = "sha256-gNzR9cDy4sixQOSWAXeX5qOoGkaFOjBU//+iHvG0lG8=";
 +  };
++
++  postPatch = ''
++    tee >> pyproject.toml <<TOML
++    [tool.setuptools]
++    packages = ["src"]
++    TOML
++  '';
 +
 +  pyproject = true;
-+  build-system = [ setuptools ];
++  build-system = with python3Packages; [ setuptools ];
 +
-+  dependencies = [
-+    pillow
-+    django
-+    six
++  dependencies = with python3Packages; [
++    image
++    pypinyin
++    qrcode
++    requests
 +  ];
 +
-+  pythonImportsCheck = [ "image" ];
++  preInstall = ''
++    mkdir -p $out/bin
++    { echo '#!/bin/python'; cat main_cli.py; } > $out/bin/bili-live-tool
++    chmod +x $out/bin/bili-live-tool
++  '';
++
++  nativeCheckInputs = with python3Packages; [ unittestCheckHook ];
++  unittestFlags = [
++    "-s"
++    "unittest"
++    "-v"
++  ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Django application for image and video processing";
-+    homepage = "https://github.com/francescortiz/image";
-+    license = lib.licenses.bsd3;
++    description = "Tool to start and stop streaming and getting streaming codes for Bilibili live";
++    homepage = "https://github.com/chenxi-Eumenides/bilibili_live_tool";
++    license = lib.licenses.mpl20;
 +    maintainers = with lib.maintainers; [ ulysseszhan ];
++    mainProgram = "bili-live-tool";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39a62538ad78..8b775ec2a92c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6900,6 +6900,8 @@ self: super: with self; {
- 
-   ilua = callPackage ../development/python-modules/ilua { };
- 
-+  image = callPackage ../development/python-modules/image { };
-+
-   image-diff = callPackage ../development/python-modules/image-diff { };
- 
-   image-go-nord = callPackage ../development/python-modules/image-go-nord { };
