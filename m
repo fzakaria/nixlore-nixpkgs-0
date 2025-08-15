@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] luaPackages.lualine.nvim: update to latest commit
-Date: Fri, 15 Aug 2025 05:12:33 +0000
-Message-ID: <433896.patch.e1bd4ff1090f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] luaPackages.rustaceanvim: 6.6.0-1 -> 6.7.0-1
+Date: Fri, 15 Aug 2025 05:12:34 +0000
+Message-ID: <433896.patch.e1f14ae6f053@nixpkgs.nixlore.dev>
 In-Reply-To: <433896@nixpkgs.nixlore.dev>
 References: <433896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433896/commits/e1bd4ff1090f10817fa8390f3ce9a1823b9fe542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433896/commits/e1f14ae6f05332b627b77526e9661c566710c634
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- pkgs/development/lua-modules/generated-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index ecde2f6f2a67..94b6a1435463 100644
+index 94b6a1435463..714547528842 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2763,13 +2763,13 @@ final: prev: {
+@@ -4651,15 +4651,15 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "rustaceanvim";
+-      version = "6.6.0-1";
++      version = "6.7.0-1";
        knownRockspec =
          (fetchurl {
-           url = "mirror://luarocks/lualine.nvim-scm-1.rockspec";
--          sha256 = "0cmss7ks8d1yxw43m9zc8glbqgxylpnh25xw7c0ym5l04p61ary0";
-+          sha256 = "1mixb73qp35wv4bjkkakxjzvczc2gk5m4ywylj5xx41r074hpp1f";
+-          url = "mirror://luarocks/rustaceanvim-6.6.0-1.rockspec";
+-          sha256 = "02nm7wddffhg53w4cpsf19a5gvgrhm617k3md406q0wyja7hqysn";
++          url = "mirror://luarocks/rustaceanvim-6.7.0-1.rockspec";
++          sha256 = "0f6rwnf7n7gq9kbpgn0g221fif910wcfsl4bx4qabj9wcyjdvss4";
          }).outPath;
-       src = fetchFromGitHub {
-         owner = "nvim-lualine";
-         repo = "lualine.nvim";
--        rev = "a94fc68960665e54408fe37dcf573193c4ce82c9";
--        hash = "sha256-2aPgA7riA/FubQpTkqsxLKl7OZ8L6FkucNHc2QEx2HQ=";
-+        rev = "b8c23159c0161f4b89196f74ee3a6d02cdc3a955";
-+        hash = "sha256-lWt2kpW+hsTMWt8tar/+AISTDrIt4Jn27NmI9j+Xt4s=";
+       src = fetchzip {
+-        url = "https://github.com/mrcjkb/rustaceanvim/archive/v6.6.0.zip";
+-        sha256 = "005xvdl21yya7v4cr0svnyq9mlf3p7v0lzidgggwhlslc7yw3bg1";
++        url = "https://github.com/mrcjkb/rustaceanvim/archive/v6.7.0.zip";
++        sha256 = "00hni3yyj7xvcx0swkv7dqgrpsihiwiivvgd6ir7f3kh01za6m02";
        };
  
        disabled = luaOlder "5.1";
