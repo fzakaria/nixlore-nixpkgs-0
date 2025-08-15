@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: 1.137.3 -> 1.138.0
-Date: Fri, 15 Aug 2025 19:38:38 +0000
-Message-ID: <433868.c3192538729@nixpkgs.nixlore.dev>
-In-Reply-To: <433868@nixpkgs.nixlore.dev>
-References: <433868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
+Date: Fri, 15 Aug 2025 19:40:06 +0000
+Message-ID: <433722.rc2279755776@nixpkgs.nixlore.dev>
+In-Reply-To: <433722.patch.c36dbedd95db@nixpkgs.nixlore.dev>
+References: <433722@nixpkgs.nixlore.dev> <433722.patch.c36dbedd95db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433868#issuecomment-3192538729
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2279755776
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3196,6 +3196,25 @@ with haskellLib;
+> [...]
+> +
+> +  # 2025-8-13: the test suite depends on CVC5 and Z3 being available at run time
+> +  liquid-fixpoint = overrideCabal (drv: {
+> +    testSystemDepends = (drv.testSystemDepends or [ ]) ++ [
+> +      pkgs.cvc5
+> +      pkgs.z3
+> +    ];
+> +  }) super.smtlib-backends-process;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-433868-to-release-25.05 origin/release-25.05
-cd .worktree/backport-433868-to-release-25.05
-git switch --create backport-433868-to-release-25.05
-git cherry-pick -x 3c9ef41380d654357f84d4d466585c7517eb88d0 c11ccf7f1a612ba6e74123f5484a215311f23e0d
+Copy&Paste error:
+
+```suggestion
+  # 2025-8-13: the test suite depends on CVC5 and Z3 being available at run time
+  liquid-fixpoint = overrideCabal (drv: {
+    testSystemDepends = (drv.testSystemDepends or [ ]) ++ [
+      pkgs.cvc5
+      pkgs.z3
+    ];
+  }) super.liquid-fixpoint;
 ```
