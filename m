@@ -1,12 +1,12 @@
 From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 08:15:30 +0000
-Message-ID: <433895.rc2278512320@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.rc2278421408@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.rc2278421408@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 08:15:37 +0000
+Message-ID: <433895.rc2278512498@nixpkgs.nixlore.dev>
+In-Reply-To: <433895.rc2278422325@nixpkgs.nixlore.dev>
+References: <433895@nixpkgs.nixlore.dev> <433895.rc2278422325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278512320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278512498
 X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
 > @@ -0,0 +1,80 @@
 > [...]
-> +    gdk-pixbuf
-> +    glib
-> +    adwaita-icon-theme
-> +    gtk4
-> +    libadwaita
-> +    openssl
-> +    rustPlatform.bindgenHook
-> +  ];
+> +stdenv.mkDerivation rec {
+> +  pname = "e-imzo-manager";
+> +  version = "0.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xinux-org";
+> +    repo = "e-imzo";
+> +    rev = version;
 
 Resolved. Thank you very much for your time and awesome feedback!
