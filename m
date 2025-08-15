@@ -1,42 +1,55 @@
-From: "nukdokplex" <nukdokplex@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/greetd: avoid systemd boot messages interrupt greetd
-Date: Fri, 15 Aug 2025 16:06:31 +0000
-Message-ID: <433962.rc2279388019@nixpkgs.nixlore.dev>
-In-Reply-To: <433962.patch.1ee66ce836d4@nixpkgs.nixlore.dev>
-References: <433962@nixpkgs.nixlore.dev> <433962.patch.1ee66ce836d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] plexRaw: 1.41.6.9685-d301f511a -> 1.42.1.10060-4e8b05daf
+Date: Fri, 15 Aug 2025 16:07:35 +0000
+Message-ID: <434009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433962#discussion_r2279388019
-X-GitHub-Login: nukdokplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434009
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-> @@ -108,6 +118,17 @@ in
-> [...]
-> +        StandardError = lib.mkIf cfg.isTUI "journal";
-> +
-> +        # Without these bootlogs will spam on screen
-> +        TTYPath = "/dev/tty1";
-> +        TTYReset = true;
-> +        TTYVHangup = true;
-> +        TTYVTDisallocate = true;
->        };
+Backport of https://github.com/NixOS/nixpkgs/pull/433769
 
-```suggestion
-      } // (lib.optionalAttrs cfg.isTUI {
-        StandardInput = "tty";
-        StandardOutput = "tty";
-        # Without this errors will spam on screen
-        StandardError = "journal";
+## Things done
 
-        # Without these bootlogs will spam on screen
-        TTYPath = "/dev/tty1";
-        TTYReset = true;
-        TTYVHangup = true;
-        TTYVTDisallocate = true;
-      });
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I think it would be better not to touch service for graphical greeters at all.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434009
+base-commit: ad7196ae55c295f53a7d1ec39e4a06d922f3b899
