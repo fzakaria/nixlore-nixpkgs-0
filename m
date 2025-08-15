@@ -1,55 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.python-snoo: 0.7.0 -> 0.8.3
-Date: Fri, 15 Aug 2025 21:16:03 +0000
-Message-ID: <434078.patch.4a40a27bad98@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.uiprotect: 7.20.0 -> 7.21.1
+Date: Fri, 15 Aug 2025 21:16:04 +0000
+Message-ID: <434078.patch.bfb47b124473@nixpkgs.nixlore.dev>
 In-Reply-To: <434078@nixpkgs.nixlore.dev>
 References: <434078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434078/commits/4a40a27bad98cadf9e887222d36911d79885bdcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434078/commits/bfb47b124473ff152b34724ee24dbb8c7870c4d8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Lash-L/python-snoo/blob/v0.8.3/CHANGELOG.md
+https://github.com/uilibs/uiprotect/blob/v7.21.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/python-snoo/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-snoo/default.nix b/pkgs/development/python-modules/python-snoo/default.nix
-index 73fc64965117..25b5be31d08e 100644
---- a/pkgs/development/python-modules/python-snoo/default.nix
-+++ b/pkgs/development/python-modules/python-snoo/default.nix
-@@ -4,20 +4,21 @@
-   fetchFromGitHub,
-   poetry-core,
-   aiohttp,
-+  aiomqtt,
-   freenub,
-   mashumaro,
- }:
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index 16c8ae1c47c5..c460122575f6 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -40,7 +40,7 @@
  
  buildPythonPackage rec {
-   pname = "python-snoo";
--  version = "0.7.0";
-+  version = "0.8.3";
+   pname = "uiprotect";
+-  version = "7.20.0";
++  version = "7.21.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Lash-L";
-     repo = "python-snoo";
+   disabled = pythonOlder "3.10";
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     owner = "uilibs";
+     repo = "uiprotect";
      tag = "v${version}";
--    hash = "sha256-AHCQeajCUCDjLmlbSrVmp2C9NB2naXsYAe6mCbWQfmQ=";
-+    hash = "sha256-V+abmzQhzbRY+aJDThV+qXExNLKiahwxVR8WnXEP1vc=";
+-    hash = "sha256-mrTRLwqHiYsdVsmtsEv1ZZvhLquednbT0ME4HO1wC4I=";
++    hash = "sha256-8OxEEQuCMKHTYIpa9pfgyAhgkCMy6wpvJDMcckbV8wY=";
    };
  
-   postPatch = ''
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     aiohttp
-+    aiomqtt
-     freenub
-     mashumaro
-   ];
+   build-system = [ poetry-core ];
