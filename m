@@ -1,50 +1,53 @@
-From: "Defelo" <mail@defelo.de>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 6.2.12 -> 6.2.13
-Date: Fri, 15 Aug 2025 09:33:30 +0000
-Message-ID: <433949.patch.5dcee1dde895@nixpkgs.nixlore.dev>
-In-Reply-To: <433949@nixpkgs.nixlore.dev>
-References: <433949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alive2: 20.0 -> 21.0
+Date: Fri, 15 Aug 2025 09:33:58 +0000
+Message-ID: <433921.r3123469333@nixpkgs.nixlore.dev>
+In-Reply-To: <433921@nixpkgs.nixlore.dev>
+References: <433921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433949/commits/5dcee1dde895d8c598b365953245583d1720f608
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433921#pullrequestreview-3123469333
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SinTan1729/chhoto-url/releases/tag/6.2.13
-Diff: https://github.com/SinTan1729/chhoto-url/compare/6.2.12...6.2.13
-(cherry picked from commit aaed380fca00212c0d9958d6b5d7ac6fb8d9c803)
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index 2f73b19d3f68..2a9abd251ea6 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "6.2.12";
-+  version = "6.2.13";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-hV/YWxOPRTojVTFIXwzqImBKyQ1dCDq5+bgCdS7T1p0=";
-+    hash = "sha256-onGmDAVhT2lzq2pQ5runGuHgPdh1MjgFLU7DUvN7nt0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/actix";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
-   '';
- 
--  cargoHash = "sha256-9wXbd56KOQ7suZqtg2cSFf2FGQJADFMHJbwAAxJ2V4g=";
-+  cargoHash = "sha256-GbjbVr82Aj/CRdBl9gPGwHiyrc7l2F918DNnlEoPI58=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 433921`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16986891598
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alive2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alive2
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- alive2
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- alive2
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
