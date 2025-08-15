@@ -1,97 +1,55 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 6.2.12 -> 6.2.13
-Date: Fri, 15 Aug 2025 07:46:09 +0000
-Message-ID: <433917.c3190865561@nixpkgs.nixlore.dev>
-In-Reply-To: <433917@nixpkgs.nixlore.dev>
-References: <433917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alive2: 20.0 -> 21.0
+Date: Fri, 15 Aug 2025 07:46:39 +0000
+Message-ID: <433921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433917#issuecomment-3190865561
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433921
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/AliveToolkit/alive2/releases/tag/v21.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 433917 -a chhoto-url.tests`
-Commit: [`aaed380fca00212c0d9958d6b5d7ac6fb8d9c803`](https://github.com/NixOS/nixpkgs/commit/aaed380fca00212c0d9958d6b5d7ac6fb8d9c803) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aaed380fca00212c0d9958d6b5d7ac6fb8d9c803..pull/433917/head))
-Merge: [`4d2df78a26f273eac05422e5d2995aa6a70d50cb`](https://github.com/NixOS/nixpkgs/commit/4d2df78a26f273eac05422e5d2995aa6a70d50cb)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16985377256
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-433917-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/vn5w0vy38hxvlvyksx6hd9i60d11b04r-chhoto-url-6.2.13 \
-  /nix/store/1rq4q8qmx774kfi12wa2wwimfm6c2vdm-vm-test-run-chhoto-url
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-433917-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/d62zyja86sm0imaadgc7b2i8z55ifjpn-chhoto-url-6.2.13
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-433917-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/c6gvx79krf0lwf8d2hh1ifanaw1b3pac-chhoto-url-6.2.13
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- chhoto-url
-- chhoto-url.tests.chhoto-url
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
+GitHub: https://github.com/NixOS/nixpkgs/pull/433921
+base-commit: b4516d45cfdf4b37c1643eafcefe8620896a8aeb
