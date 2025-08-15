@@ -1,27 +1,19 @@
-From: "erooke" <erooke@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.14.1 -> 0.15.2
-Date: Fri, 15 Aug 2025 11:50:51 +0000
-Message-ID: <433879.c3191335098@nixpkgs.nixlore.dev>
-In-Reply-To: <433879@nixpkgs.nixlore.dev>
-References: <433879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.7 -> 0.10.8
+Date: Fri, 15 Aug 2025 11:55:31 +0000
+Message-ID: <433559.r3123691414@nixpkgs.nixlore.dev>
+In-Reply-To: <433559@nixpkgs.nixlore.dev>
+References: <433559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433879#issuecomment-3191335098
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433559#pullrequestreview-3123691414
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm running this here for a couple of hours now without issues. Would be good if this could be merged somewhat swiftly since it fixes a CVE.
 
-Command: `nixpkgs-review pr 433879`
-Commit: `ebcdb9cbc239df3c802528c95d7770dd8852b5a1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dendrite
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
