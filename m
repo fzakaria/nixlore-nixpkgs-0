@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conman: init at 0.3.1
-Date: Fri, 15 Aug 2025 16:25:33 +0000
-Message-ID: <430136.merged.1755275133@nixpkgs.nixlore.dev>
-In-Reply-To: <430136@nixpkgs.nixlore.dev>
-References: <430136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] megasync: 5.14.0.2 -> 5.15.0.1, maintainers: add iedame
+Date: Fri, 15 Aug 2025 19:25:57 +0000
+Message-ID: <430357.r3124912638@nixpkgs.nixlore.dev>
+In-Reply-To: <430357@nixpkgs.nixlore.dev>
+References: <430357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430357#pullrequestreview-3124912638
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 316781dc816d192933cb15255b113c959bef1c14.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
