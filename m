@@ -1,19 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nginx-variants: bring back handling of duplicate package names
-Date: Fri, 15 Aug 2025 17:28:46 +0000
-Message-ID: <433380.r3124643966@nixpkgs.nixlore.dev>
-In-Reply-To: <433380@nixpkgs.nixlore.dev>
-References: <433380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythia: 8.313 -> 8.315
+Date: Fri, 15 Aug 2025 17:29:11 +0000
+Message-ID: <433381.c3192257553@nixpkgs.nixlore.dev>
+In-Reply-To: <433381@nixpkgs.nixlore.dev>
+References: <433381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433380#pullrequestreview-3124643966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433381#issuecomment-3192257553
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+@ofborg build pythia pythia.passthru.tests
