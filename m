@@ -1,19 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 2.10.0 -> 2.11.0
-Date: Fri, 15 Aug 2025 00:02:37 +0000
-Message-ID: <433479.r3122471354@nixpkgs.nixlore.dev>
-In-Reply-To: <433479@nixpkgs.nixlore.dev>
-References: <433479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collectl: init at 4.3.20.1
+Date: Fri, 15 Aug 2025 00:19:04 +0000
+Message-ID: <433364.rc2277990630@nixpkgs.nixlore.dev>
+In-Reply-To: <433364.patch.3f4a4648bd10@nixpkgs.nixlore.dev>
+References: <433364@nixpkgs.nixlore.dev> <433364.patch.3f4a4648bd10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433479#pullrequestreview-3122471354
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433364#discussion_r2277990630
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/collectl/package.nix b/pkgs/by-name/co/collectl/package.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +    // (mkTools xterm [ "resize" ])
+> +    // {
+> +      # Single-tool packages
+> +      ssh = getExe openssh;
+> +      dmidecode = getExe' dmidecode "dmidecode";
+> +
+> +      # Dummy tools for unavailable packages
+> +      rpm = "${coreutils}/bin/false"; # rpm not available in Nix, use dummy
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+RPM is available. See `pkgs.rpm`
