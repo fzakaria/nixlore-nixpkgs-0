@@ -1,24 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
-Date: Fri, 15 Aug 2025 19:40:25 +0000
-Message-ID: <433722.rc2279756197@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 19:40:56 +0000
+Message-ID: <433722.rc2279756974@nixpkgs.nixlore.dev>
 In-Reply-To: <433722.patch.c36dbedd95db@nixpkgs.nixlore.dev>
 References: <433722@nixpkgs.nixlore.dev> <433722.patch.c36dbedd95db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2279756197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2279756974
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3196,6 +3196,25 @@ with haskellLib;
->        }
->        + "/libssh2";
->    } super.libssh2;
-> +
-> +  # 2025-8-13: Too strict bound on tasty <1.15; relaxed on Hackage as of today
-> +  smtlib-backends-tests = doJailbreak super.smtlib-backends-tests;
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -794,8 +794,13 @@ builtins.intersectAttrs super {
+> [...]
+> -  liquidhaskell = dontCheck (disableSharedExecutables super.liquidhaskell);
+> +  liquid-fixpoint = overrideCabal (drv: {
+> +    preCheck = ''
+> +      export PATH=$PWD/dist/build/fixpoint:$PATH
+> +    ''
+> +    + (drv.preCheck or "");
+> +  }) super.liquid-fixpoint;
+> +  liquidhaskell = dontCheck super.liquidhaskell;
 
-Depending on when we do another hackage bump, we might not need the two jailbreaks.
+Does the comment above need adjustment with this change?
