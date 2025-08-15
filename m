@@ -1,24 +1,21 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/tests/test-with-nix: run misc.nix and fetchers.nix tests in the derivation
-Date: Fri, 15 Aug 2025 11:09:00 +0000
-Message-ID: <433729.rc2278807105@nixpkgs.nixlore.dev>
-In-Reply-To: <433729.rc2278802497@nixpkgs.nixlore.dev>
-References: <433729@nixpkgs.nixlore.dev> <433729.rc2278802497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
+Date: Fri, 15 Aug 2025 11:09:23 +0000
+Message-ID: <433774.c3191268735@nixpkgs.nixlore.dev>
+In-Reply-To: <433774@nixpkgs.nixlore.dev>
+References: <433774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729#discussion_r2278807105
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#issuecomment-3191268735
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
-> @@ -18,8 +18,6 @@
->  pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
->    {
->      buildInputs = [
-> -      (import ./check-eval.nix)
+> What formatter are you using? You should try the RFC version of `nixfmt`.
 
-> just using this entrypoint won't cover all of the lib tests anymore
+No, you should not be using `nixfmt` at all. You should be using `treefmt`, which always makes sure to run the right formatters with the right configuration.
 
-Quite the contrary. The fact that this was doing an `import` rather than running nix in the derivation lead to us not running all the tests, because `check-eval.nix` was evaluated with the nix that is evaluating the `nixpkgs-lib-tests-nix-${nix.version}` derivation (and that is not what we want to test).
+You can run that:
+- by entering `nix-shell` in the nixpkgs repo and then `treefmt` (recommended) or
+- by running `nix fmt` (note the space!!)
