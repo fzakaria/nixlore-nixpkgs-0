@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tilt-ble: 0.2.4 -> 0.3.1
-Date: Fri, 15 Aug 2025 19:32:15 +0000
-Message-ID: <434046.c3192527238@nixpkgs.nixlore.dev>
-In-Reply-To: <434046@nixpkgs.nixlore.dev>
-References: <434046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 1.137.3 -> 1.138.0
+Date: Fri, 15 Aug 2025 19:36:16 +0000
+Message-ID: <433868.c3192534576@nixpkgs.nixlore.dev>
+In-Reply-To: <433868@nixpkgs.nixlore.dev>
+References: <433868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434046#issuecomment-3192527238
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433868#issuecomment-3192534576
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 434046`
-Commit: `05d8040c468e7992a3182744adb2c674cdc8e3f9`
+Command: `nixpkgs-review pr 433868`
+Commit: `c11ccf7f1a612ba6e74123f5484a215311f23e0d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-component-tests.tilt_ble
-- python312Packages.tilt-ble
-- python312Packages.tilt-ble.dist
-- python313Packages.tilt-ble
-- python313Packages.tilt-ble.dist
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
