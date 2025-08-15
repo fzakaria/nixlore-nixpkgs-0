@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.electrum-ecc: 0.0.6 -> 0.0.7
-Date: Fri, 15 Aug 2025 15:38:14 +0000
-Message-ID: <434005.patch.b8024fc69145@nixpkgs.nixlore.dev>
-In-Reply-To: <434005@nixpkgs.nixlore.dev>
-References: <434005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jspecify: init at 1.0.0
+Date: Fri, 15 Aug 2025 15:38:28 +0000
+Message-ID: <433781.c3191879839@nixpkgs.nixlore.dev>
+In-Reply-To: <433781@nixpkgs.nixlore.dev>
+References: <433781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434005/commits/b8024fc691454177963054027fde06a446282127
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433781#issuecomment-3191879839
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/electrum-ecc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Can use makeWrapper to create a bin?
 
-diff --git a/pkgs/development/python-modules/electrum-ecc/default.nix b/pkgs/development/python-modules/electrum-ecc/default.nix
-index f162b894da4b..37db42c2a6a4 100644
---- a/pkgs/development/python-modules/electrum-ecc/default.nix
-+++ b/pkgs/development/python-modules/electrum-ecc/default.nix
-@@ -19,14 +19,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "electrum-ecc";
--  version = "0.0.6";
-+  version = "0.0.7";
-   pyproject = true;
-   build-system = [ setuptools ];
- 
-   src = fetchPypi {
-     pname = "electrum_ecc";
-     inherit version;
--    hash = "sha256-Y2DHH7CLUdgKRV6TjxJrpMeQvnS6ImRh1U16OqaJC4k=";
-+    hash = "sha256-7UE04dv/D9gwInZMasyXoCzeNRKSfXxB9NSLmgbpH7I=";
-   };
- 
-   env = {
+JSpecify is just a JAR with a handful of (important!) annotations in it. There's no `main` routine to wrap in a binary.
