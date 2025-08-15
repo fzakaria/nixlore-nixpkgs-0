@@ -1,56 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.cookidoo-api: 0.13.0 -> 0.14.0
-Date: Fri, 15 Aug 2025 21:16:02 +0000
-Message-ID: <434078.patch.ac5fc81b0910@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.python-snoo: 0.7.0 -> 0.8.3
+Date: Fri, 15 Aug 2025 21:16:03 +0000
+Message-ID: <434078.patch.4a40a27bad98@nixpkgs.nixlore.dev>
 In-Reply-To: <434078@nixpkgs.nixlore.dev>
 References: <434078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434078/commits/ac5fc81b0910c81ee2f41eb3291c16394306987f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434078/commits/4a40a27bad98cadf9e887222d36911d79885bdcf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/miaucl/cookidoo-api/releases/tag/0.14.0
+https://github.com/Lash-L/python-snoo/blob/v0.8.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/cookidoo-api/default.nix | 6 ++++--
+ pkgs/development/python-modules/python-snoo/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cookidoo-api/default.nix b/pkgs/development/python-modules/cookidoo-api/default.nix
-index 6cbc60a8076d..3565c2cfbc83 100644
---- a/pkgs/development/python-modules/cookidoo-api/default.nix
-+++ b/pkgs/development/python-modules/cookidoo-api/default.nix
-@@ -4,6 +4,7 @@
-   aioresponses,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/python-snoo/default.nix b/pkgs/development/python-modules/python-snoo/default.nix
+index 73fc64965117..25b5be31d08e 100644
+--- a/pkgs/development/python-modules/python-snoo/default.nix
++++ b/pkgs/development/python-modules/python-snoo/default.nix
+@@ -4,20 +4,21 @@
    fetchFromGitHub,
-+  isodate,
-   lib,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -13,14 +14,14 @@
+   poetry-core,
+   aiohttp,
++  aiomqtt,
+   freenub,
+   mashumaro,
+ }:
  
  buildPythonPackage rec {
-   pname = "cookidoo-api";
--  version = "0.13.0";
-+  version = "0.14.0";
+   pname = "python-snoo";
+-  version = "0.7.0";
++  version = "0.8.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "miaucl";
-     repo = "cookidoo-api";
-     tag = version;
--    hash = "sha256-QFOGue5VzM1mrgw+WWBvb5dreDUlmBoYv/vEzQta+LA=";
-+    hash = "sha256-EWAD33ZF1k76FujQdgBaIzx06zmqh0CfdpknWrs0YLU=";
+     owner = "Lash-L";
+     repo = "python-snoo";
+     tag = "v${version}";
+-    hash = "sha256-AHCQeajCUCDjLmlbSrVmp2C9NB2naXsYAe6mCbWQfmQ=";
++    hash = "sha256-V+abmzQhzbRY+aJDThV+qXExNLKiahwxVR8WnXEP1vc=";
    };
  
-   build-system = [ setuptools ];
-@@ -28,6 +29,7 @@ buildPythonPackage rec {
-   dependencies = [
-     aiofiles
-     aiohttp
-+    isodate
-   ];
+   postPatch = ''
+@@ -29,6 +30,7 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "cookidoo_api" ];
+   dependencies = [
+     aiohttp
++    aiomqtt
+     freenub
+     mashumaro
+   ];
