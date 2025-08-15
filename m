@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Fri, 15 Aug 2025 06:35:14 +0000
-Message-ID: <433247.rc2278396810@nixpkgs.nixlore.dev>
-In-Reply-To: <433247.patch.5a204b9df5b8@nixpkgs.nixlore.dev>
-References: <433247@nixpkgs.nixlore.dev> <433247.patch.5a204b9df5b8@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 06:36:43 +0000
+Message-ID: <433247.rc2278398170@nixpkgs.nixlore.dev>
+In-Reply-To: <433247.rc2278396810@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev> <433247.rc2278396810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2278396810
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2278398170
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      xorgproto
 > +    ];
 
-vtk should be in the buildInputs and not be propagated by occt.
+just fixed this!
