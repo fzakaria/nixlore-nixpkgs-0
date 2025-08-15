@@ -1,22 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: jailbreak and patch tests
-Date: Fri, 15 Aug 2025 16:36:41 +0000
-Message-ID: <432513.rc2279450656@nixpkgs.nixlore.dev>
-In-Reply-To: <432513.rc2265276528@nixpkgs.nixlore.dev>
-References: <432513@nixpkgs.nixlore.dev> <432513.rc2265276528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Heroic: fix helper programs
+Date: Fri, 15 Aug 2025 18:31:08 +0000
+Message-ID: <432183.rc2279646658@nixpkgs.nixlore.dev>
+In-Reply-To: <432183.rc2273166703@nixpkgs.nixlore.dev>
+References: <432183@nixpkgs.nixlore.dev> <432183.rc2273166703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432513#discussion_r2279450656
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2279646658
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -83,6 +83,15 @@ in
->    ormolu = doDistribute self.ormolu_0_7_7_0;
->    stylish-haskell = doDistribute self.stylish-haskell_0_15_0_1;
->  
-> +  # 2025-08-10: Tests fail, but fix is not released yet https://github.com/clash-lang/ghc-typelits-natnormalise/issues/89
+> diff --git a/pkgs/by-name/ga/galaxy-dummy-service_0_2_0/package.nix b/pkgs/by-name/ga/galaxy-dummy-service_0_2_0/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "galaxy-dummy-service";
+> +  inherit (comet) version src;
+> +  sourceRoot = "${finalAttrs.src.name}/dummy-service";
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    ninja
+> +    pkgsCross.mingwW64.buildPackages.gcc
 
-`includes` and `excludes`, specifically
+The answer I got in the Nix Cross matrix channel is that because it depends on the win32 API, this is probably the way to do it.
