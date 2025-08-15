@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.temporalio:_1.12.0_=E2=86=92_1.?= =?utf-8?q?15.0?=
-Date: Thu, 14 Aug 2025 20:21:32 +0000
-Message-ID: <431733.merged.1755202892@nixpkgs.nixlore.dev>
-In-Reply-To: <431733@nixpkgs.nixlore.dev>
-References: <431733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
+Date: Fri, 15 Aug 2025 04:40:25 +0000
+Message-ID: <431871.c3190591714@nixpkgs.nixlore.dev>
+In-Reply-To: <431871@nixpkgs.nixlore.dev>
+References: <431871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431733
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871#issuecomment-3190591714
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a0457c1aaa5e7f93b3edd7641ac84c0df903e14.
+Copied locally and swapped to version 150, works for me. :+1:
