@@ -1,59 +1,67 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "Varun Narravula" <varun@snare.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bruno: 2.8.1 -> 2.9.1
-Date: Fri, 15 Aug 2025 00:30:35 +0000
-Message-ID: <433851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bruno: 2.8.1 -> 2.9.1
+Date: Fri, 15 Aug 2025 00:30:36 +0000
+Message-ID: <433851.patch.2846ea65b8cd@nixpkgs.nixlore.dev>
+In-Reply-To: <433851@nixpkgs.nixlore.dev>
+References: <433851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433851/commits/2846ea65b8cd759684d384b6d4439ce159ee39f4
 X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `bruno` to 2.9.1. The automatic update PR crashes since a new package, `@usebruno/filestore`, was not being built in the derivation.
-
-Changelog: https://github.com/usebruno/bruno/compare/v2.8.1...v2.9.1
-
-Supersedes #433573.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/br/bruno-cli/package.nix | 1 +
+ pkgs/by-name/br/bruno/package.nix     | 7 ++++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433851
-base-commit: 6bd6f2e9e8d96d52e92bdab19d837411b08e3a66
+diff --git a/pkgs/by-name/br/bruno-cli/package.nix b/pkgs/by-name/br/bruno-cli/package.nix
+index 3f7e1f9cfddf..9088460b5ffd 100644
+--- a/pkgs/by-name/br/bruno-cli/package.nix
++++ b/pkgs/by-name/br/bruno-cli/package.nix
+@@ -44,6 +44,7 @@ buildNpmPackage {
+     npm run build --workspace=packages/bruno-graphql-docs
+     npm run build --workspace=packages/bruno-converters
+     npm run build --workspace=packages/bruno-query
++    npm run build --workspace=packages/bruno-filestore
+     npm run build --workspace=packages/bruno-requests
+ 
+     npm run sandbox:bundle-libraries --workspace=packages/bruno-js
+diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+index adeaa60a8119..55a4c6d0ea86 100644
+--- a/pkgs/by-name/br/bruno/package.nix
++++ b/pkgs/by-name/br/bruno/package.nix
+@@ -19,20 +19,20 @@
+ 
+ buildNpmPackage rec {
+   pname = "bruno";
+-  version = "2.8.1";
++  version = "2.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "usebruno";
+     repo = "bruno";
+     tag = "v${version}";
+-    hash = "sha256-+Ce9jjOZH0kFj4EfRgAabUDA9iRmHq7umVD9pOqGBbw=";
++    hash = "sha256-xJJHgpckyli7cXM761THtdNVHfmeVBCVCqywoISiI60=";
+ 
+     postFetch = ''
+       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-+ecdxq5YwZdWRATl1Jc3BaDfyVW5n4T4flCLqzFoVIQ=";
++  npmDepsHash = "sha256-R8bqm2/TU425h7pRQQYrOmteu/UotMfHMz/pe2xkTfU=";
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
+   nativeBuildInputs = [
+@@ -100,6 +100,7 @@ buildNpmPackage rec {
+     npm run build --workspace=packages/bruno-converters
+     npm run build --workspace=packages/bruno-app
+     npm run build --workspace=packages/bruno-query
++    npm run build --workspace=packages/bruno-filestore
+     npm run build --workspace=packages/bruno-requests
+ 
+     npm run sandbox:bundle-libraries --workspace=packages/bruno-js
