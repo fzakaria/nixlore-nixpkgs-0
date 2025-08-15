@@ -1,15 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uv: 0.8.6 -> 0.8.11
-Date: Fri, 15 Aug 2025 20:33:33 +0000
-Message-ID: <432133.c3192669566@nixpkgs.nixlore.dev>
-In-Reply-To: <432133@nixpkgs.nixlore.dev>
-References: <432133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd/{homed,userdbd}: add module options, SSH integration support
+Date: Fri, 15 Aug 2025 20:35:54 +0000
+Message-ID: <432439.merged.1755290154@nixpkgs.nixlore.dev>
+In-Reply-To: <432439@nixpkgs.nixlore.dev>
+References: <432439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432133#issuecomment-3192669566
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432439
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's why I added the nixpkgs version as the final fallback, so that we are guaranteed to always find our binary, in case no other instance has been specified.
+Merged into master as 280435063326fbd750e699e823c5035359a252ae.
