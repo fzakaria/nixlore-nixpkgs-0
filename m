@@ -1,66 +1,66 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "Andrew Kvalheim" <andrew@kvalhe.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.busylight-for-humans: add optional dependencies of busyserve
-Date: Fri, 15 Aug 2025 14:54:18 +0000
-Message-ID: <433998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.busylight-for-humans: add optional dependencies of busyserve
+Date: Fri, 15 Aug 2025 14:54:19 +0000
+Message-ID: <433998.patch.53ff77e65465@nixpkgs.nixlore.dev>
+In-Reply-To: <433998@nixpkgs.nixlore.dev>
+References: <433998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433998/commits/53ff77e6546572980ebdee2c8d84b464ddb8befc
 X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BusyLight for Humans [includes a web server](https://jnyjny.github.io/busylight/api/) which currently fails to run:
-```console
-$ nix-shell --packages 'python3Packages.busylight-for-humans' --run 'busyserve'
-The package `uvicorn` is missing, unable to serve the busylight API.
-```
-This change makes available [its dependencies](https://github.com/JnyJny/busylight/blob/v0.35.2/pyproject.toml#L26):
-```console
-$ nix-shell --packages 'python3Packages.busylight-for-humans.overridePythonAttrs (p: { dependencies = p.dependencies ++ p.optional-dependencies.webapi; })' --run 'busyserve'
-INFO:     Started server process [47202]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-```
-## Things done
+Before:
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+    $ nix-shell --packages 'python3Packages.busylight-for-humans' --run 'busyserve'
+    The package `uvicorn` is missing, unable to serve the busylight API.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+After:
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+    $ nix-shell --packages 'python3Packages.busylight-for-humans.overridePythonAttrs (p: { dependencies = p.dependencies ++ p.optional-dependencies.webapi; })' --run 'busyserve'
+    INFO:     Started server process [47202]
+    INFO:     Waiting for application startup.
+    INFO:     Application startup complete.
+    INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 
+Upstream: https://github.com/JnyJny/busylight/blob/v0.35.2/pyproject.toml#L26
 ---
+ .../python-modules/busylight-for-humans/default.nix      | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/433998
-base-commit: 90f0db1b38586591f6ccb9fda34d07642a074cc4
+diff --git a/pkgs/development/python-modules/busylight-for-humans/default.nix b/pkgs/development/python-modules/busylight-for-humans/default.nix
+index f60436f64846..ea27f5bcaef8 100644
+--- a/pkgs/development/python-modules/busylight-for-humans/default.nix
++++ b/pkgs/development/python-modules/busylight-for-humans/default.nix
+@@ -3,6 +3,7 @@
+   bitvector-for-humans,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fastapi,
+   hidapi,
+   loguru,
+   poetry-core,
+@@ -11,6 +12,7 @@
+   pytestCheckHook,
+   pythonOlder,
+   typer,
++  uvicorn,
+   webcolors,
+   udevCheckHook,
+ }:
+@@ -40,6 +42,13 @@ buildPythonPackage rec {
+     webcolors
+   ];
+ 
++  optional-dependencies = {
++    webapi = [
++      fastapi
++      uvicorn
++    ];
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mock
