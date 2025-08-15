@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
-Date: Fri, 15 Aug 2025 10:39:49 +0000
-Message-ID: <433774.c3191223590@nixpkgs.nixlore.dev>
-In-Reply-To: <433774@nixpkgs.nixlore.dev>
-References: <433774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] draupnir: 2.6.0 -> 2.6.1
+Date: Fri, 15 Aug 2025 10:41:51 +0000
+Message-ID: <433957.merged.1755254511@nixpkgs.nixlore.dev>
+In-Reply-To: <433957@nixpkgs.nixlore.dev>
+References: <433957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#issuecomment-3191223590
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433957
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Guys, what am I doing wrong? (
-> 
-> I haven't worked with ci before and at the moment I don't understand at all what he doesn't like (
-
-What formatter are you using?  You should try the RFC version of `nixfmt`.
+Merged into release-25.05 as 5e399536fd85526e8d8d587631426a0f16ce6679.
