@@ -1,29 +1,20 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jspecify: init at 1.0.0
-Date: Fri, 15 Aug 2025 01:31:07 +0000
-Message-ID: <433781.rc2278051437@nixpkgs.nixlore.dev>
-In-Reply-To: <433781.patch.6098ce731ce1@nixpkgs.nixlore.dev>
-References: <433781@nixpkgs.nixlore.dev> <433781.patch.6098ce731ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] protonmail-export: init at 1.0.5
+Date: Fri, 15 Aug 2025 01:31:32 +0000
+Message-ID: <433866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433781#discussion_r2278051437
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/jspecify/package.nix b/pkgs/by-name/js/jspecify/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    homepage = "https://jspecify.dev";
-> +    description = "Standard Annotations for Java Static Analysis";
-> +    license = lib.licenses.asl20;
-> +    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-> +    platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [ msgilligan ];
-> +  };
-> +}
+Bot-based backport to `release-25.05`, triggered by a label in #421159.
 
-```suggestion
-})
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/433866
+base-commit: 3634657dc244b3e4868a9b37b7243ea33aa786ec
