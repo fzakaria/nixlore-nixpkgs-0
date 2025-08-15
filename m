@@ -1,28 +1,52 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxinput: 0.4.0 -> 0.6.1
-Date: Fri, 15 Aug 2025 23:00:05 +0000
-Message-ID: <434095.c3192960983@nixpkgs.nixlore.dev>
-In-Reply-To: <434095@nixpkgs.nixlore.dev>
-References: <434095@nixpkgs.nixlore.dev>
+Subject: cudaPackages: setting NIX_DEBUG breaks RUNPATH of resulting binaries
+Date: Fri, 15 Aug 2025 23:01:16 +0000
+Message-ID: <434096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434095#issuecomment-3192960983
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434096
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Running with `NIX_DEBUG` set to a level greater than zero (both with integer and string literals) causes different output: `RUNPATH` entries are missing from the produced binaries! This occurs:
 
-## `nixpkgs-review` result
+- for both `env.NIX_DEBUG` and `NIX_DEBUG` when `__structuredAttrs` is `false` or unset
+- for only `env.NIX_DEBUG` when `__structuredAttrs` is `true`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It's likely caused by something in one of our setup hooks taking an odd branch.
 
-Command: `nixpkgs-review`
-Commit: `4c37c67bbe11e5c92a9d5df182bb7e363a5fa00b`
+Building `saxpy` with
+
+```console
+NIXPKGS_CONFIG=~/.config/nixpkgs/config-sm_89.nix nom build --impure .#cudaPackages_12.saxpy
+```
+
+where 
+
+```console
+$ cat ~/.config/nixpkgs/config-sm_89.nix
+{
+  allowUnfree = true;
+  cudaSupport = true;
+  cudaCapabilities = [ "8.9" ];
+}
+```
+
+the output has the following `RUNPATH`:
+
+```console
+$ patchelf --print-rpath ./result/bin/saxpy 
+/run/opengl-driver/lib:/nix/store/bpgbzpzv10raqcvk55xsrhb9vbg96r6g-libcublas-12.8.4.1-lib/lib:/nix/store/31wgl4db2zq67jlw6nk1rzggb36isc44-cuda_cudart-12.8.90-lib/lib:/nix/store/lmn7lwydprqibdkghw7wgcn21yhllz13-glibc-2.40-66/lib:/nix/store/fkw48vh7ivlvlmhp4j30hy2gvg00jgin-gcc-14.3.0-lib/lib
+```
+
+Modifying `pkgs/development/cuda-modules/packages/saxpy/package.nix` and setting `env.NIX_DEBUG = 1;` and building again, the output has this `RUNPATH`:
+
+```console
+$ patchelf --print-rpath ./result/bin/saxpy
+/run/opengl-driver/lib:/nix/store/lmn7lwydprqibdkghw7wgcn21yhllz13-glibc-2.40-66/lib:/nix/store/fkw48vh7ivlvlmhp4j30hy2gvg00jgin-gcc-14.3.0-lib/lib
+```
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- voxinput
+GitHub: https://github.com/NixOS/nixpkgs/issues/434096
