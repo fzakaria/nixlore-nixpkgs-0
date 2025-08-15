@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.84.3 -> 2.84.4
-Date: Fri, 15 Aug 2025 13:32:39 +0000
-Message-ID: <432703.merged.1755264759@nixpkgs.nixlore.dev>
-In-Reply-To: <432703@nixpkgs.nixlore.dev>
-References: <432703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: silence various warnings
+Date: Fri, 15 Aug 2025 14:59:51 +0000
+Message-ID: <432704.r3124067562@nixpkgs.nixlore.dev>
+In-Reply-To: <432704@nixpkgs.nixlore.dev>
+References: <432704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432703
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432704#pullrequestreview-3124067562
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e528959d6f5b8e17b9f60bdd862b0c06798dc1f5.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
