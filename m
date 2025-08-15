@@ -1,46 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexrosette" <alexrosette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.236.0 -> 1.236.1
-Date: Fri, 15 Aug 2025 17:28:17 +0000
-Message-ID: <434026.patch.2fa539d70dc9@nixpkgs.nixlore.dev>
-In-Reply-To: <434026@nixpkgs.nixlore.dev>
-References: <434026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
+Date: Fri, 15 Aug 2025 17:29:46 +0000
+Message-ID: <433774.c3192259064@nixpkgs.nixlore.dev>
+In-Reply-To: <433774@nixpkgs.nixlore.dev>
+References: <433774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434026/commits/2fa539d70dc9397353f5ea619eacdda939b1ff08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#issuecomment-3192259064
+X-GitHub-Login: alexrosette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Almost there! Your own two commits now are correct. But you accidentally touched 4 other commits in your rebase. This means they now show up as other commits in this PR (you can see 6 commits now in the commits tab).
+> 
+> You'll need to do another interactive rebase and just drop these 4 commits that are not yours and then force push again.
 
-diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
-index 1cbd7b8ba265..b863092bd74a 100644
---- a/pkgs/by-name/wa/wasm-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-tools/package.nix
-@@ -6,20 +6,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.236.0";
-+  version = "1.236.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-tools";
-     tag = "v${version}";
--    hash = "sha256-gw5LIfbrJojsK7g8sMLBGXKJbME8MMtLm1ytVR1Zbmo=";
-+    hash = "sha256-kg8I74i5MlsrmFGeHMFDs+FyuCNqNwj8buJE/apRMkg=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-/ixFvNTh1loXd3CPzNzGMGDbQPnGUtp/XaoK/7dW48Q=";
-+  cargoHash = "sha256-5QUYWhWfmvvmHxlpPNT3nQmRb2D17XGkcHTzwvdjh6g=";
-   cargoBuildFlags = [
-     "--package"
-     "wasm-tools"
+By the way, yes, I was also surprised when I saw the commits related to python. I'll fix everything now! Thank you very much for spending time on me and helping me understand how this system works
