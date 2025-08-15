@@ -1,27 +1,27 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/systemd/{homed,userdbd}: add module options, SSH integration support
-Date: Fri, 15 Aug 2025 15:30:06 +0000
-Message-ID: <432439.rc2279270361@nixpkgs.nixlore.dev>
-In-Reply-To: <432439.patch.8fdcd28f9d7d@nixpkgs.nixlore.dev>
-References: <432439@nixpkgs.nixlore.dev> <432439.patch.8fdcd28f9d7d@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 15:30:49 +0000
+Message-ID: <432439.rc2279273702@nixpkgs.nixlore.dev>
+In-Reply-To: <432439.patch.21a816c3ce8e@nixpkgs.nixlore.dev>
+References: <432439@nixpkgs.nixlore.dev> <432439.patch.21a816c3ce8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432439#discussion_r2279270361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432439#discussion_r2279273702
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/userdbd.nix b/nixos/modules/system/boot/systemd/userdbd.nix
-> @@ -2,17 +2,83 @@
+> diff --git a/nixos/modules/system/boot/systemd/homed.nix b/nixos/modules/system/boot/systemd/homed.nix
+> @@ -1,40 +1,114 @@
 > [...]
->      ];
->  
->      systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
+> +      type = lib.types.enum luksFileSystems;
+> +      description = ''
+> +        When creating home areas with LUKS as storage, selects the default file
+> +        system to use inside the user's LUKS volume.
+> +      '';
+> +    };
 > +
-> +    # OpenSSH requires AuthorizedKeysCommand to be owned only by root.
-> +    # Referencing `userdbctl` directly from the Nix store won't work, as
-> +    # `/nix/store` is owned by the `nixbld` group.
-> +    security.wrappers = lib.mkIf cfg.enableSSHSupport {
+> +    extraConfig = lib.mkOption {
 
-I don't think we need a wrapper for this. This could just use `/run/current-system/sw/bin/userdbctl`. At least on my system it seems to be owned by root.
+It would be nice if this was a rfc-42 style setting option instead of an extraConfig. But that's just a nitpick. Feel free to ignore.
