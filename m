@@ -1,28 +1,56 @@
-From: "a3239h" <a3239h@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Tropy (Research Photo Manager)
-Date: Fri, 15 Aug 2025 18:33:18 +0000
-Message-ID: <434033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gallery-dl: 1.30.2 -> 1.30.3, add maintainer `donteatoreo`
+Date: Fri, 15 Aug 2025 18:35:25 +0000
+Message-ID: <434034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434033
-X-GitHub-Login: a3239h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434034
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project description
+Changelog: https://github.com/mikf/gallery-dl/releases/tag/v1.30.3
+Diff: https://github.com/mikf/gallery-dl/compare/v1.30.2...v1.30.3
 
-Tropy is a tool to organize and describe research photos. It is useful when you want to transform your research folders with many photos and scanned documents into manageable archives where it is easy to find any item.
+## Things done
 
-Quoting from [the project's doc](https://docs.tropy.org/):
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-> Tropy is free open-source software that allows you to organize and describe photographs of research material.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Metadata
-
-- homepage URL: https://tropy.org/
-- source URL: https://github.com/tropy/tropy
-- license: [AGPL-3.0](https://github.com/tropy/tropy/blob/main/LICENSE)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/434033
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434034
+base-commit: 790672a37294b68ffcb2bb9dbb350bbc910ff687
