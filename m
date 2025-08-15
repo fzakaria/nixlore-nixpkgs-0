@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gtk{3,4}: get X11 out of the closure on Darwin
-Date: Thu, 14 Aug 2025 21:08:36 +0000
-Message-ID: <428426.rc2277726810@nixpkgs.nixlore.dev>
-In-Reply-To: <428426.patch.c364e9dff157@nixpkgs.nixlore.dev>
-References: <428426@nixpkgs.nixlore.dev> <428426.patch.c364e9dff157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 5.2.0 -> 5.3.0
+Date: Fri, 15 Aug 2025 07:34:35 +0000
+Message-ID: <428304.c3190848772@nixpkgs.nixlore.dev>
+In-Reply-To: <428304@nixpkgs.nixlore.dev>
+References: <428304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428426#discussion_r2277726810
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428304#issuecomment-3190848772
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-
-Perhaps split the reorganisation out of `gtk4: make x11Support actually disable X11 dependencies` commit?
+Dependant PR is in staging-next, can you rebase to it and set the target branch to staging?
