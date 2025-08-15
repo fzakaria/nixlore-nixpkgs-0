@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recoll: 1.43.2 -> 1.43.4
-Date: Fri, 15 Aug 2025 01:58:11 +0000
-Message-ID: <433870.patch.5a83366febb8@nixpkgs.nixlore.dev>
-In-Reply-To: <433870@nixpkgs.nixlore.dev>
-References: <433870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
+Date: Fri, 15 Aug 2025 01:59:32 +0000
+Message-ID: <433639.rc2278073276@nixpkgs.nixlore.dev>
+In-Reply-To: <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
+References: <433639@nixpkgs.nixlore.dev> <433639.patch.44d00e69a952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433870/commits/5a83366febb885ecbb7dd02646665babc49d3c65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#discussion_r2278073276
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/search/recoll/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libvfn/package.nix b/pkgs/by-name/li/libvfn/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "SamsungDS";
+> +    repo = "libvfn";
+> +    rev = "v${version}";
+> +    hash = "sha256-CEVjJVeDEEJcJX2/6fwKGBHDsxgN+pL7fJWvQ+iCh3Y=";
+> +  };
+> +
 
-diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index 92aac25623f1..8e15a73a6757 100644
---- a/pkgs/applications/search/recoll/default.nix
-+++ b/pkgs/applications/search/recoll/default.nix
-@@ -75,11 +75,11 @@ in
- 
- mkDerivation rec {
-   pname = "recoll";
--  version = "1.43.2";
-+  version = "1.43.4";
- 
-   src = fetchurl {
-     url = "https://www.recoll.org/${pname}-${version}.tar.gz";
--    hash = "sha256-FbDXknumjktcikOfAe4FKtPmggJGGHasq8dpD+8mNzE=";
-+    hash = "sha256-QsciFCPPThcOlMoAx24ykigfHSEopnUtViquHf1kNMs=";
-   };
- 
-   mesonFlags = [
+```suggestion
+
+  strictDeps = true;
+
+```
