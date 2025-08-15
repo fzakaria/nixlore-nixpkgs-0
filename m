@@ -1,42 +1,29 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: 0.11.0 -> 0.11.1
-Date: Fri, 15 Aug 2025 08:02:59 +0000
-Message-ID: <433929.patch.c04eb740c56c@nixpkgs.nixlore.dev>
-In-Reply-To: <433929@nixpkgs.nixlore.dev>
-References: <433929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
+Date: Fri, 15 Aug 2025 08:03:18 +0000
+Message-ID: <433639.rc2278496784@nixpkgs.nixlore.dev>
+In-Reply-To: <433639.rc2276494564@nixpkgs.nixlore.dev>
+References: <433639@nixpkgs.nixlore.dev> <433639.rc2276494564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433929/commits/c04eb740c56caf9f3bf07f124861d2905268caad
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#discussion_r2278496784
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bottom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/libvfn/package.nix b/pkgs/by-name/li/libvfn/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  postPatch = ''
+> +    patchShebangs scripts/trace.pl scripts/ctags.sh scripts/sparse.py
+> +  '';
+> +
+> +  mesonFlags = [
+> +    "-Ddocs=disabled"
+> +    "-Dlibnvme=disabled"
+> +    "-Dprofiling=false"
 
-diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index 7bcef5d4c7f1..e01af01180c0 100644
---- a/pkgs/by-name/bo/bottom/package.nix
-+++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bottom";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = "bottom";
-     tag = version;
--    hash = "sha256-7AK1Nf10nT2Zbu/s7rkCfGuxFa3iIFeh2hy5XbJTSPo=";
-+    hash = "sha256-qxs205EQ4cb4oIWWAHw2xuS78ViHCHUVcV3YjCTzoT0=";
-   };
- 
--  cargoHash = "sha256-IpAliZvmhOZw+94kgmfd3Rif8mcqe3LRR5q+i2JLY+s=";
-+  cargoHash = "sha256-GQYnsnc1Yogt/sIuVWO7qlZ7DLzwLn8LvW09njY8COA=";
- 
-   nativeBuildInputs = [
-     autoAddDriverRunpath
+It *should* be installed into $out/share/doc fairly automatically for you. If that doesn't happen then you might need to manually install them. 
+
+It might also be a good idea to split docs out to their own output: see [Nixpkgs manual, "Multiple-output packages"](https://ryantm.github.io/nixpkgs/stdenv/multiple-output/)
