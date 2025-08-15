@@ -1,31 +1,30 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Fri, 15 Aug 2025 23:32:58 +0000
-Message-ID: <432957.rc2280026368@nixpkgs.nixlore.dev>
-In-Reply-To: <432957.rc2279741662@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev> <432957.rc2279741662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-initrd: silence various warnings
+Date: Fri, 15 Aug 2025 23:48:38 +0000
+Message-ID: <432704.c3193013414@nixpkgs.nixlore.dev>
+In-Reply-To: <432704@nixpkgs.nixlore.dev>
+References: <432704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2280026368
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432704#issuecomment-3193013414
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-> @@ -13,114 +13,142 @@ let
-> [...]
->    };
-> +
-> +  getOptionalAttrs =
-> +    names: attrs: lib.getAttrs (lib.intersectLists names (lib.attrNames attrs)) attrs;
->  in
-> 
-> +# We currently still rely on this custom overrider `<env-pkg>.override`,
-> +# as fixing the structured attribute support would change the `<pkg>.overrideAttrs` interface.
+> Trying to build `nixosTests.systemd-initrd-simple`, it freezes immediately with `systemd[1]: Freezing execution.` Not sure why.
 
-The approaches I considered includes:
+Interesting. I ran the test for `ProtectSystem=false` but not for making an empty `/usr`, since I assumed (wrongly) it would work. Perhaps making an empty `/usr` won't work after all. I'll revert it back to the previous approach.
 
-1. Moving under `env` the variables to pass to the builder. This way we don't need to change the Perl build script.
+The "Freezing execution" means systemd crashed. It looks like it does make `/usr` read-only successfully, so something later must behave differently when `ProtectSystem` takes effect which causes it to crash:
 
-2. Enforce `__structuredAttrs = true` for all constructed packages and pass everythong consistently via `NIX_ATTRS_JSON_FILE`. This way we avoid the manual serialization of `[ { paths = ; priority = ; } ]` completely.
+```
+machine # [    2.532235] Run /init as init process
+machine # [    2.653999] input: QEMU QEMU USB Keyboard as /devices/platform/4010000000.pcie/pci0000:00/0000:00:0a.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input1
+machine # [    2.661354] systemd[1]: Successfully made /usr/ read-only.
+machine # [    2.671333] systemd[1]: systemd 257.6 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF -XKBCOMMON +UTMP -SYSVINIT +LIBARCHIVE)
+machine # [    2.672085] systemd[1]: Detected virtualization qemu.
+machine # [    2.672391] systemd[1]: Detected architecture arm64.
+machine # [    2.672640] systemd[1]: Running in initrd.
+machine # [    2.676972] systemd[1]: Freezing execution.
+```
