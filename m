@@ -1,27 +1,17 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "c31io" <c31io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Fri, 15 Aug 2025 08:15:50 +0000
-Message-ID: <433895.rc2278512809@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.rc2278423718@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.rc2278423718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatbox: 1.15.2 -> 1.15.4
+Date: Fri, 15 Aug 2025 08:17:29 +0000
+Message-ID: <433611.r3123225637@nixpkgs.nixlore.dev>
+In-Reply-To: <433611@nixpkgs.nixlore.dev>
+References: <433611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2278512809
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433611#pullrequestreview-3123225637
+X-GitHub-Login: c31io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  wrapGAppsHook4,
-> +  gdk-pixbuf,
-> +  glib,
-> +  adwaita-icon-theme,
-> +  gtk4,
-> +  libadwaita,
-> +  openssl,
-> +}:
+Approved.
 
-Resolved. Thank you very much for your time and awesome feedback!
+Reviewed-by: c31io <c31io@users.noreply.github.com>
