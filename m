@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spifory" <spifory@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ca-certs-nss: 3.114 -> 3.115
-Date: Fri, 15 Aug 2025 19:46:07 +0000
-Message-ID: <434050.patch.70b9b7c6f84d@nixpkgs.nixlore.dev>
-In-Reply-To: <434050@nixpkgs.nixlore.dev>
-References: <434050@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tuta-desktop_299.250725.1_=E2=86=92_301.250806.?= =?utf-8?q?1?=
+Date: Fri, 15 Aug 2025 19:46:11 +0000
+Message-ID: <434051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434050/commits/70b9b7c6f84d44dc2dbc159d316052012e295edc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434051
+X-GitHub-Login: spifory
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ca-certs-nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-index 75e3408ecb5b..761b56a605b9 100644
---- a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-+++ b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
-@@ -14,13 +14,13 @@
- 
- buildDunePackage rec {
-   pname = "ca-certs-nss";
--  version = "3.114";
-+  version = "3.115";
- 
-   minimalOCamlVersion = "4.13";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ca-certs-nss/releases/download/v${version}/ca-certs-nss-${version}.tbz";
--    hash = "sha256-FvoT5uEZDFlUJcgg+0vjylSYd/HPXbaQ/oXaFRUveSo=";
-+    hash = "sha256-cjjvrekr6i7aEj0Ne/+Jhgdi7lf89xh07FlHuS5nOA8=";
-   };
- 
-   propagatedBuildInputs = [
+- Stable (25.05)
+
+### Package name
+
+tuta-desktop
+
+### Upstream version
+
+301.250806.1
+
+### Nixpkgs version
+
+299.250725.1
+
+### Changelog
+
+https://github.com/tutao/tutanota/releases/tag/tutanota-release-301.250806.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@awwpotato @s0ssh 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/434051
