@@ -1,20 +1,36 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "frantathefranta" <fb@franta.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] conman: init at 0.3.1
-Date: Fri, 15 Aug 2025 22:23:56 +0000
-Message-ID: <434092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add frantathefranta
+Date: Fri, 15 Aug 2025 22:23:57 +0000
+Message-ID: <434092.patch.15158d13d452@nixpkgs.nixlore.dev>
+In-Reply-To: <434092@nixpkgs.nixlore.dev>
+References: <434092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434092/commits/15158d13d45233205b1e0002d9444d66c79c9b00
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #430136 to `release-25.05`.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5d75012b621292c8215f70f68b1640c5f07eb790)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/434092
-base-commit: c569c9f944fa190ff555667d002e05b9c6095d48
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 80865df928d4..1d99109a5b5f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8410,6 +8410,12 @@
+     githubId = 10290864;
+     name = "Peter Frank";
+   };
++  frantathefranta = {
++    github = "frantathefranta";
++    githubId = 64412753;
++    name = "Franta Bartik";
++    email = "fb@franta.us";
++  };
+   franzmondlichtmann = {
+     name = "Franz Schroepf";
+     email = "franz-schroepf@t-online.de";
