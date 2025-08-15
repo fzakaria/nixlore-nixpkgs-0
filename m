@@ -1,52 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tomcat: 11.0.9 -> 11.0.10
-Date: Fri, 15 Aug 2025 16:13:00 +0000
-Message-ID: <433609.c3192052136@nixpkgs.nixlore.dev>
-In-Reply-To: <433609@nixpkgs.nixlore.dev>
-References: <433609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediamtx: 1.13.1 -> 1.14.0
+Date: Fri, 15 Aug 2025 16:13:03 +0000
+Message-ID: <434010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433609#issuecomment-3192052136
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434010
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/bluenviron/mediamtx/releases/tag/v1.14.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 433609`
-Commit: `2dae4e519d36711e4f23d5f26227afde7f27e9f6`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- tomcat (tomcat11)
-- tomcat.webapps (tomcat11.webapps)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tomcat (tomcat11)
-- tomcat.webapps (tomcat11.webapps)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- tomcat (tomcat11)
-- tomcat.webapps (tomcat11.webapps)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- tomcat (tomcat11)
-- tomcat.webapps (tomcat11.webapps)
+GitHub: https://github.com/NixOS/nixpkgs/pull/434010
+base-commit: 3453e2e60063b857ac88d3d2a8ff1317dbd033dd
