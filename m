@@ -1,15 +1,29 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-08-04 -> 0-unstable-2025-08-11
-Date: Fri, 15 Aug 2025 16:32:59 +0000
-Message-ID: <432918.merged.1755275579@nixpkgs.nixlore.dev>
-In-Reply-To: <432918@nixpkgs.nixlore.dev>
-References: <432918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
+Date: Fri, 15 Aug 2025 19:30:05 +0000
+Message-ID: <432957.rc2279741662@nixpkgs.nixlore.dev>
+In-Reply-To: <432957.patch.1b0981b3cbf6@nixpkgs.nixlore.dev>
+References: <432957@nixpkgs.nixlore.dev> <432957.patch.1b0981b3cbf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432918
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2279741662
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cf5acf9bb6393a25b13aa89fbe0d80c926b0915.
+> diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+> @@ -13,114 +13,142 @@ let
+> [...]
+>    };
+> +
+> +  getOptionalAttrs =
+> +    names: attrs: lib.getAttrs (lib.intersectLists names (lib.attrNames attrs)) attrs;
+>  in
+> 
+> +# We currently still rely on this custom overrider `<env-pkg>.override`,
+> +# as fixing the structured attribute support would change the `<pkg>.overrideAttrs` interface.
+
+Why is "changing the overrideAttrs interface" considered to be a problem?
+
+In which way would this interface change?
