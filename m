@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Raroh73" <Raroh73@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-08-10
-Date: Fri, 15 Aug 2025 11:59:10 +0000
-Message-ID: <432489.c3191347109@nixpkgs.nixlore.dev>
-In-Reply-To: <432489@nixpkgs.nixlore.dev>
-References: <432489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.38.1 -> 0.38.3
+Date: Fri, 15 Aug 2025 12:25:48 +0000
+Message-ID: <432125.r3123735611@nixpkgs.nixlore.dev>
+In-Reply-To: <432125@nixpkgs.nixlore.dev>
+References: <432125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3191347109
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432125#pullrequestreview-3123735611
+X-GitHub-Login: Raroh73
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will revert and redo the merge.
+Approved.
 
-OK, yeah that makes more sense than trying to figure this out manually.
+Reviewed-by: Raroh73 <Raroh73@users.noreply.github.com>
