@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerlab: 0.69.2 -> 0.69.3
-Date: Fri, 15 Aug 2025 03:23:31 +0000
-Message-ID: <433880.patch.16113881a214@nixpkgs.nixlore.dev>
-In-Reply-To: <433880@nixpkgs.nixlore.dev>
-References: <433880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-prebuilt: 0.6.3 -> 0.6.4
+Date: Fri, 15 Aug 2025 03:26:14 +0000
+Message-ID: <433849.c3190501145@nixpkgs.nixlore.dev>
+In-Reply-To: <433849@nixpkgs.nixlore.dev>
+References: <433849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433880/commits/16113881a2143e12c5f40cb8e8f2e144f5d08ec4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433849#issuecomment-3190501145
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/containerlab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/containerlab/package.nix b/pkgs/by-name/co/containerlab/package.nix
-index 13e9e3e446c9..ea77ff20085e 100644
---- a/pkgs/by-name/co/containerlab/package.nix
-+++ b/pkgs/by-name/co/containerlab/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "containerlab";
--  version = "0.69.2";
-+  version = "0.69.3";
- 
-   src = fetchFromGitHub {
-     owner = "srl-labs";
-     repo = "containerlab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wB51Q7spVe4H6ANIt+ug7s2r3sqFLTRsdMH3bgPNCKg=";
-+    hash = "sha256-RJNJ5LUCGaARn5NOSepTL/0Owr/ozFUYAvlynDTyqfY=";
-   };
- 
-   vendorHash = "sha256-28Q1R6P2rpER5RxagnsKy9W3b4FUeRRbkPPovzag//U=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433849`
+Commit: `2ab08758af775ebd8a0894a0178b34919d1726bf`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python312Packages.langgraph
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-prebuilt
+- python312Packages.langgraph-prebuilt.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python312Packages.langgraph.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph.dist
