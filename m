@@ -1,19 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rumno: init at 0-unstable-2025-08-13
-Date: Fri, 15 Aug 2025 01:07:42 +0000
-Message-ID: <433540.r3122556756@nixpkgs.nixlore.dev>
-In-Reply-To: <433540@nixpkgs.nixlore.dev>
-References: <433540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
+Date: Fri, 15 Aug 2025 01:45:28 +0000
+Message-ID: <433252.rc2278062555@nixpkgs.nixlore.dev>
+In-Reply-To: <433252.rc2278019676@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev> <433252.rc2278019676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433540#pullrequestreview-3122556756
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2278062555
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+> @@ -13,8 +13,13 @@
+> [...]
+> +  vtk,
+> +  withVtk ? false,
+>  }:
+>  
+> +let
+> +  vtk' = vtk.override { withOcct = false; };
+> +in
+>  stdenv.mkDerivation rec {
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+it's common practice we use a-without-b -> b -> a to resolve cyclic dependecy. It's fine we have a-without-b in closure a.
