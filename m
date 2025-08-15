@@ -1,39 +1,33 @@
 From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] home-assistant-custom-components.octopus_energy: 16.0.2 -> 16.1.0
-Date: Fri, 15 Aug 2025 20:37:53 +0000
-Message-ID: <434067.patch.cadd871e08a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.octopus_energy: nix-update-script regex fix
+Date: Fri, 15 Aug 2025 20:37:54 +0000
+Message-ID: <434067.patch.96601e8e33d0@nixpkgs.nixlore.dev>
 In-Reply-To: <434067@nixpkgs.nixlore.dev>
 References: <434067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434067/commits/cadd871e08a8ac54fcb4525f9bf291a96d7e8c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434067/commits/96601e8e33d0da6d0d98d0c27c43b6d2d5e01aec
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BottlecapDave/HomeAssistant-OctopusEnergy/compare/v16.0.2...v16.1.0
 ---
- .../custom-components/octopus_energy/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-components/octopus_energy/package.nix               | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-index 96ccf01ca31c..9b30430e8288 100644
+index 9b30430e8288..621b19285a42 100644
 --- a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
 +++ b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "BottlecapDave";
-   domain = "octopus_energy";
--  version = "16.0.2";
-+  version = "16.1.0";
+@@ -42,9 +42,8 @@ buildHomeAssistantComponent rec {
  
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "HomeAssistant-OctopusEnergy";
-     tag = "v${version}";
--    hash = "sha256-/lhM00CNVPoZ8oohPuJ5j0pf0Dmxym3eycdkknlaAug=";
-+    hash = "sha256-QQyDQQpVghapBUxUSlHjnrpi3tBEYLOdJiARnL4mYbc=";
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+-      "--version-regex"
+       # Ignore pre-release versions ("beta")
+-      "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
++      "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9])$"
+     ];
    };
  
-   dependencies = [ pydantic ];
