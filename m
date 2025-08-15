@@ -1,15 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.5.0 -> 0.6.0
-Date: Fri, 15 Aug 2025 07:53:05 +0000
-Message-ID: <433495.c3190876024@nixpkgs.nixlore.dev>
-In-Reply-To: <433495@nixpkgs.nixlore.dev>
-References: <433495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chickenPackages.chickenEggs: Adapt update script to infrastructure changes
+Date: Fri, 15 Aug 2025 08:07:41 +0000
+Message-ID: <433457.c3190899122@nixpkgs.nixlore.dev>
+In-Reply-To: <433457@nixpkgs.nixlore.dev>
+References: <433457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433495#issuecomment-3190876024
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433457#issuecomment-3190899122
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/charmbracelet/crush/releases/tag/v0.6.1 released
+Can we wait a little bit with this? This index file seems like a temporary solution from them. I am aware of this infrastructure change and for the last update I could successfully use a local copy of `git clone --depth 2 git://code.call-cc.org/eggs-5-latest`. But I did not want to commit this because this transmission is unencrypted.
+
+Maybe the CHICKEN team will move to another code forge to mitigate this temporary problem, then the old code would still work normally again. We can of course already run another update and deal with the `srfi-4` issue that you mentioned.
