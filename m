@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gignsky" <gignsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-plugins.synapse-http-antispam: 0.4.0 -> 0.5.0
-Date: Fri, 15 Aug 2025 09:31:57 +0000
-Message-ID: <433948.patch.38da02cfa03f@nixpkgs.nixlore.dev>
-In-Reply-To: <433948@nixpkgs.nixlore.dev>
-References: <433948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] carapace: 1.3.3 -> 1.4.1
+Date: Fri, 15 Aug 2025 09:32:28 +0000
+Message-ID: <433904.c3191093065@nixpkgs.nixlore.dev>
+In-Reply-To: <433904@nixpkgs.nixlore.dev>
+References: <433904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433948/commits/38da02cfa03fd4a20d2d5f4a90b750b10f7899c6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433904#issuecomment-3191093065
+X-GitHub-Login: gignsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65a7e5e637e5364ed6e2e76335bfec08b5c893a4)
----
- .../plugins/synapse-http-antispam.nix                         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
-index 35cc6fcf54a3..358ec737a326 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/plugins/synapse-http-antispam.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "synapse-http-antispam";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "maunium";
-     repo = "synapse-http-antispam";
-     tag = "v${version}";
--    hash = "sha256-YvgHIZ5Kr9WsX30QN8W5OJ4sxLB7EsLqUmCye3x+JQA=";
-+    hash = "sha256-hACoTd3qhmw4jfCphCYKm0lJzda4HVlRjyKjql6fte8=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433904`
+Commit: `4bc779e98bc51b4cf016d1e9f41e5bdc4fee2650`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- carapace
