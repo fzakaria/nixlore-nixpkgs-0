@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goperf: 0-unstable-2025-07-10 -> 0-unstable-2025-08-13
-Date: Sat, 16 Aug 2025 23:18:33 +0000
-Message-ID: <434112.merged.1755386313@nixpkgs.nixlore.dev>
-In-Reply-To: <434112@nixpkgs.nixlore.dev>
-References: <434112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.py-libzfs: fix gcc 14 compilation
+Date: Sat, 16 Aug 2025 23:25:15 +0000
+Message-ID: <434333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434112
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434333
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 098760e0f37f2c763d8ad0ed05f73ff281f4647f.
+Bot-based backport to `release-25.05`, triggered by a label in #412079.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434333
+base-commit: 0578959a0127c290377645f64112e439433a6c43
