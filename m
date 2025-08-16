@@ -1,15 +1,17 @@
-From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ansible-compat
-Date: Sat, 16 Aug 2025 08:10:42 +0000
-Message-ID: <434027.c3193489220@nixpkgs.nixlore.dev>
-In-Reply-To: <434027@nixpkgs.nixlore.dev>
-References: <434027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodehun: fix build at 3.0.2
+Date: Sat, 16 Aug 2025 08:30:38 +0000
+Message-ID: <433937.c3193497555@nixpkgs.nixlore.dev>
+In-Reply-To: <433937@nixpkgs.nixlore.dev>
+References: <433937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434027#issuecomment-3193489220
-X-GitHub-Login: mhkarimi1383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433937#issuecomment-3193497555
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC: @dawidd6
+Does running`npm update fsevents` like suggested in the other PR still result in an error?
+
+I’m out of town without access to a computer, so that’s the limit of what I can do at the moment.
