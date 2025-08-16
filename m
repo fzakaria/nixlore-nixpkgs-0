@@ -1,30 +1,20 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radicle-desktop: init at unstable-2025-08-15
-Date: Sat, 16 Aug 2025 13:53:44 +0000
-Message-ID: <434069.rc2280441077@nixpkgs.nixlore.dev>
-In-Reply-To: <434069.patch.eddddd63c9da@nixpkgs.nixlore.dev>
-References: <434069@nixpkgs.nixlore.dev> <434069.patch.eddddd63c9da@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lighttpd: 1.4.79 -> 1.4.80
+Date: Sat, 16 Aug 2025 13:54:50 +0000
+Message-ID: <434237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434069#discussion_r2280441077
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radicle-desktop/package.nix b/pkgs/by-name/ra/radicle-desktop/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +    scripts/check-rs
-> +  '';
-> +
-> +  passthru.env = finalAttrs.env;
-> +
-> +  meta = {
-> +    description = "Radicle desktop app";
-> +    homepage = "https://radicle.xyz";
+Bot-based backport to `release-25.05`, triggered by a label in #433524.
 
-```suggestion
-    homepage = "https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z4D5UCArafTzTQpDZNQRuqswh3ury";
-    changelog = "https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z4D5UCArafTzTQpDZNQRuqswh3ury/tree/${finalAttrs.src.rev}/CHANGELOG.md";
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434237
+base-commit: 274b922aaf2e172e1b97a8e9f8c48b5af284d19e
