@@ -1,229 +1,176 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azahar: 2122.1 -> 2123.1
-Date: Sat, 16 Aug 2025 18:23:24 +0000
-Message-ID: <434282.patch.7267ca341356@nixpkgs.nixlore.dev>
-In-Reply-To: <434282@nixpkgs.nixlore.dev>
-References: <434282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langsmith: 0.4.9 -> 0.4.14
+Date: Sat, 16 Aug 2025 18:24:01 +0000
+Message-ID: <434276.c3193832817@nixpkgs.nixlore.dev>
+In-Reply-To: <434276@nixpkgs.nixlore.dev>
+References: <434276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434282/commits/7267ca3413567c60fb7a5072a6eafa12a276b359
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434276#issuecomment-3193832817
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- .../az/azahar/fix-zstd-seekable-include.patch | 33 +++++++++++++
- pkgs/by-name/az/azahar/package.nix            | 47 ++++++++++---------
- .../az/azahar/update-cmake-lists.patch        | 43 -----------------
- 3 files changed, 57 insertions(+), 66 deletions(-)
- create mode 100644 pkgs/by-name/az/azahar/fix-zstd-seekable-include.patch
- delete mode 100644 pkgs/by-name/az/azahar/update-cmake-lists.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/az/azahar/fix-zstd-seekable-include.patch b/pkgs/by-name/az/azahar/fix-zstd-seekable-include.patch
-new file mode 100644
-index 000000000000..9b0e352ebccf
---- /dev/null
-+++ b/pkgs/by-name/az/azahar/fix-zstd-seekable-include.patch
-@@ -0,0 +1,33 @@
-+diff --git a/externals/CMakeLists.txt b/externals/CMakeLists.txt
-+index 66cbbd52ed..a8b9d41e4e 100644
-+--- a/externals/CMakeLists.txt
-++++ b/externals/CMakeLists.txt
-+@@ -230,13 +230,8 @@
-+     )
-+     target_link_libraries(zstd_seekable PUBLIC libzstd_static)
-+ 
-+-    target_link_libraries(libzstd_static INTERFACE zstd_seekable)
-+-
-+-    add_library(zstd ALIAS libzstd_static)
-+-
-+-    install(TARGETS zstd_seekable
-+-        EXPORT zstdExports
-+-    )
-++    add_library(zstd INTERFACE)
-++    target_link_libraries(zstd INTERFACE libzstd_static zstd_seekable)
-+ endif()
-+ 
-+ # ENet
-+diff --git a/src/common/zstd_compression.cpp b/src/common/zstd_compression.cpp
-+index 1e38877a1c..ac85ea1978 100644
-+--- a/src/common/zstd_compression.cpp
-++++ b/src/common/zstd_compression.cpp
-+@@ -13,7 +13,7 @@
-+ #include <mutex>
-+ #include <sstream>
-+ #include <zstd.h>
-+-#include <zstd/contrib/seekable_format/zstd_seekable.h>
-++#include <zstd_seekable.h>
-+ 
-+ #include <boost/serialization/base_object.hpp>
-+ #include <boost/serialization/unique_ptr.hpp>
-diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-index 98e2b8641f05..f8f3ede31a64 100644
---- a/pkgs/by-name/az/azahar/package.nix
-+++ b/pkgs/by-name/az/azahar/package.nix
-@@ -7,7 +7,6 @@
-   doxygen,
-   dynarmic,
-   enet,
--  fetchpatch,
-   fetchzip,
-   fmt,
-   ffmpeg_6-headless,
-@@ -25,15 +24,15 @@
-   pipewire,
-   pkg-config,
-   portaudio,
-+  python3,
-   robin-map,
-   SDL2,
--  spirv-tools,
-+  spirv-headers,
-   soundtouch,
-   stdenv,
-   vulkan-headers,
-   xbyak,
-   xorg,
--  zstd,
-   enableQtTranslations ? true,
-   qt6,
-   enableCubeb ? true,
-@@ -44,6 +43,8 @@
-   gamemode,
-   enableGamemode ? lib.meta.availableOn stdenv.hostPlatform gamemode,
-   nix-update-script,
-+  darwinMinVersionHook,
-+  apple-sdk_12,
- }:
- let
-   inherit (lib)
-@@ -55,16 +56,23 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "azahar";
--  version = "2122.1";
-+  version = "2123.1";
- 
-   src = fetchzip {
-     url = "https://github.com/azahar-emu/azahar/releases/download/${finalAttrs.version}/azahar-unified-source-${finalAttrs.version}.tar.xz";
--    hash = "sha256-RQ8dgD09cWyVWGSLzHz1oJOKia1OKr2jHqYwKaVGfxE=";
-+    hash = "sha256-Rwq1fkRCzOna04d71w175iSQnH26z7gQfwfIZhFW/90=";
-   };
- 
-+  patches = [
-+    # https://github.com/azahar-emu/azahar/pull/1305
-+    ./fix-zstd-seekable-include.patch
-+  ];
-+
-+  strictDeps = true;
-   nativeBuildInputs = [
-     cmake
-     doxygen
-+    python3
-     pkg-config
-     qt6.wrapQtAppsHook
-   ];
-@@ -94,10 +102,15 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qttools
-     soundtouch
-     SDL2
--    spirv-tools
-+    spirv-headers
-     vulkan-headers
-     xbyak
--    zstd
-+
-+    # https://github.com/azahar-emu/azahar/pull/1281
-+    # spirv-tools
-+
-+    # Azahar uses zstd_seekable which is not currently packaged in nixpkgs
-+    # zstd
-   ]
-   ++ optionals enableQtTranslations [ qt6.qttools ]
-   ++ optionals enableCubeb [ cubeb ]
-@@ -110,23 +123,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ optionals stdenv.hostPlatform.isDarwin [
-     moltenvk
--  ];
--
--  patches = [
--    # Fix boost errors
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/Tatsh/tatsh-overlay/fa2f92b888f8c0aab70414ca560b823ffb33b122/games-emulation/lime3ds/files/lime3ds-0002-boost-fix.patch";
--      hash = "sha256-XJogqvQE7I5lVHtvQja0woVlO40blhFOqnoYftIQwJs=";
--    })
--
--    # Fix boost 1.87
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/Tatsh/tatsh-overlay/5c4497d9b67fa6f2fa327b2f2ce4cb5be8c9f2f7/games-emulation/lime3ds/files/lime3ds-0003-boost-1.87-fixes.patch";
--      hash = "sha256-mwfI7fTx9aWF/EjMW3bxoz++A+6ONbNA70tT5nkhDUU=";
--    })
- 
--    # https://github.com/azahar-emu/azahar/pull/1165
--    ./update-cmake-lists.patch
-+    # error: 'lowPowerModeEnabled' is unavailable: not available on macOS
-+    apple-sdk_12
-+    (darwinMinVersionHook "12.0")
-   ];
- 
-   postPatch = ''
-@@ -144,6 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (cmakeBool "USE_SYSTEM_LIBS" true)
-     (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
-     (cmakeBool "DISABLE_SYSTEM_VMA" true)
-+    (cmakeBool "DISABLE_SYSTEM_ZSTD" true)
-     (cmakeBool "ENABLE_QT_TRANSLATION" enableQtTranslations)
-     (cmakeBool "ENABLE_CUBEB" enableCubeb)
-     (cmakeBool "USE_DISCORD_PRESENCE" useDiscordRichPresence)
-diff --git a/pkgs/by-name/az/azahar/update-cmake-lists.patch b/pkgs/by-name/az/azahar/update-cmake-lists.patch
-deleted file mode 100644
-index 4759d4c26d02..000000000000
---- a/pkgs/by-name/az/azahar/update-cmake-lists.patch
-+++ /dev/null
-@@ -1,43 +0,0 @@
--From d9e7361a174f0f491c49fe78cd96a823c65e97dd Mon Sep 17 00:00:00 2001
--From: qr243vbi <uiguruigurovich@gmail.com>
--Date: Sat, 7 Jun 2025 01:18:03 +0300
--Subject: [PATCH 1/2] Update CMakeLists.txt
--
-----
-- CMakeLists.txt | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 54051a4ef2..531c46abbe 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -16,6 +16,7 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/CMakeModules")
-- list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/externals/cmake-modules")
-- include(DownloadExternals)
-- include(CMakeDependentOption)
--+include(FindPkgConfig)
-- 
-- project(citra LANGUAGES C CXX ASM)
-- 
--
--From 679a4036e2fbb96d1d6a803f3f59ae8f01f9e691 Mon Sep 17 00:00:00 2001
--From: qr243vbi <uiguruigurovich@gmail.com>
--Date: Sat, 7 Jun 2025 12:49:07 +0300
--Subject: [PATCH 2/2] Add missing find_package directive
--
-----
-- src/citra_qt/CMakeLists.txt | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/src/citra_qt/CMakeLists.txt b/src/citra_qt/CMakeLists.txt
--index 1b78605a0a..de00dc4609 100644
----- a/src/citra_qt/CMakeLists.txt
--+++ b/src/citra_qt/CMakeLists.txt
--@@ -273,6 +273,7 @@ if (ENABLE_VULKAN)
-- endif()
-- 
-- if (NOT WIN32)
--+    find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
--     target_include_directories(citra_qt PRIVATE ${Qt6Gui_PRIVATE_INCLUDE_DIRS})
-- endif()
-- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434276`
+Commit: `605562d4403bea08ce8cf75a710dfb88a048a516`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 150 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.langchain
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-fireworks
+- python312Packages.langchain-fireworks.dist
+- python312Packages.langchain-google-genai
+- python312Packages.langchain-google-genai.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mistralai
+- python312Packages.langchain-mistralai.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-perplexity
+- python312Packages.langchain-perplexity.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-prebuilt
+- python312Packages.langgraph-prebuilt.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-google-genai.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-perplexity.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph.dist
+- python313Packages.langsmith
+- python313Packages.langsmith.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
