@@ -1,32 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Sat, 16 Aug 2025 23:33:32 +0000
-Message-ID: <433895.rc2280644952@nixpkgs.nixlore.dev>
-In-Reply-To: <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev> <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.23.6 -> 0.23.7
+Date: Sat, 16 Aug 2025 23:37:44 +0000
+Message-ID: <434032.merged.1755387464@nixpkgs.nixlore.dev>
+In-Reply-To: <434032@nixpkgs.nixlore.dev>
+References: <434032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2280644952
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434032
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-uDaqkz2VDvqTgi+k8EGGKjLkjoH93xXHQcgUc1NVo30=";
-> +  };
-> +
-> +  cargoDeps =
-> +    with finalAttrs;
-> +    rustPlatform.fetchCargoVendor {
-> +      inherit pname version src;
-
-```suggestion
-  cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit (finalAttrs) pname version src;
-```
-
-Cleanup
+Merged into master as 7a605818aff12b1b60d93872e7fed7bd5a039032.
