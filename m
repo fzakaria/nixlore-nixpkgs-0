@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Denilson dos Santos Ebling" <d.ebling8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] jol: init at 0.17
-Date: Sat, 16 Aug 2025 19:51:19 +0000
-Message-ID: <434304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add debling
+Date: Sat, 16 Aug 2025 19:51:20 +0000
+Message-ID: <434304.patch.5a205cb1dc1f@nixpkgs.nixlore.dev>
+In-Reply-To: <434304@nixpkgs.nixlore.dev>
+References: <434304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434304/commits/5a205cb1dc1fd302073b700927ddf35c973e36d5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #431582.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3e81a31ae7c8ddd3019639d960fca599403e7417)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/434304
-base-commit: b884c9804fec93348f8341d3481d876b6928e40a
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c1e5bbdb24a2..1e96d75e1aeb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5877,6 +5877,13 @@
+     githubId = 30749142;
+     keys = [ { fingerprint = "4E35 F2E5 2132 D654 E815  A672 DB2C BC24 2868 6000"; } ];
+   };
++  debling = {
++    name = "Denilson S. Ebling";
++    email = "d.ebling8@gmail.com";
++    github = "debling";
++    githubId = 32403873;
++    keys = [ { fingerprint = "3EDD 9C88 B0F2 58F8 C25F  5D2C CCBC 8AA1 AF06 2142"; } ];
++  };
+   declan = {
+     name = "Declan Rixon";
+     email = "declan.fraser.rixon@gmail.com";
