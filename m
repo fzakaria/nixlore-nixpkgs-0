@@ -1,15 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "Craftzman7" <Craftzman7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jol: init at 0.17
-Date: Sat, 16 Aug 2025 19:51:59 +0000
-Message-ID: <431582.c3193874992@nixpkgs.nixlore.dev>
-In-Reply-To: <431582@nixpkgs.nixlore.dev>
-References: <431582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 11.56.4 -> 11.58.4
+Date: Sat, 16 Aug 2025 20:11:01 +0000
+Message-ID: <431883.c3193883768@nixpkgs.nixlore.dev>
+In-Reply-To: <431883@nixpkgs.nixlore.dev>
+References: <431883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431582#issuecomment-3193874992
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431883#issuecomment-3193883768
+X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+@NixOS/nixpkgs-merge-bot merge
