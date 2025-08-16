@@ -1,20 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.20.8 -> 4.22.3
-Date: Sat, 16 Aug 2025 15:04:26 +0000
-Message-ID: <433796.c3193725011@nixpkgs.nixlore.dev>
-In-Reply-To: <433796@nixpkgs.nixlore.dev>
-References: <433796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Xfce updates 2025-08-15
+Date: Sat, 16 Aug 2025 15:48:40 +0000
+Message-ID: <434007.merged.1755359320@nixpkgs.nixlore.dev>
+In-Reply-To: <434007@nixpkgs.nixlore.dev>
+References: <434007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433796#issuecomment-3193725011
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434007
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah. If we want the security issue fixed, let's apply a patch instead.
-
-https://bugzilla.samba.org/show_bug.cgi?id=15707
-https://attachments.samba.org/attachment.cgi?id=18644
-
-Looks simple enough. Feel free to beat me to the punch.
+Merged into master as 65062a5946ccef5433f49213f835514e3b59a108.
