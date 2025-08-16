@@ -1,15 +1,15 @@
-From: "dimitrijer" <dimitrijer@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drbd-utils: 9.27.0 -> 9.32.0
-Date: Sat, 16 Aug 2025 20:44:23 +0000
-Message-ID: <434202.c3193898185@nixpkgs.nixlore.dev>
-In-Reply-To: <434202@nixpkgs.nixlore.dev>
-References: <434202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] conman: init at 0.3.1
+Date: Sat, 16 Aug 2025 20:45:32 +0000
+Message-ID: <434092.r3126043774@nixpkgs.nixlore.dev>
+In-Reply-To: <434092@nixpkgs.nixlore.dev>
+References: <434092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434202#issuecomment-3193898185
-X-GitHub-Login: dimitrijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434092#pullrequestreview-3126043774
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that `virt-top` fails to build in the parent commit (`master` at time of branch out) with the same error. It should be marked as broken.
+This is my first ever review (as conman is my first package), so I looked at how a backport looks when a package and module are added to master first and found [this qbittorrent backport](https://github.com/NixOS/nixpkgs/pull/429630). This looks very similar and got merged so I feel like we are in the clear here.
