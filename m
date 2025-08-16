@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] lib: fix overflowing `fromHexString` tests and example
-Date: Sat, 16 Aug 2025 12:31:05 +0000
-Message-ID: <434217.merged.1755347465@nixpkgs.nixlore.dev>
-In-Reply-To: <434217@nixpkgs.nixlore.dev>
-References: <434217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] incus-lts,lxc,lxcfs: 6.0.4 -> 6.0.5
+Date: Sat, 16 Aug 2025 12:31:15 +0000
+Message-ID: <434066.merged.1755347475@nixpkgs.nixlore.dev>
+In-Reply-To: <434066@nixpkgs.nixlore.dev>
+References: <434066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434217
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434066
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8cb33f1a5d1948a4f8866aebb122fbb3e6dc63da.
+Merged into master as 3a40a39373f36eacde829985f7ef1686f384f17d.
