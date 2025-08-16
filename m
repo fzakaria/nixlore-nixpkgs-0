@@ -1,58 +1,82 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 0.4.26 -> 0.5.6
-Date: Sat, 16 Aug 2025 10:57:24 +0000
-Message-ID: <434199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 0.4.26 -> 0.5.6
+Date: Sat, 16 Aug 2025 10:57:25 +0000
+Message-ID: <434199.patch.0b9c0e808474@nixpkgs.nixlore.dev>
+In-Reply-To: <434199@nixpkgs.nixlore.dev>
+References: <434199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434199/commits/0b9c0e8084748ce05bea0ff81db780736257df65
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Added the `--ignore-scripts` flag to `bun install` to prevent failures caused by post-install scripts for `tree-sitter-bash` wanting to execute `/usr/bin/env`.
-- Included the `--production` flag to skip installation of development dependencies.
-
-~Currently, the `ulid` dependency is missing upstream, which prevents building this package. I opened an issue upstream -> https://github.com/sst/opencode/issues/1988.~
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Added the `--ignore-scripts` flag to `bun install` to prevent failures
+caused by post-install scripts for `tree-sitter-bash` wanting to execute
+`/usr/bin/env`.
+- Included the `--production` flag to skip installation of development
+dependencies.
 ---
+ pkgs/by-name/op/opencode/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434199
-base-commit: 00e1d59e42b2141746077cca6dc287e52b2688f8
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index deec46072b9a..f0f00fdacb39 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -14,10 +14,10 @@
+ 
+ let
+   opencode-node-modules-hash = {
+-    "aarch64-darwin" = "sha256-/s6eAI1VJ0kXrxP5yTi+jwNqHBCRcoltJC86AT7nVdI=";
+-    "aarch64-linux" = "sha256-aG5e5HMcxO9P7ciZ9cg8uY1rxDpTOKdR31z0L2d9dxY=";
+-    "x86_64-darwin" = "sha256-jkAFmTb+cTO/B7a7MgaKqOzZI3QPkM3uW2RULnBcxSI=";
+-    "x86_64-linux" = "sha256-ql4qcMtuaRwSVVma3OeKkc9tXhe21PWMMko3W3JgpB0=";
++    "aarch64-darwin" = "sha256-hznCg/7c9uNV7NXTkb6wtn3EhJDkGI7yZmSIA2SqX7g=";
++    "aarch64-linux" = "sha256-hznCg/7c9uNV7NXTkb6wtn3EhJDkGI7yZmSIA2SqX7g=";
++    "x86_64-darwin" = "sha256-hznCg/7c9uNV7NXTkb6wtn3EhJDkGI7yZmSIA2SqX7g=";
++    "x86_64-linux" = "sha256-hznCg/7c9uNV7NXTkb6wtn3EhJDkGI7yZmSIA2SqX7g=";
+   };
+   bun-target = {
+     "aarch64-darwin" = "bun-darwin-arm64";
+@@ -28,12 +28,12 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "0.4.26";
++  version = "0.5.6";
+   src = fetchFromGitHub {
+     owner = "sst";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sQ1le6/OJb22Kehjj4glUsavHE08u0e2I7h8lW9MO9E=";
++    hash = "sha256-dzhthgkAPjvPOxWBnf67OkTwbZ3Htdl68+UDlz45xwI=";
+   };
+ 
+   tui = buildGoModule {
+@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     modRoot = "packages/tui";
+ 
+-    vendorHash = "sha256-jINbGug/SPGBjsXNsC9X2r5TwvrOl5PJDL+lrOQP69Q=";
++    vendorHash = "sha256-acDXCL7ZQYW5LnEqbMgDwpTbSgtf4wXnMMVtQI1Dv9s=";
+ 
+     subPackages = [ "cmd/opencode" ];
+ 
+@@ -83,11 +83,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+ 
++       # Disable post-install scripts to avoid shebang issues
+        bun install \
+          --filter=opencode \
+          --force \
+          --frozen-lockfile \
+-         --no-progress
++         --ignore-scripts \
++         --no-progress \
++         --production
+ 
+       runHook postBuild
+     '';
