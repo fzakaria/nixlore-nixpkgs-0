@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplemoji: init at 1.2.4
-Date: Sat, 16 Aug 2025 23:14:46 +0000
-Message-ID: <434311.r3126100468@nixpkgs.nixlore.dev>
-In-Reply-To: <434311@nixpkgs.nixlore.dev>
-References: <434311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] cacert: 3.114 -> 3.115
+Date: Sat, 16 Aug 2025 23:16:22 +0000
+Message-ID: <434261.merged.1755386182@nixpkgs.nixlore.dev>
+In-Reply-To: <434261@nixpkgs.nixlore.dev>
+References: <434261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434311#pullrequestreview-3126100468
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434261
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into staging-25.05 as e13d0592dc0463dd6f983c80bae482273f09dbf5.
