@@ -1,27 +1,19 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimidicast: init at 1.4
-Date: Sat, 16 Aug 2025 05:00:55 +0000
-Message-ID: <432556.rc2280241131@nixpkgs.nixlore.dev>
-In-Reply-To: <432556.rc2265683827@nixpkgs.nixlore.dev>
-References: <432556@nixpkgs.nixlore.dev> <432556.rc2265683827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vital: add desktop entry, set license to unfree
+Date: Sat, 16 Aug 2025 06:43:36 +0000
+Message-ID: <433015.c3193447145@nixpkgs.nixlore.dev>
+In-Reply-To: <433015@nixpkgs.nixlore.dev>
+References: <433015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432556#discussion_r2280241131
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433015#issuecomment-3193447145
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multimidicast/package.nix b/pkgs/by-name/mu/multimidicast/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    install -Dm 755 multimidicast -t $out/bin
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Sends and receives MIDI from Alsa sequencers over your network";
-> +    homepage = "https://llg.cubic.org/tools/multimidicast";
-> +    license = lib.licenses.free;
+Sure, that sounds great, thanks for asking!
 
-hi! any updates? :)
+If you wouldn't mind, I think mirroring some of the configuration from the official .desktop file would be good, since that would help make it better integrated with desktop environments. If you're able to figure out how to set the MimeType field in a way that makes file explorers aware that Vital should be used to open .vital files, that would be super cool too. Only if you're up for it, of course.
+
+Let me know if you need anything else!
