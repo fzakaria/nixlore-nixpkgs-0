@@ -1,15 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lux-cli: 0.13.3 -> 0.15.1
-Date: Sat, 16 Aug 2025 15:09:22 +0000
-Message-ID: <434124.merged.1755356962@nixpkgs.nixlore.dev>
-In-Reply-To: <434124@nixpkgs.nixlore.dev>
-References: <434124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.volt: fix pname
+Date: Sat, 16 Aug 2025 15:11:47 +0000
+Message-ID: <434195.c3193728948@nixpkgs.nixlore.dev>
+In-Reply-To: <434195@nixpkgs.nixlore.dev>
+References: <434195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434124
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434195#issuecomment-3193728948
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa27a499d3abf078717b705b51b74fcf4caabe6e.
+> > However, plugin managers like Lazy.nvim expect pname to match the name of the git repository, hence the override of pname in this PR.
+> 
+> Should we proactively apply that to the other plugins with prefixes that don't match their upstream repo?
+
+Good point! Then this is something we need to address in the updater. Although we can merge this as is for now
