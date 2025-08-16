@@ -1,31 +1,49 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] jol: init at 0.17
-Date: Sat, 16 Aug 2025 20:27:37 +0000
-Message-ID: <434304.rc2280584746@nixpkgs.nixlore.dev>
-In-Reply-To: <434304.rc2280584062@nixpkgs.nixlore.dev>
-References: <434304@nixpkgs.nixlore.dev> <434304.rc2280584062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] jetty_11: 11.0.25 -> 11.0.26
+Date: Sat, 16 Aug 2025 20:28:51 +0000
+Message-ID: <434295.c3193891385@nixpkgs.nixlore.dev>
+In-Reply-To: <434295@nixpkgs.nixlore.dev>
+References: <434295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434304#discussion_r2280584746
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434295#issuecomment-3193891385
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/jol/package.nix b/pkgs/by-name/jo/jol/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      binaryBytecode
-> +    ];
-> +    mainProgram = "jol-cli";
-> +    maintainers = with lib.maintainers; [
-> +      debling
-> +      progrm_jarvis
-> +    ];
-> +    inherit (jre_minimal.meta) platforms;
+## `nixpkgs-review` result
 
-> I guess the best option here is to wait for the backport of changes to `jre_minimal`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Do you know which PR(s) need backporting?
+Command: `nixpkgs-review pr 434295`
 
-The alternative would be to explicitly declare the relevant platforms here.
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/17012554350
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
