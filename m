@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] Revert "tiled: 1.11.2 -> 1.11.90", disable auto update
-Date: Sat, 16 Aug 2025 08:51:58 +0000
-Message-ID: <434182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "tiled: 1.11.2 -> 1.11.90", disable auto update
+Date: Sat, 16 Aug 2025 08:51:59 +0000
+Message-ID: <434182.patch.162d3d95622a@nixpkgs.nixlore.dev>
+In-Reply-To: <434182@nixpkgs.nixlore.dev>
+References: <434182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434182/commits/162d3d95622ab7e3cbde27b494466e0fa2c2bd7c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #433572.
+1.11.90 is an alpha pre-release, and is actually older than 1.11.2
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+This revert commit c7320fe37790168250d413bddfd0ad6b16b22719
 
+(cherry picked from commit 7b5046a88d7218ccb2ef837806aa0b996c922a3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/434182
-base-commit: 4aefa838b00abd2d82570d606c5085df0b9ee689
+ pkgs/applications/editors/tiled/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
+index 773b149a0b6f..e5e031b2b1f4 100644
+--- a/pkgs/applications/editors/tiled/default.nix
++++ b/pkgs/applications/editors/tiled/default.nix
+@@ -28,13 +28,14 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "tiled";
+-  version = "1.11.90";
++  # nixpkgs-update: no auto update
++  version = "1.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mapeditor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-gGsozdFEE5c315DF+EsIY9wGv50wwrOBycejTkVwEHA=";
++    sha256 = "sha256-9oUKn51MQcsStgIJrp9XW5YAIpAUcO0kzfGnYA3gz/E=";
+   };
+ 
+   nativeBuildInputs = [
