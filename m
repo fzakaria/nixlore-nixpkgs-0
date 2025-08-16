@@ -1,56 +1,89 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lact: 8.0 -> 8.1
-Date: Sat, 16 Aug 2025 07:02:53 +0000
-Message-ID: <434159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lact: 0.8.0 -> 0.8.1
+Date: Sat, 16 Aug 2025 07:02:54 +0000
+Message-ID: <434159.patch.42660310777f@nixpkgs.nixlore.dev>
+In-Reply-To: <434159@nixpkgs.nixlore.dev>
+References: <434159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434159/commits/42660310777fe3ff1a34c3d2413da5b77f20bbbe
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Remove merged patches
-- [x] Updated postPatch according to the changelog: https://github.com/ilya-zlobintsev/LACT/compare/v0.8.0...v0.8.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Remove merged patches
+Updated postPatch according to the changelog:
+https://github.com/ilya-zlobintsev/LACT/compare/v0.8.0...v0.8.1
 ---
+ pkgs/by-name/la/lact/package.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434159
-base-commit: 59ae03950fe141be8b3bc2a0737f1d8749b67810
+diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+index 15285c29188f..b72bf30fdbf1 100644
+--- a/pkgs/by-name/la/lact/package.nix
++++ b/pkgs/by-name/la/lact/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   wrapGAppsHook4,
++  bashNonInteractive,
+   gdk-pixbuf,
+   gtk4,
+   libdrm,
+@@ -18,21 +19,20 @@
+   hwdata,
+   fuse3,
+   autoAddDriverRunpath,
+-  fetchpatch,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lact";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ilya-zlobintsev";
+     repo = "LACT";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HsDVz9Wd1WoGWIB4Cs/GsvC7RDyHAeXfFGXZDWEmo/c=";
++    hash = "sha256-bgMQTiNeJR6zPTy/YpQ0oI1oGBzCf+VtBUn6pgADZAY=";
+   };
+ 
+-  cargoHash = "sha256-fgF7gOXxB9sQqA5H1hw6A0Fb5tTBPySAbSxVhcKVhcM=";
++  cargoHash = "sha256-VxyYnX6AW+AS4NOB1XZXi2Dyrf4rtJzKHXMYwgLY6pQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -68,14 +68,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ]
+   );
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-tests::snapshot_everything-due-to-outdated-hwdata-649.patch";
+-      url = "https://github.com/ilya-zlobintsev/LACT/commit/c9a59e48a36d590d7522c22bd15a8f9208bef0ee.patch";
+-      hash = "sha256-Ehq8vRosqyqpRPeabkdpBHBF6ONqSJHOeq3AXw8PXPU=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace lact-daemon/src/system.rs \
+       --replace-fail 'Command::new("uname")' 'Command::new("${coreutils}/bin/uname")'
+@@ -83,9 +75,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace lact-daemon/src/server/handler.rs \
+       --replace-fail 'run_command("journalctl",'  'run_command("${systemdMinimal}/bin/journalctl",'
+ 
++    substituteInPlace lact-daemon/src/server/handler.rs \
++      --replace-fail 'Command::new("sh")' 'Command::new("${bashNonInteractive}/bin/bash")'
++
+     substituteInPlace lact-daemon/src/server/vulkan.rs \
+       --replace-fail 'Command::new("vulkaninfo")' 'Command::new("${vulkan-tools}/bin/vulkaninfo")'
+ 
++    substituteInPlace lact-daemon/src/socket.rs \
++      --replace-fail 'run_command("chown"' 'run_command("${coreutils}/bin/chown"'
++
+     substituteInPlace res/lactd.service \
+       --replace-fail ExecStart={lact,$out/bin/lact}
+ 
