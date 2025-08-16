@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] level-zero: 1.22.4 -> 1.24.1
-Date: Sat, 16 Aug 2025 11:42:07 +0000
-Message-ID: <434203.patch.b7b9a8583276@nixpkgs.nixlore.dev>
-In-Reply-To: <434203@nixpkgs.nixlore.dev>
-References: <434203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Sat, 16 Aug 2025 11:42:23 +0000
+Message-ID: <434081.c3193611132@nixpkgs.nixlore.dev>
+In-Reply-To: <434081@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434203/commits/b7b9a858327645cd58fd485b92a3af9c9a185c1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#issuecomment-3193611132
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/level-zero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> What do you mean by propagate? Do you mean `radicle-node` as a dependency of `radicle-tui`?
 
-diff --git a/pkgs/by-name/le/level-zero/package.nix b/pkgs/by-name/le/level-zero/package.nix
-index e921448cddb3..2f6651fe5438 100644
---- a/pkgs/by-name/le/level-zero/package.nix
-+++ b/pkgs/by-name/le/level-zero/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "level-zero";
--  version = "1.22.4";
-+  version = "1.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "level-zero";
-     tag = "v${version}";
--    hash = "sha256-9MZcxpRyr0YMLHKTgxqJnm72rAYLkTdrn7Egky8mM48=";
-+    hash = "sha256-mDVq8wUkCvXHTqW4niYB1JIZIQQNpHTmhPu3Ydy6IyQ=";
-   };
- 
-   nativeBuildInputs = [
+No, propagate it. If you install `radical-tui` you automatically get `radicale-node`, because running the former without the latter does not work.
