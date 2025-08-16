@@ -1,57 +1,59 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oauth2-proxy: 7.9.0 -> 7.11.0
-Date: Sat, 16 Aug 2025 00:55:35 +0000
-Message-ID: <431331.rc2280076004@nixpkgs.nixlore.dev>
-In-Reply-To: <431331.rc2277306530@nixpkgs.nixlore.dev>
-References: <431331@nixpkgs.nixlore.dev> <431331.rc2277306530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: fix tests in Darwin sandbox
+Date: Sat, 16 Aug 2025 02:08:49 +0000
+Message-ID: <431202.c3193168883@nixpkgs.nixlore.dev>
+In-Reply-To: <431202@nixpkgs.nixlore.dev>
+References: <431202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431331#discussion_r2280076004
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431202#issuecomment-3193168883
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
-> @@ -6,20 +6,16 @@
-> [...]
-> -    ./fix-tests-go-1.24.diff
-> -  ];
-> -
-> -  vendorHash = "sha256-KIu/NSKaXLutlY8757haAlsyuHUZjkDZ6D10lJ08uCM=";
-> +  vendorHash = "sha256-6Asydomg4Xz0JciRnODJSqVBtFAmpfMjDnr1JKr222o=";
->  
->    # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
->    ldflags = [ "-X main.VERSION=${version}" ];
+Honestly, I would rather do less `fakeroot` than more. It’s pretty cursed. I’d like to get to the point where `sandbox = true` can build things reliably enough to be on by default, through improvements in both the default sandbox profile and in Nixpkgs, since sandbox profiles in derivations are a huge hole in the security model. https://github.com/NixOS/nix/pull/10878 seems like a mistake to me, as it is yet another side channel for derivation builds to communicate with each other and the outside world:
+```nix
+{
+  runCommandCC,
+  role,
+}:
+    
+let
+  src = ''
+    #include <stdlib.h>
+    #include <string.h>
+    #include <stdio.h>
+    #include <sys/ipc.h>
+    #include <sys/msg.h>
 
-Please add another commit titled `oauth2-proxy: add versionCheckHook` with the following diff to prevent this from happening again in the future:
+    struct message {
+        long type;
+        char text[64];
+    };
 
-```diff
-diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
-index 05c8a4dc5428..8e229d675238 100644
---- a/pkgs/by-name/oa/oauth2-proxy/package.nix
-+++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule rec {
-@@ -20,6 +21,10 @@ buildGoModule rec {
-   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
-   ldflags = [ "-X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v${version}" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-   meta = with lib; {
-     description = "Reverse proxy that provides authentication with Google, Github, or other providers";
-     homepage = "https://github.com/oauth2-proxy/oauth2-proxy/";
+    int main(int argc, char **argv)
+    {
+        int queue = msgget(1234, IPC_CREAT | 0666);
+        if (strcmp(argv[1], "server") == 0) {
+            if (msgsnd(queue, &(struct message){
+                .type = 1,
+                .text = "hi",
+            }, sizeof("hi"), 0) < 0) abort();
+        } else {
+            struct message m;
+            if (msgrcv(queue, &m, 64, 1, 0) < 0) abort();
+            puts(m.text);
+        }
+    }
+  '';
+in
+
+runCommandCC "sysv-ipc-test" {
+  sandboxProfile = "(allow ipc-sysv*)";
+} ''
+  cc ${builtins.toFile "test.c" src}
+  ./a.out ${role}
+''
 ```
-
-And while you are at it, please amend your initial commit message to include https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.10.0 and https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.11.0 as per our [pkgs/README.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/53f2d8af41649c403c6399951df7d0651b11573a/pkgs/README.md#commit-conventions).
-
-Thanks!
+It looks like `fakeroot` can be used with loopback TCP, which should work in combination with `__darwinAllowLocalNetworking`, but it would really be ideal if it could use Unix sockets instead… but I’d still lean towards less test coverage over `fakeroot` in many cases, since you’re not exactly testing against the real operating system API.
