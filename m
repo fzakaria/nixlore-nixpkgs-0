@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qbittorrent-enhanced & qbittorrent: cannot launch
-Date: Sat, 16 Aug 2025 03:55:25 +0000
-Message-ID: <430307.c3193357463@nixpkgs.nixlore.dev>
-In-Reply-To: <430307@nixpkgs.nixlore.dev>
-References: <430307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: 9.5 -> 9.6
+Date: Sat, 16 Aug 2025 09:59:24 +0000
+Message-ID: <430454.merged.1755338364@nixpkgs.nixlore.dev>
+In-Reply-To: <430454@nixpkgs.nixlore.dev>
+References: <430454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430307#issuecomment-3193357463
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430454
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem started occurring with the merge of https://github.com/NixOS/nixpkgs/commit/f170812e since in the prior commit, it worked.
-@wegank
+Merged into master as fdf016ddbd0d7b37e55ddd83261a556982d4ef68.
