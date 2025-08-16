@@ -1,27 +1,101 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: fix overflowing `fromHexString` tests and example
-Date: Sat, 16 Aug 2025 01:15:11 +0000
-Message-ID: <433710.c3193096748@nixpkgs.nixlore.dev>
-In-Reply-To: <433710@nixpkgs.nixlore.dev>
-References: <433710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodehun: fix build at 3.0.2
+Date: Sat, 16 Aug 2025 01:16:03 +0000
+Message-ID: <433937.c3193097721@nixpkgs.nixlore.dev>
+In-Reply-To: <433937@nixpkgs.nixlore.dev>
+References: <433937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433710#issuecomment-3193096748
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433937#issuecomment-3193097721
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And what is this new lib.network? It doesn't seem to be used anywhere in Nixpkgs, and it's the only thing that depends on fromHexString.
+## `nixpkgs-review` result
 
-It seems like it’s used in the Akkoma module and [in a few out‐of‐tree repos](https://github.com/search?q=%22lib.network.ipv6%22+language%3Anix&type=code), and I don’t see any immediate issues with its interface or implementation. So I think there’s no reason to drop it – it’s providing value to people and not causing any harm.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-`fromHexString` itself is [surprisingly popular already](https://github.com/search?q=fromHexString+language%3Anix&type=code). So deprecation/removal is probably not the way. It seems like the callers stick to a sensible `(0x)?[0-9A-Fa-f]+` format, so I think that we can follow up after this PR to add a warning for such inputs, and turn them into a `throw` after a release cycle or so. I won’t put that in this PR, since it wouldn’t be suitable for backport.
+Command: `nixpkgs-review pr 433937`
 
-> Network library that was planned to be implemented as part of the "google summer of code" project. But after implementation I didn't see much activity in pull-requests (no reviews, suggestions, etc), and probably no one really needed it, so it wasn't fully merged and finished.
-> 
-> This happened because of some "political" nixpkgs stuff (that I haven't tried to understand), after which my mentor left the nixpkgs community.
-> 
-> P.S. My bad for not fixing blocking threads in cherry-picked commit. I'll take this as a lesson.
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/17002513304
 
-Sorry if you didn’t have a great GSoC experience, and sorry if I came off as a little cranky here! It’s a failure of review processes on our side more than anything; just a matter of figuring out how we can ensure `fromHexString` behaves sensibly now that people are relying on it. Thankfully I think we can restrict it to a sensible input format and it shouldn’t be too bad a compatibility break. Thanks for your contributions, and it does seem like there are people benefiting from the IPv6 interface you added, including in NixOS itself.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nodehun
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nodehun
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nodehun
+
+---
+
+Error logs: `x86_64-darwin`
+
+nodehun
+<pre>npm error gyp ERR! System Darwin 23.6.0
+npm error gyp ERR! command "/nix/store/rn17ypna061gf9l94m8dcq4n6jwi2qmx-nodejs-22.17.0/bin/node" "/nix/store/rn17ypna061gf9l94m8dcq4n6jwi2qmx-nodejs-22.17.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "build" "--fallback-to-build" "--module=/nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-x64/fse.node" "--module_name=fse" "--module_path=/nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-x64" "--napi_version=10" "--node_abi_napi=napi" "--napi_build_version=0" "--node_napi_label=node-v127"
+npm error gyp ERR! cwd /nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents
+npm error gyp ERR! node -v v22.17.0
+npm error gyp ERR! node-gyp -v v11.0.0
+npm error gyp ERR! not ok
+npm error node-pre-gyp ERR! build error
+npm error node-pre-gyp ERR! stack Error: Failed to execute '/nix/store/rn17ypna061gf9l94m8dcq4n6jwi2qmx-nodejs-22.17.0/bin/node /nix/store/rn17ypna061gf9l94m8dcq4n6jwi2qmx-nodejs-22.17.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js build --fallback-to-build --module=/nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-x64/fse.node --module_name=fse --module_path=/nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-x64 --napi_version=10 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v127' (1)
+npm error node-pre-gyp ERR! stack     at ChildProcess.<anonymous> (/nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents/node_modules/node-pre-gyp/lib/util/compile.js:83:29)
+npm error node-pre-gyp ERR! stack     at ChildProcess.emit (node:events:518:28)
+npm error node-pre-gyp ERR! stack     at maybeClose (node:internal/child_process:1101:16)
+npm error node-pre-gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:304:5)
+npm error node-pre-gyp ERR! System Darwin 23.6.0
+npm error node-pre-gyp ERR! command "/nix/store/rn17ypna061gf9l94m8dcq4n6jwi2qmx-nodejs-22.17.0/bin/node" "/nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents/node_modules/node-pre-gyp/bin/node-pre-gyp" "install" "--fallback-to-build"
+npm error node-pre-gyp ERR! cwd /nix/build/nix-build-nodehun-3.0.2.drv-4881-428549624/source/node_modules/fsevents
+npm error node-pre-gyp ERR! node -v v22.17.0
+npm error node-pre-gyp ERR! node-pre-gyp -v v0.12.0
+npm error node-pre-gyp ERR! not ok
+npm error Log files were not written due to an error writing to the directory: /nix/store/3613h6vha560486vh1mj82dyq9mz43rw-nodehun-3.0.2-npm-deps/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- nodehun
+
+---
+
+Error logs: `aarch64-darwin`
+
+nodehun
+<pre>npm error gyp ERR! System Darwin 23.6.0
+npm error gyp ERR! command "/nix/store/s7dd5qi3fzjj8q5mmygi8pasp91n727c-nodejs-22.17.0/bin/node" "/nix/store/s7dd5qi3fzjj8q5mmygi8pasp91n727c-nodejs-22.17.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "build" "--fallback-to-build" "--module=/nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-arm64/fse.node" "--module_name=fse" "--module_path=/nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-arm64" "--napi_version=10" "--node_abi_napi=napi" "--napi_build_version=0" "--node_napi_label=node-v127"
+npm error gyp ERR! cwd /nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents
+npm error gyp ERR! node -v v22.17.0
+npm error gyp ERR! node-gyp -v v11.0.0
+npm error gyp ERR! not ok
+npm error node-pre-gyp ERR! build error
+npm error node-pre-gyp ERR! stack Error: Failed to execute '/nix/store/s7dd5qi3fzjj8q5mmygi8pasp91n727c-nodejs-22.17.0/bin/node /nix/store/s7dd5qi3fzjj8q5mmygi8pasp91n727c-nodejs-22.17.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js build --fallback-to-build --module=/nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-arm64/fse.node --module_name=fse --module_path=/nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents/lib/binding/Release/node-v127-darwin-arm64 --napi_version=10 --node_abi_napi=napi --napi_build_version=0 --node_napi_label=node-v127' (1)
+npm error node-pre-gyp ERR! stack     at ChildProcess.<anonymous> (/nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents/node_modules/node-pre-gyp/lib/util/compile.js:83:29)
+npm error node-pre-gyp ERR! stack     at ChildProcess.emit (node:events:518:28)
+npm error node-pre-gyp ERR! stack     at maybeClose (node:internal/child_process:1101:16)
+npm error node-pre-gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:304:5)
+npm error node-pre-gyp ERR! System Darwin 23.6.0
+npm error node-pre-gyp ERR! command "/nix/store/s7dd5qi3fzjj8q5mmygi8pasp91n727c-nodejs-22.17.0/bin/node" "/nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents/node_modules/node-pre-gyp/bin/node-pre-gyp" "install" "--fallback-to-build"
+npm error node-pre-gyp ERR! cwd /nix/build/nix-build-nodehun-3.0.2.drv-4467-1695383616/source/node_modules/fsevents
+npm error node-pre-gyp ERR! node -v v22.17.0
+npm error node-pre-gyp ERR! node-pre-gyp -v v0.12.0
+npm error node-pre-gyp ERR! not ok
+npm error Log files were not written due to an error writing to the directory: /nix/store/3613h6vha560486vh1mj82dyq9mz43rw-nodehun-3.0.2-npm-deps/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
