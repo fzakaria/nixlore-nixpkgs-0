@@ -1,19 +1,31 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-0 -> 7.1.2-1
-Date: Sat, 16 Aug 2025 12:35:44 +0000
-Message-ID: <433249.c3193644004@nixpkgs.nixlore.dev>
-In-Reply-To: <433249@nixpkgs.nixlore.dev>
-References: <433249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-schema: init at 2.3.0
+Date: Sat, 16 Aug 2025 12:47:51 +0000
+Message-ID: <433199.rc2280418545@nixpkgs.nixlore.dev>
+In-Reply-To: <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
+References: <433199@nixpkgs.nixlore.dev> <433199.patch.0def1fd56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433249#issuecomment-3193644004
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433199#discussion_r2280418545
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- CVE-2025-55005: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-v393-38qx-v8fp
- CVE-2025-55004: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-cjc8-g9w8-chfw
- CVE-2025-55160: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-6hgw-6x87-578x
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  postPatch = ''
+> +    # Remove the install and upgrade hooks
+> +    sed -i '/^hooks:/,+2 d' plugin.yaml
+> +
+> +    substituteInPlace {plugin.yaml,plugin.complete} \
+> +      --replace-fail '$HELM_PLUGIN_DIR' '${placeholder "out"}/${finalAttrs.pname}/bin'
+> +  '';
+> +
 
-Adding security tag, it might make sense to add these CVEs to the commit message for more observability
+```suggestion
+
+  doCheck = !stdenvNoCC.hostPlatform.isDarwin;
+
+```
