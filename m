@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: 4.4.1 -> 4.4.2
-Date: Sat, 16 Aug 2025 12:15:20 +0000
-Message-ID: <433512.merged.1755346520@nixpkgs.nixlore.dev>
-In-Reply-To: <433512@nixpkgs.nixlore.dev>
-References: <433512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-0 -> 7.1.2-1
+Date: Sat, 16 Aug 2025 12:35:44 +0000
+Message-ID: <433249.c3193644004@nixpkgs.nixlore.dev>
+In-Reply-To: <433249@nixpkgs.nixlore.dev>
+References: <433249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433512
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433249#issuecomment-3193644004
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a7bfe4be7b4cef4a46f1d0174b070a53830b004.
+ CVE-2025-55005: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-v393-38qx-v8fp
+ CVE-2025-55004: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-cjc8-g9w8-chfw
+ CVE-2025-55160: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-6hgw-6x87-578x
+
+Adding security tag, it might make sense to add these CVEs to the commit message for more observability
