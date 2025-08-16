@@ -1,15 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport release-25.05] freecad: 1.0.1 -> 1.0.2, various fixes
-Date: Sat, 16 Aug 2025 23:12:55 +0000
-Message-ID: <434327.c3193958269@nixpkgs.nixlore.dev>
-In-Reply-To: <434327@nixpkgs.nixlore.dev>
-References: <434327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplemoji: init at 1.2.4
+Date: Sat, 16 Aug 2025 23:13:44 +0000
+Message-ID: <434311.rc2280640540@nixpkgs.nixlore.dev>
+In-Reply-To: <434311.patch.f7770ed60948@nixpkgs.nixlore.dev>
+References: <434311@nixpkgs.nixlore.dev> <434311.patch.f7770ed60948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434327#issuecomment-3193958269
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434311#discussion_r2280640540
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on aarch64-linux.
+> diff --git a/pkgs/by-name/si/simplemoji/package.nix b/pkgs/by-name/si/simplemoji/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +  fontconfig,
+> +  xorg,
+> +  stdenv,
+> +  libglvnd,
+> +  libxkbcommon,
+> +  enableWayland ? stdenv.hostPlatform.isLinux,
+> +  wayland,
+> +}:
+
+```suggestion
+  versionCheckHook,
+  nix-update-script,
+}:
+```
