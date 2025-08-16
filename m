@@ -1,15 +1,15 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handheld-daemon: 3.18.2 -> 3.18.5
-Date: Sat, 16 Aug 2025 02:51:45 +0000
-Message-ID: <434097.c3193283085@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 02:51:53 +0000
+Message-ID: <434097.merged.1755312713@nixpkgs.nixlore.dev>
 In-Reply-To: <434097@nixpkgs.nixlore.dev>
 References: <434097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434097#issuecomment-3193283085
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434097
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e884ff4f291307ec6ad103fc35ac2ec8ed4c3c07.
