@@ -1,8 +1,8 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moltenvk: 1.2.11 -> 1.3.0
-Date: Sat, 16 Aug 2025 13:27:25 +0000
-Message-ID: <434130.closed.1755350845@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 13:27:29 +0000
+Message-ID: <434130.reopened.1755350849@nixpkgs.nixlore.dev>
 In-Reply-To: <434130@nixpkgs.nixlore.dev>
 References: <434130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
