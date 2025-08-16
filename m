@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.py-libzfs: fix gcc 14 compilation
-Date: Sat, 16 Aug 2025 23:25:15 +0000
-Message-ID: <434333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-libzfs: fix gcc 14 compilation
+Date: Sat, 16 Aug 2025 23:25:16 +0000
+Message-ID: <434333.patch.f8aaffa8bccd@nixpkgs.nixlore.dev>
+In-Reply-To: <434333@nixpkgs.nixlore.dev>
+References: <434333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434333/commits/f8aaffa8bccd6d445a673a1c653f3cad4487208e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #412079.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 707cdfb7a4c04e1248109d0a8a3b5f534c432ef0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/434333
-base-commit: 0578959a0127c290377645f64112e439433a6c43
+ pkgs/development/python-modules/py-libzfs/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/py-libzfs/default.nix b/pkgs/development/python-modules/py-libzfs/default.nix
+index b5d8e7f4ab29..c5402ff1231d 100644
+--- a/pkgs/development/python-modules/py-libzfs/default.nix
++++ b/pkgs/development/python-modules/py-libzfs/default.nix
+@@ -25,6 +25,12 @@ buildPythonPackage rec {
+       url = "https://github.com/truenas/py-libzfs/commit/b5ffe1f1d6097df6e2f5cc6dd3c968872ec60804.patch";
+       hash = "sha256-6r5hQ/o7c4vq4Tfh0l1WbeK3AuPvi+1wzkwkIn1qEes=";
+     })
++    # Upstream has open PR. Debian uses the patch.
++    # https://github.com/truenas/py-libzfs/pull/277
++    (fetchpatch2 {
++      url = "https://salsa.debian.org/python-team/packages/py-libzfs/-/raw/debian/0.0+git20240510.5ae7d5e-1/debian/patches/fix-compilation-on-gcc-14.patch";
++      hash = "sha256-KLxRx2k1LQGtmzMqJe9b84ApOnIXn8ZeBZun5BAxEjc=";
++    })
+   ];
+ 
+   build-system = [ cython_0 ];
