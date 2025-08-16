@@ -1,47 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages_12_9: switch to libxml2_13 that has patches for 5 CVEs
-Date: Sat, 16 Aug 2025 22:37:31 +0000
-Message-ID: <434331.patch.b7999153a9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <434331@nixpkgs.nixlore.dev>
-References: <434331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-sync-rs: init at 0.3.1
+Date: Sat, 16 Aug 2025 22:38:52 +0000
+Message-ID: <434160.rc2280630803@nixpkgs.nixlore.dev>
+In-Reply-To: <434160@nixpkgs.nixlore.dev>
+References: <434160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434331/commits/b7999153a9d906523b3d42ca9af32112c6a56d2c
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434160#discussion_r2280630803
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/cudatoolkit/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+> diff --git a/.claude/settings.local.json b/.claude/settings.local.json
 
-diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-index 9201f7755d4a..baa41e61613e 100644
---- a/pkgs/development/cuda-modules/cudatoolkit/default.nix
-+++ b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-@@ -21,7 +21,7 @@
-   libxcrypt-legacy,
-   libxkbcommon,
-   libkrb5,
--  libxml2,
-+  libxml2_13,
-   krb5,
-   makeWrapper,
-   markForCudatoolkitRootHook,
-@@ -157,14 +157,7 @@ backendStdenv.mkDerivation {
-     python311
-   ]
-   ++ lib.optionals (cudaAtLeast "12.9") [
--    # Replace once https://github.com/NixOS/nixpkgs/pull/421740 is merged.
--    (libxml2.overrideAttrs rec {
--      version = "2.13.8";
--      src = fetchurl {
--        url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
--        hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
--      };
--    })
-+    libxml2_13
-     python312
-   ];
- 
+Not sure where this came from.
