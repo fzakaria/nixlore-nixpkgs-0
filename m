@@ -1,15 +1,34 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 0.20.4 -> 0.20.5
-Date: Sat, 16 Aug 2025 23:37:28 +0000
-Message-ID: <434128.merged.1755387448@nixpkgs.nixlore.dev>
-In-Reply-To: <434128@nixpkgs.nixlore.dev>
-References: <434128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretlint: init at 11.0.2
+Date: Sat, 16 Aug 2025 23:38:30 +0000
+Message-ID: <434279.rc2280645836@nixpkgs.nixlore.dev>
+In-Reply-To: <434279.patch.5d436b744c67@nixpkgs.nixlore.dev>
+References: <434279@nixpkgs.nixlore.dev> <434279.patch.5d436b744c67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434128
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434279#discussion_r2280645836
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2d1b913836c1b104a69c0b36e3c5e31727d2c81.
+> diff --git a/pkgs/by-name/se/secretlint/package.nix b/pkgs/by-name/se/secretlint/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  makeWrapper,
+> +  nodejs,
+> +  pnpm_10,
+> +  versionCheckHook,
+> +}:
+> +
+
+```suggestion
+
+let
+  pnpm = pnpm_10;
+in
+```
+
+Nitpick
