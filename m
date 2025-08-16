@@ -1,57 +1,45 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaml-merge: Fix running the cross-compiled script
-Date: Sat, 16 Aug 2025 20:07:14 +0000
-Message-ID: <434308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaml-merge: Fix running the cross-compiled script
+Date: Sat, 16 Aug 2025 20:07:15 +0000
+Message-ID: <434308.patch.314d9b4fa798@nixpkgs.nixlore.dev>
+In-Reply-To: <434308@nixpkgs.nixlore.dev>
+References: <434308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434308/commits/314d9b4fa7989682742bab60c8eab5a71cde088a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is used in the adguardhome nixos module which is often cross-compiled, therefore this workaround is justified.
-
-https://github.com/NixOS/nixpkgs/issues/434307
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This package is used in the adguardhome nixos module which is often
+cross-compiled, therefore this workaround is justified.
 ---
+ pkgs/by-name/ya/yaml-merge/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434308
-base-commit: 794dd84b0c70cd288d56db30440f2cd40e634b10
+diff --git a/pkgs/by-name/ya/yaml-merge/package.nix b/pkgs/by-name/ya/yaml-merge/package.nix
+index c7983acbd2ac..da7046b5d997 100644
+--- a/pkgs/by-name/ya/yaml-merge/package.nix
++++ b/pkgs/by-name/ya/yaml-merge/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   python3Packages,
++  pkgsHostTarget,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -17,7 +18,11 @@ stdenv.mkDerivation {
+   };
+ 
+   pythonPath = with python3Packages; [ pyyaml ];
+-  nativeBuildInputs = with python3Packages; [ wrapPython ];
++  nativeBuildInputs = [
++    # Not `python3Packages.wrapPython` to workaround `python3Packages.wrapPython.__spliced.buildHost` having the wrong `pythonHost`
++    # See https://github.com/NixOS/nixpkgs/issues/434307
++    pkgsHostTarget.python3Packages.wrapPython
++  ];
+ 
+   installPhase = ''
+     install -Dm755 yaml-merge.py $out/bin/yaml-merge
