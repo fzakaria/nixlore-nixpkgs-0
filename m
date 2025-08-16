@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Heroic: fix helper programs
-Date: Sat, 16 Aug 2025 15:34:53 +0000
-Message-ID: <432183.rc2280473247@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 15:35:24 +0000
+Message-ID: <432183.rc2280473361@nixpkgs.nixlore.dev>
 In-Reply-To: <432183@nixpkgs.nixlore.dev>
 References: <432183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2280473247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#discussion_r2280473361
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heroic-epic-integration/package.nix b/pkgs/by-name/he/heroic-epic-integration/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/ga/galaxy-dummy-service/package.nix b/pkgs/by-name/ga/galaxy-dummy-service/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    '';
-> +    homepage = "https://github.com/Etaash-mathamsetty/heroic-epic-integration";
-> +    changelog = "https://github.com/Etaash-mathamsetty/heroic-epic-integration/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ aidalgol ];
-> +  };
+> +    "--cross-file meson/x86_64-w64-mingw32.ini"
+> +  ];
 > +
-> +  passthru.updateScript = gitUpdater { };
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir $out
+> +    cp GalaxyCommunication.exe $out/
 
-meta should always be written after passhru.
+Shouldn't this be under $out/bin?
