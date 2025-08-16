@@ -1,15 +1,27 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: init at 0-unstable-2025-08-22
-Date: Sat, 16 Aug 2025 09:00:58 +0000
-Message-ID: <432035.c3193512474@nixpkgs.nixlore.dev>
-In-Reply-To: <432035@nixpkgs.nixlore.dev>
-References: <432035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jol: init at 0.17
+Date: Sat, 16 Aug 2025 13:46:47 +0000
+Message-ID: <431582.rc2280438618@nixpkgs.nixlore.dev>
+In-Reply-To: <431582.rc2279889349@nixpkgs.nixlore.dev>
+References: <431582@nixpkgs.nixlore.dev> <431582.rc2279889349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432035#issuecomment-3193512474
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431582#discussion_r2280438618
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested https://github.com/NixOS/nixpkgs/commit/1f0214d16a9fb34e44a83f5304a2d84087425f59 and working on linux 64 bit. There is a new update that was released yesterday though
+> diff --git a/pkgs/by-name/jo/jol/package.nix b/pkgs/by-name/jo/jol/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  meta = {
+> +    description = "Java Object Layout (JOL)";
+> +    longDescription = ''
+> +      JOL (Java Object Layout) is the tiny toolbox to analyze object layout in
+> +      JVMs. These tools are using Unsafe, JVMTI, and Serviceability Agent (SA)
+> +      heavily to decode the actual object layout, footprint, and references.
+> +      This makes JOL much more accurate than other tools relying on heap dumps,
+> +      specification assumptions, etc.
+
+Thanks, fixed
