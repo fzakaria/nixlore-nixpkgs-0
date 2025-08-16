@@ -1,48 +1,60 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] nixos/tests/glusterfs: Use autoFormat
-Date: Sat, 16 Aug 2025 20:21:07 +0000
-Message-ID: <434312.patch.d22eef5cfa0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] nixos/tests/hardened: Use autoFormat
+Date: Sat, 16 Aug 2025 20:21:08 +0000
+Message-ID: <434312.patch.dc4a8f961ae3@nixpkgs.nixlore.dev>
 In-Reply-To: <434312@nixpkgs.nixlore.dev>
 References: <434312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434312/commits/d22eef5cfa0cd941529ce3ad4d9b5d91ea791043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434312/commits/dc4a8f961ae3c9de85284d8d9a6850280d64f998
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/glusterfs.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ nixos/tests/hardened.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/glusterfs.nix b/nixos/tests/glusterfs.nix
-index e8b0a442aedc..9224797704e2 100644
---- a/nixos/tests/glusterfs.nix
-+++ b/nixos/tests/glusterfs.nix
-@@ -19,17 +19,18 @@ let
-       networking.firewall.enable = false;
-       services.glusterfs.enable = true;
- 
--      # create a mount point for the volume
+diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
+index 5a11b0a90567..f025e85e3821 100644
+--- a/nixos/tests/hardened.nix
++++ b/nixos/tests/hardened.nix
+@@ -24,14 +24,17 @@
+       imports = [ ../modules/profiles/hardened.nix ];
+       environment.memoryAllocator.provider = "graphene-hardened";
+       nix.settings.sandbox = false;
+-      virtualisation.emptyDiskImages = [ 4096 ];
 -      boot.initrd.postDeviceCommands = ''
--        ${pkgs.e2fsprogs}/bin/mkfs.ext4 -L data /dev/vdb
+-        ${pkgs.dosfstools}/bin/mkfs.vfat -n EFISYS /dev/vdb
 -      '';
--
--      virtualisation.emptyDiskImages = [ 1024 ];
 +      virtualisation.emptyDiskImages = [
 +        {
-+          size = 1024;
-+          driveConfig.deviceExtraOpts.serial = "data";
++          size = 4096;
++          driveConfig.deviceExtraOpts.serial = "deferred";
 +        }
 +      ];
- 
        virtualisation.fileSystems = {
-         "/data" = {
--          device = "/dev/disk/by-label/data";
-+          device = "/dev/disk/by-id/virtio-data";
-           fsType = "ext4";
+-        "/efi" = {
+-          device = "/dev/disk/by-label/EFISYS";
++        "/deferred" = {
++          device = "/dev/disk/by-id/virtio-deferred";
+           fsType = "vfat";
 +          autoFormat = true;
+           options = [ "noauto" ];
          };
        };
-     };
+@@ -87,10 +90,9 @@
+ 
+       # Test deferred mount
+       with subtest("Deferred mounts work"):
+-          machine.fail("mountpoint -q /efi")  # was deferred
+-          machine.execute("mkdir -p /efi")
+-          machine.succeed("mount /dev/disk/by-label/EFISYS /efi")
+-          machine.succeed("mountpoint -q /efi")  # now mounted
++          machine.fail("mountpoint -q /deferred")  # was deferred
++          machine.systemctl("start deferred.mount")
++          machine.succeed("mountpoint -q /deferred")  # now mounted
+ 
+ 
+       # Test Nix dæmon usage
