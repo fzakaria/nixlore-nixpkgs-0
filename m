@@ -1,27 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
-Date: Sat, 16 Aug 2025 10:35:38 +0000
-Message-ID: <434081.c3193573017@nixpkgs.nixlore.dev>
-In-Reply-To: <434081@nixpkgs.nixlore.dev>
-References: <434081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-plumbing: init at 0.0.3
+Date: Sat, 16 Aug 2025 10:42:25 +0000
+Message-ID: <434177.rc2280351992@nixpkgs.nixlore.dev>
+In-Reply-To: <434177.patch.a8084dbe0233@nixpkgs.nixlore.dev>
+References: <434177@nixpkgs.nixlore.dev> <434177.patch.a8084dbe0233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#issuecomment-3193573017
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434177#discussion_r2280351992
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ca/cargo-plumbing/package.nix b/pkgs/by-name/ca/cargo-plumbing/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-16rY8uk9ViEaYIqiZHHU1UApAdNXAETqgFzUWNto6po=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ openssl ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 434081`
-Commit: `4ad0c667c159f52047ea095fdece6916702946f8`
+  passthru.updateScript = nix-update-script { };
 
----
-### `x86_64-linux`
+```
 
-  :x: 1 package failed to build:
-
-- radicle-tui
+Add `nix-update-script`
