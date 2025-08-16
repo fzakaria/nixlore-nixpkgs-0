@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 142.0b8 -> 142.0b9
-Date: Sat, 16 Aug 2025 13:11:26 +0000
-Message-ID: <434229.patch.2badaa0140c0@nixpkgs.nixlore.dev>
-In-Reply-To: <434229@nixpkgs.nixlore.dev>
-References: <434229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-08-15
+Date: Sat, 16 Aug 2025 13:15:15 +0000
+Message-ID: <434230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434229/commits/2badaa0140c05113d6f1605ed38e5318c0701237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434230
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59d01ab59fec4a2e8777b9e96a036f8dc3f4ee18)
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Changes
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 50d327a69b93..5b38270109bf 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
- buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = pname;
--  version = "142.0b8";
-+  version = "142.0b9";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "a5a89cdbfe3e05e6d329011476d571625094546e0eb2bea4f4ce426fd8d6ce23ce51ce19fd0a4d44ea7cb134d3f6c1510dcc1403d6aab5981862845a250c9dae";
-+    sha512 = "1223065e5c614be9b72f3306daebc98e032d993797bab4d8e646523dfcd9aa554f442b302a32e6281ebb41fcbed49f63097a58fef2a612ae8ff0371f670bad3c";
-   };
- 
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+- **linux_xanmod (lts)**: 6.12.41 -> 6.12.42
+  - Changelog: https://dl.xanmod.org/changelog/6.12/ChangeLog-6.12.42-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.12.41-xanmod1..6.12.42-xanmod1?from_project_id=51590166
+
+- **linux_xanmod_latest (main)**: 6.15.9 -> 6.15.10
+  - Changelog: https://dl.xanmod.org/changelog/6.15/ChangeLog-6.15.10-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.15.9-xanmod1..6.15.10-xanmod1?from_project_id=51590166
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434230
+base-commit: e39fe935fc7537bee0440935c12f5c847735a291
