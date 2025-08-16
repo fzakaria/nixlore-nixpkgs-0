@@ -1,17 +1,15 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: fix systemdLibs dependency
-Date: Sat, 16 Aug 2025 13:22:06 +0000
-Message-ID: <433641.c3193667312@nixpkgs.nixlore.dev>
-In-Reply-To: <433641@nixpkgs.nixlore.dev>
-References: <433641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: fix systemdLibs dependency
+Date: Sat, 16 Aug 2025 13:26:28 +0000
+Message-ID: <433749.closed.1755350788@nixpkgs.nixlore.dev>
+In-Reply-To: <433749@nixpkgs.nixlore.dev>
+References: <433749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433641#issuecomment-3193667312
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you retarget this PR on staging please (PR causes a lot of rebuilds and doesn't seem urgent)? See CONTRIBUTING.md in the root of this repo for how to do that if this is your first time.
-
-@r-vdp Done.
+Closed without merging.
