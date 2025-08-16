@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fittrackee: 0.10.3 -> 0.11.2
-Date: Sat, 16 Aug 2025 11:55:16 +0000
-Message-ID: <434210.patch.40c52dc5bb11@nixpkgs.nixlore.dev>
-In-Reply-To: <434210@nixpkgs.nixlore.dev>
-References: <434210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.4.26 -> 0.5.6
+Date: Sat, 16 Aug 2025 11:56:51 +0000
+Message-ID: <434199.c3193618945@nixpkgs.nixlore.dev>
+In-Reply-To: <434199@nixpkgs.nixlore.dev>
+References: <434199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434210/commits/40c52dc5bb1152f073246ef5dfc008ba41bdfb81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434199#issuecomment-3193618945
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fittrackee/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi! I was wondering how you were updating the node modules and go vendor hashes for all systems? I'm rather new to this and haven't figured out a good way to do it yet. 
 
-diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
-index 3df0783767f1..d98509391e6c 100644
---- a/pkgs/by-name/fi/fittrackee/package.nix
-+++ b/pkgs/by-name/fi/fittrackee/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "fittrackee";
--  version = "0.10.3";
-+  version = "0.11.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SamR1";
-     repo = "FitTrackee";
-     tag = "v${version}";
--    hash = "sha256-rJ3/JtbzYwsMRk5OZKczr/BDwfDU4NH48JdYWC5/fNk=";
-+    hash = "sha256-A9gebHxNCpYUUIm7IjyySojIIyuTxfYCUeUufpUM1iA=";
-   };
- 
-   build-system = [
+Also thanks! I was trying to do this over in the other PR but I couldn't tell if the issues were my fault...
