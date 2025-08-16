@@ -1,65 +1,17 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pocket-id: fails to connect to local postgres database using Unix socket
-Date: Sat, 16 Aug 2025 21:07:04 +0000
-Message-ID: <434306.c3193908602@nixpkgs.nixlore.dev>
-In-Reply-To: <434306@nixpkgs.nixlore.dev>
-References: <434306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pocket-id: fix local Postgres DB Unix socket connection
+Date: Sat, 16 Aug 2025 21:11:08 +0000
+Message-ID: <434321.c3193910194@nixpkgs.nixlore.dev>
+In-Reply-To: <434321@nixpkgs.nixlore.dev>
+References: <434321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434306#issuecomment-3193908602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434321#issuecomment-3193910194
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting it, I had to modify your reproducer so it fails with the postgres connection error instead of others:
+> I'm happy to make a new test if you think it's useful to continue testing the sqlite setting
 
-```nix
-      { config, pkgs, ... }:
-      let
-        username = "pocketid"; # The default has a - in it, which isn't a valid unquoted postgres db name
-      in
-      {
-        users = {
-          groups."${username}" = { };
-          users."${username}" = {
-            isSystemUser = true;
-            group = "${username}";
-          };
-        };
-
-        services.pocket-id = {
-          enable = true;
-          user = "${username}";
-          group = "${username}";
-          settings = {
-            TRUST_PROXY = true;
-            DB_PROVIDER = "postgres";
-            DB_CONNECTION_STRING = "host=/run/postgres user=${username} database=${username}";
-            KEYS_STORAGE = "database";
-            # don't do this in production!
-            ENCRYPTION_KEY_FILE = toString (with pkgs; stdenvNoCC.mkDerivation {
-              name = "pocket-id-encryption-key";
-              buildInputs = [ openssl ];
-              phases = [ "installPhase" ];
-              installPhase = ''
-                openssl rand -base64 32 > $out
-              '';
-            });
-          };
-        };
-
-        services.postgresql = {
-          enable = true;
-          ensureUsers = [
-            {
-              name = "${config.services.pocket-id.user}";
-              ensureDBOwnership = true;
-            }
-          ];
-          ensureDatabases = [ username ];
-        };
-      };
-```
-
-Edit: I just realized you already made a PR, I'll check it soon :)
+Yes, please declare a new machine for running it with postgres, we (and I think a decent percentage of other users) use the default sqlite, which would be nice to keep that coverage :)
