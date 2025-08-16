@@ -1,25 +1,28 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0.20250717_=E2=86=92_2.3.0-untagged-20?= =?utf-8?q?25-08-14?=
-Date: Sat, 16 Aug 2025 19:22:32 +0000
-Message-ID: <433400.rc2280560059@nixpkgs.nixlore.dev>
-In-Reply-To: <433400.rc2279533529@nixpkgs.nixlore.dev>
-References: <433400@nixpkgs.nixlore.dev> <433400.rc2279533529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
+Date: Sat, 16 Aug 2025 19:22:38 +0000
+Message-ID: <433247.rc2280560081@nixpkgs.nixlore.dev>
+In-Reply-To: <433247.patch.e639fdfb9b45@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev> <433247.patch.e639fdfb9b45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433400#discussion_r2280560059
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2280560081
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-> @@ -23,13 +23,13 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "h2o";
-> -  version = "2.3.0.20250717";
-> +  version = "2.3.0.20250814";
+> diff --git a/pkgs/development/python-modules/lib3mf/default.nix b/pkgs/development/python-modules/lib3mf/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  pname = "lib3mf";
+> +  inherit version;
+> +  src = fetchFromGitHub {
+> +    owner = "3MFConsortium";
+> +    repo = "lib3mf_python";
+> +    rev = "f460ae8588fa2ccc4afd247d5a57778536e47ec3";
+> +    hash = "sha256-dVFbHin8rGxCWhrcTvL+YqfU/k/9Pu773nlC1l7wPHQ=";
+> +  };
 
-Quite a few of these versions seem like Ruby / Python stuff that needs a date pinned after it for whatever reason… maybe in the same way H2O is currently doing it. I don’t know the whole story.
-
-I originally chose this new version convention specifically to avoid users thinking it was actually an unstable release of H2O & that it shouldn’t be trusted as stable—while also being better than `2.3.0.$SOME_GIT_HASH` since they haven’t been cutting release as development has slowed down as closer to ‘complete’ for HTTP 1,2,3.
+Can we urge upstream to use tag or integrate python binding in CMakeList.txt. The main interface LIB3MF.py only changes version string.
+BTW, the commit message should be python3Packages.lib3mf: init at 2.4.1
