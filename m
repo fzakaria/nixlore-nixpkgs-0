@@ -1,42 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cacert: 3.114 -> 3.115
-Date: Sat, 16 Aug 2025 15:49:19 +0000
-Message-ID: <434261.patch.14259668ab31@nixpkgs.nixlore.dev>
-In-Reply-To: <434261@nixpkgs.nixlore.dev>
-References: <434261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/phpfpm: set systemd Type to notify-reload when possible
+Date: Sat, 16 Aug 2025 15:52:28 +0000
+Message-ID: <434262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434261/commits/14259668ab312c3672708a75ec8330a52a13a9af
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434262
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/Ztj7XiauJMM
-(cherry picked from commit 6cf981fd63fc6e57ceea7c5914c3951a1c21748a)
----
- pkgs/by-name/ca/cacert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 67f54f65cc11..281b77a8a922 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -23,7 +23,7 @@ let
-     lib.concatStringsSep "\n\n" extraCertificateStrings
-   );
- 
--  srcVersion = "3.114";
-+  srcVersion = "3.115";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -47,7 +47,7 @@ let
-           owner = "nss-dev";
-           repo = "nss";
-           rev = "NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM";
--          hash = "sha256-YVtXk1U9JtqfOH7+m/+bUI/yXJcydqjjGbCy/5xbMe8=";
-+          hash = "sha256-8PeFeaIOtjBZJLBx3ONwZlK5SaLnjKEFoZWvVsu/3tA=";
-         };
- 
-     dontBuild = true;
+as promised in https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2258445519 adding `notify-reload` support
+
+from `php-fpm` documentation:
+> systemd_interval [int](https://www.php.net/manual/en/language.types.integer.php)
+>
+>    When FPM is build with systemd integration, specify the interval, in second, between health report notification to systemd. Set to 0 to disable. Default value: 10.
+
+i browsed through the `php-fpm` source and basically if this option isn't `0` then `php-fpm` will write `READY=1\n` to the `systemd` socket every `n` seconds as defined in config... which means incidentally `notify-reload` will work
+
+---
+
+btw... @roberth any idea what is going on here? did something change or was this error missed somehow in the last PR? when i run `nix-build -A nixosTests.php.fpm-modular` i get this error:
+```
+       error: The option `nodes.machine.system.services.php-fpm.meta' does not exist. Definition values:
+       - In `/home/aaron/nixpkgs/pkgs/development/interpreters/php/service.nix':
+           {
+             maintainers = [
+               {
+                 email =
+```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434262
+base-commit: ac2797f216b035a764d9a37a1ebebaa61724a475
