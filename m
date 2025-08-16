@@ -1,27 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freecad: 1.0.1 -> 1.0.2
-Date: Sat, 16 Aug 2025 10:44:35 +0000
-Message-ID: <431206.rc2280352585@nixpkgs.nixlore.dev>
-In-Reply-To: <431206.rc2270855010@nixpkgs.nixlore.dev>
-References: <431206@nixpkgs.nixlore.dev> <431206.rc2270855010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix structuredExtraConfig
+Date: Sat, 16 Aug 2025 16:09:55 +0000
+Message-ID: <431115.c3193760320@nixpkgs.nixlore.dev>
+In-Reply-To: <431115@nixpkgs.nixlore.dev>
+References: <431115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431206#discussion_r2280352585
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431115#issuecomment-3193760320
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -139,12 +146,19 @@ freecad-utils.makeCustomizable (
-> [...]
-> -      "\${gappsWrapperArgs[@]}"
-> -    ];
-> +    qtWrapperArgs =
-> +      let
-> +        binPath = lib.makeBinPath [
-> +          libredwg
-> +          which # for locating tools
-> +        ];
+Hi, I think this just broke my nixos-25.05 system (using `extraStructuredConfig`).
 
-(gmsh is also probably not reproducible considering the info it collects here. But that is not my concern currently.)
+`extraStructuredConfig` is still the documented attribute name in 25.05: https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/system/boot/kernel.nix#L91
+
+If this attribute is being renamed, why wasn't there an announcement on the breaking changes thread on discourse, or release notes anywhere? And even if breaking unstable is okay, I definitely don't think 25.05 should have been updated.
