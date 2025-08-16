@@ -1,17 +1,15 @@
-From: "M3L6H" <M3L6H@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.volt: fix pname
-Date: Sat, 16 Aug 2025 15:24:31 +0000
-Message-ID: <434195.c3193735925@nixpkgs.nixlore.dev>
-In-Reply-To: <434195@nixpkgs.nixlore.dev>
-References: <434195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: unpin old GCCs
+Date: Sat, 16 Aug 2025 15:26:35 +0000
+Message-ID: <434139.c3193737278@nixpkgs.nixlore.dev>
+In-Reply-To: <434139@nixpkgs.nixlore.dev>
+References: <434139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434195#issuecomment-3193735925
-X-GitHub-Login: M3L6H
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139#issuecomment-3193737278
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you do this for all nvzone plugins please?
-
-Sure
+Sorry for the sloppy testing. These were split out of a very large WIP stack and I thought I had marked everything as built but apparently there were some things left over. Will fix.
