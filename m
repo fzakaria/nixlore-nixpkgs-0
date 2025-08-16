@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 1.2.11 -> 1.2.12
-Date: Sat, 16 Aug 2025 18:17:58 +0000
-Message-ID: <434281.patch.87403f8d19ec@nixpkgs.nixlore.dev>
-In-Reply-To: <434281@nixpkgs.nixlore.dev>
-References: <434281@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.rocblas: rocblaslt error: Cannot read TensileLibrary_lazy_gfx1100.dat: No such file or directory
+Date: Sat, 16 Aug 2025 18:18:23 +0000
+Message-ID: <434280.c3193830449@nixpkgs.nixlore.dev>
+In-Reply-To: <434280@nixpkgs.nixlore.dev>
+References: <434280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434281/commits/87403f8d19ec2a855f6df2fc977921fecfdf673a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434280#issuecomment-3193830449
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strawberry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apparently, rocblas should not attempt to load shaders from hipblas. The file it tries to load is missing from hipblas distribution but it's present in rocblas distribution (/nix/store/*-rocblas-6.3.3/lib/rocblas/library/).
 
-diff --git a/pkgs/by-name/st/strawberry/package.nix b/pkgs/by-name/st/strawberry/package.nix
-index 853213f4e720..8380a0f4d67c 100644
---- a/pkgs/by-name/st/strawberry/package.nix
-+++ b/pkgs/by-name/st/strawberry/package.nix
-@@ -38,13 +38,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strawberry";
--  version = "1.2.11";
-+  version = "1.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = "strawberry";
-     rev = finalAttrs.finalPackage.version;
--    hash = "sha256-AhNx2CdfE7ff3+L47X6lYPD8GA7imkDIJD5ESndn/cc=";
-+    hash = "sha256-09aUhouuE9SFHwtNeB4QtrAhKrP8m3ZbO+t4EKvxhMo=";
-   };
- 
-   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
+```
+➜ find /nix/store -type f -name 'TensileLibrary_lazy_gfx1100.dat' -print
+/nix/store/0qm4fzx7y72nfvjnya16qhqj189v23j6-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat
+/nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat
+/nix/store/dabbsd24a5kiw73nr3290hipab3n7zll-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat
+```
+
+I've tried to set `export ROCBLAS_TENSILE_LIBPATH=/nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library` but for some reason it doesn't help.
+
+Another relevant variable is `HIPBLASLT_TENSILE_LIBPATH`. If I set `export HIPBLASLT_TENSILE_LIBPATH=/nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library`, I see a different error message (`rocblaslt error: Could not load /nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat`). It finds the file but still fails to load it without explanation.
