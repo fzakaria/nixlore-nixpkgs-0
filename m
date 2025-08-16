@@ -1,34 +1,26 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.pyjpegls: init at 1.5.1
-Date: Sat, 16 Aug 2025 15:38:22 +0000
-Message-ID: <434259.c3193743333@nixpkgs.nixlore.dev>
-In-Reply-To: <434259@nixpkgs.nixlore.dev>
-References: <434259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: deprecate `fromHexString` on dodgy inputs
+Date: Sat, 16 Aug 2025 15:42:00 +0000
+Message-ID: <434218.rc2280480935@nixpkgs.nixlore.dev>
+In-Reply-To: <434218.patch.3c7d67da23cd@nixpkgs.nixlore.dev>
+References: <434218@nixpkgs.nixlore.dev> <434218.patch.3c7d67da23cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434259#issuecomment-3193743333
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434218#discussion_r2280480935
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -1119,14 +1119,21 @@ in
+>      ```
+>    */
+>    fromHexString =
+> -    value:
+> +    str:
+>      let
+> -      noPrefix = lib.strings.removePrefix "0x" (lib.strings.toLower value);
+> +      match = builtins.match "(0x)?([0-7]?[0-9A-Fa-f]{1,15})" str;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 434259`
-Commit: `71e560379007d211451006e1fe6ce02c6be0c077`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.highdicom
-- python312Packages.highdicom.dist
-- python312Packages.pyjpegls
-- python312Packages.pyjpegls.dist
-- python313Packages.highdicom
-- python313Packages.highdicom.dist
-- python313Packages.pyjpegls
-- python313Packages.pyjpegls.dist
+maybe should be case insensitive in the 0x part? idk. we did have a test for it working.
