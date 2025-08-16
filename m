@@ -1,59 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wofi-power-menu: 0.3.0 -> 0.3.1
-Date: Sat, 16 Aug 2025 12:28:03 +0000
-Message-ID: <434220.patch.694bb7a3a2a9@nixpkgs.nixlore.dev>
-In-Reply-To: <434220@nixpkgs.nixlore.dev>
-References: <434220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] lib: fix overflowing `fromHexString` tests and example
+Date: Sat, 16 Aug 2025 12:31:05 +0000
+Message-ID: <434217.merged.1755347465@nixpkgs.nixlore.dev>
+In-Reply-To: <434217@nixpkgs.nixlore.dev>
+References: <434217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434220/commits/694bb7a3a2a9e6e5bc69fbbcf88767fc9ce2e7bc
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434217
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/szaffarano/wofi-power-menu/releases/tag/v0.3.1
-Diff: https://github.com/szaffarano/wofi-power-menu/compare/v0.3.0...v0.3.1
----
- pkgs/by-name/wo/wofi-power-menu/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/wo/wofi-power-menu/package.nix b/pkgs/by-name/wo/wofi-power-menu/package.nix
-index ec993ac58fed..a30b9e7bad72 100644
---- a/pkgs/by-name/wo/wofi-power-menu/package.nix
-+++ b/pkgs/by-name/wo/wofi-power-menu/package.nix
-@@ -6,22 +6,30 @@
-   wofi,
-   versionCheckHook,
-   nix-update-script,
-+  yq,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wofi-power-menu";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "szaffarano";
-     repo = "wofi-power-menu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/MoMgOrpM0KHIyxqOJmC5N5NddOVVfTs5fDt1/yiBtQ=";
-+    hash = "sha256-3m4zTmjYn1WGdW5dY4tzYxOxdw0spwYxZFRhdBwWf2I=";
-   };
- 
--  cargoHash = "sha256-PWPMBYmB1lyCJFhodNSCicYJy29vEUx6k9ScQTPbZdg=";
-+  postPatch = ''
-+    tomlq -ti '.package.version = "0.3.1"' Cargo.toml
-+  '';
-+
-+  cargoHash = "sha256-5txhSjCXlGqTmeG9EO1AUbt4syrTD62g4LtfO6nhAes=";
- 
--  nativeBuildInputs = [ makeBinaryWrapper ];
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    yq # for `tomlq`
-+  ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/wofi-power-menu \
+Merged into release-25.05 as 8cb33f1a5d1948a4f8866aebb122fbb3e6dc63da.
