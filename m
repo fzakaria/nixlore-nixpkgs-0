@@ -1,55 +1,48 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] various: unpin old GCCs
-Date: Sat, 16 Aug 2025 04:22:31 +0000
-Message-ID: <434139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] llvmPackages_13.*: unpin GCC
+Date: Sat, 16 Aug 2025 04:22:32 +0000
+Message-ID: <434139.patch.5a3155ec8617@nixpkgs.nixlore.dev>
+In-Reply-To: <434139@nixpkgs.nixlore.dev>
+References: <434139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139/commits/5a3155ec8617e838d83ad84a5d1ba5c6dcd20851
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Easy cases on the path towards deleting a whole bunch of EOL compilers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux *(a few)*
-  - [x] aarch64-linux *(the rest)*
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This was added to LLVM 6, 8, 9, 10, 13, and 14 (but no others) in
+695fe131c264a3cc244c9b07c71335f07bb92452, and then I guess gradually
+got removed from all of them except 13. Anyway, I successfully built
+`llvmPackages_13.stdenv` with the default GCC.
 ---
+ pkgs/development/compilers/llvm/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434139
-base-commit: 09906cab24f49dedbb5b429f8b6c840d4e75b1b7
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 41c1db1c66eb..49c1e4950e20 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -5,7 +5,6 @@
+   buildPackages,
+   targetPackages,
+   stdenv,
+-  gcc12Stdenv,
+   pkgs,
+   recurseIntoAttrs,
+   # This is the default binutils, but with *this* version of LLD rather
+@@ -81,13 +80,6 @@ let
+               ;
+           }
+           // packageSetArgs # Allow overrides.
+-          // {
+-            stdenv =
+-              if (lib.versions.major release_version == "13" && stdenv.cc.cc.isGNU or false) then
+-                gcc12Stdenv
+-              else
+-                stdenv; # does not build with gcc13
+-          }
+         )
+       )
+     );
