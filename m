@@ -1,72 +1,24 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] freecad: enable gmsh integration
-Date: Sat, 16 Aug 2025 22:02:28 +0000
-Message-ID: <434327.patch.02e44a75c8b9@nixpkgs.nixlore.dev>
-In-Reply-To: <434327@nixpkgs.nixlore.dev>
-References: <434327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Sat, 16 Aug 2025 22:02:43 +0000
+Message-ID: <434081.c3193931129@nixpkgs.nixlore.dev>
+In-Reply-To: <434081@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434327/commits/02e44a75c8b99d760c702935c4b90232dad53c3e
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#issuecomment-3193931129
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7e08edcf0761463a2d89a9688c96fc07cb30de4)
----
- pkgs/by-name/fr/freecad/package.nix | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+> > You might also want to add the `versionCheckHook`
+> 
+> I don't think this would work with `versionCheckHook`:
+> 
+> ```
+> $ ./result/bin/rad-tui --version
+> rad 1.2.1 (29043134a361aa8931cd069a1c72e3d2e8deae97)
+> ```
 
-diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index e53a07da2970..0e12c0d1ca10 100644
---- a/pkgs/by-name/fr/freecad/package.nix
-+++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -37,6 +37,8 @@
-   qt5,
-   qt6,
-   nix-update-script,
-+  gmsh,
-+  which,
- }:
- let
-   pythonDeps =
-@@ -151,6 +153,11 @@ freecad-utils.makeCustomizable (
-       })
-     ];
- 
-+    postPatch = ''
-+      substituteInPlace src/Mod/Fem/femmesh/gmshtools.py \
-+        --replace-fail 'self.gmsh_bin = "gmsh"' 'self.gmsh_bin = "${lib.getExe gmsh}"'
-+    '';
-+
-     cmakeFlags = [
-       "-Wno-dev" # turns off warnings which otherwise makes it hard to see what is going on
-       "-DBUILD_DRAWING=ON"
-@@ -191,13 +198,20 @@ freecad-utils.makeCustomizable (
- 
-     dontWrapGApps = true;
- 
--    qtWrapperArgs = [
--      "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
--      "--prefix PATH : ${libredwg}/bin"
--      "--prefix PYTHONPATH : ${python3Packages.makePythonPath pythonDeps}"
--      "\${gappsWrapperArgs[@]}"
--    ]
--    ++ lib.optionals (!withWayland) [ "--set QT_QPA_PLATFORM xcb" ];
-+    qtWrapperArgs =
-+      let
-+        binPath = lib.makeBinPath [
-+          libredwg
-+          which # for locating tools
-+        ];
-+      in
-+      [
-+        "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
-+        "--prefix PATH : ${binPath}"
-+        "--prefix PYTHONPATH : ${python3Packages.makePythonPath pythonDeps}"
-+        "\${gappsWrapperArgs[@]}"
-+      ]
-+      ++ lib.optionals (!withWayland) [ "--set QT_QPA_PLATFORM xcb" ];
- 
-     postFixup = ''
-       mv $out/share/doc $out
+Hm, according to their readme, `--no-forward` should work
