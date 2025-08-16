@@ -1,91 +1,57 @@
-From: "Fugi" <me@fugi.dev>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sftpman: 1.2.2 -> 2.1.0
-Date: Sat, 16 Aug 2025 17:08:24 +0000
-Message-ID: <434270.patch.820a91c81823@nixpkgs.nixlore.dev>
-In-Reply-To: <434270@nixpkgs.nixlore.dev>
-References: <434270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyW800rf32: init at 0.4
+Date: Sat, 16 Aug 2025 17:08:34 +0000
+Message-ID: <434271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434270/commits/820a91c81823bb0c6f0149303b5842e138a1b66b
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434271
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md |  3 +++
- pkgs/by-name/sf/sftpman/package.nix  | 37 ++++++++++++++--------------
- 2 files changed, 21 insertions(+), 19 deletions(-)
+- https://pypi.org/project/pyW800rf32/
+- https://github.com/horga83/pyW800rf32
+- https://www.home-assistant.io/integrations/w800rf32/
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 145185bdf26e..bc2d0b0449b8 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -115,6 +115,9 @@
- 
- - `fetchgit`: Add `rootDir` argument to limit the resulting source to one subdirectory of the whole Git repository. Corresponding `--root-dir` option added to `nix-prefetch-git`.
- 
-+- `sftpman` has been updated to version 2, a rewrite in Rust which is mostly backward compatible but does include some changes to the CLI.
-+  For more information, [check the project's README](https://github.com/spantaleev/sftpman-rs#is-sftpman-v2-compatible-with-sftpman-v1).
-+
- - The `clickhouse` package now track the stable upstream version per [upstream's
-   recommendation](https://clickhouse.com/docs/faq/operations/production). Users
-   can continue to use the `clickhouse-lts` package if desired.
-diff --git a/pkgs/by-name/sf/sftpman/package.nix b/pkgs/by-name/sf/sftpman/package.nix
-index db9b5143c296..be66f44fe6c4 100644
---- a/pkgs/by-name/sf/sftpman/package.nix
-+++ b/pkgs/by-name/sf/sftpman/package.nix
-@@ -1,35 +1,34 @@
- {
-   lib,
--  python3Packages,
-   fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
- }:
- 
--python3Packages.buildPythonApplication rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sftpman";
--  version = "1.2.2";
--  pyproject = true;
-+  version = "2.1.0";
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   src = fetchFromGitHub {
-     owner = "spantaleev";
--    repo = "sftpman";
--    rev = version;
--    hash = "sha256-YxqN4+u0nYUWehbyRhjddIo2sythH3E0fiPSyrUlWhM=";
-+    repo = "sftpman-rs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6IhMBnp951mKfG054svFTezf3fpOEMJusRj45qVThmA=";
-   };
- 
--  build-system = with python3Packages; [ setuptools ];
--
--  checkPhase = ''
--    $out/bin/sftpman help
--  '';
--
--  pythonImportsCheck = [ "sftpman" ];
-+  cargoHash = "sha256-TltizTFKrMvHNQcSoow9fuNLy6appYq9Y4LicEQrfRE=";
- 
-   meta = with lib; {
--    homepage = "https://github.com/spantaleev/sftpman";
-+    homepage = "https://github.com/spantaleev/sftpman-rs";
-     description = "Application that handles sshfs/sftp file systems mounting";
--    license = licenses.gpl3;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ contrun ];
-+    license = licenses.agpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [
-+      contrun
-+      fugi
-+    ];
-     mainProgram = "sftpman";
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434271
+base-commit: 4ac48dd7c978bab397896342a21b02cd6b91e0a4
