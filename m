@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.8.2 -> 2.9
-Date: Sat, 16 Aug 2025 16:37:26 +0000
-Message-ID: <434219.merged.1755362246@nixpkgs.nixlore.dev>
-In-Reply-To: <434219@nixpkgs.nixlore.dev>
-References: <434219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ncdu: 2.8.2 -> 2.9
+Date: Sat, 16 Aug 2025 16:38:30 +0000
+Message-ID: <434268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434219
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 864c8cf26d2c4e775537c73ec20748e30aa986fb.
+Bot-based backport to `release-25.05`, triggered by a label in #434219.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434268
+base-commit: 76b6fd2b3b92107a1f45480beab01eb9119b6b22
