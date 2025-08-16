@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sointu: 0.4.1-unstable-2025-08-13 -> 0.4.1
-Date: Sat, 16 Aug 2025 13:34:21 +0000
-Message-ID: <434235.patch.9be91c50c827@nixpkgs.nixlore.dev>
-In-Reply-To: <434235@nixpkgs.nixlore.dev>
-References: <434235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Sat, 16 Aug 2025 13:37:47 +0000
+Message-ID: <434081.r3125860345@nixpkgs.nixlore.dev>
+In-Reply-To: <434081@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434235/commits/9be91c50c827fac8114a3c270e8b50daa3952b36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#pullrequestreview-3125860345
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sointu/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Please set the build environment variables according to https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z39mP9rQAaGmERfUMPULfPUi473tY/tree/build.rs
 
-diff --git a/pkgs/by-name/so/sointu/package.nix b/pkgs/by-name/so/sointu/package.nix
-index cf4a2cdf190f..0cf9f7fbe0e3 100644
---- a/pkgs/by-name/so/sointu/package.nix
-+++ b/pkgs/by-name/so/sointu/package.nix
-@@ -14,7 +14,7 @@
- 
- buildGo123Module {
-   pname = "sointu";
--  version = "0.4.1-unstable-2025-08-13";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "vsariola";
+You might also want to add the `versionCheckHook`
