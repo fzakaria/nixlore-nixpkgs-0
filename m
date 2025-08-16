@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dimitrijer" <dimitrijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paho-mqtt-c: 1.3.14 -> 1.3.15
-Date: Sat, 16 Aug 2025 20:37:53 +0000
-Message-ID: <434315.patch.db1398c1aae8@nixpkgs.nixlore.dev>
-In-Reply-To: <434315@nixpkgs.nixlore.dev>
-References: <434315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drbd-utils: 9.27.0 -> 9.32.0
+Date: Sat, 16 Aug 2025 20:42:08 +0000
+Message-ID: <434202.c3193897193@nixpkgs.nixlore.dev>
+In-Reply-To: <434202@nixpkgs.nixlore.dev>
+References: <434202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434315/commits/db1398c1aae8bf437b67a698ca22eb3ef5147e01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434202#issuecomment-3193897193
+X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paho-mqtt-c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+--------- Report for 'x86_64-linux' ---------
+2 packages marked as broken and skipped:
+htcondor qubes-core-vchan-xen
 
-diff --git a/pkgs/by-name/pa/paho-mqtt-c/package.nix b/pkgs/by-name/pa/paho-mqtt-c/package.nix
-index bdf80407b19a..8136333668bb 100644
---- a/pkgs/by-name/pa/paho-mqtt-c/package.nix
-+++ b/pkgs/by-name/pa/paho-mqtt-c/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "paho.mqtt.c";
--  version = "1.3.14";
-+  version = "1.3.15";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse";
-     repo = "paho.mqtt.c";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-42P55qzt3FUp6yQdsP82va0wXg0EWDRGL/KuZpjp04g=";
-+    hash = "sha256-ULoqeed6Bm8wp1sUIL3Lk6oMm7DF3LzhHOcFO6gpB9c=";
-   };
- 
-   postPatch = ''
+1 package failed to build:
+virt-top
+
+67 packages built:
+appvm collectd diffoscope diffoscope.dist diffoscope.man docker-machine-kvm2 drbd fdroidserver fdroidserver.dist gnome-boxes guestfs-tools libguestfs libguestfs-with-appliance libguestfs-with-appliance.guestfsd libguestfs.guestfsd librenms libvirt libvirt-glib libvirt-glib.dev libvirt-glib.devdoc libvmi libvmi.dev libvmi.lib mgmt minikube multip
+ass ocamlPackages.ocaml_libvirt ocf-resource-agents pacemaker perl538Packages.SysVirt perl538Packages.SysVirt.devdoc perl540Packages.SysVirt perl540Packages.SysVirt.devdoc podman-bootc prometheus-libvirt-exporter python312Packages.guestfs python312Packages.guestfs.guestfsd python312Packages.libvirt python312Packages.libvirt.dist python312Package
+s.xen python312Packages.xen.boot python312Packages.xen.dev python312Packages.xen.doc python312Packages.xen.man python313Packages.libvirt python313Packages.libvirt.dist xen xen.boot xen.dev xen.doc xen.man qemu_xen qemu_xen.debug qemu_xen.doc qemu_xen.ga rubyPackages.ruby-libvirt rubyPackages_3_1.ruby-libvirt rubyPackages_3_2.ruby-libvirt rubyPac
+kages_3_4.ruby-libvirt vagrant virt-manager virt-manager-qt virt-v2v virt-viewer virtnbdbackup virtnbdbackup.dist xen-guest-agent
+```
