@@ -1,91 +1,67 @@
-From: "arichtman" <arichtman@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/Kanidm: services.kanidm.provision.autoRemove defaults destroy the built-in user's permissions
-Date: Sat, 16 Aug 2025 01:51:04 +0000
-Message-ID: <434121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lib/make-btrfs-fs: replace fakeroot with unshare
+Date: Sat, 16 Aug 2025 01:54:17 +0000
+Message-ID: <434122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434121
-X-GitHub-Login: arichtman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434122
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Replaced fakeroot with unshare.
 
-- Stable (25.05)
+Version 6.10.1 of `btrfs-progs` reworked the implementation of the `-r` option in `mkfs.btrfs`. Prior to this version, the file system produced by `make-btrfs-fs` was owned by root due to the use of `fakeroot`. However, the changes made to the `-r` option are incompatible with `fakeroot`, so the resulting file system is generally not owned by root.
 
-### Describe the bug
+The aforementioned version of `btrfs-progs` was introduced to nixpkgs in August 2024, and affects the current implementation of `make-btrfs-fs`.
 
-When using `services.kanidm.provision` the default for `autoRemove` means the built-in users get their permissions wiped, which causes provisioning (and therefore they Systemd service) to fail.
+There is a  bug report in `fakeroot` tracking this issue: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1081976
 
-### Steps to reproduce
+The resulting file system not being owned by root can cause errors when attempting to boot, as documented here:
+Closes https://github.com/NixOS/nixpkgs/issues/401263
 
-```nix
-services.kanidm = {
-enableServer = true;
-        provision = {
-          enable = true;
-          persons = {
-            arichtman = {
-              mailAddresses = ["foo@manchu"];
-              legalName = "Squiggle, Mr";
-              displayName = "Sqigz";
-            };
-          };
-};
-```
+By switching to `unshare`, the original behaviour whereby the file system is owned by root is preserved.
 
-### Expected behaviour
+Tested by building the image and inspecting the resulting files.
 
-Either a warning message or defaults that preserve the critical built-in users
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Screenshots
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-Even just a warning would be nice, the upstream Kanidm maintainers spent some time helping me find this
-
-https://github.com/kanidm/kanidm/issues/3715#issuecomment-3182097179
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.28, NixOS, 25.05 (Warbler), 25.05.20250515.b1bebd0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/ad1fkqvkbxhap0gpb688bgrad221lgwj-source`
-
-### Notify maintainers
-
-@oddlama @Flakebi 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/434121
+GitHub: https://github.com/NixOS/nixpkgs/pull/434122
+base-commit: 09906cab24f49dedbb5b429f8b6c840d4e75b1b7
