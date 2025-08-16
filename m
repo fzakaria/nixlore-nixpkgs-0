@@ -1,53 +1,108 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osu-lazer{,-bin}: 2025.710.0 -> 2025.816.0
-Date: Sat, 16 Aug 2025 15:22:17 +0000
-Message-ID: <434257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] osu-lazer: 2025.710.0 -> 2025.816.0
+Date: Sat, 16 Aug 2025 15:22:18 +0000
+Message-ID: <434257.patch.84524b01562b@nixpkgs.nixlore.dev>
+In-Reply-To: <434257@nixpkgs.nixlore.dev>
+References: <434257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434257/commits/84524b01562b190a744480e207e35a8922d28dad
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/os/osu-lazer/deps.json   | 28 +++++++++++++--------------
+ pkgs/by-name/os/osu-lazer/package.nix |  4 ++--
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434257
-base-commit: d398cf5ff3c203abef00a5fd2a2233870e20241c
+diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
+index b4ff6e7dc0cc..12f99637b891 100644
+--- a/pkgs/by-name/os/osu-lazer/deps.json
++++ b/pkgs/by-name/os/osu-lazer/deps.json
+@@ -641,13 +641,13 @@
+   },
+   {
+     "pname": "ppy.osu.Framework",
+-    "version": "2025.710.0",
+-    "hash": "sha256-p1AFltuRloCm/krTzGzhI5A89NT5yU2nK6ILwhgzLnc="
++    "version": "2025.808.0",
++    "hash": "sha256-XmetdqG3z66uhdfvY4iEmDAK8Zh2uXPk5Dm25raeYw4="
+   },
+   {
+     "pname": "ppy.osu.Framework.NativeLibs",
+-    "version": "2024.809.1-nativelibs",
+-    "hash": "sha256-F7xd66bCEDgEjYgqmx21lYde+ebCsX/E2fuqWXH4xyU="
++    "version": "2025.806.0-nativelibs",
++    "hash": "sha256-2oqo+sJvTnV3bTCLOlReOWTJpg0eI+g62Q+e2iXImeU="
+   },
+   {
+     "pname": "ppy.osu.Framework.SourceGeneration",
+@@ -656,8 +656,8 @@
+   },
+   {
+     "pname": "ppy.osu.Game.Resources",
+-    "version": "2025.708.0",
+-    "hash": "sha256-lgGl/jLHMlguuPbQ7MW8uTUk+ZibmMiqtMZnE3xWEr4="
++    "version": "2025.815.0",
++    "hash": "sha256-DD9yPAmCJrCj/uix6HbRlbQZfyvLyIrKmLP4fZed5fo="
+   },
+   {
+     "pname": "ppy.osuTK.NS20",
+@@ -676,18 +676,18 @@
+   },
+   {
+     "pname": "ppy.Veldrid",
+-    "version": "4.9.62-gca0239da6b",
+-    "hash": "sha256-mGlMQbp2/ewA7PzamEeMA1pbboC73iAIARhK4MPrwO4="
++    "version": "4.9.66-g086790861c",
++    "hash": "sha256-jnFiRUk+8EV5QMnormygSwm74U949FSqPKYNfMrkI54="
+   },
+   {
+     "pname": "ppy.Veldrid.MetalBindings",
+-    "version": "4.9.62-gca0239da6b",
+-    "hash": "sha256-8jkbU2QV4HV8RU1vnSNtP8kNEhDWbTb3Dr2cl8w/T6A="
++    "version": "4.9.66-g086790861c",
++    "hash": "sha256-opJ2dRHQP6HPYHw7hM5iWgQeP38RMINv2dJmSF7PptA="
+   },
+   {
+     "pname": "ppy.Veldrid.OpenGLBindings",
+-    "version": "4.9.62-gca0239da6b",
+-    "hash": "sha256-I81to2x5D4LlIJN80d5DbqcU0jPTVSPoc0tvL15YG6I="
++    "version": "4.9.66-g086790861c",
++    "hash": "sha256-4zrLJpQVA9BiQP2XeKgW9L/1z3pazDCH46elQ02Un5E="
+   },
+   {
+     "pname": "ppy.Veldrid.SPIRV",
+@@ -1006,8 +1006,8 @@
+   },
+   {
+     "pname": "SixLabors.ImageSharp",
+-    "version": "3.1.7",
+-    "hash": "sha256-jMD/FiIwW1kNhTI6hKig8/QFOO3eTQX/C22cSAcKBH4="
++    "version": "3.1.11",
++    "hash": "sha256-MlRF+3SGfahbsB1pZGKMOrsfUCx//hCo7ECrXr03DpA="
+   },
+   {
+     "pname": "SQLitePCLRaw.bundle_e_sqlite3",
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index a8730b51341e..7a01a58959df 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -22,13 +22,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "osu-lazer";
+-  version = "2025.710.0";
++  version = "2025.816.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     tag = "${version}-lazer";
+-    hash = "sha256-etIf0ZE1YHZntBQGciFlP1ARgWSTqytJIklAy77+q+Q=";
++    hash = "sha256-ScCOqo0f8Ms0nai9zCIEkAKWySB7uZiU4lk2itQWLig=";
+   };
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";
