@@ -1,35 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314: 3.14.0rc1 -> 3.14.0rc2
-Date: Sat, 16 Aug 2025 00:54:08 +0000
-Message-ID: <434113.patch.53582707b1c1@nixpkgs.nixlore.dev>
-In-Reply-To: <434113@nixpkgs.nixlore.dev>
-References: <434113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.aiohomematic: init at 2025.8.6, home-assistant-custom-components.homematicip_local: 1.85.1 -> 1.85.2, python313Packages.hahomematic: remove
+Date: Sat, 16 Aug 2025 00:57:06 +0000
+Message-ID: <434111.c3193084089@nixpkgs.nixlore.dev>
+In-Reply-To: <434111@nixpkgs.nixlore.dev>
+References: <434111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434113/commits/53582707b1c1d142868f02e409e07863355c7961
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434111#issuecomment-3193084089
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.14/whatsnew/changelog.html#python-3-14-0rc2
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 5d60226aeb9c..d7d9660057e0 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -92,9 +92,9 @@
-         major = "3";
-         minor = "14";
-         patch = "0";
--        suffix = "rc1";
-+        suffix = "rc2";
-       };
--      hash = "sha256-hwd4CunxnFv1ufJ4JxgboRza17spLqScrVQkMx5A7os=";
-+      hash = "sha256-vGKFTPIyNFvSLJCRpoRk4B4FbGRzo//6hFcsijQtplY=";
-       inherit passthruFun;
-     };
-     # Minimal versions of Python (built without optional dependencies)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434111`
+Commit: `4a349828d7084cd11df7fa0b19724c36735e09da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- home-assistant-custom-components.homematicip_local
+- python313Packages.aiohomematic
+- python313Packages.aiohomematic.dist
