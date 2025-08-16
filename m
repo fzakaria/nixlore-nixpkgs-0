@@ -1,59 +1,57 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python hook offsets wrong (`python3Packages.wrapPython`)
-Date: Sat, 16 Aug 2025 20:04:22 +0000
-Message-ID: <434307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaml-merge: Fix running the cross-compiled script
+Date: Sat, 16 Aug 2025 20:07:14 +0000
+Message-ID: <434308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434308
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The offsets should be one stage forward
+This package is used in the adguardhome nixos module which is often cross-compiled, therefore this workaround is justified.
 
-```diff
-diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
-index 0bc93d600ea7..4162c7a6b102 100644
---- a/pkgs/development/interpreters/python/wrap-python.nix
-+++ b/pkgs/development/interpreters/python/wrap-python.nix
-@@ -3,9 +3,12 @@
-   python,
-   makePythonHook,
-   makeWrapper,
--}:
-+}@args:
- 
- makePythonHook {
-+  passthru = {
-+    inherit args;
-+  };
-   name = "wrap-python-hook";
-   propagatedBuildInputs = [ makeWrapper ];
-   substitutions.sitePackages = python.sitePackages;
+https://github.com/NixOS/nixpkgs/issues/434307
 
-```
+## Things done
 
-```
-nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.python3Packages.wrapPython.__spliced.buildHost.args.python.__spliced
-{
-  buildBuild = «derivation /nix/store/larsjhyzxl4vbkz6g621ka2d0z9krqcg-python3-3.13.4.drv»;
-  buildHost = «derivation /nix/store/larsjhyzxl4vbkz6g621ka2d0z9krqcg-python3-3.13.4.drv»;
-  buildTarget = «derivation /nix/store/larsjhyzxl4vbkz6g621ka2d0z9krqcg-python3-3.13.4.drv»;
-  hostHost = «derivation /nix/store/larsjhyzxl4vbkz6g621ka2d0z9krqcg-python3-3.13.4.drv»;
-  hostTarget = «derivation /nix/store/larsjhyzxl4vbkz6g621ka2d0z9krqcg-python3-3.13.4.drv»;
-  targetTarget = «derivation /nix/store/3z9464s7af95ig88zgj1pdv9bjxsi7c9-python3-aarch64-unknown-linux-gnu-3.13.4.drv»;
-}
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.python3Packages.wrapPython.__spliced.buildHost.pythonHost
-«derivation /nix/store/larsjhyzxl4vbkz6g621ka2d0z9krqcg-python3-3.13.4.drv»
-nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.python3Packages.wrapPython.__spliced.buildHost.python
-«derivation /nix/store/larsjhyzxl4vbkz6g621ka2d0z9krqcg-python3-3.13.4.drv»
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-
-
-https://github.com/NixOS/nixpkgs/pull/228139 does not fix this because it only affects splicing for the packages in the scope
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/434307
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434308
+base-commit: 794dd84b0c70cd288d56db30440f2cd40e634b10
