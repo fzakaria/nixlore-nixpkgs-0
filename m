@@ -1,17 +1,15 @@
-From: "Bricklou" <Bricklou@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 139.0.3405.86 -> 139.0.3405.102
-Date: Sat, 16 Aug 2025 17:48:46 +0000
-Message-ID: <434190.r3125959970@nixpkgs.nixlore.dev>
-In-Reply-To: <434190@nixpkgs.nixlore.dev>
-References: <434190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.1.0 -> 7.2.0
+Date: Sat, 16 Aug 2025 17:53:57 +0000
+Message-ID: <434214.c3193818538@nixpkgs.nixlore.dev>
+In-Reply-To: <434214@nixpkgs.nixlore.dev>
+References: <434214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434190#pullrequestreview-3125959970
-X-GitHub-Login: Bricklou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434214#issuecomment-3193818538
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Bricklou <Bricklou@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
