@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readsb: 3.14.1691 -> 3.14.1696
-Date: Sat, 16 Aug 2025 04:07:53 +0000
-Message-ID: <434137.patch.a34ae5190873@nixpkgs.nixlore.dev>
-In-Reply-To: <434137@nixpkgs.nixlore.dev>
-References: <434137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-btrfs-fs: replace fakeroot with unshare
+Date: Sat, 16 Aug 2025 04:12:57 +0000
+Message-ID: <434122.r3125631953@nixpkgs.nixlore.dev>
+In-Reply-To: <434122@nixpkgs.nixlore.dev>
+References: <434122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434137/commits/a34ae51908737e7fb1cb8cf225005061e4b5ee40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434122#pullrequestreview-3125631953
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/readsb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/readsb/package.nix b/pkgs/by-name/re/readsb/package.nix
-index 5074e1afe289..c3acdec80a4b 100644
---- a/pkgs/by-name/re/readsb/package.nix
-+++ b/pkgs/by-name/re/readsb/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "readsb";
--  version = "3.14.1691";
-+  version = "3.14.1696";
- 
-   src = fetchFromGitHub {
-     owner = "wiedehopf";
-     repo = "readsb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+OZhXyx/eNaMiKdwOK0XtzSHmdaxpCQeEqVwWja9iws=";
-+    hash = "sha256-NStX7GwYffXlvoj30ZReVlUHGUSnAZRXdasMYj6C0Dk=";
-   };
- 
-   strictDeps = true;
+It would be nice to know why the repart image builder doesn't seem to have this problem. Presumably it's somehow due to its combined use of `unshare --map-root-user` and `fakeroot`, but how does that work?
