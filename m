@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.extract-msg: 0.54.1 -> 0.55.0
-Date: Sat, 16 Aug 2025 21:21:44 +0000
-Message-ID: <434322.patch.32ec010d04ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.extract-msg: update disabled
+Date: Sat, 16 Aug 2025 21:21:45 +0000
+Message-ID: <434322.patch.5c0a5bf0490c@nixpkgs.nixlore.dev>
 In-Reply-To: <434322@nixpkgs.nixlore.dev>
 References: <434322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434322/commits/32ec010d04abc95b1903e8da49ac1602c5d01904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434322/commits/5c0a5bf0490cd11e7874278c5f8036a4992c685c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/extract-msg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/extract-msg/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
-index a1df518bdd9f..bc02340896b0 100644
+index bc02340896b0..7e9f4cd1d098 100644
 --- a/pkgs/development/python-modules/extract-msg/default.nix
 +++ b/pkgs/development/python-modules/extract-msg/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "extract-msg";
--  version = "0.54.1";
-+  version = "0.55.0";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   version = "0.55.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "TeamMsgExtractor";
-     repo = "msg-extractor";
-     tag = "v${version}";
--    hash = "sha256-ISrMt9dK/WfTp8YD3xSwOCsKAa13g+l6I1SZ5hySOSg=";
-+    hash = "sha256-n/v3ubgzWlWqLXZfy1O7+FvTJoLMtgL7DFPL39SZnfM=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   pythonRelaxDeps = [
+   src = fetchFromGitHub {
+     owner = "TeamMsgExtractor";
