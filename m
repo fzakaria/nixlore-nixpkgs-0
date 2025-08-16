@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python313Packages.prompt-toolkit: add missing input
-Date: Sat, 16 Aug 2025 11:10:12 +0000
-Message-ID: <434200.patch.3dc28e48eb2d@nixpkgs.nixlore.dev>
-In-Reply-To: <434200@nixpkgs.nixlore.dev>
-References: <434200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixPackageSets.git: 2.94.0-pre-20250807_8bbd5e1d0df9 -> 2.94.0-pre-20250815_86303ffb057e
+Date: Sat, 16 Aug 2025 11:10:21 +0000
+Message-ID: <434186.r3125814534@nixpkgs.nixlore.dev>
+In-Reply-To: <434186@nixpkgs.nixlore.dev>
+References: <434186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434200/commits/3dc28e48eb2dfe14095b6955b11a4f3541bdfe8f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434186#pullrequestreview-3125814534
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prompt-toolkit/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/prompt-toolkit/default.nix b/pkgs/development/python-modules/prompt-toolkit/default.nix
-index 415d869aa48a..d629c44ecb12 100644
---- a/pkgs/development/python-modules/prompt-toolkit/default.nix
-+++ b/pkgs/development/python-modules/prompt-toolkit/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  pkgs,
-   pytestCheckHook,
-   setuptools,
-   wcwidth,
-@@ -26,6 +27,8 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  nativeBuildInputs = [ pkgs.pandoc ];
-+
-   dependencies = [ wcwidth ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+Reviewed-by: lf- <lf-@users.noreply.github.com>
