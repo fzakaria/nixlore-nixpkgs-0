@@ -1,55 +1,59 @@
-From: "PixelSergey" <PixelSergey@users.noreply.github.com>
+From: "PixelSergey" <sergey.ichtchenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meow: 2.1.4 -> 2.1.5
-Date: Sat, 16 Aug 2025 23:41:02 +0000
-Message-ID: <434336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meow: 2.1.4 -> 2.1.5
+Date: Sat, 16 Aug 2025 23:41:03 +0000
+Message-ID: <434336.patch.c8950b0ba81f@nixpkgs.nixlore.dev>
+In-Reply-To: <434336@nixpkgs.nixlore.dev>
+References: <434336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434336/commits/c8950b0ba81fb75079d85fb2c2938f5d51cd9fc5
 X-GitHub-Login: PixelSergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest published version, pull from Crates instead of GitHub, and add the update script.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/me/meow/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434336
-base-commit: 7c1454b4e183d082eab2eae7ce8d5b54d36fa238
+diff --git a/pkgs/by-name/me/meow/package.nix b/pkgs/by-name/me/meow/package.nix
+index 7a30edfcbde3..43f3b158b6d9 100644
+--- a/pkgs/by-name/me/meow/package.nix
++++ b/pkgs/by-name/me/meow/package.nix
+@@ -1,26 +1,28 @@
+ {
+   lib,
+-  fetchFromGitHub,
++  fetchCrate,
+   rustPlatform,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "meow";
+-  version = "2.1.4";
++  version = "2.1.5";
+ 
+-  src = fetchFromGitHub {
+-    owner = "PixelSergey";
+-    repo = "meow";
+-    rev = "v${version}";
+-    hash = "sha256-iskpT0CU/cGp+8myWaVmdw/uC0VoP8Sv+qbjpDDKS3o=";
++  src = fetchCrate {
++    inherit version;
++    crateName = "${pname}-cli";
++    sha256 = "sha256-6tf4/KRZj+1zlxnNgz3kw/HYR2QKg0kEwu+TbKah3e8=";
+   };
+ 
+-  cargoHash = "sha256-c+Nz3PH5a5CAG4HaIEz7U+b4rp6sgAuo+/uRL70/Tbs=";
++  cargoHash = "sha256-Z3qAeIAiLJEHsqlDLvQXzX287dZSLhPg2V6clfI0Egs=";
+ 
+   postInstall = ''
+     mv $out/bin/meow-cli $out/bin/meow
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Print ASCII cats to your terminal";
+     homepage = "https://github.com/PixelSergey/meow";
