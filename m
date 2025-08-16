@@ -1,26 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitFull: fix cross compilation evaluate and build
-Date: Sat, 16 Aug 2025 13:46:17 +0000
-Message-ID: <432788.rc2280437712@nixpkgs.nixlore.dev>
-In-Reply-To: <432788.patch.8d8d2550cf88@nixpkgs.nixlore.dev>
-References: <432788@nixpkgs.nixlore.dev> <432788.patch.8d8d2550cf88@nixpkgs.nixlore.dev>
+Subject: Re: maestral-gui: v1.9.4 thinks it is v1.9.3 and wants to update
+Date: Sat, 16 Aug 2025 14:37:31 +0000
+Message-ID: <433048.c3193711375@nixpkgs.nixlore.dev>
+In-Reply-To: <433048@nixpkgs.nixlore.dev>
+References: <433048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432788#discussion_r2280437712
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433048#issuecomment-3193711375
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1202,9 +1202,9 @@ with pkgs;
->  
->    # The full-featured Git.
->    gitFull = git.override {
-> -    svnSupport = true;
-> +    svnSupport = stdenv.buildPlatform == stdenv.hostPlatform;
->      guiSupport = true;
-> -    sendEmailSupport = true;
-> +    sendEmailSupport = stdenv.buildPlatform == stdenv.hostPlatform;
+Yeah, toggling that checkbox [uses the absolute path of the executable and put that into the `.desktop` file](https://github.com/samschott/maestral-qt/blob/bec356ea1ba0fbc22c646cdf0ad5f10a3370a8fc/src/maestral_qt/autostart.py#L29-L33), but there already seems to be a clause based on `FROZEN` that puts just the command name instead. This constant comes from [maestral itself](https://github.com/samschott/maestral/blob/d6ee9806df7188e9e8ad550ec09bd90a63f242c8/src/maestral/constants.py#L28), which is apparently based on some Python packaging thing which I don't know anything about. Maybe @peterhoeg or @natsukium have an opinion on whether we could/should patch this in nixpkgs?
 
-BTW, I think the condition should be `stdenv.buildPlatform.canExecute stdenv.hostPlatform`, to handle some edge cases (i686 and x86_64?). See https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/cross-compilation.chapter.md#my-packages-testsuite-needs-to-run-host-platform-code-cross-testsuite-runs-host-code
+In your case, as long as you don't toggle the checkbox the file with your modifications should stick around even after updates in nixpkgs.
