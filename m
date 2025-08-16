@@ -1,35 +1,15 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lomiri.lomiri-camera-app: 4.1.0 -> 4.1.1
-Date: Sat, 16 Aug 2025 11:46:40 +0000
-Message-ID: <433421.r3125821913@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 11:47:42 +0000
+Message-ID: <433421.merged.1755344862@nixpkgs.nixlore.dev>
 In-Reply-To: <433421@nixpkgs.nixlore.dev>
 References: <433421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433421#pullrequestreview-3125821913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433421
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433421`
-Commit: `3c3e66778dda87d56c5521203902e35795c2d4a9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lomiri.lomiri-camera-app
-
----
-
-Checked `.passthru.tests`, LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Merged into master as f1cc2ad282ab46a771018ef554079f28da4bd6a4.
