@@ -1,57 +1,71 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lux-cli: 0.13.3 -> 0.15.1
-Date: Sat, 16 Aug 2025 02:35:53 +0000
-Message-ID: <434124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lux-cli: 0.13.3 -> 0.15.1
+Date: Sat, 16 Aug 2025 02:35:54 +0000
+Message-ID: <434124.patch.cb858c14f5eb@nixpkgs.nixlore.dev>
+In-Reply-To: <434124@nixpkgs.nixlore.dev>
+References: <434124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434124/commits/cb858c14f5eb84f4c5d535504e51284e7c249768
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated `lux-cli` to version 0.15.1
-- The way `lux-lua` is distributed has changed, so I have updated that too in `luaPackages.lux-lua`
-- Simplified the `luaPackages.lux-lua` build to run `xtask` in the `buildPhase`. This prevents a redundant compilation of `lux-lua`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/lu/lux-cli/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434124
-base-commit: 32dff86228b56e2ab808c35d24a42e7f42a9bad5
+diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+index 65524316c8d2..c5b2babef5eb 100644
+--- a/pkgs/by-name/lu/lux-cli/package.nix
++++ b/pkgs/by-name/lu/lux-cli/package.nix
+@@ -6,7 +6,7 @@
+   lib,
+   libgit2,
+   libgpg-error,
+-  luajit,
++  lua5_4,
+   makeWrapper,
+   nix,
+   openssl,
+@@ -17,18 +17,18 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lux-cli";
+ 
+-  version = "0.13.3";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "nvim-neorocks";
+     repo = "lux";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RmdxqpmqOs/1a9KmakWAHJUkiQ6I2t4VROiSocRnx84=";
++    hash = "sha256-1u0zDGUytuMhqe7NOJeXd1DKch8P7FT02MYgMkX3eMc=";
+   };
+ 
+   buildAndTestSubdir = "lux-cli";
+ 
+-  cargoHash = "sha256-vin86rAmUbHJJuhChZi3ndj57wTCv945sVF6+by6Dlc=";
++  cargoHash = "sha256-C84VZfpMua1RrFhTFhWfY2xZAPDtNllkAbdHljlYdZs=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     gpgme
+     libgit2
+     libgpg-error
+-    luajit
++    lua5_4
+     openssl
+   ];
+ 
+@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoTestFlags = "--lib"; # Disable impure integration tests
+ 
+   nativeCheckInputs = [
+-    luajit
++    lua5_4
+     nix
+   ];
+ 
