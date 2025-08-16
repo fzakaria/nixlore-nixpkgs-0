@@ -1,19 +1,57 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildUBoot: switch to using lib.extendMkDerivation
-Date: Sat, 16 Aug 2025 05:22:21 +0000
-Message-ID: <434135.c3193403030@nixpkgs.nixlore.dev>
-In-Reply-To: <434135@nixpkgs.nixlore.dev>
-References: <434135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.neurio: init at 0.3.1
+Date: Sat, 16 Aug 2025 05:22:58 +0000
+Message-ID: <434145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434135#issuecomment-3193403030
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434145
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason not to backport this?
+- https://pypi.org/project/neurio/
+- https://github.com/jordanh/neurio-python
+- https://www.home-assistant.io/integrations/neurio_energy/
 
-This change is intended to be backward compatible, though I may have potentially missed the mark in that goal. I could see a scenario where a user was accidentally passing an argument that would have been a mistake with the current `buildUBoot` (e.g. `makeFlags`), in which case they would end up with a different derivation with this change, since we end up concatenating the `makeFlags` passed from a user. But I would consider that scenario a misuse of the current `buildUBoot`, so I'm not sure if it should be considered.
+## Things done
 
-So from that perspective, as long as we don't see any potential incompatibilities (minus the one mentioned above), I'm fine with a backport.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434145
+base-commit: 3b0feaf8c2160a10a974c890e93f5f5387728784
