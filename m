@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sylfn" <sylfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.7 -> 0.10.8
-Date: Sat, 16 Aug 2025 06:27:54 +0000
-Message-ID: <433559.c3193439927@nixpkgs.nixlore.dev>
-In-Reply-To: <433559@nixpkgs.nixlore.dev>
-References: <433559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recordbox: 0.10.3 -> 0.10.4
+Date: Sat, 16 Aug 2025 06:34:50 +0000
+Message-ID: <434018.c3193443179@nixpkgs.nixlore.dev>
+In-Reply-To: <434018@nixpkgs.nixlore.dev>
+References: <434018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433559#issuecomment-3193439927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434018#issuecomment-3193443179
+X-GitHub-Login: sylfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+0.10.4 will be broken with [external jxl cover files](https://codeberg.org/edestcroix/Recordbox/pulls/181) because recordbox can't find `glycin-loaders`. It was broken before, but probably not that evident.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-433559-to-release-25.05 origin/release-25.05
-cd .worktree/backport-433559-to-release-25.05
-git switch --create backport-433559-to-release-25.05
-git cherry-pick -x 8adb724b0a4bec3018b5129259d451cd498e4155
-```
+For local development I just copied hack from loupe (https://github.com/NixOS/nixpkgs/blob/b6b47963d86aca847fe9754627b1f20f5fd0181d/pkgs/by-name/lo/loupe/package.nix#L60-L74).
+
+Also, 0.10.4 is now released: [release notes](https://codeberg.org/edestcroix/Recordbox/releases/tag/v0.10.4)
