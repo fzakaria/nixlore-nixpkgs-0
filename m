@@ -1,16 +1,19 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "Kamil Zaripov" <kamil@zaripov.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-meta: Clarify error message about unsupported platform
-Date: Sat, 16 Aug 2025 19:28:57 +0000
-Message-ID: <434297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-meta: Clarify error message about unsupported platform
+Date: Sat, 16 Aug 2025 19:28:58 +0000
+Message-ID: <434297.patch.4f2f8faa7f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <434297@nixpkgs.nixlore.dev>
+References: <434297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434297/commits/4f2f8faa7f7d3cba5c4eccf6077cef2235f0071a
 X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now if you are specifying supported platforms using meta.platforms you can get a bit misleading error message:
+Right now if you are specifying supported platforms using meta.platforms
+you can get a bit misleading error message:
 
     $ nix-build default.nix
     error:
@@ -54,49 +57,31 @@ Right now if you are specifying supported platforms using meta.platforms you can
             { allowUnsupportedSystem = true; }
           to ~/.config/nixpkgs/config.nix.
 
-It is not clear why this derivation cannot be built for "aarch64-none-elf" target since error message list this triplet in package.meta.platforms right below hostPlatform.config. The issue is that package.meta.platforms is checked against hostPlatform.system field, not hostPlatform.config field:
-https://github.com/NixOS/nixpkgs/blob/b134951a4c9f3c995fd7be05f3243f8ecd65d798/lib/meta.nix#L103 And in this case hostPlatform.system is "aarch64-none" while hostPlatform.config is "aarch64-none-efi".
+It is not clear why this derivation cannot be built for
+"aarch64-none-elf" target since error message list this triplet in
+package.meta.platforms right below hostPlatform.config. The issue is that
+package.meta.platforms is checked against hostPlatform.system field, not
+hostPlatform.config field:
+https://github.com/NixOS/nixpkgs/blob/b134951a4c9f3c995fd7be05f3243f8ecd65d798/lib/meta.nix#L103
+And in this case hostPlatform.system is "aarch64-none" while
+hostPlatform.config is "aarch64-none-efi".
 
-I think that it would be better to print hostPlatform.system in error message.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I think that it would be better to print hostPlatform.system in error
+message.
 ---
+ pkgs/stdenv/generic/check-meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434297
-base-commit: 1369df773d6af862d3ef8df6509dd3a04d4504a5
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index c3e9469649ff..d2c7d0b2f168 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -534,7 +534,7 @@ let
+         reason = "unsupported";
+         errormsg = ''
+           is not available on the requested hostPlatform:
+-            hostPlatform.config = "${hostPlatform.config}"
++            hostPlatform.system = "${hostPlatform.system}"
+             package.meta.platforms = ${toPretty' (attrs.meta.platforms or [ ])}
+             package.meta.badPlatforms = ${toPretty' (attrs.meta.badPlatforms or [ ])}
+         '';
