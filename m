@@ -1,15 +1,32 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gophertube: init at 2.8.0
-Date: Sat, 16 Aug 2025 23:01:42 +0000
-Message-ID: <433755.c3193953814@nixpkgs.nixlore.dev>
-In-Reply-To: <433755@nixpkgs.nixlore.dev>
-References: <433755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
+Date: Sat, 16 Aug 2025 23:33:32 +0000
+Message-ID: <433895.rc2280644952@nixpkgs.nixlore.dev>
+In-Reply-To: <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
+References: <433895@nixpkgs.nixlore.dev> <433895.patch.ffb190df0e0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433755#issuecomment-3193953814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#discussion_r2280644952
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't forget to squash the commits.
+> diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-uDaqkz2VDvqTgi+k8EGGKjLkjoH93xXHQcgUc1NVo30=";
+> +  };
+> +
+> +  cargoDeps =
+> +    with finalAttrs;
+> +    rustPlatform.fetchCargoVendor {
+> +      inherit pname version src;
+
+```suggestion
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+```
+
+Cleanup
