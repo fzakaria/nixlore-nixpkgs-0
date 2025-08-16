@@ -1,32 +1,31 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sat, 16 Aug 2025 05:51:42 +0000
-Message-ID: <434149.patch.34ad05a575ba@nixpkgs.nixlore.dev>
-In-Reply-To: <434149@nixpkgs.nixlore.dev>
-References: <434149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysmarty2: init at 0.10.2
+Date: Sat, 16 Aug 2025 05:51:58 +0000
+Message-ID: <434148.c3193416227@nixpkgs.nixlore.dev>
+In-Reply-To: <434148@nixpkgs.nixlore.dev>
+References: <434148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434149/commits/34ad05a575bab10f1c6a2ecee1cf0442e07c1c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434148#issuecomment-3193416227
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c32e542c7e50..84cc5bbd424a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1971,7 +1971,8 @@
-       ];
-     "gc100" =
-       ps: with ps; [
--      ]; # missing inputs: python-gc100
-+        python-gc100
-+      ];
-     "gdacs" =
-       ps: with ps; [
-         aio-georss-gdacs
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434148`
+Commit: `ce8f7892f1923e8a28019cce925b18eca846705c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.smarty
+- python312Packages.pysmarty2
+- python312Packages.pysmarty2.dist
+- python313Packages.pysmarty2
+- python313Packages.pysmarty2.dist
