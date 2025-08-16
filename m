@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] freecad: 1.0.1 -> 1.0.2
-Date: Sat, 16 Aug 2025 10:43:17 +0000
-Message-ID: <431206.rc2280352188@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 10:44:35 +0000
+Message-ID: <431206.rc2280352585@nixpkgs.nixlore.dev>
 In-Reply-To: <431206.rc2270855010@nixpkgs.nixlore.dev>
 References: <431206@nixpkgs.nixlore.dev> <431206.rc2270855010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431206#discussion_r2280352188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431206#discussion_r2280352585
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          which # for locating tools
 > +        ];
 
-https://github.com/user-attachments/assets/477cd9bf-4ea7-49ec-85ca-42de7d1487b5
+(gmsh is also probably not reproducible considering the info it collects here. But that is not my concern currently.)
