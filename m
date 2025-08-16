@@ -1,27 +1,91 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildUBoot: switch to using lib.extendMkDerivation
-Date: Sat, 16 Aug 2025 05:19:48 +0000
-Message-ID: <434135.rc2280251755@nixpkgs.nixlore.dev>
-In-Reply-To: <434135.rc2280242488@nixpkgs.nixlore.dev>
-References: <434135@nixpkgs.nixlore.dev> <434135.rc2280242488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termpicker: init at 1.5.2
+Date: Sat, 16 Aug 2025 05:20:25 +0000
+Message-ID: <434142.c3193402154@nixpkgs.nixlore.dev>
+In-Reply-To: <434142@nixpkgs.nixlore.dev>
+References: <434142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434135#discussion_r2280251755
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434142#issuecomment-3193402154
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/build-uboot.nix b/pkgs/misc/uboot/build-uboot.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +        bison
-> +        flex
-> +        installShellFiles
-> +        (buildPackages.python3.withPackages (p: [
-> +          p.libfdt
-> +          p.setuptools # for pkg_resources
-> +          p.pyelftools
-> +        ]))
+## `nixpkgs-review` result
 
-works for me! cross compiling still works as intended
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434142`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/17004683328
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-434142-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/rbnrc95gab7kwwnhk1v5v2rynd9fhdhn-termpicker-1.4.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-434142-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3wy56w9wlmpbv3c0zcna9xq156a67llm-termpicker-1.4.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-434142-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/87lpsdijz23xdfzfbwdg9njw7ky88fm8-termpicker-1.4.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-434142-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/qfh34yi86mzaq4h6al66bhdf9jg6mpy3-termpicker-1.4.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termpicker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termpicker
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- termpicker
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- termpicker
