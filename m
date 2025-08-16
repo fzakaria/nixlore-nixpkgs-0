@@ -1,32 +1,49 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rst2pdf: fix build failure
-Date: Sat, 16 Aug 2025 14:54:04 +0000
-Message-ID: <434249.patch.a38e4c82ef5a@nixpkgs.nixlore.dev>
-In-Reply-To: <434249@nixpkgs.nixlore.dev>
-References: <434249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty_11: 11.0.25 -> 11.0.26
+Date: Sat, 16 Aug 2025 14:55:57 +0000
+Message-ID: <434134.c3193720321@nixpkgs.nixlore.dev>
+In-Reply-To: <434134@nixpkgs.nixlore.dev>
+References: <434134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434249/commits/a38e4c82ef5a215964903200f12ec4f85e93a8da
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434134#issuecomment-3193720321
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b1a40db764bd1ca377ddb0087027a7da9ac38652)
----
- pkgs/development/python-modules/rst2pdf/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rst2pdf/default.nix b/pkgs/development/python-modules/rst2pdf/default.nix
-index 4a4f297b4b55..2c8293672bc9 100644
---- a/pkgs/development/python-modules/rst2pdf/default.nix
-+++ b/pkgs/development/python-modules/rst2pdf/default.nix
-@@ -30,6 +30,8 @@ buildPythonPackage rec {
-     hash = "sha256-P/6BbUsyda7iG4/90Isua+TXWQzYixifczy8aZbWN4Y=";
-   };
- 
-+  pythonRelaxDeps = [ "packaging" ];
-+
-   outputs = [
-     "out"
-     "man"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434134`
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/17009675968
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jetty_11
