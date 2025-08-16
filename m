@@ -1,30 +1,30 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sointu: init at 0.4.1-unstable-2025-08-13
-Date: Sat, 16 Aug 2025 00:01:31 +0000
-Message-ID: <433507.rc2280042498@nixpkgs.nixlore.dev>
-In-Reply-To: <433507.patch.b976804e14c6@nixpkgs.nixlore.dev>
-References: <433507@nixpkgs.nixlore.dev> <433507.patch.b976804e14c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf2htmlex: init at 0.18.8.rc1
+Date: Sat, 16 Aug 2025 00:04:52 +0000
+Message-ID: <433307.rc2280045398@nixpkgs.nixlore.dev>
+In-Reply-To: <433307.patch.bf29a6134dcd@nixpkgs.nixlore.dev>
+References: <433307@nixpkgs.nixlore.dev> <433307.patch.bf29a6134dcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433507#discussion_r2280042498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433307#discussion_r2280045398
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sointu/package.nix b/pkgs/by-name/so/sointu/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/pd/pdf2htmlex/package.nix b/pkgs/by-name/pd/pdf2htmlex/package.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +    "cmd/sointu-compile"
-> +    "cmd/sointu-play"
 > +  ];
 > +
-> +  passthru.updateScript = nix-update-script { };
+> +  cmakeFlags = [
+> +    (lib.cmakeFeature "CMAKE_INSTALL_RPATH" (lib.makeLibraryPath [ freetype ]))
+> +  ];
 > +
 > +  meta = {
-> +    description = "Fork of 4klang that can target 386, amd64 and WebAssembly.";
+> +    description = "A tool to convert PDF to HTML";
 
 ```suggestion
-    description = "Fork of 4klang that can target 386, amd64 and WebAssembly";
+    description = "Convert PDF to HTML";
 ```
-Not end with a period
+Not start with the definite or an indefinite article
