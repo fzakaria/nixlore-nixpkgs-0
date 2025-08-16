@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firezone-headless-client: 1.5.1 -> 1.5.2
-Date: Sat, 16 Aug 2025 16:45:17 +0000
-Message-ID: <433419.c3193781075@nixpkgs.nixlore.dev>
-In-Reply-To: <433419@nixpkgs.nixlore.dev>
-References: <433419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: adjust updateScript & ofborg builds
+Date: Sat, 16 Aug 2025 17:22:29 +0000
+Message-ID: <433303.r3125950332@nixpkgs.nixlore.dev>
+In-Reply-To: <433303@nixpkgs.nixlore.dev>
+References: <433303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433419#issuecomment-3193781075
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433303#pullrequestreview-3125950332
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note, as a package maintainer you can merge this PR yourself via `nixpkgs-merge-bot`. See the comment in the PR description for how.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
