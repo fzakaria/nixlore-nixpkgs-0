@@ -1,123 +1,65 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] nixos/qemu-vm: Allow configuration of empty disk image qemu devices.
-Date: Sat, 16 Aug 2025 20:21:05 +0000
-Message-ID: <434312.patch.ec44a39a389c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] nixos/tests/bees: Use autoFormat
+Date: Sat, 16 Aug 2025 20:21:06 +0000
+Message-ID: <434312.patch.35bbf24122dd@nixpkgs.nixlore.dev>
 In-Reply-To: <434312@nixpkgs.nixlore.dev>
 References: <434312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434312/commits/ec44a39a389cb2cb4f515060c307abdf29b9c4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434312/commits/35bbf24122dd03522dc281fef72309f206429c48
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 56 +++++++++++++++++-------
- 1 file changed, 40 insertions(+), 16 deletions(-)
+ nixos/tests/bees.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 0832ca937d32..0cc1b1146a84 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -20,25 +20,17 @@ let
- 
-   cfg = config.virtualisation;
- 
--  opt = options.virtualisation;
--
-   qemu = cfg.qemu.package;
- 
-   hostPkgs = cfg.host.pkgs;
- 
-   consoles = lib.concatMapStringsSep " " (c: "console=${c}") cfg.qemu.consoles;
- 
--  driveOpts =
-+  driveOptions =
-     { ... }:
+diff --git a/nixos/tests/bees.nix b/nixos/tests/bees.nix
+index b9e38b385d3c..e13e169bff14 100644
+--- a/nixos/tests/bees.nix
++++ b/nixos/tests/bees.nix
+@@ -5,29 +5,33 @@
+   nodes.machine =
+     { config, pkgs, ... }:
      {
- 
-       options = {
--
--        file = mkOption {
--          type = types.str;
--          description = "The file image used for this drive.";
--        };
--
-         driveExtraOpts = mkOption {
-           type = types.attrsOf types.str;
-           default = { };
-@@ -299,7 +291,9 @@ let
- 
-     ${lib.pipe cfg.emptyDiskImages [
-       (lib.imap0 (
--        idx: size: ''
-+        idx:
-+        { size, ... }:
-+        ''
-           test -e "empty${builtins.toString idx}.qcow2" || ${qemu}/bin/qemu-img create -f qcow2 "empty${builtins.toString idx}.qcow2" "${builtins.toString size}M"
-         ''
-       ))
-@@ -477,7 +471,20 @@ in
-     };
- 
-     virtualisation.emptyDiskImages = mkOption {
--      type = types.listOf types.ints.positive;
-+      type = types.listOf (
-+        types.coercedTo types.ints.positive (size: { inherit size; }) (
-+          types.submodule {
-+            options.size = mkOption {
-+              type = types.ints.positive;
-+              description = "The size of the disk in MiB";
-+            };
-+            options.driveConfig = mkOption {
-+              type = lib.types.submodule driveOptions;
-+              description = "Drive configuration to pass to {option}`virtualisation.qemu.drives`";
-+            };
-+          }
-+        )
-+      );
-       default = [ ];
-       description = ''
-         Additional disk images to provide to the VM. The value is
-@@ -829,7 +836,18 @@ in
+-      boot.initrd.postDeviceCommands = ''
+-        ${pkgs.btrfs-progs}/bin/mkfs.btrfs -f -L aux1 /dev/vdb
+-        ${pkgs.btrfs-progs}/bin/mkfs.btrfs -f -L aux2 /dev/vdc
+-      '';
+       virtualisation.emptyDiskImages = [
+-        4096
+-        4096
++        {
++          size = 4096;
++          driveConfig.deviceExtraOpts.serial = "aux1";
++        }
++        {
++          size = 4096;
++          driveConfig.deviceExtraOpts.serial = "aux2";
++        }
+       ];
+       virtualisation.fileSystems = {
+         "/aux1" = {
+           # filesystem configured to be deduplicated
+-          device = "/dev/disk/by-label/aux1";
++          device = "/dev/disk/by-id/virtio-aux1";
+           fsType = "btrfs";
++          autoFormat = true;
+         };
+         "/aux2" = {
+           # filesystem not configured to be deduplicated
+-          device = "/dev/disk/by-label/aux2";
++          device = "/dev/disk/by-id/virtio-aux2";
+           fsType = "btrfs";
++          autoFormat = true;
+         };
        };
- 
-       drives = mkOption {
--        type = types.listOf (types.submodule driveOpts);
-+        type = types.listOf (
-+          types.submodule {
-+            imports = [ driveOptions ];
-+
-+            options = {
-+              file = mkOption {
-+                type = types.str;
-+                description = "The file image used for this drive.";
-+              };
-+            };
-+          }
-+        );
-         description = "Drives passed to qemu.";
-       };
- 
-@@ -1310,10 +1328,16 @@ in
-           driveExtraOpts.format = "raw";
-         }
-       ])
--      (imap0 (idx: _: {
--        file = "$(pwd)/empty${toString idx}.qcow2";
--        driveExtraOpts.werror = "report";
--      }) cfg.emptyDiskImages)
-+      (imap0 (
-+        idx: imgCfg:
-+        lib.mkMerge [
-+          {
-+            file = "$(pwd)/empty${toString idx}.qcow2";
-+            driveExtraOpts.werror = "report";
-+          }
-+          imgCfg.driveConfig
-+        ]
-+      ) cfg.emptyDiskImages)
-     ];
- 
-     # By default, use mkVMOverride to enable building test VMs (e.g. via
+       services.beesd.filesystems = {
+         aux1 = {
+-          spec = "LABEL=aux1";
++          spec = "/dev/disk/by-id/virtio-aux1";
+           hashTableSizeMB = 16;
+           verbosity = "debug";
+         };
