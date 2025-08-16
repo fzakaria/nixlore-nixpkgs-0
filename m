@@ -1,44 +1,17 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "tiled: 1.11.2 -> 1.11.90", disable auto update
-Date: Sat, 16 Aug 2025 08:51:59 +0000
-Message-ID: <434182.patch.162d3d95622a@nixpkgs.nixlore.dev>
-In-Reply-To: <434182@nixpkgs.nixlore.dev>
-References: <434182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] varnish60: 6.0.14 -> 6.0.15, varnish77: 7.7.1 -> 7.7.2
+Date: Sat, 16 Aug 2025 08:54:41 +0000
+Message-ID: <434178.r3125752657@nixpkgs.nixlore.dev>
+In-Reply-To: <434178@nixpkgs.nixlore.dev>
+References: <434178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434182/commits/162d3d95622ab7e3cbde27b494466e0fa2c2bd7c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434178#pullrequestreview-3125752657
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.11.90 is an alpha pre-release, and is actually older than 1.11.2
+Approved.
 
-This revert commit c7320fe37790168250d413bddfd0ad6b16b22719
-
-(cherry picked from commit 7b5046a88d7218ccb2ef837806aa0b996c922a3c)
----
- pkgs/applications/editors/tiled/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index 773b149a0b6f..e5e031b2b1f4 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -28,13 +28,14 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "tiled";
--  version = "1.11.90";
-+  # nixpkgs-update: no auto update
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "mapeditor";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-gGsozdFEE5c315DF+EsIY9wGv50wwrOBycejTkVwEHA=";
-+    sha256 = "sha256-9oUKn51MQcsStgIJrp9XW5YAIpAUcO0kzfGnYA3gz/E=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
