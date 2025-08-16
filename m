@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alexrosette" <alexrosette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.20.8 -> 4.22.3
-Date: Sat, 16 Aug 2025 11:38:59 +0000
-Message-ID: <433796.merged.1755344339@nixpkgs.nixlore.dev>
-In-Reply-To: <433796@nixpkgs.nixlore.dev>
-References: <433796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arashi: init at 25.08.3
+Date: Sat, 16 Aug 2025 12:07:12 +0000
+Message-ID: <433774.c3193625468@nixpkgs.nixlore.dev>
+In-Reply-To: <433774@nixpkgs.nixlore.dev>
+References: <433774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433796
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433774#issuecomment-3193625468
+X-GitHub-Login: alexrosette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae0ba2b2e6cdbe107c2b11897110793a6388a5a7.
+WOW! Guys, thank you all very much for your help! I understood what ci requires, and also learned about new rules of proper packaging. Thank you very much, I am very glad that I became a part of this wonderful community. I hope next time I will do everything right)
