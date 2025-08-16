@@ -1,33 +1,26 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
-Date: Sat, 16 Aug 2025 08:49:38 +0000
-Message-ID: <433722.c3193505957@nixpkgs.nixlore.dev>
-In-Reply-To: <433722@nixpkgs.nixlore.dev>
-References: <433722@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 08:50:11 +0000
+Message-ID: <433722.rc2280322476@nixpkgs.nixlore.dev>
+In-Reply-To: <433722.rc2279756197@nixpkgs.nixlore.dev>
+References: <433722@nixpkgs.nixlore.dev> <433722.rc2279756197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#issuecomment-3193505957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2280322476
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3196,6 +3196,25 @@ with haskellLib;
+>        }
+>        + "/libssh2";
+>    } super.libssh2;
+> +
+> +  # 2025-8-13: Too strict bound on tasty <1.15; relaxed on Hackage as of today
+> +  smtlib-backends-tests = doJailbreak super.smtlib-backends-tests;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Also, it will have to be updated for GHC 9.10, unfortunately (liquidhaskell supports one GHC at a time).
 
-Command: `nixpkgs-review pr 433722`
-Commit: `2d4671efc4c547fcb699f538cc01aff8ad6a8107`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- haskellPackages.liquid-fixpoint
-- haskellPackages.liquid-fixpoint.doc
-- haskellPackages.rest-rewrite
-- haskellPackages.smtlib-backends-process
-- haskellPackages.smtlib-backends-process.doc
-- haskellPackages.smtlib-backends-tests
-- haskellPackages.smtlib-backends-tests.doc
+Does that mean the build result I posted below, which is with GHC 9.10, is meaningless?
