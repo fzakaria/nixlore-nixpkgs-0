@@ -1,53 +1,40 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] azahar: 2122.1 -> 2123.1
-Date: Sat, 16 Aug 2025 18:23:22 +0000
-Message-ID: <434282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] azahar: add update script
+Date: Sat, 16 Aug 2025 18:23:23 +0000
+Message-ID: <434282.patch.f7a5a81a1b23@nixpkgs.nixlore.dev>
+In-Reply-To: <434282@nixpkgs.nixlore.dev>
+References: <434282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434282/commits/f7a5a81a1b236d2eda1fd985c138d7ac6fdd94ec
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/az/azahar/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434282
-base-commit: ba0a2650a3aa91e650c97a59945335b5466f4d14
+diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
+index 824845a0bc6f..98e2b8641f05 100644
+--- a/pkgs/by-name/az/azahar/package.nix
++++ b/pkgs/by-name/az/azahar/package.nix
+@@ -43,6 +43,7 @@
+   enableSSE42 ? true, # Disable if your hardware doesn't support SSE 4.2 (mainly CPUs before 2011)
+   gamemode,
+   enableGamemode ? lib.meta.availableOn stdenv.hostPlatform gamemode,
++  nix-update-script,
+ }:
+ let
+   inherit (lib)
+@@ -149,6 +150,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "ENABLE_SSE42" enableSSE42)
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Open-source 3DS emulator project based on Citra";
+     homepage = "https://github.com/azahar-emu/azahar";
