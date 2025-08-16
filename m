@@ -1,19 +1,27 @@
-From: "dnr" <dnr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fix structuredExtraConfig
-Date: Sat, 16 Aug 2025 16:09:55 +0000
-Message-ID: <431115.c3193760320@nixpkgs.nixlore.dev>
-In-Reply-To: <431115@nixpkgs.nixlore.dev>
-References: <431115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] muse-sounds-manager: 1.1.0.587 -> 2.0.4.872
+Date: Sat, 16 Aug 2025 17:11:02 +0000
+Message-ID: <431527.rc2280511521@nixpkgs.nixlore.dev>
+In-Reply-To: <431527.patch.42112426d470@nixpkgs.nixlore.dev>
+References: <431527@nixpkgs.nixlore.dev> <431527.patch.42112426d470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431115#issuecomment-3193760320
-X-GitHub-Login: dnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431527#discussion_r2280511521
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I think this just broke my nixos-25.05 system (using `extraStructuredConfig`).
+> diff --git a/pkgs/by-name/mu/muse-sounds-manager/package.nix b/pkgs/by-name/mu/muse-sounds-manager/package.nix
+> @@ -14,33 +13,36 @@
+> [...]
+> -    dpkg
+>    ];
+>  
+>    buildInputs = [
+>      fontconfig
+>      stdenv.cc.cc
+>      zlib
+> +    makeWrapper
 
-`extraStructuredConfig` is still the documented attribute name in 25.05: https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/system/boot/kernel.nix#L91
-
-If this attribute is being renamed, why wasn't there an announcement on the breaking changes thread on discourse, or release notes anywhere? And even if breaking unstable is okay, I definitely don't think 25.05 should have been updated.
+makeWrapper goes into nativeBuildInputs
