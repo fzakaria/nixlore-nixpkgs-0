@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starpls: 0.1.21 -> 0.1.22-unstable-2025-12-30
-Date: Sat, 16 Aug 2025 02:25:32 +0000
-Message-ID: <432618.merged.1755311132@nixpkgs.nixlore.dev>
-In-Reply-To: <432618@nixpkgs.nixlore.dev>
-References: <432618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multimidicast: init at 1.4
+Date: Sat, 16 Aug 2025 05:00:55 +0000
+Message-ID: <432556.rc2280241131@nixpkgs.nixlore.dev>
+In-Reply-To: <432556.rc2265683827@nixpkgs.nixlore.dev>
+References: <432556@nixpkgs.nixlore.dev> <432556.rc2265683827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432556#discussion_r2280241131
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32dff86228b56e2ab808c35d24a42e7f42a9bad5.
+> diff --git a/pkgs/by-name/mu/multimidicast/package.nix b/pkgs/by-name/mu/multimidicast/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    install -Dm 755 multimidicast -t $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Sends and receives MIDI from Alsa sequencers over your network";
+> +    homepage = "https://llg.cubic.org/tools/multimidicast";
+> +    license = lib.licenses.free;
+
+hi! any updates? :)
