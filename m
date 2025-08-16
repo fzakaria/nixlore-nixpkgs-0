@@ -1,45 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-timelogs: 0.5.0 -> 0.6.0
-Date: Sat, 16 Aug 2025 14:37:03 +0000
-Message-ID: <434245.patch.d84fd4a07e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <434245@nixpkgs.nixlore.dev>
-References: <434245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate ruby packages to by-name and update
+Date: Sat, 16 Aug 2025 14:37:24 +0000
+Message-ID: <434244.c3193711321@nixpkgs.nixlore.dev>
+In-Reply-To: <434244@nixpkgs.nixlore.dev>
+References: <434244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434245/commits/d84fd4a07e5f1856ea76afe4fed5b8feb1f91470
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434244#issuecomment-3193711321
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-timelogs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitlab-timelogs/package.nix b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-index 1fa805d660b4..2b3157cba609 100644
---- a/pkgs/by-name/gi/gitlab-timelogs/package.nix
-+++ b/pkgs/by-name/gi/gitlab-timelogs/package.nix
-@@ -10,11 +10,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitlab-timelogs";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-KTOI1NDsozALXqXHuF6kj/ADW7TzH8CkVvCOgrEwdxc=";
-+    hash = "sha256-oudVXG26w7LTye7M4Kr6N8rDFEuNljiNSzSAyKcHvf0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-     iconv
-   ];
- 
--  cargoHash = "sha256-qSIRcf0HpRg1Eu12L6UcJajHBgjJgfhsHmF1oV1h8HM=";
-+  cargoHash = "sha256-lr9q9J4zHF50u23UQ3RZzd9CKcPtJSy+OT2XN2tpVEo=";
- 
-   meta = {
-     description = "CLI utility to support you with your time logs in GitLab";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434244`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/17009481701
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- danger-gitlab
+- homesick
+- mailcatcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- danger-gitlab
+- homesick
+- mailcatcher
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- danger-gitlab
+- homesick
+- mailcatcher
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- danger-gitlab
+- homesick
+- mailcatcher
