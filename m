@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 142.0b8 -> 142.0b9
-Date: Sat, 16 Aug 2025 10:16:37 +0000
-Message-ID: <434193.patch.59d01ab59fec@nixpkgs.nixlore.dev>
-In-Reply-To: <434193@nixpkgs.nixlore.dev>
-References: <434193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.24.1 -> 0.25.0
+Date: Sat, 16 Aug 2025 10:16:45 +0000
+Message-ID: <434162.r3125776161@nixpkgs.nixlore.dev>
+In-Reply-To: <434162@nixpkgs.nixlore.dev>
+References: <434162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434193/commits/59d01ab59fec4a2e8777b9e96a036f8dc3f4ee18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434162#pullrequestreview-3125776161
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 50d327a69b93..5b38270109bf 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
- buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = pname;
--  version = "142.0b8";
-+  version = "142.0b9";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "a5a89cdbfe3e05e6d329011476d571625094546e0eb2bea4f4ce426fd8d6ce23ce51ce19fd0a4d44ea7cb134d3f6c1510dcc1403d6aab5981862845a250c9dae";
-+    sha512 = "1223065e5c614be9b72f3306daebc98e032d993797bab4d8e646523dfcd9aa554f442b302a32e6281ebb41fcbed49f63097a58fef2a612ae8ff0371f670bad3c";
-   };
- 
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
