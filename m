@@ -1,26 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {darwin.*,overrideSDK}: convert compatibility stubs to throws
-Date: Sat, 16 Aug 2025 03:00:09 +0000
-Message-ID: <429387.rc2280152837@nixpkgs.nixlore.dev>
-In-Reply-To: <429387.rc2280149663@nixpkgs.nixlore.dev>
-References: <429387@nixpkgs.nixlore.dev> <429387.rc2280149663@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 03:00:19 +0000
+Message-ID: <429387.r3125538050@nixpkgs.nixlore.dev>
+In-Reply-To: <429387@nixpkgs.nixlore.dev>
+References: <429387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429387#discussion_r2280152837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429387#pullrequestreview-3125538050
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-> @@ -45,13 +45,15 @@ let
->      n: alias: removeDistribute (removeRecurseForDerivations (checkInPkgs n alias))
->    );
->  
-> -  # Old Darwin pattern stubs; remove these by 25.11.
-> +  # Old Darwin pattern stubs; converted to throws in 25.11.
->  
-> -  mkStub = pkgs.callPackage ../os-specific/darwin/apple-sdk/mk-stub.nix { };
-> +  mkThrow =
+Approved.
 
-I blame reviewing code on my phone 😳😤
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
