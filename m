@@ -1,47 +1,90 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sinkzone: init at 0.1.0
-Date: Sat, 16 Aug 2025 06:42:40 +0000
-Message-ID: <434155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sinkzone: init at 0.1.0
+Date: Sat, 16 Aug 2025 06:42:41 +0000
+Message-ID: <434155.patch.8b6789daae49@nixpkgs.nixlore.dev>
+In-Reply-To: <434155@nixpkgs.nixlore.dev>
+References: <434155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434155/commits/8b6789daae49b51018ec6ad8e878b769f9fec6ba
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/si/sinkzone/package.nix | 65 ++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/si/sinkzone/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434155
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/si/sinkzone/package.nix b/pkgs/by-name/si/sinkzone/package.nix
+new file mode 100644
+index 000000000000..52d18984bd59
+--- /dev/null
++++ b/pkgs/by-name/si/sinkzone/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "sinkzone";
++  version = "0.1.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "berbyte";
++    repo = "sinkzone";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CYVaqtTvAGlN6o5gZxGgc+a25x5PlVmQEPYDBF9pehw=";
++  };
++
++  vendorHash = "sha256-JZwkL+EFCMP8m5wRVmARrAhfHy2/uAC74/f9PGYR4eg=";
++
++  # Read the installed man page instead of one relative to the working directory
++  postPatch = ''
++    substituteInPlace cmd/man.go \
++      --replace-fail '"docs/sinkzone.1"' \
++                     '"${placeholder "out"}/share/man/man1/sinkzone.1"'
++  '';
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [ "-s" ];
++
++  postInstall = ''
++    installManPage docs/sinkzone.1
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd sinkzone \
++      --bash <($out/bin/sinkzone completion bash) \
++      --fish <($out/bin/sinkzone completion fish) \
++      --zsh <($out/bin/sinkzone completion zsh)
++  '';
++
++  # Keep the man page readable by the built-in fallback when man is missing
++  dontGzipMan = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "DNS-based productivity tool that blocks distractions and helps you stay focused";
++    longDescription = ''
++      Sinkzone is a local DNS resolver that enforces an allowlist during
++      focus sessions.  Every DNS request is blocked unless the domain is
++      explicitly allowed, which leaves no feeds, notifications or
++      unexpected connections while you work.
++    '';
++    homepage = "https://github.com/berbyte/sinkzone";
++    changelog = "https://github.com/berbyte/sinkzone/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "sinkzone";
++  };
++})
