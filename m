@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaarli: 0.14.0 -> 0.15.0
-Date: Sat, 16 Aug 2025 13:22:25 +0000
-Message-ID: <434232.patch.586baa3d3b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <434232@nixpkgs.nixlore.dev>
-References: <434232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Sat, 16 Aug 2025 13:24:08 +0000
+Message-ID: <434081.rc2280429430@nixpkgs.nixlore.dev>
+In-Reply-To: <434081.patch.342d1b05d683@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev> <434081.patch.342d1b05d683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434232/commits/586baa3d3b0ab2c3cc0dd8f4aac58c76726b6799
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#discussion_r2280429430
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shaarli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  postInstall = ''
+> +    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
+> +      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
+> +  '';
+> +
+> +  meta = {
+> +    description = "Radicle TUI";
+> +    homepage = "https://radicle.xyz";
 
-diff --git a/pkgs/by-name/sh/shaarli/package.nix b/pkgs/by-name/sh/shaarli/package.nix
-index 034e048e77e1..5c07339d2761 100644
---- a/pkgs/by-name/sh/shaarli/package.nix
-+++ b/pkgs/by-name/sh/shaarli/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "shaarli";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchurl {
-     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
--    sha256 = "sha256-vTSjYrde6ODQnIh77Um4McR9M8KKWnuIGRGE7SCMZC0=";
-+    sha256 = "sha256-+UEtbEYHQrLtClk6VemMhSNx0OPh/JDVlDIfeIzdmRI=";
-   };
- 
-   outputs = [
+```suggestion
+    homepage = "https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z39mP9rQAaGmERfUMPULfPUi473tY";
+    changelog = "https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z39mP9rQAaGmERfUMPULfPUi473tY/tree/CHANGELOG.md";
+```
