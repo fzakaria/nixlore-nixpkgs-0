@@ -1,19 +1,28 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-tasks: 0.12.0 -> 0.13.0
-Date: Sat, 16 Aug 2025 09:46:58 +0000
-Message-ID: <434166.r3125766621@nixpkgs.nixlore.dev>
-In-Reply-To: <434166@nixpkgs.nixlore.dev>
-References: <434166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lact: 8.0 -> 8.1
+Date: Sat, 16 Aug 2025 09:52:16 +0000
+Message-ID: <434159.c3193546563@nixpkgs.nixlore.dev>
+In-Reply-To: <434159@nixpkgs.nixlore.dev>
+References: <434159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434166#pullrequestreview-3125766621
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434159#issuecomment-3193546563
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested on x86_64
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>
+Command: `nixpkgs-review pr 434159`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/17005840287
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.lact
