@@ -1,27 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport release-25.05] freecad: 1.0.1 -> 1.0.2, various fixes
-Date: Sat, 16 Aug 2025 22:09:49 +0000
-Message-ID: <434327.rc2280623688@nixpkgs.nixlore.dev>
-In-Reply-To: <434327.patch.02e44a75c8b9@nixpkgs.nixlore.dev>
-References: <434327@nixpkgs.nixlore.dev> <434327.patch.02e44a75c8b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: unpin old GCCs
+Date: Sat, 16 Aug 2025 22:09:55 +0000
+Message-ID: <434139.c3193934564@nixpkgs.nixlore.dev>
+In-Reply-To: <434139@nixpkgs.nixlore.dev>
+References: <434139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434327#discussion_r2280623688
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139#issuecomment-3193934564
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -13,53 +13,45 @@
-> [...]
->    swig,
->    vtk,
->    wrapGAppsHook3,
->    xercesc,
->    yaml-cpp,
->    zlib,
-> -  withWayland ? false,
-> -  qtVersion ? 5,
+I’ve fixed `falcon` with a bump (it was already broken on Darwin and I don’t feel like putting more effort into a package that is evidently undermaintained both upstream and downstream, so I’ve just marked it broken there). `obliv-c` is not an easy case after all, so I have moved it out of this PR. `libsForQt5.kdev-python` is a preexisting failure (and due for removal anyway), `mathematica` is presumably because of the `requireFile`, and `driversi686Linux.amdvlk` looks like you just ran out of memory?
 
-We can not backport package drops to stable.
+(Not sure about the discrepancy with @magentophon’s results, but I’d guess OOM again.)
