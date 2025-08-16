@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] at-spi2-core: fix systemdLibs dependency
-Date: Sat, 16 Aug 2025 13:26:28 +0000
-Message-ID: <433749.closed.1755350788@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 13:26:29 +0000
+Message-ID: <433749.reopened.1755350789@nixpkgs.nixlore.dev>
 In-Reply-To: <433749@nixpkgs.nixlore.dev>
 References: <433749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
