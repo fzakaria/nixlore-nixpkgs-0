@@ -1,27 +1,20 @@
-From: "secona" <secona@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-plumbing: init at 0.0.3
-Date: Sat, 16 Aug 2025 08:40:13 +0000
-Message-ID: <434177.c3193501691@nixpkgs.nixlore.dev>
-In-Reply-To: <434177@nixpkgs.nixlore.dev>
-References: <434177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] varnish60: 6.0.14 -> 6.0.15, varnish77: 7.7.1 -> 7.7.2
+Date: Sat, 16 Aug 2025 08:42:25 +0000
+Message-ID: <434178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434177#issuecomment-3193501691
-X-GitHub-Login: secona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #433613.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 434177`
-Commit: `432939bc786aa2ebd872b85736cf2ede1fc7f984`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-plumbing
+GitHub: https://github.com/NixOS/nixpkgs/pull/434178
+base-commit: 4aefa838b00abd2d82570d606c5085df0b9ee689
