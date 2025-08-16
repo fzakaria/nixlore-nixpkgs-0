@@ -1,40 +1,48 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] limine: 9.5.4 -> 9.6.1
-Date: Sat, 16 Aug 2025 20:10:52 +0000
-Message-ID: <434310.patch.538b5c477ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] limine: no need for unwrapped clang anymore
+Date: Sat, 16 Aug 2025 20:10:53 +0000
+Message-ID: <434310.patch.e510beb2fcbb@nixpkgs.nixlore.dev>
 In-Reply-To: <434310@nixpkgs.nixlore.dev>
 References: <434310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434310/commits/538b5c477ec0eb65716cc2b91ab597b2708fc399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434310/commits/e510beb2fcbb5c0bed85dee8bfa467f1618e609a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a461d7e46658f0136058586a02fcf9e9f38237fa)
+According to the latest changelog: https://github.com/limine-bootloader/limine/compare/v9.5.2...v9.6.0
+
+(cherry picked from commit 4f59d136d97f4f11abea4ea351d9393095340c01)
 ---
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/limine/package.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index a87dc4958729..bd1c6290016d 100644
+index bd1c6290016d..dd0edc30cc3f 100644
 --- a/pkgs/by-name/li/limine/package.nix
 +++ b/pkgs/by-name/li/limine/package.nix
-@@ -42,14 +42,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "9.5.4";
-+  version = "9.6.1";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/limine-bootloader/limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-X0dStbsBJyFDUG25G4PUZInp+yVG3+p3bfhwQL280ig=";
-+    hash = "sha256-/GAeZx2ShtC+VoqNO/SB8H4kLLgdLAc/RAGVxF6Imbc=";
-   };
- 
+@@ -55,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
    enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [
+-    llvmPackages.clang-unwrapped
+     llvmPackages.libllvm
+     llvmPackages.lld
+   ]
+@@ -79,13 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals pxeSupport' [ "--enable-bios-pxe" ]
+     ++ lib.concatMap uefiFlags (
+       if targets == [ ] then [ stdenv.hostPlatform.parsed.cpu.name ] else targets
+-    )
+-    ++ [
+-      "TOOLCHAIN_FOR_TARGET=llvm"
+-      # `clang` on `PATH` has to be unwrapped, but *a* wrapped clang
+-      # still needs to be available
+-      "CC=${lib.getExe stdenv.cc}"
+-    ];
++    );
+ 
+   passthru.tests = nixosTests.limine;
+ 
