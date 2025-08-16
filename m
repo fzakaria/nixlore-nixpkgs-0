@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirrorbits: 0.6 -> 0.6.1
-Date: Sat, 16 Aug 2025 07:52:47 +0000
-Message-ID: <434167.patch.d1bf677d6a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <434167@nixpkgs.nixlore.dev>
-References: <434167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpt4all-cuda: use gcc12 for cuda (fixes build)
+Date: Sat, 16 Aug 2025 07:57:51 +0000
+Message-ID: <434165.rc2280307476@nixpkgs.nixlore.dev>
+In-Reply-To: <434165.patch.86c95163e2fa@nixpkgs.nixlore.dev>
+References: <434165@nixpkgs.nixlore.dev> <434165.patch.86c95163e2fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434167/commits/d1bf677d6a6b756cbaff51ea2e64c05d663c7457
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434165#discussion_r2280307476
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mirrorbits/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
+> @@ -2,6 +2,7 @@
+>    lib,
+>    config,
+>    stdenv,
+> +  gcc12Stdenv,
 
-diff --git a/pkgs/by-name/mi/mirrorbits/package.nix b/pkgs/by-name/mi/mirrorbits/package.nix
-index 384ee2c1ca51..5f3ee1294e9c 100644
---- a/pkgs/by-name/mi/mirrorbits/package.nix
-+++ b/pkgs/by-name/mi/mirrorbits/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mirrorbits";
--  version = "0.6";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "etix";
-     repo = "mirrorbits";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-99eOfVSlGIEzNm+0gI/y0+UPd+dnZiGzaHlkqUNtO1U=";
-+    hash = "sha256-PqPE/PgIyQylbYoABC/saxLF83XjgRAS0QimragJ8P8=";
-   };
- 
-   postPatch = ''
+how about in all-packages.nix  ?
+
+`override { stdenv = gcc12Stdenv };`
+
+also this should be resolved soon in nvcc
+
+https://github.com/NVIDIA/nccl/issues/1743
+
+leave a link to the issue in the override
