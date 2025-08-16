@@ -1,47 +1,47 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nixos/tests/snapper: Use autoFormat
-Date: Sat, 16 Aug 2025 20:21:12 +0000
-Message-ID: <434312.patch.bb51c2d8fe4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] nixos/tests/swap-file-btrfs: Use autoFormat
+Date: Sat, 16 Aug 2025 20:21:13 +0000
+Message-ID: <434312.patch.328b6d874bd3@nixpkgs.nixlore.dev>
 In-Reply-To: <434312@nixpkgs.nixlore.dev>
 References: <434312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434312/commits/bb51c2d8fe4ba70d5400932f625c1e828708a60c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434312/commits/328b6d874bd3c7fb4b9a327e73b1af072a41de44
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/snapper.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ nixos/tests/swap-file-btrfs.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/snapper.nix b/nixos/tests/snapper.nix
-index 4a03b85cc71d..b8a86c51d694 100644
---- a/nixos/tests/snapper.nix
-+++ b/nixos/tests/snapper.nix
-@@ -5,16 +5,18 @@
+diff --git a/nixos/tests/swap-file-btrfs.nix b/nixos/tests/swap-file-btrfs.nix
+index d074a781ce0a..620639ae893f 100644
+--- a/nixos/tests/swap-file-btrfs.nix
++++ b/nixos/tests/swap-file-btrfs.nix
+@@ -5,20 +5,18 @@
+   meta.maintainers = with lib.maintainers; [ oxalica ];
+ 
    nodes.machine =
-     { pkgs, lib, ... }:
+-    { pkgs, ... }:
++    { config, pkgs, ... }:
      {
+       virtualisation.useDefaultFilesystems = false;
+ 
+       virtualisation.rootDevice = "/dev/vda";
+ 
 -      boot.initrd.postDeviceCommands = ''
--        ${pkgs.btrfs-progs}/bin/mkfs.btrfs -f -L aux /dev/vdb
+-        ${pkgs.btrfs-progs}/bin/mkfs.btrfs --label root /dev/vda
 -      '';
 -
--      virtualisation.emptyDiskImages = [ 4096 ];
-+      virtualisation.emptyDiskImages = [
-+        {
-+          size = 4096;
-+          driveConfig.deviceExtraOpts.serial = "aux";
-+        }
-+      ];
- 
++      boot.initrd.systemd.enable = true;
        virtualisation.fileSystems = {
-         "/home" = {
--          device = "/dev/disk/by-label/aux";
-+          device = "/dev/disk/by-id/virtio-aux";
+         "/" = {
+-          device = "/dev/disk/by-label/root";
++          device = config.virtualisation.rootDevice;
            fsType = "btrfs";
 +          autoFormat = true;
          };
        };
-       services.snapper.configs.home.SUBVOLUME = "/home";
+ 
