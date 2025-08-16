@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freecad: segfault when opening file
-Date: Sat, 16 Aug 2025 20:30:46 +0000
-Message-ID: <429237.c3193892111@nixpkgs.nixlore.dev>
-In-Reply-To: <429237@nixpkgs.nixlore.dev>
-References: <429237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: fix tests on sandboxed Darwin with recent Nix/Lix
+Date: Sat, 16 Aug 2025 21:18:42 +0000
+Message-ID: <429415.c3193913055@nixpkgs.nixlore.dev>
+In-Reply-To: <429415@nixpkgs.nixlore.dev>
+References: <429415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429237#issuecomment-3193892111
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429415#issuecomment-3193913055
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/which-package-for-freecad/67961/8
+Upstream merged the patch, yay.
