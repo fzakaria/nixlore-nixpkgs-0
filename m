@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnuradio: fix cross compilation
-Date: Sat, 16 Aug 2025 21:31:40 +0000
-Message-ID: <434298.r3126065459@nixpkgs.nixlore.dev>
-In-Reply-To: <434298@nixpkgs.nixlore.dev>
-References: <434298@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.rocblas: rocblaslt error: Cannot read TensileLibrary_lazy_gfx1100.dat: No such file or directory
+Date: Sat, 16 Aug 2025 21:36:28 +0000
+Message-ID: <434280.c3193919722@nixpkgs.nixlore.dev>
+In-Reply-To: <434280@nixpkgs.nixlore.dev>
+References: <434280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434298#pullrequestreview-3126065459
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434280#issuecomment-3193919722
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Nope, that doesn't change anything.
