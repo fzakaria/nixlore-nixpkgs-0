@@ -1,97 +1,109 @@
-From: "Matt Field" <matt@mild.systems>
+From: "importantblimp" <importantblimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kratix: init at 0.7.0
-Date: Sat, 16 Aug 2025 19:54:47 +0000
-Message-ID: <434305.patch.b8bf7f13ee5b@nixpkgs.nixlore.dev>
-In-Reply-To: <434305@nixpkgs.nixlore.dev>
-References: <434305@nixpkgs.nixlore.dev>
+Subject: nixos/pocket-id: fails to connect to local postgres database using Unix socket
+Date: Sat, 16 Aug 2025 20:00:04 +0000
+Message-ID: <434306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434305/commits/b8bf7f13ee5b9f24dbb785f82874fdf075457102
-X-GitHub-Login: mattfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434306
+X-GitHub-Login: importantblimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/kratix/package.nix | 58 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  4 +++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/kr/kratix/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/kr/kratix/package.nix b/pkgs/by-name/kr/kratix/package.nix
-new file mode 100644
-index 000000000000..cd56b8b9b91b
---- /dev/null
-+++ b/pkgs/by-name/kr/kratix/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  versionCheckHook,
-+  stdenv,
-+  nix-update-script,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "kratix-cli";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "syntasso";
-+    repo = "kratix-cli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-n+qlYkci9Megt8SqEyScJnOLyboXxbPHc5KZUw0Fgq8=";
-+  };
-+
-+  vendorHash = "sha256-NrNIGKUSm6mCOlLhI0rRp+GQLZ5p/aFo4/7P2pm64jY=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  subPackages = [ "cmd/kratix" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  env.CGO_ENABLED = 0;
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd kratix \
-+        --$shell <($out/bin/kratix completion $shell)
-+    done
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI-based tool to build Promises";
-+    homepage = "https://github.com/syntasso/kratix-cli";
-+    changelog = "https://github.com/syntasso/kratix-cli/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      mattfield
-+    ];
-+    mainProgram = "kratix";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be7f042314fa..eec2c9048bc7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16212,4 +16212,8 @@ with pkgs;
-   davis = callPackage ../by-name/da/davis/package.nix {
-     php = php83; # https://github.com/tchapi/davis/issues/195
-   };
-+
-+  kratix = callPackage ../by-name/kr/kratix/package.nix {
-+    buildGoModule = buildGo125Module;
-+  };
- }
+- Stable (25.05)
+
+### Describe the bug
+
+When running pocket-id with with Unix socket authenticated postgres: pocket-id-backend.service fails to start.
+
+
+
+### Steps to reproduce
+
+```nix
+let
+  username = "pocketid"; # The default has a - in it, which isn't a valid unquoted postgres db name
+in
+{
+  services.pocket-id = {
+    enable = true;
+    user = "${username}"; 
+    group = "${username}";
+    settings = {
+      TRUST_PROXY = true;
+      DB_PROVIDER = "postgres";
+      DB_CONNECTION_STRING = "host=/run/postgres user=${username} database=${username}";
+      KEYS_STORAGE = "database";
+      ENCRYPTION_KEY_FILE = ./path/to/keyfile;
+    };
+  };
+
+  services.postgresql = {
+    enable = true;
+    ensureUsers = [{
+      name = "${config.services.pocket-id.user}";
+      ensureDBOwnership = true;
+    }]; 
+    ensureDatabases = userDbs;
+  };
+}
+```
+
+### Expected behaviour
+
+Pocket-id can connect to the local postgres database
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[error] failed to initialize database, got error failed to connect to `user=pocketid database=pocketid`: /run/postgresql/.s.PGSQL.5432 (/run/postgresql): dial error: dial unix /run/postgresql/.s.PGSQL.5432: socket: address family not supported by protocol
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05.20250813.3385ca0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(gy): `""`
+ - nixpkgs: `/nix/store/cfzjjbkm6p6whq10ha83dqv6j0ipp8fn-source`
+
+
+
+### Notify maintainers
+
+@gepbird 
+@ymstnt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/434306
