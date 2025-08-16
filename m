@@ -1,27 +1,15 @@
-From: "spreetin" <spreetin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gophertube: init at 2.8.0
-Date: Sat, 16 Aug 2025 15:54:24 +0000
-Message-ID: <433755.rc2280486298@nixpkgs.nixlore.dev>
-In-Reply-To: <433755.rc2278462654@nixpkgs.nixlore.dev>
-References: <433755@nixpkgs.nixlore.dev> <433755.rc2278462654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gallery-dl: 1.30.2 -> 1.30.3, add maintainer `donteatoreo`
+Date: Sat, 16 Aug 2025 16:22:53 +0000
+Message-ID: <434034.merged.1755361373@nixpkgs.nixlore.dev>
+In-Reply-To: <434034@nixpkgs.nixlore.dev>
+References: <434034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433755#discussion_r2280486298
-X-GitHub-Login: spreetin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434034
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gophertube/package.nix b/pkgs/by-name/go/gophertube/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  vendorHash = "sha256-WfVoCxzMk+h4AP1zgTNRXTpj8Ltu71YrsQ7OoU3Y4tg=";
-> +
-> +  buildInputs = [
-> +    mpv
-> +    fzf
-> +    chafa
-> +  ];
-
-Nice changes. Tried them out, and it now does work even in a completely clean, pure nix-shell.
+Merged into master as e01f81d62f36a40eee7441ac54c82d41c1e1b4d8.
