@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grml-zsh-config: 0.19.23 -> 0.19.24
-Date: Sat, 16 Aug 2025 13:09:52 +0000
-Message-ID: <434227.c3193661401@nixpkgs.nixlore.dev>
-In-Reply-To: <434227@nixpkgs.nixlore.dev>
-References: <434227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] firefox-beta-unwrapped: 142.0b8 -> 142.0b9
+Date: Sat, 16 Aug 2025 13:10:29 +0000
+Message-ID: <434228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434227#issuecomment-3193661401
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434228
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Bot-based backport to `release-25.05`, triggered by a label in #433267.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434228
+base-commit: 274b922aaf2e172e1b97a8e9f8c48b5af284d19e
