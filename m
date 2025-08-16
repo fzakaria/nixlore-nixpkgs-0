@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] samba: 4.20.8 -> 4.22.3
-Date: Sat, 16 Aug 2025 00:21:34 +0000
-Message-ID: <433796.closed.1755303694@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 00:21:35 +0000
+Message-ID: <433796.reopened.1755303695@nixpkgs.nixlore.dev>
 In-Reply-To: <433796@nixpkgs.nixlore.dev>
 References: <433796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
