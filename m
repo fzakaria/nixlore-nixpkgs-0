@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.remote: 0.2.0 -> 0.2.1
-Date: Sat, 16 Aug 2025 00:38:23 +0000
-Message-ID: <432481.merged.1755304703@nixpkgs.nixlore.dev>
-In-Reply-To: <432481@nixpkgs.nixlore.dev>
-References: <432481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sillytavern: change to global installation
+Date: Sat, 16 Aug 2025 04:19:04 +0000
+Message-ID: <432510.c3193370688@nixpkgs.nixlore.dev>
+In-Reply-To: <432510@nixpkgs.nixlore.dev>
+References: <432510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432481
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432510#issuecomment-3193370688
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f88991c32462e965b1a17623664ead4488bbbfd.
+Yes, we can. The standalone mode is very conter-intuitive to me (see SillyTavern/SillyTavern#4209). I just worry about the existing uses. But the package has not been backported into a stable branch, so such a change does little harm, I guess.
