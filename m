@@ -1,15 +1,19 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] comet-gog_heroic: init at 0.2.0; comet-gog: refactor, add dummy-service passthru
-Date: Sat, 16 Aug 2025 20:12:50 +0000
-Message-ID: <434055.c3193884420@nixpkgs.nixlore.dev>
-In-Reply-To: <434055@nixpkgs.nixlore.dev>
-References: <434055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: fetch SSH submodules as HTTPS
+Date: Sat, 16 Aug 2025 20:22:27 +0000
+Message-ID: <433681.c3193888879@nixpkgs.nixlore.dev>
+In-Reply-To: <433681@nixpkgs.nixlore.dev>
+References: <433681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434055#issuecomment-3193884420
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433681#issuecomment-3193888879
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mind if I roll this into #432183 (via `cherry-pick`ing)?
+>  I agree it would be cleaner to expose git configuration (not sure but this might also enable actually using SSH by configuring a private key so a private repo can be fetched, which might be useful outside nixpkgs) and if that sounds good to you I'll implement it
+
+That sounds good to me!
+
+For passing through secrets like SSH keys, take a look at how `fetchFromGitHub` works with `private = true`: it picks up authentication data from the environment then stores it in the `netrcPhase`.  I expect we'd want to do something similar here in the `preFetch` phase.
