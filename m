@@ -1,15 +1,22 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] szurubooru: 2.5-unstable-2025-02-11 -> 2.5-unstable-2025-07-19, fix build for python3.13
-Date: Sat, 16 Aug 2025 17:44:40 +0000
-Message-ID: <427826.c3193814363@nixpkgs.nixlore.dev>
-In-Reply-To: <427826@nixpkgs.nixlore.dev>
-References: <427826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
+Date: Sat, 16 Aug 2025 20:43:22 +0000
+Message-ID: <427876.rc2280591262@nixpkgs.nixlore.dev>
+In-Reply-To: <427876.rc2232791919@nixpkgs.nixlore.dev>
+References: <427876@nixpkgs.nixlore.dev> <427876.rc2232791919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427826#issuecomment-3193814363
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#discussion_r2280591262
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ooh I see thanks. Didn't expect that the package would need this too. I'll try that too thanks
+> diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
+> @@ -7,6 +7,7 @@
+>  
+>  let
+>    cfg = config.services.lact;
+> +  configFile = pkgs.writers.writeJSON "lact-config.json" cfg.settings;
+
+Should be done.
