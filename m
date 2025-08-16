@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst: 1.224.1 -> 1.225.0
-Date: Sat, 16 Aug 2025 10:25:32 +0000
-Message-ID: <434194.patch.925890a12c16@nixpkgs.nixlore.dev>
-In-Reply-To: <434194@nixpkgs.nixlore.dev>
-References: <434194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projclean: init at 0.8.0
+Date: Sat, 16 Aug 2025 10:25:47 +0000
+Message-ID: <434163.rc2280348576@nixpkgs.nixlore.dev>
+In-Reply-To: <434163.patch.02b7b8270fed@nixpkgs.nixlore.dev>
+References: <434163@nixpkgs.nixlore.dev> <434163.patch.02b7b8270fed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434194/commits/925890a12c164fda1d1279c2993fda12cd376a2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434163#discussion_r2280348576
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/projclean/package.nix b/pkgs/by-name/pr/projclean/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-EScezOsfiirg8YbhteFxuVTodeup8tUzZdcrWveJxWE=";
+> +  };
+> +
+> +  cargoHash = "sha256-9atTgWg1iYCeXsRLLMOR87CbpIezD3ozMMOgumRNKAg=";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7f994a285576..b00772304e03 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1264,13 +1264,13 @@
-     "vendorHash": "sha256-D8VG9CWP4wo+cxb/ewP+b6qAeaBCu6lNwH2leoiBMAc="
-   },
-   "spotinst": {
--    "hash": "sha256-0SuXvbGms5JM05YqRFZ1RpzI/qy6VO5tSXFP43C2bhw=",
-+    "hash": "sha256-uLIm4j7rCPvA8xVZwdd7xHrL8KNLbZypGLVNzUuhVjw=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.224.1",
-+    "rev": "v1.225.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-vY8ii9HtItuNmbX1ij/orH7RmVV6OhIbKV0VEjQpaig="
-+    "vendorHash": "sha256-tfANShbNhWcMZvnJUIbErukbGZyPABVS4l0VKWcLqZA="
-   },
-   "ssh": {
-     "hash": "sha256-1UN5QJyjCuxs2vQYlSuz2jsu/HgGTxOoWWRcv4qcwow=",
+```suggestion
+```
+
+I'm pretty sure `--version` is the default
