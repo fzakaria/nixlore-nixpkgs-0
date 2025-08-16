@@ -1,27 +1,15 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
-Date: Sat, 16 Aug 2025 00:39:13 +0000
-Message-ID: <433722.rc2280070144@nixpkgs.nixlore.dev>
-In-Reply-To: <433722.rc2279756974@nixpkgs.nixlore.dev>
-References: <433722@nixpkgs.nixlore.dev> <433722.rc2279756974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.rancher2: 7.3.2 -> 8.0.0
+Date: Sat, 16 Aug 2025 00:39:16 +0000
+Message-ID: <433888.merged.1755304756@nixpkgs.nixlore.dev>
+In-Reply-To: <433888@nixpkgs.nixlore.dev>
+References: <433888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2280070144
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433888
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -794,8 +794,13 @@ builtins.intersectAttrs super {
-> [...]
-> -  liquidhaskell = dontCheck (disableSharedExecutables super.liquidhaskell);
-> +  liquid-fixpoint = overrideCabal (drv: {
-> +    preCheck = ''
-> +      export PATH=$PWD/dist/build/fixpoint:$PATH
-> +    ''
-> +    + (drv.preCheck or "");
-> +  }) super.liquid-fixpoint;
-> +  liquidhaskell = dontCheck super.liquidhaskell;
-
-Good question. Not essentially. I made it shorter using an analogous comment (about `ogma-cli`) below. The ticket has since been closed but an analogous one popped up, so I now reference it.
+Merged into master as b111c8192944ece4101e9c2f571bdd9cbd74ad00.
