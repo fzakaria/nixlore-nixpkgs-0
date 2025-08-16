@@ -1,40 +1,59 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wofi-power-menu: use makeBinaryWrapper
-Date: Sat, 16 Aug 2025 12:28:02 +0000
-Message-ID: <434220.patch.d1c502295517@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wofi-power-menu: 0.3.0 -> 0.3.1
+Date: Sat, 16 Aug 2025 12:28:03 +0000
+Message-ID: <434220.patch.694bb7a3a2a9@nixpkgs.nixlore.dev>
 In-Reply-To: <434220@nixpkgs.nixlore.dev>
 References: <434220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434220/commits/d1c502295517b9769ee1ca8abf8ef3df9722b3c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434220/commits/694bb7a3a2a9e6e5bc69fbbcf88767fc9ce2e7bc
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/szaffarano/wofi-power-menu/releases/tag/v0.3.1
+Diff: https://github.com/szaffarano/wofi-power-menu/compare/v0.3.0...v0.3.1
 ---
- pkgs/by-name/wo/wofi-power-menu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wo/wofi-power-menu/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/wo/wofi-power-menu/package.nix b/pkgs/by-name/wo/wofi-power-menu/package.nix
-index da3c7ba5791c..ec993ac58fed 100644
+index ec993ac58fed..a30b9e7bad72 100644
 --- a/pkgs/by-name/wo/wofi-power-menu/package.nix
 +++ b/pkgs/by-name/wo/wofi-power-menu/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  makeWrapper,
-+  makeBinaryWrapper,
+@@ -6,22 +6,30 @@
    wofi,
    versionCheckHook,
    nix-update-script,
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
++  yq,
+ }:
  
-   cargoHash = "sha256-PWPMBYmB1lyCJFhodNSCicYJy29vEUx6k9ScQTPbZdg=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wofi-power-menu";
+-  version = "0.3.0";
++  version = "0.3.1";
  
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeBinaryWrapper ];
+   src = fetchFromGitHub {
+     owner = "szaffarano";
+     repo = "wofi-power-menu";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/MoMgOrpM0KHIyxqOJmC5N5NddOVVfTs5fDt1/yiBtQ=";
++    hash = "sha256-3m4zTmjYn1WGdW5dY4tzYxOxdw0spwYxZFRhdBwWf2I=";
+   };
+ 
+-  cargoHash = "sha256-PWPMBYmB1lyCJFhodNSCicYJy29vEUx6k9ScQTPbZdg=";
++  postPatch = ''
++    tomlq -ti '.package.version = "0.3.1"' Cargo.toml
++  '';
++
++  cargoHash = "sha256-5txhSjCXlGqTmeG9EO1AUbt4syrTD62g4LtfO6nhAes=";
+ 
+-  nativeBuildInputs = [ makeBinaryWrapper ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    yq # for `tomlq`
++  ];
  
    postInstall = ''
      wrapProgram $out/bin/wofi-power-menu \
