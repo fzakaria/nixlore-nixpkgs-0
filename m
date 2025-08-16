@@ -1,21 +1,15 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrfutil: fix dynamically linked executable issue and drop darwin support
-Date: Sat, 16 Aug 2025 19:25:35 +0000
-Message-ID: <433952.c3193861405@nixpkgs.nixlore.dev>
-In-Reply-To: <433952@nixpkgs.nixlore.dev>
-References: <433952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud31Packages.apps.memories: 7.5.2 -> 7.6.1
+Date: Sat, 16 Aug 2025 19:59:56 +0000
+Message-ID: <434008.merged.1755374396@nixpkgs.nixlore.dev>
+In-Reply-To: <434008@nixpkgs.nixlore.dev>
+References: <434008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433952#issuecomment-3193861405
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 433952`
-
-Logs: https://github.com/ezrizhu/nixpkgs-review-gha/actions/runs/16987833699
+Merged into master as 4baeceb575249bab950247ce998d8aebd5121fca.
