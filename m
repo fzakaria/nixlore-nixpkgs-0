@@ -1,69 +1,72 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] falcon: unstable-2018-10-23 -> 0-unstable-2023-11-19
-Date: Sat, 16 Aug 2025 04:22:39 +0000
-Message-ID: <434139.patch.3d3e80e3309a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_9/9]_chow-tape-model:_patch_for_GCC_=E2=89=A5_12?=
+Date: Sat, 16 Aug 2025 04:22:40 +0000
+Message-ID: <434139.patch.177adfa16639@nixpkgs.nixlore.dev>
 In-Reply-To: <434139@nixpkgs.nixlore.dev>
 References: <434139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139/commits/3d3e80e3309ade2152f1f4375a23ead6eb7932d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139/commits/177adfa166396fd5073c6f66563ef8f88ad5fd30
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build with the default GCC.
 ---
- pkgs/development/interpreters/falcon/default.nix | 11 ++++-------
- pkgs/top-level/all-packages.nix                  |  4 +---
- 2 files changed, 5 insertions(+), 10 deletions(-)
+ .../ch/chow-tape-model/fix-juce-gcc-12.patch       | 14 ++++++++++++++
+ pkgs/by-name/ch/chow-tape-model/package.nix        | 12 ++++++------
+ 2 files changed, 20 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/ch/chow-tape-model/fix-juce-gcc-12.patch
 
-diff --git a/pkgs/development/interpreters/falcon/default.nix b/pkgs/development/interpreters/falcon/default.nix
-index 4acd72081967..ac78505923ac 100644
---- a/pkgs/development/interpreters/falcon/default.nix
-+++ b/pkgs/development/interpreters/falcon/default.nix
-@@ -11,19 +11,15 @@
- 
- stdenv.mkDerivation {
-   pname = "falcon";
--  version = "unstable-2018-10-23";
-+  version = "0-unstable-2023-11-19";
- 
-   src = fetchFromGitHub {
-     owner = "falconpl";
-     repo = "falcon";
--    rev = "637e2d5cd950a874496042993c02ab7d17c1b688";
--    sha256 = "iCyvvZJjXb1CR396EJ6GiP6d4e7iAc6QQlAOQoAfehg=";
-+    rev = "fc403c6e8c1f3d8c2a5a6ebce5db6f1b3e355808";
-+    hash = "sha256-0yLhwDVFNbfiW23hNxrvItCCkyaOvEbFSg1ZQuJvhIs=";
+diff --git a/pkgs/by-name/ch/chow-tape-model/fix-juce-gcc-12.patch b/pkgs/by-name/ch/chow-tape-model/fix-juce-gcc-12.patch
+new file mode 100644
+index 000000000000..3f18f07d4012
+--- /dev/null
++++ b/pkgs/by-name/ch/chow-tape-model/fix-juce-gcc-12.patch
+@@ -0,0 +1,14 @@
++Submodule Plugin/modules/JUCE contains modified content
++diff --git a/Plugin/modules/JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h b/Plugin/modules/JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h
++index 06c0a729d..119f146b8 100644
++--- a/Plugin/modules/JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h
+++++ b/Plugin/modules/JUCE/modules/juce_gui_basics/windows/juce_ComponentPeer.h
++@@ -23,6 +23,8 @@
++   ==============================================================================
++ */
++ 
+++#include <utility>
+++
++ namespace juce
++ {
++ 
+diff --git a/pkgs/by-name/ch/chow-tape-model/package.nix b/pkgs/by-name/ch/chow-tape-model/package.nix
+index 75da391e7914..b9f5a5eb3a3a 100644
+--- a/pkgs/by-name/ch/chow-tape-model/package.nix
++++ b/pkgs/by-name/ch/chow-tape-model/package.nix
+@@ -32,14 +32,9 @@
+   pkg-config,
+   python3,
+   sqlite,
+-  gcc11Stdenv,
++  stdenv,
+   webkitgtk_4_0,
+ }:
+-let
+-  # JUCE version in submodules is incompatible with GCC12
+-  # See here: https://forum.juce.com/t/build-fails-on-fedora-wrong-c-version/50902/2
+-  stdenv = gcc11Stdenv;
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "chow-tape-model";
+   version = "2.11.4";
+@@ -52,6 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
    };
  
--  # -Wnarrowing is enabled by default in recent GCC versions,
--  # causing compilation to fail.
--  env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";
--
++  patches = [
++    # Fix the old JUCE submodule for GCC ≥ 12
++    ./fix-juce-gcc-12.patch
++  ];
++
    nativeBuildInputs = [
-     cmake
      pkg-config
-@@ -39,5 +35,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ pSub ];
-     platforms = with platforms; unix;
-+    broken = stdenv.cc.isClang;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78df92f7e61b..ff5fb126d395 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5475,9 +5475,7 @@ with pkgs;
-   haxePackages = recurseIntoAttrs (callPackage ./haxe-packages.nix { });
-   inherit (haxePackages) hxcpp;
- 
--  falcon = callPackage ../development/interpreters/falcon {
--    stdenv = gcc10Stdenv;
--  };
-+  falcon = callPackage ../development/interpreters/falcon { };
- 
-   dotnetPackages = recurseIntoAttrs (callPackage ./dotnet-packages.nix { });
- 
+     cmake
