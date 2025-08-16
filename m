@@ -1,44 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-tasks: 0.12.0 -> 0.13.0
-Date: Sat, 16 Aug 2025 07:35:39 +0000
-Message-ID: <434166.patch.c1ebf701de82@nixpkgs.nixlore.dev>
-In-Reply-To: <434166@nixpkgs.nixlore.dev>
-References: <434166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpt4all-cuda: use gcc12 for cuda (fixes build)
+Date: Sat, 16 Aug 2025 07:36:03 +0000
+Message-ID: <434165.rc2280296032@nixpkgs.nixlore.dev>
+In-Reply-To: <434165.rc2280295605@nixpkgs.nixlore.dev>
+References: <434165@nixpkgs.nixlore.dev> <434165.rc2280295605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434166/commits/c1ebf701de82fb4064a6b1a29c9e1b69a8741750
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434165#discussion_r2280296032
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vault-tasks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
+> @@ -86,6 +92,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      # https://github.com/nomic-ai/gpt4all/issues/3468
+>      (lib.cmakeBool "LLMODEL_KOMPUTE" false)
+>    ]
+> +  ++ lib.optionals cudaSupport [
+> +    "-DCUDA_HOST_COMPILER=${gcc12Stdenv.cc}/bin/c++"
 
-diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
-index c98765527fe1..3fbe4a5a4533 100644
---- a/pkgs/by-name/va/vault-tasks/package.nix
-+++ b/pkgs/by-name/va/vault-tasks/package.nix
-@@ -8,7 +8,7 @@
-   nix-update-script,
- }:
- let
--  version = "0.12.0";
-+  version = "0.13.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "vault-tasks";
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
-     owner = "louis-thevenet";
-     repo = "vault-tasks";
-     rev = "v${version}";
--    hash = "sha256-PMqGqvyxgkGRVahQ+ruDA0vFT0162DrZU92nT4SMTGw=";
-+    hash = "sha256-XWeY2l82n51O4/LKPOJZOXf7PCRPOUshFg832iDvmuA=";
-   };
- 
--  cargoHash = "sha256-34c5i2kIoQuTkm1SF7bYX109noVGaGJ47b2FCxQUyB8=";
-+  cargoHash = "sha256-znc2oKpovsXyrUhKvBVMorv7yWM39xNgaNDiq/5I6Dg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+woah. Ok cool I will do that instead.
