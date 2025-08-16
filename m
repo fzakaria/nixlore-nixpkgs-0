@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruri: 3.8 -> 3.9.1
-Date: Sat, 16 Aug 2025 16:16:45 +0000
-Message-ID: <433118.r3125925735@nixpkgs.nixlore.dev>
-In-Reply-To: <433118@nixpkgs.nixlore.dev>
-References: <433118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factoriolab: 3.16.4 -> 3.16.6
+Date: Sat, 16 Aug 2025 16:30:50 +0000
+Message-ID: <433232.c3193774425@nixpkgs.nixlore.dev>
+In-Reply-To: <433232@nixpkgs.nixlore.dev>
+References: <433232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433118#pullrequestreview-3125925735
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433232#issuecomment-3193774425
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please also remove the custom install phase as it's not necessary.
+You can only amend it as a committer. Opening a new PR is fine, it's best to refer to this PR as "Closes ...", so that it will be closed automatically on merge of the replacement.
