@@ -1,26 +1,53 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages.rocblas: rocblaslt error: Cannot read TensileLibrary_lazy_gfx1100.dat: No such file or directory
-Date: Sat, 16 Aug 2025 18:18:23 +0000
-Message-ID: <434280.c3193830449@nixpkgs.nixlore.dev>
-In-Reply-To: <434280@nixpkgs.nixlore.dev>
-References: <434280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] azahar: 2122.1 -> 2123.1
+Date: Sat, 16 Aug 2025 18:23:22 +0000
+Message-ID: <434282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434280#issuecomment-3193830449
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434282
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, rocblas should not attempt to load shaders from hipblas. The file it tries to load is missing from hipblas distribution but it's present in rocblas distribution (/nix/store/*-rocblas-6.3.3/lib/rocblas/library/).
+## Things done
 
-```
-➜ find /nix/store -type f -name 'TensileLibrary_lazy_gfx1100.dat' -print
-/nix/store/0qm4fzx7y72nfvjnya16qhqj189v23j6-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat
-/nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat
-/nix/store/dabbsd24a5kiw73nr3290hipab3n7zll-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I've tried to set `export ROCBLAS_TENSILE_LIBPATH=/nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library` but for some reason it doesn't help.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Another relevant variable is `HIPBLASLT_TENSILE_LIBPATH`. If I set `export HIPBLASLT_TENSILE_LIBPATH=/nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library`, I see a different error message (`rocblaslt error: Could not load /nix/store/px69bwjh3iyvp7lbs24q0593w9ny5zsq-rocblas-6.3.3/lib/rocblas/library/TensileLibrary_lazy_gfx1100.dat`). It finds the file but still fails to load it without explanation.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434282
+base-commit: ba0a2650a3aa91e650c97a59945335b5466f4d14
