@@ -1,57 +1,53 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "Simon Gardling" <titaniumtown@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gpt4all-cuda: use gcc12 for cuda (fixes build)
-Date: Sat, 16 Aug 2025 07:30:18 +0000
-Message-ID: <434165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gpt4all-cuda: use gcc12 for cuda (fixes build)
+Date: Sat, 16 Aug 2025 07:30:19 +0000
+Message-ID: <434165.patch.df4973b11a17@nixpkgs.nixlore.dev>
+In-Reply-To: <434165@nixpkgs.nixlore.dev>
+References: <434165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434165/commits/df4973b11a171beb5f49b96348371c162269f7bd
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #409674
-
-Cuda was not happy that gcc14 was being used as the cuda compiler. For the cuda bits we should be using gcc12.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gp/gpt4all/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434165
-base-commit: b6b47963d86aca847fe9754627b1f20f5fd0181d
+diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
+index fbc125b5e854..2735ff84efb5 100644
+--- a/pkgs/by-name/gp/gpt4all/package.nix
++++ b/pkgs/by-name/gp/gpt4all/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   config,
+   stdenv,
++  gcc12Stdenv,
+   fetchFromGitHub,
+   fetchurl,
+   cmake,
+@@ -53,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
+     autoAddDriverRunpath
+   ];
+ 
++  # Override environment to force nvcc to use the correct host compiler
++  preBuild = lib.optionalString cudaSupport ''
++    export NVCC_APPEND_FLAGS="--compiler-bindir ${gcc12Stdenv.cc}/bin"
++  '';
++
+   buildInputs = [
+     duckx
+     fmt
+@@ -86,6 +92,10 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/nomic-ai/gpt4all/issues/3468
+     (lib.cmakeBool "LLMODEL_KOMPUTE" false)
+   ]
++  ++ lib.optionals cudaSupport [
++    "-DCUDA_HOST_COMPILER=${gcc12Stdenv.cc}/bin/c++"
++    "-DCMAKE_CUDA_HOST_COMPILER=${gcc12Stdenv.cc}/bin/c++"
++  ]
+   ++ lib.optionals (!cudaSupport) [
+     (lib.cmakeBool "LLMODEL_CUDA" false)
+   ];
