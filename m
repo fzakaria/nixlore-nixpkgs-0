@@ -1,15 +1,34 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: fix overflowing `fromHexString` tests and example
-Date: Sat, 16 Aug 2025 12:33:33 +0000
-Message-ID: <433710.c3193642333@nixpkgs.nixlore.dev>
-In-Reply-To: <433710@nixpkgs.nixlore.dev>
-References: <433710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gophertube: init at 2.8.0
+Date: Sat, 16 Aug 2025 12:34:54 +0000
+Message-ID: <433755.rc2280415554@nixpkgs.nixlore.dev>
+In-Reply-To: <433755.patch.d80652857e53@nixpkgs.nixlore.dev>
+References: <433755@nixpkgs.nixlore.dev> <433755.patch.d80652857e53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433710#issuecomment-3193642333
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433755#discussion_r2280415554
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/434218 to follow up on restricting the format here.
+> diff --git a/pkgs/by-name/go/gophertube/package.nix b/pkgs/by-name/go/gophertube/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    chafa
+> +  ];
+> +
+> +  meta = {
+> +    description = "Terminal user interface for search and watching YouTube videos using mpv and chafa";
+> +    homepage = "https://github.com/KrishnaSSh/GopherTube";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ spreetin ];
+
+```suggestion
+    maintainers = with lib.maintainers; [
+      spreetin
+      yiyu
+    ];
+```
+
+Would you mind adding me as a maintainer?  I'm very interested.
