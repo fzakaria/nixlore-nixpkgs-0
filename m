@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.20.8 -> 4.22.3
-Date: Sat, 16 Aug 2025 00:21:35 +0000
-Message-ID: <433796.reopened.1755303695@nixpkgs.nixlore.dev>
-In-Reply-To: <433796@nixpkgs.nixlore.dev>
-References: <433796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.13.0 -> 0.13.3
+Date: Sat, 16 Aug 2025 00:28:39 +0000
+Message-ID: <433742.c3193062448@nixpkgs.nixlore.dev>
+In-Reply-To: <433742@nixpkgs.nixlore.dev>
+References: <433742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433796
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433742#issuecomment-3193062448
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
