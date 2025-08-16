@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.omnigres: 0-unstable-2025-08-06 -> 0-unstable-2025-08-15
-Date: Sat, 16 Aug 2025 18:02:25 +0000
-Message-ID: <434278.patch.f75acd1dfe84@nixpkgs.nixlore.dev>
-In-Reply-To: <434278@nixpkgs.nixlore.dev>
-References: <434278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secretlint: init at 11.0.2
+Date: Sat, 16 Aug 2025 18:02:27 +0000
+Message-ID: <434279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434278/commits/f75acd1dfe84205691ec1b1939c10db0d26e0fb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434279
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/omnigres.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #434241
 
-diff --git a/pkgs/servers/sql/postgresql/ext/omnigres.nix b/pkgs/servers/sql/postgresql/ext/omnigres.nix
-index 5e4b9cb332b0..692b959c870f 100644
---- a/pkgs/servers/sql/postgresql/ext/omnigres.nix
-+++ b/pkgs/servers/sql/postgresql/ext/omnigres.nix
-@@ -21,13 +21,13 @@ let
- in
- postgresqlBuildExtension (finalAttrs: {
-   pname = "omnigres";
--  version = "0-unstable-2025-08-06";
-+  version = "0-unstable-2025-08-15";
- 
-   src = fetchFromGitHub {
-     owner = "omnigres";
-     repo = "omnigres";
--    rev = "dbfaeb18f4653b1263a61d7b937ec1392a7cfda2";
--    hash = "sha256-IjZ+U9p4qjhCrgPGLMkuVumGdeiWqYy80byCmUrNSvQ=";
-+    rev = "d2cd8f8aef5b865367fd47bf46c59ede24bfd1ed";
-+    hash = "sha256-PR5fK2prERTY+dDr+zoqXWfNzl5Vyv85Jh6RPNNtDtI=";
-   };
- 
-   # This matches postInstall of PostgreSQL's generic.nix, which does this for the PGXS Makefile.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434279
+base-commit: 4ff7ee96bf7bea6ed801dfd381f4efacaf73fada
