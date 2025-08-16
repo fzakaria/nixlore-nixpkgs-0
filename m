@@ -1,15 +1,25 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "alurm" <alurm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Sat, 16 Aug 2025 20:24:28 +0000
-Message-ID: <427723.c3193889672@nixpkgs.nixlore.dev>
-In-Reply-To: <427723@nixpkgs.nixlore.dev>
-References: <427723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual: doc/build-helpers: fix broken links to derivation's advanced attributes
+Date: Sat, 16 Aug 2025 21:13:22 +0000
+Message-ID: <427734.rc2280605799@nixpkgs.nixlore.dev>
+In-Reply-To: <427734.rc2280395125@nixpkgs.nixlore.dev>
+References: <427734@nixpkgs.nixlore.dev> <427734.rc2280395125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#issuecomment-3193889672
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427734#discussion_r2280605799
+X-GitHub-Login: alurm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac I've added your suggestions, if you wouldn't mind doing another review, that would be great.
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -57,8 +57,8 @@ runCommandWith :: {
+>      You have to create a file or directory `$out` for Nix to be able to run the builder successfully.
+>      :::
+>  
+> -[allowSubstitutes]: https://nixos.org/nix/manual/#adv-attr-allowSubstitutes
+> -[preferLocalBuild]: https://nixos.org/nix/manual/#adv-attr-preferLocalBuild
+> +[allowSubstitutes]: https://nix.dev/manual/nix/latest/language/advanced-attributes.html#adv-attr-allowSubstitutes
+> +[preferLocalBuild]: https://nix.dev/manual/nix/2.30/language/advanced-attributes.html#adv-attr-preferLocalBuild
+
+You're right, applied, thanks.
