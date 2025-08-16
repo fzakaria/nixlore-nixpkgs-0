@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: unpin old GCCs
-Date: Sat, 16 Aug 2025 22:32:21 +0000
-Message-ID: <434139.c3193943224@nixpkgs.nixlore.dev>
-In-Reply-To: <434139@nixpkgs.nixlore.dev>
-References: <434139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Sat, 16 Aug 2025 22:34:12 +0000
+Message-ID: <434081.rc2280630073@nixpkgs.nixlore.dev>
+In-Reply-To: <434081.rc2280618628@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev> <434081.rc2280618628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139#issuecomment-3193943224
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#discussion_r2280630073
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree on all the others, but:
+> diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +
+> +  propagatedUserEnvPkgs = [ radicle-node ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/rad-tui \
+> +      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
+> +  '';
+> +
 
-> and `driversi686Linux.amdvlk` looks like you just ran out of memory?
-
-I don't think I did. I ran it twice to try the failed builds again, same problem.
-
-Pasted the full log here: https://logpaste.com/wSAJo0YX - there's certainly some errors in there somewhere.
-
-Edit: Building it twice right now, once from master with `--check` and once from this PR. Still have > 60 GB of memory available, so that's certainly not the issue. The master build is already past the point where the other build failed, so this seems like a regression.
+You are right, I don't think it works.  I ran `nix-shell -p nix-update --run "nix-update radicle"` to test it, not sure if that's how you do it.
