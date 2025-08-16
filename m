@@ -1,12 +1,12 @@
 From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Sat, 16 Aug 2025 14:57:34 +0000
-Message-ID: <433247.c3193721048@nixpkgs.nixlore.dev>
-In-Reply-To: <433247@nixpkgs.nixlore.dev>
-References: <433247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
+Date: Sat, 16 Aug 2025 15:29:37 +0000
+Message-ID: <433252.c3193738722@nixpkgs.nixlore.dev>
+In-Reply-To: <433252@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#issuecomment-3193721048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#issuecomment-3193738722
 X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 433247`
-Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
+Command: `nixpkgs-review pr 433252`
+Commit: `c8515e7e65e210f7655bade730d23fda9e55bd01`
 
 ---
 ### `x86_64-linux`
@@ -27,7 +27,7 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - bambu-studio
 - bambu-studio.debug
 
-  :white_check_mark: 289 packages built:
+  :white_check_mark: 269 packages built:
 
 - ants
 - appcsxcad
@@ -94,10 +94,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - pcl
 - prusa-slicer
 - prusa-slicer.debug
-- python312Packages.build123d
-- python312Packages.build123d.dist
-- python312Packages.cadquery-ocp
-- python312Packages.cadquery-ocp.dist
 - python312Packages.dcmstack
 - python312Packages.dcmstack.dist
 - python312Packages.deid
@@ -134,8 +130,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - python312Packages.kicad
 - python312Packages.kicadcliwrapper
 - python312Packages.kicadcliwrapper.dist
-- python312Packages.lib3mf
-- python312Packages.lib3mf.dist
 - python312Packages.mayavi
 - python312Packages.mayavi.dist
 - python312Packages.medpy
@@ -159,8 +153,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - python312Packages.nitransforms.dist
 - python312Packages.niworkflows
 - python312Packages.niworkflows.dist
-- python312Packages.ocpsvg
-- python312Packages.ocpsvg.dist
 - python312Packages.pcbnewtransition
 - python312Packages.pcbnewtransition.dist
 - python312Packages.pybids
@@ -202,8 +194,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - python312Packages.templateflow.dist
 - python312Packages.torchio
 - python312Packages.torchio.dist
-- python312Packages.trianglesolver
-- python312Packages.trianglesolver.dist
 - python312Packages.trx-python
 - python312Packages.trx-python.dist
 - python312Packages.vtk
@@ -211,10 +201,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - python312Packages.xnatpy.dist
 - python313Packages.atopile
 - python313Packages.atopile.dist
-- python313Packages.build123d
-- python313Packages.build123d.dist
-- python313Packages.cadquery-ocp
-- python313Packages.cadquery-ocp.dist
 - python313Packages.dcmstack
 - python313Packages.dcmstack.dist
 - python313Packages.deid
@@ -247,8 +233,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - python313Packages.kicad
 - python313Packages.kicadcliwrapper
 - python313Packages.kicadcliwrapper.dist
-- python313Packages.lib3mf
-- python313Packages.lib3mf.dist
 - python313Packages.medpy
 - python313Packages.medpy.dist
 - python313Packages.medvol
@@ -265,8 +249,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - python313Packages.nitime.dist
 - python313Packages.nitransforms
 - python313Packages.nitransforms.dist
-- python313Packages.ocpsvg
-- python313Packages.ocpsvg.dist
 - python313Packages.pcbnewtransition
 - python313Packages.pcbnewtransition.dist
 - python313Packages.pybids
@@ -300,8 +282,6 @@ Commit: `76ae258bb35fdc0ac7cffa02b85ce6a6fa36cd38`
 - python313Packages.templateflow.dist
 - python313Packages.torchio
 - python313Packages.torchio.dist
-- python313Packages.trianglesolver
-- python313Packages.trianglesolver.dist
 - python313Packages.trx-python
 - python313Packages.trx-python.dist
 - python313Packages.vtk
