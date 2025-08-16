@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cacert: 3.114 -> 3.115
-Date: Sat, 16 Aug 2025 00:10:16 +0000
-Message-ID: <434110.patch.6cf981fd63fc@nixpkgs.nixlore.dev>
-In-Reply-To: <434110@nixpkgs.nixlore.dev>
-References: <434110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.adafruit-platformdetect: 3.81.0 -> 3.82.0
+Date: Sat, 16 Aug 2025 00:16:58 +0000
+Message-ID: <434103.merged.1755303418@nixpkgs.nixlore.dev>
+In-Reply-To: <434103@nixpkgs.nixlore.dev>
+References: <434103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434110/commits/6cf981fd63fc6e57ceea7c5914c3951a1c21748a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434103
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/Ztj7XiauJMM
----
- pkgs/by-name/ca/cacert/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 67f54f65cc11..281b77a8a922 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -23,7 +23,7 @@ let
-     lib.concatStringsSep "\n\n" extraCertificateStrings
-   );
- 
--  srcVersion = "3.114";
-+  srcVersion = "3.115";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -47,7 +47,7 @@ let
-           owner = "nss-dev";
-           repo = "nss";
-           rev = "NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM";
--          hash = "sha256-YVtXk1U9JtqfOH7+m/+bUI/yXJcydqjjGbCy/5xbMe8=";
-+          hash = "sha256-8PeFeaIOtjBZJLBx3ONwZlK5SaLnjKEFoZWvVsu/3tA=";
-         };
- 
-     dontBuild = true;
+Merged into master as a0a274742763f6afd89bce62c2fb43bfa25dc952.
