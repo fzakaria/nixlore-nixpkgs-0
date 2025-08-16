@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Sat, 16 Aug 2025 11:15:20 +0000
-Message-ID: <432957.rc2280384141@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 11:18:48 +0000
+Message-ID: <432957.rc2280384745@nixpkgs.nixlore.dev>
 In-Reply-To: <432957.rc2279741662@nixpkgs.nixlore.dev>
 References: <432957@nixpkgs.nixlore.dev> <432957.rc2279741662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2280384141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r2280384745
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# We currently still rely on this custom overrider `<env-pkg>.override`,
 > +# as fixing the structured attribute support would change the `<pkg>.overrideAttrs` interface.
 
-> Enforcing structured attrs
-
-I mean this one. we cannot control what people would put inside `postBuild` and which setup hooks they bring in via `nativeBuildInputs`.
+I do agree that structured attributes are the right way to go. I'm just uncertain if we could break things without providing a backward-compatible workaround.
