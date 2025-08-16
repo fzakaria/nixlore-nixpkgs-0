@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dabao1955" <dabao1955@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruri: 3.8 -> 3.9.1
-Date: Sat, 16 Aug 2025 16:00:40 +0000
-Message-ID: <433118.r3125919374@nixpkgs.nixlore.dev>
-In-Reply-To: <433118@nixpkgs.nixlore.dev>
-References: <433118@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 16:06:17 +0000
+Message-ID: <433118.rc2280489591@nixpkgs.nixlore.dev>
+In-Reply-To: <433118.rc2280487414@nixpkgs.nixlore.dev>
+References: <433118@nixpkgs.nixlore.dev> <433118.rc2280487414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433118#pullrequestreview-3125919374
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433118#discussion_r2280489591
+X-GitHub-Login: dabao1955
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ru/ruri/package.nix b/pkgs/by-name/ru/ruri/package.nix
+> @@ -4,28 +4,33 @@
+> [...]
+>  
+>    buildInputs = [
+>      libcap
+>      libseccomp
+>    ];
+>  
+> +  nativeBuildInputs = [ cmake ];
+> +  cmakeFlags = [ ];
+
+line 28？
