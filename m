@@ -1,15 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
-Date: Sat, 16 Aug 2025 12:51:23 +0000
-Message-ID: <434081.c3193651482@nixpkgs.nixlore.dev>
-In-Reply-To: <434081@nixpkgs.nixlore.dev>
-References: <434081@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 12:55:10 +0000
+Message-ID: <434081.rc2280422048@nixpkgs.nixlore.dev>
+In-Reply-To: <434081.patch.342d1b05d683@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev> <434081.patch.342d1b05d683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#issuecomment-3193651482
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#discussion_r2280422048
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is CI failing again...
+> diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
+> @@ -0,0 +1,87 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchgit,
+> +  stdenv,
+> +  libiconv,
+> +  radicle-node,
+> +  makeWrapper,
+
+```suggestion
+  makeBinaryWrapper,
+```
