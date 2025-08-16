@@ -1,55 +1,97 @@
-From: "mattfield" <mattfield@users.noreply.github.com>
+From: "Matt Field" <matt@mild.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kratix: init at 0.7.0
-Date: Sat, 16 Aug 2025 19:54:46 +0000
-Message-ID: <434305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kratix: init at 0.7.0
+Date: Sat, 16 Aug 2025 19:54:47 +0000
+Message-ID: <434305.patch.b8bf7f13ee5b@nixpkgs.nixlore.dev>
+In-Reply-To: <434305@nixpkgs.nixlore.dev>
+References: <434305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434305/commits/b8bf7f13ee5b9f24dbb785f82874fdf075457102
 X-GitHub-Login: mattfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Kratix CLI](https://github.com/syntasso/kratix-cli) package.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/kr/kratix/package.nix | 58 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  4 +++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/kr/kratix/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434305
-base-commit: a21deff818f9386c1390625f760760b0ea984bd3
+diff --git a/pkgs/by-name/kr/kratix/package.nix b/pkgs/by-name/kr/kratix/package.nix
+new file mode 100644
+index 000000000000..cd56b8b9b91b
+--- /dev/null
++++ b/pkgs/by-name/kr/kratix/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  versionCheckHook,
++  stdenv,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "kratix-cli";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "syntasso";
++    repo = "kratix-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-n+qlYkci9Megt8SqEyScJnOLyboXxbPHc5KZUw0Fgq8=";
++  };
++
++  vendorHash = "sha256-NrNIGKUSm6mCOlLhI0rRp+GQLZ5p/aFo4/7P2pm64jY=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  subPackages = [ "cmd/kratix" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  env.CGO_ENABLED = 0;
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    for shell in bash fish zsh; do
++      installShellCompletion --cmd kratix \
++        --$shell <($out/bin/kratix completion $shell)
++    done
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI-based tool to build Promises";
++    homepage = "https://github.com/syntasso/kratix-cli";
++    changelog = "https://github.com/syntasso/kratix-cli/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      mattfield
++    ];
++    mainProgram = "kratix";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be7f042314fa..eec2c9048bc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16212,4 +16212,8 @@ with pkgs;
+   davis = callPackage ../by-name/da/davis/package.nix {
+     php = php83; # https://github.com/tchapi/davis/issues/195
+   };
++
++  kratix = callPackage ../by-name/kr/kratix/package.nix {
++    buildGoModule = buildGo125Module;
++  };
+ }
