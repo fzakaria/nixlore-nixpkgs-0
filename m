@@ -1,27 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
-Date: Sat, 16 Aug 2025 19:46:54 +0000
-Message-ID: <434081.rc2280571629@nixpkgs.nixlore.dev>
-In-Reply-To: <434081.rc2280428297@nixpkgs.nixlore.dev>
-References: <434081@nixpkgs.nixlore.dev> <434081.rc2280428297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] jol: init at 0.17
+Date: Sat, 16 Aug 2025 19:51:19 +0000
+Message-ID: <434304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#discussion_r2280571629
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "radicle-tui";
-> +  version = "0.6.0";
-> +
-> +  src = fetchgit {
-> +    url = "https://seed.radicle.xyz/z39mP9rQAaGmERfUMPULfPUi473tY.git";
-> +    tag = "refs/namespaces/z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V/refs/tags/${finalAttrs.version}";
+Bot-based backport to `release-25.05`, triggered by a label in #431582.
 
-Because it doesn't work. iirc `tag = "xy"` is the same as `rev = "refs/tags/xy"`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434304
+base-commit: b884c9804fec93348f8341d3481d876b6928e40a
