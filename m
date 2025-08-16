@@ -1,31 +1,45 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] rPackages.BulkSignalR: mark as broken
-Date: Sat, 16 Aug 2025 04:16:50 +0000
-Message-ID: <434138.patch.de35dae7611c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] rPackages.RcppPlanc: fix build
+Date: Sat, 16 Aug 2025 04:16:51 +0000
+Message-ID: <434138.patch.5ec8caeb6010@nixpkgs.nixlore.dev>
 In-Reply-To: <434138@nixpkgs.nixlore.dev>
 References: <434138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434138/commits/de35dae7611ce9b42702577622cdf4397e50b6dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434138/commits/5ec8caeb60109bc38634bdc0dd49932b464e4693
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires internet access
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 25707090577d..623c1575fb25 100644
+index 623c1575fb25..482454ae6911 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1661,6 +1661,7 @@ let
-     "minired" # deprecated on CRAN
- 
-     # Impure network access during build
-+    "BulkSignalR"
-     "waddR"
-     "tiledb"
-     "switchr"
+@@ -689,6 +689,11 @@ let
+     gdalcubes = [ pkgs.pkg-config ];
+     rgeos = [ pkgs.geos ];
+     Rglpk = [ pkgs.glpk ];
++    RcppPlanc = with pkgs; [
++      which
++      cmake
++      pkg-config
++    ];
+     RGtk2 = [ pkgs.gtk2.dev ];
+     rhdf5 = [ pkgs.zlib ];
+     Rhdf5lib = with pkgs; [ zlib.dev ];
+@@ -1381,6 +1386,10 @@ let
+     crandep = [ pkgs.gsl ];
+     catSurv = [ pkgs.gsl ];
+     ccfindR = [ pkgs.gsl ];
++    RcppPlanc = with pkgs; [
++      hwloc
++      hdf5.dev
++    ];
+     screenCounter = [ pkgs.zlib.dev ];
+     SPARSEMODr = [ pkgs.gsl ];
+     RKHSMetaMod = [ pkgs.gsl ];
