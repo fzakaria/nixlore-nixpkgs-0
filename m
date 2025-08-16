@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: unpin old GCCs
-Date: Sat, 16 Aug 2025 15:26:35 +0000
-Message-ID: <434139.c3193737278@nixpkgs.nixlore.dev>
-In-Reply-To: <434139@nixpkgs.nixlore.dev>
-References: <434139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wofi-power-menu: 0.3.0 -> 0.3.1, use makeBinaryWrapper
+Date: Sat, 16 Aug 2025 15:26:48 +0000
+Message-ID: <434220.merged.1755358008@nixpkgs.nixlore.dev>
+In-Reply-To: <434220@nixpkgs.nixlore.dev>
+References: <434220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434139#issuecomment-3193737278
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434220
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the sloppy testing. These were split out of a very large WIP stack and I thought I had marked everything as built but apparently there were some things left over. Will fix.
+Merged into master as c0593e45a275bd556ea6b8a95081003c5437f81b.
