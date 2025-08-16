@@ -1,49 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretlint: init at 11.0.2
-Date: Sat, 16 Aug 2025 18:59:47 +0000
-Message-ID: <434279.c3193848919@nixpkgs.nixlore.dev>
-In-Reply-To: <434279@nixpkgs.nixlore.dev>
-References: <434279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsh: 0.13.0 -> 0.14.0
+Date: Sat, 16 Aug 2025 19:01:03 +0000
+Message-ID: <434290.r3125992445@nixpkgs.nixlore.dev>
+In-Reply-To: <434290@nixpkgs.nixlore.dev>
+References: <434290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434279#issuecomment-3193848919
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434290#pullrequestreview-3125992445
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 434279`
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/17011396156
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- secretlint
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- secretlint
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- secretlint
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- secretlint
+Reviewed-by: fishi0x01 <fishi0x01@users.noreply.github.com>
