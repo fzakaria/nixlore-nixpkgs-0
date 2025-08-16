@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php: fix systemdLibs dependency
-Date: Sat, 16 Aug 2025 13:21:53 +0000
-Message-ID: <433641.closed.1755350513@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 13:21:54 +0000
+Message-ID: <433641.reopened.1755350514@nixpkgs.nixlore.dev>
 In-Reply-To: <433641@nixpkgs.nixlore.dev>
 References: <433641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
