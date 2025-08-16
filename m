@@ -1,15 +1,18 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kratix: init at 0.7.0
-Date: Sat, 16 Aug 2025 23:29:22 +0000
-Message-ID: <434305.r3126102429@nixpkgs.nixlore.dev>
-In-Reply-To: <434305@nixpkgs.nixlore.dev>
-References: <434305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libjodycode: 3.1.2 -> 4.0
+Date: Sat, 16 Aug 2025 23:31:25 +0000
+Message-ID: <434233.c3193964839@nixpkgs.nixlore.dev>
+In-Reply-To: <434233@nixpkgs.nixlore.dev>
+References: <434233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434305#pullrequestreview-3126102429
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434233#issuecomment-3193964839
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+
+Diff: https://codeberg.org/jbruchon/jdupes/compare/v1.28.0...v1.29.0
+Release: https://codeberg.org/jbruchon/jdupes/releases/tag/v1.29.0
+Changelog: https://codeberg.org/jbruchon/jdupes/src/branch/master/CHANGES.txt
