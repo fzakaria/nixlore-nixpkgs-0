@@ -1,21 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-authenticator: init at 1.0.0
-Date: Fri, 15 Aug 2025 21:17:21 +0000
-Message-ID: <429909.r3125192905@nixpkgs.nixlore.dev>
-In-Reply-To: <429909@nixpkgs.nixlore.dev>
-References: <429909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python313Packages.mypy:_fix_build_on_Darwin_wit?= =?utf-8?q?h_case=E2=80=90sensitive_store?=
+Date: Sat, 16 Aug 2025 02:41:08 +0000
+Message-ID: <429876.r3125533228@nixpkgs.nixlore.dev>
+In-Reply-To: <429876@nixpkgs.nixlore.dev>
+References: <429876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429909#pullrequestreview-3125192905
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429876#pullrequestreview-3125533228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff and discussion SGTM.
-
-Is there anything blocking this being merged?
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
