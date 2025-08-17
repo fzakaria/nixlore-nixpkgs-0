@@ -1,15 +1,43 @@
-From: "wiwiwa" <wiwiwa@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_031/100]_[Backport_release-25.05]_matrix-authentication-?= =?utf-8?q?service:_fix_`http=5Flis=E2=80=A6?=
-Date: Sun, 17 Aug 2025 17:03:29 +0000
-Message-ID: <434509.patch.ddae11e58c0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] matrix-synapse: 1.135.0 -> 1.135.2
+Date: Sun, 17 Aug 2025 17:03:30 +0000
+Message-ID: <434509.patch.f8822432d9b5@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/ddae11e58c0c345bf66efbddbf2192ed0e58f896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/f8822432d9b5f1c3e1ec84b6b6fee5126b964b8c
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ddae11e58c0c345bf66efbddbf2192ed0e58f896 is a merge and has no patch of its own.]
+Diff: https://github.com/element-hq/synapse/compare/v1.135.0...v1.135.2
+Changelog: https://github.com/element-hq/synapse/releases/tag/v1.135.2
+Fixes: CVE-2025-49090
+(cherry picked from commit fdb0eabc095eaea147e3ed5e7b3f3499d58f08e0)
+---
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 754981730432..49f6da5ddfc1 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -17,14 +17,14 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.135.0";
++  version = "1.135.2";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-ygLWjI6HzBMTPDhEmf1rT18UhoRekzpG8DkeZXo2dts=";
++    hash = "sha256-4HAA9Xq4C3DHxz0BgqBitfM4wZwPSEu+IO/OPfHzLVw=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
