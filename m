@@ -1,17 +1,31 @@
-From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qman: init at 1.5.1
-Date: Sun, 17 Aug 2025 17:12:38 +0000
-Message-ID: <434438.c3194520007@nixpkgs.nixlore.dev>
-In-Reply-To: <434438@nixpkgs.nixlore.dev>
-References: <434438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 3.6.1 -> 3.6.2
+Date: Sun, 17 Aug 2025 17:16:59 +0000
+Message-ID: <434348.r3126410717@nixpkgs.nixlore.dev>
+In-Reply-To: <434348@nixpkgs.nixlore.dev>
+References: <434348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434438#issuecomment-3194520007
-X-GitHub-Login: AaronVerDow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434348#pullrequestreview-3126410717
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to add `documentation.man.generateCaches = true;` to my configuration.nix for this to work, but I don't think that's within the scope of an individual package.
+Approved.
 
-Added this to my personal configs, looks good and works well.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434348`
+Commit: `44b959e22c22eac5d0d76492cea1aba4832d286a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geonkick
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
