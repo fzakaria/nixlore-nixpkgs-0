@@ -1,56 +1,38 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whisper-cpp: fix builds with vulkanSupport
-Date: Sun, 17 Aug 2025 03:11:50 +0000
-Message-ID: <434368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whisper-cpp: fix builds with vulkanSupport
+Date: Sun, 17 Aug 2025 03:11:51 +0000
+Message-ID: <434368.patch.12a442172323@nixpkgs.nixlore.dev>
+In-Reply-To: <434368@nixpkgs.nixlore.dev>
+References: <434368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434368/commits/12a4421723232f78596a3abae0587e6cbe41bb22
 X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`whisper-cpp`'s copy of the `ggml` library needs the same `bfloat16` patch as `llama-cpp`'s to build correctly with Vulkan enabled.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - Tested the main `whisper-cli`. Haven't tested the other binaries yet.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+whisper-cpp's copy of the ggml library needs the same bfloat16 patch as
+llama-cpp's to build correctly with Vulkan enabled.
 ---
+ pkgs/by-name/wh/whisper-cpp/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434368
-base-commit: 3497579b93569eb77095d6d1f7c74f836862d1cb
+diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
+index b0aedd9ec344..8f013f115340 100644
+--- a/pkgs/by-name/wh/whisper-cpp/package.nix
++++ b/pkgs/by-name/wh/whisper-cpp/package.nix
+@@ -86,7 +86,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   # directory of the script, which is not writable due to being
+   # inside the nix store. This patch changes the script to download
+   # the models to the current directory of where it is being run from.
+-  patches = [ ./download-models.patch ];
++  patches = [
++    ./download-models.patch
++  ]
++  # whisper-cpp's copy of the ggml library needs the same bfloat16 patch
++  # as llama-cpp's to build correctly with Vulkan enabled.
++  ++ lib.optionals vulkanSupport [ ../../ll/llama-cpp/disable_bfloat16.patch ];
+ 
+   postPatch = ''
+     for target in examples/{bench,command,cli,quantize,server,stream,talk-llama}/CMakeLists.txt; do
