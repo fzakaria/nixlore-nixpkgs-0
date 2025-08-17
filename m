@@ -1,41 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250814 -> 1.0.2.20250815
-Date: Sun, 17 Aug 2025 20:06:06 +0000
-Message-ID: <434539.c3194621571@nixpkgs.nixlore.dev>
-In-Reply-To: <434539@nixpkgs.nixlore.dev>
-References: <434539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ping3: 5.1.3 -> 5.1.5
+Date: Sun, 17 Aug 2025 20:07:29 +0000
+Message-ID: <434483.r3126449103@nixpkgs.nixlore.dev>
+In-Reply-To: <434483@nixpkgs.nixlore.dev>
+References: <434483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434539#issuecomment-3194621571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434483#pullrequestreview-3126449103
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 434539`
-Commit: `53c7434879c7418d79c884253a3cd84d87a72cea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
