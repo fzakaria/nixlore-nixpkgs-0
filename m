@@ -1,60 +1,22 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_pulsemeeter_1.2.14_=E2=86=92_2.0.0?=
-Date: Sun, 17 Aug 2025 16:07:35 +0000
-Message-ID: <434504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] packages-config.nix: don't index stuff thats not getting evaled
+Date: Sun, 17 Aug 2025 16:11:58 +0000
+Message-ID: <434501.rc2280937145@nixpkgs.nixlore.dev>
+In-Reply-To: <434501.patch.288d13a9cebc@nixpkgs.nixlore.dev>
+References: <434501@nixpkgs.nixlore.dev> <434501.patch.288d13a9cebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434504
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#discussion_r2280937145
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
-- Unstable (25.11)
+Commit message:
 
-### Package name
-
-pulsemeeter
-
-### Upstream version
-
-2.0.0
-
-### Nixpkgs version
-
-1.2.14
-
-### Changelog
-
-https://github.com/theRealCarneiro/pulsemeeter/releases/tag/v2.0.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@TheRobot2105 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/434504
+```diff
+-packages-config.nix: eval stuff thats appreaing on search.nixos.org 
++packages-config.nix: eval stuff that's appearing on search.nixos.org
+```
