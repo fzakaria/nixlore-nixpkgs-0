@@ -1,88 +1,53 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ci/github-script/prepare: refactor
-Date: Sun, 17 Aug 2025 19:54:25 +0000
-Message-ID: <434541.patch.a8cb53611b73@nixpkgs.nixlore.dev>
-In-Reply-To: <434541@nixpkgs.nixlore.dev>
-References: <434541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.model-checker: 0.9.40 -> 1.0.0
+Date: Sun, 17 Aug 2025 19:54:57 +0000
+Message-ID: <434543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434541/commits/a8cb53611b734a491dc1a9e620ee182ece12c5de
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434543
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using core.info instead of console.log and simplifying the arguments for
-API calls a bit.
----
- ci/github-script/prepare.js | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+## Things done
 
-diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-index 88201e5fdab1..60225db0635e 100644
---- a/ci/github-script/prepare.js
-+++ b/ci/github-script/prepare.js
-@@ -1,18 +1,19 @@
--module.exports = async ({ github, context, core }) => {
-+module.exports = async function ({ github, context, core }) {
-+  const pull_number = context.payload.pull_request.number
-+
-   for (const retryInterval of [5, 10, 20, 40, 80]) {
--    console.log('Checking whether the pull request can be merged...')
-+    core.info('Checking whether the pull request can be merged...')
-     const prInfo = (
-       await github.rest.pulls.get({
--        owner: context.repo.owner,
--        repo: context.repo.repo,
--        pull_number: context.payload.pull_request.number,
-+        ...context.repo,
-+        pull_number,
-       })
-     ).data
- 
-     if (prInfo.state !== 'open') throw new Error('PR is not open anymore.')
- 
-     if (prInfo.mergeable == null) {
--      console.log(
-+      core.info(
-         `GitHub is still computing whether this PR can be merged, waiting ${retryInterval} seconds before trying again...`,
-       )
-       await new Promise((resolve) => setTimeout(resolve, retryInterval * 1000))
-@@ -22,31 +23,29 @@ module.exports = async ({ github, context, core }) => {
-     let mergedSha, targetSha
- 
-     if (prInfo.mergeable) {
--      console.log('The PR can be merged.')
-+      core.info('The PR can be merged.')
- 
-       mergedSha = prInfo.merge_commit_sha
-       targetSha = (
-         await github.rest.repos.getCommit({
--          owner: context.repo.owner,
--          repo: context.repo.repo,
-+          ...context.repo,
-           ref: prInfo.merge_commit_sha,
-         })
-       ).data.parents[0].sha
-     } else {
--      console.log('The PR has a merge conflict.')
-+      core.warning('The PR has a merge conflict.')
- 
-       mergedSha = prInfo.head.sha
-       targetSha = (
-         await github.rest.repos.compareCommitsWithBasehead({
--          owner: context.repo.owner,
--          repo: context.repo.repo,
-+          ...context.repo,
-           basehead: `${prInfo.base.sha}...${prInfo.head.sha}`,
-         })
-       ).data.merge_base_commit.sha
-     }
- 
--    console.log(
--      `Checking the commits:\nmerged:${mergedSha}\ntarget:${targetSha}`,
-+    core.info(
-+      `Checking the commits:\nmerged: ${mergedSha}\ntarget: ${targetSha}`,
-     )
-     core.setOutput('mergedSha', mergedSha)
-     core.setOutput('targetSha', targetSha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434543
+base-commit: f4c635d6441553e169f012c65638d95885a76afb
