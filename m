@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hayabusa: 0.1.0 -> 0.3.9
-Date: Sun, 17 Aug 2025 00:05:51 +0000
-Message-ID: <434335.closed.1755389151@nixpkgs.nixlore.dev>
+Date: Sun, 17 Aug 2025 00:05:55 +0000
+Message-ID: <434335.reopened.1755389155@nixpkgs.nixlore.dev>
 In-Reply-To: <434335@nixpkgs.nixlore.dev>
 References: <434335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
