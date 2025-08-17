@@ -1,57 +1,35 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] ci/pinned: update
-Date: Sun, 17 Aug 2025 17:03:42 +0000
-Message-ID: <434509.patch.ad0e8bc1904b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] workflows/backport: fix token permissions
+Date: Sun, 17 Aug 2025 17:03:43 +0000
+Message-ID: <434509.patch.835136c988b6@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/ad0e8bc1904bcbe5d957819d98c89d984563fb07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/835136c988b6ea5564c5db499a5f419a5aef126e
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gives us a fixed `lixPackageSets.git`.
+The additional `workflows` permissions are required to backport
+Dependabot updates. The permissions had been added to the app a while
+ago, but we forgot to actually use them.
 
-From the nixpkgs-unstable channel:
-https://hydra.nixos.org/build/304569381#tabs-buildinputs
-
-Changes for treefmt-nix:
-https://github.com/numtide/treefmt-nix/compare/58bd4da459f0a39e506847109a2a5cfceb837796...7d81f6fb2e19bf84f1c65135d1060d829fae2408
-
-(cherry picked from commit 14a6d9de4600fbe6d86abe1ea2a538522069e8d0)
+(cherry picked from commit bb1529ef6ad3d24249756ffa99eef419b113ebab)
 ---
- ci/pinned.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .github/workflows/backport.yml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/ci/pinned.json b/ci/pinned.json
-index 1f1af448a2e8..14a454c2e258 100644
---- a/ci/pinned.json
-+++ b/ci/pinned.json
-@@ -9,9 +9,9 @@
-       },
-       "branch": "nixpkgs-unstable",
-       "submodules": false,
--      "revision": "6a489c9482ca676ce23c0bcd7f2e1795383325fa",
--      "url": "https://github.com/NixOS/nixpkgs/archive/6a489c9482ca676ce23c0bcd7f2e1795383325fa.tar.gz",
--      "hash": "0vsvkhy3gb8yzq62vazhmpqixssmd4xinnll7w73l4vrqd611wlf"
-+      "revision": "641d909c4a7538f1539da9240dedb1755c907e40",
-+      "url": "https://github.com/NixOS/nixpkgs/archive/641d909c4a7538f1539da9240dedb1755c907e40.tar.gz",
-+      "hash": "10hpb1aw884k3zzcy1mhf47dqvfagiyx7kr6hg0p5xcwg04mkx8x"
-     },
-     "treefmt-nix": {
-       "type": "Git",
-@@ -22,9 +22,9 @@
-       },
-       "branch": "main",
-       "submodules": false,
--      "revision": "58bd4da459f0a39e506847109a2a5cfceb837796",
--      "url": "https://github.com/numtide/treefmt-nix/archive/58bd4da459f0a39e506847109a2a5cfceb837796.tar.gz",
--      "hash": "01bg9b4xzlv6s5q1q78vib6l2csw02b3rk5bm5yj4gx2sk2hvmrq"
-+      "revision": "7d81f6fb2e19bf84f1c65135d1060d829fae2408",
-+      "url": "https://github.com/numtide/treefmt-nix/archive/7d81f6fb2e19bf84f1c65135d1060d829fae2408.tar.gz",
-+      "hash": "1cg20q8ja8k2nb7mzy95hgmd8whxapc3fbyndh1ip5dr6d1grxfs"
-     }
-   },
-   "version": 5
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index d93e11fbcd7a..0392578df488 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -34,6 +34,7 @@ jobs:
+           private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+           permission-contents: write
+           permission-pull-requests: write
++          permission-workflows: write
+ 
+       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+         with:
