@@ -1,49 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] workflows/codeowners: move into PR workflow
-Date: Sun, 17 Aug 2025 20:59:41 +0000
-Message-ID: <434555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] workflows/codeowners: move global env into jobs
+Date: Sun, 17 Aug 2025 20:59:42 +0000
+Message-ID: <434555.patch.c9624615562f@nixpkgs.nixlore.dev>
+In-Reply-To: <434555@nixpkgs.nixlore.dev>
+References: <434555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434555/commits/c9624615562f7227d4f4273aa2d506806e694c64
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This moves the codeowners workflow into the main PR workflow with the following advantages:
-- The `check` job doesn't run anymore when undrafting a PR, where it's not required, because the OWNERS file's contents didn't change.
-- A valid OWNERS file is now a requirement to merge a PR.
-- The OWNERS file is always checked on the exact same test merge commit that the remainder of the workflows are running on as well.
-- This uses fewer resources, because it only runs a single "request reviewers" job and not two (maintainer + owners).
-- It avoids running and failing the codeowners review job on Pull Requests from development branches like staging-next or haskell-updates.
-
-Also the code structure is cleaner, because *everything* runs through the PR workflow.
-
-This will delay the review of codeowners until Eval has run. Whether that's good or bad or just different is probably just a matter of opinion.
-
-## Things done
-
-- [x] Tested in my fork.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Preparation to split the whole file.
 ---
+ .github/workflows/codeowners-v2.yml | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434555
-base-commit: 8c0ce88601678b77edb81740a572d582773a03d8
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index b8efcd549aea..e8786805397f 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -39,11 +39,6 @@ defaults:
+   run:
+     shell: bash
+ 
+-env:
+-  OWNERS_FILE: ci/OWNERS
+-  # Don't do anything on draft PRs
+-  DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
+-
+ jobs:
+   # Check that code owners is valid
+   check:
+@@ -91,7 +86,7 @@ jobs:
+       - name: Validate codeowners
+         if: steps.app-token.outputs.token
+         env:
+-          OWNERS_FILE: untrusted/${{ env.OWNERS_FILE }}
++          OWNERS_FILE: untrusted/ci/OWNERS
+           GITHUB_ACCESS_TOKEN: ${{ steps.app-token.outputs.token }}
+           REPOSITORY_PATH: untrusted
+           OWNER_CHECKER_REPOSITORY: ${{ github.repository }}
+@@ -142,7 +137,9 @@ jobs:
+         if: steps.app-token.outputs.token
+         env:
+           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+-        run: result/bin/request-code-owner-reviews.sh ${{ github.repository }} ${{ github.event.number }} "$OWNERS_FILE"
++          # Don't do anything on draft PRs
++          DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
++        run: result/bin/request-code-owner-reviews.sh ${{ github.repository }} ${{ github.event.number }} ci/OWNERS
+ 
+       - name: Log current API rate limits
+         if: steps.app-token.outputs.token
