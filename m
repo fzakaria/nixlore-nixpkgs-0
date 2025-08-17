@@ -1,27 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fooyin: 0.8.1 -> 0.9.1
-Date: Sun, 17 Aug 2025 19:33:00 +0000
-Message-ID: <434530.c3194605230@nixpkgs.nixlore.dev>
-In-Reply-To: <434530@nixpkgs.nixlore.dev>
-References: <434530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromRadicle: init
+Date: Sun, 17 Aug 2025 19:36:19 +0000
+Message-ID: <434360.c3194606925@nixpkgs.nixlore.dev>
+In-Reply-To: <434360@nixpkgs.nixlore.dev>
+References: <434360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434530#issuecomment-3194605230
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360#issuecomment-3194606925
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'd appreciate if you could wait for my review here. The reason is that Radicle 1.3 now supports Canonical References, which means that one will not have to access tags via a particular namespace anymore in the future. In the next weeks, probably all of the Radicle-hosted packages will switch to Canonical References.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+However, such a fetcher should still allow fetching from a particular namespace, in my opinion.
 
-Command: `nixpkgs-review pr 434530`
-Commit: `d45ab9ddfa92fbf3dd937e41ed1518cb57715913`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fooyin
+I would like to read through the suggested changes here with a fresh brain, and the implications of Canonical References in mind.
