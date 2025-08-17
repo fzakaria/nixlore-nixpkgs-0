@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-repo: 2.57.3 -> 2.58
-Date: Sun, 17 Aug 2025 12:13:41 +0000
-Message-ID: <434469.patch.819e8c8a5653@nixpkgs.nixlore.dev>
-In-Reply-To: <434469@nixpkgs.nixlore.dev>
-References: <434469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop pradeepchhetri
+Date: Sun, 17 Aug 2025 12:16:54 +0000
+Message-ID: <434470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434469/commits/819e8c8a565362f9b6545f357ece3ce931ed3ee3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434470
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-repo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Inactive since 2017, not a member of the NixOS org, can't be pinged for review.
 
-diff --git a/pkgs/by-name/gi/git-repo/package.nix b/pkgs/by-name/gi/git-repo/package.nix
-index bcf9b3c4ea32..253459fd1153 100644
---- a/pkgs/by-name/gi/git-repo/package.nix
-+++ b/pkgs/by-name/gi/git-repo/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-repo";
--  version = "2.57.3";
-+  version = "2.58";
- 
-   src = fetchFromGitHub {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    hash = "sha256-QJr1srOHcCnIQZNz56+zBlKs5ZA0/yDfhILek7pBx1Q=";
-+    hash = "sha256-s82v5+m+wpLEWMQiqfLegleTEs/KDzaqHGM7hn+/7fk=";
-   };
- 
-   # Fix 'NameError: name 'ssl' is not defined'
+Dropping according to https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-lose-maintainer-status.
+
+@pradeepchhetri if you'd like to stay a maintainer, please respond within a week.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434470
+base-commit: e1b788a9cb57e7834c5cd1188db07f162e295f3f
