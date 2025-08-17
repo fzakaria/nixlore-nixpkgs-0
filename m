@@ -1,41 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wiwiwa" <wiwiwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] ci/default: remove insecure Nix 2.3 config
-Date: Sun, 17 Aug 2025 17:04:01 +0000
-Message-ID: <434509.patch.f05c8ddfd76e@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] [25.05] ci/default: adjustments for removal of Nix 2.3 (#433053)
+Date: Sun, 17 Aug 2025 17:04:02 +0000
+Message-ID: <434509.patch.fb2688cd3d97@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/f05c8ddfd76ef7f749e5e2d33c0a683374c6f423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/fb2688cd3d972b500dbebcd840a9d2f1dced1073
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix 2.3 has been removed on unstable and is not used by CI anymore, thus
-we don't need the custom config for it anymore.
-
-(cherry picked from commit fa0cba1c398faad0b810555daea3bfeb05719a8c)
----
- ci/default.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/ci/default.nix b/ci/default.nix
-index 46c3c77064b9..c75de0ff2b9a 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -17,13 +17,7 @@ let
-     else
-       nixpkgs;
- 
--  pkgs = import nixpkgs' {
--    inherit system;
--    config = {
--      permittedInsecurePackages = [ "nix-2.3.18" ];
--    };
--    overlays = [ ];
--  };
-+  pkgs = import nixpkgs' { inherit system; };
- 
-   fmt =
-     let
+[nixlore: commit fb2688cd3d972b500dbebcd840a9d2f1dced1073 is a merge and has no patch of its own.]
