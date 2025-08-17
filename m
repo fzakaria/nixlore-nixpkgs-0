@@ -1,19 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.uiua-lang.uiua-vscode: 0.0.64 -> 0.0.65
-Date: Sun, 17 Aug 2025 08:59:42 +0000
-Message-ID: <434413.r3126260896@nixpkgs.nixlore.dev>
-In-Reply-To: <434413@nixpkgs.nixlore.dev>
-References: <434413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle: darwin support
+Date: Sun, 17 Aug 2025 09:00:47 +0000
+Message-ID: <434303.rc2280792682@nixpkgs.nixlore.dev>
+In-Reply-To: <434303.patch.b12b3679c0b4@nixpkgs.nixlore.dev>
+References: <434303@nixpkgs.nixlore.dev> <434303.patch.b12b3679c0b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434413#pullrequestreview-3126260896
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434303#discussion_r2280792682
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
+> @@ -73,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      "use_custom_libcxx=true"
+>      "angle_enable_swiftshader=false"
+>      "angle_enable_wgpu=false"
+> +    # On darwin during linking:
+> +    # clang++: error: argument unused during compilation: '-stdlib=libc++'
+> +    "treat_warnings_as_errors=false"
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Would `-Wno-error=unused-command-line-argument` work instead?
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Or at least only turning this on for darwin?
+
+I guess warnings arent a huge deal
