@@ -1,36 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arduino-cli: 1.2.2 -> 1.3.1, use writableTmpDirAsHomeHook
-Date: Sat, 16 Aug 2025 23:37:12 +0000
-Message-ID: <432845.c3193966892@nixpkgs.nixlore.dev>
-In-Reply-To: <432845@nixpkgs.nixlore.dev>
-References: <432845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.2.25 -> 0.2.28
+Date: Sun, 17 Aug 2025 02:05:05 +0000
+Message-ID: <432701.r3126149864@nixpkgs.nixlore.dev>
+In-Reply-To: <432701@nixpkgs.nixlore.dev>
+References: <432701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432845#issuecomment-3193966892
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432701#pullrequestreview-3126149864
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432845`
-Commit: `e9423424ed1bc0332f0d09c71529eea0d847e6fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- arduino-ci
-- arduino-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- arduino-ci
-- arduino-cli
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
