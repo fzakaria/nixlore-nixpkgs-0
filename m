@@ -1,39 +1,15 @@
-From: =?utf-8?b?4punLTQ0MDcyOSBbc29waGllXQ==?= <sophie@999eagle.moe>
+From: "wiwiwa" <wiwiwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nheko: 0.12.0 -> 0.12.1
-Date: Sun, 17 Aug 2025 17:03:52 +0000
-Message-ID: <434509.patch.bb46e511fdd4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_055/100]_[Backport_release-25.05]_workflows/pr:_block_me?= =?utf-8?q?rging_PRs_when_jobs_ha=E2=80=A6?=
+Date: Sun, 17 Aug 2025 17:03:53 +0000
+Message-ID: <434509.patch.c1f49d44d403@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/bb46e511fdd45097ebcd0c0b2a1acc0aa5fbb211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/c1f49d44d403635138a73606f1aeaaf0c300c62a
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6cc666f1d1068d6f73eca2d375ae78560e555d6)
----
- pkgs/by-name/nh/nheko/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/nh/nheko/package.nix b/pkgs/by-name/nh/nheko/package.nix
-index da6de4c45f93..ddf73924c487 100644
---- a/pkgs/by-name/nh/nheko/package.nix
-+++ b/pkgs/by-name/nh/nheko/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nheko";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "Nheko-Reborn";
-     repo = "nheko";
-     rev = "v${version}";
--    hash = "sha256-hQb+K8ogNj/s6ZO2kgS/sZZ35y4CwMeS3lVeMYNucYQ=";
-+    hash = "sha256-WlWxe4utRSc9Tt2FsnhBwxzQsoDML2hvm3g5zRnDEiU=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit c1f49d44d403635138a73606f1aeaaf0c300c62a is a merge and has no patch of its own.]
