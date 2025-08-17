@@ -1,12 +1,12 @@
 From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neolight: init at 1.4.0
-Date: Sun, 17 Aug 2025 13:30:21 +0000
-Message-ID: <434361.c3194388728@nixpkgs.nixlore.dev>
-In-Reply-To: <434361@nixpkgs.nixlore.dev>
-References: <434361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-gui: fix desktop item StartupWMClass
+Date: Sun, 17 Aug 2025 13:35:25 +0000
+Message-ID: <434479.c3194391533@nixpkgs.nixlore.dev>
+In-Reply-To: <434479@nixpkgs.nixlore.dev>
+References: <434479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434361#issuecomment-3194388728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434479#issuecomment-3194391533
 X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 434361`
-Commit: `79fe800f3462d49543b0dd488a8d8245ee9aaea3`
+Command: `nixpkgs-review pr 434479`
+Commit: `e645dcfbdd894c33fa404a7475bcf609b1be89c7`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 2 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- neolight
+- protonvpn-gui
+- protonvpn-gui.dist
