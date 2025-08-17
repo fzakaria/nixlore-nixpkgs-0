@@ -1,20 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] oauth2-proxy: 7.8.2 -> 7.9.0
-Date: Sun, 17 Aug 2025 17:46:12 +0000
-Message-ID: <434517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oauth2-proxy: 7.8.2 -> 7.9.0
+Date: Sun, 17 Aug 2025 17:46:13 +0000
+Message-ID: <434517.patch.848b832be142@nixpkgs.nixlore.dev>
+In-Reply-To: <434517@nixpkgs.nixlore.dev>
+References: <434517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434517/commits/848b832be1421f4fe3a4936fce39655e7c554be3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #402616.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit bae6c9f5aee68f29dca43f82007c77902e069541)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/434517
-base-commit: a745a9d0a99541dc0417bf53e9bb7a8c214dce11
+ pkgs/by-name/oa/oauth2-proxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
+index a3af8c91bc62..f6bd1318e80a 100644
+--- a/pkgs/by-name/oa/oauth2-proxy/package.nix
++++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
+@@ -6,12 +6,12 @@
+ 
+ buildGoModule rec {
+   pname = "oauth2-proxy";
+-  version = "7.8.2";
++  version = "7.9.0";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     owner = "oauth2-proxy";
+-    sha256 = "sha256-RT0uoNRFFZ3BNSwukGZ0P70jtDYAwUI1m+pzFyHnNjU=";
++    sha256 = "sha256-ykC29q7/rTv7POGETMiypj9CQYdYVo7rjT5B+3nfj/U=";
+     rev = "v${version}";
+   };
+ 
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     ./fix-tests-go-1.24.diff
+   ];
+ 
+-  vendorHash = "sha256-5wkwXHLFEhr5H1vpw4T659456KqgBeMZ8OAnYYU5Ln0=";
++  vendorHash = "sha256-KIu/NSKaXLutlY8757haAlsyuHUZjkDZ6D10lJ08uCM=";
+ 
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
+   ldflags = [ "-X main.VERSION=${version}" ];
