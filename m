@@ -1,22 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
-Date: Sat, 16 Aug 2025 20:43:22 +0000
-Message-ID: <427876.rc2280591262@nixpkgs.nixlore.dev>
-In-Reply-To: <427876.rc2232791919@nixpkgs.nixlore.dev>
-References: <427876@nixpkgs.nixlore.dev> <427876.rc2232791919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
+Date: Sun, 17 Aug 2025 04:40:28 +0000
+Message-ID: <427944.r3126189910@nixpkgs.nixlore.dev>
+In-Reply-To: <427944@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#discussion_r2280591262
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#pullrequestreview-3126189910
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/lact.nix b/nixos/modules/services/hardware/lact.nix
-> @@ -7,6 +7,7 @@
->  
->  let
->    cfg = config.services.lact;
-> +  configFile = pkgs.writers.writeJSON "lact-config.json" cfg.settings;
+Approved.
 
-Should be done.
+Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
