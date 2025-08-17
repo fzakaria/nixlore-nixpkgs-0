@@ -1,89 +1,86 @@
 From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] python3Packages.retryhttp: init at 1.3.1
-Date: Sun, 17 Aug 2025 11:42:07 +0000
-Message-ID: <434461.patch.f96cdc8f978a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] python3Packages.greenback: init at 1.2.1
+Date: Sun, 17 Aug 2025 11:42:08 +0000
+Message-ID: <434461.patch.af47bd53b675@nixpkgs.nixlore.dev>
 In-Reply-To: <434461@nixpkgs.nixlore.dev>
 References: <434461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461/commits/f96cdc8f978adfe69819e295d2de7fab15747d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461/commits/af47bd53b67539a7dd51e9a5da4de5be003ae103
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/retryhttp/default.nix      | 50 +++++++++++++++++++
+ .../python-modules/greenback/default.nix      | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/retryhttp/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/greenback/default.nix
 
-diff --git a/pkgs/development/python-modules/retryhttp/default.nix b/pkgs/development/python-modules/retryhttp/default.nix
+diff --git a/pkgs/development/python-modules/greenback/default.nix b/pkgs/development/python-modules/greenback/default.nix
 new file mode 100644
-index 000000000000..8cc37882c709
+index 000000000000..fcf90d4ce115
 --- /dev/null
-+++ b/pkgs/development/python-modules/retryhttp/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/greenback/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  # build system
++
++  asgiref,
++  greenlet,
++  importlib-metadata,
++  outcome,
 +  setuptools,
-+  setuptools-scm,
-+  # runtime
-+  httpx,
-+  pydantic,
-+  requests,
-+  tenacity,
-+  types-requests,
++  sniffio,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "retryhttp";
-+  version = "1.3.1";
-+  format = "pyproject";
++  pname = "greenback";
++  version = "1.2.1";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "austind";
-+    repo = "retryhttp";
-+    tag = "release/v${version}";
-+    hash = "sha256-Jz073CTeIfPjcOQUGdb6/Q5OfEXZW5hTiEPKrfAK0Gg=";
++    owner = "oremanj";
++    repo = "greenback";
++    tag = "v${version}";
++    hash = "sha256-u7kihdE5EH3Xbq4dQGY4ojiootjw3muYnoI7d2MrMkE=";
 +  };
 +
 +  build-system = [
++    importlib-metadata
 +    setuptools
-+    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    httpx
-+    pydantic
-+    requests
-+    tenacity
-+    types-requests
++    asgiref
++    greenlet
++    outcome
++    sniffio
 +  ];
 +
-+  pythonImportsCheck = [ "retryhttp" ];
++  pythonImportsCheck = [ "greenback" ];
 +
 +  meta = {
-+    description = "Retry potentially transient HTTP errors in Python";
-+    homepage = "https://github.com/austind/retryhttp";
-+    changelog = "https://github.com/austind/retryhttp/releases/tag/release%2Fv${version}";
-+    license = lib.licenses.apsl20;
++    description = "Use anyio and asyncio from synchronous code";
++    homepage = "https://github.com/oremanj/greenback";
++    changelog = "https://github.com/oremanj/greenback/blob/${src.rev}/CHANGES.rst";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ taranarmo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5846bd415e0e..60009f33a1cf 100644
+index 60009f33a1cf..cd7ea6ef5339 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16482,6 +16482,8 @@ self: super: with self; {
+@@ -6578,6 +6578,8 @@ self: super: with self; {
  
-   retry2 = callPackage ../development/python-modules/retry2 { };
+   green = callPackage ../development/python-modules/green { };
  
-+  retryhttp = callPackage ../development/python-modules/retryhttp { };
++  greenback = callPackage ../development/python-modules/greenback { };
 +
-   retrying = callPackage ../development/python-modules/retrying { };
+   greeneye-monitor = callPackage ../development/python-modules/greeneye-monitor { };
  
-   returns = callPackage ../development/python-modules/returns { };
+   # built-in for pypi
