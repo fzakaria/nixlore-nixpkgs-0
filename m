@@ -1,36 +1,15 @@
-From: "iqubic" <avi.caspe@gmail.com>
+From: "wiwiwa" <wiwiwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] archipelago: 0.6.2 -> 0.6.3
-Date: Sun, 17 Aug 2025 17:03:55 +0000
-Message-ID: <434509.patch.cf95e395ecb4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_058/100]_[Backport_release-25.05]_workflows/pr:_fix_cond?= =?utf-8?q?ition_for_no-pr-failur=E2=80=A6?=
+Date: Sun, 17 Aug 2025 17:03:56 +0000
+Message-ID: <434509.patch.0d01183e4645@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/cf95e395ecb4e7ba38ae92631e357c4e703a2a7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/0d01183e46454fd2f75c939aeadd666d473a081f
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd964e5cee0b0ca8acab7bb79d77a97a3bbb0ac5)
----
- pkgs/by-name/ar/archipelago/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ar/archipelago/package.nix b/pkgs/by-name/ar/archipelago/package.nix
-index e0cd0fcaac95..995cc280bb6d 100644
---- a/pkgs/by-name/ar/archipelago/package.nix
-+++ b/pkgs/by-name/ar/archipelago/package.nix
-@@ -7,10 +7,10 @@
- }:
- let
-   pname = "archipelago";
--  version = "0.6.2";
-+  version = "0.6.3";
-   src = fetchurl {
-     url = "https://github.com/ArchipelagoMW/Archipelago/releases/download/${version}/Archipelago_${version}_linux-x86_64.AppImage";
--    hash = "sha256-DdlfHb8iTCfTGGBUYQeELYh2NF/2GcamtuJzeYb2A5M=";
-+    hash = "sha256-PetlGYsdhyvThIFqy+7wbPLAXDcgN2Kcl2WF3rta8PA=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+[nixlore: commit 0d01183e46454fd2f75c939aeadd666d473a081f is a merge and has no patch of its own.]
