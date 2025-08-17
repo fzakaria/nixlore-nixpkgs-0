@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyngrok: 7.2.12 -> 7.3.0
-Date: Sun, 17 Aug 2025 18:10:46 +0000
-Message-ID: <433919.merged.1755454246@nixpkgs.nixlore.dev>
-In-Reply-To: <433919@nixpkgs.nixlore.dev>
-References: <433919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
+Date: Sun, 17 Aug 2025 18:32:22 +0000
+Message-ID: <433722.rc2280977656@nixpkgs.nixlore.dev>
+In-Reply-To: <433722.rc2280901647@nixpkgs.nixlore.dev>
+References: <433722@nixpkgs.nixlore.dev> <433722.rc2280901647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2280977656
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28e8935921a176d80c8e03ed6a9b0126386af862.
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -31,6 +31,7 @@ default-package-overrides:
+>    - hiedb < 0.7
+>    # 2025-08-03: need to match stackage version of hosc
+>    - hsc3 >= 0.21 && < 0.22
+> +  - liquid-fixpoint
+
+Oh, I got you, thanks.
