@@ -1,112 +1,69 @@
 From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] python3Packages.svcs: init at 25.1.0
-Date: Sun, 17 Aug 2025 11:42:03 +0000
-Message-ID: <434461.patch.6efd19704d83@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] python3Packages.issubclass: init at 0.1.2
+Date: Sun, 17 Aug 2025 11:42:04 +0000
+Message-ID: <434461.patch.5d883c1ecff2@nixpkgs.nixlore.dev>
 In-Reply-To: <434461@nixpkgs.nixlore.dev>
 References: <434461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461/commits/6efd19704d833400212300191ba70b9f205ce01b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461/commits/5d883c1ecff2a55a74f3bc939c0ba4e51fa18bc6
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/svcs/default.nix           | 73 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/svcs/default.nix
+ .../python-modules/issubclass/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/issubclass/default.nix
 
-diff --git a/pkgs/development/python-modules/svcs/default.nix b/pkgs/development/python-modules/svcs/default.nix
+diff --git a/pkgs/development/python-modules/issubclass/default.nix b/pkgs/development/python-modules/issubclass/default.nix
 new file mode 100644
-index 000000000000..08a1452b9bfb
+index 000000000000..041ec408e62e
 --- /dev/null
-+++ b/pkgs/development/python-modules/svcs/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/issubclass/default.nix
+@@ -0,0 +1,30 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  attrs,
-+  hatch-fancy-pypi-readme,
-+  hatch-vcs,
-+  hatchling,
-+  # test dependencies
-+  aiohttp,
-+  fastapi,
-+  flask,
-+  httpx,
-+  pyramid,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  starlette,
-+  sybil,
++  poetry-core,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "svcs";
-+  version = "25.1.0";
++  pname = "issubclass";
++  version = "0.1.2";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "hynek";
-+    repo = "svcs";
++    owner = "zmievsa";
++    repo = "issubclass";
 +    tag = version;
-+    hash = "sha256-dDPmOKGifAGmAH3TD0NzJvR8lUB5qDWbxIwzHtNeF+4=";
++    hash = "sha256-a4EUbQY5duicnxuwtpBQ/7UBmtmeU+ZaySEnT4lmgLs=";
 +  };
 +
-+  build-system = [
-+    hatch-fancy-pypi-readme
-+    hatch-vcs
-+    hatchling
-+  ];
++  build-system = [ poetry-core ];
 +
-+  dependencies = [
-+    attrs
-+  ];
-+
-+  nativeCheckInputs = [
-+    aiohttp
-+    fastapi
-+    flask
-+    httpx
-+    pyramid
-+    pytest-asyncio
-+    pytestCheckHook
-+    starlette
-+    sybil
-+  ];
-+
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "test_aclose_registry_ok"
-+    "test_registrations"
-+    "test_get_pings"
-+    "test_client_pool_register_value"
-+  ];
-+
-+  pythonImportsCheck = [ "svcs" ];
++  pythonImportsCheck = [ "issubclass" ];
 +
 +  meta = {
-+    description = "Flexible Service Locator for Python";
-+    homepage = "https://github.com/hynek/svcs";
-+    changelog = "https://github.com/hynek/svcs/releases/tag/${version}";
++    description = "issubclass() builtin that doesn't raise TypeError when arguments are not classes";
++    homepage = "https://pypi.org/project/issubclass";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ taranarmo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3240f13cb592..68bfaf6ca7af 100644
+index 68bfaf6ca7af..da4f85fe560a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18406,6 +18406,8 @@ self: super: with self; {
+@@ -7578,6 +7578,8 @@ self: super: with self; {
  
-   sv-ttk = callPackage ../development/python-modules/sv-ttk { };
+   israel-rail-api = callPackage ../development/python-modules/israel-rail-api { };
  
-+  svcs = callPackage ../development/python-modules/svcs { };
++  issubclass = callPackage ../development/python-modules/issubclass { };
 +
-   svg-path = callPackage ../development/python-modules/svg-path { };
+   itables = callPackage ../development/python-modules/itables { };
  
-   svg-py = callPackage ../development/python-modules/svg-py { };
+   itanium-demangler = callPackage ../development/python-modules/itanium-demangler { };
