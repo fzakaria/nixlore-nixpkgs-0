@@ -1,27 +1,31 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holo-cli: 0.5.0-unstable-2025-08-07 -> 0.5.0-unstable-2025-08-09
-Date: Sun, 17 Aug 2025 09:17:40 +0000
-Message-ID: <434409.c3194252490@nixpkgs.nixlore.dev>
-In-Reply-To: <434409@nixpkgs.nixlore.dev>
-References: <434409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Sun, 17 Aug 2025 09:18:57 +0000
+Message-ID: <434081.rc2280798287@nixpkgs.nixlore.dev>
+In-Reply-To: <434081.rc2280618628@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev> <434081.rc2280618628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434409#issuecomment-3194252490
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#discussion_r2280798287
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +
+> +  propagatedUserEnvPkgs = [ radicle-node ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/rad-tui \
+> +      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
+> +  '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> > @Defelo Do you have any idea of why `versionCheckProgramArg = "--no-forward --version";` isn't working?
+> 
+> Yeah, forgot about that, I think you can only pass one argument using `versionCheckProgramArg`. You could write a custom `installCheckPhase` though, or you could use `testers.testVersion` in `passthru.tests`.
 
-Command: `nixpkgs-review pr 434409`
-Commit: `6f67da3beaa7b8ae851f7c58fda0397bfca4cc26`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- holo-cli
+@yzhou216 see #434354 for a potential solution
