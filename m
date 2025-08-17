@@ -1,111 +1,53 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pihole-ftl: fix `useDnsmasqConfig = true` and add test
-Date: Sun, 17 Aug 2025 00:54:44 +0000
-Message-ID: <434351.patch.42097fb38973@nixpkgs.nixlore.dev>
-In-Reply-To: <434351@nixpkgs.nixlore.dev>
-References: <434351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] matrix-synapse-unwrapped: clean up
+Date: Sun, 17 Aug 2025 01:00:39 +0000
+Message-ID: <434352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434351/commits/42097fb38973cc309105f9854f5942a801ad7c87
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434352
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/dnsmasq.nix |  4 ++--
- nixos/tests/pihole-ftl/default.nix            |  1 +
- nixos/tests/pihole-ftl/dnsmasq.nix            | 20 +++++++++++++++++++
- pkgs/by-name/dn/dnsmasq/package.nix           |  1 +
- pkgs/by-name/pi/pihole-ftl/package.nix        |  7 +++++--
- 5 files changed, 29 insertions(+), 4 deletions(-)
- create mode 100644 nixos/tests/pihole-ftl/dnsmasq.nix
+## Things done
 
-diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-index 877705641cf1..644e573f3bb9 100644
---- a/nixos/modules/services/networking/dnsmasq.nix
-+++ b/nixos/modules/services/networking/dnsmasq.nix
-@@ -118,6 +118,8 @@ in
-       configFile = lib.mkOption {
-         type = lib.types.package;
-         readOnly = true;
-+        default = dnsmasqConf;
-+        defaultText = lib.literalExpression "Path of dnsmasq config file";
-         description = ''
-           Path to the configuration file of dnsmasq.
-         '';
-@@ -137,8 +139,6 @@ in
-         conf-file = lib.mkDefault (lib.optional cfg.resolveLocalQueries "/etc/dnsmasq-conf.conf");
-         resolv-file = lib.mkDefault (lib.optional cfg.resolveLocalQueries "/etc/dnsmasq-resolv.conf");
-       };
--
--      configFile = dnsmasqConf;
-     };
- 
-     networking.nameservers = lib.optional cfg.resolveLocalQueries "127.0.0.1";
-diff --git a/nixos/tests/pihole-ftl/default.nix b/nixos/tests/pihole-ftl/default.nix
-index 71c971174dca..6277037013a3 100644
---- a/nixos/tests/pihole-ftl/default.nix
-+++ b/nixos/tests/pihole-ftl/default.nix
-@@ -2,4 +2,5 @@
- 
- {
-   basic = runTest ./basic.nix;
-+  dnsmasq = runTest ./dnsmasq.nix;
- }
-diff --git a/nixos/tests/pihole-ftl/dnsmasq.nix b/nixos/tests/pihole-ftl/dnsmasq.nix
-new file mode 100644
-index 000000000000..66bd9bebb665
---- /dev/null
-+++ b/nixos/tests/pihole-ftl/dnsmasq.nix
-@@ -0,0 +1,20 @@
-+let
-+  port = "9077";
-+in
-+{
-+  name = "pihole-ftl-dnsmasq";
-+
-+  nodes.machine = {
-+    services.pihole-ftl = {
-+      enable = true;
-+      useDnsmasqConfig = true;
-+      settings.webserver.port = port;
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("pihole-ftl.service")
-+    machine.wait_for_open_port(${port})
-+  '';
-+}
-diff --git a/pkgs/by-name/dn/dnsmasq/package.nix b/pkgs/by-name/dn/dnsmasq/package.nix
-index 90dca5e23caf..beb7d76e064c 100644
---- a/pkgs/by-name/dn/dnsmasq/package.nix
-+++ b/pkgs/by-name/dn/dnsmasq/package.nix
-@@ -106,6 +106,7 @@ stdenv.mkDerivation rec {
-     inherit (nixosTests) dnscrypt-proxy;
-     kubernetes-dns-single = nixosTests.kubernetes.dns-single-node;
-     kubernetes-dns-multi = nixosTests.kubernetes.dns-multi-node;
-+    pihole-ftl-dnsmasq = nixosTests.pihole-ftl.dnsmasq;
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
-index 3e7d48e7393b..c6838e9ea700 100644
---- a/pkgs/by-name/pi/pihole-ftl/package.nix
-+++ b/pkgs/by-name/pi/pihole-ftl/package.nix
-@@ -77,8 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.settingsTemplate = ./pihole.toml;
--  passthru.tests = nixosTests.pihole-ftl;
-+  passthru = {
-+    settingsTemplate = ./pihole.toml;
-+
-+    tests = nixosTests.pihole-ftl;
-+  };
- 
-   meta = {
-     description = "Pi-hole FTL engine";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434352
+base-commit: cfe341458b83ee0680b9e9de4afc235f1b7da985
