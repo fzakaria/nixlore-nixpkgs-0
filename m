@@ -1,57 +1,34 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.hypergeo2: fixed build
-Date: Sun, 17 Aug 2025 10:50:52 +0000
-Message-ID: <434450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.hypergeo2: fixed build
+Date: Sun, 17 Aug 2025 10:50:53 +0000
+Message-ID: <434450.patch.a33b503b18c1@nixpkgs.nixlore.dev>
+In-Reply-To: <434450@nixpkgs.nixlore.dev>
+References: <434450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434450/commits/a33b503b18c14ea348262f29542197188327b90c
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed build
-
-context: https://github.com/NixOS/nixpkgs/pull/434138
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/r-modules/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434450
-base-commit: 7981a05de0a42bb5d021181aba539db769d17bb9
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 724a44285919..65c1c26117fe 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -569,6 +569,11 @@ let
+     ];
+     Rigraphlib = [ pkgs.cmake ];
+     HiCseg = [ pkgs.gsl ];
++    hypergeo2 = with pkgs; [
++      gmp.dev
++      mpfr.dev
++      pkg-config
++    ];
+     imager = [ pkgs.xorg.libX11.dev ];
+     imbibe = [ pkgs.zlib.dev ];
+     image_CannyEdges = with pkgs; [
