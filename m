@@ -1,55 +1,58 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.103.05312 -> 1.103.15418
-Date: Sun, 17 Aug 2025 23:06:46 +0000
-Message-ID: <434572.c3194711937@nixpkgs.nixlore.dev>
-In-Reply-To: <434572@nixpkgs.nixlore.dev>
-References: <434572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.google-cloud-datacatalog: use gitUpdater due to monorepo
+Date: Sun, 17 Aug 2025 23:11:15 +0000
+Message-ID: <434581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434572#issuecomment-3194711937
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434581
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`python3Packages.google-cloud-datacatalog` is in the `google-cloud-python` monorepo. Since that repo releases packages at high frequency, any one of them can go unrecognized by `nix-update-script` (which uses a fairly small window when looking at releases). Using `gitUpdater` is more robust in these cases.
 
-## `nixpkgs-review` result
+1. `nix-update-script` -> `gitUpdater`
+2. `skipBulkUpdates = true` to sidestep a problem with `python-library-updater`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 434572`
-Commit: `be25c7e50caf0d52b3a28361ce96ad83a16bca44`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- vscode-langservers-extracted
-- vscodium
-- vscodium-fhs
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-langservers-extracted
-- vscodium
-- vscodium-fhs
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vscode-langservers-extracted
-- vscodium
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vscode-langservers-extracted
-- vscodium
+GitHub: https://github.com/NixOS/nixpkgs/pull/434581
+base-commit: 5acdd7e27ae15ba3757ce2948bcc6c178693ca3c
