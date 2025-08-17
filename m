@@ -1,68 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] radicle-tui: use fetchFromRadicle
-Date: Sun, 17 Aug 2025 02:04:54 +0000
-Message-ID: <434360.patch.914c4f23461c@nixpkgs.nixlore.dev>
-In-Reply-To: <434360@nixpkgs.nixlore.dev>
-References: <434360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projclean: init at 0.8.0
+Date: Sun, 17 Aug 2025 02:08:48 +0000
+Message-ID: <434163.merged.1755396528@nixpkgs.nixlore.dev>
+In-Reply-To: <434163@nixpkgs.nixlore.dev>
+References: <434163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360/commits/914c4f23461c546d580675742b0c5bd4f04b4796
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434163
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-tui/package.nix | 10 ++++++----
- pkgs/by-name/ra/radicle-tui/update.sh   |  9 +++------
- 2 files changed, 9 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
-index 46f954274414..0135691e39dd 100644
---- a/pkgs/by-name/ra/radicle-tui/package.nix
-+++ b/pkgs/by-name/ra/radicle-tui/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   rustPlatform,
--  fetchgit,
-+  fetchFromRadicle,
-   stdenv,
-   libiconv,
-   zlib,
-@@ -13,9 +13,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-tui";
-   version = "0.6.0";
- 
--  src = fetchgit {
--    url = "https://seed.radicle.xyz/z39mP9rQAaGmERfUMPULfPUi473tY.git";
--    rev = "refs/namespaces/z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V/refs/tags/${finalAttrs.version}";
-+  src = fetchFromRadicle {
-+    seed = "seed.radicle.xyz";
-+    repo = "z39mP9rQAaGmERfUMPULfPUi473tY";
-+    node = "z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V";
-+    tag = finalAttrs.version;
-     hash = "sha256-rz9l9GtycqZoROUI6Hn0Fv5Br0YCIrcHlEWLMP4hasQ=";
-     leaveDotGit = true;
-     postFetch = ''
-diff --git a/pkgs/by-name/ra/radicle-tui/update.sh b/pkgs/by-name/ra/radicle-tui/update.sh
-index 2f423909a9de..36a50daf217f 100755
---- a/pkgs/by-name/ra/radicle-tui/update.sh
-+++ b/pkgs/by-name/ra/radicle-tui/update.sh
-@@ -6,13 +6,10 @@ set -euo pipefail
- dirname="$(dirname "${BASH_SOURCE[0]}")"
- 
- url=$(nix-instantiate --eval --raw -A radicle-tui.src.url)
--old_ref=$(nix-instantiate --eval --raw -A radicle-tui.src.rev)
--new_ref=$(git ls-remote "$url" 'refs/namespaces/*/refs/tags/*' | cut -f2 | tail -1)
-+old_node=$(nix-instantiate --eval --raw -A radicle-tui.src.node)
- 
--[[ "$old_ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
--old_node="${BASH_REMATCH[1]}"
--
--[[ "$new_ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
-+ref=$(git ls-remote "$url" 'refs/namespaces/*/refs/tags/*' | cut -f2 | tail -1)
-+[[ "$ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
- new_node="${BASH_REMATCH[1]}"
- version="${BASH_REMATCH[2]}"
- 
+Merged into master as d0d818a8850382385076162f40d8b9977317990a.
