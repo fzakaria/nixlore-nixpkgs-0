@@ -1,15 +1,19 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postman
-Date: Sun, 17 Aug 2025 20:08:22 +0000
-Message-ID: <434364.c3194622731@nixpkgs.nixlore.dev>
-In-Reply-To: <434364@nixpkgs.nixlore.dev>
-References: <434364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.getjump: 2.7.3 -> 2.8.0
+Date: Sun, 17 Aug 2025 20:08:36 +0000
+Message-ID: <434512.r3126449374@nixpkgs.nixlore.dev>
+In-Reply-To: <434512@nixpkgs.nixlore.dev>
+References: <434512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434364#issuecomment-3194622731
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434512#pullrequestreview-3126449374
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s my bad for merging without throughly checking the diff… odd it didn’t update though.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
