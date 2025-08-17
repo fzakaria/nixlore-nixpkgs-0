@@ -1,40 +1,38 @@
-From: "Dominic" <email@dwrege.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] librewolf-unwrapped: 141.0.2-1 -> 141.0.3-1
+Subject: [PATCH 1/1] ansible-lint: 25.7.0 -> 25.8.1
 Date: Sun, 17 Aug 2025 17:03:10 +0000
-Message-ID: <434509.patch.0c86fe274912@nixpkgs.nixlore.dev>
-In-Reply-To: <434509@nixpkgs.nixlore.dev>
-References: <434509@nixpkgs.nixlore.dev>
+Message-ID: <434510.patch.5e95a7fdb4f7@nixpkgs.nixlore.dev>
+In-Reply-To: <434510@nixpkgs.nixlore.dev>
+References: <434510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/0c86fe2749120251f5f20d8bcd9bacbcc8d402d4
-X-GitHub-Login: wiwiwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434510/commits/5e95a7fdb4f74603b93fcea63316531dd511fbbe
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a338b9aa17d9d10b5edf57fed08317543fc5f11)
 ---
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/an/ansible-lint/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 97ba907c5420..a9de719fdb7a 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "141.0.2-1",
-+  "packageVersion": "141.0.3-1",
-   "source": {
--    "rev": "141.0.2-1",
--    "hash": "sha256-M4RQcpIk4jjcSUFwMI5fPi7frMOEM4+FSpbqNiXxOVc="
-+    "rev": "141.0.3-1",
-+    "hash": "sha256-0SosHE51IkDyg37fHnlJKn7IbMwr1iSXHr5Wuv2WkPg="
-   },
-   "firefox": {
--    "version": "141.0.2",
--    "hash": "sha512-bRVSvGTZFeeEpdVgyLs1pTCPNevNJVKwJ/gPlQx/DGJ8ykaweWz24X2PUMgub3Cj7BFHHODgWHlPUAt7FeF7Qw=="
-+    "version": "141.0.3",
-+    "hash": "sha512-tmCwGIQMQaJUc0tIR6eR8an9L3Lb6oJepZcf0LMmmkPx9L4cz0pT94Cba5g5j04EoULlf4iC1lkLq2Nu91AC9g=="
-   }
- }
+diff --git a/pkgs/by-name/an/ansible-lint/package.nix b/pkgs/by-name/an/ansible-lint/package.nix
+index e0c8bedd0de3..2512ae5bb914 100644
+--- a/pkgs/by-name/an/ansible-lint/package.nix
++++ b/pkgs/by-name/an/ansible-lint/package.nix
+@@ -8,13 +8,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ansible-lint";
+-  version = "25.7.0";
++  version = "25.8.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "ansible_lint";
+-    hash = "sha256-mvz0GZl84f/FesqjpW83e86M7rnbEOarhP1WXQm+QIs=";
++    hash = "sha256-BAWePPW2ROeW4h1EUARiHR4kVOOuto0e6gpJ9lDvMhk=";
+   };
+ 
+   postPatch = ''
