@@ -1,28 +1,25 @@
-From: "yueneiqi" <yueneiqi@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectl: init at 4.3.20.1
-Date: Sun, 17 Aug 2025 03:59:43 +0000
-Message-ID: <433364.c3194108527@nixpkgs.nixlore.dev>
-In-Reply-To: <433364@nixpkgs.nixlore.dev>
-References: <433364@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0.20250717_=E2=86=92_2.3.0-untagged-20?= =?utf-8?q?25-08-14?=
+Date: Sun, 17 Aug 2025 04:00:15 +0000
+Message-ID: <433400.rc2280711636@nixpkgs.nixlore.dev>
+In-Reply-To: <433400.rc2279533529@nixpkgs.nixlore.dev>
+References: <433400@nixpkgs.nixlore.dev> <433400.rc2279533529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433364#issuecomment-3194108527
-X-GitHub-Login: yueneiqi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433400#discussion_r2280711636
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
+> @@ -23,13 +23,13 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "h2o";
+> -  version = "2.3.0.20250717";
+> +  version = "2.3.0.20250814";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> It seems that you're not happy with the term "unstable"
 
-Command: `nixpkgs-review pr 433364 --package collectl --package collectl.tests.run`
-Commit: `3f4a4648bd10e3b64fb00563637489e85dff89a5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- collectl
-- collectl.tests.run
+For this yes, since I would like to see more users try it. I use `0-unstable` for a _lot_ of the packages I am maintaining in Nixpkgs.
