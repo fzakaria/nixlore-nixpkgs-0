@@ -1,34 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
-Date: Sun, 17 Aug 2025 09:25:21 +0000
-Message-ID: <434081.rc2280800887@nixpkgs.nixlore.dev>
-In-Reply-To: <434081.rc2280618628@nixpkgs.nixlore.dev>
-References: <434081@nixpkgs.nixlore.dev> <434081.rc2280618628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools: use modules output from kernel
+Date: Sun, 17 Aug 2025 09:26:57 +0000
+Message-ID: <434414.merged.1755422817@nixpkgs.nixlore.dev>
+In-Reply-To: <434414@nixpkgs.nixlore.dev>
+References: <434414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#discussion_r2280800887
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434414
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +  propagatedUserEnvPkgs = [ radicle-node ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/rad-tui \
-> +      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
-> +  '';
-> +
-
-> > > @Defelo Do you have any idea of why `versionCheckProgramArg = "--no-forward --version";` isn't working?
-> > 
-> > 
-> > Yeah, forgot about that, I think you can only pass one argument using `versionCheckProgramArg`. You could write a custom `installCheckPhase` though, or you could use `testers.testVersion` in `passthru.tests`.
-> 
-> @yzhou216 see #434354 for a potential solution
-
-Is `passthru.tests.version` preferred over `versionCheckHook`?  I always wonder why we have two of the samething.
+Merged into master as 1e886f17d8c789f03cf6adbb7a576e94cd85b0d2.
