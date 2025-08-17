@@ -1,58 +1,68 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-cloud-datacatalog: use gitUpdater due to monorepo
-Date: Sun, 17 Aug 2025 23:11:15 +0000
-Message-ID: <434581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-cloud-datacatalog: use gitUpdater due to monorepo
+Date: Sun, 17 Aug 2025 23:11:16 +0000
+Message-ID: <434581.patch.69e1c781d931@nixpkgs.nixlore.dev>
+In-Reply-To: <434581@nixpkgs.nixlore.dev>
+References: <434581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434581/commits/69e1c781d9312c432eb58a817e714b163722a230
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.google-cloud-datacatalog` is in the `google-cloud-python` monorepo. Since that repo releases packages at high frequency, any one of them can go unrecognized by `nix-update-script` (which uses a fairly small window when looking at releases). Using `gitUpdater` is more robust in these cases.
-
-1. `nix-update-script` -> `gitUpdater`
-2. `skipBulkUpdates = true` to sidestep a problem with `python-library-updater`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../google-cloud-datacatalog/default.nix            | 13 +++++++------
+ quash                                               |  7 +++++++
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+ create mode 100644 quash
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434581
-base-commit: 5acdd7e27ae15ba3757ce2948bcc6c178693ca3c
+diff --git a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
+index de60cd24d2a3..6f23073e7ab6 100644
+--- a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
++++ b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
+@@ -2,11 +2,11 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  gitUpdater,
+   google-api-core,
+   grpc-google-iam-v1,
+   libcst,
+   mock,
+-  nix-update-script,
+   proto-plus,
+   protobuf,
+   pytest-asyncio,
+@@ -47,11 +47,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "google.cloud.datacatalog" ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "google-cloud-datacatalog-v([0-9.]+)"
+-    ];
++  passthru = {
++    # python update script sets the wrong tag
++    skipBulkUpdate = true;
++    updateScript = gitUpdater {
++      rev-prefix = "google-cloud-datacatalog-v";
++    };
+   };
+ 
+   meta = {
+diff --git a/quash b/quash
+new file mode 100644
+index 000000000000..14220da09685
+--- /dev/null
++++ b/quash
+@@ -0,0 +1,7 @@
++[1m[38;5;2m@[0m  [1m[38;5;13mr[38;5;8mstluyuq[39m [38;5;3mseclark@nextquestion.net[39m [38;5;14m2025-08-21 16:50:29[39m [38;5;12m37[38;5;8m337e31[39m[0m
++│  [1m[38;5;3m(no description set)[39m[0m
++○  [1m[38;5;5mp[0m[38;5;8mowlmqll[39m [38;5;3mseclark@nextquestion.net[39m [38;5;6m2025-08-17 16:07:21[39m [38;5;5mdatacatalog-updater[39m [38;5;2mgit_head()[39m [1m[38;5;4m3a[0m[38;5;8m5998af[39m
++│  python3Packages.google-cloud-datacatalog: use gitUpdater due to monorepo
++[1m[38;5;14m◆[0m  [1m[38;5;5mv[0m[38;5;8mrkxnlny[39m [38;5;3mpyrox@pyrox.dev[39m [38;5;6m2025-08-17 07:58:20[39m [1m[38;5;4m32[0m[38;5;8me53310[39m
++│  [38;5;2m(empty)[39m dendrite: 0.14.1 -> 0.15.2 (#433879)
++~
