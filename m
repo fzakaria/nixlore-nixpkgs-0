@@ -1,17 +1,26 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: 6.0.3 -> 6.0.4
-Date: Sun, 17 Aug 2025 15:40:19 +0000
-Message-ID: <434482.r3126385798@nixpkgs.nixlore.dev>
-In-Reply-To: <434482@nixpkgs.nixlore.dev>
-References: <434482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: disable broken component tests
+Date: Sun, 17 Aug 2025 15:41:05 +0000
+Message-ID: <434365.c3194464266@nixpkgs.nixlore.dev>
+In-Reply-To: <434365@nixpkgs.nixlore.dev>
+References: <434365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434482#pullrequestreview-3126385798
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434365#issuecomment-3194464266
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The remaining broken component tests after this are
+> 
+> ```
+> home-assistant-component-tests.bosch_alarm
+> home-assistant-component-tests.minecraft_server
+> home-assistant-component-tests.nzbget
+> home-assistant-component-tests.openai_conversation
+> ```
+> 
+> Can you drop the other commits and rebase?
 
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+Done
