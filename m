@@ -1,21 +1,15 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inkscape: SIGTRAP crash upon opening files (including 'new document')
-Date: Sun, 17 Aug 2025 16:47:06 +0000
-Message-ID: <429486.c3194501563@nixpkgs.nixlore.dev>
-In-Reply-To: <429486@nixpkgs.nixlore.dev>
-References: <429486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql: 0.275.5 -> 0.278.0
+Date: Sun, 17 Aug 2025 19:53:21 +0000
+Message-ID: <429315.c3194615201@nixpkgs.nixlore.dev>
+In-Reply-To: <429315@nixpkgs.nixlore.dev>
+References: <429315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429486#issuecomment-3194501563
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429315#issuecomment-3194615201
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, seems to be related. I just noticed that if I move the file somewhere else and open it with inkscape, everything works fine (after fixing recently-used.xbel).
-
-Yes, this happens also with v1.4.2
-
-> could you open an an issue upstream?
-
-Isn't this what https://gitlab.com/inkscape/inbox/-/issues/12173 is?
+Required update `python3Packages.strawberry-django` package.
