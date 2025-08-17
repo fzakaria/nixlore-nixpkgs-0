@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-runtime-inmem: 0.6.10 -> 0.6.13
-Date: Sun, 17 Aug 2025 01:11:40 +0000
-Message-ID: <434355.patch.c494e2f19128@nixpkgs.nixlore.dev>
-In-Reply-To: <434355@nixpkgs.nixlore.dev>
-References: <434355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-btrfs-fs: replace fakeroot with unshare
+Date: Sun, 17 Aug 2025 01:22:31 +0000
+Message-ID: <434122.c3194029057@nixpkgs.nixlore.dev>
+In-Reply-To: <434122@nixpkgs.nixlore.dev>
+References: <434122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434355/commits/c494e2f191287555edf401d5c29520e14aa21de8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434122#issuecomment-3194029057
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-runtime-inmem/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It would be nice to know why the repart image builder doesn't seem to have this problem. Presumably it's somehow due to its combined use of `unshare --map-root-user` and `fakeroot`, but how does that work?
 
-diff --git a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-index bef0dd77c95b..db68c4a29b23 100644
---- a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-+++ b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "langgraph-runtime-inmem";
--  version = "0.6.10";
-+  version = "0.6.13";
-   pyproject = true;
- 
-   # Not available in any repository
-   src = fetchPypi {
-     pname = "langgraph_runtime_inmem";
-     inherit version;
--    hash = "sha256-wwd6Ru1xMMO95cOyzB7qjMvSWWIjH2mjSQlt92JHyLk=";
-+    hash = "sha256-F1bFV/g6jNl575fT0KNvqZBmbmMFkhLG4RrylXuZNQs=";
-   };
- 
-   build-system = [
+I do not think that it is due to the combined use of `unshare` and `fakeroot`, `unshare` alone is sufficient for the files in the resulting image to be owned by root.
+
+When I run the following commands and inspect the resulting images, only the one created with `unshare` shows files in `$ROOT_DIR` owned by root. The image created with `fakeroot` shows files owned by UID 1000.
+
+``` bash
+fakeroot mkfs.btrfs --rootdir "$ROOT_DIR" "$FAKE_ROOT_IMG"
+unshare --map-root-user mkfs.btrfs --rootdir "$ROOT_DIR" "$UNSHARE_IMG"
+```
+
+The behaviour appears to have changed with `btrfs-progs` version 6.10.1. Prior to that version, `fakeroot` did result in root-owned files in the image.
+
+It seems that `fakeroot`'s method of faking UID 0 is no longer picked up by btrfs-progs, whereas `unshare`'s method is.
