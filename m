@@ -1,28 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-sdk: unpin GCC
-Date: Sun, 17 Aug 2025 20:50:17 +0000
-Message-ID: <434553.rc2281016690@nixpkgs.nixlore.dev>
-In-Reply-To: <434553.patch.0ef1fe5c042f@nixpkgs.nixlore.dev>
-References: <434553@nixpkgs.nixlore.dev> <434553.patch.0ef1fe5c042f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] packages-config.nix: don't index stuff thats not getting evaled
+Date: Sun, 17 Aug 2025 20:51:14 +0000
+Message-ID: <434501.rc2281016970@nixpkgs.nixlore.dev>
+In-Reply-To: <434501.rc2280939742@nixpkgs.nixlore.dev>
+References: <434501@nixpkgs.nixlore.dev> <434501.rc2280939742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434553#discussion_r2281016690
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#discussion_r2281016970
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix b/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix
-> @@ -25,6 +25,12 @@ gcc11Stdenv.mkDerivation rec {
->    ]
->    ++ extraCmakeFlags;
->  
-> +  # Yes, it seems bad for a cryptography library to trigger this
-> +  # warning. We previously pinned an EOL GCC which avoided it, but this
-> +  # issue is present regardless of whether we use a compiler that flags
-> +  # it up or not; upstream just doesn’t test with modern compilers.
-> +  env.NIX_CFLAGS_COMPILE = "-Wno-error=stringop-overflow";
+> diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+> @@ -3,13 +3,9 @@
+> [...]
+> -  # Enable recursion into attribute sets that nix-env normally doesn't look into
+> -  # so that we can get a more complete picture of the available packages for the
+> -  # purposes of the index.
+> +  # Remove Packages sets that we don't want to have appear on search.nixos.org and the index.
+>    packageOverrides =
+> -    super:
+> -    with super;
+> -    lib.mapAttrs (_: set: recurseIntoAttrs set) {
 
-Potentially mention this issue, which seems related?
-
-https://github.com/intel/cryptography-primitives/issues/73
+Funny thing, I just found out while debugging this, lix does not dedupe drv where nix does it. :)
