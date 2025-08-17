@@ -1,27 +1,31 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] packages-config.nix: don't index stuff thats not getting evaled
-Date: Sun, 17 Aug 2025 20:51:14 +0000
-Message-ID: <434501.rc2281016970@nixpkgs.nixlore.dev>
-In-Reply-To: <434501.rc2280939742@nixpkgs.nixlore.dev>
-References: <434501@nixpkgs.nixlore.dev> <434501.rc2280939742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-sdk: unpin GCC
+Date: Sun, 17 Aug 2025 20:52:38 +0000
+Message-ID: <434553.rc2281017369@nixpkgs.nixlore.dev>
+In-Reply-To: <434553.patch.0ef1fe5c042f@nixpkgs.nixlore.dev>
+References: <434553@nixpkgs.nixlore.dev> <434553.patch.0ef1fe5c042f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#discussion_r2281016970
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434553#discussion_r2281017369
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
-> @@ -3,13 +3,9 @@
+> diff --git a/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix b/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix
+> @@ -1,13 +1,13 @@
 > [...]
-> -  # Enable recursion into attribute sets that nix-env normally doesn't look into
-> -  # so that we can get a more complete picture of the available packages for the
-> -  # purposes of the index.
-> +  # Remove Packages sets that we don't want to have appear on search.nixos.org and the index.
->    packageOverrides =
-> -    super:
-> -    with super;
-> -    lib.mapAttrs (_: set: recurseIntoAttrs set) {
+>    openssl,
+>    python3,
+>    extraCmakeFlags ? [ ],
+>  }:
+> -gcc11Stdenv.mkDerivation rec {
+> +stdenv.mkDerivation rec {
+>    pname = "ipp-crypto";
+>    version = "2021.11.1";
 
-Funny thing, I just found out while debugging this, lix does not dedupe drv where nix does it. :)
+This seems to be outdated, upstream seems to have changed its tags:
+
+https://github.com/intel/cryptography-primitives/tags
+
+Maybe a newer version builds differently?
