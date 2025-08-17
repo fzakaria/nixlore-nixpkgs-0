@@ -1,57 +1,39 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] odin2: 2.3.4 -> 2.4.1
-Date: Sun, 17 Aug 2025 09:05:18 +0000
-Message-ID: <434419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] odin2: add updateScript
+Date: Sun, 17 Aug 2025 09:05:19 +0000
+Message-ID: <434419.patch.7714c4b411ee@nixpkgs.nixlore.dev>
+In-Reply-To: <434419@nixpkgs.nixlore.dev>
+References: <434419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434419/commits/7714c4b411ee524992e08826ece8ab9a3428145e
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There’s been a new release, though I can’t seem to find any release notes anywhere.
-
-Added a desktop file, since there’s a standalone executable in addition to the plugins.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/od/odin2/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434419
-base-commit: a111590ebdb2527f2b74ce7df0019cf7ef9792ec
+diff --git a/pkgs/by-name/od/odin2/package.nix b/pkgs/by-name/od/odin2/package.nix
+index 272dddea2f06..b43d899d8b77 100644
+--- a/pkgs/by-name/od/odin2/package.nix
++++ b/pkgs/by-name/od/odin2/package.nix
+@@ -15,6 +15,7 @@
+   libXrandr,
+   libGL,
+   gcc-unwrapped,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -78,6 +79,8 @@ stdenv.mkDerivation rec {
+     cp -r CLAP/Odin2.clap $out/lib/clap
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Odin 2 Synthesizer Plugin";
+     homepage = "https://thewavewarden.com/odin2";
