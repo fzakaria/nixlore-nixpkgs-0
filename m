@@ -1,33 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.tuttieee.emacs-mcx: 0.88.10 -> 0.89.0
-Date: Sun, 17 Aug 2025 10:23:10 +0000
-Message-ID: <434441.patch.9f79ab1c6abb@nixpkgs.nixlore.dev>
-In-Reply-To: <434441@nixpkgs.nixlore.dev>
-References: <434441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-mcp-server: 0.2.2 -> 0.2.3
+Date: Sun, 17 Aug 2025 10:28:01 +0000
+Message-ID: <434185.c3194292741@nixpkgs.nixlore.dev>
+In-Reply-To: <434185@nixpkgs.nixlore.dev>
+References: <434185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434441/commits/9f79ab1c6abb436c3efd09561e741d1d0903f164
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434185#issuecomment-3194292741
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8b439517c520..0f4b6c288951 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4853,8 +4853,8 @@ let
-         mktplcRef = {
-           name = "emacs-mcx";
-           publisher = "tuttieee";
--          version = "0.88.10";
--          hash = "sha256-Umfe+V3BzHsEow6nOvtvg9EN1T0O6SbVwt5g2YHkaSU=";
-+          version = "0.89.0";
-+          hash = "sha256-dlAgnN8Ku6hapJrWI8DPAFbbOFllr9pu8H6atWdkNYc=";
-         };
-         meta = {
-           changelog = "https://github.com/whitphx/vscode-emacs-mcx/blob/main/CHANGELOG.md";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434185`
+
+Logs: https://github.com/pilz0/nixpkgs-review-gha/actions/runs/17008282582
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-mcp-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-mcp-server
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- terraform-mcp-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- terraform-mcp-server
