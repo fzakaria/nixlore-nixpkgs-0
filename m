@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.copilot-chat: 0.29.1 -> 0.30.1
-Date: Sun, 17 Aug 2025 10:17:26 +0000
-Message-ID: <434439.patch.9faf825e0e88@nixpkgs.nixlore.dev>
-In-Reply-To: <434439@nixpkgs.nixlore.dev>
-References: <434439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: use sha256 instead of sha256_generic
+Date: Sun, 17 Aug 2025 10:18:20 +0000
+Message-ID: <434430.c3194288579@nixpkgs.nixlore.dev>
+In-Reply-To: <434430@nixpkgs.nixlore.dev>
+References: <434430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434439/commits/9faf825e0e8872565311d7ad5c924bc617535214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434430#issuecomment-3194288579
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/github.copilot-chat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+According to http://github.com/torvalds/linux/commit/e0cd3716910385ba1ccbd433c860516cf806fc71 `sha256-generic` is called `sha256-lib` now, because the completely generic version is no longer available and the module does the right thing, selecting arch specific code where available.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix b/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-index d9d9cb24267c..27c52570a32b 100644
---- a/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/github.copilot-chat/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "github";
-     name = "copilot-chat";
--    version = "0.29.1";
--    hash = "sha256-v9PP+3psOOMCrIgIaVqrwOUZ9tqTXiSjUUuOcCrEie4=";
-+    version = "0.30.1";
-+    hash = "sha256-itANvwMSzFBPnU4B6erEXO/x3SNlqHygXlTE6jLc+0U=";
-   };
- 
-   meta = {
+This "Should be baked into our kernel" still applies, but it could be `m` on some custom config kernels.
