@@ -1,54 +1,100 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "thattemperature" <2719023332@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.eaf-map: init at 0-unstable-2025-07-04
-Date: Sun, 17 Aug 2025 06:27:00 +0000
-Message-ID: <434392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.eaf-map: init at 0-unstable-2025-07-04
+Date: Sun, 17 Aug 2025 06:27:01 +0000
+Message-ID: <434392.patch.513d452a34df@nixpkgs.nixlore.dev>
+In-Reply-To: <434392@nixpkgs.nixlore.dev>
+References: <434392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434392/commits/513d452a34df9c49887407ce3e590c54561a8c42
 X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This EAF application dependes on nodejs vue and need to run "npm build" in build phase.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../manual-packages/eaf-map/package.nix       | 75 +++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-map/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434392
-base-commit: a21deff818f9386c1390625f760760b0ea984bd3
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-map/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-map/package.nix
+new file mode 100644
+index 000000000000..7ebc0892b941
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-map/package.nix
+@@ -0,0 +1,75 @@
++{
++  # Basic
++  lib,
++  melpaBuild,
++  fetchFromGitHub,
++  # Java Script dependency
++  nodejs,
++  fetchNpmDeps,
++  npmHooks,
++  # Updater
++  nix-update-script,
++}:
++
++melpaBuild (finalAttrs: {
++
++  pname = "eaf-map";
++  version = "0-unstable-2025-07-04";
++
++  src = fetchFromGitHub {
++    owner = "emacs-eaf";
++    repo = "eaf-map";
++    rev = "667865a9422ec71e3518833e1a13806d4f03adfb";
++    hash = "sha256-UgHIzYu/K1NzTDvUn2JkEmiyDEBT9JDmlvp6xG7Nv5k=";
++  };
++
++  env.npmDeps = fetchNpmDeps {
++    name = "${finalAttrs.pname}-npm-deps";
++    inherit (finalAttrs) src;
++    hash = "sha256-prxCFrKvC2dG9BgO3LIKDCFzjn9vFegpvuMy4Eg6Ghs=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++
++  postBuild = ''
++    npm run build
++  '';
++
++  files = ''
++    ("*.el"
++     "*.py"
++     "*.js"
++     "src")
++  '';
++
++  postInstall = ''
++    LISPDIR=$out/share/emacs/site-lisp/elpa/${finalAttrs.ename}-${finalAttrs.melpaVersion}
++    touch node_modules/.nosearch
++    cp -r node_modules $LISPDIR/
++    cp -r dist $LISPDIR/
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++    eafPythonDeps =
++      ps: with ps; [
++        numpy
++        pycurl
++        python-tsp
++      ];
++    eafOtherDeps = [ ];
++  };
++
++  meta = {
++    description = "OpenStreetMap application for the EAF";
++    homepage = "https://github.com/emacs-eaf/eaf-map";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      thattemperature
++    ];
++  };
++
++})
