@@ -1,31 +1,45 @@
-From: "wiwiwa" <wiwiwa@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_000/100]_kubelet:_data-dir_should_set_to_/var/lib/kubele?= =?utf-8?q?t,_so_that_plugins_can=E2=80=A6?=
-Date: Sun, 17 Aug 2025 17:02:58 +0000
-Message-ID: <434509@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] shellhub-agent: 0.19.2 -> 0.20.0
+Date: Sun, 17 Aug 2025 17:02:59 +0000
+Message-ID: <434509.patch.0ff8a8e1c953@nixpkgs.nixlore.dev>
+In-Reply-To: <434509@nixpkgs.nixlore.dev>
+References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/0ff8a8e1c953cbdd84c07457321059eccf0a8c8a
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`data-dir` in systemd unit file of `kubelet` is set to `services.kubernetes.dataDir`, which defaults to /var/lib/kubernetes. CNI plugins, such as Cilium, will register itself to /var/lib/kubelet/plugins_registry, which `kubelet` scan plugins from /var/lib/kubernetes/plugins_registry by current configuration. Kubelet can not find the plugins.
-
-This pull request set `data-dir` to /var/lib/kubelet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-
+(cherry picked from commit 4316829d6f8d859ff39b3ea2c96aec25d892ffde)
 ---
+ pkgs/by-name/sh/shellhub-agent/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434509
-base-commit: 627fcea102810633972cf2c06949901c748e4b35
+diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
+index 48baf1ab40a4..4893f271fff1 100644
+--- a/pkgs/by-name/sh/shellhub-agent/package.nix
++++ b/pkgs/by-name/sh/shellhub-agent/package.nix
+@@ -12,18 +12,18 @@
+ 
+ buildGoModule rec {
+   pname = "shellhub-agent";
+-  version = "0.19.2";
++  version = "0.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shellhub-io";
+     repo = "shellhub";
+     rev = "v${version}";
+-    hash = "sha256-ZUsu/zfzCrn0tvmKxcFwKYQbS7JoPUSpg6/l3QHE4Cw=";
++    hash = "sha256-cDCpZB9lkEnkltY2OQ/Y5HSZmlukeQFbuxhtbeb8E2s=";
+   };
+ 
+   modRoot = "./agent";
+ 
+-  vendorHash = "sha256-1UI/JRDRnsRrdV1AfPyE/rWEDAytEYmr+EyXn60UB/Y=";
++  vendorHash = "sha256-17D8xrLlwX57JW4yXfPlo9RQRMCxVa7MjQQmzI/MBas=";
+ 
+   ldflags = [
+     "-s"
