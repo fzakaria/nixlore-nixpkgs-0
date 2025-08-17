@@ -1,17 +1,17 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googleearth-pro: switch to libxml2_13 that has patches for 5 CVEs
-Date: Sun, 17 Aug 2025 17:12:36 +0000
-Message-ID: <434416.r3126409640@nixpkgs.nixlore.dev>
-In-Reply-To: <434416@nixpkgs.nixlore.dev>
-References: <434416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qman: init at 1.5.1
+Date: Sun, 17 Aug 2025 17:12:38 +0000
+Message-ID: <434438.c3194520007@nixpkgs.nixlore.dev>
+In-Reply-To: <434438@nixpkgs.nixlore.dev>
+References: <434438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434416#pullrequestreview-3126409640
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434438#issuecomment-3194520007
+X-GitHub-Login: AaronVerDow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I had to add `documentation.man.generateCaches = true;` to my configuration.nix for this to work, but I don't think that's within the scope of an individual package.
 
-Reviewed-by: xddxdd <xddxdd@users.noreply.github.com>
+Added this to my personal configs, looks good and works well.
