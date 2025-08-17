@@ -1,42 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wiwiwa" <wiwiwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] actions/get-merge-commit: bump actions/checkout to v5.0.0
-Date: Sun, 17 Aug 2025 17:03:19 +0000
-Message-ID: <434509.patch.41315a269990@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_022/100]_[Backport_release-25.05]_workflows:_checkout_pi?= =?utf-8?q?nned_nixpkgs_explicitl=E2=80=A6?=
+Date: Sun, 17 Aug 2025 17:03:20 +0000
+Message-ID: <434509.patch.a240d578c7ab@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/41315a269990c4f76afaf2eec42256d98c440ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/a240d578c7ab8ea8c719a493d7930f6139c39954
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A previous commit from Dependabot did this for all the workflows, but
-Dependabot doesn't update the actions folder, apparently.
-
-(cherry picked from commit 46d5594714851a0349d1628a1b0eb3cc0d69c1ad)
----
- .github/actions/get-merge-commit/action.yml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/.github/actions/get-merge-commit/action.yml b/.github/actions/get-merge-commit/action.yml
-index adbc060ae9af..041817bbb3c8 100644
---- a/.github/actions/get-merge-commit/action.yml
-+++ b/.github/actions/get-merge-commit/action.yml
-@@ -86,13 +86,13 @@ runs:
-       # Would be great to do the checkouts in git worktrees of the existing spare checkout instead,
-       # but Nix is broken with them:
-       # https://github.com/NixOS/nix/issues/6073
--      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-       with:
-         ref: ${{ inputs.mergedSha || steps.commits.outputs.mergedSha }}
-         path: untrusted
- 
-     - if: inputs.target-as-trusted && (inputs.targetSha || steps.commits.outputs.targetSha)
--      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-       with:
-         ref: ${{ inputs.targetSha || steps.commits.outputs.targetSha }}
-         path: trusted
+[nixlore: commit a240d578c7ab8ea8c719a493d7930f6139c39954 is a merge and has no patch of its own.]
