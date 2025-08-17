@@ -1,22 +1,15 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
-Date: Sun, 17 Aug 2025 14:56:16 +0000
-Message-ID: <433722.rc2280912380@nixpkgs.nixlore.dev>
-In-Reply-To: <433722.rc2280901647@nixpkgs.nixlore.dev>
-References: <433722@nixpkgs.nixlore.dev> <433722.rc2280901647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/prosody: fix test prosody-mysql
+Date: Sun, 17 Aug 2025 14:56:20 +0000
+Message-ID: <434022.merged.1755442580@nixpkgs.nixlore.dev>
+In-Reply-To: <434022@nixpkgs.nixlore.dev>
+References: <434022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2280912380
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434022
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-> @@ -31,6 +31,7 @@ default-package-overrides:
->    - hiedb < 0.7
->    # 2025-08-03: need to match stackage version of hosc
->    - hsc3 >= 0.21 && < 0.22
-> +  - liquid-fixpoint
-
-done
+Merged into master as 558e5bfe5bd6c17f5795e334df466415f6d370c4.
