@@ -1,125 +1,69 @@
 From: =?utf-8?q?Dr=C3=A5f=C3=B8lin?= <derg@drafolin.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] neolight: init at 1.4.0
-Date: Sun, 17 Aug 2025 02:10:38 +0000
-Message-ID: <434361.patch.a3eddc57a20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/neolight: init neolight
+Date: Sun, 17 Aug 2025 02:10:39 +0000
+Message-ID: <434361.patch.f414de75796d@nixpkgs.nixlore.dev>
 In-Reply-To: <434361@nixpkgs.nixlore.dev>
 References: <434361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434361/commits/a3eddc57a20e6b8e2ed6f4bc74f824f684a4e11f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434361/commits/f414de75796dfeb992e6a57f49d3f7b814bb1644
 X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Modification to the XKB_CONFIG_ROOT environment variable required for functionnality of the package
 ---
- pkgs/by-name/ne/neolight/package.nix | 100 +++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
- create mode 100644 pkgs/by-name/ne/neolight/package.nix
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/services/x11/neolight.nix | 30 +++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 nixos/modules/services/x11/neolight.nix
 
-diff --git a/pkgs/by-name/ne/neolight/package.nix b/pkgs/by-name/ne/neolight/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8713082efb4c..9357227706ec 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1762,6 +1762,7 @@
+   ./services/x11/hardware/synaptics.nix
+   ./services/x11/hardware/wacom.nix
+   ./services/x11/imwheel.nix
++  ./services/x11/neolight.nix
+   ./services/x11/picom.nix
+   ./services/x11/redshift.nix
+   ./services/x11/touchegg.nix
+diff --git a/nixos/modules/services/x11/neolight.nix b/nixos/modules/services/x11/neolight.nix
 new file mode 100644
-index 000000000000..3c7640259273
+index 000000000000..0653431b29e6
 --- /dev/null
-+++ b/pkgs/by-name/ne/neolight/package.nix
-@@ -0,0 +1,100 @@
++++ b/nixos/modules/services/x11/neolight.nix
+@@ -0,0 +1,30 @@
 +{
-+  xkeyboard_config,
-+  ed,
-+  fetchFromGitHub,
++  config,
++  pkgs,
 +  lib,
++  ...
 +}:
-+xkeyboard_config.overrideAttrs (old: {
-+  neolightSrc = fetchFromGitHub {
-+    owner = "mihi314";
-+    repo = "neolight";
-+    tag = "v1.4.0";
-+    hash = "sha256-m1beegjPPiyQpmiqp5NvCCjBvpebH79A0R7PNjc0Xd8=";
++
++let
++  cfg = config.services.xserver.xkb.neolight;
++in
++{
++  options.services.xserver.xkb.neolight = {
++    package = lib.mkPackageOption pkgs "neolight" { };
++    enable = lib.mkEnableOption "neolight xkb layout, extra keyboard layers for programming based on Neo";
 +  };
 +
-+  postInstall = ''
-+    cd $out/share/X11/xkb
-+    cp $neolightSrc/linux/neolight_symbols symbols/neolight
-+    cp $neolightSrc/linux/neolight_types types/neolight
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    environment.sessionVariables.XKB_CONFIG_ROOT = lib.mkForce "${cfg.package}/share/X11/xkb";
 +
-+    ${ed}/bin/ed -v rules/evdev.xml <<EOF
-+    /<layoutList>/
-+    a
-+    <!-- BEGIN neolight -->
-+        <layout>
-+          <configItem>
-+            <name>neolight</name>
-+            <shortDescription>de</shortDescription>
-+            <description>German (Neolight)</description>
-+            <countryList>
-+              <iso3166Id>DE</iso3166Id>
-+            </countryList>
-+            <languageList>
-+              <iso639Id>deu</iso639Id>
-+            </languageList>
-+          </configItem>
-+          <variantList>
-+            <variant>
-+              <configItem>
-+                <name>de_escape_keys</name>
-+                <description>German (Neolight + escape keys)</description>
-+              </configItem>
-+            </variant>
-+          </variantList>
-+        </layout>
-+    <!-- END neolight -->
-+    .
-+    /<optionList>/
-+    a
-+    <!-- BEGIN neolight -->
-+        <group allowMultipleSelection="false">
-+          <configItem>
-+            <name>neolight</name>
-+            <description>Neolight</description>
-+          </configItem>
-+          <option>
-+            <configItem>
-+              <name>neolight</name>
-+              <description>Add the neolight layers to the first layout</description>
-+            </configItem>
-+          </option>
-+          <option>
-+            <configItem>
-+              <name>neolight:escape_keys</name>
-+              <description>Add the neolight layers and additional escape keys to the first layout</description>
-+            </configItem>
-+          </option>
-+        </group>
-+    <!-- END neolight -->
-+    .
-+    w
-+    EOF
-+
-+    ${ed}/bin/ed -v types/complete <<EOF
-+    /};/
-+    i
-+    include "neolight"
-+    .
-+    w
-+    EOF
-+
-+    ${ed}/bin/ed -v rules/evdev <<EOF
-+    a
-+    // BEGIN NEOLIGHT
-+    ! option   = symbols
-+      neolight = +neolight(layers)
-+      neolight:escape_keys = +neolight(layers)+neolight(escape_keys)
-+      neolight:jp = +neolight(jp)
-+    // END NEOLIGHT
-+    .
-+    w
-+    EOF
-+  '';
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ drafolin ];
-+    homepage = "https://github.com/mihi314/neolight";
-+    description = "Neolight is a fork of the XKB layout for programming based on Neo";
-+    license = lib.licenses.gpl3Plus;
++    assertions = [
++      {
++        assertion = config.services.xserver.xkb.extraLayouts == { };
++        message = "Neolight conflicts with xkb.extraLayouts";
++      }
++    ];
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ drafolin ];
++}
