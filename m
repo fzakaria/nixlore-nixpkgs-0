@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cloud-services: 0.6.54 -> 0.6.60
-Date: Sun, 17 Aug 2025 20:01:02 +0000
-Message-ID: <434437.merged.1755460862@nixpkgs.nixlore.dev>
-In-Reply-To: <434437@nixpkgs.nixlore.dev>
-References: <434437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] gerrit: 3.11.4 -> 3.11.5
+Date: Sun, 17 Aug 2025 20:02:01 +0000
+Message-ID: <434511.merged.1755460921@nixpkgs.nixlore.dev>
+In-Reply-To: <434511@nixpkgs.nixlore.dev>
+References: <434511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434437
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434511
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cca2c60f788f621628fb62a1072100d34d175f0.
+Merged into release-25.05 as 49d884f2f9fa356d2d01bfb702269afbcb036638.
