@@ -1,43 +1,37 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] matrix-synapse: 1.135.0 -> 1.135.2
-Date: Sun, 17 Aug 2025 17:03:30 +0000
-Message-ID: <434509.patch.f8822432d9b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] element-desktop: 1.11.108 -> 1.11.109
+Date: Sun, 17 Aug 2025 17:03:31 +0000
+Message-ID: <434509.patch.c47658051517@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/f8822432d9b5f1c3e1ec84b6b6fee5126b964b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/c476580515177e9b7221f22dbdb98ade8542f005
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/synapse/compare/v1.135.0...v1.135.2
-Changelog: https://github.com/element-hq/synapse/releases/tag/v1.135.2
-Fixes: CVE-2025-49090
-(cherry picked from commit fdb0eabc095eaea147e3ed5e7b3f3499d58f08e0)
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.109
+Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.108...v1.11.109
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index 754981730432..49f6da5ddfc1 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -17,14 +17,14 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.135.0";
-+  version = "1.135.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-ygLWjI6HzBMTPDhEmf1rT18UhoRekzpG8DkeZXo2dts=";
-+    hash = "sha256-4HAA9Xq4C3DHxz0BgqBitfM4wZwPSEu+IO/OPfHzLVw=";
+(cherry picked from commit 1a016b8985359291f9e9c51358f34c75ffd4ca83)
+---
+ pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+index 862c871763c6..46a95689ea60 100644
+--- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
++++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+@@ -1,7 +1,7 @@
+ {
+-  "version" = "1.11.108";
++  "version" = "1.11.109";
+   "hashes" = {
+-    "desktopSrcHash" = "sha256-7qG2QyOgq2ATyXsr5jLxngxXvVaw52GYOD1LiUCGNNo=";
+-    "desktopYarnHash" = "sha256-QLsKY0tDeY5dp6VLiPZhawa54SI2/A0W6UE0NoJ5dng=";
++    "desktopSrcHash" = "sha256-4M+1wOwyMVRdzXpgdBi9Fi4WM7MMypDHAOcifk3iejI=";
++    "desktopYarnHash" = "sha256-uff/bOv3Gs/fNk9oPbE0X7EjftrIr7p/wSLgv8SDzkg=";
    };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+ }
