@@ -1,15 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2025.06.06-19.04.49 -> 2025.08.15-17.11.38
-Date: Sun, 17 Aug 2025 11:10:10 +0000
-Message-ID: <434188.merged.1755429010@nixpkgs.nixlore.dev>
-In-Reply-To: <434188@nixpkgs.nixlore.dev>
-References: <434188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] bubblewrap: add dev output to fix static build
+Date: Sun, 17 Aug 2025 11:10:11 +0000
+Message-ID: <434455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434188
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e86f578dea3b9de1b0cc45312ecd5eb17d3602c5.
+Bot-based backport to `staging-25.05`, triggered by a label in #433640.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434455
+base-commit: 22193c1760d497213228cf93d1b367cc791605cd
