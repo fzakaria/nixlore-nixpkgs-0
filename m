@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: fix systemdLibs dependency
-Date: Sun, 17 Aug 2025 22:14:18 +0000
-Message-ID: <433749.merged.1755468858@nixpkgs.nixlore.dev>
-In-Reply-To: <433749@nixpkgs.nixlore.dev>
-References: <433749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmsdos: init at unstable-2021-02-06
+Date: Sun, 17 Aug 2025 22:20:03 +0000
+Message-ID: <433974.rc2281040722@nixpkgs.nixlore.dev>
+In-Reply-To: <433974.rc2281024733@nixpkgs.nixlore.dev>
+References: <433974@nixpkgs.nixlore.dev> <433974.rc2281024733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433749
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433974#discussion_r2281040722
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 01cfbe860c6d0778acce20e3a97016d8ade8a040.
+> diff --git a/pkgs/by-name/dm/dmsdos/package.nix b/pkgs/by-name/dm/dmsdos/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    changelog = "https://github.com/sandsmark/dmsdos/blob/${finalAttrs.src.rev}/NEWS";
+> +    license = with lib.licenses; [
+> +      lgpl2
+> +      gpl2Plus
+> +    ];
+> +    maintainers = with lib.maintainers; [ matthewcroughan ];
+> +    mainProgram = "dmsdos";
+> +    platforms = lib.platforms.all;
+
+Ah! Nice, didn't know about badPlatforms
