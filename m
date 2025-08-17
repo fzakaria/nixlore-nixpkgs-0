@@ -1,55 +1,32 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: Reenable Logitech force feedback drivers
-Date: Sun, 17 Aug 2025 18:08:25 +0000
-Message-ID: <434519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: Reenable Logitech force feedback drivers
+Date: Sun, 17 Aug 2025 18:08:26 +0000
+Message-ID: <434519.patch.00118160b9b5@nixpkgs.nixlore.dev>
+In-Reply-To: <434519@nixpkgs.nixlore.dev>
+References: <434519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434519/commits/00118160b9b574ac5db380a36e56d8c1ac3266d2
 X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-CONFIG_LOGITECH_FF and CONFIG_LOGIWHEELS_FF were disabled in NixOS between Linux 6.14 and Linux 6.15 ([4465f4fa21e0e54c10896db3ed49dbd5a9aad3fd](https://github.com/torvalds/linux/commit/4465f4fa21e0e54c10896db3ed49dbd5a9aad3fd) was the breaking change in the kernel). This reenables the config items allowing Logitech force feedback steering wheels to be used with NixOS again.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434519
-base-commit: 8000dc1d3f6ed60e9359b07d71cb66c8a1acd70c
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 999841637624..6bef8062363a 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1091,7 +1091,9 @@ let
+         HOLTEK_FF = yes;
+         INPUT_JOYSTICK = yes;
+         JOYSTICK_PSXPAD_SPI_FF = yes;
++        LOGITECH_FF = yes;
+         LOGIG940_FF = yes;
++        LOGIWHEELS_FF = yes;
+         NINTENDO_FF = whenAtLeast "5.16" yes;
+         NVIDIA_SHIELD_FF = whenAtLeast "6.5" yes;
+         PLAYSTATION_FF = whenAtLeast "5.12" yes;
