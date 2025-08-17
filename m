@@ -1,30 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "henningphan" <henningphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mypy-boto3-amp: 1.40.0 -> 1.40.11
-Date: Sun, 17 Aug 2025 21:19:53 +0000
-Message-ID: <434544.c3194658525@nixpkgs.nixlore.dev>
-In-Reply-To: <434544@nixpkgs.nixlore.dev>
-References: <434544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zookeeper: replace outdated log4j with logback.xml
+Date: Sun, 17 Aug 2025 21:22:02 +0000
+Message-ID: <434309.c3194659668@nixpkgs.nixlore.dev>
+In-Reply-To: <434309@nixpkgs.nixlore.dev>
+References: <434309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434544#issuecomment-3194658525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434309#issuecomment-3194659668
+X-GitHub-Login: henningphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+hello and cheers.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I updated the git commit.
 
-Command: `nixpkgs-review pr 434544`
-Commit: `2e61c62a0355d9fac30d1b5aaa0d45e0d26d719c`
+I do have some concern, I repurposed the old zookeeper.logging, which was a log4j config. for users updating it might not work as they intended, should we use a new nixos option name instead, any proposals?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mypy-boto3-amp
-- python312Packages.mypy-boto3-amp.dist
-- python313Packages.mypy-boto3-amp
-- python313Packages.mypy-boto3-amp.dist
+Who are the maintainers of this service?
