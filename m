@@ -1,17 +1,32 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: enable separateDebugInfo (on non-static builds)
-Date: Sun, 17 Aug 2025 21:20:09 +0000
-Message-ID: <433603.c3194658647@nixpkgs.nixlore.dev>
-In-Reply-To: <433603@nixpkgs.nixlore.dev>
-References: <433603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmsdos: init at unstable-2021-02-06
+Date: Sun, 17 Aug 2025 21:20:37 +0000
+Message-ID: <433974.rc2281024733@nixpkgs.nixlore.dev>
+In-Reply-To: <433974.patch.55571c837dc9@nixpkgs.nixlore.dev>
+References: <433974@nixpkgs.nixlore.dev> <433974.patch.55571c837dc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433603#issuecomment-3194658647
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433974#discussion_r2281024733
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think what's happening is, that the value for `separateDebugInfo'` is different and used for all the conditionals in that file - but the raw value of `separateDebugInfo` is still passed on to the builder.
+> diff --git a/pkgs/by-name/dm/dmsdos/package.nix b/pkgs/by-name/dm/dmsdos/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    changelog = "https://github.com/sandsmark/dmsdos/blob/${finalAttrs.src.rev}/NEWS";
+> +    license = with lib.licenses; [
+> +      lgpl2
+> +      gpl2Plus
+> +    ];
+> +    maintainers = with lib.maintainers; [ matthewcroughan ];
+> +    mainProgram = "dmsdos";
+> +    platforms = lib.platforms.all;
 
-you're totally right (and i think that's actually a mistake on `stdenv.mkDerivation`'s part -- but that's a separate issue/PR). for now i've added the `stdenv.hostPlatform.isLinux` check back in and confirmed that the hashes are unchanged for darwin (via `--argstr system aarch64-darwin`).
+> what is the correct platform to use when things might build on BSD and Linux but not Darwin?
+
+```suggestion
+    platforms = lib.platforms.all;
+    badPlatforms = lib.platforms.darwin
+```
