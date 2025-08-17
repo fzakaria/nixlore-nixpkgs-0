@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lucida-downloader: nix-update-script, update to 0.3.0
-Date: Sat, 16 Aug 2025 23:13:48 +0000
-Message-ID: <433146.r3126100897@nixpkgs.nixlore.dev>
-In-Reply-To: <433146@nixpkgs.nixlore.dev>
-References: <433146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.135.2 -> 1.136.0
+Date: Sun, 17 Aug 2025 00:02:37 +0000
+Message-ID: <433164.c3193975898@nixpkgs.nixlore.dev>
+In-Reply-To: <433164@nixpkgs.nixlore.dev>
+References: <433164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433146#pullrequestreview-3126100897
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433164#issuecomment-3193975898
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Already broken on master and not related to the synapse upgrade. Feel free to submit a fix separately.
