@@ -1,27 +1,15 @@
-From: "oknyshuk" <oknyshuk@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf-language-server: init at 0.1.1-unstable-2025-05-21
-Date: Sun, 17 Aug 2025 17:19:58 +0000
-Message-ID: <432820.rc2280956913@nixpkgs.nixlore.dev>
-In-Reply-To: <432820.rc2272034741@nixpkgs.nixlore.dev>
-References: <432820@nixpkgs.nixlore.dev> <432820.rc2272034741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 0.30.2 -> 0.30.4
+Date: Sun, 17 Aug 2025 17:33:34 +0000
+Message-ID: <432721.merged.1755452014@nixpkgs.nixlore.dev>
+In-Reply-To: <432721@nixpkgs.nixlore.dev>
+References: <432721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432820#discussion_r2280956913
-X-GitHub-Login: oknyshuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432721
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protobuf-language-server/package.nix b/pkgs/by-name/pr/protobuf-language-server/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    homepage = "https://github.com/lasorda/protobuf-language-server";
-> +    license = with licenses; [
-> +      asl20
-> +      mit
-> +    ];
-> +    maintainers = with maintainers; [ olk ];
-> +    platforms = platforms.all;
-> +  };
-
-Thanks for reviewing
+Merged into master as 8000dc1d3f6ed60e9359b07d71cb66c8a1acd70c.
