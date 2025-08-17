@@ -1,37 +1,39 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: =?utf-8?b?4punLTQ0MDcyOSBbc29waGllXQ==?= <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] workflows/pr: block merging PRs when jobs have been cancelled
-Date: Sun, 17 Aug 2025 17:03:50 +0000
-Message-ID: <434509.patch.eec72ea6e4ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] mtxclient: 0.10.0 -> 0.10.1
+Date: Sun, 17 Aug 2025 17:03:51 +0000
+Message-ID: <434509.patch.9f20864511ce@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/eec72ea6e4aba8c8ba321a5926b76b43ca2d4021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/9f20864511cea81761a7057f3a89475033ee99fa
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently happens, for still unknown reasons, for the "check cherry
-picks" job. The job gets cancelled by GHA mid-way. This should be the
-same as an error, because an important check didn't run: Merging should
-be blocked and auto-merge should not succeed.
-
-(cherry picked from commit 06f574addf20264caba26b7db6222080e80ca874)
+(cherry picked from commit 1f8ab511115d605cc61698ac78a9eae1a8e9456f)
 ---
- .github/workflows/pr.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/mt/mtxclient/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index db261a904ef5..a09ea195524f 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -160,7 +160,7 @@ jobs:
-     # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
-     # This would prevent all PRs from merging.
-     name: no PR failures
--    if: ${{ failure() }}
-+    if: ${{ cancelled() || failure() }}
-     runs-on: ubuntu-24.04-arm
-     steps:
-       - run: exit 1
+diff --git a/pkgs/by-name/mt/mtxclient/package.nix b/pkgs/by-name/mt/mtxclient/package.nix
+index 2d47a07b2645..1ce611fc08ca 100644
+--- a/pkgs/by-name/mt/mtxclient/package.nix
++++ b/pkgs/by-name/mt/mtxclient/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mtxclient";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Nheko-Reborn";
+     repo = "mtxclient";
+     rev = "v${version}";
+-    hash = "sha256-luWcbYCv5OM3aidxiO7glqD+VYnCZMElZYaPKbtvMYI=";
++    hash = "sha256-Y0FMCq4crSbm0tJtYq04ZFwWw+vlfxXKXBo0XUgf7hw=";
+   };
+ 
+   postPatch = ''
