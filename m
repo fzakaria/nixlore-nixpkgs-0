@@ -1,136 +1,58 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libjodycode: 3.1.2 -> 4.0
-Date: Sun, 17 Aug 2025 01:01:55 +0000
-Message-ID: <434233.c3194013835@nixpkgs.nixlore.dev>
-In-Reply-To: <434233@nixpkgs.nixlore.dev>
-References: <434233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lifelines: modernize build, disable broken test
+Date: Sun, 17 Aug 2025 01:04:01 +0000
+Message-ID: <434353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434233#issuecomment-3194013835
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434353
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hydra: https://hydra.nixos.org/build/304067210
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. `test_mice_scipy` fails with an incorrect result. Disabled the test. (Nothing appropriate found in repo's issues.)
+2. Also modernized the build.
 
-Command: `nixpkgs-review pr 434233`
-Commit: `5bceb20f3b251709b864ef89ad9ed83ef9b38c2a`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- android-translation-layer
-- art-standalone
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 105 packages built:
-
-- arc-icon-theme
-- ayatana-indicator-bluetooth
-- ayatana-indicator-datetime
-- ayatana-indicator-display
-- ayatana-indicator-power
-- ayatana-indicator-session
-- ayatana-indicator-sound
-- beauty-line-icon-theme
-- bionic-translation
-- colloid-gtk-theme
-- colloid-icon-theme
-- deltatouch
-- dracula-icon-theme
-- mesa_i686 (driversi686Linux.mesa)
-- mesa_i686.cross_tools (driversi686Linux.mesa.cross_tools)
-- mesa_i686.debug (driversi686Linux.mesa.debug)
-- mesa_i686.opencl (driversi686Linux.mesa.opencl)
-- mesa_i686.spirv2dxil (driversi686Linux.mesa.spirv2dxil)
-- faba-mono-icons
-- fcitx5-fluent
-- fcitx5-mellow-themes
-- fluent-gtk-theme
-- fluent-icon-theme
-- graphite-gtk-theme
-- grayjay
-- isle-portable
-- isle-portable.lib
-- jasper-gtk-theme
-- jdupes
-- lavanda-gtk-theme
-- libayatana-common
-- libjodycode
-- libjodycode.dev
-- libjodycode.man
-- lomiri.lomiri
-- lomiri.lomiri-calculator-app
-- lomiri.lomiri-calendar-app
-- lomiri.lomiri-camera-app
-- lomiri.lomiri-clock-app
-- lomiri.lomiri-content-hub
-- lomiri.lomiri-content-hub.dev
-- lomiri.lomiri-content-hub.doc
-- lomiri.lomiri-content-hub.examples
-- lomiri.lomiri-docviewer-app
-- lomiri.lomiri-filemanager-app
-- lomiri.lomiri-gallery-app
-- lomiri.lomiri-indicator-datetime
-- lomiri.lomiri-indicator-network
-- lomiri.lomiri-indicator-network.dev
-- lomiri.lomiri-indicator-network.doc
-- lomiri.lomiri-mediaplayer-app
-- lomiri.lomiri-music-app
-- lomiri.lomiri-push-qml
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-system-settings-unwrapped.dev
-- lomiri.lomiri-telephony-service
-- lomiri.lomiri-terminal-app
-- lomiri.lomiri-ui-extras
-- lomiri.lomiri-ui-toolkit
-- lomiri.lomiri-ui-toolkit.dev
-- lomiri.lomiri-ui-toolkit.doc
-- lomiri.lomiri-url-dispatcher
-- lomiri.lomiri-url-dispatcher.dev
-- lomiri.lomiri-url-dispatcher.lib
-- lomiri.morph-browser
-- lomiri.morph-browser.doc
-- lomiri.qtmir
-- lomiri.qtmir.dev
-- lomiri.teleports
-- magic-vlsi
-- magnetic-catppuccin-gtk
-- matcha-gtk-theme
-- mesa
-- mesa.cross_tools
-- mesa.debug
-- mesa.opencl
-- mesa.spirv2dxil
-- mojave-gtk-theme
-- moka-icon-theme
-- nordic
-- nordic.sddm
-- nordzy-icon-theme
-- openscad-unstable
-- paper-icon-theme
-- python312Packages.pyrender
-- python312Packages.pyrender.dist
-- python313Packages.pyrender
-- python313Packages.pyrender.dist
-- qogir-icon-theme
-- qogir-theme
-- reversal-icon-theme
-- sideswap
-- sideswap.debug
-- sideswap.pubcache
-- sierra-gtk-theme
-- tela-circle-icon-theme
-- tela-icon-theme
-- theme-obsidian2
-- vimix-gtk-themes
-- vimix-icon-theme
-- whitesur-gtk-theme
-- whitesur-icon-theme
-- zafiro-icons
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434353
+base-commit: 09906cab24f49dedbb5b429f8b6c840d4e75b1b7
