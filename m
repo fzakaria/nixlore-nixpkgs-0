@@ -1,54 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 6.5.8.3527 -> 6.5.9.3723
-Date: Sun, 17 Aug 2025 18:53:26 +0000
-Message-ID: <434527.patch.f2259191ce5b@nixpkgs.nixlore.dev>
-In-Reply-To: <434527@nixpkgs.nixlore.dev>
-References: <434527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qman: init at 0.15.0
+Date: Sun, 17 Aug 2025 18:55:00 +0000
+Message-ID: <434528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434527/commits/f2259191ce5b2aa1ccd70bf8e6b29a5219ebe9c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434528
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zoom-us/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Add [qman](https://github.com/plp13/qman). A TUI to browse `man` pages.
 
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 0a305ac59431..3439c4a4bf9a 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -58,25 +58,25 @@ let
-   # Zoom versions are released at different times per platform and often with different versions.
-   # We write them on three lines like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "6.5.7.60598";
--  versions.x86_64-darwin = "6.5.7.60598";
-+  versions.aarch64-darwin = "6.5.9.61929";
-+  versions.x86_64-darwin = "6.5.9.61929";
- 
-   # This is the fallback version so that evaluation can produce a meaningful result.
--  versions.x86_64-linux = "6.5.8.3527";
-+  versions.x86_64-linux = "6.5.9.3723";
- 
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-o7ZxDYQS0J9Tl8kECSms1XQ6CVgxt453lDuFyZSZBv4=";
-+      hash = "sha256-2V4Cad7/YcI5rSuUu8GI1GCEgio/rG/ZRpedNKqoGvc=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-y5/8xNtQTAbsXwbajFfzx0iNPEMQ0S+DAw2eS2mf5SQ=";
-+      hash = "sha256-RO+kIHvmvCj9bun2BeCzAm9XMYQOobYyVKqA5ruG0I8=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-qTehkDMyc28XHtta7taNYn8gPCYS/Qdr2VMUIDDC/68=";
-+      hash = "sha256-OOa4zRRekXEWLl+BH3bPtCQzRaQAo742C9EqPTZnDR8=";
-     };
-   };
- 
+Created as a draft PR, because I would like some guidance on how to make the `versionCheckHook` work. For reasons unknown to me the build fail when `doInstallCheck = true;`. But if I build the package using `nix-build --attr qman`, and then run
+```bash
+if [[ "$(./result/bin/qman --version)" =~ "1.5.0" ]]; then
+  echo "version matches"
+fi
+```
+it does succeed. From looking at the implementation of https://github.com/NixOS/nixpkgs/blob/d8fbefa0196ca295d8b1566a4409961c7816e432/pkgs/by-name/ve/versionCheckHook/hook.sh#L13-L24 it seems to do the same check, albeit with the command run in a modified environment using `env`.
+
+I have added `passthru.tests.version` but I am unsure of how you can test it locally.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434528
+base-commit: a8b418a82fa934447565f690e5c99155368221a8
