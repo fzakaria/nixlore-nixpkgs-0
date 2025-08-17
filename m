@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wiwiwa" <wiwiwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20250812-1 -> 20250817
-Date: Sun, 17 Aug 2025 17:01:51 +0000
-Message-ID: <434508.patch.4c78f19fa2e0@nixpkgs.nixlore.dev>
-In-Reply-To: <434508@nixpkgs.nixlore.dev>
-References: <434508@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_000/100]_kubelet:_data-dir_should_set_to_/var/lib/kubele?= =?utf-8?q?t,_so_that_plugins_can=E2=80=A6?=
+Date: Sun, 17 Aug 2025 17:02:58 +0000
+Message-ID: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434508/commits/4c78f19fa2e08aa634e9b18b782ac5f9fff980e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509
+X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`data-dir` in systemd unit file of `kubelet` is set to `services.kubernetes.dataDir`, which defaults to /var/lib/kubernetes. CNI plugins, such as Cilium, will register itself to /var/lib/kubelet/plugins_registry, which `kubelet` scan plugins from /var/lib/kubernetes/plugins_registry by current configuration. Kubelet can not find the plugins.
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index 721fb04791f8..69e1d6d7adcc 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20250812-1";
-+  version = "20250817";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     tag = version;
--    hash = "sha256-ZaBo4CXmgVZIA/P1n1NMIlq6B2UM0Z/T7VQtpys72KU=";
-+    hash = "sha256-MClQUM0yr1gUE1gVFczHr5fcSF+TTKrQ6sqw0B0zSL4=";
-   };
- 
-   nativeBuildInputs = [
+This pull request set `data-dir` to /var/lib/kubelet.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434509
+base-commit: 627fcea102810633972cf2c06949901c748e4b35
