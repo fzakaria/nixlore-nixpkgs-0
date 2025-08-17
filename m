@@ -1,68 +1,147 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wiwiwa" <wiwiwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] dependency-track: 4.13.2 -> 4.13.3
-Date: Sun, 17 Aug 2025 17:03:11 +0000
-Message-ID: <434509.patch.e4570d168ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] build(deps): bump cachix/install-nix-action from 31.4.1 to 31.5.2
+Date: Sun, 17 Aug 2025 17:03:12 +0000
+Message-ID: <434509.patch.8704c56787c6@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/e4570d168ef6d534a61eaab765ed41a548788822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/8704c56787c66398901d008e47579ea6023f091c
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b16f338a258e292fd61db0de0a96b6f29f4e964)
----
- pkgs/by-name/de/dependency-track/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.4.1 to 31.5.2.
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/install-nix-action/compare/f0fe604f8a612776892427721526b4c7cfb23aba...fc6e360bedc9ee72d75e701397f0bb30dce77568)
 
-diff --git a/pkgs/by-name/de/dependency-track/package.nix b/pkgs/by-name/de/dependency-track/package.nix
-index c0e58a8968aa..4be4e8cc6f1b 100644
---- a/pkgs/by-name/de/dependency-track/package.nix
-+++ b/pkgs/by-name/de/dependency-track/package.nix
-@@ -12,7 +12,7 @@
-   nixosTests,
- }:
- let
--  version = "4.13.2";
-+  version = "4.13.3";
+---
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-version: 31.5.2
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit b455a0a294264f580d244211d2a6d670517448aa)
+---
+ .github/workflows/build.yml         | 2 +-
+ .github/workflows/codeowners-v2.yml | 4 ++--
+ .github/workflows/eval.yml          | 6 +++---
+ .github/workflows/lint.yml          | 6 +++---
+ .github/workflows/reviewers.yml     | 2 +-
+ 5 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index e9e090cb5b2a..59cc999ad32d 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -54,7 +54,7 @@ jobs:
+           mergedSha: ${{ inputs.mergedSha }}
+           merged-as-untrusted: true
  
-   frontend = buildNpmPackage {
-     pname = "dependency-track-frontend";
-@@ -25,7 +25,7 @@ let
-       owner = "DependencyTrack";
-       repo = "frontend";
-       rev = version;
--      hash = "sha256-HshphdOvJMRdMWYNc+nOkoFGA9Rr+N7+Gs8THBZjKTM=";
-+      hash = "sha256-I6vR4FCVxyoNlj/iPopEJn98jsJWt4rGZZXS+iPDcmI=";
-     };
+-      - uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++      - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
  
-     installPhase = ''
-@@ -33,7 +33,7 @@ let
-       cp -R ./dist $out/
-     '';
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index bcc85faed352..f60ee41a4c80 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -60,7 +60,7 @@ jobs:
+           merged-as-untrusted: true
+           target-as-trusted: true
  
--    npmDepsHash = "sha256-u5yVJlW9LhptyHQddd1RCBgU/xNdSNX5FAmSEj6n7Ng=";
-+    npmDepsHash = "sha256-t+FPHb+OzavTUXjNw75EuFOuHmv8fQYqRQrUnF2zDXw=";
-     forceGitDeps = true;
-     makeCacheWritable = true;
+-      - uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++      - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
  
-@@ -50,7 +50,7 @@ maven.buildMavenPackage rec {
-     owner = "DependencyTrack";
-     repo = "dependency-track";
-     rev = version;
--    hash = "sha256-4A34lt6M0M1+HPGFFqH/Ik07FBNz6pI0XYiW9rIVsOk=";
-+    hash = "sha256-9kkWb1YfUANoVAb9mnLkmVswE4f+YdEtd5aPEP+TRFo=";
-   };
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+         with:
+@@ -109,7 +109,7 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 5
+     steps:
+-      - uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++      - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
  
-   patches = [
-@@ -65,7 +65,7 @@ maven.buildMavenPackage rec {
-   '';
+       # Important: Because we use pull_request_target, this checks out the base branch of the PR, not the PR head.
+       # This is intentional, because we need to request the review of owners as declared in the base branch.
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 64f6d2ba668e..db269471fb9f 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -51,7 +51,7 @@ jobs:
+           path: untrusted
  
-   mvnJdk = jre_headless;
--  mvnHash = "sha256-V0EhfPN8htR4v/KQpQ9tec6dAe/FOxBCp8cUZqL7mFo=";
-+  mvnHash = "sha256-jsS8/xfvoowzcym3cxv9L5rYSr8YezPEQaUofs7yxUI=";
-   manualMvnArtifacts = [ "com.coderplus.maven.plugins:copy-rename-maven-plugin:1.0.1" ];
-   buildOffline = true;
+       - name: Install Nix
+-        uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++        uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -172,7 +172,7 @@ jobs:
+           path: trusted
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++        uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -250,7 +250,7 @@ jobs:
+           merged-as-untrusted: true
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++        uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index ccc2846dab0f..2d5d93c23952 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -30,7 +30,7 @@ jobs:
+           mergedSha: ${{ inputs.mergedSha }}
+           merged-as-untrusted: true
+ 
+-      - uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++      - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -63,7 +63,7 @@ jobs:
+           mergedSha: ${{ inputs.mergedSha }}
+           merged-as-untrusted: true
+ 
+-      - uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++      - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+@@ -87,7 +87,7 @@ jobs:
+           targetSha: ${{ inputs.targetSha }}
+           target-as-trusted: true
+ 
+-      - uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++      - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
+ 
+diff --git a/.github/workflows/reviewers.yml b/.github/workflows/reviewers.yml
+index 797fa9e91911..85291d7b604a 100644
+--- a/.github/workflows/reviewers.yml
++++ b/.github/workflows/reviewers.yml
+@@ -36,7 +36,7 @@ jobs:
+           sparse-checkout: ci
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@f0fe604f8a612776892427721526b4c7cfb23aba # v31
++        uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+         with:
+           extra_nix_config: sandbox = true
  
