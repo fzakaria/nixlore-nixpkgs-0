@@ -1,15 +1,16 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zammad_6.5.0_=E2=86=92_6.5.1?=
-Date: Sat, 16 Aug 2025 23:59:53 +0000
-Message-ID: <433633.closed.1755388793@nixpkgs.nixlore.dev>
-In-Reply-To: <433633@nixpkgs.nixlore.dev>
-References: <433633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 6.5.0 -> 6.5.1
+Date: Sun, 17 Aug 2025 00:00:31 +0000
+Message-ID: <433736.c3193974828@nixpkgs.nixlore.dev>
+In-Reply-To: <433736@nixpkgs.nixlore.dev>
+References: <433736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433633
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433736#issuecomment-3193974828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #434337
