@@ -1,49 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 3.16.0 -> 3.17.0
-Date: Sun, 17 Aug 2025 19:42:40 +0000
-Message-ID: <434535.c3194609879@nixpkgs.nixlore.dev>
-In-Reply-To: <434535@nixpkgs.nixlore.dev>
-References: <434535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 4.6.1 -> 4.6.3
+Date: Sun, 17 Aug 2025 19:43:10 +0000
+Message-ID: <434146.c3194610131@nixpkgs.nixlore.dev>
+In-Reply-To: <434146@nixpkgs.nixlore.dev>
+References: <434146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434535#issuecomment-3194609879
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434146#issuecomment-3194610131
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 434535`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17025003266
+Command: `nixpkgs-review pr 434146`
+Commit: `40e8bec51007eea2265c636310bf21fc1e01729f`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- bacon
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- bacon
+- railway
