@@ -1,57 +1,56 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoModule: warn for passthru.overrideModAttrs lost after overriding
-Date: Sun, 17 Aug 2025 20:05:29 +0000
-Message-ID: <434546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoModule: warn for passthru.overrideModAttrs lost after overriding
+Date: Sun, 17 Aug 2025 20:05:30 +0000
+Message-ID: <434546.patch.8c54246b3dda@nixpkgs.nixlore.dev>
+In-Reply-To: <434546@nixpkgs.nixlore.dev>
+References: <434546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434546/commits/8c54246b3ddae88744a2e87624ea883a6efcbbd6
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a warning to the workaround introduced in PR #339042, to remind users their dropping `passthru` attributes would result in the loss of `buildGoModule`'s overridden `overrideGoModule` (added in PR #225051).
-
-Errors shouldn't pass silently, and there will be more packages storing overriding information in `passthru` as more frameworks transit from custom overriders to `<pkg>.overrideAttrs`. Let's enforce this with a warning.
-
-## Things done
-
-- Built on platform: (no rebuild)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2511.section.md |  4 ++++
+ pkgs/build-support/go/module.nix     | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434546
-base-commit: 1b6987ca53e95a6a4b8e06080bf32326e40e3f5a
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 145185bdf26e..102d790153ba 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -21,7 +21,11 @@
+ - The `offrss` package was removed due to lack of upstream maintenance since 2012. It's recommended for users to migrate to another RSS reader
+ 
+ - `base16-builder` node package has been removed due to lack of upstream maintenance.
++
++- `buildGoModule` now warns if `<pkg>.passthru.overrideModAttrs` is lost during the overriding of its result packages.
++
+ - `gentium` package now provides `Gentium-*.ttf` files, and not `GentiumPlus-*.ttf` files like before. The font identifiers `Gentium Plus*` are available in the `gentium-plus` package, and if you want to use the more recently updated package `gentium` [by sil](https://software.sil.org/gentium/), you should update your configuration files to use the `Gentium` font identifier.
++
+ - `space-orbit` package has been removed due to lack of upstream maintenance. Debian upstream stopped tracking it in 2011.
+ 
+ - Derivations setting both `separateDebugInfo` and one of `allowedReferences`, `allowedRequistes`, `disallowedReferences` or `disallowedRequisites` must now set `__structuredAttrs` to `true`. The effect of reference whitelisting or blacklisting will be disabled on the `debug` output created by `separateDebugInfo`.
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index 5c9b7a84f8a3..788e4ebb6758 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -202,7 +202,15 @@ lib.extendMkDerivation {
+             outputHashAlgo = if finalAttrs.vendorHash == "" then "sha256" else null;
+             # in case an overlay clears passthru by accident, don't fail evaluation
+           }).overrideAttrs
+-            (finalAttrs.passthru.overrideModAttrs or overrideModAttrs);
++            (
++              let
++                pos = builtins.unsafeGetAttrPos "passthru" finalAttrs;
++                posString =
++                  if pos == null then "unknown" else "${pos.file}:${toString pos.line}:${toString pos.column}";
++              in
++              finalAttrs.passthru.overrideModAttrs
++                or (lib.warn "buildGoModule: ${finalAttrs.name or finalAttrs.pname}: passthru.overrideModAttrs missing after overrideAttrs. Last overridden at ${posString}." overrideModAttrs)
++            );
+ 
+       nativeBuildInputs = [ go ] ++ nativeBuildInputs;
+ 
