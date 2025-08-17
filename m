@@ -1,45 +1,55 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.12.3 -> 0.12.4
-Date: Sun, 17 Aug 2025 22:09:32 +0000
-Message-ID: <434568.patch.88e8a4036877@nixpkgs.nixlore.dev>
-In-Reply-To: <434568@nixpkgs.nixlore.dev>
-References: <434568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-slack: 0.2.2 -> 0.2.3
+Date: Sun, 17 Aug 2025 22:13:13 +0000
+Message-ID: <434569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434568/commits/88e8a4036877dc2d328fd3e7cb4e732eb037e49c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434569
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/mautrix/slack/releases/v0.2.3
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index 1e98a9564da7..f2c1a8ce8a57 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -14,19 +14,19 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.12.3";
-+  version = "0.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-gbKphWFBT5+7kIptIS/GquFBPVaZzJolbEkZ6bj3Fiw=";
-+    hash = "sha256-FduZKeWApGR/SmjiZsVDC0KJZq8XRtfCFQUZhxlVswM=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
--  vendorHash = "sha256-LGHW1n36fdDtIPNENA2qqLcho+7FVna/zUPEYcxd9LQ=";
-+  vendorHash = "sha256-Ujk/bJWo4tU7wQxyF7VP1JLqNh+VuNy5n31x9AWyEZA=";
- 
-   doCheck = false;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434569
+base-commit: 8c896d5b9b26035aaa406fa16d34246ad8a600cb
