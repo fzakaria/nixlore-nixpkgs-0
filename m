@@ -1,55 +1,19 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] googleearth-pro: switch to libxml2_13 that has patches for 5 CVEs
-Date: Sun, 17 Aug 2025 08:52:49 +0000
-Message-ID: <434416.patch.cc2daea9a323@nixpkgs.nixlore.dev>
-In-Reply-To: <434416@nixpkgs.nixlore.dev>
-References: <434416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chocolate-doom: 3.1.0 -> 3.1.1
+Date: Sun, 17 Aug 2025 08:52:54 +0000
+Message-ID: <434325.r3126259050@nixpkgs.nixlore.dev>
+In-Reply-To: <434325@nixpkgs.nixlore.dev>
+References: <434325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434416/commits/cc2daea9a3237dcdf0877925a49e65ad3698c92e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434325#pullrequestreview-3126259050
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/googleearth-pro/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/googleearth-pro/default.nix b/pkgs/applications/misc/googleearth-pro/default.nix
-index 078fb5c79689..f8f8dba0321b 100644
---- a/pkgs/applications/misc/googleearth-pro/default.nix
-+++ b/pkgs/applications/misc/googleearth-pro/default.nix
-@@ -20,7 +20,7 @@
-   fontconfig,
-   dpkg,
-   libproxy,
--  libxml2,
-+  libxml2_13,
-   gst_all_1,
-   dbus,
-   makeWrapper,
-@@ -37,14 +37,6 @@ let
-       "amd64"
-     else
-       throw "Unsupported system ${stdenv.hostPlatform.system} ";
--
--  libxml2' = libxml2.overrideAttrs rec {
--    version = "2.13.8";
--    src = fetchurl {
--      url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
--      hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
--    };
--  };
- in
- mkDerivation rec {
-   pname = "googleearth-pro";
-@@ -78,7 +70,7 @@ mkDerivation rec {
-     libXrender
-     libproxy
-     libxcb
--    libxml2'
-+    libxml2_13
-     sqlite
-     zlib
-     alsa-lib
+Built and tested on `x86_64-linux`.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
