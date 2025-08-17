@@ -1,58 +1,59 @@
-From: "dubhater" <dubhater@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rtw88: makes the whole system unstable
-Date: Sun, 17 Aug 2025 19:26:45 +0000
-Message-ID: <434356.c3194602315@nixpkgs.nixlore.dev>
-In-Reply-To: <434356@nixpkgs.nixlore.dev>
-References: <434356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bacon: 3.16.0 -> 3.17.0
+Date: Sun, 17 Aug 2025 19:29:14 +0000
+Message-ID: <434535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434356#issuecomment-3194602315
-X-GitHub-Login: dubhater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434535
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tabs got converted to spaces.
 
-```diff
-diff --git a/led.c b/led.c
-index 7f9ace351a5b..4cc62e49d167 100644
---- a/led.c
-+++ b/led.c
-@@ -6,8 +6,8 @@
- #include "debug.h"
- #include "led.h"
- 
--static void rtw_led_set(struct led_classdev *led,
--			enum led_brightness brightness)
-+static int rtw_led_set(struct led_classdev *led,
-+		       enum led_brightness brightness)
- {
- 	struct rtw_dev *rtwdev = container_of(led, struct rtw_dev, led_cdev);
- 
-@@ -16,12 +16,6 @@ static void rtw_led_set(struct led_classdev *led,
- 	rtwdev->chip->ops->led_set(led, brightness);
- 
- 	mutex_unlock(&rtwdev->mutex);
--}
--
--static int rtw_led_set_blocking(struct led_classdev *led,
--				enum led_brightness brightness)
--{
--	rtw_led_set(led, brightness);
- 
- 	return 0;
- }
-@@ -46,10 +40,7 @@ void rtw_led_init(struct rtw_dev *rtwdev)
- 	if (!rtwdev->chip->ops->led_set)
- 		return;
- 
--	if (rtw_hci_type(rtwdev) == RTW_HCI_TYPE_PCIE)
--		led->brightness_set = rtw_led_set;
--	else
--		led->brightness_set_blocking = rtw_led_set_blocking;
-+	led->brightness_set_blocking = rtw_led_set;
- 
- 	snprintf(rtwdev->led_name, sizeof(rtwdev->led_name),
- 		 "rtw88-%s", dev_name(rtwdev->dev));
-```
+## Things done
+
+Diff: https://github.com/Canop/bacon/compare/v3.16.0...v3.17.0
+Changelog: https://github.com/Canop/bacon/blob/v3.17.0/CHANGELOG.md
+
+cc @FlorianFranzen @matthiasbeyer
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434535
+base-commit: a8b418a82fa934447565f690e5c99155368221a8
