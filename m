@@ -1,43 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] flyctl: 0.3.164 -> 0.3.169
-Date: Sun, 17 Aug 2025 17:03:57 +0000
-Message-ID: <434509.patch.5c7f26977d3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] workflows/check: allow more time for check cherry picks job
+Date: Sun, 17 Aug 2025 17:03:58 +0000
+Message-ID: <434509.patch.521fd9bcd1f4@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/5c7f26977d3fd0909f5e32b04fb661458caca958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/521fd9bcd1f43276aba723ddc171c54601499177
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61e0168e41ef644d6ea71bb492559ee1aeab3603)
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This currently times out after 3 minutes. Give it a bit more time. 10
+minutes might be excessive, but we only really want to guard against a
+stuck job taking 6 hours.
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index f6d2950af349..0b4acad8a12e 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.164";
-+  version = "0.3.169";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-pAWdyKBiDr1opIO9P0+4Fm2wwZXaL5Nt0YJiuB+mWHo=";
-+    hash = "sha256-F2QMQ24+wSKH8zmTFSWsSl9O9+Hc4e7Rmn2K9YXJi4k=";
-   };
- 
--  vendorHash = "sha256-l4EAOQeDLU+J7suKLzg+UAxrKGxoCpoPvQtj62u5VHE=";
-+  vendorHash = "sha256-boaz0fR97NtU/wzIE2uPbDmP89ovkzNy8bpe0nrItMw=";
- 
-   subPackages = [ "." ];
- 
+(cherry picked from commit 17b1c6cb3dd431af2aac91bfb72b387da7d9d6a6)
+---
+ .github/workflows/check.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index c19c3b6e81ae..368a10eee78c 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -38,7 +38,7 @@ jobs:
+     permissions:
+       pull-requests: write
+     runs-on: ubuntu-24.04-arm
+-    timeout-minutes: 3
++    timeout-minutes: 10
+     steps:
+       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+         with:
