@@ -1,28 +1,21 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] angle: darwin support
-Date: Sun, 17 Aug 2025 09:00:47 +0000
-Message-ID: <434303.rc2280792682@nixpkgs.nixlore.dev>
-In-Reply-To: <434303.patch.b12b3679c0b4@nixpkgs.nixlore.dev>
-References: <434303@nixpkgs.nixlore.dev> <434303.patch.b12b3679c0b4@nixpkgs.nixlore.dev>
+Date: Sun, 17 Aug 2025 09:01:56 +0000
+Message-ID: <434303.r3126261199@nixpkgs.nixlore.dev>
+In-Reply-To: <434303@nixpkgs.nixlore.dev>
+References: <434303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434303#discussion_r2280792682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434303#pullrequestreview-3126261199
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
-> @@ -73,6 +92,9 @@ stdenv.mkDerivation (finalAttrs: {
->      "use_custom_libcxx=true"
->      "angle_enable_swiftshader=false"
->      "angle_enable_wgpu=false"
-> +    # On darwin during linking:
-> +    # clang++: error: argument unused during compilation: '-stdlib=libc++'
-> +    "treat_warnings_as_errors=false"
+Approved.
 
-Would `-Wno-error=unused-command-line-argument` work instead?
+Thanks. 🙂
 
-Or at least only turning this on for darwin?
+One comment but doesnt need actioning.
 
-I guess warnings arent a huge deal
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
