@@ -1,15 +1,45 @@
-From: "wiwiwa" <wiwiwa@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_003/100]_[Backport_release-25.05]_ed-odyssey-materials-h?= =?utf-8?q?elper:_2.199_->_2.223_=E2=80=A6?=
-Date: Sun, 17 Aug 2025 17:03:01 +0000
-Message-ID: <434509.patch.a84e756ad67f@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] sydbox: 3.37.2 -> 3.37.6
+Date: Sun, 17 Aug 2025 17:03:02 +0000
+Message-ID: <434509.patch.dbcd03ecba6e@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/a84e756ad67fa42311e2d22cbc8f566ee46a04fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/dbcd03ecba6e9d7fea11b7c2e0c4ce0fbd562b0e
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a84e756ad67fa42311e2d22cbc8f566ee46a04fd is a merge and has no patch of its own.]
+(cherry picked from commit aa4eb4912e55fb79a3d8081b3421c85d16600999)
+---
+ pkgs/by-name/sy/sydbox/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
+index 59dac6afe740..a0edff5679fb 100644
+--- a/pkgs/by-name/sy/sydbox/package.nix
++++ b/pkgs/by-name/sy/sydbox/package.nix
+@@ -12,7 +12,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sydbox";
+-  version = "3.37.2";
++  version = "3.37.6";
+ 
+   outputs = [
+     "out"
+@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Sydbox";
+     repo = "sydbox";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XV3eB6XGDwoJK+wpfuARV7F4OqZJfoAqDmsYS8D2AK4=";
++    hash = "sha256-dcUK6GQK/l6HCTh/k5yaC5VetQmY6J+YWu8VHU1037g=";
+   };
+ 
+-  cargoHash = "sha256-uIcF4mzIYOgSfQVFl6kh3337AmdVFDDXIMXtVCqcoXg=";
++  cargoHash = "sha256-Ca4h7B5Vukd21HCEDpA5I+hgyQh7IFDLKeRxlVL0Uzo=";
+ 
+   nativeBuildInputs = [
+     mandoc
