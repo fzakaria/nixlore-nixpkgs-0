@@ -1,22 +1,22 @@
-From: "wrrrzr" <wrrrzr@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/byedpi: init
-Date: Sun, 17 Aug 2025 17:52:55 +0000
-Message-ID: <431963.c3194551873@nixpkgs.nixlore.dev>
-In-Reply-To: <431963@nixpkgs.nixlore.dev>
-References: <431963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/matrix-conduit: add secretFile option
+Date: Sun, 17 Aug 2025 22:54:03 +0000
+Message-ID: <432008.c3194705124@nixpkgs.nixlore.dev>
+In-Reply-To: <432008@nixpkgs.nixlore.dev>
+References: <432008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431963#issuecomment-3194551873
-X-GitHub-Login: wrrrzr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432008#issuecomment-3194705124
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Please rebase
-> > 
-> > 
-> > Done
-> 
-> I think you'll need to fix the commit history now.
+Hey @wolfgangwalther, I hope it is okay to ping you here.
 
-How?
+The current maintainer of this module and the corresponding package is pretty inactive, so I'm pinging you as you are a person who is fairly involved in this module and the corresponding package.
+
+It would be nice if you could review this pull request.
+I'm willing to take over the maintainership of this module.
+
+Have a great day!
