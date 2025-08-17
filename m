@@ -1,72 +1,36 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Full: obsolete and remove
-Date: Sun, 17 Aug 2025 07:44:47 +0000
-Message-ID: <433833.rc2280769979@nixpkgs.nixlore.dev>
-In-Reply-To: <433833.rc2277988270@nixpkgs.nixlore.dev>
-References: <433833@nixpkgs.nixlore.dev> <433833.rc2277988270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astyle: 3.6.11 -> 3.6.12
+Date: Sun, 17 Aug 2025 09:34:07 +0000
+Message-ID: <433869.c3194266306@nixpkgs.nixlore.dev>
+In-Reply-To: <433869@nixpkgs.nixlore.dev>
+References: <433869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433833#discussion_r2280769979
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433869#issuecomment-3194266306
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
-> @@ -1,34 +1,62 @@
-> [...]
-> +    mkdir $NIX_BUILD_TOP/tkinter
-> +
-> +    cp -v  Modules/{_tkinter.c,tkinter.h} ../tkinter/
-> +    cp -rv Modules/clinic ../tkinter/
-> +    cp -rv Lib/tkinter ../tkinter/
-> +
-> +    pushd $NIX_BUILD_TOP/tkinter
-> +    cp ${./pyproject.toml} ./pyproject.toml
+## `nixpkgs-review` result
 
-You can do the following change:
-```diff
-diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
-index ba4285ca329c..4fdfac369310 100644
---- a/pkgs/development/python-modules/tkinter/default.nix
-+++ b/pkgs/development/python-modules/tkinter/default.nix
-@@ -9,6 +9,7 @@
-   tk,
-   tkinter,
-   xvfb-run,
-+  replaceVars,
- }:
- 
- buildPythonPackage {
-@@ -18,7 +19,14 @@ buildPythonPackage {
- 
-   src = python.src;
- 
--  prePatch = ''
-+  prePatch =
-+    let
-+      pyproj = replaceVars ./pyproject.toml {
-+        python_version = python.version;
-+        python_internal_dir = "${python}/include/${python.libPrefix}/internal";
-+      };
-+    in
-+    ''
-       mkdir $NIX_BUILD_TOP/tkinter
- 
-       # copy the module bits and pieces from the python source
-@@ -29,11 +37,7 @@ buildPythonPackage {
-       pushd $NIX_BUILD_TOP/tkinter
- 
-       # install our custom pyproject.toml
--    cp ${./pyproject.toml} ./pyproject.toml
--    substituteInPlace pyproject.toml \
--      --replace-fail "@python_version@" "${python.version}" \
--      --replace-fail "@python_internal_dir@" "${python}/include/${python.libPrefix}/internal"
--
-+      cp ${pyproj} ./pyproject.toml
-     ''
-     + lib.optionalString (pythonOlder "3.13") ''
-       substituteInPlace "tkinter/tix.py" --replace-fail \
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(careful: the formatter will have to rerun, this patch is `--ignore-all-space` for better readability)
+Command: `nixpkgs-review pr 433869`
+Commit: `9e3fb4682d32b1fef91a3f42a9088aedf739ddae`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- astyle
+- libastyle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- astyle
+- libastyle
