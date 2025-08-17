@@ -1,17 +1,30 @@
-From: "tris203" <tris203@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.0.0-1.25319.11 -> 5.0.0-2.25371.17
-Date: Sun, 17 Aug 2025 21:17:28 +0000
-Message-ID: <434481.c3194657356@nixpkgs.nixlore.dev>
-In-Reply-To: <434481@nixpkgs.nixlore.dev>
-References: <434481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.model-checker: 0.9.40 -> 1.0.0
+Date: Sun, 17 Aug 2025 21:18:50 +0000
+Message-ID: <434543.c3194657986@nixpkgs.nixlore.dev>
+In-Reply-To: <434543@nixpkgs.nixlore.dev>
+References: <434543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434481#issuecomment-3194657356
-X-GitHub-Login: tris203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434543#issuecomment-3194657986
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you! I think the commit will need to be squashed before merge though.
+## `nixpkgs-review` result
 
-I squashed it, I had left it separate so it would be easier for you to review what I had done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434543`
+Commit: `b966d8b8352825ce66f52a853ea9aa7f30580cb3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.model-checker
+- python312Packages.model-checker.dist
+- python313Packages.model-checker
+- python313Packages.model-checker.dist
