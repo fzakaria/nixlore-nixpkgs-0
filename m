@@ -1,33 +1,57 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] supercollider: add liff as a maintainer
-Date: Sun, 17 Aug 2025 10:36:11 +0000
-Message-ID: <434444.patch.1db34cb91aef@nixpkgs.nixlore.dev>
-In-Reply-To: <434444@nixpkgs.nixlore.dev>
-References: <434444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.arcgisplaces: fixed build
+Date: Sun, 17 Aug 2025 10:40:35 +0000
+Message-ID: <434445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434444/commits/1db34cb91aef6128a4cc4a60f183799197966dbc
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434445
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supercollider/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+fixed build
 
-diff --git a/pkgs/by-name/su/supercollider/package.nix b/pkgs/by-name/su/supercollider/package.nix
-index 6c4b3810e358..7063c39fc5cc 100644
---- a/pkgs/by-name/su/supercollider/package.nix
-+++ b/pkgs/by-name/su/supercollider/package.nix
-@@ -120,7 +120,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://supercollider.github.io";
-     changelog = "https://github.com/supercollider/supercollider/blob/Version-${finalAttrs.version}/CHANGELOG.md";
-     mainProgram = "scide";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      liff
-+    ];
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
+context: https://github.com/NixOS/nixpkgs/pull/434138
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434445
+base-commit: ad9bd826a969d08a993c217155acc4737a39903f
