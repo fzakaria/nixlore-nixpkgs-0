@@ -1,31 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] odin2: 2.3.4 -> 2.4.1
-Date: Sun, 17 Aug 2025 16:51:27 +0000
-Message-ID: <434419.r3126404110@nixpkgs.nixlore.dev>
-In-Reply-To: <434419@nixpkgs.nixlore.dev>
-References: <434419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] packages-config.nix: don't index stuff thats not getting evaled
+Date: Sun, 17 Aug 2025 16:53:03 +0000
+Message-ID: <434501.rc2280949041@nixpkgs.nixlore.dev>
+In-Reply-To: <434501.rc2280937949@nixpkgs.nixlore.dev>
+References: <434501@nixpkgs.nixlore.dev> <434501.rc2280937949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434419#pullrequestreview-3126404110
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#discussion_r2280949041
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3514,9 +3514,9 @@ with pkgs;
+>  
+>    importNpmLock = callPackages ../build-support/node/import-npm-lock { };
+>  
+> -  nodePackages_latest = dontRecurseIntoAttrs nodejs_latest.pkgs;
+> +  nodePackages_latest = recurseIntoAttrs nodejs_latest.pkgs;
+>  
+> -  nodePackages = dontRecurseIntoAttrs nodejs.pkgs;
 
-## `nixpkgs-review` result
+`rPackages` was disabled in ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66, like the others, too. The discussion for this was in #12203. It was also noted:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> I suppose we could disable the builds for R since those packages tend to compile very quickly
 
-Command: `nixpkgs-review pr 434419`
-Commit: `db2b914c5650141730db3cf35029f8c9edc42202`
+So maybe, build-wise, adding R packages wouldn't be that much of a problem. Not sure. Eval times would certainly go up, though. For GHA, this is an increase of 15 seconds, from 2:30 to 2:45 right now. That should work.
 
----
-### `x86_64-linux`
+I can't estimate what the consequences for Hydra would be, however.
 
-  :white_check_mark: 1 package built:
-
-- odin2
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+@vcunat you were involved in that issue above back then as well. WDYT? Are we ready to enable `rPackages` again or not?
