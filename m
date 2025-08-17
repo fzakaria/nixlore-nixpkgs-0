@@ -1,15 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmerfem: use qt6Packages
-Date: Sun, 17 Aug 2025 21:15:54 +0000
-Message-ID: <434552.c3194656543@nixpkgs.nixlore.dev>
-In-Reply-To: <434552@nixpkgs.nixlore.dev>
-References: <434552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: fix update script
+Date: Sun, 17 Aug 2025 21:15:55 +0000
+Message-ID: <434548.r3126463783@nixpkgs.nixlore.dev>
+In-Reply-To: <434548@nixpkgs.nixlore.dev>
+References: <434548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434552#issuecomment-3194656543
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434548#pullrequestreview-3126463783
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The title of the PR is wrong (should be `elmerfem: ..`).
+Approved.
+
+LGTM
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
