@@ -1,37 +1,55 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] proton-ge-bin: GE-Proton10-10 -> GE-Proton10-11
-Date: Sun, 17 Aug 2025 17:04:14 +0000
-Message-ID: <434509.patch.dfe90eaaa8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] microcode-intel: use finalAttrs
+Date: Sun, 17 Aug 2025 17:04:15 +0000
+Message-ID: <434509.patch.588e6e3a01d0@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/dfe90eaaa8a5394f6abca5d28504c8e6421f973e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/588e6e3a01d08d48bd7ec62d3bce17dd0aae0cd6
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9afa01eff6f93529b117c00742b09d70317e511a)
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/microcode-intel/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 70fe74750f22..1e62be6dfb21 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/mi/microcode-intel/package.nix b/pkgs/by-name/mi/microcode-intel/package.nix
+index f5bc90efae59..cec14d39734d 100644
+--- a/pkgs/by-name/mi/microcode-intel/package.nix
++++ b/pkgs/by-name/mi/microcode-intel/package.nix
+@@ -6,14 +6,14 @@
+   iucode-tool,
  }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-10";
-+  version = "GE-Proton10-11";
  
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-TJbeyJA9feyaBIYt5hwVUAAdev0SnoIqvhV7groxcu4=";
-+    hash = "sha256-gTf8k0fx0KGCHVTQLkZli/CvZMkVVNpgBDpI/eiuynE=";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "microcode-intel";
+   version = "20250512";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+-    rev = "microcode-${version}";
++    rev = "microcode-${finalAttrs.version}";
+     hash = "sha256-xasV1w6+8qnD+RLWsReMo+xm7a9nguV2st3IC4FURDU=";
    };
  
-   dontUnpack = true;
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     homepage = "https://www.intel.com/";
+-    changelog = "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/${src.rev}";
++    changelog = "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/${finalAttrs.src.rev}";
+     description = "Microcode for Intel processors";
+     license = licenses.unfreeRedistributableFirmware;
+     platforms = [
+@@ -44,4 +44,4 @@ stdenv.mkDerivation rec {
+     ];
+     maintainers = with maintainers; [ felixsinger ];
+   };
+-}
++})
