@@ -1,31 +1,43 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: warn for passthru.overrideModAttrs lost after overriding
-Date: Sun, 17 Aug 2025 20:32:07 +0000
-Message-ID: <434546.c3194634478@nixpkgs.nixlore.dev>
-In-Reply-To: <434546@nixpkgs.nixlore.dev>
-References: <434546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: installCheckPhase: use writableTmpDirAsHomeHook, create $HOME/test
+Date: Sun, 17 Aug 2025 20:32:13 +0000
+Message-ID: <434209.c3194634520@nixpkgs.nixlore.dev>
+In-Reply-To: <434209@nixpkgs.nixlore.dev>
+References: <434209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434546#issuecomment-3194634478
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434209#issuecomment-3194634520
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 434546`
-Commit: `b3230442063e36c97dba762d0aef5ddabded9b34`
+Command: `nixpkgs-review pr 434209`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/17025489250
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package blacklisted:
+  :white_check_mark: 1 package built:
 
-- tests.nixos-functions.nixos-test
+- s7
+
+---
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- nixpkgs-manual
+- s7
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
