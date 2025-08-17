@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-synapse: 1.135.2 -> 1.136.0
-Date: Sun, 17 Aug 2025 00:34:55 +0000
-Message-ID: <434338.merged.1755390895@nixpkgs.nixlore.dev>
-In-Reply-To: <434338@nixpkgs.nixlore.dev>
-References: <434338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-btrfs-fs: replace fakeroot with unshare
+Date: Sun, 17 Aug 2025 00:38:42 +0000
+Message-ID: <434122.rc2280663342@nixpkgs.nixlore.dev>
+In-Reply-To: <434122.rc2280219043@nixpkgs.nixlore.dev>
+References: <434122@nixpkgs.nixlore.dev> <434122.rc2280219043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434338
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434122#discussion_r2280663342
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 94c847a9f32b7abe9fb6a525de46ce592e7d4c73.
+> diff --git a/nixos/lib/make-btrfs-fs.nix b/nixos/lib/make-btrfs-fs.nix
+> @@ -58,7 +58,17 @@ pkgs.stdenv.mkDerivation {
+>      cp ${sdClosureInfo}/registration ./rootImage/nix-path-registration
+>  
+>      touch $img
+> -    faketime -f "1970-01-01 00:00:01" fakeroot mkfs.btrfs -L ${volumeLabel} -U ${uuid} -r ./rootImage --shrink $img
+> +    proot -0 \
+> +      -r ./ \
+> +      -b /nix/store \
+> +      -b ${btrfs-progs}\bin\mkfs.btrfs \
+
+Correct. Removed from proposed changes.
