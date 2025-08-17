@@ -1,200 +1,36 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qman: init at 1.5.1
-Date: Sun, 17 Aug 2025 10:13:16 +0000
-Message-ID: <434438.patch.6cbacdcf8432@nixpkgs.nixlore.dev>
-In-Reply-To: <434438@nixpkgs.nixlore.dev>
-References: <434438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] versionCheckHook: add versionCheckScript parameter
+Date: Sun, 17 Aug 2025 10:17:16 +0000
+Message-ID: <434354.c3194288040@nixpkgs.nixlore.dev>
+In-Reply-To: <434354@nixpkgs.nixlore.dev>
+References: <434354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434438/commits/6cbacdcf84320cc1ce0273d53090a03719f22dd3
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434354#issuecomment-3194288040
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Lily Ballard <lily@ballards.net>
----
- pkgs/by-name/qm/qman/package.nix | 174 +++++++++++++++++++++++++++++++
- 1 file changed, 174 insertions(+)
- create mode 100644 pkgs/by-name/qm/qman/package.nix
+Hey, thanks for the quick feedback!
 
-diff --git a/pkgs/by-name/qm/qman/package.nix b/pkgs/by-name/qm/qman/package.nix
-new file mode 100644
-index 000000000000..f3848a56d2c9
---- /dev/null
-+++ b/pkgs/by-name/qm/qman/package.nix
-@@ -0,0 +1,174 @@
-+{
-+  bzip2,
-+  cunit,
-+  fetchFromGitHub,
-+  groff,
-+  lib,
-+  man,
-+  meson,
-+  ncurses,
-+  ninja,
-+  nix-update-script,
-+  pkg-config,
-+  python3Packages,
-+  stdenv,
-+  versionCheckHook,
-+  writeShellScript,
-+  xdg-utils,
-+  xz,
-+  zlib,
-+}:
-+
-+let
-+  # On darwin, skip xdg-utils and just use /usr/bin/open
-+  utils =
-+    if stdenv.hostPlatform.isDarwin then
-+      {
-+        open = "/usr/bin/open";
-+        email = writeShellScript "open-mailto" ''
-+          uris=()
-+          while (( $# )); do
-+            uris+=mailto:"$1"
-+            shift
-+          done
-+          /usr/bin/open "''${uris[@]}"
-+        '';
-+      }
-+    else
-+      {
-+        open = lib.getExe' xdg-utils "xdg-open";
-+        email = lib.getExe' xdg-utils "xdg-email";
-+      };
-+  /*
-+    We substitute some paths into the manpage.  Sticking a full store
-+    path with hash in there causes layout problems so we get rid of
-+    the hash.
-+  */
-+  escapedPathForMan =
-+    path:
-+    lib.escapeShellArg (
-+      /*
-+        I don't know manpage syntax, but the existing paths in there
-+        escape hyphens so we will too.
-+      */
-+      lib.replaceString "-" "\\-" (
-+        let
-+          result = builtins.match "${lib.escapeRegex builtins.storeDir}/[a-z0-9]{32}-(.*)" (toString path);
-+        in
-+        if result == null then toString path else "${builtins.storeDir}/…-${builtins.head result}"
-+      )
-+    );
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qman";
-+  version = "1.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "plp13";
-+    repo = "qman";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-z3ILbbwcCYZT8qabVaGnMCyZRag8djEI32i6G7cLL2A=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3Packages.cogapp
-+  ];
-+
-+  buildInputs = [
-+    bzip2
-+    ncurses
-+    xz
-+    zlib
-+  ];
-+
-+  doCheck = true;
-+  checkInputs = [ cunit ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  # qman crashes if the TERM env var isn't present
-+  versionCheckKeepEnvironment = [ "TERM" ];
-+
-+  mesonFlags = [
-+    (lib.mesonEnable "tests" finalAttrs.doCheck)
-+    /*
-+      qman by default will install a config file into /etc/xdg/qman.
-+      Rather than disable that, we're just redirecting that here,
-+      because it also installs themes and we want the themes to be
-+      available somewhere.  qman will still check
-+      /etc/xdg/qman/qman.conf even with changing this, as long as we
-+      remember to delete the qman.conf file it installs into the
-+      configdir.
-+    */
-+    (lib.mesonOption "configdir" "${placeholder "out"}/etc/xdg/qman")
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs --build src/qman_tests_list.sh
-+
-+    substituteInPlace src/config_def.py \
-+      --replace-fail /usr/bin/man ${lib.getExe man} \
-+      --replace-fail /usr/bin/groff ${lib.getExe' groff "groff"} \
-+      --replace-fail /usr/bin/whatis ${lib.getExe' man "whatis"} \
-+      --replace-fail /usr/bin/apropos ${lib.getExe' man "apropos"} \
-+      --replace-fail /usr/bin/xdg-open ${utils.open} \
-+      --replace-fail /usr/bin/xdg-email ${utils.email}
-+
-+    substituteInPlace man/qman.1 \
-+      --replace-fail /usr/bin/man ${escapedPathForMan (lib.getExe man)} \
-+      --replace-fail /usr/bin/groff ${escapedPathForMan (lib.getExe' groff "groff")} \
-+      --replace-fail /usr/bin/whatis ${escapedPathForMan (lib.getExe' man "whatis")} \
-+      --replace-fail /usr/bin/apropos ${escapedPathForMan (lib.getExe' man "apropos")} \
-+      --replace-fail '/usr/bin/xdg\-open' ${escapedPathForMan utils.open} \
-+      --replace-fail '/usr/bin/xdg\-email' ${escapedPathForMan utils.email}
-+  '';
-+
-+  /*
-+    Here's where we remember to remove the qman.conf file at our new
-+    configdir, so that way /etc/xdg/qman/qman.conf and
-+    /etc/qman/qman.conf will work.  That file does tweak a few
-+    settings away from their defaults, but that means it better
-+    matches its documentation (e.g. qman docs say mouse support is
-+    disabled by default, but the sample qman.conf file it installs
-+    enables it).
-+  */
-+  postInstall = ''
-+    rm $out/etc/xdg/qman/qman.conf
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Modern man page viewer";
-+    longDescription = ''
-+      Unix manual pages are lovely.  They are concise, well-written,
-+      complete, and downright useful.  However, the standard way of
-+      accessing them from the command-line hasn't changed since the
-+      early days.
-+
-+      Qman aims to change that.  It's a modern, full-featured manual
-+      page viewer featuring hyperlinks, web browser like navigation, a
-+      table of contents for each page, incremental search, on-line
-+      help, and more.  It also strives to be fast and tiny, so that it
-+      can be used everywhere.  For this reason, it's been written in
-+      plain C and has only minimal dependencies.
-+    '';
-+    changelog = "https://github.com/plp13/qman/tree/${finalAttrs.src.tag}#new-in-this-version";
-+    homepage = "https://github.com/plp13/qman";
-+    license = lib.licenses.bsd2;
-+    mainProgram = "qman";
-+    maintainers = with lib.maintainers; [
-+      kpbaks
-+      lilyball
-+      yiyu
-+    ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+> It should target `staging`.
+
+Yes, but I think it already does?
+
+> ### Easier to digest diff
+> In such cases where the changes include a new conditional branch, it'd be easier to review this if the `versionCheckHook/hook.sh` changes would be split to 2 commits, where the diff of the 1st of which is something like this: [...]
+> The next commit can be a pure bash formatting commit.
+
+On GitHub you can enable the "Hide whitespace" option (hidden behind the small gear icon) to make the diff more readable. Also tools like difftastic exist, but those of course require the PR to be checked out locally. I personally don't really see much value in splitting the commit this way, but if it helps reviewing this PR I will do that of course.
+
+> ### A different API suggestion
+> Do you think it'd be possible to support a simpler API for multiple arguments? I was thinking of supporting `versionCheckProgramArgsArray` which will take precedence over `versionCheckProgramArg`.
+
+The problem here is that these arguments could not contain any spaces. For example `versionCheckProgramArgsArray = [ "--version" "--foo=some arg with spaces" ]` couldn't be distinguished from `versionCheckProgramArgsArray = [ "--version" "--foo=some" "arg" "with" "spaces" ]` (see [wgpu-py](https://github.com/NixOS/nixpkgs/blob/a111590ebdb2527f2b74ce7df0019cf7ef9792ec/pkgs/development/python-modules/wgpu-py/default.nix#L137) for a concrete example). This wouldn't be a problem with `versionCheckScript`. However I do agree that your suggestion would make it simpler for consumers as they wouldn't have to use the `placeholder "out"` trick to get the program path. But maybe we could simply forward the `versionCheckProgram` variable (which already defaults to the `mainProgram` path) to the bash script, so you would write something like `versionCheckScript = "$versionCheckProgram version --foo --bar";`?
+
+Besides supporting more than one argument, another advantage of `versionCheckScript` is that it would allow for more complex commands, for example if you need to write something to stdin like in [mini-calc](https://github.com/NixOS/nixpkgs/blob/a111590ebdb2527f2b74ce7df0019cf7ef9792ec/pkgs/by-name/mi/mini-calc/package.nix#L32) or if you need to chain multiple commands to extract the version like in [menulibre](https://github.com/NixOS/nixpkgs/blob/a111590ebdb2527f2b74ce7df0019cf7ef9792ec/pkgs/by-name/me/menulibre/package.nix#L53) or [lib25519](https://github.com/NixOS/nixpkgs/blob/a111590ebdb2527f2b74ce7df0019cf7ef9792ec/pkgs/by-name/li/lib25519/package.nix#L64).
+
+> I don't like how Bash is pulled there - it is too complex IMO for something which is already almost supported. BTW this would make the diff easier to digest, as you'd simply set differently the `command` Bash array.
+
+Hm, doesn't `mkDerivation` itself already pull in bash? Is there any other application for setup hooks than to use them in other derivations? Maybe we could use `stdenvNoCC.shell` instead? It looks like this would also use `bashNonInteractive` instead of `bashInteractive` (which `bash` is an alias of).
