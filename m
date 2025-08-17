@@ -1,15 +1,19 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgsl-analyzer: don't build xtask
-Date: Sun, 17 Aug 2025 16:34:37 +0000
-Message-ID: <432821.c3194494387@nixpkgs.nixlore.dev>
-In-Reply-To: <432821@nixpkgs.nixlore.dev>
-References: <432821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocket-id: 1.6.4 -> 1.7.0
+Date: Sun, 17 Aug 2025 17:14:36 +0000
+Message-ID: <432938.r3126410145@nixpkgs.nixlore.dev>
+In-Reply-To: <432938@nixpkgs.nixlore.dev>
+References: <432938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432821#issuecomment-3194494387
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432938#pullrequestreview-3126410145
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not seeing any significant change to be honest, in the build logs, `xtask` is still being built.
+Approved.
+
+Tested basic functionality on our server.
+
+Reviewed-by: ymstnt <ymstnt@users.noreply.github.com>
