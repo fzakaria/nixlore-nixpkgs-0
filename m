@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql: 0.275.5 -> 0.278.0
-Date: Sun, 17 Aug 2025 19:53:21 +0000
-Message-ID: <429315.c3194615201@nixpkgs.nixlore.dev>
-In-Reply-To: <429315@nixpkgs.nixlore.dev>
-References: <429315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kawa: init at 3.1.1
+Date: Sun, 17 Aug 2025 22:19:17 +0000
+Message-ID: <429133.rc2281040480@nixpkgs.nixlore.dev>
+In-Reply-To: <429133.rc2258016910@nixpkgs.nixlore.dev>
+References: <429133@nixpkgs.nixlore.dev> <429133.rc2258016910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429315#issuecomment-3194615201
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429133#discussion_r2281040480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required update `python3Packages.strawberry-django` package.
+> diff --git a/pkgs/by-name/ka/kawa/package.nix b/pkgs/by-name/ka/kawa/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    # Install info files
+> +    mkdir -p $out/share/info
+> +    cp doc/*.info* $out/share/info/
+> +
+> +    # Install man pages
+> +    mkdir -p $out/share/man/man1
+> +    cp doc/kawa.man $out/share/man/man1/kawa.1
+> +    cp doc/qexo.man $out/share/man/man1/qexo.1
+
+The file is missing .1 file extension
