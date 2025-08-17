@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] packages-config.nix: don't index stuff thats not getting evaled
-Date: Sun, 17 Aug 2025 16:21:38 +0000
-Message-ID: <434501.r3126392760@nixpkgs.nixlore.dev>
-In-Reply-To: <434501@nixpkgs.nixlore.dev>
-References: <434501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.shd101wyy.markdown-preview-enhanced: 0.8.18 -> 0.8.19
+Date: Sun, 17 Aug 2025 16:22:46 +0000
+Message-ID: <434421.merged.1755447766@nixpkgs.nixlore.dev>
+In-Reply-To: <434421@nixpkgs.nixlore.dev>
+References: <434421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#pullrequestreview-3126392760
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434421
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I like the general direction, this gives us 24924 new packages to build for hydra. I don't think we can do it like this.
+Merged into master as c9ecd76271d5853124f162e2d03caeeb3e4b1efb.
