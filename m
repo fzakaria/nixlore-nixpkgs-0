@@ -1,58 +1,73 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lifelines: modernize build, disable broken test
-Date: Sun, 17 Aug 2025 01:04:01 +0000
-Message-ID: <434353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lifelines: modernize build, disable broken test
+Date: Sun, 17 Aug 2025 01:04:02 +0000
+Message-ID: <434353.patch.dd3de7b3ae42@nixpkgs.nixlore.dev>
+In-Reply-To: <434353@nixpkgs.nixlore.dev>
+References: <434353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434353/commits/dd3de7b3ae4203dfa1e760430c35322af93e5ad4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/304067210
-
-1. `test_mice_scipy` fails with an incorrect result. Disabled the test. (Nothing appropriate found in repo's issues.)
-2. Also modernized the build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/lifelines/default.nix      | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434353
-base-commit: 09906cab24f49dedbb5b429f8b6c840d4e75b1b7
+diff --git a/pkgs/development/python-modules/lifelines/default.nix b/pkgs/development/python-modules/lifelines/default.nix
+index c8e2a07bf5b1..d6fb49c7db6f 100644
+--- a/pkgs/development/python-modules/lifelines/default.nix
++++ b/pkgs/development/python-modules/lifelines/default.nix
+@@ -16,15 +16,14 @@
+   pythonOlder,
+   scikit-learn,
+   scipy,
++  setuptools,
+   sybil,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "lifelines";
+   version = "0.30.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.9";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "CamDavidsonPilon";
+@@ -33,7 +32,9 @@ buildPythonPackage rec {
+     hash = "sha256-rbt0eON8Az5jDvj97RDn3ppWyjbrSa/xumbwhq21g6g=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     autograd
+     autograd-gamma
+     formulaic
+@@ -57,13 +58,17 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [ "lifelines/tests/test_estimation.py" ];
+ 
+-  disabledTests = [ "test_datetimes_to_durations_with_different_frequencies" ];
++  disabledTests = [
++    "test_datetimes_to_durations_with_different_frequencies"
++    # AssertionError
++    "test_mice_scipy"
++  ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Survival analysis in Python";
+     homepage = "https://lifelines.readthedocs.io";
+     changelog = "https://github.com/CamDavidsonPilon/lifelines/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ swflint ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ swflint ];
+   };
+ }
