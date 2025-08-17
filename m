@@ -1,19 +1,30 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.0.0-1.25319.11 -> 5.0.0-2.25371.17
-Date: Sun, 17 Aug 2025 21:11:11 +0000
-Message-ID: <434481.r3126462760@nixpkgs.nixlore.dev>
-In-Reply-To: <434481@nixpkgs.nixlore.dev>
-References: <434481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lifelines: modernize build, disable broken test
+Date: Sun, 17 Aug 2025 21:12:35 +0000
+Message-ID: <434353.c3194654951@nixpkgs.nixlore.dev>
+In-Reply-To: <434353@nixpkgs.nixlore.dev>
+References: <434353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434481#pullrequestreview-3126462760
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434353#issuecomment-3194654951
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thank you! I think the commit will need to be squashed before merge though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+Command: `nixpkgs-review pr 434353`
+Commit: `dd3de7b3ae4203dfa1e760430c35322af93e5ad4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
