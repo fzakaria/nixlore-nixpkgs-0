@@ -1,27 +1,15 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.eaf-map: init at 0-unstable-2025-07-04
-Date: Sun, 17 Aug 2025 14:49:01 +0000
-Message-ID: <434392.rc2280909705@nixpkgs.nixlore.dev>
-In-Reply-To: <434392.rc2280842408@nixpkgs.nixlore.dev>
-References: <434392@nixpkgs.nixlore.dev> <434392.rc2280842408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 139.0.3405.86 -> 139.0.3405.102
+Date: Sun, 17 Aug 2025 14:50:23 +0000
+Message-ID: <434484.merged.1755442223@nixpkgs.nixlore.dev>
+In-Reply-To: <434484@nixpkgs.nixlore.dev>
+References: <434484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434392#discussion_r2280909705
-X-GitHub-Login: thattemperature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434484
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-map/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/eaf-map/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +     "*.py"
-> +     "*.js"
-> +     "src")
-> +  '';
-> +
-> +  postInstall = ''
-> +    LISPDIR=$out/share/emacs/site-lisp/elpa/${finalAttrs.ename}-${finalAttrs.melpaVersion}
-> +    cp -r node_modules $LISPDIR/
-
-Nice change! It speed up Emacs startup very much, especially when there are many EAF applications. I would like to apply this to other EAF applications.
+Merged into release-25.05 as cd32a774ac52caaa03bcfc9e7591ac8c18617ced.
