@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.37.0 -> 2.38.0
-Date: Sun, 17 Aug 2025 09:53:02 +0000
-Message-ID: <432518.c3194275501@nixpkgs.nixlore.dev>
-In-Reply-To: <432518@nixpkgs.nixlore.dev>
-References: <432518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: build scripts_gdb
+Date: Sun, 17 Aug 2025 11:03:18 +0000
+Message-ID: <432405.r3126298614@nixpkgs.nixlore.dev>
+In-Reply-To: <432405@nixpkgs.nixlore.dev>
+References: <432405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432518#issuecomment-3194275501
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432405#pullrequestreview-3126298614
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Looks fine
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
