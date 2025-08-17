@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Full: obsolete and remove
-Date: Sun, 17 Aug 2025 01:25:33 +0000
-Message-ID: <433833.rc2280673517@nixpkgs.nixlore.dev>
-In-Reply-To: <433833.rc2278567407@nixpkgs.nixlore.dev>
-References: <433833@nixpkgs.nixlore.dev> <433833.rc2278567407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: 0.2.0 -> 0.4.1
+Date: Sun, 17 Aug 2025 02:24:07 +0000
+Message-ID: <433762.merged.1755397447@nixpkgs.nixlore.dev>
+In-Reply-To: <433762@nixpkgs.nixlore.dev>
+References: <433762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433833#discussion_r2280673517
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433762
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
-> @@ -1,34 +1,86 @@
-> [...]
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    xvfb-run -w 10 -s "-screen 0 1920x1080x24" \
-> +      python -m unittest test.test_tkinter
-> +
-> +    runHook postCheck
-> +  '';
-> +
-
-Added.
+Merged into master as 1fa26401ef96a2621f6ea98722dd8a71a384c781.
