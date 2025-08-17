@@ -1,65 +1,88 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fooyin: 0.8.1 -> 0.9.1
-Date: Sun, 17 Aug 2025 18:59:13 +0000
-Message-ID: <434530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fooyin: 0.8.1 -> 0.9.1
+Date: Sun, 17 Aug 2025 18:59:14 +0000
+Message-ID: <434530.patch.e055d18e54ab@nixpkgs.nixlore.dev>
+In-Reply-To: <434530@nixpkgs.nixlore.dev>
+References: <434530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434530/commits/e055d18e54ab8005c780aba2a3402579fd0451b7
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bumps to 0.9.1
-- Add multi-track fix patch
-- Adds icu dependency
-- Swap to tag
-- Adds changelog link
-
-Changelog:
-- 0.9.1: https://github.com/fooyin/fooyin/releases/tag/v0.9.1
-- 0.9.0: https://github.com/fooyin/fooyin/releases/tag/v0.9.0
-
-Compare: https://github.com/fooyin/fooyin/compare/v0.8.1...v0.9.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fo/fooyin/package.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434530
-base-commit: ebdfb5d0aa2cd41144fce9f152ae05a468075664
+diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
+index e2341b74e49b..3f10ba5aaf4d 100644
+--- a/pkgs/by-name/fo/fooyin/package.nix
++++ b/pkgs/by-name/fo/fooyin/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   pkg-config,
+   alsa-lib,
+@@ -17,18 +18,18 @@
+   libopenmpt,
+   game-music-emu,
+   SDL2,
+-  fetchpatch,
++  icu,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fooyin";
+-  version = "0.8.1";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ludouzi";
+     repo = "fooyin";
+-    rev = "v" + finalAttrs.version;
+-    hash = "sha256-pkzBuJkZs76m7I/9FPt5GxGa8v2CDNR8QAHaIAuKN4w=";
++    tag = "v" + finalAttrs.version;
++    hash = "sha256-549AtdldAPFengQsVXMnZI0mVzUwgKgUKAfR0Ro3s2I=";
+   };
+ 
+   buildInputs = [
+@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     kdePackages.qtwayland
+     taglib
+     ffmpeg
++    icu
+     kdsingleapplication
+     # output plugins
+     alsa-lib
+@@ -66,20 +68,21 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "INSTALL_FHS" true)
+   ];
+ 
++  env.LANG = "C.UTF-8";
++
+   # Remove after next release
+   patches = [
+     (fetchpatch {
+-      name = "qbrush.patch";
+-      url = "https://github.com/fooyin/fooyin/commit/e44e08abb33f01fe85cc896170c55dbf732ffcc9.patch";
+-      hash = "sha256-soDj/SFctxxsnkePv4dZgyDHYD2eshlEziILOZC4ddM=";
++      name = "multi-track-fix.patch";
++      url = "https://github.com/fooyin/fooyin/commit/cffe88058e96c44e563e927d8a4a903e28246020.patch";
++      hash = "sha256-qNAR3xHZHzI/4RCWKzBbv1mX39xs7KMo/TpaDUYvSvc=";
+     })
+   ];
+ 
+-  env.LANG = "C.UTF-8";
+-
+   meta = {
+     description = "Customisable music player";
+     homepage = "https://www.fooyin.org/";
++    changelog = "https://github.com/fooyin/fooyin/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     downloadPage = "https://github.com/fooyin/fooyin";
+     mainProgram = "fooyin";
+     license = lib.licenses.gpl3Only;
