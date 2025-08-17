@@ -1,31 +1,42 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.zoomerjoin: fixed build
-Date: Sun, 17 Aug 2025 18:44:22 +0000
-Message-ID: <434526.patch.4cdebfcb419b@nixpkgs.nixlore.dev>
-In-Reply-To: <434526@nixpkgs.nixlore.dev>
-References: <434526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ansible-compat: 25.8.0 -> 25.8.1
+Date: Sun, 17 Aug 2025 18:45:44 +0000
+Message-ID: <434250.c3194580969@nixpkgs.nixlore.dev>
+In-Reply-To: <434250@nixpkgs.nixlore.dev>
+References: <434250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434526/commits/4cdebfcb419bdfea980b416b0afc25559b3c929a
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434250#issuecomment-3194580969
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 724a44285919..4406d77fe25e 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1976,7 +1976,7 @@ let
-     });
- 
-     zoomerjoin = old.zoomerjoin.overrideAttrs (attrs: {
--      nativeBuildInputs = [ pkgs.cargo ] ++ attrs.nativeBuildInputs;
-+      nativeBuildInputs = [ pkgs.cargo pkgs.rustc ] ++ attrs.nativeBuildInputs;
-       postPatch = "patchShebangs configure";
-     });
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434250`
+Commit: `309f3f499f6eb76a01c52265fb30b2f87685da0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- molecule (python313Packages.molecule)
+- molecule.dist (python313Packages.molecule.dist)
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.molecule
+- python312Packages.molecule.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python313Packages.ansible-compat
+- python313Packages.ansible-compat.dist
+- python313Packages.pytest-ansible
+- python313Packages.pytest-ansible.dist
