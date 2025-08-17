@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jftui: 0.7.4 -> 0.7.5
-Date: Sun, 17 Aug 2025 23:50:38 +0000
-Message-ID: <434225.merged.1755474638@nixpkgs.nixlore.dev>
-In-Reply-To: <434225@nixpkgs.nixlore.dev>
-References: <434225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_12_9: switch to libxml2_13 that has patches for 5 CVEs
+Date: Sun, 17 Aug 2025 23:51:36 +0000
+Message-ID: <434331.c3194736783@nixpkgs.nixlore.dev>
+In-Reply-To: <434331@nixpkgs.nixlore.dev>
+References: <434331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434225
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434331#issuecomment-3194736783
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57a48d3d31e667d88147ff52b21a24ffde918a6.
+> https://github.com/NixOS/nixpkgs/blob/ad7196ae55c295f53a7d1ec39e4a06d922f3b899/pkgs/development/libraries/libxml2/default.nix#L54-L78
+> 
+> #425246
+> 
+> We have backports of the CVE fixes, which is all we need. 25.05 is globally stuck on a patched 2.13.8 libxml, because updating would be a breaking change. We don't need this override on 25.05 at all, and as such we basically already did all the relevant backports.
+
+I completely forgot about backporting those, thanks for the reminder. Yeah in that case it should be straightforward to backport this PR.
