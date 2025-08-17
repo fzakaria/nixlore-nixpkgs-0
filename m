@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-08-10
-Date: Sun, 17 Aug 2025 17:14:59 +0000
-Message-ID: <432489.c3194521419@nixpkgs.nixlore.dev>
-In-Reply-To: <432489@nixpkgs.nixlore.dev>
-References: <432489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli: 1.0.30 -> 1.4.0
+Date: Sun, 17 Aug 2025 17:19:17 +0000
+Message-ID: <432465.c3194524021@nixpkgs.nixlore.dev>
+In-Reply-To: <432465@nixpkgs.nixlore.dev>
+References: <432465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3194521419
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432465#issuecomment-3194524021
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both enblend-enfuse and gnome-disk-utility were failing to build due to missing dependencies
+Hey, can you please bump the version to 1.4.0?
