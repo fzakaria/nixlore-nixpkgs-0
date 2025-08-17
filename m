@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peazip: 10.6.0 -> 10.6.1
-Date: Sun, 17 Aug 2025 16:43:32 +0000
-Message-ID: <434507.patch.d358e0fdc9ef@nixpkgs.nixlore.dev>
-In-Reply-To: <434507@nixpkgs.nixlore.dev>
-References: <434507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-extensions.ms-dotnettools.csdevkit:_swit?= =?utf-8?q?ch_to_libxml2=5F13_that_=E2=80=A6?=
+Date: Sun, 17 Aug 2025 16:45:25 +0000
+Message-ID: <434468.c3194500343@nixpkgs.nixlore.dev>
+In-Reply-To: <434468@nixpkgs.nixlore.dev>
+References: <434468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434507/commits/d358e0fdc9ef0a6fd1b4f4161bc42c2bf55713e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434468#issuecomment-3194500343
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peazip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't get why the rollback if the safe 2.14 version is being used in this, as opposed to the vendored libxml and overriden downgrades you mentioned in your original issue.
 
-diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
-index 186b9b245453..06baea3e7fa4 100644
---- a/pkgs/by-name/pe/peazip/package.nix
-+++ b/pkgs/by-name/pe/peazip/package.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "peazip";
--  version = "10.6.0";
-+  version = "10.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "peazip";
-     repo = "peazip";
-     rev = finalAttrs.version;
--    hash = "sha256-oRgsT2j5P6jbaBAgLMGArJ+pCVSgC/CJcHM45mRw6Bs=";
-+    hash = "sha256-y+q4S3XHkN2dvHMaRxPQwK9l9LaA5rGvrzzZ+x76qUQ=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/peazip-sources";
- 
+Is there any benefits to this switch?
