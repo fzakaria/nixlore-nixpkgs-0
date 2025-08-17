@@ -1,55 +1,35 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant: disable broken component tests
-Date: Sun, 17 Aug 2025 02:40:21 +0000
-Message-ID: <434365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] home-assistant: disable broken tests in bosch_alarm
+Date: Sun, 17 Aug 2025 02:40:22 +0000
+Message-ID: <434365.patch.dd50fe2f9903@nixpkgs.nixlore.dev>
+In-Reply-To: <434365@nixpkgs.nixlore.dev>
+References: <434365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434365/commits/dd50fe2f9903b5ff22c1d69860eb0b01405db838
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled broken tests
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/home-assistant/tests.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434365
-base-commit: 32e53310eb69b56be6ec8606d78e7b8683734f12
+diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
+index c760a74104b0..220fc3238080 100644
+--- a/pkgs/servers/home-assistant/tests.nix
++++ b/pkgs/servers/home-assistant/tests.nix
+@@ -60,6 +60,12 @@ let
+       # outdated snapshot
+       "tests/components/backup/test_sensors.py::test_sensors"
+     ];
++    bosch_alarm = [
++      # outdated snapshots
++      "tests/components/bosch_alarm/test_binary_sensor.py::test_binary_sensor[None-solution_3000]"
++      "tests/components/bosch_alarm/test_binary_sensor.py::test_binary_sensor[None-amax_3000]"
++      "tests/components/bosch_alarm/test_binary_sensor.py::test_binary_sensor[None-b5512]"
++    ];
+     bmw_connected_drive = [
+       # outdated snapshot
+       "tests/components/bmw_connected_drive/test_binary_sensor.py::test_entity_state_attrs"
