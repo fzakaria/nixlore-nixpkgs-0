@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: fix systemdLibs dependency
-Date: Sun, 17 Aug 2025 14:53:21 +0000
-Message-ID: <433749.c3194437432@nixpkgs.nixlore.dev>
-In-Reply-To: <433749@nixpkgs.nixlore.dev>
-References: <433749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
+Date: Sun, 17 Aug 2025 14:54:12 +0000
+Message-ID: <433722.rc2280911593@nixpkgs.nixlore.dev>
+In-Reply-To: <433722.rc2280901647@nixpkgs.nixlore.dev>
+References: <433722@nixpkgs.nixlore.dev> <433722.rc2280901647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433749#issuecomment-3194437432
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2280911593
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther I think here we have an example where a `staging` PR fails «no PR failures» due to the docs build being cancelled due to timeout, a not-so-surprising thing to happen on `staging` — what is the case where «cancelled» should actually be treated as hard-failure in this workflow?
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -31,6 +31,7 @@ default-package-overrides:
+>    - hiedb < 0.7
+>    # 2025-08-03: need to match stackage version of hosc
+>    - hsc3 >= 0.21 && < 0.22
+> +  - liquid-fixpoint
+
+Ah, sorry, I guess I still don't understand how the whole thing works. I thought to add a package that's not on Stackage you need to write it down somewhere here...
