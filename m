@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-authenticator: init at 1.0.0
-Date: Sun, 17 Aug 2025 19:43:10 +0000
-Message-ID: <429909.c3194610132@nixpkgs.nixlore.dev>
-In-Reply-To: <429909@nixpkgs.nixlore.dev>
-References: <429909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.0.0-1.25319.11 -> 5.0.0-2.25371.17
+Date: Sun, 17 Aug 2025 21:11:41 +0000
+Message-ID: <429874.c3194654554@nixpkgs.nixlore.dev>
+In-Reply-To: <429874@nixpkgs.nixlore.dev>
+References: <429874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429909#issuecomment-3194610132
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429874#issuecomment-3194654554
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2517
+in favor of https://github.com/NixOS/nixpkgs/pull/434481
