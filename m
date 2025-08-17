@@ -1,173 +1,92 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] capnproto: fix fibers on static builds
-Date: Sun, 17 Aug 2025 17:03:03 +0000
-Message-ID: <434509.patch.eba3d184d02f@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] wlx-overlay-s: make openvr support optional, disable on aarch64-linux
+Date: Sun, 17 Aug 2025 17:03:04 +0000
+Message-ID: <434509.patch.64813207ad0b@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/eba3d184d02f0ad23ddf531e4bc46a3eb64cf25e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/64813207ad0b26bfb4b35156d4cd1adac5f790ba
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was broken (https://git.lix.systems/lix-project/lix/issues/955) and
-it's just us not using libucontext (and the libucontext package being
-broken).
+wlx-overlay-s uses
+https://github.com/galister/ovr_overlay_oyasumi/pull/2, which pulls in a
+version of ovr_overlay_sys with a build.rs file that doesn't build on
+aarch64-linux.
 
-Fibers should basically be supported on all platforms that matter and
-it's mostly just some packaging mishaps that stop them from working, so
-we want to turn on the requirement by default so that it works.
+https://github.com/galister/ovr_overlay_oyasumi is a fork of
+https://github.com/Raphiiko/ovr_overlay_oyasumi, which is a fork of
+https://github.com/TheButlah/ovr_overlay, with the latter not updated in
+two years.
 
-(cherry picked from commit 784852621a62a165a11752c09611505969a758bb)
+Luckily openvr is kinda discouraged, and openxr is the new kid on the
+block, and openvr support can be feature-flagged out.
+
+So let's do this, by adding a withOpenVr option to the derivation, that
+defaults to false on aarch64-linux, unbreaking it there.
+
+We still keep openvr support for x86_64-linux enabled, to not regress
+experience for people already using openvr on x86_64-linux.
+
+(cherry picked from commit 7e8402ce4e67aa0bba19ed90e6be1b8c8fa65cd9)
 ---
- .../ca/capnproto/fix-libucontext.patch        | 74 +++++++++++++++++++
- pkgs/by-name/ca/capnproto/package.nix         | 23 +++++-
- 2 files changed, 95 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ca/capnproto/fix-libucontext.patch
+ pkgs/by-name/wl/wlx-overlay-s/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/capnproto/fix-libucontext.patch b/pkgs/by-name/ca/capnproto/fix-libucontext.patch
-new file mode 100644
-index 000000000000..93c2b99d91a0
---- /dev/null
-+++ b/pkgs/by-name/ca/capnproto/fix-libucontext.patch
-@@ -0,0 +1,74 @@
-+From f26dd335c8650a2f8ab7d6e4fb5dfc40ee6af618 Mon Sep 17 00:00:00 2001
-+From: Jade Lovelace <software@lfcode.ca>
-+Date: Sun, 10 Aug 2025 10:54:14 +0000
-+Subject: [PATCH] fix: include libucontext in Requires.private in cmake builds
-+
-+This is required so that static musl actually links to libucontext
-+correctly to get setcontext/etc for fibers.
-+---
-+ c++/CMakeLists.txt           | 4 ++++
-+ c++/configure.ac             | 4 ++++
-+ c++/pkgconfig/kj-async.pc.in | 1 +
-+ 3 files changed, 9 insertions(+)
-+
-+diff --git a/c++/CMakeLists.txt b/c++/CMakeLists.txt
-+index f335f12f7c..b2a24e40e0 100644
-+--- a/c++/CMakeLists.txt
-++++ b/c++/CMakeLists.txt
-+@@ -96,6 +96,9 @@ set_property(CACHE WITH_FIBERS PROPERTY STRINGS AUTO ON OFF)
-+ # CapnProtoConfig.cmake.in needs this variable.
-+ set(_WITH_LIBUCONTEXT OFF)
-+ 
-++# Used by pkg-config files
-++set(ASYNC_REQUIRES_PRIVATE "")
-++
-+ if (WITH_FIBERS OR WITH_FIBERS STREQUAL "AUTO")
-+   set(_capnp_fibers_found OFF)
-+   if (WIN32 OR CYGWIN)
-+@@ -116,6 +119,7 @@ if (WITH_FIBERS OR WITH_FIBERS STREQUAL "AUTO")
-+         if (libucontext_FOUND)
-+           set(_WITH_LIBUCONTEXT ON)
-+           set(_capnp_fibers_found ON)
-++          set(ASYNC_REQUIRES_PRIVATE "${ASYNC_REQUIRES_PRIVATE} libucontext")
-+         endif()
-+       else()
-+         set(_capnp_fibers_found OFF)
-+diff --git a/c++/configure.ac b/c++/configure.ac
-+index a2de7aac80..ce3c632e8c 100644
-+--- a/c++/configure.ac
-++++ b/c++/configure.ac
-+@@ -216,6 +216,8 @@ AS_IF([test "$with_fibers" != no], [
-+   ])
-+ ])
-+ 
-++ASYNC_REQUIRES_PRIVATE=""
-++
-+ # Check for library support necessary for fibers.
-+ AS_IF([test "$with_fibers" != no], [
-+   case "${host_os}" in
-+@@ -241,6 +243,7 @@ AS_IF([test "$with_fibers" != no], [
-+         ])
-+         AS_IF([test "$ucontext_supports_fibers" = yes], [
-+           ASYNC_LIBS="$ASYNC_LIBS -lucontext"
-++          ASYNC_REQUIRES_PRIVATE="$ASYNC_REQUIRES_PRIVATE libucontext"
-+           with_fibers=yes
-+         ], [
-+           AS_IF([test "$with_fibers" = yes], [
-+@@ -259,6 +262,7 @@ AS_IF([test "$with_fibers" = yes], [
-+ ], [
-+   CXXFLAGS="$CXXFLAGS -DKJ_USE_FIBERS=0"
-+ ])
-++AC_SUBST(ASYNC_REQUIRES_PRIVATE, $ASYNC_REQUIRES_PRIVATE)
-+ 
-+ # CapnProtoConfig.cmake.in needs these variables,
-+ # we force them to NO because we don't need the CMake dependency for them,
-+diff --git a/c++/pkgconfig/kj-async.pc.in b/c++/pkgconfig/kj-async.pc.in
-+index 49d5ff6996..41aae28555 100644
-+--- a/c++/pkgconfig/kj-async.pc.in
-++++ b/c++/pkgconfig/kj-async.pc.in
-+@@ -8,4 +8,5 @@ Description: Basic utility library called KJ (async part)
-+ Version: @VERSION@
-+ Libs: -L${libdir} -lkj-async @ASYNC_LIBS@ @PTHREAD_CFLAGS@ @PTHREAD_LIBS@ @STDLIB_FLAG@
-+ Requires: kj = @VERSION@
-++Requires.private: @ASYNC_REQUIRES_PRIVATE@
-+ Cflags: -I${includedir} @ASYNC_LIBS@ @PTHREAD_CFLAGS@ @STDLIB_FLAG@ @CAPNP_LITE_FLAG@
-diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
-index 59c8a631bc2b..0cc1208c534d 100644
---- a/pkgs/by-name/ca/capnproto/package.nix
-+++ b/pkgs/by-name/ca/capnproto/package.nix
-@@ -1,11 +1,14 @@
- {
-   binutils,
-   lib,
-+  libucontext,
-+  pkg-config,
-   clangStdenv,
-   fetchFromGitHub,
-   cmake,
-   openssl,
-   zlib,
-+  nix-update-script,
+diff --git a/pkgs/by-name/wl/wlx-overlay-s/package.nix b/pkgs/by-name/wl/wlx-overlay-s/package.nix
+index a6a77dd7a82a..597225f104b6 100644
+--- a/pkgs/by-name/wl/wlx-overlay-s/package.nix
++++ b/pkgs/by-name/wl/wlx-overlay-s/package.nix
+@@ -22,6 +22,8 @@
+   testers,
+   wayland,
+   wlx-overlay-s,
++  # openvr support is broken on aarch64-linux
++  withOpenVr ? !stdenv.hostPlatform.isAarch64,
  }:
  
- let
-@@ -40,12 +43,22 @@ clangStdenv.mkDerivation rec {
-     hash = "sha256-gxkko7LFyJNlxpTS+CWOd/p9x/778/kNIXfpDGiKM2A=";
+ rustPlatform.buildRustPackage rec {
+@@ -37,6 +39,17 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-em5sWSty2/pZp2jTwBnLUIBgPOcoMpwELwj984XYf+k=";
+ 
++  # explicitly only add openvr if withOpenVr is set to true.
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    "openxr"
++    "osc"
++    "x11"
++    "wayland"
++    "wayvr"
++  ]
++  ++ lib.optional withOpenVr "openvr";
++
+   nativeBuildInputs = [
+     makeWrapper
+     pkg-config
+@@ -52,11 +65,11 @@ rustPlatform.buildRustPackage rec {
+     libXext
+     libXrandr
+     libxkbcommon
+-    openvr
+     openxr-loader
+     pipewire
+     wayland
+-  ];
++  ]
++  ++ lib.optional withOpenVr openvr;
+ 
+   env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
+ 
+@@ -79,7 +92,7 @@ rustPlatform.buildRustPackage rec {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ Scrumplex ];
+     platforms = lib.platforms.linux;
+-    broken = stdenv.hostPlatform.isAarch64;
++    broken = stdenv.hostPlatform.isAarch64 && withOpenVr;
+     mainProgram = "wlx-overlay-s";
    };
- 
--  nativeBuildInputs = [ cmake ];
-+  patches = [
-+    # https://github.com/capnproto/capnproto/pull/2377
-+    ./fix-libucontext.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-   propagatedBuildInputs = [
-     openssl
-     zlib
-   ]
--  ++ lib.optional (clangStdenv.cc.isClang && clangStdenv.hostPlatform.isStatic) empty-libgcc_eh;
-+  ++ lib.optional (clangStdenv.cc.isClang && clangStdenv.hostPlatform.isStatic) empty-libgcc_eh
-+  # musl doesn't ship getcontext/setcontext unlike basically every other libc
-+  ++ lib.optional clangStdenv.hostPlatform.isMusl libucontext;
- 
-   # FIXME: separate the binaries from the stuff that user systems actually use
-   # This runs into a terrible UX issue in Lix and I just don't want to debug it
-@@ -55,6 +68,10 @@ clangStdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-+    # merely requires setcontext/getcontext (libc), lix expects fibers to
-+    # be available, and we want to make sure that the build will fail if
-+    # it breaks
-+    (lib.cmakeBool "WITH_FIBERS" true)
-     # Take optimization flags from CXXFLAGS rather than cmake injecting them
-     (lib.cmakeFeature "CMAKE_BUILD_TYPE" "None")
-   ];
-@@ -66,6 +83,8 @@ clangStdenv.mkDerivation rec {
- 
-   separateDebugInfo = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     homepage = "https://capnproto.org/";
-     description = "Cap'n Proto cerealization protocol";
+ }
