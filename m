@@ -1,39 +1,106 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] openxr-loader: 1.1.49 -> 1.1.50
-Date: Sun, 17 Aug 2025 17:04:10 +0000
-Message-ID: <434509.patch.bea0e02fc851@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] rustdesk-flutter: 1.3.9 -> 1.4.0
+Date: Sun, 17 Aug 2025 17:04:11 +0000
+Message-ID: <434509.patch.80664ff1eacc@nixpkgs.nixlore.dev>
 In-Reply-To: <434509@nixpkgs.nixlore.dev>
 References: <434509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/bea0e02fc85107f3e9d8dc6f2613d8470dc28697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509/commits/80664ff1eacc14c21e1ba16d907bf13b4d4d78a5
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 643032ea4fdfc92b01d20826e04abecfb4592adb)
+(cherry picked from commit 6d4f1aa1312e449463a0c7ad53a7bf8b031ed47a)
 ---
- pkgs/by-name/op/openxr-loader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rustdesk-flutter/package.nix  |  8 ++--
+ .../rustdesk-flutter/update-cargo-lock.patch  | 40 -------------------
+ 2 files changed, 3 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/by-name/ru/rustdesk-flutter/update-cargo-lock.patch
 
-diff --git a/pkgs/by-name/op/openxr-loader/package.nix b/pkgs/by-name/op/openxr-loader/package.nix
-index 4605a1ba0e1a..08131917a964 100644
---- a/pkgs/by-name/op/openxr-loader/package.nix
-+++ b/pkgs/by-name/op/openxr-loader/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openxr-loader";
--  version = "1.1.49";
-+  version = "1.1.50";
+diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+index 0a2de1765d53..9920e05af097 100644
+--- a/pkgs/by-name/ru/rustdesk-flutter/package.nix
++++ b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+@@ -63,14 +63,14 @@ let
+ in
+ flutter.buildFlutterApplication rec {
+   pname = "rustdesk";
+-  version = "1.3.9";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenXR-SDK-Source";
-     tag = "release-${version}";
--    hash = "sha256-fQmS8oJZ7Oy/miKCtOQGSvZFDIEMFOcUyz2D6P8hNZY=";
-+    hash = "sha256-/5zw9tj7F0cxhzyIRf8njoYB9moJFYLEjDeqe0OBr34=";
+     owner = "rustdesk";
+     repo = "rustdesk";
+     tag = version;
+     fetchSubmodules = true;
+-    hash = "sha256-DvFsHrYLdAaEh2cXF8Zp5AvyG8Okiy2guW/r2x7Kz4U=";
++    hash = "sha256-fuS2ENrMlzk1AIZGZp4M3ZbsHks5TFW2pRQEGzsTThQ=";
    };
  
-   nativeBuildInputs = [
+   strictDeps = true;
+@@ -100,7 +100,7 @@ flutter.buildFlutterApplication rec {
+       src
+       patches
+       ;
+-    hash = "sha256-D64W2+eBR2RGiN+puJW3QIO1334SgOOHv5fws5r3wmg=";
++    hash = "sha256-9DjfGfTs8/J9XPZmWXCibyRib1/abnWzznQn6A5Tw2I=";
+   };
+ 
+   dontCargoBuild = true;
+@@ -152,8 +152,6 @@ flutter.buildFlutterApplication rec {
+ 
+   patches = [
+     ./make-build-reproducible.patch
+-    # Multiple version of core-foundation-sys will make fetchCargoVendor unhappy. Keep one of it.
+-    ./update-cargo-lock.patch
+   ];
+ 
+   prepareBuildRunner = ''
+diff --git a/pkgs/by-name/ru/rustdesk-flutter/update-cargo-lock.patch b/pkgs/by-name/ru/rustdesk-flutter/update-cargo-lock.patch
+deleted file mode 100644
+index d78e8e76ac3e..000000000000
+--- a/pkgs/by-name/ru/rustdesk-flutter/update-cargo-lock.patch
++++ /dev/null
+@@ -1,40 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index e8ed6c42e..3e90da8fc 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -1178,7 +1178,7 @@ name = "core-foundation"
+- version = "0.9.3"
+- source = "git+https://github.com/madsmtm/core-foundation-rs.git?rev=7d593d016175755e492a92ef89edca68ac3bd5cd#7d593d016175755e492a92ef89edca68ac3bd5cd"
+- dependencies = [
+-- "core-foundation-sys 0.8.6 (git+https://github.com/madsmtm/core-foundation-rs.git?rev=7d593d016175755e492a92ef89edca68ac3bd5cd)",
+-+ "core-foundation-sys",
+-  "libc",
+- ]
+- 
+-@@ -1188,7 +1188,7 @@ version = "0.9.4"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f"
+- dependencies = [
+-- "core-foundation-sys 0.8.6 (registry+https://github.com/rust-lang/crates.io-index)",
+-+ "core-foundation-sys",
+-  "libc",
+- ]
+- 
+-@@ -1198,14 +1198,6 @@ version = "0.8.6"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "06ea2b9bc92be3c2baa9334a323ebca2d6f074ff852cd1d7b11064035cd3868f"
+- 
+--[[package]]
+--name = "core-foundation-sys"
+--version = "0.8.6"
+--source = "git+https://github.com/madsmtm/core-foundation-rs.git?rev=7d593d016175755e492a92ef89edca68ac3bd5cd#7d593d016175755e492a92ef89edca68ac3bd5cd"
+--dependencies = [
+-- "objc2-encode 2.0.0-pre.2",
+--]
+--
+- [[package]]
+- name = "core-graphics"
+- version = "0.22.3"
+--- 
+-2.47.2
+-
