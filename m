@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firezone-headless-client: 1.5.1 -> 1.5.2
-Date: Sun, 17 Aug 2025 10:39:31 +0000
-Message-ID: <433419.merged.1755427171@nixpkgs.nixlore.dev>
-In-Reply-To: <433419@nixpkgs.nixlore.dev>
-References: <433419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.135.2 -> 1.136.0
+Date: Sun, 17 Aug 2025 12:17:26 +0000
+Message-ID: <433164.c3194349040@nixpkgs.nixlore.dev>
+In-Reply-To: <433164@nixpkgs.nixlore.dev>
+References: <433164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433419
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433164#issuecomment-3194349040
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc297295d24c94bb1337af5f5a7b700c9aee979c.
+> Already broken on master and not related to the synapse upgrade.
+
+Thanks for confirming!
+
+For my own future reference, how were you able to verify it was broken on master?
+
+Or maybe you just have access to darwin hardware?
