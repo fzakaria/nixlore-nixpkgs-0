@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-frr-exporter: 1.8.0 -> 1.8.1
-Date: Sun, 17 Aug 2025 08:13:30 +0000
-Message-ID: <434405.patch.33d336be4d53@nixpkgs.nixlore.dev>
-In-Reply-To: <434405@nixpkgs.nixlore.dev>
-References: <434405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: fix 1.74 build for darwin: drop redundant patch
+Date: Sun, 17 Aug 2025 08:15:47 +0000
+Message-ID: <434404.c3194219009@nixpkgs.nixlore.dev>
+In-Reply-To: <434404@nixpkgs.nixlore.dev>
+References: <434404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434405/commits/33d336be4d536bd50c748aba33857755ab8ced9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434404#issuecomment-3194219009
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-frr-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Eval failure on aarch64-darwin seems unrelated: https://github.com/NixOS/nixpkgs/actions/runs/17018647571/job/48244578248?pr=434404 (looks like a networking hiccup). Force pushing to restart CI...
 
-diff --git a/pkgs/by-name/pr/prometheus-frr-exporter/package.nix b/pkgs/by-name/pr/prometheus-frr-exporter/package.nix
-index 07d444d3e24b..69204357a12f 100644
---- a/pkgs/by-name/pr/prometheus-frr-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-frr-exporter/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- let
--  version = "1.8.0";
-+  version = "1.8.1";
-   src = fetchFromGitHub {
-     owner = "tynany";
-     repo = "frr_exporter";
-     rev = "v${version}";
--    hash = "sha256-pzNketG3YwKPAfNXObQPmpiAXuuA3wNdTG/dzUWULFo=";
-+    hash = "sha256-RURuJXAX1U1KPX0IJXs3OE1Rr7MV5xrhrew7mKfaeNM=";
-   };
- in
- buildGoModule {
+**Update:** force-pushed, eval works now.
