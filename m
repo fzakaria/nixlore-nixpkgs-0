@@ -1,17 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: add all meta-test
-Date: Sun, 17 Aug 2025 12:05:18 +0000
-Message-ID: <431498.c3194341582@nixpkgs.nixlore.dev>
-In-Reply-To: <431498@nixpkgs.nixlore.dev>
-References: <431498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
+Date: Sun, 17 Aug 2025 18:51:11 +0000
+Message-ID: <431450.c3194583807@nixpkgs.nixlore.dev>
+In-Reply-To: <431450@nixpkgs.nixlore.dev>
+References: <431450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431498#issuecomment-3194341582
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#issuecomment-3194583807
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TIL that `nix build` doesn't just build all derivations within an attribute set. I always just do `nix-build -A k3s.tests` to run all tests but there doesn't seem to be an easy alternative for `nix build`.
+Nixpkgs manual hint taken, because if it's not documented, it doesn't exist.
+I've added a Modules section towards the bottom, after Build Helpers, but before Development.
+I couldn't put them near the Module System docs, because that's in `lib` near the start, and I feel this should come after the bulk of package/packaging docs.
 
-I would prefer to not add a test for this but use an equivalent of `nix-build -A k3s.tests`, if it exists.
+I don't want to commit scope creep, but I could add `modules.generic.meta-maintainers` to the flake as well?
