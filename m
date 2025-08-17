@@ -1,12 +1,12 @@
 From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
-Date: Sun, 17 Aug 2025 14:54:12 +0000
-Message-ID: <433722.rc2280911593@nixpkgs.nixlore.dev>
+Date: Sun, 17 Aug 2025 14:56:16 +0000
+Message-ID: <433722.rc2280912380@nixpkgs.nixlore.dev>
 In-Reply-To: <433722.rc2280901647@nixpkgs.nixlore.dev>
 References: <433722@nixpkgs.nixlore.dev> <433722.rc2280901647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2280911593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2280912380
 X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    - hsc3 >= 0.21 && < 0.22
 > +  - liquid-fixpoint
 
-Ah, sorry, I guess I still don't understand how the whole thing works. I thought to add a package that's not on Stackage you need to write it down somewhere here...
+done
