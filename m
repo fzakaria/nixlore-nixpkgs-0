@@ -1,18 +1,30 @@
-From: "Petingoso" <Petingoso@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lanraragi: 0.9.21 -> 0.9.41
-Date: Sun, 17 Aug 2025 00:25:13 +0000
-Message-ID: <433491.c3193998316@nixpkgs.nixlore.dev>
-In-Reply-To: <433491@nixpkgs.nixlore.dev>
-References: <433491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collectl: init at 4.3.20.1
+Date: Sun, 17 Aug 2025 01:38:38 +0000
+Message-ID: <433364.rc2280675650@nixpkgs.nixlore.dev>
+In-Reply-To: <433364.patch.3f4a4648bd10@nixpkgs.nixlore.dev>
+References: <433364@nixpkgs.nixlore.dev> <433364.patch.3f4a4648bd10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433491#issuecomment-3193998316
-X-GitHub-Login: Petingoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433364#discussion_r2280675650
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a simple implementation of what you said, and it seems to work properly from my testing. 
-I have also to note 0.9.50 has come out since this PR opened but i think we should get this version working properly before looking at it?
+> diff --git a/pkgs/by-name/co/collectl/package.nix b/pkgs/by-name/co/collectl/package.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [
+> +    # The INSTALL script uses gzip to compress man pages
+> +    gzip
+> +    # For timeout command in tests
+> +    coreutils
 
-The only thing now is diagnosing the thumbnail issue?
+```suggestion
+```
+
+`stdenv` should already have `coreutils`.
