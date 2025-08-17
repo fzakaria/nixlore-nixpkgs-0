@@ -1,15 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_gateway3: 4.0.8 -> 4.1.0
-Date: Sun, 17 Aug 2025 12:55:07 +0000
-Message-ID: <434454.merged.1755435307@nixpkgs.nixlore.dev>
-In-Reply-To: <434454@nixpkgs.nixlore.dev>
-References: <434454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: disable broken component tests
+Date: Sun, 17 Aug 2025 12:56:23 +0000
+Message-ID: <434365.c3194370187@nixpkgs.nixlore.dev>
+In-Reply-To: <434365@nixpkgs.nixlore.dev>
+References: <434365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434365#issuecomment-3194370187
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfe341458b83ee0680b9e9de4afc235f1b7da985.
+Thanks. I had been looking at some of the tests for a while, but couldn't make heads or tails. E.g. tests that would require async tasks scheduled for "in 5 minutes" to either block the test or complete, which made e.g. the ai-task test fail.
+
+https://github.com/NixOS/nixpkgs/pull/434473 fixes most of these tests, by replicating the upstream test environment better.
