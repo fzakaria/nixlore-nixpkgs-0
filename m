@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/minfeatures: init from minver.nix
-Date: Mon, 18 Aug 2025 18:01:51 +0000
-Message-ID: <433057.c3197901499@nixpkgs.nixlore.dev>
-In-Reply-To: <433057@nixpkgs.nixlore.dev>
-References: <433057@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0.20250717_=E2=86=92_2.3.0-untagged-20?= =?utf-8?q?25-08-14?=
+Date: Mon, 18 Aug 2025 18:01:55 +0000
+Message-ID: <433400.merged.1755540115@nixpkgs.nixlore.dev>
+In-Reply-To: <433400@nixpkgs.nixlore.dev>
+References: <433400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433057#issuecomment-3197901499
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433400
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if it would be possible to have CI that evaluates nixpkgs with an overridden/replaced/shadowed `builtins`, to enforce we only use builtins that are explicitly listed in minfeatures? Or maybe this could be done more easily via nixpkgs-vet?
-
-Yeah, I think this is better done via static linting in nixpkgs-vet, which should require much fewer resources.
-
-(I do agree on not adding it to this PR for sure)
+Merged into master as b2638d6e0fc6f699b44cbcd693dcaace0807e7cf.
