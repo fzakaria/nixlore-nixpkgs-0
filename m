@@ -1,46 +1,50 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] ctranslate2: use `cudaPackages.backendStdenv`
-Date: Mon, 18 Aug 2025 20:50:24 +0000
-Message-ID: <434827.patch.f474c1171199@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] librealsenseWithCuda: use `cudaPackages.backendStdenv`
+Date: Mon, 18 Aug 2025 20:50:25 +0000
+Message-ID: <434827.patch.22afa19059b3@nixpkgs.nixlore.dev>
 In-Reply-To: <434827@nixpkgs.nixlore.dev>
 References: <434827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434827/commits/f474c11711993d21cc4b1d7d96979a5b1cde1908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434827/commits/22afa19059b33e6db644add0ac791d723e966e28
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ctranslate2/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix                    | 1 -
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/librealsense/default.nix | 6 +++++-
+ pkgs/top-level/all-packages.nix                     | 3 ---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
-index 93d8c1321c54..550fb0bc164d 100644
---- a/pkgs/development/libraries/ctranslate2/default.nix
-+++ b/pkgs/development/libraries/ctranslate2/default.nix
-@@ -24,8 +24,9 @@
+diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+index de33e8d0c968..d970a1fc35d8 100644
+--- a/pkgs/development/libraries/librealsense/default.nix
++++ b/pkgs/development/libraries/librealsense/default.nix
+@@ -24,7 +24,11 @@
+ assert cudaSupport -> (cudaPackages ? cudatoolkit && cudaPackages.cudatoolkit != null);
+ assert enablePython -> pythonPackages != null;
  
- let
-   cmakeBool = b: if b then "ON" else "OFF";
-+  stdenv' = if withCUDA then cudaPackages.backendStdenv else stdenv;
- in
 -stdenv.mkDerivation rec {
++let
++  stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
++in
++
 +stdenv'.mkDerivation rec {
-   pname = "ctranslate2";
-   version = "4.6.0";
+   pname = "librealsense";
+   version = "2.56.3";
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a8280e600fa..9c100fcf6b01 100644
+index 9c100fcf6b01..d14840a5369a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7634,7 +7634,6 @@ with pkgs;
-   inherit (cosmopolitan) cosmocc;
+@@ -10792,9 +10792,6 @@ with pkgs;
  
-   ctranslate2 = callPackage ../development/libraries/ctranslate2 rec {
--    stdenv = if withCUDA then gcc11Stdenv else pkgs.stdenv;
-     withCUDA = pkgs.config.cudaSupport;
-     withCuDNN = withCUDA && (cudaPackages ? cudnn);
-     cudaPackages = pkgs.cudaPackages;
+   librealsenseWithCuda = callPackage ../development/libraries/librealsense {
+     cudaSupport = true;
+-    # librealsenseWithCuda doesn't build on gcc11. CUDA 11.3 is the last version
+-    # to use pre-gcc11, in particular gcc9.
+-    stdenv = gcc9Stdenv;
+   };
+ 
+   librealsenseWithoutCuda = callPackage ../development/libraries/librealsense {
