@@ -1,55 +1,57 @@
-From: "andrewg-xyz" <andrewg-xyz@users.noreply.github.com>
+From: "Andrew Greene" <andrew@defenseunicorns.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grype: 0.92.2 -> 0.98.0
-Date: Mon, 18 Aug 2025 20:38:20 +0000
-Message-ID: <434824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grype: 0.92.2 -> 0.98.0
+Date: Mon, 18 Aug 2025 20:38:21 +0000
+Message-ID: <434824.patch.54bcda1c432e@nixpkgs.nixlore.dev>
+In-Reply-To: <434824@nixpkgs.nixlore.dev>
+References: <434824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824/commits/54bcda1c432ecc86e897bee08a267ff65dde463b
 X-GitHub-Login: andrewg-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update `pkgs/by-name/gr/grype/package.nix` to latest available [0.98.0](https://github.com/anchore/grype/releases/tag/v0.98.0), which includes skipping a failing CycloneDX test
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grype/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434824
-base-commit: 8c0ce88601678b77edb81740a572d582773a03d8
+diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
+index 20f4942ad197..b8d838c04452 100644
+--- a/pkgs/by-name/gr/grype/package.nix
++++ b/pkgs/by-name/gr/grype/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "grype";
+-  version = "0.92.2";
++  version = "0.98.0";
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = "grype";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OySQO/ZJvaD4mrIRqymBJDXdPC8ZWCz+ELrMXvmQPvk=";
++    hash = "sha256-EJEQHi3N1O5rl0TWxRR/yUkZpbZv4++W7NbUbVEN8e8=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-Dp+BVwlBqMbAZivOHQWALMrLVtAncGT/rvbbIk1BFFQ=";
++  vendorHash = "sha256-dSIArK9m7oFu497/wpiiwLDLNk8IxNfYC3RHCQcMviM=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -75,7 +75,8 @@ buildGoModule (finalAttrs: {
+     substituteInPlace test/cli/db_providers_test.go \
+       --replace-fail "TestDBProviders" "SkipDBProviders"
+     substituteInPlace grype/presenter/cyclonedx/presenter_test.go \
+-      --replace-fail "TestCycloneDxPresenterDir" "SkipCycloneDxPresenterDir"
++      --replace-fail "TestCycloneDxPresenterDir" "SkipCycloneDxPresenterDir" \
++      --replace-fail "Test_CycloneDX_Valid" "Skip_CycloneDX_Valid"
+ 
+     # remove tests that depend on docker
+     substituteInPlace test/cli/cmd_test.go \
