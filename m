@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: init at 1.11.3-19358
-Date: Mon, 18 Aug 2025 09:56:47 +0000
-Message-ID: <427676.r3127675025@nixpkgs.nixlore.dev>
-In-Reply-To: <427676@nixpkgs.nixlore.dev>
-References: <427676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual: doc/build-helpers: fix broken links to derivation's advanced attributes
+Date: Mon, 18 Aug 2025 13:08:11 +0000
+Message-ID: <427734.r3128302976@nixpkgs.nixlore.dev>
+In-Reply-To: <427734@nixpkgs.nixlore.dev>
+References: <427734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427676#pullrequestreview-3127675025
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427734#pullrequestreview-3128302976
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
