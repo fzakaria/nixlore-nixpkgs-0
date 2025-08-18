@@ -1,69 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] python3Packages.tika-client: 0.9.0 -> 0.10.0
-Date: Mon, 18 Aug 2025 01:11:16 +0000
-Message-ID: <434598.patch.72dc30c5ddc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] python3Packages.drf-spectacular-sidecar: 2025.4.1 -> 2025.8.1
+Date: Mon, 18 Aug 2025 01:11:17 +0000
+Message-ID: <434598.patch.c70e3aafbf58@nixpkgs.nixlore.dev>
 In-Reply-To: <434598@nixpkgs.nixlore.dev>
 References: <434598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434598/commits/72dc30c5ddc4f22fcee1d11e407591380d41ca57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434598/commits/c70e3aafbf58a0b8a23b2457b3533e4877c9ac8e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stumpylog/tika-client/compare/0.9.0...0.10.0
-
-Changelog: https://github.com/stumpylog/tika-client/blob/0.10.0/CHANGELOG.md
+Diff: https://github.com/tfranzel/drf-spectacular-sidecar/compare/2025.4.1...2025.8.1
 ---
- .../python-modules/tika-client/default.nix     | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../python-modules/drf-spectacular-sidecar/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tika-client/default.nix b/pkgs/development/python-modules/tika-client/default.nix
-index f70747fef55b..b16ace6df913 100644
---- a/pkgs/development/python-modules/tika-client/default.nix
-+++ b/pkgs/development/python-modules/tika-client/default.nix
-@@ -2,35 +2,33 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-+  anyio,
-   hatchling,
-   httpx,
- }:
+diff --git a/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix b/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
+index bd8da61a4f6e..811e370ffc78 100644
+--- a/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
++++ b/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "tika-client";
--  version = "0.9.0";
-+  version = "0.10.0";
+   pname = "drf-spectacular-sidecar";
+-  version = "2025.4.1";
++  version = "2025.8.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
--
    src = fetchFromGitHub {
-     owner = "stumpylog";
-     repo = "tika-client";
-     tag = version;
--    hash = "sha256-lg6syUbEbPb70iBa4lw5fVN8cvfWY3bkG2jNGxxNLDo=";
-+    hash = "sha256-XYyMp+02lWzE+3Txr+shVGVwalLEJHvoy988tA7SWgY=";
+     owner = "tfranzel";
+     repo = "drf-spectacular-sidecar";
+     rev = version;
+-    hash = "sha256-YzSUwShj7QGCVKlTRM2Gro38Y+jGYQsMGBMAH0radmA=";
++    hash = "sha256-H2eHFX7VG7YqLztEV/G4QnVYytkfADeHxgBTRlmKt50=";
    };
  
-   build-system = [ hatchling ];
- 
--  dependencies = [ httpx ];
-+  dependencies = [
-+    anyio
-+    httpx
-+  ];
- 
-   pythonImportsCheck = [ "tika_client" ];
- 
--  # Almost all of the tests (all except one in 0.1.0) fail since there
--  # is no tika http API endpoint reachable. Since tika is not yet
--  # packaged for nixpkgs, it seems like an unreasonable amount of effort
--  # fixing these tests.
-+  # The tests expect the tika-server to run in a docker container
-   doChecks = false;
- 
-   meta = with lib; {
+   build-system = [ setuptools ];
