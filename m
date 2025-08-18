@@ -1,29 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "rake5k" <rake5k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ante: unstable-2023-12-18 -> 0-unstable-2025-07-12
-Date: Mon, 18 Aug 2025 19:44:54 +0000
-Message-ID: <434788.rc2283296450@nixpkgs.nixlore.dev>
-In-Reply-To: <434788.rc2283179331@nixpkgs.nixlore.dev>
-References: <434788@nixpkgs.nixlore.dev> <434788.rc2283179331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hid-fanatecff: Init at 0.2.2
+Date: Mon, 18 Aug 2025 19:45:21 +0000
+Message-ID: <434560.rc2283297296@nixpkgs.nixlore.dev>
+In-Reply-To: <434560.rc2281940242@nixpkgs.nixlore.dev>
+References: <434560@nixpkgs.nixlore.dev> <434560.rc2281940242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434788#discussion_r2283296450
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434560#discussion_r2283297296
+X-GitHub-Login: rake5k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ante/package.nix b/pkgs/by-name/an/ante/package.nix
-> @@ -1,54 +1,70 @@
+> diff --git a/nixos/modules/hardware/hid-fanatecff.nix b/nixos/modules/hardware/hid-fanatecff.nix
+> @@ -0,0 +1,27 @@
 > [...]
->      libffi
->      libxml2
->      ncurses
->    ];
-> +  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # For `sw_vers(1)`.
-> +    darwin.DarwinTools
-> +  ];
+> +      Enables Linux kernel driver that aims to add support for Fanatec devices.
+> +    '';
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    boot = {
+> +      extraModulePackages = [ hid-fanatecff ];
+> +      kernelModules = [ "hid-fanatec" ];
 
-It would need to use `buildPackages`. People always forget to. Direct interpolations are kind of a footgun for that reason.
-
-Edit: Well actually in this case it wouldn’t because of being used in a check phase, but in general people always get this wrong.
+This seems to be working. Thank you for the hint!
