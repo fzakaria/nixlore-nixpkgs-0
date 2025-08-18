@@ -1,57 +1,17 @@
-From: "Yuri Albuquerque" <yuridenommus@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mlx: 0.9 -> 0.10
-Date: Mon, 18 Aug 2025 16:23:42 +0000
-Message-ID: <434757.patch.14daf5ac8dd7@nixpkgs.nixlore.dev>
-In-Reply-To: <434757@nixpkgs.nixlore.dev>
-References: <434757@nixpkgs.nixlore.dev>
+Subject: Re: `pkgs.pkgsStatic.pkgsLLVM.hello` != `pkgs.pkgsLLVM.pkgsStatic.hello`
+Date: Mon, 18 Aug 2025 16:24:03 +0000
+Message-ID: <434755.c3197600025@nixpkgs.nixlore.dev>
+In-Reply-To: <434755@nixpkgs.nixlore.dev>
+References: <434755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434757/commits/14daf5ac8dd7a2559e9aa88d5d3b52503507a22c
-X-GitHub-Login: Denommus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434755#issuecomment-3197600025
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mlx/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+This is expected; package set variants don’t currently compose, which is a bug‐ish, but it’s not clear what the semantics should be and there is a lot of systems‐related clean‐up required to give them sound‐seeming semantics without breaking stuff. See https://github.com/NixOS/nixpkgs/pull/380342 and the many linked PRs. cc @wolfgangwalther
 
-diff --git a/pkgs/development/ocaml-modules/mlx/default.nix b/pkgs/development/ocaml-modules/mlx/default.nix
-index 830938e70330..1b56cb381a9b 100644
---- a/pkgs/development/ocaml-modules/mlx/default.nix
-+++ b/pkgs/development/ocaml-modules/mlx/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   buildDunePackage,
-   ppxlib,
-   menhir,
-@@ -9,7 +8,7 @@
- 
- buildDunePackage rec {
-   pname = "mlx";
--  version = "0.9";
-+  version = "0.10";
- 
-   minimalOCamlVersion = "4.14";
- 
-@@ -17,16 +16,9 @@ buildDunePackage rec {
-     owner = "ocaml-mlx";
-     repo = "mlx";
-     rev = version;
--    hash = "sha256-3hPtyBKD2dp4UJBykOudW6KR2KXPnBuDnuJ1UNLpAp0=";
-+    hash = "sha256-g2v6U4lubYIVKUkU0j+OwtPxK9tKvleuX+vA4ljJ1bA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/ocaml-mlx/mlx/commit/01771e2a8b45f4f70cfd93533af2af9ed4a28a7e.patch";
--      hash = "sha256-czA2sIORmunIeaHn7kpcuv0y97uJhe6aUEMj/QHEag4=";
--    })
--  ];
--
-   buildInputs = [
-     ppxlib
-     menhir
+(I’d still personally lean towards just banning them nesting and having “variant selection” be something outside of the actual package set. You can construct a static LLVM package set by specifying that in the system at package set instantiation time, and that has clear semantics.)
