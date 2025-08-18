@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-08-03_->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 18 Aug 2025 09:39:02 +0000
-Message-ID: <434685.merged.1755509942@nixpkgs.nixlore.dev>
-In-Reply-To: <434685@nixpkgs.nixlore.dev>
-References: <434685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg-autoconf: 1.19.3 -> 1.20.2
+Date: Mon, 18 Aug 2025 09:40:21 +0000
+Message-ID: <434682.c3195924173@nixpkgs.nixlore.dev>
+In-Reply-To: <434682@nixpkgs.nixlore.dev>
+References: <434682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434685
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434682#issuecomment-3195924173
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 934b6eaa0742b5f7981ff6036f341ea3ecd91622.
+> Just realized this is actually a duplicate package of xorg.utilmacros
+
+interesting! we should definitely merge the two. `util-macros` seems like an obviously better name, but I like that `
+xorg-autoconf` is built from git instead of a tarball.
+
+Do you want to look into this?
