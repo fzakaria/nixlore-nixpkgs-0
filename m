@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kate-shine" <kate-shine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: re-enable tests on x86_64-linux
-Date: Mon, 18 Aug 2025 20:19:07 +0000
-Message-ID: <434740.merged.1755548347@nixpkgs.nixlore.dev>
-In-Reply-To: <434740@nixpkgs.nixlore.dev>
-References: <434740@nixpkgs.nixlore.dev>
+Subject: Re: Freecad: Freecad V1.0.1 seg fault on loading project / starting new project
+Date: Mon, 18 Aug 2025 20:19:21 +0000
+Message-ID: <434706.c3198298423@nixpkgs.nixlore.dev>
+In-Reply-To: <434706@nixpkgs.nixlore.dev>
+References: <434706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434740
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434706#issuecomment-3198298423
+X-GitHub-Login: kate-shine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2caa62b28eb2bd3a38bc40bc2a392aa389ad9137.
+> I have an NVidia GPU with Cuda enabled.
+
+I can confirm the same with Intel Arc A770
