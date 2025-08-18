@@ -1,27 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hid-fanatecff: Init at 0.2.2
-Date: Mon, 18 Aug 2025 11:17:04 +0000
-Message-ID: <434560.rc2282105245@nixpkgs.nixlore.dev>
-In-Reply-To: <434560.rc2281945287@nixpkgs.nixlore.dev>
-References: <434560@nixpkgs.nixlore.dev> <434560.rc2281945287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp-latex: init at 2025-05-30
+Date: Mon, 18 Aug 2025 11:17:08 +0000
+Message-ID: <434678.c3196230265@nixpkgs.nixlore.dev>
+In-Reply-To: <434678@nixpkgs.nixlore.dev>
+References: <434678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434560#discussion_r2282105245
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434678#issuecomment-3196230265
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    mkdir -p $out/lib/udev/rules.d
-> +    mkdir -p $out/${moduledir}
-> +    substituteInPlace Makefile --replace "/etc/udev/rules.d" "$out/lib/udev/rules.d"
-> +    substituteInPlace fanatec.rules --replace "/usr/bin/evdev-joystick" "${linuxConsoleTools}/bin/evdev-joystick" --replace "/bin/sh" "${stdenv.shell}"
-> +    sed -i '/depmod/d' Makefile
-> +  '';
-> +
-> +  makeFlags = [
+## `nixpkgs-review` result
 
-That looks right!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434678 -p vimPlugins.blink-cmp-latex`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17038936198
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp-latex
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp-latex
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp-latex
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-cmp-latex
