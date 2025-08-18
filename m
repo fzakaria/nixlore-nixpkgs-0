@@ -1,32 +1,39 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Mon, 18 Aug 2025 01:46:44 +0000
-Message-ID: <434603.patch.2b6d89614a53@nixpkgs.nixlore.dev>
-In-Reply-To: <434603@nixpkgs.nixlore.dev>
-References: <434603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hid-fanatecff: Init at 0.2.2
+Date: Mon, 18 Aug 2025 01:48:34 +0000
+Message-ID: <434560.rc2281134831@nixpkgs.nixlore.dev>
+In-Reply-To: <434560.patch.0faf4787f665@nixpkgs.nixlore.dev>
+References: <434560@nixpkgs.nixlore.dev> <434560.patch.0faf4787f665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434603/commits/2b6d89614a5368b82eeb591c615dc0249fede904
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434560#discussion_r2281134831
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  nativeBuildInputs = kernel.moduleBuildDependencies;
+> +
+> +  patchPhase = ''
+> +    mkdir -p $out/lib/udev/rules.d
+> +    mkdir -p $out/${moduledir}
+> +    substituteInPlace Makefile --replace "/etc/udev/rules.d" "$out/lib/udev/rules.d"
+> +    substituteInPlace fanatec.rules --replace "/usr/bin/evdev-joystick" "${linuxConsoleTools}/bin/evdev-joystick" --replace "/bin/sh" "${stdenv.shell}"
+> +    sed -i '/depmod/d' Makefile
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index f6ec28d256e9..8acf4d286d3c 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5304,7 +5304,8 @@
-       ];
-     "sesame" =
-       ps: with ps; [
--      ]; # missing inputs: pysesame2
-+        pysesame2
-+      ];
-     "seven_segments" =
-       ps: with ps; [
-         pillow
+```suggestion
+    mkdir -p $out/{lib/udev/rules.d,${moduleDir}}
+
+    sed -i '/depmod/d' Makefile
+    substituteInPlace Makefile
+      --replace-fail '/etc/udev/rules.d' '$out/lib/udev/rules.d'
+
+    substituteInPlace fanatec.rules
+      --replace-fail '/usr/bin/evdev-joystick' '${linuxConsoleTools}/bin/evdev-joystick'
+      --replace-fail '/bin/sh' '${stdenv.shell}'
+```
+
+Cleanup: `--replace` is deprecated, use `--replace-fail`instead.
