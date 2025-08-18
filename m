@@ -1,17 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-gmessages: 0.6.3 -> 0.6.5
-Date: Sun, 17 Aug 2025 22:04:38 +0000
-Message-ID: <425763.c3194681426@nixpkgs.nixlore.dev>
-In-Reply-To: <425763@nixpkgs.nixlore.dev>
-References: <425763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiro: init at 0.2.13
+Date: Mon, 18 Aug 2025 20:03:50 +0000
+Message-ID: <425607.c3198248459@nixpkgs.nixlore.dev>
+In-Reply-To: <425607@nixpkgs.nixlore.dev>
+References: <425607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425763#issuecomment-3194681426
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425607#issuecomment-3198248459
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I've updated this pr to version 0.6.5.
+I updated the version using the update script, rebased on top of master and checked that kiro still builds and works on x64 linux.
 
-Have a great day!
+Right now I'm fairly certain this is ready to go.
