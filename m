@@ -1,59 +1,39 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnsh: init at 0.1.5
-Date: Mon, 18 Aug 2025 20:16:20 +0000
-Message-ID: <430126.rc2283367277@nixpkgs.nixlore.dev>
-In-Reply-To: <430126.rc2282685707@nixpkgs.nixlore.dev>
-References: <430126@nixpkgs.nixlore.dev> <430126.rc2282685707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php.services.default: init
+Date: Mon, 18 Aug 2025 21:07:35 +0000
+Message-ID: <430490.rc2283471003@nixpkgs.nixlore.dev>
+In-Reply-To: <430490.rc2254621123@nixpkgs.nixlore.dev>
+References: <430490@nixpkgs.nixlore.dev> <430490.rc2254621123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430126#discussion_r2283367277
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2283471003
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rn/rnsh/package.nix b/pkgs/by-name/rn/rnsh/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/interpreters/php/service.nix b/pkgs/development/interpreters/php/service.nix
+> @@ -0,0 +1,182 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "acehoss";
-> +    repo = pname;
-> +    tag = "release/v${version}";
-> +    hash = "sha256-Dog5InfCRCxqe9pXpCAPdqGbEz2SvNOGq4BvR8oM05o=";
-> +  };
+> +        Restart = "always";
+> +      };
+> +    };
 > +
-> +  doCheck = true;
+> +  }
+> +  // lib.optionalAttrs (options ? finit) {
+> +
+> +    finit.service = {
 
-woops, sorry :D
+> Systemd still takes priority
 
-Also it seems to cause an error:
-```
-error: builder for '/nix/store/ijhhy291glr87n55j9k8cpmpav6pwy0f-rnsh-0.1.5.drv' failed with exit code 2;
-       last 25 log lines:
-       > tests/test_rnsh.py:111
-       >   /build/source/tests/test_rnsh.py:111: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-       >     @pytest.mark.asyncio
-       >
-       > tests/test_rnsh.py:159
-       >   /build/source/tests/test_rnsh.py:159: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-       >     @pytest.mark.asyncio
-       >
-       > tests/test_rnsh.py:175
-       >   /build/source/tests/test_rnsh.py:175: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-       >     @pytest.mark.asyncio
-       >
-       > tests/test_rnsh.py:191
-       >   /build/source/tests/test_rnsh.py:191: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-       >     @pytest.mark.asyncio
-       >
-       > tests/test_rnsh.py:207
-       >   /build/source/tests/test_rnsh.py:207: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-       >     @pytest.mark.asyncio
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-       > =========================== short test summary info ============================
-       > ERROR tty_test.py - TypeError: unsupported format string passed to NoneType.__format__
-       > !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-       > ======================== 21 warnings, 1 error in 0.25s =========================
-       For full logs, run 'nix log /nix/store/ijhhy291glr87n55j9k8cpmpav6pwy0f-rnsh-0.1.5.drv'.
- ```
+It's not a matter of priority. It's a matter of "what are we signing up for here?" The `finit` backend that this is designed for *doesn't exist*, at least not in-tree. I don't think nixpkgs should be a playground for APIs that we have no implementations of. And we're certainly not *going* to have an implementation of a finit backend without an alternate-init-system RFC being ratified for NixOS. As-is, this is dead code. And for whatever finit backend *could* exist out-of-tree, it is now beholden to whatever finit expressions nixpkgs upstream is shipping, rather than being able to define and evolve its own API independently.
+
+We're also suggesting that nixpkgs is open for people to contribute services built for out-of-tree backends, which just exacerbates those problems. For instance, I really don't want someone coming along and contributing a package to nixpkgs along with a modular service that includes a nix-darwin implementation. I think the nix-darwin maintainers want the nix-darwin API to be solely within and downstream of nix-darwin, not upstream of it. Once people start contributing nix-darwin modules to nixpkgs, the lives of nix-darwin maintainers get a lot harder, as breaking changes now have to be coordinated with nixpkgs and users have to be sync'd up on that coordination.
+
+So we're signing up for:
+
+- Telling external backends what their API should look like, despite nixpkgs itself having no interest or investment in those implementations.
+- Maintaining expressions that are not usable in-tree.
+- Telling contributors that it's ok to create these problems for other systems like nix-darwin, system-manager, and home-manager that makes their maintainers' lives harder.
+
+This should really be out-of-tree.
