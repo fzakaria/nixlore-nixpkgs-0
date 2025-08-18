@@ -1,18 +1,27 @@
-From: "xfzv" <xfzv@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vimplugin-luajit2.1-grug-far.nvim
-Date: Mon, 18 Aug 2025 07:36:32 +0000
-Message-ID: <434296.c3195493091@nixpkgs.nixlore.dev>
-In-Reply-To: <434296@nixpkgs.nixlore.dev>
-References: <434296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromRadicle: init
+Date: Mon, 18 Aug 2025 07:39:30 +0000
+Message-ID: <434360.rc2281551260@nixpkgs.nixlore.dev>
+In-Reply-To: <434360.rc2281543651@nixpkgs.nixlore.dev>
+References: <434360@nixpkgs.nixlore.dev> <434360.rc2281543651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434296#issuecomment-3195493091
-X-GitHub-Login: xfzv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360#discussion_r2281551260
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> seems like it wa always broken on stable ?
+> diff --git a/pkgs/build-support/fetchradicle/default.nix b/pkgs/build-support/fetchradicle/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  let
+> +    namespacePrefix = lib.optionalString (node != null) "refs/namespaces/${node}/";
+> +    rev' = if tag != null then "refs/tags/${tag}" else rev;
+> +  in
+> +
+> +  fetchgit (
+> +    {
+> +      url = "https://${seed}/${repo}.git";
 
-No, I had `1.6.11-1-unstable-1.6.11-1` installed from stable.
-No issue with `1.6.44-1-unstable-1.6.44-1` from unstable on my end.
+I think so. @lorenzleutgeb was doing the same in https://github.com/radicle-nix/radicle-nix/blob/22f8a86021b088c385cf3d2913e8ef3fac0ec619/pkg/fetchFromRadicleBridge/package.nix#L16
