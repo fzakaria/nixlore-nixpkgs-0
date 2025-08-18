@@ -1,40 +1,40 @@
 From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.rich: 14.0.0 -> 14.1.0
-Date: Mon, 18 Aug 2025 12:33:01 +0000
-Message-ID: <434720.patch.2757d364974c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.python-docx: 1.1.2 -> 1.2.0
+Date: Mon, 18 Aug 2025 12:33:02 +0000
+Message-ID: <434720.patch.e27c3458f897@nixpkgs.nixlore.dev>
 In-Reply-To: <434720@nixpkgs.nixlore.dev>
 References: <434720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434720/commits/2757d364974cc998f3866c10af525adc0db5ed14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434720/commits/e27c3458f897734da6c175a148d6dcc539c166dc
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rich/default.nix | 4 ++--
+ pkgs/development/python-modules/python-docx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 6e381290a19a..16e7eb8a1934 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/development/python-modules/python-docx/default.nix b/pkgs/development/python-modules/python-docx/default.nix
+index d8e250c675d2..456c66eee149 100644
+--- a/pkgs/development/python-modules/python-docx/default.nix
++++ b/pkgs/development/python-modules/python-docx/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "rich";
--  version = "14.0.0";
-+  version = "14.1.0";
+   pname = "python-docx";
+-  version = "1.1.2";
++  version = "1.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = "rich";
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "python-openxml";
+     repo = "python-docx";
      tag = "v${version}";
--    hash = "sha256-gnKzb4lw4zgepTfJahHnpw2/vcg8o1kv8KfeVDSHcQI=";
-+    hash = "sha256-44L3eVf/gI0FlOlxzJ7/+A1jN6ILkeVEelaru1Io20U=";
+-    hash = "sha256-isxMtq5j5J02GcHMzOJdJw+ZokLoxA6fG1xsN21Irbc=";
++    hash = "sha256-5x2VmMiY5fZiXoswCDcs89olL0vbpGzmJZThrNS/SmI=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [ setuptools ];
