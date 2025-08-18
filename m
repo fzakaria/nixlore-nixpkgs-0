@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svix-server: 1.71.0 -> 1.73.0
-Date: Mon, 18 Aug 2025 22:03:33 +0000
-Message-ID: <434808.c3198560986@nixpkgs.nixlore.dev>
-In-Reply-To: <434808@nixpkgs.nixlore.dev>
-References: <434808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.8.10 -> 1.9.10
+Date: Mon, 18 Aug 2025 22:04:32 +0000
+Message-ID: <434840.r3130103872@nixpkgs.nixlore.dev>
+In-Reply-To: <434840@nixpkgs.nixlore.dev>
+References: <434840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434808#issuecomment-3198560986
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434840#pullrequestreview-3130103872
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Works on my aarch64-darwin machine
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
