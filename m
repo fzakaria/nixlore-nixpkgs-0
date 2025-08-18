@@ -1,23 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] various: unpin or bump LLVM
-Date: Mon, 18 Aug 2025 15:06:12 +0000
-Message-ID: <434642.rc2282682817@nixpkgs.nixlore.dev>
-In-Reply-To: <434642.rc2281525943@nixpkgs.nixlore.dev>
-References: <434642@nixpkgs.nixlore.dev> <434642.rc2281525943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.oru: init at 0.2.3
+Date: Mon, 18 Aug 2025 15:18:08 +0000
+Message-ID: <434640.c3197358178@nixpkgs.nixlore.dev>
+In-Reply-To: <434640@nixpkgs.nixlore.dev>
+References: <434640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642#discussion_r2282682817
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434640#issuecomment-3197358178
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -184,7 +184,7 @@ builtins.intersectAttrs super {
->  
->    # Doesn't declare LLVM dependency, needs llvm-config
->    llvm-codegen = addBuildTools [
-> -    pkgs.llvmPackages_17.llvm.dev # for native llvm-config
-> +    pkgs.llvmPackages.llvm.dev # for native llvm-config
+## `nixpkgs-review` result
 
-All of GCC 9–12 and LLVM 12–17 are gone in my mega‐merge, yeah. Though some of the requirements for those require a bit more polish than others. But I’m hoping we get rid of all of those for 25.11.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434640`
+Commit: `7ea4c220c83840b38d6bdbf7fdf983a7dff55e23`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.oru
+- python312Packages.oru.dist
+- python313Packages.oru
+- python313Packages.oru.dist
