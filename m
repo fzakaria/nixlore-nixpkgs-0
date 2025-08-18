@@ -1,15 +1,49 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgo: 0.5.13 -> 0.5.14
-Date: Mon, 18 Aug 2025 07:50:56 +0000
-Message-ID: <434417.merged.1755503456@nixpkgs.nixlore.dev>
-In-Reply-To: <434417@nixpkgs.nixlore.dev>
-References: <434417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
+Date: Mon, 18 Aug 2025 08:04:47 +0000
+Message-ID: <434081.c3195572584@nixpkgs.nixlore.dev>
+In-Reply-To: <434081@nixpkgs.nixlore.dev>
+References: <434081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434417
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#issuecomment-3195572584
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0efb1f7282c99268fd8be16a41bb87e3adc03511.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434081`
+
+Logs: https://github.com/lorenzleutgeb/nixpkgs-review-gha/actions/runs/17034352141
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- radicle-tui
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- radicle-tui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- radicle-tui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- radicle-tui
