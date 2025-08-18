@@ -1,17 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] various: unpin or bump LLVM
-Date: Mon, 18 Aug 2025 14:55:09 +0000
-Message-ID: <434642.c3197273254@nixpkgs.nixlore.dev>
-In-Reply-To: <434642@nixpkgs.nixlore.dev>
-References: <434642@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 14:57:21 +0000
+Message-ID: <434642.rc2282657559@nixpkgs.nixlore.dev>
+In-Reply-To: <434642.rc2281528173@nixpkgs.nixlore.dev>
+References: <434642@nixpkgs.nixlore.dev> <434642.rc2281528173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642#issuecomment-3197273254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642#discussion_r2282657559
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you test the Mathematica build @rafaelrc7?
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix
+> @@ -14,10 +14,8 @@
+> [...]
+> -  # Upstream only works with clang 16, so we're pinning it here to
+> -  # avoid future incompatibility.
+> +  # Upstream only officially supports Clang 16.
+>    # See https://docs.vectorchord.ai/developers/development.html#set-up-development-environment, step 2
+> -  clang = clang_16;
+>    rustPlatform' = rustPlatform // {
+>      bindgenHook = rustPlatform.bindgenHook.override { inherit clang; };
+>    };
 
-Since this is an `autoPatchelfHook` thing, you’d probably have to run it and exercise whatever Mathematica’s LLVM‐related functionality is to test it. https://github.com/NixOS/nixpkgs/pull/379273 implies to me that either it’s not very picky or people aren’t really using that functionality. To be honest we could just unpin it and let it use whatever LLVM binary code it ships with; there’s only so much binary package patching you can do before it gets a bit silly…
+I think technically it might use Rust’s pinned LLVM version instead without this, but we’re planning to unpin that anyway, so yeah, done. (I didn’t check the build again, though.)
