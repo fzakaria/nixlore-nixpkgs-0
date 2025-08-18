@@ -1,53 +1,58 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ttfautohint-py: 0.5.1 -> 0.6.0
-Date: Mon, 18 Aug 2025 13:38:44 +0000
-Message-ID: <434734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ttfautohint-py: 0.5.1 -> 0.6.0
+Date: Mon, 18 Aug 2025 13:38:45 +0000
+Message-ID: <434734.patch.8d64b8c77a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <434734@nixpkgs.nixlore.dev>
+References: <434734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434734/commits/8d64b8c77a4a13538fed6fcaf5435c88d8ea229e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/ttfautohint-py/default.nix        | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434734
-base-commit: 58f3c8b331269776bf25b8725a2ea9c184bd6fe5
+diff --git a/pkgs/development/python-modules/ttfautohint-py/default.nix b/pkgs/development/python-modules/ttfautohint-py/default.nix
+index 9e43acab06b9..69c0b33a9eb4 100644
+--- a/pkgs/development/python-modules/ttfautohint-py/default.nix
++++ b/pkgs/development/python-modules/ttfautohint-py/default.nix
+@@ -13,23 +13,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "ttfautohint-py";
+-  version = "0.5.1";
++  version = "0.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fonttools";
+     repo = "ttfautohint-py";
+     tag = "v${version}";
+-    hash = "sha256-NTog461RpyHKo/Qpicj3tflehaKj9LlZEN9qeCMM6JQ=";
++    hash = "sha256-wA8su7HEQnDbCShrX9fiP/VKNMtMqeayHbQXHqy8iOA=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace src/python/ttfautohint/__init__.py \
+-      --replace-fail 'find_library("ttfautohint")' '"${lib.getLib ttfautohint}/lib/libttfautohint${stdenv.hostPlatform.extensions.sharedLibrary}"'
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    substituteInPlace src/python/ttfautohint/memory.py \
+-      --replace-fail 'find_library("c")' '"${lib.getLib stdenv.cc.libc}/lib/libc.so.6"'
++      --replace-fail '_exe_full_path = None' '_exe_full_path = "${lib.getExe ttfautohint}"'
+   '';
+ 
+   env.TTFAUTOHINTPY_BUNDLE_DLL = false;
+@@ -56,7 +52,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python wrapper for ttfautohint, a free auto-hinter for TrueType fonts";
+     homepage = "https://github.com/fonttools/ttfautohint-py";
+-    changelog = "https://github.com/fonttools/ttfautohint-py/releases/tag/v${version}";
++    changelog = "https://github.com/fonttools/ttfautohint-py/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ jopejoe1 ];
+   };
