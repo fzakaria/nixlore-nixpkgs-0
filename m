@@ -1,21 +1,48 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix_2_3: drop and raise minver to 2.18
-Date: Sun, 17 Aug 2025 17:17:22 +0000
-Message-ID: <428076.c3194522964@nixpkgs.nixlore.dev>
-In-Reply-To: <428076@nixpkgs.nixlore.dev>
-References: <428076@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_c-intro-and-ref:_0-unstable-2025-03-09_?= =?utf-8?q?=E2=86=92_0.1;_add_myself_as_maintainer?=
+Date: Mon, 18 Aug 2025 07:05:40 +0000
+Message-ID: <428197.c3195389135@nixpkgs.nixlore.dev>
+In-Reply-To: <428197@nixpkgs.nixlore.dev>
+References: <428197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428076#issuecomment-3194522964
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428197#issuecomment-3195389135
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 on this PR. Unfortunately this means people who where still reluctant to flakes, and that might be for good reasons get their stability guarantees on lib dropped. 
+## `nixpkgs-review` result
 
-One the other hand i understand that backporting all fixes to 2.3 is also not long term maintainable. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I like this because it finally frees up the use of 'nix-unit' for our eval tests. which hasnt been backported yet to 2.3 
+Command: `nixpkgs-review pr 428197`
+Commit: `0a5db94540156c27b105bfc3e212c7ecd9f845ba`
 
-So this inherently resolves the biggest blocker for my planned lib test migration. 😄
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- c-intro-and-ref
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- c-intro-and-ref
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- c-intro-and-ref
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- c-intro-and-ref
