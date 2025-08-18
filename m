@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541: 1.4.12 -> 1.4.13
-Date: Mon, 18 Aug 2025 18:55:34 +0000
-Message-ID: <430995.c3198045686@nixpkgs.nixlore.dev>
-In-Reply-To: <430995@nixpkgs.nixlore.dev>
-References: <430995@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_m1n1:_1.4.21_=E2=86=92_1.5.0;_add_check_phase;_?= =?utf-8?q?add_branding?=
+Date: Mon, 18 Aug 2025 21:36:24 +0000
+Message-ID: <430738.r3130050602@nixpkgs.nixlore.dev>
+In-Reply-To: <430738@nixpkgs.nixlore.dev>
+References: <430738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430995#issuecomment-3198045686
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430738#pullrequestreview-3130050602
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2519
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
