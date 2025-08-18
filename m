@@ -1,15 +1,19 @@
-From: "pujawadare" <pujawadare@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: Do not remove bundled-python.
-Date: Mon, 18 Aug 2025 05:23:51 +0000
-Message-ID: <431428.c3195137959@nixpkgs.nixlore.dev>
-In-Reply-To: <431428@nixpkgs.nixlore.dev>
-References: <431428@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: orca-slicer dependancy webkitgtk-2.48.5+abi=4.0
+Date: Mon, 18 Aug 2025 07:09:42 +0000
+Message-ID: <431552.c3195400860@nixpkgs.nixlore.dev>
+In-Reply-To: <431552@nixpkgs.nixlore.dev>
+References: <431552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431428#issuecomment-3195137959
-X-GitHub-Login: pujawadare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431552#issuecomment-3195400860
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcusramberg can you take a look at this now?
+Hi,
+
+I think that is fixed by : https://github.com/NixOS/nixpkgs/pull/430171
+
+Best Regards
