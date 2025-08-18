@@ -1,27 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/zcfan: init
-Date: Mon, 18 Aug 2025 06:51:26 +0000
-Message-ID: <433230.rc2281453748@nixpkgs.nixlore.dev>
-In-Reply-To: <433230.patch.cf8e9997377a@nixpkgs.nixlore.dev>
-References: <433230@nixpkgs.nixlore.dev> <433230.patch.cf8e9997377a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seabird: 0.5.1 -> 0.6.0
+Date: Mon, 18 Aug 2025 07:09:28 +0000
+Message-ID: <433464.r3127048294@nixpkgs.nixlore.dev>
+In-Reply-To: <433464@nixpkgs.nixlore.dev>
+References: <433464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433230#discussion_r2281453748
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433464#pullrequestreview-3127048294
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/zcfan.nix b/nixos/modules/services/hardware/zcfan.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +        description = ''
-> +          Optional lines added verbatim to the configuration file.
-> +          Before changing this, read the {manpage}`zcfan(1)`
-> +          and project's readme at
-> +          https://github.com/cdown/zcfan/tree/master?tab=readme-ov-file#usage
-> +        '';
-> +      };
-> +    };
+Approved.
 
-As part of the service options we could also provide a option to pass an absolute path to an existing zcfan.conf file and add an assertion that would be triggered if both settings and configFile were specified
+Reviewed-by: nicolas-goudry <nicolas-goudry@users.noreply.github.com>
