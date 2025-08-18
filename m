@@ -1,60 +1,69 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] python3Packages.djangorestframework-dataclasses: run tests with pytest
-Date: Mon, 18 Aug 2025 01:11:15 +0000
-Message-ID: <434598.patch.103adb01314f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] python3Packages.tika-client: 0.9.0 -> 0.10.0
+Date: Mon, 18 Aug 2025 01:11:16 +0000
+Message-ID: <434598.patch.72dc30c5ddc4@nixpkgs.nixlore.dev>
 In-Reply-To: <434598@nixpkgs.nixlore.dev>
 References: <434598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434598/commits/103adb01314f5fc734504931ce1f5544ff80c624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434598/commits/72dc30c5ddc4f22fcee1d11e407591380d41ca57
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../djangorestframework-dataclasses/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+Diff: https://github.com/stumpylog/tika-client/compare/0.9.0...0.10.0
 
-diff --git a/pkgs/development/python-modules/djangorestframework-dataclasses/default.nix b/pkgs/development/python-modules/djangorestframework-dataclasses/default.nix
-index 149993805a6e..f3c6d0ed3776 100644
---- a/pkgs/development/python-modules/djangorestframework-dataclasses/default.nix
-+++ b/pkgs/development/python-modules/djangorestframework-dataclasses/default.nix
-@@ -3,6 +3,8 @@
+Changelog: https://github.com/stumpylog/tika-client/blob/0.10.0/CHANGELOG.md
+---
+ .../python-modules/tika-client/default.nix     | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tika-client/default.nix b/pkgs/development/python-modules/tika-client/default.nix
+index f70747fef55b..b16ace6df913 100644
+--- a/pkgs/development/python-modules/tika-client/default.nix
++++ b/pkgs/development/python-modules/tika-client/default.nix
+@@ -2,35 +2,33 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
-   djangorestframework,
-+  pytest-django,
-+  pytestCheckHook,
-   setuptools,
+-  pythonOlder,
++  anyio,
+   hatchling,
+   httpx,
  }:
  
-@@ -18,21 +20,20 @@ buildPythonPackage rec {
-     hash = "sha256-nUkR5xTyeBv7ziJ6Mej9TKvMOa5/k+ELBqt4BVam/wk=";
+ buildPythonPackage rec {
+   pname = "tika-client";
+-  version = "0.9.0";
++  version = "0.10.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "stumpylog";
+     repo = "tika-client";
+     tag = version;
+-    hash = "sha256-lg6syUbEbPb70iBa4lw5fVN8cvfWY3bkG2jNGxxNLDo=";
++    hash = "sha256-XYyMp+02lWzE+3Txr+shVGVwalLEJHvoy988tA7SWgY=";
    };
  
--  build-system = [ setuptools ];
--
-   postPatch = ''
-     patchShebangs manage.py
-   '';
+   build-system = [ hatchling ];
  
--  dependencies = [ djangorestframework ];
-+  build-system = [ setuptools ];
- 
--  checkPhase = ''
--    runHook preCheck
-+  dependencies = [ djangorestframework ];
- 
--    ./manage.py test
-+  nativeCheckInputs = [
-+    pytest-django
-+    pytestCheckHook
+-  dependencies = [ httpx ];
++  dependencies = [
++    anyio
++    httpx
 +  ];
  
--    runHook postCheck
--  '';
-+  env.DJANGO_SETTINGS_MODULE = "tests.django_settings";
+   pythonImportsCheck = [ "tika_client" ];
  
-   pythonImportsCheck = [ "rest_framework_dataclasses" ];
+-  # Almost all of the tests (all except one in 0.1.0) fail since there
+-  # is no tika http API endpoint reachable. Since tika is not yet
+-  # packaged for nixpkgs, it seems like an unreasonable amount of effort
+-  # fixing these tests.
++  # The tests expect the tika-server to run in a docker container
+   doChecks = false;
  
+   meta = with lib; {
