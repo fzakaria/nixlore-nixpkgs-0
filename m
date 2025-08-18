@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
-Date: Mon, 18 Aug 2025 06:02:18 +0000
-Message-ID: <427876.rc2281370494@nixpkgs.nixlore.dev>
-In-Reply-To: <427876.patch.e2a516cf97ad@nixpkgs.nixlore.dev>
-References: <427876@nixpkgs.nixlore.dev> <427876.patch.e2a516cf97ad@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 06:19:59 +0000
+Message-ID: <427876.rc2281398465@nixpkgs.nixlore.dev>
+In-Reply-To: <427876.rc2281370494@nixpkgs.nixlore.dev>
+References: <427876@nixpkgs.nixlore.dev> <427876.rc2281370494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#discussion_r2281370494
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#discussion_r2281398465
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  configFormat = pkgs.formats.yaml { };
 > +  configFile = configFormat.generate "lact-config.json" cfg.settings;
 
-Still JSON?
+Oof I forgot to rename the generated file. I'll fix it.
