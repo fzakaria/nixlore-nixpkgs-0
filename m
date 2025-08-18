@@ -1,55 +1,57 @@
-From: "xavwe" <xavwe@users.noreply.github.com>
+From: "Xaver Wenhart" <git@xavwe.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] literata: Init at 3.103
-Date: Mon, 18 Aug 2025 21:12:01 +0000
-Message-ID: <434831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] literata: init at 3.103
+Date: Mon, 18 Aug 2025 21:12:02 +0000
+Message-ID: <434831.patch.d4de40a650dd@nixpkgs.nixlore.dev>
+In-Reply-To: <434831@nixpkgs.nixlore.dev>
+References: <434831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434831/commits/d4de40a650dda54149348d7664e545c211276aec
 X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the literata package which is a nice font for long-form reading...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/literata/package.nix | 32 ++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/li/literata/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434831
-base-commit: 5c7de05beba1f8df1941b489c7deba45f1f3464f
+diff --git a/pkgs/by-name/li/literata/package.nix b/pkgs/by-name/li/literata/package.nix
+new file mode 100644
+index 000000000000..30b06fa81592
+--- /dev/null
++++ b/pkgs/by-name/li/literata/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "literata";
++  version = "3.103";
++
++  src = fetchzip {
++    url = "https://github.com/googlefonts/literata/releases/download/${finalAttrs.version}/${finalAttrs.version}.zip";
++    hash = "sha256-XwwvyzwO2uhi1Bay9HtB75j1QfAJR4TMETgy/zyvwZ0=";
++    stripRoot = false;
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fonts/truetype
++    find . -name "*.ttf" -exec cp {} "$out/share/fonts/truetype/" \;
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A serif typeface designed for ebooks and optimized for reading";
++    homepage = "https://github.com/googlefonts/literata";
++    license = lib.licenses.ofl;
++    maintainers = with lib.maintainers; [ xavwe ];
++    platforms = lib.platforms.all;
++  };
++})
