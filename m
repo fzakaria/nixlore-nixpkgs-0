@@ -1,18 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot-builder: use pathlib.Path where possible
-Date: Mon, 18 Aug 2025 17:17:54 +0000
-Message-ID: <434767.c3197783080@nixpkgs.nixlore.dev>
-In-Reply-To: <434767@nixpkgs.nixlore.dev>
-References: <434767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_radicle-httpd:_0.19.1_?= =?utf-8?q?=E2=86=92_0.20.0?=
+Date: Mon, 18 Aug 2025 17:17:56 +0000
+Message-ID: <434758.r3129242046@nixpkgs.nixlore.dev>
+In-Reply-To: <434758@nixpkgs.nixlore.dev>
+References: <434758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434767#issuecomment-3197783080
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434758#pullrequestreview-3129242046
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd also appreciate some input on whether we should backport this; it would be nice to have the bug fixed on stable as well, but it is a fairly big refactor that comes with some risk and I'm not sure the tests cover all the ground we should be covering.
+Approved.
 
-- We could backport this fully (and also backport #421916 so we don't have to resolve the merge conflict), after a couple weeks of it being on unstable.
-- We could apply the pathlib change only to the known-bad spot, to fix the bug. Not keen on this, as it introduces more divergence between stable and unstable, complicating any other potential backports.
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
