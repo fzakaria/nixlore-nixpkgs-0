@@ -1,30 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kuznetsss" <kuznetsss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.word2number: fix build
-Date: Mon, 18 Aug 2025 20:05:50 +0000
-Message-ID: <434736.rc2283340383@nixpkgs.nixlore.dev>
-In-Reply-To: <434736.patch.e13b04211c27@nixpkgs.nixlore.dev>
-References: <434736@nixpkgs.nixlore.dev> <434736.patch.e13b04211c27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prosody: add muc_notifications module support
+Date: Mon, 18 Aug 2025 20:07:21 +0000
+Message-ID: <434574.c3198259904@nixpkgs.nixlore.dev>
+In-Reply-To: <434574@nixpkgs.nixlore.dev>
+References: <434574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434736#discussion_r2283340383
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434574#issuecomment-3198259904
+X-GitHub-Login: kuznetsss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/word2number/default.nix b/pkgs/development/python-modules/word2number/default.nix
-> @@ -23,9 +24,7 @@ buildPythonPackage rec {
->      setuptools-scm
->    ];
->  
-> -  dependencies = [
-> -    future
-> -  ];
-> +  dependencies = [ ] ++ (lib.optional (pythonOlder "3.13") future);
-
-```suggestion
-  dependencies = lib.optionals (pythonOlder "3.13") [
-    future
-  ];
-```
-nit
+@toastal, I removed my simple test and I don't know how to create such an advanced test you described. I think if generated config matches module usage from documentation then it should be fine.
+Sorry, I don't really know how to check my changes. If you could share a link or explain how to do it, I will test it manually.
