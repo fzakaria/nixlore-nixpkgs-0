@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-08-15
-Date: Mon, 18 Aug 2025 17:43:20 +0000
-Message-ID: <434230.c3197852725@nixpkgs.nixlore.dev>
-In-Reply-To: <434230@nixpkgs.nixlore.dev>
-References: <434230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse-unwrapped: clean up
+Date: Mon, 18 Aug 2025 17:51:32 +0000
+Message-ID: <434352.c3197875481@nixpkgs.nixlore.dev>
+In-Reply-To: <434352@nixpkgs.nixlore.dev>
+References: <434352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434230#issuecomment-3197852725
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434352#issuecomment-3197875481
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #434774
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434352 --package nixosTests.matrix-synapse`
+Commit: `260fae4daa432b96359b9d6794786278f89de478`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.matrix-synapse
