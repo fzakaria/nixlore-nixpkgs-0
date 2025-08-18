@@ -1,46 +1,64 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] electron-source.electron_35: 35.7.4 -> 35.7.5
-Date: Mon, 18 Aug 2025 11:39:16 +0000
-Message-ID: <434708.patch.05d3593150b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] electron-source.electron_36: 36.7.3 -> 36.8.1
+Date: Mon, 18 Aug 2025 11:39:17 +0000
+Message-ID: <434708.patch.08bc668348bf@nixpkgs.nixlore.dev>
 In-Reply-To: <434708@nixpkgs.nixlore.dev>
 References: <434708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434708/commits/05d3593150b8f6d550d596470c3b4debfdfca45b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434708/commits/08bc668348bf3ef0a81da50d1a4f6a060cb61aa2
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v35.7.5
-- Diff: https://github.com/electron/electron/compare/refs/tags/v35.7.4...v35.7.5
+- Changelog: https://github.com/electron/electron/releases/tag/v36.8.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v36.7.3...v36.8.1
 ---
- pkgs/development/tools/electron/info.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/electron/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 13aa8d2762f8..739bfddfa752 100644
+index 739bfddfa752..1b5e1444754f 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -57,10 +57,10 @@
+@@ -1366,10 +1366,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-+YuOe+2em9eZA8uKAuVUl9YkLk7Axo2bSMdwZK9BCM0=",
-+                    "hash": "sha256-uwPynVLl+BVB2eO479YLg1Gbo8lv5h5iHSxNz+M5Wyg=",
+-                    "hash": "sha256-XywLLfMxQEMkRW9yev9tz52GxW0Hkg8DkdcBg4hTmCw=",
++                    "hash": "sha256-2D+/tEwerVQt9wHp2ECirBbguftCXzAy5/zTJa1458A=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v35.7.4"
-+                    "tag": "v35.7.5"
+-                    "tag": "v36.7.3"
++                    "tag": "v36.8.1"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -1306,7 +1306,7 @@
-         "electron_yarn_hash": "0kiknh04rr87yzd5k13ghvk36kb7a4pcfwwinpqcsdvgka62kf1c",
-         "modules": "133",
-         "node": "22.16.0",
--        "version": "35.7.4"
-+        "version": "35.7.5"
+@@ -1695,10 +1695,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-Qog6QBWGikETuaGj1rWTMe8q9bMu1HSK8HBUrldVnpI=",
++                    "hash": "sha256-BspT1cIpjL7P5HlpqGlhmvLADae5XzVyyHAg/g9RISA=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v22.17.1"
++                    "tag": "v22.18.0"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2628,10 +2628,10 @@
+                 "fetcher": "fetchFromGitiles"
+             }
+         },
+-        "electron_yarn_hash": "1lzjbq2r81hlzrhr7rxdfjq6z4h3k1106azn7mraj00d91cyp0af",
++        "electron_yarn_hash": "1lqvsfr1w32n4as7g7ms49jjdfw7sl1fyvg2640cpdgjs4dd96ky",
+         "modules": "135",
+-        "node": "22.17.1",
+-        "version": "36.7.3"
++        "node": "22.18.0",
++        "version": "36.8.1"
      },
-     "36": {
-         "chrome": "136.0.7103.177",
+     "37": {
+         "chrome": "138.0.7204.185",
