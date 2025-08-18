@@ -1,35 +1,55 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyhetzner: init at 0.0.4
-Date: Mon, 18 Aug 2025 09:55:16 +0000
-Message-ID: <434661.rc2281907691@nixpkgs.nixlore.dev>
-In-Reply-To: <434661.patch.52ef4abcc13d@nixpkgs.nixlore.dev>
-References: <434661@nixpkgs.nixlore.dev> <434661.patch.52ef4abcc13d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] util-macros: refactor
+Date: Mon, 18 Aug 2025 09:55:22 +0000
+Message-ID: <434691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434661#discussion_r2281907691
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434691
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazyhetzner/package.nix b/pkgs/by-name/la/lazyhetzner/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    hash = "sha256-P+uFN8mtD/C1sitGVfSLAu75EjiIfjDTwL85TLMW2Ek=";
-> +  };
-> +
-> +  vendorHash = "sha256-g+HWDhMNrPUsszmosClthEHS60Cp7zjt+50Jt9zqfTE=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
+Closes #434682
 
-looking at the [release ci](https://github.com/grammeaway/lazyhetzner/blob/3a64a2a2e2f8c10ebf73f725243dbffe57f22e0d/.github/workflows/release.yml#L74) they seem to add version info
+## Things done
 
-this currently leads to this output
-```console
-$ lazyhetzner version
-awsbreeze version: nightly
-commit: unknown
-built at: unknown
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434691
+base-commit: 8eba1c93fdd7bd96e7243cd517062db299ab4230
