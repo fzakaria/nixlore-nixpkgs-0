@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swappy: 1.5.1 -> 1.7.1
-Date: Mon, 18 Aug 2025 07:30:54 +0000
-Message-ID: <434615.merged.1755502254@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 07:30:55 +0000
+Message-ID: <434615.c3195476673@nixpkgs.nixlore.dev>
 In-Reply-To: <434615@nixpkgs.nixlore.dev>
 References: <434615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434615#issuecomment-3195476673
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56fc247adff127cc2c69400dd68b554747515d42.
+Merge completed (#306934)
