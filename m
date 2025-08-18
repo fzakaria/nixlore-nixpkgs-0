@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove empty with lib.maintainers and lib.maintainers
-Date: Mon, 18 Aug 2025 21:06:19 +0000
-Message-ID: <428974.closed.1755551179@nixpkgs.nixlore.dev>
-In-Reply-To: <428974@nixpkgs.nixlore.dev>
-References: <428974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5: fix svg loading
+Date: Mon, 18 Aug 2025 23:49:05 +0000
+Message-ID: <428697.c3198741331@nixpkgs.nixlore.dev>
+In-Reply-To: <428697@nixpkgs.nixlore.dev>
+References: <428697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428974
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428697#issuecomment-3198741331
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+When does it load svgs? Could you provide a reproducible example.
