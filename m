@@ -1,55 +1,35 @@
-From: "xavwe" <xavwe@users.noreply.github.com>
+From: "Xaver Wenhart" <git@xavwe.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rofi-nerdy: init at 0.0.8
-Date: Mon, 18 Aug 2025 22:59:27 +0000
-Message-ID: <434862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add xavwe
+Date: Mon, 18 Aug 2025 22:59:28 +0000
+Message-ID: <434862.patch.9feb861ccd76@nixpkgs.nixlore.dev>
+In-Reply-To: <434862@nixpkgs.nixlore.dev>
+References: <434862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862/commits/9feb861ccd7662668cb42edf64d7520d7926a352
 X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nerd font icon selector plugin for rofi
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434862
-base-commit: feab9efa1b7edbbae02729acd4cd8398368052f3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 945c9823dc68..91aa65edec00 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27707,6 +27707,12 @@
+     githubId = 474343;
+     name = "Xavier Zwirtz";
+   };
++  xavwe = {
++    email = "git@xavwe.dev";
++    github = "xavwe";
++    githubId = 125409009;
++    name = "Xaver Wenhart";
++  };
+   XBagon = {
+     name = "XBagon";
+     email = "xbagon@outlook.de";
