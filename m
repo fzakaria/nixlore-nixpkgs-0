@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: jailbreak and patch tests
-Date: Mon, 18 Aug 2025 11:26:34 +0000
-Message-ID: <432513.rc2282125391@nixpkgs.nixlore.dev>
-In-Reply-To: <432513.patch.2bfc888eaaee@nixpkgs.nixlore.dev>
-References: <432513@nixpkgs.nixlore.dev> <432513.patch.2bfc888eaaee@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 11:32:44 +0000
+Message-ID: <432513.rc2282138145@nixpkgs.nixlore.dev>
+In-Reply-To: <432513.rc2282125391@nixpkgs.nixlore.dev>
+References: <432513@nixpkgs.nixlore.dev> <432513.rc2282125391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432513#discussion_r2282125391
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432513#discussion_r2282138145
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  }) (doJailbreak super.ghc-typelits-natnormalise_0_7_11);
 > +
 
-CI currently lists this as "removed package". I think we need a `doDistribute` as well?
+good point, thx, will fix :+1:
