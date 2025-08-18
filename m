@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/tests/test-with-nix: run misc.nix and fetchers.nix tests in the derivation
-Date: Mon, 18 Aug 2025 16:43:19 +0000
-Message-ID: <433729.c3197673143@nixpkgs.nixlore.dev>
-In-Reply-To: <433729@nixpkgs.nixlore.dev>
-References: <433729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.13.1 -> 1.14.0
+Date: Mon, 18 Aug 2025 19:43:14 +0000
+Message-ID: <434010.merged.1755546194@nixpkgs.nixlore.dev>
+In-Reply-To: <434010@nixpkgs.nixlore.dev>
+References: <434010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433729#issuecomment-3197673143
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434010
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #434761
+Merged into master as 3775f41200809a8ddc82fc696a56d244a8c9f9c5.
