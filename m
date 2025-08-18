@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildEnv: use structured attributes and support `<pkg>.overrideAttrs`
-Date: Mon, 18 Aug 2025 20:20:33 +0000
-Message-ID: <434815.closed.1755548433@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 20:20:34 +0000
+Message-ID: <434815.reopened.1755548434@nixpkgs.nixlore.dev>
 In-Reply-To: <434815@nixpkgs.nixlore.dev>
 References: <434815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
