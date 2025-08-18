@@ -1,17 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmerfem: use qt6Packages
-Date: Mon, 18 Aug 2025 18:30:18 +0000
-Message-ID: <434552.r3129453123@nixpkgs.nixlore.dev>
-In-Reply-To: <434552@nixpkgs.nixlore.dev>
-References: <434552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rzls: 10.0.0-preview.25403.1 -> 10.0.0-preview.25411.5
+Date: Mon, 18 Aug 2025 18:30:19 +0000
+Message-ID: <434538.c3197979455@nixpkgs.nixlore.dev>
+In-Reply-To: <434538@nixpkgs.nixlore.dev>
+References: <434538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434552#pullrequestreview-3129453123
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434538#issuecomment-3197979455
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>
+Merge completed (#306934)
