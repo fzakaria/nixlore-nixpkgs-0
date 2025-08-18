@@ -1,29 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt-material: modernize, fix
-Date: Mon, 18 Aug 2025 10:12:13 +0000
-Message-ID: <434692.rc2281953558@nixpkgs.nixlore.dev>
-In-Reply-To: <434692.patch.db168f1f1bb0@nixpkgs.nixlore.dev>
-References: <434692@nixpkgs.nixlore.dev> <434692.patch.db168f1f1bb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
+Date: Mon, 18 Aug 2025 10:13:03 +0000
+Message-ID: <434609.c3196044170@nixpkgs.nixlore.dev>
+In-Reply-To: <434609@nixpkgs.nixlore.dev>
+References: <434609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434692#discussion_r2281953558
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#issuecomment-3196044170
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qt-material/default.nix b/pkgs/development/python-modules/qt-material/default.nix
-> @@ -1,28 +1,33 @@
-> [...]
->  
-> -  meta = with lib; {
-> +  meta = {
->      description = "Material inspired stylesheet for PySide2, PySide6, PyQt5 and PyQt6";
-> -    homepage = "https://github.com/UN-GCPDS/qt-material";
-> -    license = licenses.bsd2;
-> -    maintainers = with maintainers; [ _999eagle ];
-> +    homepage = "https://github.com/qt-material/qt-material";
-
-```suggestion
-    homepage = "https://github.com/dunderlab/qt-material";
-```
+Yeah, I agree. I think closing these issues automatically with the template comment you had posted elsewhere, actually adds value. Also, I like the idea of the `workflow: auto-close` label - because we can use that automation for bulk ops on the existing issues, too. This is a bit hard currently: When I closed the first 500, I was using the bulk selection / close feature, but I don't think I can post comments there...
