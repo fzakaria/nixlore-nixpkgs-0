@@ -1,20 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lanraragi: 0.9.21 -> 0.9.41
-Date: Mon, 18 Aug 2025 10:47:09 +0000
-Message-ID: <433491.c3196143198@nixpkgs.nixlore.dev>
-In-Reply-To: <433491@nixpkgs.nixlore.dev>
-References: <433491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: allow to add custom mirrors
+Date: Mon, 18 Aug 2025 10:50:20 +0000
+Message-ID: <433354.closed.1755514220@nixpkgs.nixlore.dev>
+In-Reply-To: <433354@nixpkgs.nixlore.dev>
+References: <433354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433491#issuecomment-3196143198
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433354
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, the thumbnail issue is gone.
-Are you still experiencing it?
-
-Also, if we're supporting plugins, maybe themes should be supported too.
-
-In any case, I think the plugin support part should be part of another PR.
+Closed without merging.
