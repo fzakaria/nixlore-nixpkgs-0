@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.accelerate: disable test that fails due to env configuration
-Date: Mon, 18 Aug 2025 18:02:03 +0000
-Message-ID: <433157.merged.1755540123@nixpkgs.nixlore.dev>
-In-Reply-To: <433157@nixpkgs.nixlore.dev>
-References: <433157@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0.20250717_=E2=86=92_2.3.0-untagged-20?= =?utf-8?q?25-08-14?=
+Date: Mon, 18 Aug 2025 18:12:49 +0000
+Message-ID: <433400.c3197932615@nixpkgs.nixlore.dev>
+In-Reply-To: <433400@nixpkgs.nixlore.dev>
+References: <433400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433400#issuecomment-3197932615
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d22d525d5f917b8875babb0376ebb6bdee4a6252.
+Can we backport the changes to stable?
