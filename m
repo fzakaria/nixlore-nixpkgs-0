@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 5.7.0 -> 5.9.0
-Date: Sat, 16 Aug 2025 00:08:17 +0000
-Message-ID: <426018.merged.1755302897@nixpkgs.nixlore.dev>
-In-Reply-To: <426018@nixpkgs.nixlore.dev>
-References: <426018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libimagequant: 4.3.4 -> 4.4.0
+Date: Mon, 18 Aug 2025 20:09:52 +0000
+Message-ID: <425998.c3198268519@nixpkgs.nixlore.dev>
+In-Reply-To: <425998@nixpkgs.nixlore.dev>
+References: <425998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425998#issuecomment-3198268519
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8da829059abb9a81701ae8340e0057b5d124931.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5775
