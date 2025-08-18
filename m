@@ -1,25 +1,19 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "askielboe" <askielboe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Dedup bcachefs filesystems before unlocking
-Date: Mon, 18 Aug 2025 07:40:04 +0000
-Message-ID: <429126.c3195502987@nixpkgs.nixlore.dev>
-In-Reply-To: <429126@nixpkgs.nixlore.dev>
-References: <429126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftlint: 0.59.0 -> 0.59.1, add linux support
+Date: Mon, 18 Aug 2025 08:35:33 +0000
+Message-ID: <429346.c3195680245@nixpkgs.nixlore.dev>
+In-Reply-To: <429346@nixpkgs.nixlore.dev>
+References: <429346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429126#issuecomment-3195502987
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429346#issuecomment-3195680245
+X-GitHub-Login: askielboe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For one thing, the thing we actually want to dedup on is the FS UUID, not the devices and not the mountpoints. 
+Thanks for your helpful comments. I tried to get this running without warnings using the method you proposed, as well as some other workarounds, but I could not make the library warnings go away.
 
-A user can specify their fs by `/dev/disk/by-uuid/*` and this will work just fine. It will also work for all the users of `disko`, because it does exactly that.
+I went so far as to try and build from source, but have not been able to make this work either.
 
-> Technically, robustly speaking, this information is only available at runtime.
-
-Well, we do have access to runtime scripting, but I assume this doesn't need this much complexity nor do I want to implement fetching bcachefs's UUID's and deduping all in bash.
-
-> For systemd stage 1 and stage 2, we should simply change the systemd-ask-password call to use --keyname=cryptsetup and --accept-cached
-
-This allows for only one password, which won't be compatible with a user having multiple bcachefs filesystems with different passphrases.
+I have decided to drop this for now. Dynamically linked binaries are tricky to work with..
