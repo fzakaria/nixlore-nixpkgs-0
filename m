@@ -1,61 +1,46 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
-Date: Mon, 18 Aug 2025 11:39:15 +0000
-Message-ID: <434708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] electron-source.electron_35: 35.7.4 -> 35.7.5
+Date: Mon, 18 Aug 2025 11:39:16 +0000
+Message-ID: <434708.patch.05d3593150b8@nixpkgs.nixlore.dev>
+In-Reply-To: <434708@nixpkgs.nixlore.dev>
+References: <434708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434708/commits/05d3593150b8f6d550d596470c3b4debfdfca45b
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v35.7.5
-
-https://github.com/electron/electron/releases/tag/v36.8.0
-https://github.com/electron/electron/releases/tag/v36.8.1
-
-https://github.com/electron/electron/releases/tag/v37.3.0
-https://github.com/electron/electron/releases/tag/v37.3.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Changelog: https://github.com/electron/electron/releases/tag/v35.7.5
+- Diff: https://github.com/electron/electron/compare/refs/tags/v35.7.4...v35.7.5
 ---
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434708
-base-commit: 722a2352cdcd5174b597ec0617aab77763333b23
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 13aa8d2762f8..739bfddfa752 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -57,10 +57,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-+YuOe+2em9eZA8uKAuVUl9YkLk7Axo2bSMdwZK9BCM0=",
++                    "hash": "sha256-uwPynVLl+BVB2eO479YLg1Gbo8lv5h5iHSxNz+M5Wyg=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v35.7.4"
++                    "tag": "v35.7.5"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1306,7 +1306,7 @@
+         "electron_yarn_hash": "0kiknh04rr87yzd5k13ghvk36kb7a4pcfwwinpqcsdvgka62kf1c",
+         "modules": "133",
+         "node": "22.16.0",
+-        "version": "35.7.4"
++        "version": "35.7.5"
+     },
+     "36": {
+         "chrome": "136.0.7103.177",
