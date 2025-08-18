@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devbox: 0.15.1 -> 0.16.0
-Date: Mon, 18 Aug 2025 22:22:08 +0000
-Message-ID: <434854.patch.1c672bf432b9@nixpkgs.nixlore.dev>
-In-Reply-To: <434854@nixpkgs.nixlore.dev>
-References: <434854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gping: 1.19.0 -> 1.20.1
+Date: Mon, 18 Aug 2025 22:23:33 +0000
+Message-ID: <434648.r3130142866@nixpkgs.nixlore.dev>
+In-Reply-To: <434648@nixpkgs.nixlore.dev>
+References: <434648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434854/commits/1c672bf432b90339b762536dceadc785d1b55919
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434648#pullrequestreview-3130142866
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/devbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
-index e2c8c4f5b456..f96af31e73b6 100644
---- a/pkgs/development/tools/devbox/default.nix
-+++ b/pkgs/development/tools/devbox/default.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule rec {
-   pname = "devbox";
--  version = "0.15.1";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "jetify-com";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ANbIwR3XiphHbaeg3YtwtHZ9UbwK3BOnPb5ZF1EJtEw=";
-+    hash = "sha256-+OsFKBtc4UkkI37YJM9uKIJZC1+KkuDJJKjipRzyF7k=";
-   };
- 
-   ldflags = [
+LGTM, tested on NixOS x86-64.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434648`
+Commit: `d920478572b9051ab521a358464b0fd97b712aa1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gping
+
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>
