@@ -1,38 +1,41 @@
 From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lib/tests/misc: don't hardcode store directory
-Date: Mon, 18 Aug 2025 16:43:20 +0000
-Message-ID: <434761.patch.0e04293d5926@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lib/tests/test-with-nix: run misc.nix tests in the derivation
+Date: Mon, 18 Aug 2025 16:43:21 +0000
+Message-ID: <434761.patch.16a05de63806@nixpkgs.nixlore.dev>
 In-Reply-To: <434761@nixpkgs.nixlore.dev>
 References: <434761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434761/commits/0e04293d5926d91ca6d1855446901698fe26891b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434761/commits/16a05de6380612747163104fd2cd300687d97443
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 76a7b540835ef7a7aed2253c7c3e620a5379cfef)
----
- lib/tests/misc.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+This would have allowed us to catch to fromTOML regression in
+[1] without waiting for the dogfooding on master, since previously
+these tests [2] were not run for the Nix/Lix under test - only the host
+nix.
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 0d6aa2c879e6..2692ffd4ba26 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -787,12 +787,8 @@ runTests {
-   };
+[1]: https://github.com/NixOS/nix/pull/13741
+[2]: https://github.com/NixOS/nixpkgs/pull/433710
+
+(cherry picked from commit 67ef2657ff6e3e8ece62a7a08b4231573a052a15)
+---
+ lib/tests/test-with-nix.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
+index ebbe5e0ae5cd..36db15ab32c8 100644
+--- a/lib/tests/test-with-nix.nix
++++ b/lib/tests/test-with-nix.nix
+@@ -71,6 +71,9 @@ pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
+     echo "Running lib/tests/systems.nix"
+     [[ $(nix-instantiate --eval --strict lib/tests/systems.nix | tee /dev/stderr) == '[ ]' ]];
  
-   testSplitStringsDerivation = {
--    expr = take 3 (strings.splitString "/" dummyDerivation);
--    expected = [
--      ""
--      "nix"
--      "store"
--    ];
-+    expr = lib.dropEnd 1 (strings.splitString "/" dummyDerivation);
-+    expected = strings.splitString "/" builtins.storeDir;
-   };
- 
-   testSplitVersionSingle = {
++    echo "Running lib/tests/misc.nix"
++    [[ $(nix-instantiate --eval --strict lib/tests/misc.nix | tee /dev/stderr) == '[ ]' ]];
++
+     mkdir $out
+     echo success > $out/${nix.version}
+   ''
