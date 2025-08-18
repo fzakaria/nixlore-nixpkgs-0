@@ -1,30 +1,20 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: re-enable tests on x86_64-linux
-Date: Mon, 18 Aug 2025 16:41:57 +0000
-Message-ID: <434740.c3197668201@nixpkgs.nixlore.dev>
-In-Reply-To: <434740@nixpkgs.nixlore.dev>
-References: <434740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] lib/tests/test-with-nix: run misc.nix and fetchers.nix tests in the derivation
+Date: Mon, 18 Aug 2025 16:43:18 +0000
+Message-ID: <434761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434740#issuecomment-3197668201
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #433729.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 434740`
-Commit: `00e58f72351910c9e0f7883c92229eeb28464df6`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- openroad
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python312Packages.ortools (python312Packages.ortools.python)
+GitHub: https://github.com/NixOS/nixpkgs/pull/434761
+base-commit: b0401fdfb86201ed2e351665387ad6505b88f452
