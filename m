@@ -1,17 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
-Date: Mon, 18 Aug 2025 07:14:53 +0000
-Message-ID: <434609.c3195416165@nixpkgs.nixlore.dev>
-In-Reply-To: <434609@nixpkgs.nixlore.dev>
-References: <434609@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 07:15:29 +0000
+Message-ID: <434609.rc2281500718@nixpkgs.nixlore.dev>
+In-Reply-To: <434609.patch.f2bb8a4dfbce@nixpkgs.nixlore.dev>
+References: <434609@nixpkgs.nixlore.dev> <434609.patch.f2bb8a4dfbce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#issuecomment-3195416165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2281500718
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTR, there was also an alternative proposal in https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3194417057 - WDYT about that?
+> diff --git a/.github/ISSUE_TEMPLATE/10_package_request.yml b/.github/ISSUE_TEMPLATE/10_package_request.yml
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +        ---
+> +  - type: "checkboxes"
+> +    id: "ignored"
+> +    attributes:
+> +      label: "Again, we no longer use package requests to package new software. Please open a pull request instead."
+> +      options:
+> +        - label: "I didn't read any of that."
 
-This would not require CI for autoclosing, I guess.
+hrhr :D
