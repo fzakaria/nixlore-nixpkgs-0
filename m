@@ -1,22 +1,28 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qman: init at 0.15.0
-Date: Mon, 18 Aug 2025 07:30:24 +0000
-Message-ID: <434528.c3195475310@nixpkgs.nixlore.dev>
-In-Reply-To: <434528@nixpkgs.nixlore.dev>
-References: <434528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-sdk: unpin GCC
+Date: Mon, 18 Aug 2025 07:32:37 +0000
+Message-ID: <434553.c3195481968@nixpkgs.nixlore.dev>
+In-Reply-To: <434553@nixpkgs.nixlore.dev>
+References: <434553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434528#issuecomment-3195475310
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434553#issuecomment-3195481968
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Duplicate: #434438
-> > 
-> > 
-> > Ahh, my bad
-> 
-> It's all good, lol. Do you want to be added as a maintainer on my PR?
+## `nixpkgs-review` result
 
-Sure, I plan on using the program, so I am interested in keeping it up to date.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434553`
+Commit: `0ef1fe5c042f608d26c5893736c79b69c6bf76d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sgx-sdk
+- sgx-ssl
