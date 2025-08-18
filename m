@@ -1,22 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ansel: fix compilation, remove libsoup_2_4 and make improvements
-Date: Mon, 18 Aug 2025 07:34:47 +0000
-Message-ID: <432089.rc2281541653@nixpkgs.nixlore.dev>
-In-Reply-To: <432089.patch.2b10f117913a@nixpkgs.nixlore.dev>
-References: <432089@nixpkgs.nixlore.dev> <432089.patch.2b10f117913a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: jailbreak and patch tests
+Date: Mon, 18 Aug 2025 07:43:56 +0000
+Message-ID: <432513.rc2281560391@nixpkgs.nixlore.dev>
+In-Reply-To: <432513.rc2265276528@nixpkgs.nixlore.dev>
+References: <432513@nixpkgs.nixlore.dev> <432513.rc2265276528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432089#discussion_r2281541653
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432513#discussion_r2281560391
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/java/saxon/default.nix b/pkgs/development/libraries/java/saxon/default.nix
-> @@ -53,6 +53,7 @@ let
->            mkdir -p $out/bin
->            makeWrapper ${lib.getExe jre} $out/bin/${mainProgram} \
->              --add-flags "-jar $out/share/java/${jar'}.jar"
-> +          ln -s $out/bin/${mainProgram} $out/bin/${mainProgram}-xslt
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -83,6 +83,15 @@ in
+>    ormolu = doDistribute self.ormolu_0_7_7_0;
+>    stylish-haskell = doDistribute self.stylish-haskell_0_15_0_1;
+>  
+> +  # 2025-08-10: Tests fail, but fix is not released yet https://github.com/clash-lang/ghc-typelits-natnormalise/issues/89
 
-We should add a comment here saying that this is what debian uses and is a compatibility thing for so me packages.
+I switched it over to the patch now
