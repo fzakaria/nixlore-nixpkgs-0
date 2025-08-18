@@ -1,77 +1,126 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lmstudio: rocm not working
-Date: Mon, 18 Aug 2025 18:37:18 +0000
-Message-ID: <434789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] lib{ice,sm,xt,xmu,xpm,xaw}: refactor, move to pkgs/by-name and rename from xorg namespace
+Date: Mon, 18 Aug 2025 18:38:18 +0000
+Message-ID: <434790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434789
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+my plan is to migrate all packages from xorg to pkgs/by-name
+this is the start of iteration 7, due to #415036 and #415049 being merged
+it shouldn't conflict with any of the other open xorg migration prs
+this pr moves several core libraries that many xorg packages depend on
 
-- Unstable (25.11)
+this is the script i use to get the packages that don't depend on other xorg packages:
+```nix
+let
+  inherit (import <nixpkgs> { }) lib;
 
-### Describe the bug
+  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
 
-LM Studio cannot detect or use my GPU (AMD 6900 xt) via rocm.
+  pkgs =
+    (import ./default.nix { }).xorg
+    |> lib.filterAttrs (
+      n: v:
+      lib.isAttrs v
+      && v ? pname
+      && !lib.elem n done
+      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem v.pname done
+      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem (lib.toLower n) done
+      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+    );
 
-### Steps to reproduce
+  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
 
-Run `lmstudio` with a AMD rocm compatible GPU then try enabling rocm in the hardware settings within the app
-
-### Expected behaviour
-
-my GPU is seen and usable via rocm
-
-### Screenshots
-
-https://github.com/user-attachments/assets/da41e086-a4c5-48bf-9835-f87820b6cd12
-https://github.com/user-attachments/assets/088984f6-9fa8-4d9b-8de7-bb3111759ddf
-
-### Relevant log output
-```console
-
+  filteredPkgs =
+    pkgs
+    |> lib.filterAttrs (
+      n: v:
+      true
+      && !v.meta.unfree
+      && !v.meta.broken
+      && !v.meta.unsupported
+      && !lib.hasPrefix "font" n
+      && !lib.hasPrefix "xf86" n
+    );
+in
+filteredPkgs
+# get deps
+|> lib.mapAttrs (
+  _: v:
+  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
+)
+# filter deps for xorg packages
+|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
+# map deps to list and count
+|> lib.mapAttrsToList (
+  name: value: {
+    inherit name;
+    deps = map (x: x.pname or "error") value |> lib.unique;
+    count = lib.length value;
+  }
+)
+# sort
+|> lib.sort (
+  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
+)
+|> lib.reverseList
+# represent as string
+|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
 ```
-### Additional context
+you can call it like this to get a nice output:
+```sh
+nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
+```
+## Things done
 
- Vulkan works.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] x86_64-linux static
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - only help and version output
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+  - [x] ran passthru.updateScript
+  - [x] ran nixpkgs-hammer
+  - [x] ran nix-check-deps
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I have rocm working via `llama-cpp` compiled with rocm support and also via ollama service with `acceleration = "rocm"`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11pre844474.fbcf476f790d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos"`
- - channels(fazo): `""`
- - nixpkgs: `/nix/store/vplppc314kw26jgf4abhxns52j4j2dxf-nixos/nixos`
-
-### Notify maintainers
-
-@crertel
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/434789
+GitHub: https://github.com/NixOS/nixpkgs/pull/434790
+base-commit: 480d1d6e5b74b054fce0fc16c9f3262d8e6e68d6
