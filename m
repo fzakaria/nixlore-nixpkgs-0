@@ -1,25 +1,123 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] various: unpin or bump LLVM
-Date: Mon, 18 Aug 2025 14:23:33 +0000
-Message-ID: <434642.rc2282567502@nixpkgs.nixlore.dev>
-In-Reply-To: <434642.rc2281525943@nixpkgs.nixlore.dev>
-References: <434642@nixpkgs.nixlore.dev> <434642.rc2281525943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRebar3: enable deterministic builds
+Date: Mon, 18 Aug 2025 14:25:10 +0000
+Message-ID: <434713.r3128618320@nixpkgs.nixlore.dev>
+In-Reply-To: <434713@nixpkgs.nixlore.dev>
+References: <434713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642#discussion_r2282567502
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434713#pullrequestreview-3128618320
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -184,7 +184,7 @@ builtins.intersectAttrs super {
->  
->    # Doesn't declare LLVM dependency, needs llvm-config
->    llvm-codegen = addBuildTools [
-> -    pkgs.llvmPackages_17.llvm.dev # for native llvm-config
-> +    pkgs.llvmPackages.llvm.dev # for native llvm-config
+Approved.
 
-`llvm-codegen` seems to be broken starting with GHC 9.8, on GHC 9.6 it still works fine. We are not going to remove GHC 9.6 soon. Also a fix for GHC 9.8 - 9.12 is PR'd upstream already: https://github.com/luc-tielen/llvm-codegen/pull/23.
+The OTP 28 packages are broken on main, so that can be a different fix.
 
-Can we keep it at `llvmPackages_17` until that is removed? Aka we don't need to keep LLVM 17 for that purpose, ofc, but it makes no sense to change it now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434713`
+
+---
+### `x86_64-linux`
+
+  :x: 10 packages failed to build:
+
+- beam28Packages.elvis-erlang
+- beam28Packages.erlang-ls
+- beam28Packages.pc
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang-ls
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+
+  :white_check_mark: 30 packages built:
+
+- akkoma
+- beam26Packages.elvis-erlang
+- beam26Packages.erlang-ls
+- beam26Packages.lfe
+- beam26Packages.pc
+- beam26Packages.rebar3-nix
+- beam26Packages.rebar3-proper
+- beam27Packages.elvis-erlang
+- beam27Packages.erlang-ls
+- beam27Packages.lfe
+- beam27Packages.pc
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beamMinimal26Packages.elvis-erlang
+- beamMinimal26Packages.erlang-ls
+- beamMinimal26Packages.lfe
+- beamMinimal26Packages.pc
+- beamMinimal26Packages.rebar3-nix
+- beamMinimal26Packages.rebar3-proper
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang-ls
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- ejabberd
+- mobilizon
+- nixpkgs-manual
+- pinchflat
+- pleroma
+
+---
+### `aarch64-linux`
+
+  :x: 13 packages failed to build:
+
+- beam27Packages.erlang-ls
+- beam28Packages.elvis-erlang
+- beam28Packages.erlang-ls
+- beam28Packages.pc
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beamMinimal26Packages.erlang-ls
+- beamMinimal27Packages.erlang-ls
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang-ls
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+
+  :white_check_mark: 27 packages built:
+
+- akkoma
+- beam26Packages.elvis-erlang
+- beam26Packages.erlang-ls
+- beam26Packages.lfe
+- beam26Packages.pc
+- beam26Packages.rebar3-nix
+- beam26Packages.rebar3-proper
+- beam27Packages.elvis-erlang
+- beam27Packages.lfe
+- beam27Packages.pc
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beamMinimal26Packages.elvis-erlang
+- beamMinimal26Packages.lfe
+- beamMinimal26Packages.pc
+- beamMinimal26Packages.rebar3-nix
+- beamMinimal26Packages.rebar3-proper
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- ejabberd
+- mobilizon
+- nixpkgs-manual
+- pinchflat
+- pleroma
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
