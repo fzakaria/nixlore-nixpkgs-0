@@ -1,32 +1,31 @@
-From: "wiwiwa" <wiwiwa@users.noreply.github.com>
+From: "samuel" <wiwiwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubelet: data-dir should set to /var/lib/kubelet, so that plugins can register properly
-Date: Mon, 18 Aug 2025 05:09:16 +0000
-Message-ID: <434637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubelet: data-dir should set to /var/lib/kubelet, so that plugins can register properly
+Date: Mon, 18 Aug 2025 05:09:17 +0000
+Message-ID: <434637.patch.1d09f65aa018@nixpkgs.nixlore.dev>
+In-Reply-To: <434637@nixpkgs.nixlore.dev>
+References: <434637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434637/commits/1d09f65aa018c432cf472875d94dce17c0680836
 X-GitHub-Login: wiwiwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-`data-dir` in systemd unit file of `kubelet` is set to `services.kubernetes.dataDir`, which defaults to /var/lib/kubernetes. CNI plugins, such as Cilium, will register itself to /var/lib/kubelet/plugins_registry, which `kubelet` scan plugins from /var/lib/kubernetes/plugins_registry by current configuration. Kubelet can not find the plugins.
-
-This pull request set `data-dir` to /var/lib/kubelet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-
 ---
+ nixos/modules/services/cluster/kubernetes/kubelet.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434637
-base-commit: 627fcea102810633972cf2c06949901c748e4b35
+diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+index 9ab5d0baf8c7..36b21a84f3a6 100644
+--- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
++++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+@@ -377,7 +377,7 @@ in
+                         --pod-infra-container-image=pause \
+                         ${optionalString (cfg.manifests != { }) "--pod-manifest-path=/etc/${manifestPath}"} \
+                         ${optionalString (taints != "") "--register-with-taints=${taints}"} \
+-                        --root-dir=${top.dataDir} \
++                        --root-dir=/var/lib/kubelet \
+                         ${optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
+                         ${cfg.extraOpts}
+           '';
