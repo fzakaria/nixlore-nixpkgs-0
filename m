@@ -1,21 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-08-06 -> 0-unstable-2025-08-15
-Date: Mon, 18 Aug 2025 14:26:59 +0000
-Message-ID: <434278.c3197168221@nixpkgs.nixlore.dev>
-In-Reply-To: <434278@nixpkgs.nixlore.dev>
-References: <434278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.64.0 -> 7.66.0
+Date: Mon, 18 Aug 2025 14:28:57 +0000
+Message-ID: <434176.c3197175251@nixpkgs.nixlore.dev>
+In-Reply-To: <434176@nixpkgs.nixlore.dev>
+References: <434176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434278#issuecomment-3197168221
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434176#issuecomment-3197175251
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm approving this knowing that the passthru tests are broken, another PR can rework the derivation to take
-> 
-> #426704
-> 
-> into account
+## `nixpkgs-review` result
 
-I don't think we need to rework anything, that PR is just still in staging. The tests should be fixed once it hits master.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434176`
+Commit: `7034ff73ed254862c5b7cb509ca2fa8602013284`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
