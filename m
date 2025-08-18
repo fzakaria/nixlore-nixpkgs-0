@@ -1,33 +1,29 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.webfakes: fixed build
-Date: Mon, 18 Aug 2025 10:09:49 +0000
-Message-ID: <434695.patch.321a91f18d5c@nixpkgs.nixlore.dev>
-In-Reply-To: <434695@nixpkgs.nixlore.dev>
-References: <434695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt-material: modernize, fix
+Date: Mon, 18 Aug 2025 10:12:13 +0000
+Message-ID: <434692.rc2281953558@nixpkgs.nixlore.dev>
+In-Reply-To: <434692.patch.db168f1f1bb0@nixpkgs.nixlore.dev>
+References: <434692@nixpkgs.nixlore.dev> <434692.patch.db168f1f1bb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434695/commits/321a91f18d5c05634b4c4c88dfbd5f6168296e2f
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434692#discussion_r2281953558
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/python-modules/qt-material/default.nix b/pkgs/development/python-modules/qt-material/default.nix
+> @@ -1,28 +1,33 @@
+> [...]
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      description = "Material inspired stylesheet for PySide2, PySide6, PyQt5 and PyQt6";
+> -    homepage = "https://github.com/UN-GCPDS/qt-material";
+> -    license = licenses.bsd2;
+> -    maintainers = with maintainers; [ _999eagle ];
+> +    homepage = "https://github.com/qt-material/qt-material";
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 623c1575fb25..bd695f8dbc7d 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -2735,6 +2735,10 @@ let
-       '';
-     });
- 
-+    webfakes = old.webfakes.overrideAttrs (_: {
-+      postPatch = "patchShebangs configure";
-+    });
-+
-     redland = old.redland.overrideAttrs (_: {
-       PKGCONFIG_CFLAGS = "-I${pkgs.redland}/include -I${pkgs.librdf_raptor2}/include/raptor2 -I${pkgs.librdf_rasqal}/include/rasqal";
-       PKGCONFIG_LIBS = "-L${pkgs.redland}/lib -L${pkgs.librdf_raptor2}/lib -L${pkgs.librdf_rasqal}/lib -lrdf -lraptor2 -lrasqal";
+```suggestion
+    homepage = "https://github.com/dunderlab/qt-material";
+```
