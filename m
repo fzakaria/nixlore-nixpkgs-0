@@ -1,21 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Heroic: fix helper programs
-Date: Mon, 18 Aug 2025 22:15:54 +0000
-Message-ID: <432183.c3198586145@nixpkgs.nixlore.dev>
-In-Reply-To: <432183@nixpkgs.nixlore.dev>
-References: <432183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk: 21.0.7+6 -> jdk-21.0.8+9
+Date: Mon, 18 Aug 2025 23:21:20 +0000
+Message-ID: <432442.c3198700862@nixpkgs.nixlore.dev>
+In-Reply-To: <432442@nixpkgs.nixlore.dev>
+References: <432442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432183#issuecomment-3198586145
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432442#issuecomment-3198700862
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only thing I've noticed off is the libnotify icon not showing:
+jdk-21.0.8-ga doesn't parse with an error about how `'a' is not a valid numerical value for VERSION_BUILD` (presumably from `-ga`) failing at the configure step similar to this error https://github.com/adoptium/temurin-build/issues/3911
 
-https://github.com/user-attachments/assets/2c526837-5323-430e-a6c7-dd648d2bc8f7
+Bumped version to `jdk-21.0.8+9` for retest
 
-Flatpak shows the icon + 'Heroic Games Launcher' as the notification title.
-
-I can't remember if the behavior was like the Flatpak in the past.
+**EDIT**: this tag worked (it's the same commit as the -ga tag also)
