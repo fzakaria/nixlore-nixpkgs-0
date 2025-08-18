@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.8.4 -> 0.8.6
-Date: Mon, 18 Aug 2025 17:05:07 +0000
-Message-ID: <434768.patch.0739cbbb82e7@nixpkgs.nixlore.dev>
-In-Reply-To: <434768@nixpkgs.nixlore.dev>
-References: <434768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot-builder: use pathlib.Path where possible
+Date: Mon, 18 Aug 2025 17:17:54 +0000
+Message-ID: <434767.c3197783080@nixpkgs.nixlore.dev>
+In-Reply-To: <434767@nixpkgs.nixlore.dev>
+References: <434767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434768/commits/0739cbbb82e79f7d3738ecf6643706a49e841b12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434767#issuecomment-3197783080
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'd also appreciate some input on whether we should backport this; it would be nice to have the bug fixed on stable as well, but it is a fairly big refactor that comes with some risk and I'm not sure the tests cover all the ground we should be covering.
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index e987e3b041d0..48d0f4a3b684 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.8.4";
-+  version = "0.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y4t63lb14WdUjzhjv/mx90ThaTfE7KFyRkg+CG+66TE=";
-+    hash = "sha256-Z5bGAmMPZlLk5gXnl+aozeGEIbMsa554PWSVXtG6bHs=";
-   };
- 
--  cargoHash = "sha256-DK3es0GjKurCwGmr/6gAk+ccJc1dUP64kK+UzvS+Mi0=";
-+  cargoHash = "sha256-g8nIM54uHdDIfnZ2JV93ILVKkrMqKlia64pEwZ8/CzQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+- We could backport this fully (and also backport #421916 so we don't have to resolve the merge conflict), after a couple weeks of it being on unstable.
+- We could apply the pathlib change only to the known-bad spot, to fix the bug. Not keen on this, as it introduces more divergence between stable and unstable, complicating any other potential backports.
