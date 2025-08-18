@@ -1,36 +1,33 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] util-linux: use --replace-fail everywhere
-Date: Mon, 18 Aug 2025 17:32:30 +0000
-Message-ID: <434773.patch.cedc84cf81b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] util-linux: fix mount -t tab completion
+Date: Mon, 18 Aug 2025 17:32:31 +0000
+Message-ID: <434773.patch.0e113241968c@nixpkgs.nixlore.dev>
 In-Reply-To: <434773@nixpkgs.nixlore.dev>
 References: <434773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434773/commits/cedc84cf81b35d13c93956068e6d0d6b0a09f904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434773/commits/0e113241968c39fad868ee04412dac17b7741d29
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ut/util-linux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ut/util-linux/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index fb957238eaad..a7828fab0dfd 100644
+index a7828fab0dfd..7a3aa0673f41 100644
 --- a/pkgs/by-name/ut/util-linux/package.nix
 +++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -82,11 +82,11 @@ stdenv.mkDerivation (finalPackage: rec {
-     patchShebangs tests/run.sh tools/all_syscalls tools/all_errnos
+@@ -83,6 +83,10 @@ stdenv.mkDerivation (finalPackage: rec {
  
      substituteInPlace sys-utils/eject.c \
--      --replace "/bin/umount" "$bin/bin/umount"
-+      --replace-fail "/bin/umount" "$bin/bin/umount"
+       --replace-fail "/bin/umount" "$bin/bin/umount"
++
++    # fix `mount -t` tab completion
++    substituteInPlace bash-completion/{blkid,mount,umount} \
++      --replace-fail "/lib/modules" "/run/booted-system/kernel-modules/lib/modules"
    ''
    + lib.optionalString shadowSupport ''
      substituteInPlace include/pathnames.h \
--      --replace "/bin/login" "${shadow}/bin/login"
-+      --replace-fail "/bin/login" "${shadow}/bin/login"
-   ''
-   + lib.optionalString stdenv.hostPlatform.isFreeBSD ''
-     substituteInPlace lib/c_strtod.c --replace-fail __APPLE__ __FreeBSD__
