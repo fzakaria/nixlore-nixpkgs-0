@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosuspend: 8.0.0 -> 9.0.0
-Date: Mon, 18 Aug 2025 20:40:36 +0000
-Message-ID: <431847.merged.1755549636@nixpkgs.nixlore.dev>
-In-Reply-To: <431847@nixpkgs.nixlore.dev>
-References: <431847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-completion-language-server: 2025-01-31 -> 2025-07-29
+Date: Mon, 18 Aug 2025 21:20:23 +0000
+Message-ID: <431724.merged.1755552023@nixpkgs.nixlore.dev>
+In-Reply-To: <431724@nixpkgs.nixlore.dev>
+References: <431724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431847
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431724
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4a0f08e9998e52c2aeed7e8bddae6e4fc633b85.
+Merged into master as ce838d1c5f2ef027d38abf5c71937f804e5c8317.
