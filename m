@@ -1,43 +1,27 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.statmake: fix build
-Date: Mon, 18 Aug 2025 18:00:26 +0000
-Message-ID: <434777.patch.a8d21b3821a8@nixpkgs.nixlore.dev>
-In-Reply-To: <434777@nixpkgs.nixlore.dev>
-References: <434777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] util-macros: refactor
+Date: Mon, 18 Aug 2025 18:00:31 +0000
+Message-ID: <434691.rc2283091078@nixpkgs.nixlore.dev>
+In-Reply-To: <434691.rc2283004276@nixpkgs.nixlore.dev>
+References: <434691@nixpkgs.nixlore.dev> <434691.rc2283004276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434777/commits/a8d21b3821a8363f078ad15d1d0efed0ce81e760
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434691#discussion_r2283091078
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/statmake/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/by-name/ut/util-macros/package.nix b/pkgs/by-name/ut/util-macros/package.nix
+> @@ -1,44 +1,34 @@
+> [...]
+> -    hash = "sha256-msJp66JPZy19ezV05L5fMz0T8Ep3EjA7GCGypRrILo4=";
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.freedesktop.org";
+> +    group = "xorg";
+> +    owner = "util";
+> +    repo = "macros";
+> +    tag = "util-macros-${finalAttrs.version}";
+> +    hash = "sha256-COIWe7GMfbk76/QUIRsN5yvjd6MEarI0j0M+Xa0WoKQ=";
 
-diff --git a/pkgs/development/python-modules/statmake/default.nix b/pkgs/development/python-modules/statmake/default.nix
-index 1dbb09f0d5f4..d75c9c3727b3 100644
---- a/pkgs/development/python-modules/statmake/default.nix
-+++ b/pkgs/development/python-modules/statmake/default.nix
-@@ -13,6 +13,8 @@
-   pythonOlder,
-   ufo2ft,
-   ufolib2,
-+  hatchling,
-+  hatch-vcs,
- }:
- 
- buildPythonPackage rec {
-@@ -29,6 +31,11 @@ buildPythonPackage rec {
-     hash = "sha256-UqL3l27Icu5DoVvFYctbOF7gvKvVV6hK1R5A1y9SYkU=";
-   };
- 
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-   nativeBuildInputs = [ poetry-core ];
- 
-   propagatedBuildInputs = [
+This should only be needed tobe downloaded by hydra once per version after that it should be pulled from our cache.
