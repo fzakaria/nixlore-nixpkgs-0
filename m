@@ -1,62 +1,75 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libxmu: refactor, move to pkgs/by-name and rename from xorg.libXmu
-Date: Mon, 18 Aug 2025 18:38:22 +0000
-Message-ID: <434790.patch.ee1a92b0c935@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libxpm: refactor, move to pkgs/by-name and rename from xorg.libXpm
+Date: Mon, 18 Aug 2025 18:38:23 +0000
+Message-ID: <434790.patch.2301e67b505c@nixpkgs.nixlore.dev>
 In-Reply-To: <434790@nixpkgs.nixlore.dev>
 References: <434790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790/commits/ee1a92b0c935e27d0530d9377217ed18766a62f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790/commits/2301e67b505cfb20722c74aa0de628992e63e0e6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+relevant changes:
+- remove `sed -i '/USE_GETTEXT_TRUE/d' sxpm/Makefile.in cxpm/Makefile.in`
+  from patchPhase, added in c0496c041343219ad4e4333c2687a4122ee1dd94 with
+  the message "removed unused gettext" in fucking 2008.
+  I don't know exactly what this does but i think there is a high chance
+  that it is not relevant anymore.
+  So let's see if something breaks.
 ---
- pkgs/by-name/li/libxmu/package.nix            | 75 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 45 +----------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  4 +
- pkgs/servers/x11/xorg/overrides.nix           |  9 ---
+ pkgs/by-name/li/libxpm/package.nix            | 79 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 46 +----------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
+ pkgs/servers/x11/xorg/overrides.nix           | 15 ----
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 81 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/li/libxmu/package.nix
+ 5 files changed, 84 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxpm/package.nix
 
-diff --git a/pkgs/by-name/li/libxmu/package.nix b/pkgs/by-name/li/libxmu/package.nix
+diff --git a/pkgs/by-name/li/libxpm/package.nix b/pkgs/by-name/li/libxpm/package.nix
 new file mode 100644
-index 000000000000..301d03ff5678
+index 000000000000..8ffd2d3fd203
 --- /dev/null
-+++ b/pkgs/by-name/li/libxmu/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/li/libxpm/package.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
++  gettext,
 +  xorgproto,
 +  libx11,
 +  libxext,
 +  libxt,
++  ncompress,
++  gzip,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxmu";
-+  version = "1.2.1";
++  pname = "libxpm";
++  version = "3.5.17";
 +
 +  outputs = [
-+    "out"
++    "bin"
 +    "dev"
-+    "doc"
++    "out"
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libXmu-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-/LJ3kySKOeX8xbnErsQMwHNLPKdqrD19HCZOf34U6LI=";
++    url = "mirror://xorg/individual/lib/libXpm-${finalAttrs.version}.tar.xz";
++    hash = "sha256-ZLMfgQGefTiMgisLKK+NUcRiK4Px8Mtvo/yV4nEibkM=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    gettext
++  ];
 +
 +  buildInputs = [
 +    xorgproto
@@ -66,18 +79,20 @@ index 000000000000..301d03ff5678
 +  ];
 +
 +  propagatedBuildInputs = [
-+    xorgproto
 +    libx11
-+    libxt
 +  ];
 +
-+  buildFlags = [ "BITMAP_DEFINES='-DBITMAPDIR=\"/no-such-path\"'" ];
++  env = {
++    XPM_PATH_COMPRESS = lib.makeBinPath [ ncompress ];
++    XPM_PATH_GZIP = lib.makeBinPath [ gzip ];
++    XPM_PATH_UNCOMPRESS = lib.makeBinPath [ gzip ];
++  };
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libXmu \
++      version="$(list-directory-versions --pname libXpm \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -86,48 +101,44 @@ index 000000000000..301d03ff5678
 +  };
 +
 +  meta = {
-+    description = "X miscellaneous utility routines library";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxmu";
++    description = "X Pixmap (XPM) image file format library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxpm";
 +    license = with lib.licenses; [
-+      mitOpenGroup
-+      hpnd
 +      x11
-+      isc
++      mit
 +    ];
++    mainProgram = "sxpm";
 +    maintainers = [ ];
-+    pkgConfigModules = [
-+      "xmu"
-+      "xmuu"
-+    ];
++    pkgConfigModules = [ "xpm" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index bfa495696b4f..8f7eca4f5dd9 100644
+index 8f7eca4f5dd9..a1aa6ebd245c 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -23,6 +23,7 @@
-   libxdmcp,
+@@ -24,6 +24,7 @@
    libxext,
    libxfixes,
-+  libxmu,
+   libxmu,
++  libxpm,
    libxrandr,
    libxrender,
    libxt,
-@@ -101,6 +102,7 @@ self: with self; {
-   libXdmcp = libxdmcp;
+@@ -103,6 +104,7 @@ self: with self; {
    libXext = libxext;
    libXfixes = libxfixes;
-+  libXmu = libxmu;
+   libXmu = libxmu;
++  libXpm = libxpm;
    libXrandr = libxrandr;
    libXrender = libxrender;
    libXt = libxt;
-@@ -2190,49 +2192,6 @@ self: with self; {
+@@ -2232,50 +2234,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libXmu = callPackage (
+-  libXpm = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -136,22 +147,26 @@ index bfa495696b4f..8f7eca4f5dd9 100644
 -      libXext,
 -      xorgproto,
 -      libXt,
+-      gettext,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libXmu";
--      version = "1.2.1";
+-      pname = "libXpm";
+-      version = "3.5.17";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libXmu-1.2.1.tar.xz";
--        sha256 = "1cp82iz7yki63iykvb3alwy4nwy01k2axi5rqpyfafca4j9pgcpw";
+-        url = "mirror://xorg/individual/lib/libXpm-3.5.17.tar.xz";
+-        sha256 = "0hvf49qy55gwldpwpw7ihcmn5i2iinpjh2rbha63hzcy060izcv4";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
 -        "relro"
 -      ];
 -      strictDeps = true;
--      nativeBuildInputs = [ pkg-config ];
+-      nativeBuildInputs = [
+-        pkg-config
+-        gettext
+-      ];
 -      buildInputs = [
 -        libX11
 -        libXext
@@ -160,76 +175,78 @@ index bfa495696b4f..8f7eca4f5dd9 100644
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [
--          "xmu"
--          "xmuu"
--        ];
+-        pkgConfigModules = [ "xpm" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libXp = callPackage (
+   libXpresent = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 7720fd27b547..75a8fd1eae96 100755
+index 75a8fd1eae96..26bbee3feafc 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -53,6 +53,8 @@ $pcMap{"xcursor"} = "libXcursor";
- $pcMap{"xdmcp"} = "libXdmcp";
- $pcMap{"xext"} = "libXext";
+@@ -55,6 +55,7 @@ $pcMap{"xext"} = "libXext";
  $pcMap{"xfixes"} = "libXfixes";
-+$pcMap{"xmu"} = "libXmu";
-+$pcMap{"xmuu"} = "libXmu";
+ $pcMap{"xmu"} = "libXmu";
+ $pcMap{"xmuu"} = "libXmu";
++$pcMap{"xpm"} = "libXpm";
  $pcMap{"xrandr"} = "libXrandr";
  $pcMap{"xrender"} = "libXrender";
  $pcMap{"xt"} = "libXt";
-@@ -319,6 +321,7 @@ print OUT <<EOF;
-   libxdmcp,
+@@ -322,6 +323,7 @@ print OUT <<EOF;
    libxext,
    libxfixes,
-+  libxmu,
+   libxmu,
++  libxpm,
    libxrandr,
    libxrender,
    libxt,
-@@ -397,6 +400,7 @@ self: with self; {
-   libXdmcp = libxdmcp;
+@@ -401,6 +403,7 @@ self: with self; {
    libXext = libxext;
    libXfixes = libxfixes;
-+  libXmu = libxmu;
+   libXmu = libxmu;
++  libXpm = libxpm;
    libXrandr = libxrandr;
    libXrender = libxrender;
    libXt = libxt;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 296da0fd745f..25c461642ec4 100644
+index 25c461642ec4..16b29b8a2135 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -288,15 +288,6 @@ self: super:
-     configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
+@@ -320,21 +320,6 @@ self: super:
+     ];
    });
  
--  libXmu = super.libXmu.overrideAttrs (attrs: {
+-  libXpm = super.libXpm.overrideAttrs (attrs: {
 -    outputs = [
--      "out"
+-      "bin"
 -      "dev"
--      "doc"
--    ];
--    buildFlags = [ "BITMAP_DEFINES='-DBITMAPDIR=\"/no-such-path\"'" ];
+-      "out"
+-    ]; # tiny man in $bin
+-    patchPhase = "sed -i '/USE_GETTEXT_TRUE/d' sxpm/Makefile.in cxpm/Makefile.in";
+-    XPM_PATH_COMPRESS = lib.makeBinPath [ ncompress ];
+-    XPM_PATH_GZIP = lib.makeBinPath [ gzip ];
+-    XPM_PATH_UNCOMPRESS = lib.makeBinPath [ gzip ];
+-    meta = attrs.meta // {
+-      mainProgram = "sxpm";
+-    };
 -  });
 -
-   libXres = super.libXres.overrideAttrs (attrs: {
-     outputs = [
-       "out"
+   libXpresent = super.libXpresent.overrideAttrs (attrs: {
+     buildInputs = attrs.buildInputs ++ [
+       xorg.libXext
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 6d76c38de82e..a8993d343fda 100644
+index a8993d343fda..c4bd8b9b9a78 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -151,7 +151,6 @@ mirror://xorg/individual/lib/libXft-2.3.9.tar.xz
- mirror://xorg/individual/lib/libXi-1.8.2.tar.xz
+@@ -152,7 +152,6 @@ mirror://xorg/individual/lib/libXi-1.8.2.tar.xz
  mirror://xorg/individual/lib/libXinerama-1.1.5.tar.xz
  mirror://xorg/individual/lib/libxkbfile-1.1.3.tar.xz
--mirror://xorg/individual/lib/libXmu-1.2.1.tar.xz
  mirror://xorg/individual/lib/libXp-1.0.4.tar.xz
- mirror://xorg/individual/lib/libXpm-3.5.17.tar.xz
+-mirror://xorg/individual/lib/libXpm-3.5.17.tar.xz
  mirror://xorg/individual/lib/libXpresent-1.0.1.tar.xz
+ mirror://xorg/individual/lib/libXres-1.2.2.tar.xz
+ mirror://xorg/individual/lib/libXScrnSaver-1.2.4.tar.xz
