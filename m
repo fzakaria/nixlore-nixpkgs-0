@@ -1,31 +1,23 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jetbrains: 2025.1.2.1 -> 2025.2.2
-Date: Mon, 18 Aug 2025 11:56:15 +0000
-Message-ID: <434197.c3196344638@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 11:56:26 +0000
+Message-ID: <434197.r3128070078@nixpkgs.nixlore.dev>
 In-Reply-To: <434197@nixpkgs.nixlore.dev>
 References: <434197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434197#issuecomment-3196344638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434197#pullrequestreview-3128070078
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, The passtru tests pass as well.
 
-Command: `nixpkgs-review pr 434197`
-Commit: `3eaa191ea9eced4f7c6f370af03fc9d88a1fc33a`
+Something I noticed: since the last big update PR the mouse cursor under Wayland GNOME seems to be broken. It uses a weird basic cursor theme whenever I enter any of the IDEA windows. Anybody have an idea what could be causing this? Is this a known Java issue, does somebody know how to fix it?
 
----
-### `x86_64-linux`
+Edit: I think this is more a general GNOME XWayland issue.
 
-  :white_check_mark: 5 packages built:
-
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.pycharm-community-bin
-- jetbrains.pycharm-professional
-- jetbrains.rider
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
