@@ -1,15 +1,15 @@
-From: "ttrssreal" <ttrssreal@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angle: darwin support
-Date: Mon, 18 Aug 2025 16:20:03 +0000
-Message-ID: <434303.c3197587180@nixpkgs.nixlore.dev>
-In-Reply-To: <434303@nixpkgs.nixlore.dev>
-References: <434303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 7.6.0
+Date: Mon, 18 Aug 2025 16:31:13 +0000
+Message-ID: <434314.closed.1755534673@nixpkgs.nixlore.dev>
+In-Reply-To: <434314@nixpkgs.nixlore.dev>
+References: <434314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434303#issuecomment-3197587180
-X-GitHub-Login: ttrssreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434314
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+Closed without merging.
