@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-0 -> 7.1.2-1
-Date: Mon, 18 Aug 2025 12:23:30 +0000
-Message-ID: <433249.c3196480506@nixpkgs.nixlore.dev>
-In-Reply-To: <433249@nixpkgs.nixlore.dev>
-References: <433249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lanraragi: 0.9.21 -> 0.9.41
+Date: Mon, 18 Aug 2025 14:00:43 +0000
+Message-ID: <433491.merged.1755525643@nixpkgs.nixlore.dev>
+In-Reply-To: <433491@nixpkgs.nixlore.dev>
+References: <433491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433249#issuecomment-3196480506
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433491
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #434717
+Merged into master as df6e7e7fd326763d38fbed3d9e986c3c880b1840.
