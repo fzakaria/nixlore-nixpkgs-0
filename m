@@ -1,69 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clairvoyance: refactor
-Date: Mon, 18 Aug 2025 18:16:42 +0000
-Message-ID: <434784.patch.d757c6b02ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <434784@nixpkgs.nixlore.dev>
-References: <434784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.mlx-lm: supply missing `lm-eval`
+Date: Mon, 18 Aug 2025 18:20:56 +0000
+Message-ID: <434785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434784/commits/d757c6b02ae22f8a44176e53ec950b04ff72dd3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434785
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clairvoyance/package.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+1. `python312Packages.mlx-lm` stopped building after the 0.26.3 update due to a missing check input. Added the missing input `lm-eval`
+2. `python3Packages.lm-eval` had also stopped building. Fixed the build, updated, limited to python <= 3.12 due to the use of `__future__`, and filed a bug upstream.
 
-diff --git a/pkgs/by-name/cl/clairvoyance/package.nix b/pkgs/by-name/cl/clairvoyance/package.nix
-index 668df09dec20..858472216a05 100644
---- a/pkgs/by-name/cl/clairvoyance/package.nix
-+++ b/pkgs/by-name/cl/clairvoyance/package.nix
-@@ -7,7 +7,7 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "clairvoyance";
-   version = "2.5.4";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nikitastupin";
-@@ -18,11 +18,9 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [ "rich" ];
- 
--  nativeBuildInputs = with python3.pkgs; [
--    poetry-core
--  ];
-+  build-system = with python3.pkgs; [ poetry-core ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     aiohttp
-     rich
-   ];
-@@ -37,9 +35,7 @@ python3.pkgs.buildPythonApplication rec {
-       --replace 'asyncio = "^3.4.3"' ""
-   '';
- 
--  pythonImportsCheck = [
--    "clairvoyance"
--  ];
-+  pythonImportsCheck = [ "clairvoyance" ];
- 
-   disabledTests = [
-     # KeyError
-@@ -48,10 +44,10 @@ python3.pkgs.buildPythonApplication rec {
- 
-   meta = {
-     description = "Tool to obtain GraphQL API schemas";
--    mainProgram = "clairvoyance";
-     homepage = "https://github.com/nikitastupin/clairvoyance";
-     changelog = "https://github.com/nikitastupin/clairvoyance/releases/tag/${src.tag}";
--    license = with lib.licenses; [ asl20 ];
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "clairvoyance";
-   };
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434785
+base-commit: 54260f5b36f6136fc2f71629fb8d2c8c7158f140
