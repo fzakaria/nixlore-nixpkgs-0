@@ -1,44 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipeline: 2.6.1 -> 3.0.1
-Date: Mon, 18 Aug 2025 07:38:10 +0000
-Message-ID: <434669.patch.91fe78651bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <434669@nixpkgs.nixlore.dev>
-References: <434669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.26 -> 0.12.27
+Date: Mon, 18 Aug 2025 07:38:19 +0000
+Message-ID: <434617.c3195498239@nixpkgs.nixlore.dev>
+In-Reply-To: <434617@nixpkgs.nixlore.dev>
+References: <434617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434669/commits/91fe78651bb3a957dc40432259bef15bc0628f69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434617#issuecomment-3195498239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipeline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
-index 8323ad9145de..81589daea35a 100644
---- a/pkgs/by-name/pi/pipeline/package.nix
-+++ b/pkgs/by-name/pi/pipeline/package.nix
-@@ -30,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pipeline";
--  version = "2.6.1";
-+  version = "3.0.1";
- 
-   src = fetchFromGitLab {
-     owner = "schmiddi-on-mobile";
-     repo = "pipeline";
-     rev = finalAttrs.version;
--    hash = "sha256-0g8J65dQoxOmdDdZHn7O1FB8fL2EdfuhbFO1VG0UCtE=";
-+    hash = "sha256-AF34En1MKlwyOd4zKQjGAeb/c6ElJipreBTCJhbbJuI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-c9bjAc6ozCJ1l+SeR9LoQmk/wKQEXAZy0+c1+vGoE9U=";
-+    hash = "sha256-oO0c6DMmEmeP7Q2LoTDTNeEHUgRT0c3cJnZBVo2cX1U=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434617`
+Commit: `e8ccaa1293f13970f4958148e3f29adc4c1f65aa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- open-webui
+- open-webui.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.marimo
+- python312Packages.marimo.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
