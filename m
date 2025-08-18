@@ -1,18 +1,15 @@
-From: "NamitBhutani" <NamitBhutani@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloudflare-warp: warp-taskbar not working (cannot open display)
-Date: Mon, 18 Aug 2025 15:59:06 +0000
-Message-ID: <429481.c3197511321@nixpkgs.nixlore.dev>
-In-Reply-To: <429481@nixpkgs.nixlore.dev>
-References: <429481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fittrackee: 0.10.3 -> 0.11.0
+Date: Mon, 18 Aug 2025 18:02:04 +0000
+Message-ID: <429153.c3197902140@nixpkgs.nixlore.dev>
+In-Reply-To: <429153@nixpkgs.nixlore.dev>
+References: <429153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429481#issuecomment-3197511321
-X-GitHub-Login: NamitBhutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429153#issuecomment-3197902140
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NamitBhutani are you using X11?
-
-Nope, just fixed the issue, I mseed up by systemd config by mistake while tinkering, fixing it made warp-taskbar work again 😅 
-EDIT: It's still broken, it autostarts on nixos-rebuild, but doesn't on boot. @marcusramberg Any reasons why this could be happening?
+https://github.com/NixOS/nixpkgs/pull/434210 supersedes this
