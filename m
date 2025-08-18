@@ -1,35 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bash-completion: fix `mount -t` tab completion
-Date: Mon, 18 Aug 2025 17:32:29 +0000
-Message-ID: <434773.patch.1b4c8dc98856@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] util-linux: use --replace-fail everywhere
+Date: Mon, 18 Aug 2025 17:32:30 +0000
+Message-ID: <434773.patch.cedc84cf81b3@nixpkgs.nixlore.dev>
 In-Reply-To: <434773@nixpkgs.nixlore.dev>
 References: <434773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434773/commits/1b4c8dc98856365739b63e06652e391a87f96261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434773/commits/cedc84cf81b35d13c93956068e6d0d6b0a09f904
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bash-completion/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ut/util-linux/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bash-completion/package.nix b/pkgs/by-name/ba/bash-completion/package.nix
-index 516c5ec79b06..fdec25367b2d 100644
---- a/pkgs/by-name/ba/bash-completion/package.nix
-+++ b/pkgs/by-name/ba/bash-completion/package.nix
-@@ -22,6 +22,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-M2m9XkGKdfuZCGOSWu1bQgOYrOuzIOxMAwaz6uI/EHo=";
-   };
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index fb957238eaad..a7828fab0dfd 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -82,11 +82,11 @@ stdenv.mkDerivation (finalPackage: rec {
+     patchShebangs tests/run.sh tools/all_syscalls tools/all_errnos
  
-+  postPatch = ''
-+    # fix `mount -t` tab completion
-+    substituteInPlace bash_completion \
-+      --replace-fail "/lib/modules" "/run/booted-system/kernel-modules/lib/modules"
-+  '';
-+
-   strictDeps = true;
-   nativeBuildInputs = [ autoreconfHook ];
- 
+     substituteInPlace sys-utils/eject.c \
+-      --replace "/bin/umount" "$bin/bin/umount"
++      --replace-fail "/bin/umount" "$bin/bin/umount"
+   ''
+   + lib.optionalString shadowSupport ''
+     substituteInPlace include/pathnames.h \
+-      --replace "/bin/login" "${shadow}/bin/login"
++      --replace-fail "/bin/login" "${shadow}/bin/login"
+   ''
+   + lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+     substituteInPlace lib/c_strtod.c --replace-fail __APPLE__ __FreeBSD__
