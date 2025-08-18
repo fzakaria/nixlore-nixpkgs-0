@@ -1,39 +1,47 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] urserver: remove 'with lib'
-Date: Mon, 18 Aug 2025 09:47:43 +0000
-Message-ID: <434689.patch.5a33968645f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] urserver: add versionCheckHook
+Date: Mon, 18 Aug 2025 09:47:44 +0000
+Message-ID: <434689.patch.1142f675aa04@nixpkgs.nixlore.dev>
 In-Reply-To: <434689@nixpkgs.nixlore.dev>
 References: <434689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434689/commits/5a33968645f9502dd02490aad3397b9d34154ded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434689/commits/1142f675aa04dfc1d4f6d5a5262a0df4d935ec8e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ur/urserver/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ur/urserver/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ur/urserver/package.nix b/pkgs/by-name/ur/urserver/package.nix
-index 2788afed5cef..b3f9261060be 100644
+index b3f9261060be..98f1ca2e2cf7 100644
 --- a/pkgs/by-name/ur/urserver/package.nix
 +++ b/pkgs/by-name/ur/urserver/package.nix
-@@ -38,12 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -7,6 +7,7 @@
+   libX11,
+   libXtst,
+   makeWrapper,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -38,6 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
      cp -r manager $out/bin/manager
    '';
  
--  meta = with lib; {
-+  meta = {
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
      homepage = "https://www.unifiedremote.com/";
      description = "One-and-only remote for your computer";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [ sfrijters ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ sfrijters ];
+@@ -45,5 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [ sfrijters ];
      platforms = [ "x86_64-linux" ];
++    mainProgram = "urserver";
    };
  })
