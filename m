@@ -1,63 +1,42 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/26] python313Packages.shiboken2: unpin LLVM
-Date: Mon, 18 Aug 2025 05:48:23 +0000
-Message-ID: <434642.patch.86e39d17dba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/26] androidenv.androidPkgs.emulator: drop unused LLVM library
+Date: Mon, 18 Aug 2025 05:48:24 +0000
+Message-ID: <434642.patch.529489ffd31f@nixpkgs.nixlore.dev>
 In-Reply-To: <434642@nixpkgs.nixlore.dev>
 References: <434642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642/commits/86e39d17dba7ba049f8509e2d374288386cc94ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642/commits/529489ffd31fe33c98d7acd46921d99991189d16
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+None of the libraries reference this.
 ---
- pkgs/development/python-modules/shiboken2/default.nix | 6 +++---
- pkgs/top-level/python-packages.nix                    | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/mobile/androidenv/emulator.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shiboken2/default.nix b/pkgs/development/python-modules/shiboken2/default.nix
-index bfe0d2f8d4e2..46850f4f80c0 100644
---- a/pkgs/development/python-modules/shiboken2/default.nix
-+++ b/pkgs/development/python-modules/shiboken2/default.nix
-@@ -6,7 +6,7 @@
-   cmake,
-   qt5,
-   libxcrypt,
--  llvmPackages_15,
-+  llvmPackages,
- }:
+diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
+index afb7634e36f5..6fc9ae8c759a 100644
+--- a/pkgs/development/mobile/androidenv/emulator.nix
++++ b/pkgs/development/mobile/androidenv/emulator.nix
+@@ -36,7 +36,6 @@ deployAndroidPackage {
+         nss
+         nspr
+         alsa-lib
+-        llvmPackages_15.libllvm.lib
+         waylandpp.lib
+       ]
+     )
+@@ -70,10 +69,6 @@ deployAndroidPackage {
+         patchelf --replace-needed libtiff.so.5 libtiff.so "$file" || true
+       done
  
- stdenv.mkDerivation {
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-     cd sources/shiboken2
-   '';
+-      for file in $out/libexec/android-sdk/emulator/lib64/vulkan/libvulkan_lvp.so; do
+-        patchelf --replace-needed libLLVM-15.so.1 libLLVM-15.so "$file" || true
+-      done
+-
+       autoPatchelf $out
  
--  CLANG_INSTALL_DIR = llvmPackages_15.libclang.out;
-+  CLANG_INSTALL_DIR = llvmPackages.libclang.out;
- 
-   nativeBuildInputs = [
-     cmake
-@@ -32,7 +32,7 @@ stdenv.mkDerivation {
-   ];
- 
-   buildInputs = [
--    llvmPackages_15.libclang
-+    llvmPackages.libclang
-     python.pkgs.setuptools
-     qt5.qtbase
-     qt5.qtxmlpatterns
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 897ed22dd676..03e6c8bdc103 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16496,7 +16496,7 @@ self: super: with self; {
-   shellingham = callPackage ../development/python-modules/shellingham { };
- 
-   shiboken2 = toPythonModule (
--    callPackage ../development/python-modules/shiboken2 { inherit (pkgs) cmake llvmPackages_15 qt5; }
-+    callPackage ../development/python-modules/shiboken2 { inherit (pkgs) cmake llvmPackages qt5; }
-   );
- 
-   shiboken6 = toPythonModule (
+       # Wrap emulator so that it can load required libraries at runtime
