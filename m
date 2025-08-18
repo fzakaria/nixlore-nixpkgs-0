@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
-Date: Mon, 18 Aug 2025 14:03:52 +0000
-Message-ID: <434609.rc2282512792@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 14:05:30 +0000
+Message-ID: <434609.rc2282516932@nixpkgs.nixlore.dev>
 In-Reply-To: <434609.rc2282364889@nixpkgs.nixlore.dev>
 References: <434609@nixpkgs.nixlore.dev> <434609.rc2282364889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2282512792
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2282516932
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://github.com/NixOS/nixpkgs/issues/425040).
 
-Ah, I see. So basically there is no way to enter a body/description for the created ticket? Or is that always an input field anyway?
+Nope. The open ticket, assuming someone ignored everything and opened it anyway, will just be an empty issue with a single checkbox, which will be promptly closed by CI.
