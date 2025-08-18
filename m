@@ -1,22 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-user-share: Fix cross
-Date: Mon, 18 Aug 2025 12:19:06 +0000
-Message-ID: <434579.rc2282237597@nixpkgs.nixlore.dev>
-In-Reply-To: <434579.rc2282035902@nixpkgs.nixlore.dev>
-References: <434579@nixpkgs.nixlore.dev> <434579.rc2282035902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] imagemagick: 7.1.2-0 -> 7.1.2-1
+Date: Mon, 18 Aug 2025 12:23:28 +0000
+Message-ID: <434717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434579#discussion_r2282237597
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434717
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-user-share/package.nix b/pkgs/by-name/gn/gnome-user-share/package.nix
-> @@ -78,6 +78,14 @@ stdenv.mkDerivation (finalAttrs: {
->      glib
->    ];
->  
-> +  postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+Bot-based backport to `release-25.05`, triggered by a label in #433249.
 
-Thanks, didn't know that
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434717
+base-commit: 4c7a7243d147dda1eaee0a373aeb28c9d0b2c9b2
