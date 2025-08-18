@@ -1,17 +1,29 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt-material: modernize, fix
-Date: Mon, 18 Aug 2025 10:42:02 +0000
-Message-ID: <434692.r3127838596@nixpkgs.nixlore.dev>
-In-Reply-To: <434692@nixpkgs.nixlore.dev>
-References: <434692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-user-share: Fix cross
+Date: Mon, 18 Aug 2025 10:44:44 +0000
+Message-ID: <434579.rc2282030900@nixpkgs.nixlore.dev>
+In-Reply-To: <434579.patch.4c65774ecce1@nixpkgs.nixlore.dev>
+References: <434579@nixpkgs.nixlore.dev> <434579.patch.4c65774ecce1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434692#pullrequestreview-3127838596
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434579#discussion_r2282030900
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gn/gnome-user-share/package.nix b/pkgs/by-name/gn/gnome-user-share/package.nix
+> @@ -78,6 +78,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+> +    substituteInPlace src/meson.build \
+> +      --replace-fail "'cp', 'src' / rust_target / meson.project_name(), '@OUTPUT@'," "'cp', 'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name(), '@OUTPUT@',"
+> +  '';
+> +
+> +  # For https://gitlab.gnome.org/GNOME/gnome-user-share/-/blob/7ffb23dd5af0fda75c66f03756798dc10e253c36/src/meson.build#L47
+> +  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTarget;
 
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+This should be `rustcTargetSpec`
+
+Also, I would weakly prefer passing `--target` to cargo but they are equivalent.
