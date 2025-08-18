@@ -1,17 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] BK7231GUIFlashTool: init at 50
-Date: Sun, 17 Aug 2025 10:48:38 +0000
-Message-ID: <430231.r3126294603@nixpkgs.nixlore.dev>
-In-Reply-To: <430231@nixpkgs.nixlore.dev>
-References: <430231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
+Date: Mon, 18 Aug 2025 10:59:34 +0000
+Message-ID: <430436.c3196179402@nixpkgs.nixlore.dev>
+In-Reply-To: <430436@nixpkgs.nixlore.dev>
+References: <430436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430231#pullrequestreview-3126294603
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#issuecomment-3196179402
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[etcd_3_6 should use etcd-main to comply with Go 1.23 compiler removal.](https://github.com/NixOS/nixpkgs/pull/433348#issuecomment-3196140875)
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+(And yes, I know it's not ideal. Just what it is.)
