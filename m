@@ -1,26 +1,19 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-tui: init at 0.6.0
-Date: Mon, 18 Aug 2025 09:25:38 +0000
-Message-ID: <434081.c3195875281@nixpkgs.nixlore.dev>
-In-Reply-To: <434081@nixpkgs.nixlore.dev>
-References: <434081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cargo-c:_0.10.14_=E2=86=92_0.10.15?=
+Date: Mon, 18 Aug 2025 09:39:53 +0000
+Message-ID: <434551.r3127604963@nixpkgs.nixlore.dev>
+In-Reply-To: <434551@nixpkgs.nixlore.dev>
+References: <434551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434081#issuecomment-3195875281
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434551#pullrequestreview-3127604963
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Is there any reason you are not using https://github.com/radicle-dev/radicle-tui?
-> > 
-> > 
-> > For fetching sources? No. I just figured that dog-fooding is better 😆
-> 
-> Looks like the GitHub forge is a mirror. Do you know which one is the "real" upstream?
+Approved.
 
-Just FYI: The real upstream is rad:z39mP9rQAaGmERfUMPULfPUi473tY which you can view via the web for example at https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z39mP9rQAaGmERfUMPULfPUi473tY
+Nice!
 
-The GitHub repository is a mirror and might be out of date (as it currently is).
-
-cc @erak
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
