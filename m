@@ -1,47 +1,48 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "syudoer" <syudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland-satellite: 0.6 -> 0.7
-Date: Mon, 18 Aug 2025 13:56:32 +0000
-Message-ID: <434737.patch.5b8f93040cb6@nixpkgs.nixlore.dev>
-In-Reply-To: <434737@nixpkgs.nixlore.dev>
-References: <434737@nixpkgs.nixlore.dev>
+Subject: Collision when combining torchWithCuda and torchvision
+Date: Mon, 18 Aug 2025 13:57:17 +0000
+Message-ID: <434738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434737/commits/5b8f93040cb611b7284252cec5609327b4cce237
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434738
+X-GitHub-Login: syudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xw/xwayland-satellite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Looks obvious if you know that `nixpkgs.config.cudaSupport` exists, but ChatGPT doesn't, so just to be in the internet:
 
-diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
-index 072ec5bce96e..76deb44de602 100644
---- a/pkgs/by-name/xw/xwayland-satellite/package.nix
-+++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
-@@ -13,13 +13,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xwayland-satellite";
--  version = "0.6";
-+  version = "0.7";
- 
-   src = fetchFromGitHub {
-     owner = "Supreeeme";
-     repo = "xwayland-satellite";
-     tag = "v${version}";
--    hash = "sha256-IiLr1alzKFIy5tGGpDlabQbe6LV1c9ABvkH6T5WmyRI=";
-+    hash = "sha256-m+9tUfsmBeF2Gn4HWa6vSITZ4Gz1eA1F5Kh62B0N4oE=";
-   };
- 
-   postPatch = ''
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
-       --replace-fail '/usr/local/bin' "$out/bin"
-   '';
- 
--  cargoHash = "sha256-R3xXyXpHQw/Vh5Y4vFUl7n7jwBEEqwUCIZGAf9+SY1M=";
-+  cargoHash = "sha256-2+qQSCyWOtOJ4fTVCHbvHYO+k4vxC2nbEOJMdjQZOgY=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+If you wrote something like this
+```nix
+python3.withPackages(
+    p: with p; [
+      torchWithCuda
+      torchvision
+    ]
+  )
+```
+and got something like this
+```
+building Nix...
+building the system configuration...
+these 4 derivations will be built: 
+  /nix/store/n3s0znmahvly046r2j626g0dkyc5r8nn-python3-3.12.11-env.drv 
+  /nix/store/3m6ws36mwxa8aj9jc63x36i4jqr4nvv0-user-environment.drv 
+  /nix/store/8n4y5wljh754331h6zb5kgrkrzslqk6b-etc.drv
+  /nix/store/2mn6n9qnfcs205qicq5bzlla5b83q0sl-nixos-system-nixos1-25.05.808338.ad7196ae55c2.drv
+building '/nix/store/n3s0znmahvly046r2j626g0dkyc5r8nn-python3-3.12.11-env.drv'... 
+error: collision between /nix/store/v1bkq59yxcf4ys3np121vpmb2abgnh72-python3.12-torch-2.7.0/bin/.torchfrtrace-wrapped' and /nix/store/hak2wlii059pgb4ws3ddj2ws9h8jx9sd-python3.12-torch-2.7.0/bin/.torchfrtrace-wrapped' 
+error: builder for '/nix/store/n3s0znmahvly046r2j626g0dkyc5r8nn-python3-3.12.11-env.drv' failed with exit code 255 error: 1 dependencies of derivation '/nix/store/3m6ws36mwxa8aj9jc63x36i4jqr4nvv0-user-environment.drv' failed to build 
+error: 1 dependencies of derivation '/nix/store/8n4y5wljh754331h6zb5kgrkrzslqk6b-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/2mn6n9qnfcs205qicq5bzlla5b83q0sl-nixos-system-nixos1-25.05.808338.ad7196ae55c2.drv' failed to build
+```
+
+
+Don't search for torchvisionWithCuda or try overriding attributes of torchvision package suggested by the GPT, just add
+```nix
+nixpkgs.config.cudaSupport = true;
+```
+into your configuration.nix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/434738
