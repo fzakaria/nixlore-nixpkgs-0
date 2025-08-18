@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xavwe" <xavwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtail: 3.2.11 -> 3.2.12
-Date: Mon, 18 Aug 2025 23:34:00 +0000
-Message-ID: <434865.patch.0a961b639b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <434865@nixpkgs.nixlore.dev>
-References: <434865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-nerdy: init at 0.0.8
+Date: Mon, 18 Aug 2025 23:35:36 +0000
+Message-ID: <434862.c3198721042@nixpkgs.nixlore.dev>
+In-Reply-To: <434862@nixpkgs.nixlore.dev>
+References: <434862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434865/commits/0a961b639b2a4f54c2d4be98546b5d25ea9d7d0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862#issuecomment-3198721042
+X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mt/mtail/package.nix b/pkgs/by-name/mt/mtail/package.nix
-index fc96db05fc39..25942790f283 100644
---- a/pkgs/by-name/mt/mtail/package.nix
-+++ b/pkgs/by-name/mt/mtail/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "mtail";
--  version = "3.2.11";
-+  version = "3.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "jaqx0r";
-     repo = "mtail";
-     rev = "v${version}";
--    hash = "sha256-ScR07AHQBSXgVEHVQDyz/SJPMti+5TNAXlRjfTr7ZMU=";
-+    hash = "sha256-G2yDTIAz39PwmJkHHMZDKfocmJgio8sArxkQwMCOdf8=";
-   };
- 
-   vendorHash = "sha256-+Ym+vn7yHUSS7So7m53cCUNSmznwgyvg+Xj4nKUbD7U=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434862`
+Commit: [`2471e775be23723bb52d46977f8778f7fc6406bc`](https://github.com/NixOS/nixpkgs/commit/2471e775be23723bb52d46977f8778f7fc6406bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2471e775be23723bb52d46977f8778f7fc6406bc..pull/434862/head))
+Merge: [`65ada2a0415cbf22740e022dc30dc62195a88cc2`](https://github.com/NixOS/nixpkgs/commit/65ada2a0415cbf22740e022dc30dc62195a88cc2)
+
+Logs: https://github.com/xavwe/nixpkgs-review-gha/actions/runs/17055100945
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rofi-nerdy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rofi-nerdy
