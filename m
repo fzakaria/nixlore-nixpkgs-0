@@ -1,15 +1,15 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "felixzieger" <felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Obsidian_1.8.10_=E2=86=92_1.9.10?=
-Date: Mon, 18 Aug 2025 22:14:57 +0000
-Message-ID: <434848.c3198584185@nixpkgs.nixlore.dev>
-In-Reply-To: <434848@nixpkgs.nixlore.dev>
-References: <434848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haven: 1.0.6 -> 1.1.0
+Date: Mon, 18 Aug 2025 22:17:17 +0000
+Message-ID: <434844.c3198588895@nixpkgs.nixlore.dev>
+In-Reply-To: <434844@nixpkgs.nixlore.dev>
+References: <434844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434848#issuecomment-3198584185
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434844#issuecomment-3198588895
+X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closed by #434840
+@NixOS/nixpkgs-merge-bot merge
