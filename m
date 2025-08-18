@@ -1,19 +1,15 @@
-From: "ttrssreal" <ttrssreal@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angle: darwin support
-Date: Mon, 18 Aug 2025 15:47:44 +0000
-Message-ID: <434303.r3128940760@nixpkgs.nixlore.dev>
-In-Reply-To: <434303@nixpkgs.nixlore.dev>
-References: <434303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: fix builds with vulkanSupport
+Date: Mon, 18 Aug 2025 15:58:02 +0000
+Message-ID: <434368.c3197507689@nixpkgs.nixlore.dev>
+In-Reply-To: <434368@nixpkgs.nixlore.dev>
+References: <434368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434303#pullrequestreview-3128940760
-X-GitHub-Login: ttrssreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434368#issuecomment-3197507689
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ttrssreal <ttrssreal@users.noreply.github.com>
+Okay, `llama.cpp` has fixed its version of this issue upstream in <https://github.com/ggml-org/llama.cpp/pull/15352>. Should be safe to remove `disable_bfloat16.patch` as soon as `llama-cpp` is updated to version 6190 or later. I'm working on getting that same change upstreamed into `whisper.cpp` in <https://github.com/ggml-org/whisper.cpp/issues/3382>, which should render this PR obsolete too.
