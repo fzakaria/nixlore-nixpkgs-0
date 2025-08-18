@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.5-unstable-2025-08-09 -> 11.5-unstable-2025-08-17
-Date: Mon, 18 Aug 2025 08:31:28 +0000
-Message-ID: <434600.c3195666373@nixpkgs.nixlore.dev>
-In-Reply-To: <434600@nixpkgs.nixlore.dev>
-References: <434600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] minizinc: 2.9.2 -> 2.9.3
+Date: Mon, 18 Aug 2025 08:36:41 +0000
+Message-ID: <434676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434600#issuecomment-3195666373
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #410156.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434676
+base-commit: 48f4c982de68d966421d2b6f1ddbeb6227cc5ceb
