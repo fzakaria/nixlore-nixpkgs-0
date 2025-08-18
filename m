@@ -1,42 +1,58 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.orbax-checkpoint: 0.11.22 -> 0.11.23
+Subject: [PATCH 0/1] obsidian: 1.8.10 -> 1.9.10
 Date: Mon, 18 Aug 2025 21:31:24 +0000
-Message-ID: <434839.patch.9bce75f8581f@nixpkgs.nixlore.dev>
-In-Reply-To: <434839@nixpkgs.nixlore.dev>
-References: <434839@nixpkgs.nixlore.dev>
+Message-ID: <434840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434839/commits/9bce75f8581fc7b492eae124f4d09106e0b81244
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434840
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/v0.11.22...v0.11.23
+Changelog: https://obsidian.md/changelog/2025-08-18-desktop-v1.9.10/
 
-Changelog: https://github.com/google/orbax/blob/v0.11.23/checkpoint/CHANGELOG.md
+Need someone to test on darwin pretty please
+
+Resolves: #434848 
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/orbax-checkpoint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index a7a2ba944732..3cd50a43bd36 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -36,14 +36,14 @@
- 
- buildPythonPackage rec {
-   pname = "orbax-checkpoint";
--  version = "0.11.22";
-+  version = "0.11.23";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${version}";
--    hash = "sha256-+0m6Y90z9BSI6mAOdDuCyZnjoJOvKQgwKvAQB1TZC88=";
-+    hash = "sha256-bP6gkHxbWraXCjnSPntYKFCU0qjT9trXwnrP9pI/93k=";
-   };
- 
-   sourceRoot = "${src.name}/checkpoint";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434840
+base-commit: f72821ce92679307bad2417e82e0f6353251c344
