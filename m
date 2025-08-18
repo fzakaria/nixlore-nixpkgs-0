@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-frr-exporter: 1.8.0 -> 1.8.1
-Date: Mon, 18 Aug 2025 00:54:32 +0000
-Message-ID: <434405.merged.1755478472@nixpkgs.nixlore.dev>
-In-Reply-To: <434405@nixpkgs.nixlore.dev>
-References: <434405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-supply-chain: 0.3.3 -> 0.3.4
+Date: Mon, 18 Aug 2025 01:00:52 +0000
+Message-ID: <434475.c3194800172@nixpkgs.nixlore.dev>
+In-Reply-To: <434475@nixpkgs.nixlore.dev>
+References: <434475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434475#issuecomment-3194800172
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 614ec2932955742030dd5eca9c14e0658e4ddb64.
+> /saved
+
+saved?
