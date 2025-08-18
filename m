@@ -1,53 +1,80 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tikteck: init at 0.4
-Date: Mon, 18 Aug 2025 02:18:23 +0000
-Message-ID: <434613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tikteck: init at 0.4
+Date: Mon, 18 Aug 2025 02:18:24 +0000
+Message-ID: <434613.patch.da3913b61b59@nixpkgs.nixlore.dev>
+In-Reply-To: <434613@nixpkgs.nixlore.dev>
+References: <434613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434613/commits/da3913b61b59c4440e9e34beb983eb49d4abf397
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ .../python-modules/tikteck/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tikteck/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434613
-base-commit: 1419cc5c5104185c444079d617096f788f0b2077
+diff --git a/pkgs/development/python-modules/tikteck/default.nix b/pkgs/development/python-modules/tikteck/default.nix
+new file mode 100644
+index 000000000000..fdc1aeadd4fe
+--- /dev/null
++++ b/pkgs/development/python-modules/tikteck/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  bluepy,
++  pycryptodome,
++}:
++
++buildPythonPackage rec {
++  pname = "tikteck";
++  version = "0.4";
++  pyproject = true;
++
++  # github doesn't have any tags unfortunately
++  src = fetchPypi {
++    pname = "tikteck";
++    inherit version;
++    hash = "sha256-KEbGT2RXLFMQ49gltOYcbE+ebJ1kiXzhT0DIeVXsSJM=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    bluepy
++    pycryptodome
++  ];
++
++  pythonImportsCheck = [ "tikteck" ];
++
++  # no upstream tests exist
++  doCheck = false;
++
++  meta = {
++    description = "Control Tikteck Bluetooth LED bulbs";
++    homepage = "https://github.com/mjg59/python-tikteck";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 897ed22dd676..632eea37ec37 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18126,6 +18126,8 @@ self: super: with self; {
+ 
+   tika-client = callPackage ../development/python-modules/tika-client { };
+ 
++  tikteck = callPackage ../development/python-modules/tikteck { };
++
+   tiktoken = callPackage ../development/python-modules/tiktoken { };
+ 
+   tikzplotlib = callPackage ../development/python-modules/tikzplotlib { };
