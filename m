@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koreader: 2025.04 -> 2025.08
-Date: Mon, 18 Aug 2025 00:04:29 +0000
-Message-ID: <434585.patch.a0c15cd31235@nixpkgs.nixlore.dev>
-In-Reply-To: <434585@nixpkgs.nixlore.dev>
-References: <434585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rusk: init at 0.7.3
+Date: Mon, 18 Aug 2025 00:08:37 +0000
+Message-ID: <434586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434585/commits/a0c15cd31235ee6f5e7ad187dda8e2db89d1ca95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434586
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koreader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently using my fork before upstream PR gets merged
 
-diff --git a/pkgs/by-name/ko/koreader/package.nix b/pkgs/by-name/ko/koreader/package.nix
-index a8d0d7f7d25b..ad3bc654af1b 100644
---- a/pkgs/by-name/ko/koreader/package.nix
-+++ b/pkgs/by-name/ko/koreader/package.nix
-@@ -19,7 +19,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "koreader";
--  version = "2025.04";
-+  version = "2025.08";
- 
-   src =
-     {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
--        hash = "sha256-ZZujk98YVvNJmffW2fDg+n+z1xgtkha7y1LasYEhCR4=";
-+        hash = "sha256-nzQdfc9bo0RCpa9sGH0rc7RBnR6Z0z6NIyJcYogNhCw=";
-       };
-     }
-     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434586
+base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
