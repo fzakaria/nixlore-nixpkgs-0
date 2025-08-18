@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 3.0.37 -> 3.0.38
-Date: Mon, 18 Aug 2025 14:01:03 +0000
-Message-ID: <434741.patch.197b504eeded@nixpkgs.nixlore.dev>
-In-Reply-To: <434741@nixpkgs.nixlore.dev>
-References: <434741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
+Date: Mon, 18 Aug 2025 14:03:52 +0000
+Message-ID: <434609.rc2282512792@nixpkgs.nixlore.dev>
+In-Reply-To: <434609.rc2282364889@nixpkgs.nixlore.dev>
+References: <434609@nixpkgs.nixlore.dev> <434609.rc2282364889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434741/commits/197b504eedede54ec60b0701cd3fb7f0b71e687c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2282512792
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubescape/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/ISSUE_TEMPLATE/10_package_request.yml b/.github/ISSUE_TEMPLATE/10_package_request.yml
+> @@ -0,0 +1,31 @@
+> [...]
+> +           <https://nixos.org>
+> +
+> +
+> +        Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer using package requests to coordinate new package additions**.
+> +
+> +        That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - anyone can [become a package maintainer](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)! Should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+> +
+> +        This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://github.com/NixOS/nixpkgs/issues/425040).
 
-diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
-index a240061cf6e2..86238601ec2d 100644
---- a/pkgs/by-name/ku/kubescape/package.nix
-+++ b/pkgs/by-name/ku/kubescape/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "3.0.37";
-+  version = "3.0.38";
- 
-   src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     tag = "v${version}";
--    hash = "sha256-EMNWt84mEKy96NAygRVhwTKFNYoEZEKggI37MllQTW0=";
-+    hash = "sha256-G6oz72/q7EAjkBeUzeoHTMcKqRjLtTy+ZUnVFCXGjRE=";
-     fetchSubmodules = true;
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-JIs0HQrUk/oTf7eVd558qe9BgfKFcbprj1zn3ZebApA=";
-+  vendorHash = "sha256-cvYjkf2TOi327MjcUvjyME5JRTJzxF4J0HssfiH9P7E=";
- 
-   subPackages = [ "." ];
- 
+Ah, I see. So basically there is no way to enter a body/description for the created ticket? Or is that always an input field anyway?
