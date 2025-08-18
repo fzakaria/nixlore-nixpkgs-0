@@ -1,33 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.18.2 -> 0.18.3
-Date: Mon, 18 Aug 2025 09:54:38 +0000
-Message-ID: <434690.patch.f8bd9e6dd626@nixpkgs.nixlore.dev>
-In-Reply-To: <434690@nixpkgs.nixlore.dev>
-References: <434690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyhetzner: init at 0.0.4
+Date: Mon, 18 Aug 2025 09:55:16 +0000
+Message-ID: <434661.rc2281907691@nixpkgs.nixlore.dev>
+In-Reply-To: <434661.patch.52ef4abcc13d@nixpkgs.nixlore.dev>
+References: <434661@nixpkgs.nixlore.dev> <434661.patch.52ef4abcc13d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434690/commits/f8bd9e6dd6268501372d8a37b0ebc6b195c9d346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434661#discussion_r2281907691
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/victoriametrics-metrics-datasource/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/la/lazyhetzner/package.nix b/pkgs/by-name/la/lazyhetzner/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    hash = "sha256-P+uFN8mtD/C1sitGVfSLAu75EjiIfjDTwL85TLMW2Ek=";
+> +  };
+> +
+> +  vendorHash = "sha256-g+HWDhMNrPUsszmosClthEHS60Cp7zjt+50Jt9zqfTE=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-index 0717734b95ca..c72e208877eb 100644
---- a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "victoriametrics-metrics-datasource";
--  version = "0.18.2";
--  zipHash = "sha256-OcAs5rlXb+zJaGMLgCenCaMvrZmcy4MRSR0M2hzAuJc=";
-+  version = "0.18.3";
-+  zipHash = "sha256-OKrOC53NxbFhiYflw6gUQOo0TyxWarznnFg9Wr57704=";
-   meta = {
-     description = "VictoriaMetrics metrics datasource for Grafana";
-     license = lib.licenses.agpl3Only;
+looking at the [release ci](https://github.com/grammeaway/lazyhetzner/blob/3a64a2a2e2f8c10ebf73f725243dbffe57f22e0d/.github/workflows/release.yml#L74) they seem to add version info
+
+this currently leads to this output
+```console
+$ lazyhetzner version
+awsbreeze version: nightly
+commit: unknown
+built at: unknown
+```
