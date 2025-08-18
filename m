@@ -1,202 +1,66 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.lm-eval: 0.4.8 -> 0.4.9.1
-Date: Mon, 18 Aug 2025 12:41:47 +0000
-Message-ID: <434724.patch.3b9bf641c322@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mlx-lm: 0.26.0 -> 0.26.3
+Date: Mon, 18 Aug 2025 12:41:48 +0000
+Message-ID: <434724.patch.4ebe160b24c0@nixpkgs.nixlore.dev>
 In-Reply-To: <434724@nixpkgs.nixlore.dev>
 References: <434724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434724/commits/3b9bf641c322396f8fdfecdd1d443b09f82a6e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434724/commits/4ebe160b24c0891b3a0d462b3df8cd4866f6ab10
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/EleutherAI/lm-evaluation-harness/compare/v0.4.8...v0.4.9.1
+Diff: https://github.com/ml-explore/mlx-lm/compare/v0.26.0...v0.26.3
 
-Changelog: https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/v0.4.9.1
+Changelog: https://github.com/ml-explore/mlx-lm/releases/tag/v0.26.3
 ---
- .../python-modules/lm-eval/default.nix        | 90 ++++++++++++-------
- 1 file changed, 56 insertions(+), 34 deletions(-)
+ pkgs/development/python-modules/mlx-lm/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/lm-eval/default.nix b/pkgs/development/python-modules/lm-eval/default.nix
-index 63087a8505a0..fa1830e3bd4d 100644
---- a/pkgs/development/python-modules/lm-eval/default.nix
-+++ b/pkgs/development/python-modules/lm-eval/default.nix
-@@ -2,58 +2,76 @@
+diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+index 44040dd7f0b9..ff926ff5305e 100644
+--- a/pkgs/development/python-modules/mlx-lm/default.nix
++++ b/pkgs/development/python-modules/mlx-lm/default.nix
+@@ -2,13 +2,20 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
 +
 +  # build-system
-   setuptools-scm,
+   setuptools,
 +
 +  # dependencies
-   accelerate,
--  aiohttp,
--  antlr4-python3-runtime,
--  causal-conv1d,
-   datasets,
-   dill,
-   evaluate,
--  hf-transfer,
--  immutabledict,
-   jsonlines,
--  langdetect,
--  mamba-ssm,
-   more-itertools,
--  nltk,
-   numexpr,
--  numpy,
--  optimum,
--  pandas,
-   peft,
-   pybind11,
-   pytablewriter,
--  pytestCheckHook,
--  requests,
-   rouge-score,
-   sacrebleu,
-   scikit-learn,
--  sentencepiece,
-   sqlitedict,
--  sympy,
--  tenacity,
--  tiktoken,
-   torch,
--  tqdm,
-   tqdm-multiprocess,
+   jinja2,
+   mlx,
+   numpy,
+   protobuf,
+   pyyaml,
    transformers,
--  vllm,
--  wandb,
-   word2number,
-   zstandard,
-+
-+  # optional-dependencies
-+  # api
-+  aiohttp,
-+  requests,
-+  tenacity,
-+  tiktoken,
-+  tqdm,
-+  # hf_transfer
-+  hf-transfer,
-+  # ifeval
-+  immutabledict,
-+  langdetect,
-+  nltk,
-+  # neuronx
-+  optimum,
-+  # mamba
-+  causal-conv1d,
-+  mamba-ssm,
-+  # math
-+  antlr4-python3-runtime,
-+  sympy,
-+  # sentencepiece
-+  sentencepiece,
-+  # vllm
-+  vllm,
-+  # wandb
-+  numpy,
-+  pandas,
-+  wandb,
 +
 +  # tests
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "lm-eval";
--  version = "0.4.8";
-+  version = "0.4.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EleutherAI";
-     repo = "lm-evaluation-harness";
-     tag = "v${version}";
--    hash = "sha256-F8oy6XTovqiU7FQyuubRsiblSdvfZg9RPIyzRw2GH18=";
-+    hash = "sha256-N5NRRabjWxPchwOIkjqYTCKInCmVSY6T5cAmdxNbCkU=";
-   };
- 
-   build-system = [
-@@ -84,34 +102,34 @@ buildPythonPackage rec {
- 
-   optional-dependencies = {
-     api = [
--      requests
-       aiohttp
-+      requests
-       tenacity
--      tqdm
-       tiktoken
-+      tqdm
-     ];
-     hf_transfer = [ hf-transfer ];
-     ifeval = [
--      langdetect
-       immutabledict
-+      langdetect
-       nltk
-     ];
-     neuronx = [ optimum ] ++ optimum.optional-dependencies.neuronx;
-     mamba = [
--      mamba-ssm
-       causal-conv1d
-+      mamba-ssm
-     ];
-     math = [
--      sympy
-       antlr4-python3-runtime
-+      sympy
-     ];
-     optimum = [ optimum ] ++ optimum.optional-dependencies.openvino;
-     sentencepiece = [ sentencepiece ];
-     vllm = [ vllm ];
-     wandb = [
--      wandb
--      pandas
-       numpy
-+      pandas
-+      wandb
-     ];
-     # Still missing dependencies for the following:
-     # deepsparse, gptq, ibm_watsonx_ai, multilingual, promptsource, sparseml,
-@@ -122,16 +140,16 @@ buildPythonPackage rec {
++  lm-eval,
+   sentencepiece,
+   pytestCheckHook,
+   writableTmpDirAsHomeHook,
+@@ -40,9 +47,10 @@ buildPythonPackage rec {
+   ];
  
    nativeCheckInputs = [
+-    writableTmpDirAsHomeHook
++    lm-eval
      pytestCheckHook
+     sentencepiece
 +    writableTmpDirAsHomeHook
-   ]
-   ++ optional-dependencies.api;
- 
--  preCheck = ''
--    export HOME=$TMP
--  '';
--
-   disabledTests = [
-     "test_deepsparse" # deepsparse is not available
--    "test_model_tokenized_call_usage" # downloads a model
-+
-+    # download models from the internet
-+    "test_get_batched_requests_with_no_ssl"
-+    "test_model_tokenized_call_usage"
    ];
  
-   disabledTestPaths = [
-@@ -142,9 +160,13 @@ buildPythonPackage rec {
-     "tests/test_prompt.py"
-     "tests/test_task_manager.py"
-     "tests/test_tasks.py"
-+    "tests/test_unitxt_tasks.py"
- 
-     # optimum-intel is not available
-     "tests/models/test_openvino.py"
-+
-+    # zeno-client is not packaged
-+    "tests/scripts/test_zeno_visualize.py"
+   pythonImportsCheck = [
+@@ -62,6 +70,7 @@ buildPythonPackage rec {
+     "tests/test_prompt_cache.py::TestPromptCache::test_cache_with_generate"
+     "tests/test_prompt_cache.py::TestPromptCache::test_trim_cache_with_generate"
+     # RuntimeError: [metal_kernel] No GPU back-end.
++    "tests/test_losses.py"
+     "tests/test_models.py::TestModels::test_bitnet"
    ];
  
-   meta = {
