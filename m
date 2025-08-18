@@ -1,126 +1,206 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lib{ice,sm,xt,xmu,xpm,xaw}: refactor, move to pkgs/by-name and rename from xorg namespace
-Date: Mon, 18 Aug 2025 18:38:18 +0000
-Message-ID: <434790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libice: refactor, move to pkgs/by-name and rename from xorg.libICE
+Date: Mon, 18 Aug 2025 18:38:19 +0000
+Message-ID: <434790.patch.a79f97b971d9@nixpkgs.nixlore.dev>
+In-Reply-To: <434790@nixpkgs.nixlore.dev>
+References: <434790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790/commits/a79f97b971d903a229f919d7920063dae8cf731d
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my plan is to migrate all packages from xorg to pkgs/by-name
-this is the start of iteration 7, due to #415036 and #415049 being merged
-it shouldn't conflict with any of the other open xorg migration prs
-this pr moves several core libraries that many xorg packages depend on
-
-this is the script i use to get the packages that don't depend on other xorg packages:
-```nix
-let
-  inherit (import <nixpkgs> { }) lib;
-
-  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
-
-  pkgs =
-    (import ./default.nix { }).xorg
-    |> lib.filterAttrs (
-      n: v:
-      lib.isAttrs v
-      && v ? pname
-      && !lib.elem n done
-      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem v.pname done
-      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem (lib.toLower n) done
-      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-    );
-
-  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
-
-  filteredPkgs =
-    pkgs
-    |> lib.filterAttrs (
-      n: v:
-      true
-      && !v.meta.unfree
-      && !v.meta.broken
-      && !v.meta.unsupported
-      && !lib.hasPrefix "font" n
-      && !lib.hasPrefix "xf86" n
-    );
-in
-filteredPkgs
-# get deps
-|> lib.mapAttrs (
-  _: v:
-  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
-)
-# filter deps for xorg packages
-|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
-# map deps to list and count
-|> lib.mapAttrsToList (
-  name: value: {
-    inherit name;
-    deps = map (x: x.pname or "error") value |> lib.unique;
-    count = lib.length value;
-  }
-)
-# sort
-|> lib.sort (
-  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
-)
-|> lib.reverseList
-# represent as string
-|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
-```
-you can call it like this to get a nice output:
-```sh
-nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] x86_64-linux static
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - only help and version output
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-  - [x] ran passthru.updateScript
-  - [x] ran nixpkgs-hammer
-  - [x] ran nix-check-deps
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libice/package.nix            | 55 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
+ pkgs/servers/x11/xorg/overrides.nix           |  8 ---
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 60 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/li/libice/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434790
-base-commit: 480d1d6e5b74b054fce0fc16c9f3262d8e6e68d6
+diff --git a/pkgs/by-name/li/libice/package.nix b/pkgs/by-name/li/libice/package.nix
+new file mode 100644
+index 000000000000..c28044fa877e
+--- /dev/null
++++ b/pkgs/by-name/li/libice/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  xorgproto,
++  xtrans,
++  writeScript,
++  testers,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libice";
++  version = "1.1.2";
++
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++  ];
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/lib/libICE-${finalAttrs.version}.tar.xz";
++    hash = "sha256-l05O1BQiXrPHFphd+XCfTajSKmeiiQBmvG38ia0phiU=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    xorgproto
++    xtrans
++  ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname libICE \
++        --url https://xorg.freedesktop.org/releases/individual/lib/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
++  meta = {
++    description = "Inter-Client Exchange Library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libice";
++    license = lib.licenses.mitOpenGroup;
++    maintainers = [ ];
++    pkgConfigModules = [ "ice" ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index ab48f6f94e2c..5735ac5e9e4a 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -11,6 +11,7 @@
+   libdmx,
+   libfontenc,
+   libfs,
++  libice,
+   libpciaccess,
+   libpthread-stubs,
+   libx11,
+@@ -89,6 +90,7 @@ self: with self; {
+   fontutil = font-util;
+   libAppleWM = libapplewm;
+   libFS = libfs;
++  libICE = libice;
+   libpthreadstubs = libpthread-stubs;
+   libX11 = libx11;
+   libXau = libxau;
+@@ -1741,42 +1743,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  libICE = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      xorgproto,
+-      xtrans,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "libICE";
+-      version = "1.1.2";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/lib/libICE-1.1.2.tar.xz";
+-        sha256 = "09c656nqkz3dpik012d2cwmd5a2dkxqgjpcq2v3v6pi22ka4wklp";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [ pkg-config ];
+-      buildInputs = [
+-        xorgproto
+-        xtrans
+-      ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ "ice" ];
+-        platforms = lib.platforms.unix;
+-      };
+-    })
+-  ) { };
+-
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libSM = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 9ea02810f2e6..990824bfa1db 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -39,6 +39,7 @@ $pcMap{"hwdata"} = "hwdata";
+ $pcMap{"dmx"} = "libdmx";
+ $pcMap{"fontenc"} = "libfontenc";
+ $pcMap{"fontutil"} = "fontutil";
++$pcMap{"ice"} = "libICE";
+ $pcMap{"libfs"} = "libFS";
+ $pcMap{"pciaccess"} = "libpciaccess";
+ $pcMap{"pthread-stubs"} = "libpthreadstubs";
+@@ -304,6 +305,7 @@ print OUT <<EOF;
+   libdmx,
+   libfontenc,
+   libfs,
++  libice,
+   libpciaccess,
+   libpthread-stubs,
+   libx11,
+@@ -382,6 +384,7 @@ self: with self; {
+   fontutil = font-util;
+   libAppleWM = libapplewm;
+   libFS = libfs;
++  libICE = libice;
+   libpthreadstubs = libpthread-stubs;
+   libX11 = libx11;
+   libXau = libxau;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index b47078df2711..56b6f7d06729 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -239,14 +239,6 @@ self: super:
+     ];
+   });
+ 
+-  libICE = super.libICE.overrideAttrs (attrs: {
+-    outputs = [
+-      "out"
+-      "dev"
+-      "doc"
+-    ];
+-  });
+-
+   libXcomposite = super.libXcomposite.overrideAttrs (attrs: {
+     outputs = [
+       "out"
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 8333d91a4a82..e350cfba0fde 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -141,7 +141,6 @@ mirror://xorg/individual/font/font-sony-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-sun-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-winitzki-cyrillic-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-xfree86-type1-1.0.5.tar.xz
+-mirror://xorg/individual/lib/libICE-1.1.2.tar.xz
+ mirror://xorg/individual/lib/libSM-1.2.6.tar.xz
+ mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
+ mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
