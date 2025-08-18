@@ -1,23 +1,61 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: fix systemdLibs dependency
-Date: Mon, 18 Aug 2025 07:38:20 +0000
-Message-ID: <433749.c3195498300@nixpkgs.nixlore.dev>
-In-Reply-To: <433749@nixpkgs.nixlore.dev>
-References: <433749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luaPackages: update on 2025-08-15
+Date: Mon, 18 Aug 2025 08:44:16 +0000
+Message-ID: <433896.c3195712256@nixpkgs.nixlore.dev>
+In-Reply-To: <433896@nixpkgs.nixlore.dev>
+References: <433896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433749#issuecomment-3195498300
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433896#issuecomment-3195712256
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uhm, if it is OK to merge over red, it is not OK to have this failure red…
+## `nixpkgs-review` result
 
-Well, the `pull_request` target part should just not play *any* role in "required status checks". And it should just not be run at all. Then there wouldn't be any red here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> GitHub consistently calls this failure «cancelled», and the workflow checks for «cancelled» separately from «failed». Is it likely that GitHub actually reports «failed» to the workflow here? If not, is there any case where «cancelled» should be red failure and not some kind of neutral/skipped/cancelled (whatever can be actually set)?
+Command: `nixpkgs-review pr 433896`
+Commit: `e9703727e3e93caee073d7d970a88965866ef3fa`
 
-Yes, there are cases of cancelled that need to be red: When a job times out with the timelimit we set for each job, it will appear as cancelled. Last week we had some cases where that happened and the "required status checks" part still reported "all green". This was barely visible at all, so the current "red" reporting is much better, because these cases **need** to be hard fails.
+---
+### `x86_64-linux`
 
-As I said, I am working on this, so that it won't happen anymore.
+  :white_check_mark: 35 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.lua-resty-openidc
+- lua51Packages.lua-resty-session
+- lua51Packages.lualine-nvim
+- lua51Packages.rustaceanvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.lua-resty-openidc (lua52Packages.lua-resty-openidc)
+- luaPackages.lua-resty-session (lua52Packages.lua-resty-session)
+- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.lua-resty-openidc
+- lua53Packages.lua-resty-session
+- lua53Packages.lualine-nvim
+- lua53Packages.rustaceanvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.lua-resty-openidc
+- lua54Packages.lua-resty-session
+- lua54Packages.lualine-nvim
+- lua54Packages.rustaceanvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.lua-resty-openidc
+- luajitPackages.lua-resty-session
+- luajitPackages.lualine-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.vectorcode-nvim
