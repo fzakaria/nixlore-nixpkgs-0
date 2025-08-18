@@ -1,15 +1,27 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Mon, 18 Aug 2025 12:57:55 +0000
-Message-ID: <433895.c3196698296@nixpkgs.nixlore.dev>
-In-Reply-To: <433895@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nexusmods-app: 0.14.3 -> 0.15.2
+Date: Mon, 18 Aug 2025 13:19:31 +0000
+Message-ID: <433654.rc2282375700@nixpkgs.nixlore.dev>
+In-Reply-To: <433654.patch.ee180d457a96@nixpkgs.nixlore.dev>
+References: <433654@nixpkgs.nixlore.dev> <433654.patch.ee180d457a96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#issuecomment-3196698296
-X-GitHub-Login: bahrom04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#discussion_r2282375700
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bemeritus coment yozing degandim yozmapsiz-ku?
+> diff --git a/pkgs/by-name/ne/nexusmods-app/game-hashes/update.sh b/pkgs/by-name/ne/nexusmods-app/game-hashes/update.sh
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +set -eu -o pipefail
+> +
+> +self=$(realpath "$0")
+> +dir=$(dirname "$self")
+> +cd "$dir"/../../../../../
+> +
+> +old_release=$(nix-instantiate --eval --raw --attr nexusmods-app.gameHashes.release)
+
+It's common to use `$UPDATE_NIX_ATTR_PATH` for the attribute path.  Your call though
