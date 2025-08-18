@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-bsblan: 2.2.5 -> 3.1.0
-Date: Mon, 18 Aug 2025 21:58:01 +0000
-Message-ID: <434849.patch.a9e792b1adab@nixpkgs.nixlore.dev>
-In-Reply-To: <434849@nixpkgs.nixlore.dev>
-References: <434849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.92.2 -> 0.98.0
+Date: Mon, 18 Aug 2025 22:00:36 +0000
+Message-ID: <434824.rc2283588148@nixpkgs.nixlore.dev>
+In-Reply-To: <434824.patch.54bcda1c432e@nixpkgs.nixlore.dev>
+References: <434824@nixpkgs.nixlore.dev> <434824.patch.54bcda1c432e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434849/commits/a9e792b1adabc744c2dc14479a17cd6d4d0129b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824#discussion_r2283588148
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-bsblan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
+> @@ -133,4 +134,6 @@ buildGoModule (finalAttrs: {
+>      ];
+>      mainProgram = "grype";
+>    };
+> +
+> +  passthru.updateScript = nix-update-script { attrPath = "grype"; };
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index 4e654bbbc2c4..2fc450749727 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-bsblan";
--  version = "2.2.5";
-+  version = "3.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "liudger";
-     repo = "python-bsblan";
-     tag = "v${version}";
--    hash = "sha256-kPkKgjze3ohaIaDax3h66JWw5tY+3S0N+lPqXSFFcRY=";
-+    hash = "sha256-OIaUfrQMdFvDnONjpLRigzbHw6ZS3MA05BGatv63td4=";
-   };
- 
-   postPatch = ''
+`attrPath` is implied
+
+```suggestion
+  passthru.updateScript = nix-update-script { };
+```
