@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yyjson: 0.11.1 -> 0.12.0
-Date: Mon, 18 Aug 2025 20:27:26 +0000
-Message-ID: <434820.patch.40083f589d12@nixpkgs.nixlore.dev>
-In-Reply-To: <434820@nixpkgs.nixlore.dev>
-References: <434820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: take custom priority for non-derivation paths
+Date: Mon, 18 Aug 2025 20:29:35 +0000
+Message-ID: <434810.c3198324701@nixpkgs.nixlore.dev>
+In-Reply-To: <434810@nixpkgs.nixlore.dev>
+References: <434810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434820/commits/40083f589d1268ff88a83e179f14abc2bb10e19a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434810#issuecomment-3198324701
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yy/yyjson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yy/yyjson/package.nix b/pkgs/by-name/yy/yyjson/package.nix
-index 7958e5fcc7d6..59d447c92d36 100644
---- a/pkgs/by-name/yy/yyjson/package.nix
-+++ b/pkgs/by-name/yy/yyjson/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yyjson";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "ibireme";
-     repo = "yyjson";
-     rev = finalAttrs.version;
--    hash = "sha256-V5wjhclZaLgViVsIJCwoRhYyacyflc4+BshkM6tR9ME=";
-+    hash = "sha256-1CYnEgUMUc7eqdkv6M/KyL/MdVQBMov9HgLCycF6++w=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434810`
+Commit: `c3f6561535cc2d3f86dbd372a807ba55757ea838`
