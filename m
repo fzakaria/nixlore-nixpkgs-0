@@ -1,40 +1,60 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "theinhumaneme" <theinhumaneme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readest: 0.9.71 -> 0.9.72
-Date: Mon, 18 Aug 2025 21:56:33 +0000
-Message-ID: <434847.patch.ea6147bd1f51@nixpkgs.nixlore.dev>
-In-Reply-To: <434847@nixpkgs.nixlore.dev>
-References: <434847@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Obsidian_1.8.10_=E2=86=92_1.9.10?=
+Date: Mon, 18 Aug 2025 21:56:55 +0000
+Message-ID: <434848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434847/commits/ea6147bd1f51a0b2afc48cbb53e0c23a1f71d10a
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434848
+X-GitHub-Login: theinhumaneme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.72
-Diff: https://github.com/readest/readest/compare/v0.9.71...v0.9.72
----
- pkgs/by-name/re/readest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index c3fe10b152e2..7a21097d26d6 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -20,13 +20,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.9.71";
-+  version = "0.9.72";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Pk2R4t0le+F8Q1km/eTFcwyyMxMVgcAI+19cT53xGFs=";
-+    hash = "sha256-TaE/u6LmKRe0yHPjaMIXpDOx/QNlBEJv2aw6/ihlkwc=";
-     fetchSubmodules = true;
-   };
- 
+- Unstable (25.11)
+
+### Package name
+
+obsidian
+
+### Upstream version
+
+1.9.10
+
+### Nixpkgs version
+
+1.8.10
+
+### Changelog
+
+https://obsidian.md/changelog/2025-08-18-desktop-v1.9.10/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@AtilaSaraiva @ConradMearns @zaninime @qbit @kashw2 @w-lfchen
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/434848
