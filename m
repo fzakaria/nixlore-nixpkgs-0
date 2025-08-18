@@ -1,25 +1,18 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "xfzv" <xfzv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qman: init at 0.15.0
-Date: Mon, 18 Aug 2025 07:36:04 +0000
-Message-ID: <434528.c3195491415@nixpkgs.nixlore.dev>
-In-Reply-To: <434528@nixpkgs.nixlore.dev>
-References: <434528@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimplugin-luajit2.1-grug-far.nvim
+Date: Mon, 18 Aug 2025 07:36:32 +0000
+Message-ID: <434296.c3195493091@nixpkgs.nixlore.dev>
+In-Reply-To: <434296@nixpkgs.nixlore.dev>
+References: <434296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434528#issuecomment-3195491415
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434296#issuecomment-3195493091
+X-GitHub-Login: xfzv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > Duplicate: #434438
-> > > 
-> > > 
-> > > Ahh, my bad
-> > 
-> > 
-> > It's all good, lol. Do you want to be added as a maintainer on my PR?
-> 
-> Sure, I plan on using the program, so I am interested in keeping it up to date.
+> seems like it wa always broken on stable ?
 
-Done
+No, I had `1.6.11-1-unstable-1.6.11-1` installed from stable.
+No issue with `1.6.44-1-unstable-1.6.44-1` from unstable on my end.
