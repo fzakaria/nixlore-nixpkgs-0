@@ -1,140 +1,58 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pylibjpeg-libjpeg: unvendor libjpeg source
-Date: Mon, 18 Aug 2025 16:56:04 +0000
-Message-ID: <434557.c3197718198@nixpkgs.nixlore.dev>
-In-Reply-To: <434557@nixpkgs.nixlore.dev>
-References: <434557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.openai: 1.99.9 -> 1.100.2
+Date: Mon, 18 Aug 2025 16:56:06 +0000
+Message-ID: <434765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434557#issuecomment-3197718198
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434765
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to latest version. No changes that effect build.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/openai/openai-python/compare/v1.99.9...v1.100.2
+Changelog: https://github.com/openai/openai-python/blob/v1.100.2/CHANGELOG.md
 
-Command: `nixpkgs-review pr 434557`
-Commit: `1fc04575a47aed2d58efb35e9dc64e745bea87b1`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 114 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- expliot
-- expliot.dist
-- intensity-normalization (python313Packages.intensity-normalization)
-- intensity-normalization.dist (python313Packages.intensity-normalization.dist)
-- libjpeg-tools
-- libjpeg-tools.lib
-- python312Packages.dcmstack
-- python312Packages.dcmstack.dist
-- python312Packages.deid
-- python312Packages.deid.dist
-- python312Packages.dicom-numpy
-- python312Packages.dicom-numpy.dist
-- python312Packages.dicom2nifti
-- python312Packages.dicom2nifti.dist
-- python312Packages.dicomweb-client
-- python312Packages.dicomweb-client.dist
-- python312Packages.dipy
-- python312Packages.dipy.dist
-- python312Packages.fslpy
-- python312Packages.fslpy.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python312Packages.highdicom
-- python312Packages.highdicom.dist
-- python312Packages.intensity-normalization
-- python312Packages.intensity-normalization.dist
-- python312Packages.nibabel
-- python312Packages.nibabel.dist
-- python312Packages.nilearn
-- python312Packages.nilearn.dist
-- python312Packages.nipy
-- python312Packages.nipy.dist
-- python312Packages.nipype
-- python312Packages.nipype.dist
-- python312Packages.nitime
-- python312Packages.nitime.dist
-- python312Packages.nitransforms
-- python312Packages.nitransforms.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python312Packages.pybids
-- python312Packages.pybids.dist
-- python312Packages.pydicom
-- python312Packages.pydicom.dist
-- python312Packages.pylibjpeg
-- python312Packages.pylibjpeg-libjpeg
-- python312Packages.pylibjpeg-libjpeg.dist
-- python312Packages.pylibjpeg-openjpeg
-- python312Packages.pylibjpeg-openjpeg.dist
-- python312Packages.pylibjpeg.dist
-- python312Packages.pymedio
-- python312Packages.pymedio.dist
-- python312Packages.pynetdicom
-- python312Packages.pynetdicom.dist
-- python312Packages.pyorthanc
-- python312Packages.pyorthanc.dist
-- python312Packages.templateflow
-- python312Packages.templateflow.dist
-- python312Packages.torchio
-- python312Packages.torchio.dist
-- python312Packages.trx-python
-- python312Packages.trx-python.dist
-- python312Packages.xnatpy
-- python312Packages.xnatpy.dist
-- python313Packages.dcmstack
-- python313Packages.dcmstack.dist
-- python313Packages.deid
-- python313Packages.deid.dist
-- python313Packages.dicom-numpy
-- python313Packages.dicom-numpy.dist
-- python313Packages.dicom2nifti
-- python313Packages.dicom2nifti.dist
-- python313Packages.dicomweb-client
-- python313Packages.dicomweb-client.dist
-- python313Packages.dipy
-- python313Packages.dipy.dist
-- python313Packages.fslpy
-- python313Packages.fslpy.dist
-- python313Packages.highdicom
-- python313Packages.highdicom.dist
-- python313Packages.nibabel
-- python313Packages.nibabel.dist
-- python313Packages.nilearn
-- python313Packages.nilearn.dist
-- python313Packages.nipy
-- python313Packages.nipy.dist
-- python313Packages.nitime
-- python313Packages.nitime.dist
-- python313Packages.nitransforms
-- python313Packages.nitransforms.dist
-- python313Packages.pybids
-- python313Packages.pybids.dist
-- python313Packages.pydicom
-- python313Packages.pydicom.dist
-- python313Packages.pylibjpeg
-- python313Packages.pylibjpeg-libjpeg
-- python313Packages.pylibjpeg-libjpeg.dist
-- python313Packages.pylibjpeg-openjpeg
-- python313Packages.pylibjpeg-openjpeg.dist
-- python313Packages.pylibjpeg.dist
-- python313Packages.pymedio
-- python313Packages.pymedio.dist
-- python313Packages.pynetdicom
-- python313Packages.pynetdicom.dist
-- python313Packages.pyorthanc
-- python313Packages.pyorthanc.dist
-- python313Packages.templateflow
-- python313Packages.templateflow.dist
-- python313Packages.torchio
-- python313Packages.torchio.dist
-- python313Packages.trx-python
-- python313Packages.trx-python.dist
-- python313Packages.xnatpy
-- python313Packages.xnatpy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434765
+base-commit: 28a213f3a47adc1eb14f517553afdc57ba8061c1
