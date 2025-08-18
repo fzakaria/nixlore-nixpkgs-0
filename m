@@ -1,95 +1,83 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libxt: refactor, move to pkgs/by-name and rename from xorg.libXt
-Date: Mon, 18 Aug 2025 18:38:21 +0000
-Message-ID: <434790.patch.96349f4b0089@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] libxmu: refactor, move to pkgs/by-name and rename from xorg.libXmu
+Date: Mon, 18 Aug 2025 18:38:22 +0000
+Message-ID: <434790.patch.ee1a92b0c935@nixpkgs.nixlore.dev>
 In-Reply-To: <434790@nixpkgs.nixlore.dev>
 References: <434790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790/commits/96349f4b00899c20e3e796e515da19bfd23d769d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790/commits/ee1a92b0c935e27d0530d9377217ed18766a62f6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relevant changes:
-- removes the `sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure`
-  because as in libx11 it probably doesn't do anything
 ---
- pkgs/by-name/li/libxt/package.nix             | 82 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 42 +---------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           | 22 -----
+ pkgs/by-name/li/libxmu/package.nix            | 75 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 45 +----------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  4 +
+ pkgs/servers/x11/xorg/overrides.nix           |  9 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 87 insertions(+), 63 deletions(-)
- create mode 100644 pkgs/by-name/li/libxt/package.nix
+ 5 files changed, 81 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxmu/package.nix
 
-diff --git a/pkgs/by-name/li/libxt/package.nix b/pkgs/by-name/li/libxt/package.nix
+diff --git a/pkgs/by-name/li/libxmu/package.nix b/pkgs/by-name/li/libxmu/package.nix
 new file mode 100644
-index 000000000000..67cce20e315f
+index 000000000000..301d03ff5678
 --- /dev/null
-+++ b/pkgs/by-name/li/libxt/package.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/by-name/li/libxmu/package.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  buildPackages,
 +  pkg-config,
 +  xorgproto,
 +  libx11,
-+  libsm,
++  libxext,
++  libxt,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxt";
-+  version = "1.3.1";
++  pname = "libxmu";
++  version = "1.2.1";
 +
-+  outputDoc = "devdoc";
 +  outputs = [
 +    "out"
 +    "dev"
-+    "devdoc"
++    "doc"
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libXt-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-4Kd0szMk9NTAWxmepFBQ+HIGWG2BZV+L7026Q02TEog=";
++    url = "mirror://xorg/individual/lib/libXmu-${finalAttrs.version}.tar.xz";
++    hash = "sha256-/LJ3kySKOeX8xbnErsQMwHNLPKdqrD19HCZOf34U6LI=";
 +  };
 +
 +  strictDeps = true;
-+
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
 +
 +  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
 +    xorgproto
 +    libx11
-+    libsm
++    libxext
++    libxt
 +  ];
 +
 +  propagatedBuildInputs = [
 +    xorgproto
 +    libx11
-+    # needs to be propagated because of header file dependencies
-+    libsm
++    libxt
 +  ];
 +
-+  configureFlags =
-+    lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--enable-malloc0returnsnull"
-+    ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
-+
-+  env = {
-+    CPP = if stdenv.hostPlatform.isDarwin then "clang -E -" else "${stdenv.cc.targetPrefix}cc -E -";
-+  };
++  buildFlags = [ "BITMAP_DEFINES='-DBITMAPDIR=\"/no-such-path\"'" ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libXt \
++      version="$(list-directory-versions --pname libXmu \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -98,63 +86,65 @@ index 000000000000..67cce20e315f
 +  };
 +
 +  meta = {
-+    description = "X Toolkit Intrinsics library";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxt";
++    description = "X miscellaneous utility routines library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxmu";
 +    license = with lib.licenses; [
-+      mit
-+      hpndSellVariant
-+      hpnd
 +      mitOpenGroup
++      hpnd
 +      x11
++      isc
 +    ];
 +    maintainers = [ ];
-+    pkgConfigModules = [ "xt" ];
++    pkgConfigModules = [
++      "xmu"
++      "xmuu"
++    ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 01f005f90afb..bfa495696b4f 100644
+index bfa495696b4f..8f7eca4f5dd9 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -25,6 +25,7 @@
+@@ -23,6 +23,7 @@
+   libxdmcp,
+   libxext,
    libxfixes,
++  libxmu,
    libxrandr,
    libxrender,
-+  libxt,
-   libxv,
-   lndir,
-   luit,
-@@ -102,6 +103,7 @@ self: with self; {
+   libxt,
+@@ -101,6 +102,7 @@ self: with self; {
+   libXdmcp = libxdmcp;
+   libXext = libxext;
    libXfixes = libxfixes;
++  libXmu = libxmu;
    libXrandr = libxrandr;
    libXrender = libxrender;
-+  libXt = libxt;
-   libXv = libxv;
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
-@@ -2395,46 +2397,6 @@ self: with self; {
+   libXt = libxt;
+@@ -2190,49 +2192,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libXt = callPackage (
+-  libXmu = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libICE,
--      xorgproto,
--      libSM,
 -      libX11,
+-      libXext,
+-      xorgproto,
+-      libXt,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libXt";
--      version = "1.3.1";
+-      pname = "libXmu";
+-      version = "1.2.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libXt-1.3.1.tar.xz";
--        sha256 = "120jjd6l7fjdxy5myrc1dmc0cwpqa18a97hrbg0d9x146frp99z0";
+-        url = "mirror://xorg/individual/lib/libXmu-1.2.1.tar.xz";
+-        sha256 = "1cp82iz7yki63iykvb3alwy4nwy01k2axi5rqpyfafca4j9pgcpw";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -163,92 +153,83 @@ index 01f005f90afb..bfa495696b4f 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libICE
--        xorgproto
--        libSM
 -        libX11
+-        libXext
+-        xorgproto
+-        libXt
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "xt" ];
+-        pkgConfigModules = [
+-          "xmu"
+-          "xmuu"
+-        ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libXtst = callPackage (
+   libXp = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 3a01c1b4c213..7720fd27b547 100755
+index 7720fd27b547..75a8fd1eae96 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -55,6 +55,7 @@ $pcMap{"xext"} = "libXext";
+@@ -53,6 +53,8 @@ $pcMap{"xcursor"} = "libXcursor";
+ $pcMap{"xdmcp"} = "libXdmcp";
+ $pcMap{"xext"} = "libXext";
  $pcMap{"xfixes"} = "libXfixes";
++$pcMap{"xmu"} = "libXmu";
++$pcMap{"xmuu"} = "libXmu";
  $pcMap{"xrandr"} = "libXrandr";
  $pcMap{"xrender"} = "libXrender";
-+$pcMap{"xt"} = "libXt";
- $pcMap{"xtrans"} = "xtrans";
- $pcMap{"xv"} = "libXv";
- $pcMap{"\$PIXMAN"} = "pixman";
-@@ -320,6 +321,7 @@ print OUT <<EOF;
+ $pcMap{"xt"} = "libXt";
+@@ -319,6 +321,7 @@ print OUT <<EOF;
+   libxdmcp,
+   libxext,
    libxfixes,
++  libxmu,
    libxrandr,
    libxrender,
-+  libxt,
-   libxv,
-   lndir,
-   luit,
-@@ -397,6 +399,7 @@ self: with self; {
+   libxt,
+@@ -397,6 +400,7 @@ self: with self; {
+   libXdmcp = libxdmcp;
+   libXext = libxext;
    libXfixes = libxfixes;
++  libXmu = libxmu;
    libXrandr = libxrandr;
    libXrender = libxrender;
-+  libXt = libxt;
-   libXv = libxv;
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
+   libXt = libxt;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 0779e7d82d17..296da0fd745f 100644
+index 296da0fd745f..25c461642ec4 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -217,28 +217,6 @@ self: super:
-     };
+@@ -288,15 +288,6 @@ self: super:
+     configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
    });
  
--  # Propagate some build inputs because of header file dependencies.
--  # Note: most of these are in Requires.private, so maybe builder.sh
--  # should propagate them automatically.
--  libXt = super.libXt.overrideAttrs (attrs: {
--    preConfigure = ''
--      sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure
--    '';
--    configureFlags =
--      attrs.configureFlags or [ ]
--      ++ malloc0ReturnsNullCrossFlag
--      ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
--    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ xorg.libSM ];
--    depsBuildBuild = [ buildPackages.stdenv.cc ];
--    CPP = if stdenv.hostPlatform.isDarwin then "clang -E -" else "${stdenv.cc.targetPrefix}cc -E -";
--    outputDoc = "devdoc";
+-  libXmu = super.libXmu.overrideAttrs (attrs: {
 -    outputs = [
 -      "out"
 -      "dev"
--      "devdoc"
+-      "doc"
 -    ];
+-    buildFlags = [ "BITMAP_DEFINES='-DBITMAPDIR=\"/no-such-path\"'" ];
 -  });
 -
-   libXcomposite = super.libXcomposite.overrideAttrs (attrs: {
+   libXres = super.libXres.overrideAttrs (attrs: {
      outputs = [
        "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 62210d8fcc3e..6d76c38de82e 100644
+index 6d76c38de82e..a8993d343fda 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -159,7 +159,6 @@ mirror://xorg/individual/lib/libXres-1.2.2.tar.xz
- mirror://xorg/individual/lib/libXScrnSaver-1.2.4.tar.xz
- mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz
- mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
--mirror://xorg/individual/lib/libXt-1.3.1.tar.xz
- mirror://xorg/individual/lib/libXtst-1.2.5.tar.xz
- mirror://xorg/individual/lib/libXvMC-1.0.14.tar.xz
- mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
+@@ -151,7 +151,6 @@ mirror://xorg/individual/lib/libXft-2.3.9.tar.xz
+ mirror://xorg/individual/lib/libXi-1.8.2.tar.xz
+ mirror://xorg/individual/lib/libXinerama-1.1.5.tar.xz
+ mirror://xorg/individual/lib/libxkbfile-1.1.3.tar.xz
+-mirror://xorg/individual/lib/libXmu-1.2.1.tar.xz
+ mirror://xorg/individual/lib/libXp-1.0.4.tar.xz
+ mirror://xorg/individual/lib/libXpm-3.5.17.tar.xz
+ mirror://xorg/individual/lib/libXpresent-1.0.1.tar.xz
