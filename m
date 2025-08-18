@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
-Date: Mon, 18 Aug 2025 17:39:10 +0000
-Message-ID: <434708.c3197841423@nixpkgs.nixlore.dev>
-In-Reply-To: <434708@nixpkgs.nixlore.dev>
-References: <434708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-f: cleanup
+Date: Mon, 18 Aug 2025 17:40:56 +0000
+Message-ID: <434673.c3197845853@nixpkgs.nixlore.dev>
+In-Reply-To: <434673@nixpkgs.nixlore.dev>
+References: <434673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434708#issuecomment-3197841423
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434673#issuecomment-3197845853
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine, tested `electron_36` + `electron_37` on `aarch64-linux`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434673`
+Commit: `6caf19dc2f7ed0550cf9789b636b1d5c39b4a553`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gh-f
