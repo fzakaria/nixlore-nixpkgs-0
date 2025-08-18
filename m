@@ -1,47 +1,30 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_6: init 3.6.4
-Date: Mon, 18 Aug 2025 11:57:52 +0000
-Message-ID: <430436.c3196349388@nixpkgs.nixlore.dev>
-In-Reply-To: <430436@nixpkgs.nixlore.dev>
-References: <430436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnsh: init at 0.1.5
+Date: Mon, 18 Aug 2025 15:06:19 +0000
+Message-ID: <430126.rc2282683065@nixpkgs.nixlore.dev>
+In-Reply-To: <430126.patch.40a1c2ea56bc@nixpkgs.nixlore.dev>
+References: <430126@nixpkgs.nixlore.dev> <430126.patch.40a1c2ea56bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430436#issuecomment-3196349388
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430126#discussion_r2282683065
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying this patch should be enough to fix `etcd_3_6` with Go 1.24/1.25, no need to consume from main if you don't want to:
+> diff --git a/pkgs/by-name/rn/rnsh/package.nix b/pkgs/by-name/rn/rnsh/package.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  python3,
+> +  nix-update-script,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
 
-https://github.com/etcd-io/etcd/pull/19440/commits/31650ab0c8df43af05fc4c13b48ffee59271eec7
-
-```diff
-diff --git a/pkgs/servers/etcd/3_6/default.nix b/pkgs/servers/etcd/3_6/default.nix
-index 3b9ce7a41f1d..8aaaa1a51710 100644
---- a/pkgs/servers/etcd/3_6/default.nix
-+++ b/pkgs/servers/etcd/3_6/default.nix
-@@ -16,11 +16,19 @@ let
-   etcdServerVendorHash = "sha256-folCTfTk3m15VMTOZLD7iHNix2C6BqYDhBJu9xK9QSE=";
-   etcdUtlVendorHash = "sha256-0/RTW4mZfmCCGETZkGxYsErMIOtEwSVHgZ25OnBtDOY=";
- 
--  src = fetchFromGitHub {
--    owner = "etcd-io";
--    repo = "etcd";
--    rev = "c218423621d0f574b709a2c5920970669e00f21c";
--    hash = etcdSrcHash;
-+  src = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "etcd-io";
-+      repo = "etcd";
-+      tag = "v${version}";
-+      hash = etcdSrcHash;
-+    };
-+    patches = [
-+      (fetchpatch {
-+        url = "https://github.com/etcd-io/etcd/commit/31650ab0c8df43af05fc4c13b48ffee59271eec7.patch";
-+        hash = "sha256-Q94HOLFx2fnb61wMQsAUT4sIBXfxXqW9YEayukQXX18=";
-+      })
-+    ];
-   };
+```suggestion
+python3Packages.buildPythonApplication rec {
 ```
+
+This is apparently better for cross builds. Please replace every occurence.
