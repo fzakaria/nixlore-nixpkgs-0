@@ -1,102 +1,83 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "DemiMarie" <DemiMarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {twitter-color-emoji,noto-fonts-color-emoji}: Enable `strictDeps`, Fix cross
-Date: Mon, 18 Aug 2025 00:09:49 +0000
-Message-ID: <434587.patch.371eef69fe2a@nixpkgs.nixlore.dev>
-In-Reply-To: <434587@nixpkgs.nixlore.dev>
-References: <434587@nixpkgs.nixlore.dev>
+Subject: systemd: does not recognize unit files in `/usr/lib`
+Date: Mon, 18 Aug 2025 00:10:09 +0000
+Message-ID: <434588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434587/commits/371eef69fe2afce2175b8bd8a44e1daad99cefa2
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434588
+X-GitHub-Login: DemiMarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-twitter-color-emoji is already copying some attrs from
-noto-fonts-color-emoji so let's copy the deps too to fix cross.
+### Nixpkgs version
 
-Cleanup the `buildPackages.python3.pkgs` by using `python3Packages` which is spliced.
+- Stable (25.05)
+
+### Describe the bug
+
+systemd ignores any unit files in `/usr/lib`.  This means that using nixpkgs systemd outside of NixOS requires awkward contortions to place all the unit files in `/etc`, regardless of where the upstream puts them and regardless of whether they should be located there.
+
+### Steps to reproduce
+
+Use nixpkgs systemd on a system where system-provided unit files are in `/usr/lib` as per FHS and systemd documentation.  The system will not boot because no unit files are found.
+
+### Expected behaviour
+
+System boots normally.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This is due to a nixpkgs downstream patch.  The below system metadata is not fully correct as I am actually using Spectrum OS’s pinned nixpkgs and I found the bug on a separate machine.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.11 (Xantusia), 25.11pre844474.fbcf476f790d
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: (long list omitted as they are not relevant and I am having to type this in by hand)
+Store directory: /nix/store
+State directory: /nix/var/nix:
+Data directory: /nix/store/(long hash)-lix-2.91.3/share
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+@flokli @kloenk
+
 ---
- .../no/noto-fonts-color-emoji/package.nix     |  5 +++-
- .../tw/twitter-color-emoji/package.nix        | 23 +++----------------
- 2 files changed, 7 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/no/noto-fonts-color-emoji/package.nix b/pkgs/by-name/no/noto-fonts-color-emoji/package.nix
-index ef2a82f0a959..e572ef3e060f 100644
---- a/pkgs/by-name/no/noto-fonts-color-emoji/package.nix
-+++ b/pkgs/by-name/no/noto-fonts-color-emoji/package.nix
-@@ -3,6 +3,7 @@
-   stdenvNoCC,
-   fetchFromGitHub,
-   buildPackages,
-+  python3Packages,
-   pkg-config,
-   cairo,
-   imagemagick,
-@@ -23,6 +24,8 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-GYBnMpSUDNjAOZtbRPSmbW39TWP5ljEMukQRwq4J9U4=";
-   };
- 
-+  strictDeps = true;
-+
-   depsBuildBuild = [
-     buildPackages.stdenv.cc
-     pkg-config
-@@ -35,7 +38,7 @@ stdenvNoCC.mkDerivation rec {
-     nototools
-     pngquant
-     which
--    buildPackages.python3.pkgs.fonttools
-+    python3Packages.fonttools
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/tw/twitter-color-emoji/package.nix b/pkgs/by-name/tw/twitter-color-emoji/package.nix
-index ae999224b791..6e49a942bf07 100644
---- a/pkgs/by-name/tw/twitter-color-emoji/package.nix
-+++ b/pkgs/by-name/tw/twitter-color-emoji/package.nix
-@@ -3,16 +3,8 @@
- 
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
--  cairo,
--  imagemagick,
--  nototools,
--  pkg-config,
--  pngquant,
--  python3,
--  which,
--  zopfli,
-   noto-fonts-color-emoji,
- }:
- 
-@@ -27,7 +19,7 @@ let
-     hash = "sha256-FLOqXDpSFyClBlG5u3IRL0EKeu1mckCfRizJh++IWxo=";
-   };
- in
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation rec {
-   pname = "twitter-color-emoji";
-   inherit version;
- 
-@@ -43,16 +35,7 @@ stdenv.mkDerivation rec {
-     mv ${twemojiSrc.name} ${noto-fonts-color-emoji.src.name}
-   '';
- 
--  nativeBuildInputs = [
--    cairo
--    python3.pkgs.fonttools
--    imagemagick
--    nototools
--    pkg-config
--    pngquant
--    which
--    zopfli
--  ];
-+  inherit (noto-fonts-color-emoji) strictDeps depsBuildBuild nativeBuildInputs;
- 
-   postPatch =
-     let
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #IS@kloenk 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/434588
