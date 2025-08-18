@@ -1,43 +1,45 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci/github-script/labels: auto close package request issues
-Date: Mon, 18 Aug 2025 13:12:44 +0000
-Message-ID: <434730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ISSUE_TEMPLATE: revert one-sentence-per-line for package_request
+Date: Mon, 18 Aug 2025 13:12:45 +0000
+Message-ID: <434730.patch.57cf2183572a@nixpkgs.nixlore.dev>
+In-Reply-To: <434730@nixpkgs.nixlore.dev>
+References: <434730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434730/commits/57cf2183572a58d55048d63bea00a0a0c46ea1ea
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the labels workflow to support issue management in two ways:
-- New package request can potentially created with a `4.workflow: auto-close` label immediately and be closed automatically this way. Plays together with #434609.
-- Existing package requests can be bulk-closed by adding this label. This has the advantage of posting the explanatory comment at the same time, which is not possible with regular bulk operations.
+We tried, but GitHub's markdown renderer will render these newlines
+there, so going back to "real" paragraphs.
 
-Context of this PR is #425040.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also fixed the emphasis slightly, since "via Issues" is not bold, "via a
+Pull Request" is also made not bold for consistency. Puts the focus more
+on the "contribute" link as well.
 ---
+ .github/ISSUE_TEMPLATE/10_package_request.yml | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434730
-base-commit: c5f34e5b7f15e94e74300d218674db1dfe7f8a58
+diff --git a/.github/ISSUE_TEMPLATE/10_package_request.yml b/.github/ISSUE_TEMPLATE/10_package_request.yml
+index 3f5fb06691b6..e7bff36f7d3c 100644
+--- a/.github/ISSUE_TEMPLATE/10_package_request.yml
++++ b/.github/ISSUE_TEMPLATE/10_package_request.yml
+@@ -16,14 +16,9 @@ body:
+           </a>
+         </p>
+ 
+-        Thank you for your interest in packaging new software in Nixpkgs.
+-        Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
++        Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+ 
+-        As a [volunteer community][community], we are always open to new contributors.
+-        If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself, via a Pull Request**.
+-        Anyone can [become a package maintainer][maintainers]!
+-        You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs].
+-        Should you need any help, please reach out to the community on [Matrix] or [Discourse].
++        As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+ 
+         [community]: https://nixos.org/community
+         [contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
