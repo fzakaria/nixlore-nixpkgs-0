@@ -1,17 +1,15 @@
-From: "mhutter" <mhutter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnissa-horizon-client: switch to libxml2_13 that has patches for 5 CVEs
-Date: Mon, 18 Aug 2025 18:05:57 +0000
-Message-ID: <434426.r3129389932@nixpkgs.nixlore.dev>
-In-Reply-To: <434426@nixpkgs.nixlore.dev>
-References: <434426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail6: 6.19.08 -> 6.19.09
+Date: Mon, 18 Aug 2025 18:25:41 +0000
+Message-ID: <434274.merged.1755541541@nixpkgs.nixlore.dev>
+In-Reply-To: <434274@nixpkgs.nixlore.dev>
+References: <434274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434426#pullrequestreview-3129389932
-X-GitHub-Login: mhutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434274
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mhutter <mhutter@users.noreply.github.com>
+Merged into master as afe0115f2429ea822cf6a4eda20dfc8dab497ba7.
