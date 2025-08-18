@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmsdos: init at unstable-2021-02-06
-Date: Mon, 18 Aug 2025 03:23:27 +0000
-Message-ID: <433974.merged.1755487407@nixpkgs.nixlore.dev>
-In-Reply-To: <433974@nixpkgs.nixlore.dev>
-References: <433974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kbd: link compression libs directly
+Date: Mon, 18 Aug 2025 07:06:36 +0000
+Message-ID: <434001.c3195391643@nixpkgs.nixlore.dev>
+In-Reply-To: <434001@nixpkgs.nixlore.dev>
+References: <434001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433974
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434001#issuecomment-3195391643
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cb6dddb27a77a7363e5f554c82867ed4dffc062.
+I ran the VM tests as well, but didn't get to tinker with it interactively until before it got merged upstream.
+
+The Nix changes look good, if you've been running this sucessfully, I'd suggest to update the expression to point to the merge commit, and land this.
