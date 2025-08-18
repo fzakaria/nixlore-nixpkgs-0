@@ -1,58 +1,59 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ttfautohint-py: 0.5.1 -> 0.6.0
-Date: Mon, 18 Aug 2025 13:38:45 +0000
-Message-ID: <434734.patch.8d64b8c77a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <434734@nixpkgs.nixlore.dev>
-References: <434734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lm-eval: 0.4.8 -> 0.4.9.1; python3Packages.mlx-lm: 0.26.0 -> 0.26.3
+Date: Mon, 18 Aug 2025 13:38:55 +0000
+Message-ID: <434724.c3196953885@nixpkgs.nixlore.dev>
+In-Reply-To: <434724@nixpkgs.nixlore.dev>
+References: <434724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434734/commits/8d64b8c77a4a13538fed6fcaf5435c88d8ea229e
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434724#issuecomment-3196953885
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ttfautohint-py/default.nix        | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+Sorry about the previous pr!
 
-diff --git a/pkgs/development/python-modules/ttfautohint-py/default.nix b/pkgs/development/python-modules/ttfautohint-py/default.nix
-index 9e43acab06b9..69c0b33a9eb4 100644
---- a/pkgs/development/python-modules/ttfautohint-py/default.nix
-+++ b/pkgs/development/python-modules/ttfautohint-py/default.nix
-@@ -13,23 +13,19 @@
- 
- buildPythonPackage rec {
-   pname = "ttfautohint-py";
--  version = "0.5.1";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fonttools";
-     repo = "ttfautohint-py";
-     tag = "v${version}";
--    hash = "sha256-NTog461RpyHKo/Qpicj3tflehaKj9LlZEN9qeCMM6JQ=";
-+    hash = "sha256-wA8su7HEQnDbCShrX9fiP/VKNMtMqeayHbQXHqy8iOA=";
-   };
- 
-   postPatch = ''
-     substituteInPlace src/python/ttfautohint/__init__.py \
--      --replace-fail 'find_library("ttfautohint")' '"${lib.getLib ttfautohint}/lib/libttfautohint${stdenv.hostPlatform.extensions.sharedLibrary}"'
--  ''
--  + lib.optionalString stdenv.hostPlatform.isLinux ''
--    substituteInPlace src/python/ttfautohint/memory.py \
--      --replace-fail 'find_library("c")' '"${lib.getLib stdenv.cc.libc}/lib/libc.so.6"'
-+      --replace-fail '_exe_full_path = None' '_exe_full_path = "${lib.getExe ttfautohint}"'
-   '';
- 
-   env.TTFAUTOHINTPY_BUNDLE_DLL = false;
-@@ -56,7 +52,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python wrapper for ttfautohint, a free auto-hinter for TrueType fonts";
-     homepage = "https://github.com/fonttools/ttfautohint-py";
--    changelog = "https://github.com/fonttools/ttfautohint-py/releases/tag/v${version}";
-+    changelog = "https://github.com/fonttools/ttfautohint-py/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jopejoe1 ];
-   };
+I am encountering a issue building a python3.13 env:
+```bash
+nix-build -E '
+  { pythonVersion, pythonPackages, remote }:
+  let
+    parts = builtins.split ":" remote;
+    owner = builtins.elemAt parts 0;
+    branch = builtins.elemAt parts 2;
+    pkgs = import (fetchTarball {
+      url = "https://github.com/${owner}/nixpkgs/archive/${branch}.tar.gz";
+    }) {};
+    python = pkgs."python${pythonVersion}";
+  in
+    python.withPackages (p: builtins.map (name: p.${name}) pythonPackages)
+'   --argstr pythonVersion "313" --argstr remote "GaetanLepage:update/python3Packages.mlx" --arg pythonPackages '["lm-eval" "mlx-lm"]'
+```
+```
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'python3-3.13.5-env'
+         whose name attribute is located at /nix/store/i6823pxmgi4q055zpz5swmckrd96nbc8-source/pkgs/stdenv/generic/make-derivation.nix:480:13
+
+       … while evaluating attribute 'passAsFile' of derivation 'python3-3.13.5-env'
+         at /nix/store/i6823pxmgi4q055zpz5swmckrd96nbc8-source/pkgs/build-support/trivial-builders/default.nix:81:9:
+           80|         inherit buildCommand name;
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+             |         ^
+           82|       }
+
+       … while calculating requiredPythonModules for python3.13-lm-eval-0.4.9.1:
+
+       … while calculating requiredPythonModules for python3.13-word2number-1.1:
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: future-1.0.0 not supported for interpreter python3.13
+```
