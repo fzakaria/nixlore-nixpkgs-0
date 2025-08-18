@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chatziko" <chatziko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] breitbandmessung: fix darwin build
-Date: Sun, 17 Aug 2025 22:17:57 +0000
-Message-ID: <430640.merged.1755469077@nixpkgs.nixlore.dev>
-In-Reply-To: <430640@nixpkgs.nixlore.dev>
-References: <430640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sfizz_1.2.1_=E2=86=92_1.2.3?=
+Date: Mon, 18 Aug 2025 06:11:03 +0000
+Message-ID: <430714.c3195258704@nixpkgs.nixlore.dev>
+In-Reply-To: <430714@nixpkgs.nixlore.dev>
+References: <430714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430714#issuecomment-3195258704
+X-GitHub-Login: chatziko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d2f6d15555fb17210c29ae038c5599f21d86782.
+Just installed the new version and noticed that it does not contain the lv2/vst3 plugins. Opened a new issue for this: #434654
