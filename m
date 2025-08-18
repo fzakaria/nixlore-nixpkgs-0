@@ -1,15 +1,15 @@
-From: "chatziko" <chatziko@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sfizz_1.2.1_=E2=86=92_1.2.3?=
-Date: Mon, 18 Aug 2025 06:11:03 +0000
-Message-ID: <430714.c3195258704@nixpkgs.nixlore.dev>
-In-Reply-To: <430714@nixpkgs.nixlore.dev>
-References: <430714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [25.05] qdigidoc: 4.7.0 -> 4.8.0, libdigidoc 4.1.0 -> 4.2.0, cleanups
+Date: Mon, 18 Aug 2025 13:56:54 +0000
+Message-ID: <430734.merged.1755525414@nixpkgs.nixlore.dev>
+In-Reply-To: <430734@nixpkgs.nixlore.dev>
+References: <430734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430714#issuecomment-3195258704
-X-GitHub-Login: chatziko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430734
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just installed the new version and noticed that it does not contain the lv2/vst3 plugins. Opened a new issue for this: #434654
+Merged into release-25.05 as b0401fdfb86201ed2e351665387ad6505b88f452.
