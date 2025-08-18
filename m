@@ -1,29 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/immich: add support for VectorChord
-Date: Mon, 18 Aug 2025 18:59:24 +0000
-Message-ID: <428568.rc2283198797@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 19:01:37 +0000
+Message-ID: <428568.rc2283203206@nixpkgs.nixlore.dev>
 In-Reply-To: <428568.patch.a9c17c34b1ca@nixpkgs.nixlore.dev>
 References: <428568@nixpkgs.nixlore.dev> <428568.patch.a9c17c34b1ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#discussion_r2283198797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#discussion_r2283203206
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -248,27 +265,55 @@ in
+> diff --git a/nixos/modules/services/web-apps/immich.md b/nixos/modules/services/web-apps/immich.md
+> @@ -0,0 +1,32 @@
 > [...]
->  
->            ALTER SCHEMA public OWNER TO ${cfg.database.user};
-> -          ALTER SCHEMA vectors OWNER TO ${cfg.database.user};
-> +          ${lib.optionalString cfg.database.enableVectors "ALTER SCHEMA vectors OWNER TO ${cfg.database.user};"}
->            GRANT SELECT ON TABLE pg_vector_index_stat TO ${cfg.database.user};
->  
-> -          ALTER EXTENSION vectors UPDATE;
-> +          ${lib.concatMapStringsSep "\n" (ext: "ALTER EXTENSION \"${ext}\" UPDATE;") updateExtensions}
+> +`system.stateVersion = 25.11;`) will be automatically migrated to VectorChord.
+> +Note that this migration is not reversible, so database dumps should be created
+> +if desired.
+> +
+> +See [Immich documentation][vectorchord-migration-docs] for more details about
+> +the automatic migration.
+> +
+> +To complete migration, `pgvecto-rs` should be removed from the database
 
 ```suggestion
-          ${lib.concatMapStringsSep "\n" (ext: "ALTER EXTENSION \"${ext}\" UPDATE;") createExtensions}
+After a successful migration, `pgvecto-rs` should be removed from the database
 ```
