@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-roborock: 2.35.0 -> 2.36.0
-Date: Mon, 18 Aug 2025 02:08:22 +0000
-Message-ID: <434611.patch.825c39c60855@nixpkgs.nixlore.dev>
-In-Reply-To: <434611@nixpkgs.nixlore.dev>
-References: <434611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Pacakges.clx-sdk-xms: init at 1.0.0
+Date: Mon, 18 Aug 2025 02:08:40 +0000
+Message-ID: <434604.rc2281150889@nixpkgs.nixlore.dev>
+In-Reply-To: <434604.rc2281142469@nixpkgs.nixlore.dev>
+References: <434604@nixpkgs.nixlore.dev> <434604.rc2281142469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434611/commits/825c39c60855c2bf526342be766879dc3991117d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434604#discussion_r2281150889
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/clx-sdk-xms/default.nix b/pkgs/development/python-modules/clx-sdk-xms/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "clx-sdk-xms";
+> +  version = "1.0.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-y4UFSDsvEzcWuw9c0ov5dPsFszMX/abnMUQGkG2GL44=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 058040bc769a..e0eb2363a221 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-roborock";
--  version = "2.35.0";
-+  version = "2.36.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "humbertogontijo";
-     repo = "python-roborock";
-     tag = "v${version}";
--    hash = "sha256-4coslBoLZydw8g1fokYH2oGHJn+UFQ/Kzc3T/6bHuiY=";
-+    hash = "sha256-bcrzpMF8ftEAAdJQoARJsQeX7pc4PNx1/gvESXGCpZY=";
-   };
- 
-   postPatch = ''
+Its worth it to use the unstable version if it means we have tests
