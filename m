@@ -1,15 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubico-piv-tool: 2.7.1 -> 2.7.2
-Date: Mon, 18 Aug 2025 19:42:58 +0000
-Message-ID: <430341.merged.1755546178@nixpkgs.nixlore.dev>
-In-Reply-To: <430341@nixpkgs.nixlore.dev>
-References: <430341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnsh: init at 0.1.5
+Date: Mon, 18 Aug 2025 19:54:37 +0000
+Message-ID: <430126.rc2283314923@nixpkgs.nixlore.dev>
+In-Reply-To: <430126.rc2282685707@nixpkgs.nixlore.dev>
+References: <430126@nixpkgs.nixlore.dev> <430126.rc2282685707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430341
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430126#discussion_r2283314923
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6204e966f9365d7c5af1d1613fdaa360fb310907.
+> diff --git a/pkgs/by-name/rn/rnsh/package.nix b/pkgs/by-name/rn/rnsh/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "acehoss";
+> +    repo = pname;
+> +    tag = "release/v${version}";
+> +    hash = "sha256-Dog5InfCRCxqe9pXpCAPdqGbEz2SvNOGq4BvR8oM05o=";
+> +  };
+> +
+> +  doCheck = true;
+
+We're missing pytestCheckHook still.
