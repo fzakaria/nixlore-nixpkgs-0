@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.services.default: init
-Date: Mon, 18 Aug 2025 22:49:40 +0000
-Message-ID: <430490.rc2283660404@nixpkgs.nixlore.dev>
-In-Reply-To: <430490.rc2254621123@nixpkgs.nixlore.dev>
-References: <430490@nixpkgs.nixlore.dev> <430490.rc2254621123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnsh: init at 0.1.5
+Date: Mon, 18 Aug 2025 23:00:18 +0000
+Message-ID: <430126.rc2283671256@nixpkgs.nixlore.dev>
+In-Reply-To: <430126.rc2282685707@nixpkgs.nixlore.dev>
+References: <430126@nixpkgs.nixlore.dev> <430126.rc2282685707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2283660404
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430126#discussion_r2283671256
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/service.nix b/pkgs/development/interpreters/php/service.nix
-> @@ -0,0 +1,182 @@
+> diff --git a/pkgs/by-name/rn/rnsh/package.nix b/pkgs/by-name/rn/rnsh/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +        Restart = "always";
-> +      };
-> +    };
+> +  src = fetchFromGitHub {
+> +    owner = "acehoss";
+> +    repo = pname;
+> +    tag = "release/v${version}";
+> +    hash = "sha256-Dog5InfCRCxqe9pXpCAPdqGbEz2SvNOGq4BvR8oM05o=";
+> +  };
 > +
-> +  }
-> +  // lib.optionalAttrs (options ? finit) {
-> +
-> +    finit.service = {
+> +  doCheck = true;
 
-The fact that modular services as defined require backend specific definitions _in each service_ indicates to me that there's an issue with the abstraction, as it evidently can't represent even a basic service without an escape hatch. I'm not saying there should never be an escape hatch, but I am saying that if the only way to have "modular services" is to have every service provide configuration for every backend, then it's not very modular.
+Means it wants pytest-asyncio.
