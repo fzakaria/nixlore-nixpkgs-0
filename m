@@ -1,32 +1,41 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] nixos/malloc: unpin LLVM for Scudo
-Date: Mon, 18 Aug 2025 05:48:25 +0000
-Message-ID: <434642.patch.01e8f570c679@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] wasmedge: bump LLVM to 19
+Date: Mon, 18 Aug 2025 05:48:26 +0000
+Message-ID: <434642.patch.21e1bb1152bd@nixpkgs.nixlore.dev>
 In-Reply-To: <434642@nixpkgs.nixlore.dev>
 References: <434642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642/commits/01e8f570c67955ab92be0ef352066f16b63940f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642/commits/21e1bb1152bd76a17ae3156305b7222c0b6ccda8
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was using `llvmPackages_latest` before that became an alias.
+See: <https://github.com/WasmEdge/WasmEdge/blob/0.15.0/Changelog.md>
 ---
- nixos/modules/config/malloc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/wasmedge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
-index dfcc6c8159e5..bc02fa5010d3 100644
---- a/nixos/modules/config/malloc.nix
-+++ b/nixos/modules/config/malloc.nix
-@@ -52,7 +52,7 @@ let
-             or (throw "scudo not supported on ${pkgs.stdenv.hostPlatform.system}");
-       in
-       {
--        libPath = "${pkgs.llvmPackages_14.compiler-rt}/lib/linux/libclang_rt.scudo-${systemPlatform}.so";
-+        libPath = "${pkgs.llvmPackages.compiler-rt}/lib/linux/libclang_rt.scudo-${systemPlatform}.so";
-         description = ''
-           A user-mode allocator based on LLVM Sanitizer’s CombinedAllocator,
-           which aims at providing additional mitigations against heap based
+diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
+index 583afa178748..771d33daa3b6 100644
+--- a/pkgs/development/tools/wasmedge/default.nix
++++ b/pkgs/development/tools/wasmedge/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  llvmPackages_17,
++  llvmPackages_19,
+   boost,
+   cmake,
+   spdlog,
+@@ -20,7 +20,7 @@ let
+   # ```
+   #
+   # > Where `.#` is the flake path were the repo `wasmedge` was cloned at the expected version.
+-  llvmPackages = llvmPackages_17;
++  llvmPackages = llvmPackages_19;
+ in
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   pname = "wasmedge";
