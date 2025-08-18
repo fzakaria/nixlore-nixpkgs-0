@@ -1,42 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] python313Packages.wasmer-compiler-llvm: unpin LLVM
-Date: Mon, 18 Aug 2025 05:48:14 +0000
-Message-ID: <434642.patch.cd168a871e00@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] haskellPackages.llvm-codegen: unpin LLVM
+Date: Mon, 18 Aug 2025 05:48:15 +0000
+Message-ID: <434642.patch.8fb6d06f7a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <434642@nixpkgs.nixlore.dev>
 References: <434642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642/commits/cd168a871e00b865ac8d19f78cca4a20ac0d7a9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434642/commits/8fb6d06f7a7c1757f3ea93d000cc81057917e943
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is broken (even on 3.11), so I can’t test this but also
-don’t really care. It should probably just be dropped at this point.
+It’s broken anyway.
 ---
- pkgs/development/python-modules/wasmer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
-index 148003ffafab..09e87046685d 100644
---- a/pkgs/development/python-modules/wasmer/default.nix
-+++ b/pkgs/development/python-modules/wasmer/default.nix
-@@ -9,7 +9,7 @@
-   libiconv,
-   libffi,
-   libxml2,
--  llvm_14,
-+  llvm,
-   ncurses,
-   zlib,
- }:
-@@ -99,7 +99,7 @@ in
-     pname = "wasmer-compiler-llvm";
-     buildAndTestSubdir = "packages/compiler-llvm";
-     cargoHash = "sha256-oHyjzEqv88e2CHhWhKjUh6K0UflT9Y1JD//3oiE/UBQ=";
--    extraNativeBuildInputs = [ llvm_14 ];
-+    extraNativeBuildInputs = [ llvm ];
-     extraBuildInputs = [
-       libffi
-       libxml2.out
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index affc6b8b7dc1..feb7aa2ef940 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -184,7 +184,7 @@ builtins.intersectAttrs super {
+ 
+   # Doesn't declare LLVM dependency, needs llvm-config
+   llvm-codegen = addBuildTools [
+-    pkgs.llvmPackages_17.llvm.dev # for native llvm-config
++    pkgs.llvmPackages.llvm.dev # for native llvm-config
+   ] super.llvm-codegen;
+ 
+   # hledger* overrides
