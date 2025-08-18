@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-editing-services: enable/disable tests in Meson
-Date: Mon, 18 Aug 2025 19:07:57 +0000
-Message-ID: <431159.reopened.1755544077@nixpkgs.nixlore.dev>
-In-Reply-To: <431159@nixpkgs.nixlore.dev>
-References: <431159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {chow-tape-model,chow-kick}: fix build
+Date: Mon, 18 Aug 2025 19:53:27 +0000
+Message-ID: <431533.c3198211294@nixpkgs.nixlore.dev>
+In-Reply-To: <431533@nixpkgs.nixlore.dev>
+References: <431533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431159
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431533#issuecomment-3198211294
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@emilazy Done.
