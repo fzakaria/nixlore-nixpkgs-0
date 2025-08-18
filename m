@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2025-08-05 -> 0-unstable-2025-08-17
-Date: Mon, 18 Aug 2025 16:02:34 +0000
-Message-ID: <434754.patch.d2f58ec91884@nixpkgs.nixlore.dev>
-In-Reply-To: <434754@nixpkgs.nixlore.dev>
-References: <434754@nixpkgs.nixlore.dev>
+Subject: `pkgs.pkgsStatic.pkgsLLVM.hello` != `pkgs.pkgsLLVM.pkgsStatic.hello`
+Date: Mon, 18 Aug 2025 16:05:08 +0000
+Message-ID: <434755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434754/commits/d2f58ec9188454c7c688dc067585eeb3337347bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434755
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In fact:
+```nix
+nix-repl> pkgs.pkgsLLVM.pkgsStatic.stdenv.cc.isClang
+false
+```
 
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index c728e8280163..17964243d17d 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2025-08-05";
-+  version = "0-unstable-2025-08-17";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "7543fc8af09232396f7d57e19c2342965c53e94f";
--    hash = "sha256-y5QyrgT/ipal36jTJurvXMac6uRMt3XOg3Sm6SLe0sk=";
-+    rev = "481a5acb7b3211d6b0c45a7b7fc5f59ac1bc62d8";
-+    hash = "sha256-DEHHd4E5eOJ0AvOOZFPxxcfFKtSJzCFzIG5+J60VHHs=";
-   };
- 
-   dontBuild = true;
+It seems like `pkgsStatic` just discards those parts of `super`'s `hostPlatform`
+
+You can easily reproduce with a single command:
+```bash
+$ nix path-info --derivation 'github:NixOS/nixpkgs/nixpkgs-unstable#pkgs.pkgsStatic.pkgsLLVM.hello' 'github:NixOS/nixpkgs/nixpkgs-unstable#pkgs.pkgsLLVM.pkgsStatic.hello'
+/nix/store/5mw8hprya9m2i5rh0hzdxk0xjkayc64v-hello-static-x86_64-unknown-linux-musl-2.12.2.drv
+/nix/store/n63412xk7y59ijm9b65xlxq66yp44j4m-hello-static-x86_64-unknown-linux-musl-2.12.2.drv
+```
+
+(Tested on commit 32f313e49e42f715491e1ea7b306a87c16fe0388).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/434755
