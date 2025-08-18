@@ -1,84 +1,95 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libsm: refactor, move to pkgs/by-name and rename from xorg.libSM
-Date: Mon, 18 Aug 2025 18:38:20 +0000
-Message-ID: <434790.patch.365735436e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libxt: refactor, move to pkgs/by-name and rename from xorg.libXt
+Date: Mon, 18 Aug 2025 18:38:21 +0000
+Message-ID: <434790.patch.96349f4b0089@nixpkgs.nixlore.dev>
 In-Reply-To: <434790@nixpkgs.nixlore.dev>
 References: <434790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790/commits/365735436e5d5b216eba0a3eb1f07bfc9e80fae8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434790/commits/96349f4b00899c20e3e796e515da19bfd23d769d
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 relevant changes:
-- moves xtrans from propagatedBuildInputs to buildInputs
-  xtrans was added there in cb4f2749778df37f8e8ee135caf1da75f4cc5483,
-  however I think it was meant to be added to buildInputs
+- removes the `sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure`
+  because as in libx11 it probably doesn't do anything
 ---
- pkgs/by-name/li/libsm/package.nix             | 67 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +----------
+ pkgs/by-name/li/libxt/package.nix             | 82 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 42 +---------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           | 12 ----
+ pkgs/servers/x11/xorg/overrides.nix           | 22 -----
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 72 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/li/libsm/package.nix
+ 5 files changed, 87 insertions(+), 63 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxt/package.nix
 
-diff --git a/pkgs/by-name/li/libsm/package.nix b/pkgs/by-name/li/libsm/package.nix
+diff --git a/pkgs/by-name/li/libxt/package.nix b/pkgs/by-name/li/libxt/package.nix
 new file mode 100644
-index 000000000000..f214efa55cc4
+index 000000000000..67cce20e315f
 --- /dev/null
-+++ b/pkgs/by-name/li/libsm/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/li/libxt/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  buildPackages,
 +  pkg-config,
-+  libice,
-+  libuuid,
 +  xorgproto,
-+  xtrans,
++  libx11,
++  libsm,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libsm";
-+  version = "1.2.6";
++  pname = "libxt";
++  version = "1.3.1";
 +
++  outputDoc = "devdoc";
 +  outputs = [
 +    "out"
 +    "dev"
-+    "doc"
++    "devdoc"
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libSM-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-vnwKvbFcv9KaxiVzwcguh3+dQEetFTIefql9HkPYNb4=";
++    url = "mirror://xorg/individual/lib/libXt-${finalAttrs.version}.tar.xz";
++    hash = "sha256-4Kd0szMk9NTAWxmepFBQ+HIGWG2BZV+L7026Q02TEog=";
 +  };
 +
 +  strictDeps = true;
 +
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
 +  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
-+    libice
-+    libuuid
 +    xorgproto
-+    xtrans
++    libx11
++    libsm
 +  ];
 +
 +  propagatedBuildInputs = [
++    xorgproto
++    libx11
 +    # needs to be propagated because of header file dependencies
-+    libice
++    libsm
 +  ];
++
++  configureFlags =
++    lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--enable-malloc0returnsnull"
++    ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
++
++  env = {
++    CPP = if stdenv.hostPlatform.isDarwin then "clang -E -" else "${stdenv.cc.targetPrefix}cc -E -";
++  };
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libSM \
++      version="$(list-directory-versions --pname libXt \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -87,59 +98,63 @@ index 000000000000..f214efa55cc4
 +  };
 +
 +  meta = {
-+    description = "X Session Management Library";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libsm";
++    description = "X Toolkit Intrinsics library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxt";
 +    license = with lib.licenses; [
 +      mit
++      hpndSellVariant
++      hpnd
 +      mitOpenGroup
++      x11
 +    ];
 +    maintainers = [ ];
-+    pkgConfigModules = [ "sm" ];
++    pkgConfigModules = [ "xt" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 5735ac5e9e4a..01f005f90afb 100644
+index 01f005f90afb..bfa495696b4f 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -14,6 +14,7 @@
-   libice,
-   libpciaccess,
-   libpthread-stubs,
-+  libsm,
-   libx11,
-   libxau,
-   libxcb,
-@@ -92,6 +93,7 @@ self: with self; {
-   libFS = libfs;
-   libICE = libice;
-   libpthreadstubs = libpthread-stubs;
-+  libSM = libsm;
-   libX11 = libx11;
-   libXau = libxau;
-   libXcursor = libxcursor;
-@@ -1743,44 +1745,6 @@ self: with self; {
+@@ -25,6 +25,7 @@
+   libxfixes,
+   libxrandr,
+   libxrender,
++  libxt,
+   libxv,
+   lndir,
+   luit,
+@@ -102,6 +103,7 @@ self: with self; {
+   libXfixes = libxfixes;
+   libXrandr = libxrandr;
+   libXrender = libxrender;
++  libXt = libxt;
+   libXv = libxv;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+@@ -2395,46 +2397,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libSM = callPackage (
+-  libXt = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      libICE,
--      libuuid,
 -      xorgproto,
+-      libSM,
+-      libX11,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libSM";
--      version = "1.2.6";
+-      pname = "libXt";
+-      version = "1.3.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libSM-1.2.6.tar.xz";
--        sha256 = "1gimv11iwzd9gqg345dd8x09szw75v4c2wr5qsdd5gswn6yhlz5y";
+-        url = "mirror://xorg/individual/lib/libXt-1.3.1.tar.xz";
+-        sha256 = "120jjd6l7fjdxy5myrc1dmc0cwpqa18a97hrbg0d9x146frp99z0";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -149,80 +164,91 @@ index 5735ac5e9e4a..01f005f90afb 100644
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
 -        libICE
--        libuuid
 -        xorgproto
+-        libSM
+-        libX11
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "sm" ];
+-        pkgConfigModules = [ "xt" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libWindowsWM = callPackage (
+   libXtst = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 990824bfa1db..3a01c1b4c213 100755
+index 3a01c1b4c213..7720fd27b547 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -43,6 +43,7 @@ $pcMap{"ice"} = "libICE";
- $pcMap{"libfs"} = "libFS";
- $pcMap{"pciaccess"} = "libpciaccess";
- $pcMap{"pthread-stubs"} = "libpthreadstubs";
-+$pcMap{"sm"} = "libSM";
- $pcMap{"x11"} = "libX11";
- $pcMap{"x11-xcb"} = "libX11";
- $pcMap{"xau"} = "libXau";
-@@ -308,6 +309,7 @@ print OUT <<EOF;
-   libice,
-   libpciaccess,
-   libpthread-stubs,
-+  libsm,
-   libx11,
-   libxau,
-   libxcb,
-@@ -386,6 +388,7 @@ self: with self; {
-   libFS = libfs;
-   libICE = libice;
-   libpthreadstubs = libpthread-stubs;
-+  libSM = libsm;
-   libX11 = libx11;
-   libXau = libxau;
-   libXcursor = libxcursor;
+@@ -55,6 +55,7 @@ $pcMap{"xext"} = "libXext";
+ $pcMap{"xfixes"} = "libXfixes";
+ $pcMap{"xrandr"} = "libXrandr";
+ $pcMap{"xrender"} = "libXrender";
++$pcMap{"xt"} = "libXt";
+ $pcMap{"xtrans"} = "xtrans";
+ $pcMap{"xv"} = "libXv";
+ $pcMap{"\$PIXMAN"} = "pixman";
+@@ -320,6 +321,7 @@ print OUT <<EOF;
+   libxfixes,
+   libxrandr,
+   libxrender,
++  libxt,
+   libxv,
+   lndir,
+   luit,
+@@ -397,6 +399,7 @@ self: with self; {
+   libXfixes = libxfixes;
+   libXrandr = libxrandr;
+   libXrender = libxrender;
++  libXt = libxt;
+   libXv = libxv;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 56b6f7d06729..0779e7d82d17 100644
+index 0779e7d82d17..296da0fd745f 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -319,18 +319,6 @@ self: super:
-     buildFlags = [ "BITMAP_DEFINES='-DBITMAPDIR=\"/no-such-path\"'" ];
+@@ -217,28 +217,6 @@ self: super:
+     };
    });
  
--  libSM = super.libSM.overrideAttrs (attrs: {
+-  # Propagate some build inputs because of header file dependencies.
+-  # Note: most of these are in Requires.private, so maybe builder.sh
+-  # should propagate them automatically.
+-  libXt = super.libXt.overrideAttrs (attrs: {
+-    preConfigure = ''
+-      sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure
+-    '';
+-    configureFlags =
+-      attrs.configureFlags or [ ]
+-      ++ malloc0ReturnsNullCrossFlag
+-      ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
+-    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ xorg.libSM ];
+-    depsBuildBuild = [ buildPackages.stdenv.cc ];
+-    CPP = if stdenv.hostPlatform.isDarwin then "clang -E -" else "${stdenv.cc.targetPrefix}cc -E -";
+-    outputDoc = "devdoc";
 -    outputs = [
 -      "out"
 -      "dev"
--      "doc"
--    ];
--    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [
--      xorg.libICE
--      xorg.xtrans
+-      "devdoc"
 -    ];
 -  });
 -
-   libXres = super.libXres.overrideAttrs (attrs: {
+   libXcomposite = super.libXcomposite.overrideAttrs (attrs: {
      outputs = [
        "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index e350cfba0fde..62210d8fcc3e 100644
+index 62210d8fcc3e..6d76c38de82e 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -141,7 +141,6 @@ mirror://xorg/individual/font/font-sony-misc-1.0.4.tar.xz
- mirror://xorg/individual/font/font-sun-misc-1.0.4.tar.xz
- mirror://xorg/individual/font/font-winitzki-cyrillic-1.0.4.tar.xz
- mirror://xorg/individual/font/font-xfree86-type1-1.0.5.tar.xz
--mirror://xorg/individual/lib/libSM-1.2.6.tar.xz
- mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
- mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
- mirror://xorg/individual/lib/libXcomposite-0.4.6.tar.xz
+@@ -159,7 +159,6 @@ mirror://xorg/individual/lib/libXres-1.2.2.tar.xz
+ mirror://xorg/individual/lib/libXScrnSaver-1.2.4.tar.xz
+ mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz
+ mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
+-mirror://xorg/individual/lib/libXt-1.3.1.tar.xz
+ mirror://xorg/individual/lib/libXtst-1.2.5.tar.xz
+ mirror://xorg/individual/lib/libXvMC-1.0.14.tar.xz
+ mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
