@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-08-15
-Date: Mon, 18 Aug 2025 11:15:31 +0000
-Message-ID: <434230.c3196225396@nixpkgs.nixlore.dev>
-In-Reply-To: <434230@nixpkgs.nixlore.dev>
-References: <434230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.4.2 -> 1.4.5
+Date: Mon, 18 Aug 2025 11:28:46 +0000
+Message-ID: <434449.merged.1755516526@nixpkgs.nixlore.dev>
+In-Reply-To: <434449@nixpkgs.nixlore.dev>
+References: <434449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434230#issuecomment-3196225396
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434449
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build linux_xanmod
+Merged into master as 2d8c1331ab590433b8ac42174e84fe68db4af601.
