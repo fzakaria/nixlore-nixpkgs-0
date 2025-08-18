@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "binarydigitz01" <binarydigitz01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.arro3: Init at 0.5.1
-Date: Mon, 18 Aug 2025 20:48:13 +0000
-Message-ID: <433369.c3198375361@nixpkgs.nixlore.dev>
-In-Reply-To: <433369@nixpkgs.nixlore.dev>
-References: <433369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-websocket: 0.2.0 -> 0.2.1
+Date: Mon, 18 Aug 2025 21:31:44 +0000
+Message-ID: <433385.r3130035879@nixpkgs.nixlore.dev>
+In-Reply-To: <433385@nixpkgs.nixlore.dev>
+References: <433385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433369#issuecomment-3198375361
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433385#pullrequestreview-3130035879
+X-GitHub-Login: binarydigitz01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2520
+LGTM
+
+Reviewed-by: binarydigitz01 <binarydigitz01@users.noreply.github.com>
