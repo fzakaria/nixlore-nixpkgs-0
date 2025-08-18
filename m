@@ -1,17 +1,17 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hopper: 5.18.0 -> 5.19.4
-Date: Mon, 18 Aug 2025 14:58:07 +0000
-Message-ID: <434494.c3197284354@nixpkgs.nixlore.dev>
-In-Reply-To: <434494@nixpkgs.nixlore.dev>
-References: <434494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: add support for node24
+Date: Mon, 18 Aug 2025 14:58:20 +0000
+Message-ID: <434377.c3197285111@nixpkgs.nixlore.dev>
+In-Reply-To: <434377@nixpkgs.nixlore.dev>
+References: <434377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434494#issuecomment-3197284354
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434377#issuecomment-3197285111
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this eligible for backport? If there's no breaking changes, would definitely like to in order to unbreak this package on stable.
+We should add support for `node24` to the service as well:
 
-fwiw, the first commit should be sufficient for unbreaking (if that makes backporting any easier).
+https://github.com/NixOS/nixpkgs/blob/31328fa6b98e8a5462cd78221548ca29219d405a/nixos/modules/services/continuous-integration/github-runner/options.nix#L258-L260
