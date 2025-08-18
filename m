@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] androidenv: autoupdate fix and prevent caching on hydra
-Date: Mon, 18 Aug 2025 06:43:30 +0000
-Message-ID: <434657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] androidenv: autoupdate fix and prevent caching on hydra
+Date: Mon, 18 Aug 2025 06:43:31 +0000
+Message-ID: <434651.c3195333555@nixpkgs.nixlore.dev>
+In-Reply-To: <434651@nixpkgs.nixlore.dev>
+References: <434651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434651#issuecomment-3195333555
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #434651.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434657
-base-commit: 48f4c982de68d966421d2b6f1ddbeb6227cc5ceb
+Successfully created backport PR for `release-25.05`:
+- #434657
