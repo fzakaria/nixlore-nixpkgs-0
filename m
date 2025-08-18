@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.5.3 -> 2.6.2
-Date: Sun, 17 Aug 2025 15:03:35 +0000
-Message-ID: <426186.c3194443472@nixpkgs.nixlore.dev>
-In-Reply-To: <426186@nixpkgs.nixlore.dev>
-References: <426186@nixpkgs.nixlore.dev>
+Subject: Re: xkeyboard-config: 2.45 broke us-mac layout
+Date: Mon, 18 Aug 2025 14:08:12 +0000
+Message-ID: <426375.c3197096015@nixpkgs.nixlore.dev>
+In-Reply-To: <426375@nixpkgs.nixlore.dev>
+References: <426375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426186#issuecomment-3194443472
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426375#issuecomment-3197096015
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to help! Thank you so much for your work updating this patch repeatedly!
+Fixed by https://github.com/NixOS/nixpkgs/pull/429388
