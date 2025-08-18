@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcsfuse: 3.1.0 -> 3.2.0
-Date: Mon, 18 Aug 2025 07:26:53 +0000
-Message-ID: <432816.merged.1755502013@nixpkgs.nixlore.dev>
-In-Reply-To: <432816@nixpkgs.nixlore.dev>
-References: <432816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyequihash: init at 1.0.10
+Date: Mon, 18 Aug 2025 07:37:54 +0000
+Message-ID: <432985.r3127154414@nixpkgs.nixlore.dev>
+In-Reply-To: <432985@nixpkgs.nixlore.dev>
+References: <432985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432816
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432985#pullrequestreview-3127154414
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42983ed66213c3cd662fab1bcda98a2802f59eb2.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
