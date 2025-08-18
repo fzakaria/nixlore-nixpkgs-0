@@ -1,35 +1,63 @@
 From: "Xaver Wenhart" <git@xavwe.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add xavwe
-Date: Mon, 18 Aug 2025 22:59:28 +0000
-Message-ID: <434862.patch.9feb861ccd76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rofi-nerdy: init at 0.0.8
+Date: Mon, 18 Aug 2025 22:59:29 +0000
+Message-ID: <434862.patch.afdb7f1ebf42@nixpkgs.nixlore.dev>
 In-Reply-To: <434862@nixpkgs.nixlore.dev>
 References: <434862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862/commits/9feb861ccd7662668cb42edf64d7520d7926a352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862/commits/afdb7f1ebf4247dae1353aa776bbfb85c2a0690d
 X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ro/rofi-nerdy/package.nix | 38 ++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rofi-nerdy/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 945c9823dc68..91aa65edec00 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27707,6 +27707,12 @@
-     githubId = 474343;
-     name = "Xavier Zwirtz";
-   };
-+  xavwe = {
-+    email = "git@xavwe.dev";
-+    github = "xavwe";
-+    githubId = 125409009;
-+    name = "Xaver Wenhart";
+diff --git a/pkgs/by-name/ro/rofi-nerdy/package.nix b/pkgs/by-name/ro/rofi-nerdy/package.nix
+new file mode 100644
+index 000000000000..34ba2842c133
+--- /dev/null
++++ b/pkgs/by-name/ro/rofi-nerdy/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  glib,
++  cairo,
++  pango,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rofi-nerdy";
++  version = "0.0.8";
++
++  src = fetchFromGitHub {
++    owner = "Rolv-Apneseth";
++    repo = "rofi-nerdy";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RiQ8bP7Q1ItZfCO94R95aTenqVOD45ohfUdmtDn0r9k=";
 +  };
-   XBagon = {
-     name = "XBagon";
-     email = "xbagon@outlook.de";
++
++  cargoHash = "sha256-NvS38uTqlBTUmRg2z0Faa5bTlRC/DTXQU3MCcSmPerA=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    glib
++    cairo
++    pango
++  ];
++
++  meta = {
++    description = "Nerd font icon selector plugin for rofi";
++    homepage = "https://github.com/Rolv-Apneseth/rofi-nerdy";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ xavwe ];
++    platforms = lib.platforms.linux;
++  };
++})
