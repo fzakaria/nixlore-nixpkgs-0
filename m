@@ -1,56 +1,60 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "Johan Larsson" <jolars@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.cmp-pandoc-references: change upstream repo
-Date: Mon, 18 Aug 2025 08:30:01 +0000
-Message-ID: <434675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.cmp-pandoc-references: change upstream repo
+Date: Mon, 18 Aug 2025 08:30:02 +0000
+Message-ID: <434675.patch.4951de167af7@nixpkgs.nixlore.dev>
+In-Reply-To: <434675@nixpkgs.nixlore.dev>
+References: <434675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434675/commits/4951de167af798de8508adc255577d9aae60a2ba
 X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The current upstream
-<https://github.com/jc-doyle/cmp-pandoc-references/> is archived. Use <https://github.com/jmbuhr/cmp-pandoc-references> instead, which also adds support for blink-cmp.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+<https://github.com/jc-doyle/cmp-pandoc-references/> is archived. Use
+<https://github.com/jmbuhr/cmp-pandoc-references> instead, which also
+adds support for blink-cmp.
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
+ pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434675
-base-commit: cf4aac40d2d1793c31d61cf675e747dbb49db423
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 6648b3d01054..14434574706a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2625,14 +2625,14 @@ final: prev: {
+ 
+   cmp-pandoc-references = buildVimPlugin {
+     pname = "cmp-pandoc-references";
+-    version = "2022-04-20";
++    version = "2025-04-01";
+     src = fetchFromGitHub {
+-      owner = "jc-doyle";
++      owner = "jmbuhr";
+       repo = "cmp-pandoc-references";
+-      rev = "2c808dff631a783ddd2c554c4c6033907589baf6";
+-      sha256 = "0knwxs6bg6r5hw2g668j34xr5yvqmcvcqyjfpnmpf5y5m82vahxw";
++      rev = "130eae4f75029d6495808e0ea4b769fa1ce4c9ac";
++      sha256 = "1mvgqmy2s6ba2w0gaq8vpj9ihd1l94zrfg09h90n9kj9cdw6gisy";
+     };
+-    meta.homepage = "https://github.com/jc-doyle/cmp-pandoc-references/";
++    meta.homepage = "https://github.com/jmbuhr/cmp-pandoc-references/";
+     meta.hydraPlatforms = [ ];
+   };
+ 
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 7d40d88509d8..cfb1484140e9 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -199,7 +199,7 @@ https://github.com/hrsh7th/cmp-nvim-lua/,,
+ https://github.com/quangnguyen30192/cmp-nvim-tags/,HEAD,
+ https://github.com/quangnguyen30192/cmp-nvim-ultisnips/,,
+ https://github.com/hrsh7th/cmp-omni/,,
+-https://github.com/jc-doyle/cmp-pandoc-references/,,
++https://github.com/jmbuhr/cmp-pandoc-references/,,
+ https://github.com/aspeddro/cmp-pandoc.nvim/,HEAD,
+ https://github.com/hrsh7th/cmp-path/,,
+ https://github.com/lukas-reineke/cmp-rg/,HEAD,
