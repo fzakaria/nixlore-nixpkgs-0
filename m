@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {bash-completion,util-linux}: fix `mount -t` tab completion
-Date: Mon, 18 Aug 2025 17:46:41 +0000
-Message-ID: <434773.reopened.1755539201@nixpkgs.nixlore.dev>
-In-Reply-To: <434773@nixpkgs.nixlore.dev>
-References: <434773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-08-15
+Date: Mon, 18 Aug 2025 17:48:32 +0000
+Message-ID: <434774.merged.1755539312@nixpkgs.nixlore.dev>
+In-Reply-To: <434774@nixpkgs.nixlore.dev>
+References: <434774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434773
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434774
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-25.05 as 4d53240ddfc94683f327ed90efa8eb16c104ed09.
