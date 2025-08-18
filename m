@@ -1,79 +1,59 @@
-From: "chatziko" <chatziko@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sfizz: lv2/vst3 plugins no longer available in version 1.2.3
-Date: Mon, 18 Aug 2025 06:10:07 +0000
-Message-ID: <434654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zig_0_12: drop
+Date: Mon, 18 Aug 2025 06:10:08 +0000
+Message-ID: <434644.c3195256737@nixpkgs.nixlore.dev>
+In-Reply-To: <434644@nixpkgs.nixlore.dev>
+References: <434644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434654
-X-GitHub-Login: chatziko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434644#issuecomment-3195256737
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 434644`
+Commit: `ba90f3c54c63b5c4232644ba6e7564a6021d4237`
 
-sfizz was recently updated to the latest version 1.2.3 in unstable. However, contrary to the previous version 1.2.1, version 1.2.3 does not contain the lv2 and vst3 plugins (it only contains the library).
+---
+### `aarch64-linux`
 
-The reason is that the upstream version 1.2.2 split the plugins into a separate repository [sfizz-ui](https://github.com/sfztools/sfizz-ui) ([changelog](https://github.com/sfztools/sfizz/blob/develop/CHANGELOG.md)). So the nix package should compile the plugins from there.
+  :fast_forward: 1 package blacklisted:
 
-### Steps to reproduce
+- tests.nixos-functions.nixos-test
 
-- Install sfizz 1.2.3 from unstable.
-- Observe that no .lv2/.vst3 files are installed
+  :x: 1 package failed to build:
 
-### Expected behaviour
+- dt
 
-lv2/vst3 plugins should be included, to be consistent with the previous versions and the package's description.
+  :white_check_mark: 1 package built:
 
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.41, NixOS, 25.05 (Warbler), 25.05.20250813.3385ca0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/cfzjjbkm6p6whq10ha83dqv6j0ipp8fn-source`
-
-### Notify maintainers
-
-@magnetophon
+- nixpkgs-manual
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-linux`
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/434654
+dt
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/0yi5yn0nwav7x6ywg6z4qai9jn7mkyp9-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+zig build flags: -Dcpu=baseline --release=safe
+thread 231 panic: reached unreachable code
+Panicked during a panic. Aborting.
+error: the following build command crashed:
+/build/source/.zig-cache/o/972c7c6d83cfffe63a9a2c3d9c89a952/build /nix/store/zzvvbvs14dqh0vfbz9lrdmvyj3b4kqmj-zig-0.13.0/bin/zig /build/source /build/source/.zig-cache /build/tmp.lfMzpQKLKc --seed 0x8e21abc6 -Zece92b047a8bc3c0 -Dcpu=baseline --release=safe --verbose</pre>
