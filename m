@@ -1,52 +1,57 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mlx-lm: add missing check input
-Date: Mon, 18 Aug 2025 18:20:58 +0000
-Message-ID: <434785.patch.46e6e05b5e30@nixpkgs.nixlore.dev>
-In-Reply-To: <434785@nixpkgs.nixlore.dev>
-References: <434785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] awscli2: fix urllib3 override
+Date: Mon, 18 Aug 2025 18:21:30 +0000
+Message-ID: <434786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434785/commits/46e6e05b5e30515ef36400a14d3299319363f497
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434786
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mlx-lm/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+https://hydra.nixos.org/build/305091539
 
-diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
-index 44040dd7f0b9..912b8cb46a11 100644
---- a/pkgs/development/python-modules/mlx-lm/default.nix
-+++ b/pkgs/development/python-modules/mlx-lm/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   setuptools,
-   jinja2,
-+  lm-eval,
-   mlx,
-   numpy,
-   protobuf,
-@@ -40,9 +41,10 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    writableTmpDirAsHomeHook
-+    lm-eval
-     pytestCheckHook
-     sentencepiece
-+    writableTmpDirAsHomeHook
-   ];
- 
-   pythonImportsCheck = [
-@@ -61,7 +63,9 @@ buildPythonPackage rec {
-     "tests/test_prompt_cache.py::TestPromptCache::test_cache_to_quantized"
-     "tests/test_prompt_cache.py::TestPromptCache::test_cache_with_generate"
-     "tests/test_prompt_cache.py::TestPromptCache::test_trim_cache_with_generate"
-+
-     # RuntimeError: [metal_kernel] No GPU back-end.
-+    "tests/test_losses.py"
-     "tests/test_models.py::TestModels::test_bitnet"
-   ];
- 
+https://github.com/NixOS/nixpkgs/pull/432489
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434786
+base-commit: 472a23ebc40cb847dfff756c5a5b999a06c95d6c
