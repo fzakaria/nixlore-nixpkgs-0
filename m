@@ -1,19 +1,17 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherlock-launcher: 0.1.14-2 -> 0.1.14-3; update license
-Date: Mon, 18 Aug 2025 17:33:09 +0000
-Message-ID: <434670.r3129293034@nixpkgs.nixlore.dev>
-In-Reply-To: <434670@nixpkgs.nixlore.dev>
-References: <434670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make `pkgsStatic` composable by not overriding all of hostPlatform
+Date: Mon, 18 Aug 2025 17:35:43 +0000
+Message-ID: <434771.c3197832835@nixpkgs.nixlore.dev>
+In-Reply-To: <434771@nixpkgs.nixlore.dev>
+References: <434771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434670#pullrequestreview-3129293034
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434771#issuecomment-3197832835
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+FWIW I do want to fix the lack of input vs. output separation in platform definitions that would make this kind of operation possible to do in a way that makes sense. (I just think the package variant sets are a dubious interface to begin with.)
 
-Looks solid enough, and the license matches
-
-Reviewed-by: agvantibo-again <agvantibo-again@users.noreply.github.com>
+Unfortunately it is hard.
