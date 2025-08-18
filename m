@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.30.0 -> 1.31.0
-Date: Mon, 18 Aug 2025 01:52:38 +0000
-Message-ID: <434464.c3194857843@nixpkgs.nixlore.dev>
-In-Reply-To: <434464@nixpkgs.nixlore.dev>
-References: <434464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 1.4.2 -> 1.4.5
+Date: Mon, 18 Aug 2025 02:09:47 +0000
+Message-ID: <434449.c3194878196@nixpkgs.nixlore.dev>
+In-Reply-To: <434449@nixpkgs.nixlore.dev>
+References: <434449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434464#issuecomment-3194857843
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434449#issuecomment-3194878196
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I'll do a quick test.  Also I think we should consider renaming the package to just `cursor` (to match `pname`) in next update.
