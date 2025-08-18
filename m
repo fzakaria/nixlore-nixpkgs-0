@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [25.05] qdigidoc: 4.7.0 -> 4.8.0, libdigidoc 4.1.0 -> 4.2.0, cleanups
-Date: Mon, 18 Aug 2025 13:56:54 +0000
-Message-ID: <430734.merged.1755525414@nixpkgs.nixlore.dev>
-In-Reply-To: <430734@nixpkgs.nixlore.dev>
-References: <430734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsstail-py: init at 0.6.0
+Date: Mon, 18 Aug 2025 14:18:46 +0000
+Message-ID: <430751.c3197133703@nixpkgs.nixlore.dev>
+In-Reply-To: <430751@nixpkgs.nixlore.dev>
+References: <430751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430734
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430751#issuecomment-3197133703
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b0401fdfb86201ed2e351665387ad6505b88f452.
+Why name this rsstail-py and not rsstail, if it's going under python3Packages anyways?
