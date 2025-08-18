@@ -1,27 +1,53 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: jailbreak and patch tests
-Date: Mon, 18 Aug 2025 11:32:44 +0000
-Message-ID: <432513.rc2282138145@nixpkgs.nixlore.dev>
-In-Reply-To: <432513.rc2282125391@nixpkgs.nixlore.dev>
-References: <432513@nixpkgs.nixlore.dev> <432513.rc2282125391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvs: init at 1.10.6
+Date: Mon, 18 Aug 2025 13:36:51 +0000
+Message-ID: <432062.r3128404345@nixpkgs.nixlore.dev>
+In-Reply-To: <432062@nixpkgs.nixlore.dev>
+References: <432062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432513#discussion_r2282138145
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432062#pullrequestreview-3128404345
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -83,6 +83,14 @@ in
-> [...]
-> +  # 2025-08-10: Tests fail, but fix is not released yet https://github.com/clash-lang/ghc-typelits-natnormalise/issues/89
-> +  ghc-typelits-natnormalise = appendPatch (pkgs.fetchpatch {
-> +    name = "ghc-typelits-natnormalise-0.7.11-test-fix.patch";
-> +    url = "https://github.com/clash-lang/ghc-typelits-natnormalise/commit/a133c7e4dc38834e0cd913eeb7a10d501642dc26.patch";
-> +    sha256 = "sha256-HqGLrbIcLJ8DP0Qe1jU4p4Tt8bykOd7qqskdNwXVcPs=";
-> +    includes = [ "tests/ErrorTests.hs" ];
-> +  }) (doJailbreak super.ghc-typelits-natnormalise_0_7_11);
-> +
+Approved.
 
-good point, thx, will fix :+1:
+## `nixpkgs-review` result for [#432062](https://github.com/NixOS/nixpkgs/pull/432062)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 432062`
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/17042054883
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nvs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nvs
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nvs
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nvs
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
