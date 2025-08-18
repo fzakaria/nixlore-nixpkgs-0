@@ -1,49 +1,55 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "poe84it" <poe84it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] znc: add pkg-config test
-Date: Mon, 18 Aug 2025 02:57:33 +0000
-Message-ID: <434621.patch.fd0f571037c4@nixpkgs.nixlore.dev>
-In-Reply-To: <434621@nixpkgs.nixlore.dev>
-References: <434621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkscape-with-extensions: fix Extensions selection
+Date: Mon, 18 Aug 2025 03:00:31 +0000
+Message-ID: <434622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434621/commits/fd0f571037c4b7b4204218db51bdefd16bebab5d
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434622
+X-GitHub-Login: poe84it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/applications/networking/znc/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Fix `inkscape-with-extension` passing `inkscapeExtension` set to `null` during `callPackage` invocation to select all the available extensions.
 
-diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
-index cd33498902e5..982b7d9cbc32 100644
---- a/pkgs/applications/networking/znc/default.nix
-+++ b/pkgs/applications/networking/znc/default.nix
-@@ -19,6 +19,7 @@
-   zlib,
-   withIPv6 ? true,
-   withDebug ? false,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -66,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
-+
-   meta = {
-     description = "Advanced IRC bouncer";
-     homepage = "https://wiki.znc.in/ZNC";
-@@ -75,5 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "znc" ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434622
+base-commit: 1419cc5c5104185c444079d617096f788f0b2077
