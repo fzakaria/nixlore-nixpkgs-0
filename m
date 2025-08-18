@@ -1,19 +1,20 @@
-From: "M0ustach3" <M0ustach3@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/memos: init module
-Date: Fri, 15 Aug 2025 12:12:37 +0000
-Message-ID: <426687.c3191368489@nixpkgs.nixlore.dev>
-In-Reply-To: <426687@nixpkgs.nixlore.dev>
-References: <426687@nixpkgs.nixlore.dev>
+Subject: Re: Calamares Installer: Fails on hardware with insecure packages (e.g., Broadcom on Macs)
+Date: Mon, 18 Aug 2025 05:29:36 +0000
+Message-ID: <426765.c3195147547@nixpkgs.nixlore.dev>
+In-Reply-To: <426765@nixpkgs.nixlore.dev>
+References: <426765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#issuecomment-3191368489
-X-GitHub-Login: M0ustach3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426765#issuecomment-3195147547
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @wariuccio , nothing is blocking the PR from being merge but, as I'm not currently a maintainer of this module, I can't merge It and (I suppose?) I have to wait for a Nix maintainer to merge it.
+Re-opening this issue due to the calameres-nixos-extensions being merged into nixpkgs:
+https://github.com/NixOS/calamares-nixos-extensions/issues/65#issuecomment-3193970184
 
-From what I can see, the passthru.tests on x86_64 darwin CI is still waiting from 24 days ago, don't know If this is related.
+CC @vlinkz
 
-Cheers
+To clarify, the issue that was causing this to be reported (broadcom_sta being marked insecure breaking the installer) has been fixed with #426831, but the issue of there not being a UI option present to allow insecure packages, and/or the poor UX of failing to install insecure packages (such as broadcom_sta) has, as far as I know, not been addressed.
