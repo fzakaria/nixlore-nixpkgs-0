@@ -1,44 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] storj-uplink: 1.134.2 -> 1.135.3
-Date: Mon, 18 Aug 2025 12:51:02 +0000
-Message-ID: <434727.patch.7e672a94ca89@nixpkgs.nixlore.dev>
-In-Reply-To: <434727@nixpkgs.nixlore.dev>
-References: <434727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Fix build of different packages with gcc-15
+Date: Mon, 18 Aug 2025 12:56:44 +0000
+Message-ID: <434728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434727/commits/7e672a94ca89a000c4692e76239a44992a2c029f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434728
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/storj-uplink/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The most breaking change of C23 (default in gcc-15) is [function declaration without parameters](https://gcc.gnu.org/gcc-15/porting_to.html#c23-fn-decls-without-parameters).
 
-diff --git a/pkgs/by-name/st/storj-uplink/package.nix b/pkgs/by-name/st/storj-uplink/package.nix
-index 9a408203b846..4a89f9927053 100644
---- a/pkgs/by-name/st/storj-uplink/package.nix
-+++ b/pkgs/by-name/st/storj-uplink/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "storj-uplink";
--  version = "1.134.2";
-+  version = "1.135.3";
- 
-   src = fetchFromGitHub {
-     owner = "storj";
-     repo = "storj";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DNxbJ+vw6a2yxbc6y/h+o4C7yhh5laCr2XIdBmjvAyc=";
-+    hash = "sha256-9KcJ0Ol+oV2SWpTUOJxNcKnd+l80ysh8A02of0pccjs=";
-   };
- 
-   subPackages = [ "cmd/uplink" ];
- 
--  vendorHash = "sha256-ZteKOH6t2C96pm1u3J5GLXgWVdM77FjRqg6bYqIh1wQ=";
-+  vendorHash = "sha256-XOsOCBIC9krvEn7MxRhXpLA2UAjv4Sfdnim/wf3HBPU=";
- 
-   ldflags = [ "-s" ];
- 
+When patching is easy, I do it; when it is hard, I leave it to upstream and just switch back to `-std=gnuc17`.
+
+I didn't contact any of upstreams, I assume they are well-aware of gcc-15 release.
+
+@Ma27 @trofi Please, take a look
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434728
+base-commit: cb35c5fcf9b04a7149cb67b7326a73dda39ba8d6
