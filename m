@@ -1,139 +1,67 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gpgme2: init at 2.0.1
-Date: Mon, 18 Aug 2025 20:29:37 +0000
-Message-ID: <434821.patch.cde79953981e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gpgmepp: init at 2.0.0
+Date: Mon, 18 Aug 2025 20:29:38 +0000
+Message-ID: <434821.patch.9e99013ce0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <434821@nixpkgs.nixlore.dev>
 References: <434821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434821/commits/cde79953981ec5afa3180a35de727e78c0b37d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434821/commits/9e99013ce0a9d7ca0d057d4eb758204001a6fade
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gpgme2/package.nix | 116 +++++++++++++++++++++++++++++
- 1 file changed, 116 insertions(+)
- create mode 100644 pkgs/by-name/gp/gpgme2/package.nix
+ pkgs/by-name/gp/gpgmepp/package.nix | 44 +++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/gp/gpgmepp/package.nix
 
-diff --git a/pkgs/by-name/gp/gpgme2/package.nix b/pkgs/by-name/gp/gpgme2/package.nix
+diff --git a/pkgs/by-name/gp/gpgmepp/package.nix b/pkgs/by-name/gp/gpgmepp/package.nix
 new file mode 100644
-index 000000000000..eb3c0714e328
+index 000000000000..5993927a4801
 --- /dev/null
-+++ b/pkgs/by-name/gp/gpgme2/package.nix
-@@ -0,0 +1,116 @@
++++ b/pkgs/by-name/gp/gpgmepp/package.nix
+@@ -0,0 +1,44 @@
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchurl,
-+  autoreconfHook,
++  cmake,
++  gpgme2,
 +  libgpg-error,
-+  gnupg,
-+  pkg-config,
-+  glib,
-+  pth,
-+  libassuan,
-+  which,
-+  texinfo,
-+  buildPackages,
-+  qtbase ? null,
-+  # only for passthru.tests
-+  libsForQt5,
-+  qt6Packages,
-+  python3,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gpgme";
-+  version = "2.0.1";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "info"
-+  ];
-+
-+  outputBin = "dev"; # gpgme-config; not so sure about gpgme-tool
++  pname = "gpgmepp";
++  version = "2.0.0";
 +
 +  src = fetchurl {
-+    url = "mirror://gnupg/gpgme/gpgme-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-ghqwaVyELqtRdSqBmAySsEEMfq3QQQP3kdXSpSZ4SWY=";
++    url = "mirror://gnupg/gpgmepp/gpgmepp-${finalAttrs.version}.tar.xz";
++    hash = "sha256-1HlgScBnCKJvMJb3SO8JU0fho8HlcFYXAf6VLD9WU4I=";
 +  };
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    gnupg
-+    pkg-config
-+    texinfo
-+  ];
++  postPatch = ''
++    # For details see https://github.com/NixOS/nixpkgs/issues/144170
++    substituteInPlace src/gpgmepp.pc.in \
++      --replace-fail "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@" \
++      --replace-fail "\''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@"
++  '';
 +
-+  propagatedBuildInputs = [
-+    glib
-+    libassuan
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    gpgme2
 +    libgpg-error
-+    pth
-+  ]
-+  ++ lib.optionals (qtbase != null) [ qtbase ];
-+
-+  nativeCheckInputs = [ which ];
-+
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-+  dontWrapQtApps = true;
-+
-+  configureFlags = [
-+    "--enable-fixed-path=${gnupg}/bin"
-+    "--with-libgpg-error-prefix=${libgpg-error.dev}"
-+    "--with-libassuan-prefix=${libassuan.dev}"
-+  ]
-+  # Tests will try to communicate with gpg-agent instance via a UNIX socket
-+  # which has a path length limit. Nix on darwin is using a build directory
-+  # that already has quite a long path and the resulting socket path doesn't
-+  # fit in the limit. https://github.com/NixOS/nix/pull/1085
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-gpg-test" ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    # qgpgme uses Q_ASSERT which retains build inputs at runtime unless
-+    # debugging is disabled
-+    lib.optional (qtbase != null) "-DQT_NO_DEBUG"
-+    # https://www.gnupg.org/documentation/manuals/gpgme/Largefile-Support-_0028LFS_0029.html
-+    ++ lib.optional stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64"
-+  );
-+
-+  enableParallelBuilding = true;
-+
-+  # prevent tests from being run during the buildPhase
-+  makeFlags = [ "tests=" ];
-+
-+  doCheck = true;
-+
-+  checkFlags = [
-+    "-C"
-+    "tests"
 +  ];
-+
-+  passthru.tests = {
-+    python = python3.pkgs.gpgme;
-+    qt5 = libsForQt5.qgpgme;
-+    qt6 = qt6Packages.qgpgme;
-+  };
 +
 +  meta = {
-+    # fatal error: 'QtCore/qcompare.h' file not found
-+    broken = qtbase != null && stdenv.hostPlatform.isDarwin;
++    description = "C++ bindings for GPGME";
 +    homepage = "https://gnupg.org/software/gpgme/index.html";
-+    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgme.git;f=NEWS;hb=gpgme-${finalAttrs.version}";
-+    description = "Library for making GnuPG easier to use";
-+    longDescription = ''
-+      GnuPG Made Easy (GPGME) is a library designed to make access to GnuPG
-+      easier for applications. It provides a High-Level Crypto API for
-+      encryption, decryption, signing, signature verification and key
-+      management.
-+    '';
++    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gpgmepp.git;f=NEWS;hb=gpgmepp-${finalAttrs.version}";
 +    license = with lib.licenses; [
-+      lgpl21Plus
-+      gpl3Plus
++      lgpl21
++      gpl2
 +    ];
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ afh ];
