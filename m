@@ -1,15 +1,15 @@
-From: "wiwiwa" <wiwiwa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_kubelet:_data-dir_should_set_to_/var/lib/ku?= =?utf-8?q?belet,_so_that_plugins_can=E2=80=A6?=
-Date: Mon, 18 Aug 2025 05:10:58 +0000
-Message-ID: <434509.c3195118835@nixpkgs.nixlore.dev>
-In-Reply-To: <434509@nixpkgs.nixlore.dev>
-References: <434509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cpu/amd: allow overriding microcode pkg
+Date: Mon, 18 Aug 2025 05:58:07 +0000
+Message-ID: <434472.merged.1755496687@nixpkgs.nixlore.dev>
+In-Reply-To: <434472@nixpkgs.nixlore.dev>
+References: <434472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434509#issuecomment-3195118835
-X-GitHub-Login: wiwiwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434472
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created new pull request #434637
+Merged into master as 35ca84f92236563261ad4683cb78e1c9afb6c26e.
