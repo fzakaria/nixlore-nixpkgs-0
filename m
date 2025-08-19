@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 5.13.0 -> 5.14.1
-Date: Tue, 19 Aug 2025 16:37:58 +0000
-Message-ID: <435012.merged.1755621478@nixpkgs.nixlore.dev>
-In-Reply-To: <435012@nixpkgs.nixlore.dev>
-References: <435012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] rundeck: 5.13.0 -> 5.14.1
+Date: Tue, 19 Aug 2025 16:38:46 +0000
+Message-ID: <435038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435012
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feab9efa1b7edbbae02729acd4cd8398368052f3.
+Bot-based backport to `release-25.05`, triggered by a label in #435012.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435038
+base-commit: abd7f5c746073942959daf814d88c46cff6a0f3a
