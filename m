@@ -1,31 +1,70 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] peazip: replace substitute's deprecated --replace
-Date: Tue, 19 Aug 2025 23:51:06 +0000
-Message-ID: <435127.patch.78c93e503c93@nixpkgs.nixlore.dev>
-In-Reply-To: <435127@nixpkgs.nixlore.dev>
-References: <435127@nixpkgs.nixlore.dev>
+Subject: Package Request: recycle-bin.yazi
+Date: Tue, 19 Aug 2025 23:58:32 +0000
+Message-ID: <435128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435127/commits/78c93e503c9308acd94feb83176a70062545ff7b
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435128
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peazip/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
-index 5386e37d8ffb..6604103f89e9 100644
---- a/pkgs/by-name/pe/peazip/package.nix
-+++ b/pkgs/by-name/pe/peazip/package.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     # set it to use compression programs from $PATH
--    substituteInPlace dev/peach.pas --replace "  HSYSBIN       = 0;" "  HSYSBIN       = 2;"
-+    substituteInPlace dev/peach.pas --replace-fail "  HSYSBIN       = 0;" "  HSYSBIN       = 2;"
-   '';
- 
-   nativeBuildInputs = [
+- Stable (25.05)
+
+### Describe the bug
+
+Need  https://github.com/uhs-robert/recycle-bin.yazi added to yaziPlugins
+
+### Steps to reproduce
+
+Missing plugin.
+
+### Expected behaviour
+
+Should be available in: https://search.nixos.org/packages?channel=25.05&query=yazi+recycle
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+n/a
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435128
