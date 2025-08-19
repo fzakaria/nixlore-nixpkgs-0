@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtfis: 0.12.0 -> 0.13.0
-Date: Tue, 19 Aug 2025 17:15:26 +0000
-Message-ID: <430596.merged.1755623726@nixpkgs.nixlore.dev>
-In-Reply-To: <430596@nixpkgs.nixlore.dev>
-References: <430596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honeyfetch: init at 1.5.0
+Date: Tue, 19 Aug 2025 21:37:30 +0000
+Message-ID: <430924.c3202313754@nixpkgs.nixlore.dev>
+In-Reply-To: <430924@nixpkgs.nixlore.dev>
+References: <430924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430596
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430924#issuecomment-3202313754
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27ac0276121cb6338394db7d32ff0348555362e1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5779
