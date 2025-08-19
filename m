@@ -1,33 +1,27 @@
-From: "m3l6h" <8094643+M3L6H@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.blink-cmp-words: add m3l6h as maintainer
-Date: Tue, 19 Aug 2025 18:43:44 +0000
-Message-ID: <435065.patch.97c860635531@nixpkgs.nixlore.dev>
-In-Reply-To: <435065@nixpkgs.nixlore.dev>
-References: <435065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mprisence: 1.2.4 -> 1.2.5
+Date: Tue, 19 Aug 2025 18:47:33 +0000
+Message-ID: <435064.c3201843351@nixpkgs.nixlore.dev>
+In-Reply-To: <435064@nixpkgs.nixlore.dev>
+References: <435064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435065/commits/97c8606355313a4d6d1edc0cd3c57ce9ef48d332
-X-GitHub-Login: M3L6H
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435064#issuecomment-3201843351
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index fa0b11598cfd..001f8138a7ac 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -335,6 +335,10 @@ in
- 
-   blink-cmp-words = super.blink-cmp-words.overrideAttrs {
-     dependencies = [ self.blink-cmp ];
-+    meta = {
-+      description = "Offline word and synonym completion provider for Neovim";
-+      maintainers = with lib.maintainers; [ m3l6h ];
-+    };
-   };
- 
-   bluloco-nvim = super.bluloco-nvim.overrideAttrs {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435064`
+Commit: `b8b29e499c5b36b45635286e62070a90cdc904c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
