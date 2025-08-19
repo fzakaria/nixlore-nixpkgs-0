@@ -1,27 +1,27 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] automatic-ripping-machine: init at 2.17.4
-Date: Tue, 19 Aug 2025 11:58:14 +0000
-Message-ID: <427952.rc2285025144@nixpkgs.nixlore.dev>
-In-Reply-To: <427952.rc2284935442@nixpkgs.nixlore.dev>
-References: <427952@nixpkgs.nixlore.dev> <427952.rc2284935442@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 12:06:30 +0000
+Message-ID: <427952.rc2285043456@nixpkgs.nixlore.dev>
+In-Reply-To: <427952.patch.ae9e4919d3d4@nixpkgs.nixlore.dev>
+References: <427952@nixpkgs.nixlore.dev> <427952.patch.ae9e4919d3d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427952#discussion_r2285025144
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427952#discussion_r2285043456
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/automatic-ripping-machine.nix b/nixos/modules/services/misc/automatic-ripping-machine.nix
-> @@ -0,0 +1,139 @@
+> diff --git a/pkgs/by-name/au/automatic-ripping-machine/package.nix b/pkgs/by-name/au/automatic-ripping-machine/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    # Alternatively, you could set owner here if needed:
-> +    # environment.etc."arm/config/arm.yaml".owner = "arm"; etc.)
+> +    tag    = "${finalAttrs.version}";
+> +    sha256 = "sha256-1EoRiNQUvV/PdI77n+vkE0tSHUP6NtidpCcfdwI2tCc=";
+> +  };
 > +
-> +    # Include udev rules for optical drive auto-detection:contentReference[oaicite:12]{index=12}
-> +    services.udev.packages = [ cfg.package ];
+> +  # No compilation needed; just copy the source files
+> +  buildPhase = "true";
 > +
-> +    # Ensure required external programs are installed in PATH
-> +    environment.systemPackages =
+> +  installPhase = ''
 
-Good point, wrapping the scripts to have these in `PATH` would be even better.
+I imagine this would be part of a `postInstall` once switching over to the python builder.
