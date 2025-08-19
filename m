@@ -1,27 +1,17 @@
-From: "xavwe" <xavwe@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-nerdy: init at 0.0.8
-Date: Tue, 19 Aug 2025 15:43:35 +0000
-Message-ID: <434862.rc2285664477@nixpkgs.nixlore.dev>
-In-Reply-To: <434862.rc2285616559@nixpkgs.nixlore.dev>
-References: <434862@nixpkgs.nixlore.dev> <434862.rc2285616559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2025-05-23 -> 0-unstable-2025-08-16
+Date: Tue, 19 Aug 2025 15:44:40 +0000
+Message-ID: <434958.r3132904842@nixpkgs.nixlore.dev>
+In-Reply-To: <434958@nixpkgs.nixlore.dev>
+References: <434958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862#discussion_r2285664477
-X-GitHub-Login: xavwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434958#pullrequestreview-3132904842
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rofi-nerdy/package.nix b/pkgs/by-name/ro/rofi-nerdy/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    owner = "Rolv-Apneseth";
-> +    repo = "rofi-nerdy";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Sfo9p/4aqR6DRo7mXihQpn0MvVCFPh/izNQiVEzk/LM=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
+Approved.
 
-I have opened a pull request for that. https://github.com/Rolv-Apneseth/rofi-nerdy/pull/7
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
