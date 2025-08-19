@@ -1,31 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.triton: 3.3.1 -> 3.4.0
-Date: Tue, 19 Aug 2025 20:27:14 +0000
-Message-ID: <432046.c3202120973@nixpkgs.nixlore.dev>
-In-Reply-To: <432046@nixpkgs.nixlore.dev>
-References: <432046@nixpkgs.nixlore.dev>
+Subject: Re: Where should DLLs be installed?
+Date: Tue, 19 Aug 2025 20:45:42 +0000
+Message-ID: <431820.c3202170254@nixpkgs.nixlore.dev>
+In-Reply-To: <431820@nixpkgs.nixlore.dev>
+References: <431820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432046#issuecomment-3202120973
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-3202170254
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Presumably people who asked on StackOverflow how to do DLL → LIB conversion with C++ toolchains used the answers somewhere. This doesn't seem to require any exotic _tools_, just specific invocations, apparently.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think getting mass-dependency-replacement stable enough anywhere is long term enough that there will be time to switch things around. 
 
-Command: `nixpkgs-review pr 432046 --package python3Packages.torchWithCuda`
-Commit: `78a46c0051144802961ac5bbbb4804a19fa513ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python3Packages.torchWithCuda
-- python3Packages.torchWithCuda.cxxdev (python3Packages.torchWithCuda.cxxdev.cxxdev, python3Packages.torchWithCuda.cxxdev.dev, python3Packages.torchWithCuda.cxxdev.dist, python3Packages.torchWithCuda.cxxdev.lib)
-- python3Packages.torchWithCuda.dev (python3Packages.torchWithCuda.dev.cxxdev, python3Packages.torchWithCuda.dev.dev, python3Packages.torchWithCuda.dev.dist, python3Packages.torchWithCuda.dev.lib)
-- python3Packages.torchWithCuda.dist (python3Packages.torchWithCuda.dist.cxxdev, python3Packages.torchWithCuda.dist.dev, python3Packages.torchWithCuda.dist.dist, python3Packages.torchWithCuda.dist.lib)
-- python3Packages.torchWithCuda.lib (python3Packages.torchWithCuda.lib.cxxdev, python3Packages.torchWithCuda.lib.dev, python3Packages.torchWithCuda.lib.dist, python3Packages.torchWithCuda.lib.lib)
+Unless you need to go patch the DLL output path in every last package used on Windows. But in that latter case, maybe it is better to split Windows versions into separate expressions until you can convincingly argue that the chosen approach scales and there are resources for reasonable enough support to make single-platform fixes invasively.
