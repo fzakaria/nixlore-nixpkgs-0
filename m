@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] {gcc9,gcc10,gcc11,gcc12}: drop
-Date: Tue, 19 Aug 2025 15:14:24 +0000
-Message-ID: <435019.c3201171418@nixpkgs.nixlore.dev>
-In-Reply-To: <435019@nixpkgs.nixlore.dev>
-References: <435019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.5.9.* -> 6.5.10.*
+Date: Tue, 19 Aug 2025 15:14:46 +0000
+Message-ID: <435011.c3201172833@nixpkgs.nixlore.dev>
+In-Reply-To: <435011@nixpkgs.nixlore.dev>
+References: <435011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435019#issuecomment-3201171418
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435011#issuecomment-3201172833
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obliv-C had goals that are cool but somewhat cursed, so now that its falling behind the gcc updates causes an actual problem, it's good time to drop. Thanks!
+> I `git commit --amend`'ed the commit and force-pushed. Let's see...
+
+Yeah that's the usual way I think.
+
+Anyway looks like CI is working now: https://github.com/NixOS/nixpkgs/actions/runs/17073828916/job/48409779103?pr=435011.
