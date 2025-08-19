@@ -1,29 +1,27 @@
-From: "gale-explores" <gale-explores@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 0.16.0 -> 0.16.2
-Date: Tue, 19 Aug 2025 14:55:03 +0000
-Message-ID: <434907.rc2285537098@nixpkgs.nixlore.dev>
-In-Reply-To: <434907.patch.62c8276ad3d4@nixpkgs.nixlore.dev>
-References: <434907@nixpkgs.nixlore.dev> <434907.patch.62c8276ad3d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: 4.0.6.25-29387 -> 4.1.0.19-29668 for darwin
+Date: Tue, 19 Aug 2025 14:55:52 +0000
+Message-ID: <435017.c3201101583@nixpkgs.nixlore.dev>
+In-Reply-To: <435017@nixpkgs.nixlore.dev>
+References: <435017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434907#discussion_r2285537098
-X-GitHub-Login: gale-explores
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435017#issuecomment-3201101583
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
-> @@ -21,26 +20,26 @@
-> [...]
->    pname = "slimevr";
-> -  version = "0.16.0";
-> +  version = "0.16.2";
->  
->    src = fetchFromGitHub {
->      owner = "SlimeVR";
->      repo = "SlimeVR-Server";
->      rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435017`
+Commit: `2ea27d6d536f31551543dd3ebec27adc5ee2d9c5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wechat
