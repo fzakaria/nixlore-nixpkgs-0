@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tally: 1.0.67 -> 1.0.68
-Date: Tue, 19 Aug 2025 14:44:47 +0000
-Message-ID: <434965.c3201060978@nixpkgs.nixlore.dev>
-In-Reply-To: <434965@nixpkgs.nixlore.dev>
-References: <434965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] Revert serie: 0.4.6 -> 0.4.7
+Date: Tue, 19 Aug 2025 14:45:44 +0000
+Message-ID: <435013.r3132680921@nixpkgs.nixlore.dev>
+In-Reply-To: <435013@nixpkgs.nixlore.dev>
+References: <435013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434965#issuecomment-3201060978
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435013#pullrequestreview-3132680921
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
