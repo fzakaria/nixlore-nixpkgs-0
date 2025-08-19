@@ -1,26 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frigate: 0.15.2 -> 0.16.0
-Date: Tue, 19 Aug 2025 19:29:55 +0000
-Message-ID: <434881.rc2286148412@nixpkgs.nixlore.dev>
-In-Reply-To: <434881.rc2285984643@nixpkgs.nixlore.dev>
-References: <434881@nixpkgs.nixlore.dev> <434881.rc2285984643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimevr: 0.16.0 -> 0.16.2
+Date: Tue, 19 Aug 2025 19:31:36 +0000
+Message-ID: <434907.rc2286151365@nixpkgs.nixlore.dev>
+In-Reply-To: <434907.rc2285537098@nixpkgs.nixlore.dev>
+References: <434907@nixpkgs.nixlore.dev> <434907.rc2285537098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434881#discussion_r2286148412
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434907#discussion_r2286151365
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -195,9 +197,11 @@ in
+> diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
+> @@ -21,26 +20,26 @@
+> [...]
+>    pname = "slimevr";
+> -  version = "0.16.0";
+> +  version = "0.16.2";
 >  
->      checkConfig = mkOption {
->        type = bool;
-> -      default = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
-> -      defaultText = literalExpression ''
-> +      default =
->          pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform
-> +        && (!pkgs.stdenv.hostPlatform.isAarch64);
+>    src = fetchFromGitHub {
+>      owner = "SlimeVR";
+>      repo = "SlimeVR-Server";
+>      rev = "v${version}";
 
-The config check happen in the sandbox, so that's not a hardware issue.
+Oh, since when does this exist?
