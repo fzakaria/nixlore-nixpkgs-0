@@ -1,18 +1,15 @@
-From: "gerasiov" <gerasiov@users.noreply.github.com>
+From: "fndov" <fndov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nettools: rx/tx packets count is always zero
-Date: Tue, 19 Aug 2025 11:13:55 +0000
-Message-ID: <432750.c3200318106@nixpkgs.nixlore.dev>
-In-Reply-To: <432750@nixpkgs.nixlore.dev>
-References: <432750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulse-visualizer: init at 1.2.2
+Date: Tue, 19 Aug 2025 16:13:17 +0000
+Message-ID: <432723.c3201374865@nixpkgs.nixlore.dev>
+In-Reply-To: <432723@nixpkgs.nixlore.dev>
+References: <432723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432750#issuecomment-3200318106
-X-GitHub-Login: gerasiov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432723#issuecomment-3201374865
+X-GitHub-Login: fndov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ifconfig from net-tools-2.10 shows zero counters
-ifconfig from inetutils-2.6 shows correct values
-
-degradations from 24.11 to 25.05
+@NixOS Can we merge this please? It's been a week, let me know if there's anything I can do.
