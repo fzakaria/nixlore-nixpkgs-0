@@ -1,19 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Where should DLLs be installed?
-Date: Tue, 19 Aug 2025 20:45:42 +0000
-Message-ID: <431820.c3202170254@nixpkgs.nixlore.dev>
-In-Reply-To: <431820@nixpkgs.nixlore.dev>
-References: <431820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
+Date: Tue, 19 Aug 2025 20:59:49 +0000
+Message-ID: <432015.rc2286323382@nixpkgs.nixlore.dev>
+In-Reply-To: <432015.rc2265452981@nixpkgs.nixlore.dev>
+References: <432015@nixpkgs.nixlore.dev> <432015.rc2265452981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-3202170254
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#discussion_r2286323382
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presumably people who asked on StackOverflow how to do DLL → LIB conversion with C++ toolchains used the answers somewhere. This doesn't seem to require any exotic _tools_, just specific invocations, apparently.
+> diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+> @@ -60,9 +60,27 @@ let
+> [...]
+> +    else
+> +      fetchFromGitHub {
+> +        owner = "KhronosGroup";
+> +        repo = "SPIRV-Headers";
+> +        # Latest commit on main branch as of 2025-08-10
+> +        rev = "a7361efd139bf65de0e86d43b01b01e0b34d387f";
+> +        hash = "sha256-Z03gXioXxtUviAmOXmPLHB/QaW3DQUGyaSXiAQj5UE4=";
+> +      };
 
-I think getting mass-dependency-replacement stable enough anywhere is long term enough that there will be time to switch things around. 
-
-Unless you need to go patch the DLL output path in every last package used on Windows. But in that latter case, maybe it is better to split Windows versions into separate expressions until you can convincingly argue that the chosen approach scales and there are resources for reasonable enough support to make single-platform fixes invasively.
+I just did a quick rebase to remove the intermediate changes.
