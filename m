@@ -1,28 +1,32 @@
-From: "John Rinehart" <johnrichardrinehart@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fio-plot: init at 1.1.16
-Date: Tue, 19 Aug 2025 13:59:26 +0000
-Message-ID: <435004.patch.a477a2ce9730@nixpkgs.nixlore.dev>
-In-Reply-To: <435004@nixpkgs.nixlore.dev>
-References: <435004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1444 -> 3.0.1445
+Date: Tue, 19 Aug 2025 14:01:33 +0000
+Message-ID: <434709.c3200897044@nixpkgs.nixlore.dev>
+In-Reply-To: <434709@nixpkgs.nixlore.dev>
+References: <434709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004/commits/a477a2ce973030f9b52591ed41b4e93caa0a2702
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434709#issuecomment-3200897044
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fio-plot/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/fio-plot/package.nix b/pkgs/by-name/fi/fio-plot/package.nix
-index 51550277c5dd..ef558e4879ec 100644
---- a/pkgs/by-name/fi/fio-plot/package.nix
-+++ b/pkgs/by-name/fi/fio-plot/package.nix
-@@ -1,5 +1,4 @@
- {
--  fio,
-   python3Packages,
- }:
- (python3Packages.toPythonApplication python3Packages.fio_plot).overrideAttrs (old: {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434709`
+Commit: `bc533351ee2ded39c74cfcfb1185769593bf147b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
