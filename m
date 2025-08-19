@@ -1,17 +1,21 @@
-From: "kilisei" <kilisei@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotdl: 4.2.11 -> 4.4.1
-Date: Tue, 19 Aug 2025 17:55:02 +0000
-Message-ID: <431653.c3201667606@nixpkgs.nixlore.dev>
-In-Reply-To: <431653@nixpkgs.nixlore.dev>
-References: <431653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.5 -> 1.24.6
+Date: Tue, 19 Aug 2025 20:03:55 +0000
+Message-ID: <431615.c3202055727@nixpkgs.nixlore.dev>
+In-Reply-To: <431615@nixpkgs.nixlore.dev>
+References: <431615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431653#issuecomment-3201667606
-X-GitHub-Login: kilisei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431615#issuecomment-3202055727
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please update this to spotdl 4.4.1
+@jraygauthier https://nixpk.gs/pr-tracker.html?pr=431669
 
-Did `4.4.1` works now `4.3.*` was broken
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+
+it will get merged during next staging-next-25.05 cycle
+
+last one was https://github.com/NixOS/nixpkgs/pull/429274
