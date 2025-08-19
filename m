@@ -1,15 +1,27 @@
-From: "therishidesai" <therishidesai@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
-Date: Tue, 19 Aug 2025 18:07:10 +0000
-Message-ID: <434890.c3201703052@nixpkgs.nixlore.dev>
-In-Reply-To: <434890@nixpkgs.nixlore.dev>
-References: <434890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyplot: 1.7.3 -> 1.7.4
+Date: Tue, 19 Aug 2025 18:12:50 +0000
+Message-ID: <434992.c3201720918@nixpkgs.nixlore.dev>
+In-Reply-To: <434992@nixpkgs.nixlore.dev>
+References: <434992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#issuecomment-3201703052
-X-GitHub-Login: therishidesai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434992#issuecomment-3201720918
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge @GaetanLepage So I dug into this a little more and it seems like the main issue is that the nix-wrapped cc in the stdenv doesn't support multiple build targets (e.g wasm32-unknown-unknown). My initial experiment was to override the stdenv to `clangStdenv` in the `buildRustPackage` but that ran into a similar issue. So instead I force the `preBuild` to use the unwrapped `clang` by setting the `CC_wasm32_unknown_unknown` env var and `CFLAGS_wasm32_unknown_unknown`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434992`
+Commit: `004dc93f4ef031e676797457e2e0e67140c763db`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ttyplot
