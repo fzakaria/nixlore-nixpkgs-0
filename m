@@ -1,29 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
-Date: Tue, 19 Aug 2025 18:52:43 +0000
-Message-ID: <435004.rc2286074180@nixpkgs.nixlore.dev>
-In-Reply-To: <435004.patch.3c20fe3b7352@nixpkgs.nixlore.dev>
-References: <435004@nixpkgs.nixlore.dev> <435004.patch.3c20fe3b7352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
+Date: Tue, 19 Aug 2025 18:52:46 +0000
+Message-ID: <434890.rc2286074284@nixpkgs.nixlore.dev>
+In-Reply-To: <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
+References: <434890@nixpkgs.nixlore.dev> <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#discussion_r2286074180
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#discussion_r2286074284
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyan3/default.nix b/pkgs/development/python-modules/pyan3/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+> @@ -31,7 +32,17 @@
 > [...]
-> +    tag = version;
-> +    hash = "sha256-v+wszUOCib/8962dnNWwtD0saF9NsNSBQ154lovox4w=";
-> +  };
+> +  libclang = llvmPackages.libclang.lib;
+> +  bintools-unwrapped = llvmPackages.bintools-unwrapped;
+>  
+> +  major-version = builtins.head (builtins.splitVersion clang-unwrapped.version);
 > +
-> +  build-system = [ setuptools ];
-> +
-> +  nativeBuildInputs = [ jinja2 ];
-> +
+> +  # resource dir + builtins from the unwrapped clang
+> +  resourceDir = "${clang-unwrapped.lib}/lib/clang/${major-version}";
+> +  includeDir = "${libclang}/lib/clang/${major-version}/include";
 
-```suggestion
-pythonImportsCheck = [ "pyan3" ];
-```
+This could go in a `let ... in` statement in the `env` below, making it more local.
