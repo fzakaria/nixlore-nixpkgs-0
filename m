@@ -1,17 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Fix `finalAttrs.doCheck` by explicitly setting doCheck to the conditional in mkDerivation
-Date: Tue, 19 Aug 2025 14:40:46 +0000
-Message-ID: <434550.r3132661266@nixpkgs.nixlore.dev>
-In-Reply-To: <434550@nixpkgs.nixlore.dev>
-References: <434550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.189.0 -> 2.191.1
+Date: Tue, 19 Aug 2025 14:44:58 +0000
+Message-ID: <434247.c3201061579@nixpkgs.nixlore.dev>
+In-Reply-To: <434247@nixpkgs.nixlore.dev>
+References: <434247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434550#pullrequestreview-3132661266
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434247#issuecomment-3201061579
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
