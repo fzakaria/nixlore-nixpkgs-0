@@ -1,17 +1,26 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
-Date: Tue, 19 Aug 2025 19:17:08 +0000
-Message-ID: <435004.rc2286124200@nixpkgs.nixlore.dev>
-In-Reply-To: <435004.rc2286082285@nixpkgs.nixlore.dev>
-References: <435004@nixpkgs.nixlore.dev> <435004.rc2286082285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frigate: 0.15.2 -> 0.16.0
+Date: Tue, 19 Aug 2025 19:17:11 +0000
+Message-ID: <434881.rc2286124357@nixpkgs.nixlore.dev>
+In-Reply-To: <434881.rc2285984643@nixpkgs.nixlore.dev>
+References: <434881@nixpkgs.nixlore.dev> <434881.rc2285984643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#discussion_r2286124200
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434881#discussion_r2286124357
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fio-plot/0001-wip.patch b/pkgs/by-name/fi/fio-plot/0001-wip.patch
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -195,9 +197,11 @@ in
+>  
+>      checkConfig = mkOption {
+>        type = bool;
+> -      default = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
+> -      defaultText = literalExpression ''
+> +      default =
+>          pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform
+> +        && (!pkgs.stdenv.hostPlatform.isAarch64);
 
-Oh, man, haha. That shouldn't be in the history. It's the exact same patch as in the library package  (`python-modules/fio_plot/*.patch`). I renamed it and pointed the application to the library's patch. Sorry about that.
+See the commit message.
