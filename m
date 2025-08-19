@@ -1,52 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.triton: 3.3.1 -> 3.4.0
-Date: Tue, 19 Aug 2025 21:14:42 +0000
-Message-ID: <432046.c3202246823@nixpkgs.nixlore.dev>
-In-Reply-To: <432046@nixpkgs.nixlore.dev>
-References: <432046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] spirv-llvm-translator: update all versions, support LLVM 20 and 21
+Date: Tue, 19 Aug 2025 21:55:02 +0000
+Message-ID: <432015.r3133957647@nixpkgs.nixlore.dev>
+In-Reply-To: <432015@nixpkgs.nixlore.dev>
+References: <432015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432046#issuecomment-3202246823
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432015#pullrequestreview-3133957647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 432046 --package python3Packages.triton`
-Commit: `78a46c0051144802961ac5bbbb4804a19fa513ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.triton
-- python3Packages.triton.dist (python3Packages.triton.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.triton
-- python3Packages.triton.dist (python3Packages.triton.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python3Packages.triton
-- python3Packages.triton.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python3Packages.triton
-- python3Packages.triton.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
