@@ -1,15 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tmuxPlugins.extrakto: 0-unstable-2024-08-25 -> 0-unstable-2025-07-27
-Date: Tue, 19 Aug 2025 18:41:34 +0000
-Message-ID: <435042.closed.1755628894@nixpkgs.nixlore.dev>
-In-Reply-To: <435042@nixpkgs.nixlore.dev>
-References: <435042@nixpkgs.nixlore.dev>
+Subject: Re: nixos/config/zram: `zramSwap.memoryMax` accepts value max at 50% of memory
+Date: Tue, 19 Aug 2025 18:42:13 +0000
+Message-ID: <435031.c3201813946@nixpkgs.nixlore.dev>
+In-Reply-To: <435031@nixpkgs.nixlore.dev>
+References: <435031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435042
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435031#issuecomment-3201813946
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We should probably just deprecate this module in favour of the RFC 42‐compliant `services.zram-generator` that it is now a shim for.
