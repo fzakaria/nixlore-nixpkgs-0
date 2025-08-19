@@ -1,22 +1,21 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Tue, 19 Aug 2025 17:29:20 +0000
-Message-ID: <427944.rc2285894660@nixpkgs.nixlore.dev>
-In-Reply-To: <427944.patch.83d1827399cb@nixpkgs.nixlore.dev>
-References: <427944@nixpkgs.nixlore.dev> <427944.patch.83d1827399cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] automatic-ripping-machine: init at 2.17.4
+Date: Tue, 19 Aug 2025 21:17:56 +0000
+Message-ID: <427952.c3202264060@nixpkgs.nixlore.dev>
+In-Reply-To: <427952@nixpkgs.nixlore.dev>
+References: <427952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2285894660
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427952#issuecomment-3202264060
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magma/package.nix b/pkgs/by-name/ma/magma/package.nix
-> @@ -176,6 +176,10 @@ stdenv.mkDerivation (finalAttrs: {
->      ]
->    );
->  
-> +  env.CFLAGS = "-DADD_" + lib.optionalString rocmSupport " -fopenmp";
+> I just have a general question, not specific to the code in this PR.
+> 
+> We are packaging new software and adding a module for something the author doesn't have a practical need, given the fact that this hasn't been tested because of a lack of a physical drive.
+> 
+> Shouldn't we be more careful about curating what we add to nixpkgs? I personally think it's a good idea to reconsider if it's a good idea to package something just for packaging's sake, and to consider the long term maintainability.
 
-Moved these from cmake flags to env vars because the current implementation of cmakeFlags doesn't support spaces in the flag value.
+Same here, this would be super nice, I'm using MakeMKV to rip manually which is time consuming to say the least.
