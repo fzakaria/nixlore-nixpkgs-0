@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprisence: 1.2.4 -> 1.2.5
-Date: Tue, 19 Aug 2025 18:39:04 +0000
-Message-ID: <434951.c3201797330@nixpkgs.nixlore.dev>
-In-Reply-To: <434951@nixpkgs.nixlore.dev>
-References: <434951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tmuxPlugins.extrakto: 0-unstable-2024-08-25 -> 0-unstable-2025-07-27
+Date: Tue, 19 Aug 2025 18:41:34 +0000
+Message-ID: <435042.closed.1755628894@nixpkgs.nixlore.dev>
+In-Reply-To: <435042@nixpkgs.nixlore.dev>
+References: <435042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434951#issuecomment-3201797330
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435042
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #435064
+Closed without merging.
