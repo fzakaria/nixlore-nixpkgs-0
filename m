@@ -1,19 +1,24 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 11.8.0 -> 11.9.0
-Date: Tue, 19 Aug 2025 18:45:51 +0000
-Message-ID: <434975.r3133449376@nixpkgs.nixlore.dev>
-In-Reply-To: <434975@nixpkgs.nixlore.dev>
-References: <434975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
+Date: Tue, 19 Aug 2025 18:49:51 +0000
+Message-ID: <435004.rc2286068438@nixpkgs.nixlore.dev>
+In-Reply-To: <435004.patch.3c20fe3b7352@nixpkgs.nixlore.dev>
+References: <435004@nixpkgs.nixlore.dev> <435004.patch.3c20fe3b7352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434975#pullrequestreview-3133449376
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#discussion_r2286068438
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fio_plot/default.nix b/pkgs/development/python-modules/fio_plot/default.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  pypaBuildHook,
+> +  python,
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
+```suggestion
+```
