@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lifelines: modernize build, disable broken test
-Date: Tue, 19 Aug 2025 16:12:07 +0000
-Message-ID: <434353.merged.1755619927@nixpkgs.nixlore.dev>
-In-Reply-To: <434353@nixpkgs.nixlore.dev>
-References: <434353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: fix builds with vulkanSupport
+Date: Tue, 19 Aug 2025 16:12:51 +0000
+Message-ID: <434368.c3201373664@nixpkgs.nixlore.dev>
+In-Reply-To: <434368@nixpkgs.nixlore.dev>
+References: <434368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434353
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434368#issuecomment-3201373664
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 145aee853b515c097a49afea2eec026db6aefc83.
+Okay, sounds like this is probably obsoleted by #435018. I'll close this for now.
