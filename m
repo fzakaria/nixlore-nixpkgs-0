@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] literata: Init at 3.103
-Date: Tue, 19 Aug 2025 05:19:55 +0000
-Message-ID: <434831.rc2284086454@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 05:20:37 +0000
+Message-ID: <434831.rc2284087349@nixpkgs.nixlore.dev>
 In-Reply-To: <434831.r3130686576@nixpkgs.nixlore.dev>
 References: <434831@nixpkgs.nixlore.dev> <434831.r3130686576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434831#discussion_r2284086454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434831#discussion_r2284087349
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,34 @@
 > [...]
 > +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
 > +    mkdir -p $out/share/fonts/truetype
 > +    find . -name "*.ttf" -exec cp {} $out/share/fonts/truetype/ \;
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with final.lib; {
 
 ```suggestion
-  meta = {
+    find . -name "*.ttf" -exec cp {} $out/share/fonts/truetype/
 ```
