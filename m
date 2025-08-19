@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x: 0-unstable-2025-08-10 -> 0-unstable-2025-08-11
-Date: Tue, 19 Aug 2025 03:31:06 +0000
-Message-ID: <434896.patch.e8b701035a51@nixpkgs.nixlore.dev>
-In-Reply-To: <434896@nixpkgs.nixlore.dev>
-References: <434896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.92.2 -> 0.98.0
+Date: Tue, 19 Aug 2025 03:33:01 +0000
+Message-ID: <434824.r3130554498@nixpkgs.nixlore.dev>
+In-Reply-To: <434824@nixpkgs.nixlore.dev>
+References: <434824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434896/commits/e8b701035a51a63d909aaf0efc9bc0e5ae24474e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824#pullrequestreview-3130554498
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x.nix b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-index 7e0bc8f367bb..5eca08b9f684 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "snes9x";
--  version = "0-unstable-2025-08-10";
-+  version = "0-unstable-2025-08-11";
- 
-   src = fetchFromGitHub {
-     owner = "snes9xgit";
-     repo = "snes9x";
--    rev = "f6c78e954d7f38498f82145d20a916acea6cbc57";
--    hash = "sha256-oFKO9y6t0BXeykuqZYfe2KKJpkm7Y2b7JuMJYspkL3g=";
-+    rev = "b33f2afb33c61d675aaf0319bd3b8cc8d6924d49";
-+    hash = "sha256-hhe52Ob+WC+wktXIYUoEfOq/FKyKGfeeX+BYyQ3xgXE=";
-   };
- 
-   makefile = "Makefile";
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
