@@ -1,17 +1,56 @@
-From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-cpp: fix builds with vulkanSupport
-Date: Tue, 19 Aug 2025 13:47:59 +0000
-Message-ID: <434368.c3200846055@nixpkgs.nixlore.dev>
-In-Reply-To: <434368@nixpkgs.nixlore.dev>
-References: <434368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moltenvk: 1.2.11 -> 1.3.0
+Date: Tue, 19 Aug 2025 14:01:10 +0000
+Message-ID: <434130.c3200895355@nixpkgs.nixlore.dev>
+In-Reply-To: <434130@nixpkgs.nixlore.dev>
+References: <434130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434368#issuecomment-3200846055
-X-GitHub-Login: AsbjornOlling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434130#issuecomment-3200895355
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This *might* actually be an issue with incorrect dependencies of nixpkgs' shaderc. I'm currently investigating...
+## `nixpkgs-review` result
 
-Also, I just opened a PR that removes the bfloat16 patch from llama-cpp package, so you (hopefully?) won't be able to rely on that patch file in the near future.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434130 --package moltenvk`
+Commit: `612e1e9be4b1f391b4f9d3ee8ef681b1d56a1b90`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- moltenvk
+- moltenvk.bin
+- moltenvk.dev
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- moltenvk
+- moltenvk.bin
+- moltenvk.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- moltenvk
+- moltenvk.bin (moltenvk.bin.bin, moltenvk.bin.dev)
+- moltenvk.dev (moltenvk.dev.bin, moltenvk.dev.dev)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- moltenvk
+- moltenvk.bin (moltenvk.bin.bin, moltenvk.bin.dev)
+- moltenvk.dev (moltenvk.dev.bin, moltenvk.dev.dev)
