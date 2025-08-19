@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gst_all_1.gst-editing-services can't be cross built
-Date: Tue, 19 Aug 2025 01:01:54 +0000
-Message-ID: <431154.closed.1755565314@nixpkgs.nixlore.dev>
-In-Reply-To: <431154@nixpkgs.nixlore.dev>
-References: <431154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.730 -> 0.0.739
+Date: Tue, 19 Aug 2025 08:19:14 +0000
+Message-ID: <431517.closed.1755591554@nixpkgs.nixlore.dev>
+In-Reply-To: <431517@nixpkgs.nixlore.dev>
+References: <431517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431154
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431517
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
