@@ -1,22 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] decent-sampler: 1.12.14 -> 1.13.5, add kaptcha0 as maintainer
-Date: Tue, 19 Aug 2025 07:18:22 +0000
-Message-ID: <434901.r3131036504@nixpkgs.nixlore.dev>
-In-Reply-To: <434901@nixpkgs.nixlore.dev>
-References: <434901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.calfw: init at 0-unstable-2025-05-02
+Date: Tue, 19 Aug 2025 07:24:40 +0000
+Message-ID: <434850.rc2284368767@nixpkgs.nixlore.dev>
+In-Reply-To: <434850.rc2283824946@nixpkgs.nixlore.dev>
+References: <434850@nixpkgs.nixlore.dev> <434850.rc2283824946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434901#pullrequestreview-3131036504
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434850#discussion_r2284368767
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/calfw/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/calfw/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +}:
+> +
+> +trivialBuild {
+> +  pname = "calfw";
+> +  version = "0-unstable-2025-05-02";
+> +  src = fetchFromGitHub {
+> +    owner = "haji-ali";
+> +    repo = "emacs-calfw";
 
-Builds, but it doesn't seem to run anymore:
-```console
-$ ./results/decent-sampler-x86_64-linux/bin/decent-sampler 
-decent-sampler: error while loading shared libraries: libexpat.so.1: cannot open shared object file: No such file or directory
+I think the fork might just lack discoverability since the maintainer (to my knowledge) never officially announced to take up maintainance of the package. However, I have been following the fork for some years and they are still regularly pushing patches, so it seems they are doing just that.
 
-```
+I will message the author of the fork whether they would want it added to MELPA; if yes, I will then continue to ping the original author and MELPA.
