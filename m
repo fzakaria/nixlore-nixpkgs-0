@@ -1,21 +1,24 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-init: init at 0.1.0
-Date: Tue, 19 Aug 2025 21:08:15 +0000
-Message-ID: <433154.c3202228740@nixpkgs.nixlore.dev>
-In-Reply-To: <433154@nixpkgs.nixlore.dev>
-References: <433154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
+Date: Tue, 19 Aug 2025 21:14:59 +0000
+Message-ID: <433252.c3202248400@nixpkgs.nixlore.dev>
+In-Reply-To: <433252@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433154#issuecomment-3202228740
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#issuecomment-3202248400
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So when building my system, I saw nixos-init being compiled and included, and I assumed that it was also used for the rest of the initrd stuff, but that wasn't the case.
+> > Oops, I mean `cmakeBool`:
+> > https://github.com/NixOS/nixpkgs/blob/ec3732e08ff4566510433122738856223b20fd35/pkgs/by-name/op/opencascade-occt/package.nix#L65
+> 
+> we can provide GLX header on darwin platform by adding buildInputs `GLX`, however another compilation error will happen complain missing some vtk/glx related header, cause we set VTK_USE_X=OFF on darwin platform, so its impossible to compile toolkit TKIVtkDraw.
+> 
+> We should disable this toolkit on darwin platform. Maybe we can patch occt's CmakeList.txt to remove TKIVtkDraw from BUILD_TOOLKITS when VTK_USE_X is OFF
 
-That's still an important test case. You tested that everything works fine even when not enabling nixos-init.
+I would prefer not to do any further patching unless we have know that the Draw framework will be used on Darwin with a VTK-enabled OCCT build. I have prior art of CadQuery unconditionally disabling the Draw module on macOS/Linux: https://github.com/CadQuery/ocp-build-system/blob/5ab1918e870820915c2a253025712905c12f22f1/.github/workflows/build-ocp.yml#L322
 
-> This patch fixes it, by also bind mounting the store if it wasn't a mount point: https://github.com/r-vdp/nixpkgs/commit/846344515358df4afc61106b8feb5d59a959b090 https://github.com/r-vdp/nixpkgs/commit/55ffd4c589ae2e28597b0c6fec74347f50dbba60
-
-Thank you! Implemented the fix now.
+Of course, I'm happy to defer if you'd prefer to have Draw built :)
