@@ -1,26 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS test framework: Add macOS VMs
-Date: Tue, 19 Aug 2025 18:52:18 +0000
-Message-ID: <429189.c3201863452@nixpkgs.nixlore.dev>
-In-Reply-To: <429189@nixpkgs.nixlore.dev>
-References: <429189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2025-02-10 -> 2025-08-02
+Date: Tue, 19 Aug 2025 19:49:48 +0000
+Message-ID: <429429.r3133625021@nixpkgs.nixlore.dev>
+In-Reply-To: <429429@nixpkgs.nixlore.dev>
+References: <429429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429189#issuecomment-3201863452
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429429#pullrequestreview-3133625021
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> properly mimic the open submodules type.
+Approved.
 
-Needing this feels like bad design, but you're right, and it is entirely possible to, for example, implement type checked "Hungarian notation" with this.
+## `nixpkgs-review` result
 
-> freeformType is nice, but has its problems, with infinite recursion when refering to config.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I guess that's inherently like `attrsOf` instead of `lazyAttrsOf`. Here it is configurable.
-[types.record](https://github.com/NixOS/nixpkgs/pull/334680) may be an alternate solution to that problem.
+Command: `nixpkgs-review pr 429429`
+Commit: `2bcaa2eb4725f16b064f289edbdfae22b7ec0a5b`
 
-> The same change could also be applied to listOf
+---
+### `x86_64-linux`
 
-Probably best solved by avoiding lists (which are also not overridable, and whose ordering is susceptible to changes in `imports` structure), but it could be done if someone wants to bother with that.
+  :white_check_mark: 1 package built:
+
+- whitesur-icon-theme
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
