@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "miampf" <miampf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: 0.7.0 -> 0.8.0
-Date: Tue, 19 Aug 2025 07:58:59 +0000
-Message-ID: <427178.c3199670622@nixpkgs.nixlore.dev>
-In-Reply-To: <427178@nixpkgs.nixlore.dev>
-References: <427178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun-krun: init at 1.22
+Date: Tue, 19 Aug 2025 10:01:29 +0000
+Message-ID: <427259.c3200079330@nixpkgs.nixlore.dev>
+In-Reply-To: <427259@nixpkgs.nixlore.dev>
+References: <427259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427178#issuecomment-3199670622
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427259#issuecomment-3200079330
+X-GitHub-Login: miampf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I open manually a backport :)
+Gonna close this due to the uncertainties on where this should be packaged, which I don't think I am qualified to resolve. It would probably be best for a crun maintainer to take this over if this should land in nixpkgs.
