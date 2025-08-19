@@ -1,51 +1,50 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libxcb-util: refactor, move to pkgs/by-name and rename from xorg.xcbutil
-Date: Tue, 19 Aug 2025 00:40:51 +0000
-Message-ID: <434876.patch.d41e8bba2271@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] libxcb-errors: refactor, move to pkgs/by-name and rename from xorg.xcbutilerrors
+Date: Tue, 19 Aug 2025 00:40:52 +0000
+Message-ID: <434876.patch.d051ea0c859f@nixpkgs.nixlore.dev>
 In-Reply-To: <434876@nixpkgs.nixlore.dev>
 References: <434876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434876/commits/d41e8bba2271fc6be2fd6814e38530d79a5f5c3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434876/commits/d051ea0c859fa14e7f63a16b26183ed886709f00
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 relevant changes:
-- removes m4 from nativeBuildInputs and gperf from buildInputs as both
-  haven't been required since release 0.3.9 in 2012, see:
-  https://gitlab.freedesktop.org/xorg/lib/libxcb-util/-/blob/master/NEWS
-- removes xorgproto from buildInputs (not needed according to
-  nix-check-deps), if it is needed, it wouldn't matter since it is
-  propagated by libxcb anyway.
+- remove gperf and xorgproto from buildInputs at they don't seem to be
+  required (no relevant changes with diff --recursive)
 ---
- pkgs/by-name/li/libxcb-util/package.nix       | 62 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 49 +--------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  6 ++
+ pkgs/by-name/li/libxcb-errors/package.nix     | 62 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 48 +-------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
  pkgs/servers/x11/xorg/overrides.nix           |  7 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 70 insertions(+), 55 deletions(-)
- create mode 100644 pkgs/by-name/li/libxcb-util/package.nix
+ 5 files changed, 67 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxcb-errors/package.nix
 
-diff --git a/pkgs/by-name/li/libxcb-util/package.nix b/pkgs/by-name/li/libxcb-util/package.nix
+diff --git a/pkgs/by-name/li/libxcb-errors/package.nix b/pkgs/by-name/li/libxcb-errors/package.nix
 new file mode 100644
-index 000000000000..b1239bdb4bfd
+index 000000000000..3d99837da508
 --- /dev/null
-+++ b/pkgs/by-name/li/libxcb-util/package.nix
++++ b/pkgs/by-name/li/libxcb-errors/package.nix
 @@ -0,0 +1,62 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
++  m4,
++  python3,
++  xcbproto,
 +  libxcb,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxcb-util";
-+  version = "0.4.1";
++  pname = "libxcb-errors";
++  version = "1.0.1";
 +
 +  outputs = [
 +    "out"
@@ -53,21 +52,30 @@ index 000000000000..b1239bdb4bfd
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/xcb/xcb-util-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Wr47u9jlTw+j7JRSkbfo+oz9PMzENxj4dYQw+UEm5RI=";
++    url = "mirror://xorg/individual/xcb/xcb-util-errors-${finalAttrs.version}.tar.xz";
++    hash = "sha256-VijIe5hCWa2Se6zYpClYMZw2vfSwZYh4A8nYIPuA81c=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libxcb ];
++  nativeBuildInputs = [
++    pkg-config
++    m4
++    python3
++  ];
++
++  buildInputs = [
++    xcbproto
++    libxcb
++  ];
++
 +  propagatedBuildInputs = [ libxcb ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname xcb-util \
++      version="$(list-directory-versions --pname xcb-util-errors \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -76,69 +84,59 @@ index 000000000000..b1239bdb4bfd
 +  };
 +
 +  meta = {
-+    description = "XCB utility libraries";
-+    longDescription = ''
-+      The XCB util modules provides a number of libraries which sit on top of libxcb, the core
-+      X protocol library, and some of the extension libraries. These experimental libraries provid
-+      convenience functions and interfaces which make the raw X protocol more usable. Some of the
-+      libraries also provide client-side code which is not strictly part of the X protocol but which
-+      have traditionally been provided by Xlib.
-+    '';
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcb-util";
++    description = "XCB utility library that gives human readable names to error, event & request codes";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcb-errors";
 +    license = lib.licenses.x11;
 +    maintainers = [ ];
-+    pkgConfigModules = [
-+      "xcb-atom"
-+      "xcb-aux"
-+      "xcb-event"
-+      "xcb-util"
-+    ];
++    pkgConfigModules = [ "xcb-errors" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ab48f6f94e2c..15153795050e 100644
+index 15153795050e..bf2460e04583 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
 @@ -16,6 +16,7 @@
    libx11,
    libxau,
    libxcb,
-+  libxcb-util,
++  libxcb-errors,
+   libxcb-util,
    libxcvt,
    libxcursor,
-   libxdmcp,
-@@ -101,6 +102,7 @@ self: with self; {
+@@ -102,6 +103,7 @@ self: with self; {
    libXv = libxv;
    utilmacros = util-macros;
    xcbproto = xcb-proto;
-+  xcbutil = libxcb-util;
++  xcbutilerrors = libxcb-errors;
+   xcbutil = libxcb-util;
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
-   xorgdocs = xorg-docs;
-@@ -3192,53 +3194,6 @@ self: with self; {
+@@ -3240,52 +3242,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xcbutil = callPackage (
+-  xcbutilerrors = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      gperf,
 -      libxcb,
+-      xcbproto,
 -      xorgproto,
 -      m4,
+-      python3,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xcb-util";
--      version = "0.4.1";
+-      pname = "xcb-util-errors";
+-      version = "1.0.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/xcb/xcb-util-0.4.1.tar.xz";
--        sha256 = "04p54r0zjc44fpw1hdy4rhygv37sx2vr2lllxjihykz5v2xkpgjs";
+-        url = "mirror://xorg/individual/xcb/xcb-util-errors-1.0.1.tar.xz";
+-        sha256 = "0mzkh3xj1n690dw8hrdhyjykd71ib0ls9n5cgf9asna2k1xwha2n";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -148,84 +146,77 @@ index ab48f6f94e2c..15153795050e 100644
 -      nativeBuildInputs = [
 -        pkg-config
 -        m4
+-        python3
 -      ];
 -      buildInputs = [
 -        gperf
 -        libxcb
+-        xcbproto
 -        xorgproto
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [
--          "xcb-atom"
--          "xcb-aux"
--          "xcb-event"
--          "xcb-util"
--        ];
+-        pkgConfigModules = [ "xcb-errors" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xcbutilcursor = callPackage (
+   xcbutilimage = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9ea02810f2e6..ca4f323a4352 100755
+index ca4f323a4352..b9b3de4f9c5c 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -46,7 +46,11 @@ $pcMap{"x11"} = "libX11";
- $pcMap{"x11-xcb"} = "libX11";
- $pcMap{"xau"} = "libXau";
+@@ -48,6 +48,7 @@ $pcMap{"xau"} = "libXau";
  $pcMap{"xbitmaps"} = "xbitmaps";
-+$pcMap{"xcb-atom"} = "xcbutil";
-+$pcMap{"xcb-aux"} = "xcbutil";
-+$pcMap{"xcb-event"} = "xcbutil";
+ $pcMap{"xcb-atom"} = "xcbutil";
+ $pcMap{"xcb-aux"} = "xcbutil";
++$pcMap{"xcb-errors"} = "xcbutilerrors";
+ $pcMap{"xcb-event"} = "xcbutil";
  $pcMap{"xcb-proto"} = "xcbproto";
-+$pcMap{"xcb-util"} = "xcbutil";
- $pcMap{"xcursor"} = "libXcursor";
- $pcMap{"xdmcp"} = "libXdmcp";
- $pcMap{"xext"} = "libXext";
-@@ -309,6 +313,7 @@ print OUT <<EOF;
+ $pcMap{"xcb-util"} = "xcbutil";
+@@ -313,6 +314,7 @@ print OUT <<EOF;
    libx11,
    libxau,
    libxcb,
-+  libxcb-util,
++  libxcb-errors,
+   libxcb-util,
    libxcvt,
    libxcursor,
-   libxdmcp,
-@@ -394,6 +399,7 @@ self: with self; {
+@@ -399,6 +401,7 @@ self: with self; {
    libXv = libxv;
    utilmacros = util-macros;
    xcbproto = xcb-proto;
-+  xcbutil = libxcb-util;
++  xcbutilerrors = libxcb-errors;
+   xcbutil = libxcb-util;
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
-   xorgdocs = xorg-docs;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index b47078df2711..dd48bf417003 100644
+index dd48bf417003..9a9ef9c61864 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
 @@ -437,13 +437,6 @@ self: super:
  
    xcalc = addMainProgram super.xcalc { };
  
--  xcbutil = super.xcbutil.overrideAttrs (attrs: {
+-  xcbutilerrors = super.xcbutilerrors.overrideAttrs (attrs: {
 -    outputs = [
 -      "out"
 -      "dev"
--    ];
+-    ]; # mainly to get rid of propagating others
 -  });
 -
-   xcbutilerrors = super.xcbutilerrors.overrideAttrs (attrs: {
+   xcbutilcursor = super.xcbutilcursor.overrideAttrs (attrs: {
      outputs = [
        "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 8333d91a4a82..1d93ebae33d2 100644
+index 1d93ebae33d2..8023711268b8 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -1,4 +1,3 @@
--mirror://xorg/individual/xcb/xcb-util-0.4.1.tar.xz
- mirror://xorg/individual/xcb/xcb-util-errors-1.0.1.tar.xz
+-mirror://xorg/individual/xcb/xcb-util-errors-1.0.1.tar.xz
  mirror://xorg/individual/xcb/xcb-util-image-0.4.1.tar.xz
  mirror://xorg/individual/xcb/xcb-util-keysyms-0.4.1.tar.xz
+ mirror://xorg/individual/xcb/xcb-util-renderutil-0.3.10.tar.xz
