@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.google-api-core: add sarahec as maintainer
-Date: Tue, 19 Aug 2025 19:09:34 +0000
-Message-ID: <434505.closed.1755630574@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 19:09:36 +0000
+Message-ID: <434505.reopened.1755630576@nixpkgs.nixlore.dev>
 In-Reply-To: <434505@nixpkgs.nixlore.dev>
 References: <434505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
