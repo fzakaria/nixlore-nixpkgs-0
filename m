@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.2.4 -> 1.2.5
-Date: Tue, 19 Aug 2025 09:56:02 +0000
-Message-ID: <434951.patch.09297d52d4a6@nixpkgs.nixlore.dev>
-In-Reply-To: <434951@nixpkgs.nixlore.dev>
-References: <434951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nxt-python: modernize, fix build
+Date: Tue, 19 Aug 2025 09:56:05 +0000
+Message-ID: <434945.r3131584208@nixpkgs.nixlore.dev>
+In-Reply-To: <434945@nixpkgs.nixlore.dev>
+References: <434945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434951/commits/09297d52d4a6a2f9f34e23bd7cd2359808ca4b07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434945#pullrequestreview-3131584208
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 70adacdba0dc..d6842b9ef28b 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.2.4";
-+  version = "1.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eUUUHjR6wnbaPb1QD9luEVvu5qSAxG5c4TuMjnzRV40=";
-+    hash = "sha256-XZgc5eaBo/FwRCTJnm6lKzp824/XckIMK5P4aTohiuE=";
-   };
- 
--  cargoHash = "sha256-BnzDMvwqQ56VFc7AuzsfyZ002qcmRaAOMfipynZ1/Mc=";
-+  cargoHash = "sha256-zbycof7QBI2Ua3rO24aCDZcxX8yoPKpAAFeQI4b2YjM=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Ty!
+
+Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>
