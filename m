@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.8 -> 3.3.9
-Date: Tue, 19 Aug 2025 07:13:46 +0000
-Message-ID: <434918.closed.1755587626@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 07:13:47 +0000
+Message-ID: <434918.reopened.1755587627@nixpkgs.nixlore.dev>
 In-Reply-To: <434918@nixpkgs.nixlore.dev>
 References: <434918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
