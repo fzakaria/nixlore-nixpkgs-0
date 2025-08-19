@@ -1,12 +1,12 @@
 From: "onnimonni" <onnimonni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ohsome-planet: init at 1.1.0
-Date: Tue, 19 Aug 2025 10:19:11 +0000
-Message-ID: <433363.rc2284804676@nixpkgs.nixlore.dev>
-In-Reply-To: <433363.rc2275579131@nixpkgs.nixlore.dev>
-References: <433363@nixpkgs.nixlore.dev> <433363.rc2275579131@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 10:19:55 +0000
+Message-ID: <433363.rc2284806257@nixpkgs.nixlore.dev>
+In-Reply-To: <433363.rc2275579845@nixpkgs.nixlore.dev>
+References: <433363@nixpkgs.nixlore.dev> <433363.rc2275579845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433363#discussion_r2284804676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433363#discussion_r2284806257
 X-GitHub-Login: onnimonni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/oh/ohsome-planet/package.nix b/pkgs/by-name/oh/ohsome-planet/package.nix
 > @@ -0,0 +1,57 @@
 > [...]
-> +    description = "Tool to transform OSM (history) PBF files into GeoParquet";
-> +    homepage = "https://github.com/GIScience/ohsome-planet";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [
-> +      onnimonni
-> +    ];
-> +    platforms = platforms.all;
+> +    repo = pname;
+> +    rev = "${version}";
+> +    # FIXME: I didn't realize how to get the sha256 hash for the source
+> +    sha256 = null;
 > +  };
+> +
+> +  # FIXME: I didn't realize how to get the sha256 hash for maven
+> +  mvnHash = null;
 
-Thanks a lot for all of these. I added you as a co-author to the Pull-Request 💯
+Thanks for providing this but if you still can, could you teach me the process of how you got this value?
