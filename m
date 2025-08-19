@@ -1,43 +1,27 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "skaphi" <skaphi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.truststore: 0.10.1 -> 0.10.4
-Date: Tue, 19 Aug 2025 13:47:29 +0000
-Message-ID: <435001.patch.9e44cb74757f@nixpkgs.nixlore.dev>
-In-Reply-To: <435001@nixpkgs.nixlore.dev>
-References: <435001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtklib-ex: init at 2.5.0
+Date: Tue, 19 Aug 2025 13:48:48 +0000
+Message-ID: <434823.rc2285337411@nixpkgs.nixlore.dev>
+In-Reply-To: <434823.rc2285078678@nixpkgs.nixlore.dev>
+References: <434823@nixpkgs.nixlore.dev> <434823.rc2285078678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435001/commits/9e44cb74757f2e6f95f32322b9539606934f39ed
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434823#discussion_r2285337411
+X-GitHub-Login: skaphi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sethmlarson/truststore/blob/v0.10.4/CHANGELOG.md
+> diff --git a/pkgs/by-name/rt/rtklib-explorer/package.nix b/pkgs/by-name/rt/rtklib-explorer/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "RTKLIB explorer";
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/development/python-modules/truststore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/truststore/default.nix b/pkgs/development/python-modules/truststore/default.nix
-index ca3a254d3d37..76c07a99dd1b 100644
---- a/pkgs/development/python-modules/truststore/default.nix
-+++ b/pkgs/development/python-modules/truststore/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "truststore";
--  version = "0.10.1";
-+  version = "0.10.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "sethmlarson";
-     repo = "truststore";
-     tag = "v${version}";
--    hash = "sha256-oVFNR8qxEmCZdTGqzb9Gj3XIUwPy6YWV3YJPkIDA8Cw=";
-+    hash = "sha256-EbwD2YyVA9W9cWEjYvypBJxs6Hbkb/tF2qU/sUNCt5g=";
-   };
- 
-   build-system = [ flit-core ];
+Is it fine to package the command line utilities, the qt programs and the library in the same package as I am doing now, or is there any advantage to packaging the qt apps separately like one AUR package did?
