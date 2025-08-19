@@ -1,15 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] automatic-ripping-machine: init at 2.17.4
-Date: Tue, 19 Aug 2025 15:22:08 +0000
-Message-ID: <427952.c3201198710@nixpkgs.nixlore.dev>
-In-Reply-To: <427952@nixpkgs.nixlore.dev>
-References: <427952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
+Date: Tue, 19 Aug 2025 15:23:48 +0000
+Message-ID: <427944.rc2285612628@nixpkgs.nixlore.dev>
+In-Reply-To: <427944.rc2284833236@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev> <427944.rc2284833236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427952#issuecomment-3201198710
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2285612628
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do have a drive and plan to use this software once this PR is more useable, which is why I'm reviewing the PR.
+> diff --git a/pkgs/development/rocm-modules/6/rocdbgapi/default.nix b/pkgs/development/rocm-modules/6/rocdbgapi/default.nix
+> @@ -12,7 +12,7 @@
+>    texliveSmall,
+>    doxygen,
+>    graphviz,
+> -  buildDocs ? true,
+> +  buildDocs ? false, # TODO: revert to true, docs build fixed in PR pending merge
+
+Done
