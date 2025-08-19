@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zram-generator: disable tests on loongarch64
-Date: Tue, 19 Aug 2025 08:09:57 +0000
-Message-ID: <434797.reopened.1755590997@nixpkgs.nixlore.dev>
-In-Reply-To: <434797@nixpkgs.nixlore.dev>
-References: <434797@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: lvm2.man (run path)
+Date: Tue, 19 Aug 2025 08:10:03 +0000
+Message-ID: <434933.c3199705829@nixpkgs.nixlore.dev>
+In-Reply-To: <434933@nixpkgs.nixlore.dev>
+References: <434933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434797
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434933#issuecomment-3199705829
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This sounds potentially similar to #393480
