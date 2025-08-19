@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsstail-py: init at 0.6.0
-Date: Tue, 19 Aug 2025 15:34:49 +0000
-Message-ID: <430751.c3201250372@nixpkgs.nixlore.dev>
-In-Reply-To: <430751@nixpkgs.nixlore.dev>
-References: <430751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtfis: 0.12.0 -> 0.13.0
+Date: Tue, 19 Aug 2025 17:15:26 +0000
+Message-ID: <430596.merged.1755623726@nixpkgs.nixlore.dev>
+In-Reply-To: <430596@nixpkgs.nixlore.dev>
+References: <430596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430751#issuecomment-3201250372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430596
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problemo
+Merged into master as 27ac0276121cb6338394db7d32ff0348555362e1.
