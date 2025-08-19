@@ -1,27 +1,23 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 0.16.0 -> 0.16.2
-Date: Tue, 19 Aug 2025 19:31:36 +0000
-Message-ID: <434907.rc2286151365@nixpkgs.nixlore.dev>
-In-Reply-To: <434907.rc2285537098@nixpkgs.nixlore.dev>
-References: <434907@nixpkgs.nixlore.dev> <434907.rc2285537098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move to by-name part 3
+Date: Tue, 19 Aug 2025 19:40:27 +0000
+Message-ID: <434924.rc2286168728@nixpkgs.nixlore.dev>
+In-Reply-To: <434924.patch.890d03374fed@nixpkgs.nixlore.dev>
+References: <434924@nixpkgs.nixlore.dev> <434924.patch.890d03374fed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434907#discussion_r2286151365
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434924#discussion_r2286168728
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
-> @@ -21,26 +20,26 @@
-> [...]
->    pname = "slimevr";
-> -  version = "0.16.0";
-> +  version = "0.16.2";
->  
->    src = fetchFromGitHub {
->      owner = "SlimeVR";
->      repo = "SlimeVR-Server";
->      rev = "v${version}";
+> diff --git a/pkgs/by-name/jm/jmol/package.nix b/pkgs/by-name/jm/jmol/package.nix
+> @@ -4,7 +4,7 @@
+>    fetchurl,
+>    unzip,
+>    makeDesktopItem,
+> -  jre,
+> +  jre8,
 
-Oh, since when does this exist?
+This would break existing in-place overrides due to the attribute name changing. Is that something we are concerned about?
