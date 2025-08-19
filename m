@@ -1,19 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.5.9.* -> 6.5.10.*
-Date: Tue, 19 Aug 2025 15:14:46 +0000
-Message-ID: <435011.c3201172833@nixpkgs.nixlore.dev>
-In-Reply-To: <435011@nixpkgs.nixlore.dev>
-References: <435011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: 4.0.6.25-29387 -> 4.1.0.19-29668 for darwin
+Date: Tue, 19 Aug 2025 15:18:10 +0000
+Message-ID: <435017.c3201185245@nixpkgs.nixlore.dev>
+In-Reply-To: <435017@nixpkgs.nixlore.dev>
+References: <435017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435011#issuecomment-3201172833
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435017#issuecomment-3201185245
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I `git commit --amend`'ed the commit and force-pushed. Let's see...
+## `nixpkgs-review` result
 
-Yeah that's the usual way I think.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Anyway looks like CI is working now: https://github.com/NixOS/nixpkgs/actions/runs/17073828916/job/48409779103?pr=435011.
+Command: `nixpkgs-review pr 435017`
+Commit: `3507cf70c635e72c9a38daad9d61490cebcb2e88`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wechat
