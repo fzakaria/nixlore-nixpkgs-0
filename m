@@ -1,17 +1,15 @@
-From: "andrewg-xyz" <andrewg-xyz@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.92.2 -> 0.98.0
-Date: Tue, 19 Aug 2025 14:16:43 +0000
-Message-ID: <434824.c3200960255@nixpkgs.nixlore.dev>
-In-Reply-To: <434824@nixpkgs.nixlore.dev>
-References: <434824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtklib-ex: init at 2.5.0
+Date: Tue, 19 Aug 2025 14:18:35 +0000
+Message-ID: <434823.c3200967032@nixpkgs.nixlore.dev>
+In-Reply-To: <434823@nixpkgs.nixlore.dev>
+References: <434823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824#issuecomment-3200960255
-X-GitHub-Login: andrewg-xyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434823#issuecomment-3200967032
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think that we need the update script as the updates worked with the bots.
-
-Thanks! Updated to remove the updateScript
+Should be just flaky, let's see.
