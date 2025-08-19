@@ -1,46 +1,56 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.extrakto: 0-unstable-2024-08-25 -> 0-unstable-2025-07-27
-Date: Tue, 19 Aug 2025 18:49:21 +0000
-Message-ID: <435066.patch.6d6494f95978@nixpkgs.nixlore.dev>
-In-Reply-To: <435066@nixpkgs.nixlore.dev>
-References: <435066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qt5.qtwebengine: mark vulnerable
+Date: Tue, 19 Aug 2025 18:57:44 +0000
+Message-ID: <435067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435066/commits/6d6494f9597884569ea81d8c53bec598a474663c
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+- remove qt5 qtwebengine from some packages (like pyside2) to reduce breaks
+- mark qt5.qtwebengine vulnerable, listing some of the CVEs fixed in Chromium since qtwebengine went unmaintained upstream.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 53edf5bb6a08..9eefc01cd093 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -260,12 +260,12 @@ in
- 
-   extrakto = mkTmuxPlugin {
-     pluginName = "extrakto";
--    version = "0-unstable-2024-08-25";
-+    version = "0-unstable-2025-07-27";
-     src = fetchFromGitHub {
-       owner = "laktak";
-       repo = "extrakto";
--      rev = "bf9e666f2a6a8172ebe99fff61b574ba740cffc2";
--      hash = "sha256-kIhJKgo1BDTeFyAPa//f/TrhPfV9Rfk9y4qMhIpCydk=";
-+      rev = "b04dcf14496ffda629d8aa3a2ac63e4e08d2fdc9";
-+      hash = "sha256-lknfek9Fu/RDHbq5HMaiNqc24deni5phzExWOkYRS+o";
-     };
-     nativeBuildInputs = [ pkgs.makeWrapper ];
-     buildInputs = [ pkgs.python3 ];
-@@ -292,6 +292,7 @@ in
-       maintainers = with lib.maintainers; [
-         kidd
-         fnune
-+        deejayem
-       ];
-     };
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435067
+base-commit: 01b1b3809cfa3b0fbca8d75c9cf4b2efdb8182cf
