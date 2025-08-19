@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtklib-ex: init at 2.5.0
-Date: Tue, 19 Aug 2025 14:02:37 +0000
-Message-ID: <434823.c3200901725@nixpkgs.nixlore.dev>
-In-Reply-To: <434823@nixpkgs.nixlore.dev>
-References: <434823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: Fix cross `No package 'wayland-scanner' found`
+Date: Tue, 19 Aug 2025 14:03:05 +0000
+Message-ID: <434998.closed.1755612185@nixpkgs.nixlore.dev>
+In-Reply-To: <434998@nixpkgs.nixlore.dev>
+References: <434998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434823#issuecomment-3200901725
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change the commit message to the new name as well.
+Closed without merging.
