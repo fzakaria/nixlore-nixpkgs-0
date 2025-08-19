@@ -1,56 +1,38 @@
-From: "tr3foil" <tr3foil@users.noreply.github.com>
+From: "Clover Ison" <clover@isons.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minefair: init at 1.5.0
-Date: Tue, 19 Aug 2025 16:55:27 +0000
-Message-ID: <435044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Update pyrotelekinetic
+Date: Tue, 19 Aug 2025 16:55:28 +0000
+Message-ID: <435044.patch.13d52457bc93@nixpkgs.nixlore.dev>
+In-Reply-To: <435044@nixpkgs.nixlore.dev>
+References: <435044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044/commits/13d52457bc93720f6a406d1e72d4c56fdd1d31f2
 X-GitHub-Login: tr3foil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not much to say here!
-https://github.com/LyricLy/minefair
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Updating my entry so my name and email match my git config. I have
+removed my gpg key because I now sign commits with my ssh key instead.
 ---
+ maintainers/maintainer-list.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435044
-base-commit: 0e209ec10915826c36bd0518251fd664967cbb9e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 388a3a8a1332..bb7100174063 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20815,11 +20815,10 @@
+     githubId = 7279609;
+   };
+   pyrotelekinetic = {
+-    name = "Clover";
+-    email = "carter@isons.org";
++    name = "Clover Ison";
++    email = "clover@isons.org";
+     github = "pyrotelekinetic";
+     githubId = 29682759;
+-    keys = [ { fingerprint = "5963 78DB 25AA 608D 2743  D466 5D6A D9AE 71B3 F983"; } ];
+   };
+   pyrox0 = {
+     name = "Pyrox";
