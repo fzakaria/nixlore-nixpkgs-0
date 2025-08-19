@@ -1,29 +1,19 @@
-From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qman: init at 1.5.1
-Date: Tue, 19 Aug 2025 12:57:10 +0000
-Message-ID: <434438.c3200653177@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 13:00:53 +0000
+Message-ID: <434438.c3200665443@nixpkgs.nixlore.dev>
 In-Reply-To: <434438@nixpkgs.nixlore.dev>
 References: <434438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434438#issuecomment-3200653177
-X-GitHub-Login: AaronVerDow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434438#issuecomment-3200665443
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > I had to add `documentation.man.generateCaches = true;` to my configuration.nix for this to work, but I don't think that's within the scope of an individual package.
-> > > > Added this to my personal configs, looks good and works well.
-> > > 
-> > > 
-> > > Interesting, I didn't have to enable that. What do you mean by not working?
-> > 
-> > 
-> > I get the error:
-> > ```
-> > 'apropos .' failed; did you run mandb/makewhatis?
-> > ```
-> 
-> Is `documentation.man.generateCaches = true;` slow for you? It takes forever on my machine, maybe something is blocking.
+> ```shell
+> [[ $(qman --version) =~ "1.5.0" ]] && echo "matches"
+> ```
 
-Not that I had noticed. I'm not sure how qman works without that option, on NixOS at least. Nixpkgs on another OS will probably be fine.
+Sounds good, I'm going to spend some time and see if I can reproduce this problem, if so I'll open an issue with regard to `versionCheckHook`.
