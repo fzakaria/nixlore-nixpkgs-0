@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-websocket: 0.2.0 -> 0.2.1
-Date: Tue, 19 Aug 2025 01:06:50 +0000
-Message-ID: <433385.merged.1755565610@nixpkgs.nixlore.dev>
-In-Reply-To: <433385@nixpkgs.nixlore.dev>
-References: <433385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound-main: 0.41.0-0.rc.0.26.ge82e8330 -> 0.41.0-0.rc.0.93.g469ed591
+Date: Tue, 19 Aug 2025 04:46:07 +0000
+Message-ID: <433091.r3130641277@nixpkgs.nixlore.dev>
+In-Reply-To: <433091@nixpkgs.nixlore.dev>
+References: <433091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433385
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433091#pullrequestreview-3130641277
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794dd84b0c70cd288d56db30440f2cd40e634b10.
+Approved.
+
+Reviewed-by: jljox <jljox@users.noreply.github.com>
