@@ -1,41 +1,21 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pkgsCross.aarch64-darwin.discord-canary: 0.0.836 -> 0.0.844
-Date: Tue, 19 Aug 2025 08:20:15 +0000
-Message-ID: <434937.patch.93e1751170c1@nixpkgs.nixlore.dev>
-In-Reply-To: <434937@nixpkgs.nixlore.dev>
-References: <434937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/github-script/labels: auto close package request issues
+Date: Tue, 19 Aug 2025 08:24:58 +0000
+Message-ID: <434730.c3199751842@nixpkgs.nixlore.dev>
+In-Reply-To: <434730@nixpkgs.nixlore.dev>
+References: <434730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434937/commits/93e1751170c18088bd8bc97432b4d6edeb03b496
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434730#issuecomment-3199751842
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f02ffe646d6a7693bd5efa036f19197f4cd96ba2)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> When this label is added to all package requests, can we skip the package requests labelled with "5.scope: tracking"? They often have important discussions that go beyond just requests for random leaf packages.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 2a66a0cfc4f5..b965c98db549 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -18,7 +18,7 @@ let
-       {
-         stable = "0.0.356";
-         ptb = "0.0.186";
--        canary = "0.0.836";
-+        canary = "0.0.844";
-         development = "0.0.97";
-       };
-   version = versions.${branch};
-@@ -52,7 +52,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-XVznNMnhEgX2YXUj0+5cQNxB2RR2ybUS3UcHqlSiHOk=";
-+        hash = "sha256-i5ffkto9QoMorqsLQSUF9KnSHOK0tEFcPqkhSJ9cV+s=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+I think we should not add this label to all package request issues at once, instead we should do it in batches and look at specific criteria. For example "no reactions, no comments" was rather uncontroversial among. Those with comments might need other treatment in general. This PR is mostly targeting the auto-close for *newly created* issues. We also have "no reactions, no comments, *not* stale" not done, yet. I would start with these.
+
+Once we got that sorted out, I would like to discuss "no comments, but reactions" as the next target - and then we can see whether we might need adjustments for those or not. And then go from there. TLDR: No intent to add this everywhere immediately.
+
+So yes, we can certainly see which other label combinations we'd like to exclude once we get to these *with* comments.
