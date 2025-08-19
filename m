@@ -1,26 +1,27 @@
-From: "Swarsel" <Swarsel@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.calfw: init at 0-unstable-2025-05-02
-Date: Tue, 19 Aug 2025 07:17:23 +0000
-Message-ID: <434850.rc2284352426@nixpkgs.nixlore.dev>
-In-Reply-To: <434850.rc2283806575@nixpkgs.nixlore.dev>
-References: <434850@nixpkgs.nixlore.dev> <434850.rc2283806575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] decent-sampler: 1.12.14 -> 1.13.5, add kaptcha0 as maintainer
+Date: Tue, 19 Aug 2025 07:17:33 +0000
+Message-ID: <434901.c3199528405@nixpkgs.nixlore.dev>
+In-Reply-To: <434901@nixpkgs.nixlore.dev>
+References: <434901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434850#discussion_r2284352426
-X-GitHub-Login: Swarsel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434901#issuecomment-3199528405
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/calfw/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/calfw/package.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  trivialBuild,
-> +  howm,
-> +}:
-> +
-> +trivialBuild {
+## `nixpkgs-review` result
 
-While I noticed that other packages in the dir used `melpaBuild`, I assumed (confessing that I did not spend time to look at its source) that it was for packages in MELPA that needed special attention. `trivialBuild` just sounded more like a default, so that might be the reason?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434901`
+Commit: `14f0b6fd33aac0ec910860d11ed0f66b2b7fde99`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- decent-sampler
