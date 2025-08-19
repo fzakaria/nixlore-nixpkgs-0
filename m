@@ -1,31 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rfaulhaber" <rfaulhaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.services.default: init
-Date: Tue, 19 Aug 2025 18:27:02 +0000
-Message-ID: <430490.rc2286012009@nixpkgs.nixlore.dev>
-In-Reply-To: <430490.rc2254621123@nixpkgs.nixlore.dev>
-References: <430490@nixpkgs.nixlore.dev> <430490.rc2254621123@nixpkgs.nixlore.dev>
+Subject: Re: Niri won't launch from login manager
+Date: Tue, 19 Aug 2025 19:26:00 +0000
+Message-ID: <430230.c3201954875@nixpkgs.nixlore.dev>
+In-Reply-To: <430230@nixpkgs.nixlore.dev>
+References: <430230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2286012009
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430230#issuecomment-3201954875
+X-GitHub-Login: rfaulhaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/service.nix b/pkgs/development/interpreters/php/service.nix
-> @@ -0,0 +1,182 @@
-> [...]
-> +        Restart = "always";
-> +      };
-> +    };
-> +
-> +  }
-> +  // lib.optionalAttrs (options ? finit) {
-> +
-> +    finit.service = {
-
-No effect whatsoever on channel blockers!
-That's a really good delineation that I agree we should take into account while this is experimental.
-The portability work is meant as a module based implementation of RFC 163, but that connection has become a bit loose due to the original author's absence.
-
-EDIT: re 176/177, noted. We should deal with that. Enjoy your time off!
+Thought maybe it was still an NVIDIA driver issue and I pinned it to 570.172.08 [according to the method on the wiki](https://wiki.nixos.org/wiki/NVIDIA#Running_Specific_NVIDIA_Driver_Versions), the last driver version I had working on my working configuration, and it still didn't seem to make a difference (which is weird, I thought for sure that would do the trick!). So I'm totally lost.
