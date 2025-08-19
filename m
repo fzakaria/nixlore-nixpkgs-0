@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: 0.30.4 -> 0.30.5
-Date: Tue, 19 Aug 2025 21:15:09 +0000
-Message-ID: <434966.merged.1755638109@nixpkgs.nixlore.dev>
-In-Reply-To: <434966@nixpkgs.nixlore.dev>
-References: <434966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.18.23 -> 1.18.24
+Date: Tue, 19 Aug 2025 21:18:09 +0000
+Message-ID: <435034.r3133874510@nixpkgs.nixlore.dev>
+In-Reply-To: <435034@nixpkgs.nixlore.dev>
+References: <435034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435034#pullrequestreview-3133874510
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3090c19d38bf744b33a5c5759b6dea9cf328c27.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
