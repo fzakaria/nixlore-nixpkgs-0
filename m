@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2025-08-04 -> 0-unstable-2025-09-19
-Date: Tue, 19 Aug 2025 15:22:23 +0000
-Message-ID: <435028.patch.0543c0e7e711@nixpkgs.nixlore.dev>
-In-Reply-To: <435028@nixpkgs.nixlore.dev>
-References: <435028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylibjpeg-openjpeg: 2.4.0 -> 2.5.0
+Date: Tue, 19 Aug 2025 15:22:25 +0000
+Message-ID: <434922.merged.1755616945@nixpkgs.nixlore.dev>
+In-Reply-To: <434922@nixpkgs.nixlore.dev>
+References: <434922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435028/commits/0543c0e7e711ef9825c1b20f5dcb9c6bcd3c81d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434922
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index 2f4c5361af39..85d54aacdf38 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2025-08-04";
-+  version = "0-unstable-2025-09-19";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "ec945380be3981522f9bb55e764a5254a908e652";
--    hash = "sha256-0fw0fJSlUnT5vbBHDubqLrk3F+OU7CE15vIeU295C4w=";
-+    rev = "7ea6780a4137bef1d683fb16989c19a945891b54";
-+    hash = "sha256-Bof9bsQZnjtc9MLcuTIjdtsX/lbWGKc1u9HgGZp8uD8=";
-   };
- 
-   installPhase = ''
+Merged into master as a7b928798626485177b1537f2e698536fff452fc.
