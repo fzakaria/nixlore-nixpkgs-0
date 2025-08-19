@@ -1,17 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] decent-sampler: 1.12.14 -> 1.13.5, add kaptcha0 as maintainer
-Date: Tue, 19 Aug 2025 20:41:14 +0000
-Message-ID: <434901.c3202158730@nixpkgs.nixlore.dev>
-In-Reply-To: <434901@nixpkgs.nixlore.dev>
-References: <434901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.8.4 -> 0.8.6
+Date: Tue, 19 Aug 2025 20:41:30 +0000
+Message-ID: <434768.r3133766042@nixpkgs.nixlore.dev>
+In-Reply-To: <434768@nixpkgs.nixlore.dev>
+References: <434768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434901#issuecomment-3202158730
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434768#pullrequestreview-3133766042
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry and understood, should I do that now?
+Approved.
 
-Yes please
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
