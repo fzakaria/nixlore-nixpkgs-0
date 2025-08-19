@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.13.22 -> 0.13.27
-Date: Tue, 19 Aug 2025 21:07:16 +0000
-Message-ID: <435051.closed.1755637636@nixpkgs.nixlore.dev>
-In-Reply-To: <435051@nixpkgs.nixlore.dev>
-References: <435051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trimesh: 4.7.3 -> 4.7.4
+Date: Tue, 19 Aug 2025 21:07:23 +0000
+Message-ID: <434956.r3133841070@nixpkgs.nixlore.dev>
+In-Reply-To: <434956@nixpkgs.nixlore.dev>
+References: <434956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435051
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434956#pullrequestreview-3133841070
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
