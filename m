@@ -1,15 +1,17 @@
-From: "xavwe" <xavwe@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-nerdy: init at 0.0.8
-Date: Tue, 19 Aug 2025 19:12:24 +0000
-Message-ID: <434862.c3201919691@nixpkgs.nixlore.dev>
-In-Reply-To: <434862@nixpkgs.nixlore.dev>
-References: <434862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2025-08-07 -> 0-unstable-2025-08-18
+Date: Tue, 19 Aug 2025 19:14:43 +0000
+Message-ID: <435008.r3133535075@nixpkgs.nixlore.dev>
+In-Reply-To: <435008@nixpkgs.nixlore.dev>
+References: <435008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862#issuecomment-3201919691
-X-GitHub-Login: xavwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435008#pullrequestreview-3133535075
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this now, or did I miss something?
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
