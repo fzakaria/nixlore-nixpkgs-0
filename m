@@ -1,46 +1,59 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.langchain*: 250819 update
-Date: Tue, 19 Aug 2025 17:17:35 +0000
-Message-ID: <435050.c3201564173@nixpkgs.nixlore.dev>
-In-Reply-To: <435050@nixpkgs.nixlore.dev>
-References: <435050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinymist: 0.13.22 -> 0.13.27
+Date: Tue, 19 Aug 2025 17:18:25 +0000
+Message-ID: <435051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435050#issuecomment-3201564173
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435051
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 435050`
-Commit: `3a35abd29733049cc76cbce400d33bb30f02affd`
+Diff: https://github.com/Myriad-Dreamin/tinymist/compare/v0.13.22...v0.13.27
+Changelog: https://github.com/Myriad-Dreamin/tinymist/blob/v0.13.27/editors/vscode/CHANGELOG.md
+
+cc @LamprosPitsillos
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 20 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-google-genai
-- python312Packages.langchain-google-genai.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-google-genai.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435051
+base-commit: 28a213f3a47adc1eb14f517553afdc57ba8061c1
