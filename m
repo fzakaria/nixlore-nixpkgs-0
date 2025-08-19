@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bleep: 0.0.12 -> 0.0.13
-Date: Tue, 19 Aug 2025 07:11:53 +0000
-Message-ID: <434921.r3131016758@nixpkgs.nixlore.dev>
-In-Reply-To: <434921@nixpkgs.nixlore.dev>
-References: <434921@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.189.5_=E2=86=92_0.199.10?=
+Date: Tue, 19 Aug 2025 07:13:10 +0000
+Message-ID: <434866.closed.1755587590@nixpkgs.nixlore.dev>
+In-Reply-To: <434866@nixpkgs.nixlore.dev>
+References: <434866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434921#pullrequestreview-3131016758
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434866
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please correct the commit title; you missed the colon after the package name.
+Closed as not planned.
