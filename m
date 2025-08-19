@@ -1,34 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
-Date: Tue, 19 Aug 2025 18:53:57 +0000
-Message-ID: <435004.rc2286076629@nixpkgs.nixlore.dev>
-In-Reply-To: <435004.patch.a477a2ce9730@nixpkgs.nixlore.dev>
-References: <435004@nixpkgs.nixlore.dev> <435004.patch.a477a2ce9730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
+Date: Tue, 19 Aug 2025 18:54:16 +0000
+Message-ID: <434890.rc2286077226@nixpkgs.nixlore.dev>
+In-Reply-To: <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
+References: <434890@nixpkgs.nixlore.dev> <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#discussion_r2286076629
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#discussion_r2286077226
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fio-plot/package.nix b/pkgs/by-name/fi/fio-plot/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Create charts from FIO storage benchmark tool output";
-> +    homepage = "https://github.com/louwrentius/fio-plot";
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ johnrichardrinehart ];
-> +  };
+> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+> @@ -31,7 +32,17 @@
+>      "map_view"
+>    ],
+>  }:
+> +let
+> +  clang-unwrapped = llvmPackages.clang-unwrapped;
+> +  libclang = llvmPackages.libclang.lib;
 
-```suggestion
-  meta = {
-    description = "Create charts from FIO storage benchmark tool output";
-    homepage = "https://github.com/louwrentius/fio-plot";
-    license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ johnrichardrinehart ];
-  };
-```
+Why setting `libclang = libclang.lib` and but `clang-unwrapped = clang-unwrapped`? Maybe make it more consistent?
