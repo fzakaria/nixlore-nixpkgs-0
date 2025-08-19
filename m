@@ -1,15 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.0.0-1.25319.11 -> 5.0.0-2.25371.17
-Date: Tue, 19 Aug 2025 01:15:05 +0000
-Message-ID: <434481.merged.1755566105@nixpkgs.nixlore.dev>
-In-Reply-To: <434481@nixpkgs.nixlore.dev>
-References: <434481@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: secretlint
+Date: Tue, 19 Aug 2025 02:04:39 +0000
+Message-ID: <434241.c3198969907@nixpkgs.nixlore.dev>
+In-Reply-To: <434241@nixpkgs.nixlore.dev>
+References: <434241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434481
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434241#issuecomment-3198969907
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c14b2ae67e4841451196a09476d5fbe4ec3faf55.
+Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+
+That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
