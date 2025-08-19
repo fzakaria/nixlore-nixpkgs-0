@@ -1,19 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: 0.20.0 -> 1.0.0
-Date: Tue, 19 Aug 2025 19:42:41 +0000
-Message-ID: <434888.r3133607479@nixpkgs.nixlore.dev>
-In-Reply-To: <434888@nixpkgs.nixlore.dev>
-References: <434888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bluesky-pds: rename from pds
+Date: Tue, 19 Aug 2025 19:46:24 +0000
+Message-ID: <434864.rc2286179384@nixpkgs.nixlore.dev>
+In-Reply-To: <434864.patch.06ec782dbae9@nixpkgs.nixlore.dev>
+References: <434864@nixpkgs.nixlore.dev> <434864.patch.06ec782dbae9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434888#pullrequestreview-3133607479
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434864#discussion_r2286179384
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -1150,7 +1150,7 @@ in
+>    parsedmarc = handleTest ./parsedmarc { };
+>    password-option-override-ordering = runTest ./password-option-override-ordering.nix;
+>    pdns-recursor = runTest ./pdns-recursor.nix;
+> -  pds = runTest ./pds.nix;
+> +  bluesky-pds = runTest ./bluesky-pds.nix;
 
-I have been running `1.0.0-rc.0` and `1.0.0` with the same hashes in conjunction with `1.136.0rc1`, `1.136.0rc2` and `1.136.0` for almost two weeks now without any problems
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+This should be moved up to stay in alphabetical order
