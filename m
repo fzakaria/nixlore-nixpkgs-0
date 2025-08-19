@@ -1,27 +1,15 @@
-From: "xavwe" <xavwe@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-nerdy: init at 0.0.8
-Date: Tue, 19 Aug 2025 15:50:59 +0000
-Message-ID: <434862.rc2285682296@nixpkgs.nixlore.dev>
-In-Reply-To: <434862.rc2285616559@nixpkgs.nixlore.dev>
-References: <434862@nixpkgs.nixlore.dev> <434862.rc2285616559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 19 Aug 2025 15:55:44 +0000
+Message-ID: <434708.c3201318474@nixpkgs.nixlore.dev>
+In-Reply-To: <434708@nixpkgs.nixlore.dev>
+References: <434708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862#discussion_r2285682296
-X-GitHub-Login: xavwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434708#issuecomment-3201318474
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rofi-nerdy/package.nix b/pkgs/by-name/ro/rofi-nerdy/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    owner = "Rolv-Apneseth";
-> +    repo = "rofi-nerdy";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Sfo9p/4aqR6DRo7mXihQpn0MvVCFPh/izNQiVEzk/LM=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-
-It got merged. I will now edit the `package.nix` file...
+Builds fine, tested `electron_35`, `electron_36` + `electron_37` on `aarch64-linux`.
