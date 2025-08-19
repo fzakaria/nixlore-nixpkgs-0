@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gambit-project: 16.3.0 -> 16.3.1
-Date: Tue, 19 Aug 2025 12:17:49 +0000
-Message-ID: <434973.patch.9efa8b08e9bc@nixpkgs.nixlore.dev>
-In-Reply-To: <434973@nixpkgs.nixlore.dev>
-References: <434973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtklib-ex: init at 2.5.0
+Date: Tue, 19 Aug 2025 12:19:00 +0000
+Message-ID: <434823.rc2285078678@nixpkgs.nixlore.dev>
+In-Reply-To: <434823.r3132072834@nixpkgs.nixlore.dev>
+References: <434823@nixpkgs.nixlore.dev> <434823.r3132072834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434973/commits/9efa8b08e9bc16d64fc1be62c00e09eb481fd20b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434823#discussion_r2285078678
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gambit-project/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/rt/rtklib-explorer/package.nix b/pkgs/by-name/rt/rtklib-explorer/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "RTKLIB explorer";
 
-diff --git a/pkgs/by-name/ga/gambit-project/package.nix b/pkgs/by-name/ga/gambit-project/package.nix
-index 72e5d77136c3..2cd0a7b0ffdd 100644
---- a/pkgs/by-name/ga/gambit-project/package.nix
-+++ b/pkgs/by-name/ga/gambit-project/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gambit-project";
--  version = "16.3.0";
-+  version = "16.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "gambitproject";
-     repo = "gambit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-waRGnkykkKqOs7G1nlkL+eO4QRmerhGrZ7wjRgBsZc0=";
-+    hash = "sha256-yGA8w7Mz8D96Cci+LO1KUvTZDVc9V5b/0t7Q+UndHXI=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ] ++ lib.optional withGui wxGTK31;
+We need a better description here. Since we're not packaging the "original" RTKLIB, I think the description on https://github.com/rtklibexplorer/RTKLIB is not that helpful ("A version of RTKLIB ...").
+
+The original repo says:
+
+> RTKLIB: An Open Source Program Package for GNSS Positioning
+
+So:
+
+```suggestion
+    description = "Open Source Program Package for GNSS Positioning";
+```
+
+WDYT?
