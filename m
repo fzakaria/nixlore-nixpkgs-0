@@ -1,56 +1,61 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.0.6.25-29387 -> 4.1.0.19-29668 for darwin
-Date: Tue, 19 Aug 2025 14:32:34 +0000
-Message-ID: <435017.patch.3507cf70c635@nixpkgs.nixlore.dev>
-In-Reply-To: <435017@nixpkgs.nixlore.dev>
-References: <435017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shaderc: use correct dependency revisions
+Date: Tue, 19 Aug 2025 14:34:15 +0000
+Message-ID: <435018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435017/commits/3507cf70c635e72c9a38daad9d61490cebcb2e88
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435018
+X-GitHub-Login: AsbjornOlling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/darwin.nix  | 5 +++++
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+The shaderc package has incorrect dependency pinned, leading to multiple issues. Notably, it causes build failures for ggml-vulkan (a dependency of llama.cpp and whisper.cpp).
 
-diff --git a/pkgs/by-name/we/wechat/darwin.nix b/pkgs/by-name/we/wechat/darwin.nix
-index e82885d27d6f..3ecc69dba97a 100644
---- a/pkgs/by-name/we/wechat/darwin.nix
-+++ b/pkgs/by-name/we/wechat/darwin.nix
-@@ -17,6 +17,11 @@ stdenvNoCC.mkDerivation {
- 
-   # dmg is APFS formatted
-   nativeBuildInputs = [ _7zz ];
-+  # ERROR: Dangerous link path was ignored : WeChat.app/Contents/MacOS/WeChatAppEx.app/Contents/Frameworks/WeChatAppEx Framework.framework/Versions/C/Libraries/xfile/libxfile_skia.dylib : ../xeditor/libxeditor_app.dylib
-+  unpackCmd = ''
-+    7zz x -snld "$curSrc"
-+  '';
-+
-   sourceRoot = ".";
- 
-   installPhase = ''
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index d68959fcdf4a..1849187a4b0c 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.0.6.25-29387";
-+          version = "4.1.0.19-29668";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-vdeUUJdbIxT8tX5Xo9QIzbWTwRjtSXwrNoImMwt5xkY=";
-+            hash = "sha256-EAKfskB3zY4C05MVCoyxzW6wuRw8b2nXIynyEjx8Rvw=";
-           };
-         };
-     in
+It seems like the current, incorrect dependencies for shaderc were set in this PR: https://github.com/NixOS/nixpkgs/pull/401421
+
+I fixed this by pulling the correct git revisions from shaderc's DEPS file.
+
+I had originally implemented this by parsing the DEPS file from google/shaderc, before realizing that IFD isn't allowed in nixpkgs. If anyone has ideas for improvements, I'm happy to hear them.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435018
+base-commit: 664c5bc412148d06641ce4f7ee198bdbb91b32a2
