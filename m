@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.cssselect
-Date: Tue, 19 Aug 2025 12:37:43 +0000
-Message-ID: <434974.c3200589037@nixpkgs.nixlore.dev>
-In-Reply-To: <434974@nixpkgs.nixlore.dev>
-References: <434974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 2506 -> 2506-1
+Date: Tue, 19 Aug 2025 12:38:43 +0000
+Message-ID: <434953.c3200591992@nixpkgs.nixlore.dev>
+In-Reply-To: <434953@nixpkgs.nixlore.dev>
+References: <434953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434974#issuecomment-3200589037
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434953#issuecomment-3200591992
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package defines this:
+## `nixpkgs-review` result
 
-https://github.com/scrapy/cssselect/blob/948dd03083f536c49625d7fc4e43e69c72007794/pyproject.toml#L102-L103
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Does that mean that for this package the default for pytest is not `.`, but rather `tests`? With #425191, it now tries to find tests from everywhere and that includes the `docs/` directory, which has a reference to `sybil`.
+Command: `nixpkgs-review pr 434953`
+Commit: `fdb204032501f7353f0bc6782e65a6787526a84b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- polkadot
