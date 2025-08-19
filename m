@@ -1,21 +1,22 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move to by-name part 3
-Date: Tue, 19 Aug 2025 13:32:10 +0000
-Message-ID: <434924.r3132370104@nixpkgs.nixlore.dev>
-In-Reply-To: <434924@nixpkgs.nixlore.dev>
-References: <434924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_15: init at 0.15.0
+Date: Tue, 19 Aug 2025 13:33:46 +0000
+Message-ID: <434988.rc2285295289@nixpkgs.nixlore.dev>
+In-Reply-To: <434988.patch.ac8bce6bc107@nixpkgs.nixlore.dev>
+References: <434988@nixpkgs.nixlore.dev> <434988.patch.ac8bce6bc107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434924#pullrequestreview-3132370104
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434988#discussion_r2285295289
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+> @@ -13,7 +13,6 @@
+>    callPackage,
+>    version,
+>    hash,
+> -  patches ? [ ],
 
-Only 3 files were actually changed:
-- one for an argument change (`jre` -> `jre8`, which was provide via all-packages)
-- two where `default.nix` import was changed to `package.nix`
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Why delete this?
