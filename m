@@ -1,15 +1,17 @@
-From: "kaptcha0" <kaptcha0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] decent-sampler: 1.12.14 -> 1.13.5, add kaptcha0 as maintainer
-Date: Tue, 19 Aug 2025 21:21:42 +0000
-Message-ID: <434901.c3202277242@nixpkgs.nixlore.dev>
-In-Reply-To: <434901@nixpkgs.nixlore.dev>
-References: <434901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.35.3 -> 1.35.5
+Date: Tue, 19 Aug 2025 21:22:26 +0000
+Message-ID: <435009.r3133887203@nixpkgs.nixlore.dev>
+In-Reply-To: <435009@nixpkgs.nixlore.dev>
+References: <435009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434901#issuecomment-3202277242
-X-GitHub-Login: kaptcha0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435009#pullrequestreview-3133887203
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completed!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
