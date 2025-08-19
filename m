@@ -1,27 +1,25 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] automatic-ripping-machine: init at 2.17.4
-Date: Tue, 19 Aug 2025 12:06:30 +0000
-Message-ID: <427952.rc2285043456@nixpkgs.nixlore.dev>
-In-Reply-To: <427952.patch.ae9e4919d3d4@nixpkgs.nixlore.dev>
-References: <427952@nixpkgs.nixlore.dev> <427952.patch.ae9e4919d3d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
+Date: Tue, 19 Aug 2025 14:07:09 +0000
+Message-ID: <427944.rc2285393718@nixpkgs.nixlore.dev>
+In-Reply-To: <427944.rc2284833236@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev> <427944.rc2284833236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427952#discussion_r2285043456
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#discussion_r2285393718
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/automatic-ripping-machine/package.nix b/pkgs/by-name/au/automatic-ripping-machine/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    tag    = "${finalAttrs.version}";
-> +    sha256 = "sha256-1EoRiNQUvV/PdI77n+vkE0tSHUP6NtidpCcfdwI2tCc=";
-> +  };
-> +
-> +  # No compilation needed; just copy the source files
-> +  buildPhase = "true";
-> +
-> +  installPhase = ''
+> diff --git a/pkgs/development/rocm-modules/6/rocdbgapi/default.nix b/pkgs/development/rocm-modules/6/rocdbgapi/default.nix
+> @@ -12,7 +12,7 @@
+>    texliveSmall,
+>    doxygen,
+>    graphviz,
+> -  buildDocs ? true,
+> +  buildDocs ? false, # TODO: revert to true, docs build fixed in PR pending merge
 
-I imagine this would be part of a `postInstall` once switching over to the python builder.
+#423435
+
+Has been merged so need to drop this change.
