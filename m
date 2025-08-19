@@ -1,47 +1,66 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.pyside2: disable vulnerable qtwebengine by default
-Date: Tue, 19 Aug 2025 18:57:47 +0000
-Message-ID: <435067.patch.fdaf9ac0214d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qt5.qtwebengine: mark vulnerable
+Date: Tue, 19 Aug 2025 18:57:48 +0000
+Message-ID: <435067.patch.d89ab7ff0799@nixpkgs.nixlore.dev>
 In-Reply-To: <435067@nixpkgs.nixlore.dev>
 References: <435067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067/commits/fdaf9ac0214d7dea1b3e573434cd96c0d10c9d76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067/commits/d89ab7ff0799e518a351ece97a4c784677dc2979
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyside2/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../libraries/qt-5/modules/qtwebengine.nix    | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
-index 29c1eae0a9cd..bae24f891b33 100644
---- a/pkgs/development/python-modules/pyside2/default.nix
-+++ b/pkgs/development/python-modules/pyside2/default.nix
-@@ -8,6 +8,7 @@
-   ninja,
-   qt5,
-   shiboken2,
-+  withWebengine ? false, # vulnerable, so omit by default
- }:
- stdenv.mkDerivation rec {
-   pname = "pyside2";
-@@ -67,13 +68,15 @@ stdenv.mkDerivation rec {
-       qtlocation
-       qtscript
-       qtwebsockets
--      qtwebengine
-       qtwebchannel
-       qtcharts
-       qtsensors
-       qtsvg
-       qt3d
-     ])
-+    ++ lib.optionals withWebengine [
-+      qt5.qtwebengine
-+    ]
-     ++ (with python.pkgs; [ setuptools ])
-     ++ (lib.optionals (python.pythonOlder "3.9") [
-       # see similar issue: 202262
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 75c8eb7d19b9..a4a2ece44ce7 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -464,6 +464,43 @@ qtModule (
+ 
+       # This build takes a long time; particularly on slow architectures
+       timeout = 24 * 3600;
++
++      knownVulnerabilities = [
++        ''
++          qt5 qtwebengine is unmaintained upstream since april 2025.
++          It is based on chromium 87.0.4280.144, and supposedly patched up to 135.0.7049.95 which is outdated.
++
++          Security issues are frequently discovered in chromium.
++          The following list of CVEs was fixed in the life cycle of chromium 138 and likely also affects qtwebengine:
++          - CVE-2025-8879
++          - CVE-2025-8880
++          - CVE-2025-8901
++          - CVE-2025-8881
++          - CVE-2025-8882
++          - CVE-2025-8576
++          - CVE-2025-8577
++          - CVE-2025-8578
++          - CVE-2025-8579
++          - CVE-2025-8580
++          - CVE-2025-8581
++          - CVE-2025-8582
++          - CVE-2025-8583
++          - CVE-2025-8292
++          - CVE-2025-8010
++          - CVE-2025-8011
++          - CVE-2025-7656
++          - CVE-2025-6558 (known to be exploited in the wild)
++          - CVE-2025-7657
++          - CVE-2025-6554
++          - CVE-2025-6555
++          - CVE-2025-6556
++          - CVE-2025-6557
++
++          The actual list of CVEs affecting qtwebengine is likely much longer,
++          as this list is missing issues fixed in chromium 136/137 and even more
++          issues are continuously discovered and lack upstream fixes in qtwebengine.
++        ''
++      ];
+     };
+ 
+   }
