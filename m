@@ -1,63 +1,68 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tree-grepper: init at 2.5.0-unstable-2025-08-18
-Date: Tue, 19 Aug 2025 22:26:18 +0000
-Message-ID: <435115.patch.9eb12645a8d0@nixpkgs.nixlore.dev>
-In-Reply-To: <435115@nixpkgs.nixlore.dev>
-References: <435115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf-unwrapped: 141.0.3-1 -> 142.0.1
+Date: Tue, 19 Aug 2025 22:35:48 +0000
+Message-ID: <435116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435115/commits/9eb12645a8d073bdf1f7875a928ea8a6d6e97104
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435116
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-grepper/package.nix | 38 ++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/tr/tree-grepper/package.nix
+firefox upstream release notes: https://www.firefox.com/en-US/firefox/142.0/releasenotes/
 
-diff --git a/pkgs/by-name/tr/tree-grepper/package.nix b/pkgs/by-name/tr/tree-grepper/package.nix
-new file mode 100644
-index 000000000000..e14699a7e681
---- /dev/null
-+++ b/pkgs/by-name/tr/tree-grepper/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  tree-sitter,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage {
-+  pname = "tree-grepper";
-+  # no releases since 2022 but active development:
-+  # https://github.com/BrianHicks/tree-grepper/issues/688
-+  version = "2.5.0-unstable-2025-08-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "BrianHicks";
-+    repo = "tree-grepper";
-+    rev = "c05ae50bd96e131569f1020c60219720dd8fe29c";
-+    hash = "sha256-UTkOzyM78Fawf0PtzBTrTH4yveb4Fy4HMSdm6dVuJjI=";
-+  };
-+
-+  # HACK: There's not dynamic loading support so we have to just build the
-+  # grammars in. Someone should fix this upstream.
-+  # https://github.com/BrianHicks/tree-grepper/issues/88
-+  preBuild = ''
-+    ln -sf ${tree-sitter.grammars} vendor
-+  '';
-+
-+  cargoHash = "sha256-Y1fzMQUsQZsfAk+Lmdmgax7xvg94DC+Rf8YK1yCSaaw=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "tree-sitter based AST search tool";
-+    maintainers = with lib.maintainers; [ lf- ];
-+    license = lib.licenses.hl2_1;
-+    platforms = lib.platforms.unix;
-+  };
-+}
+Security advisory: https://www.mozilla.org/en-US/security/advisories/mfsa2025-64/
+
+Fixes:
+- CVE-2025-9179
+- CVE-2025-9180
+- CVE-2025-9181
+- (CVE-2025-9186 Android-only)
+- CVE-2025-9182
+- CVE-2025-9183
+- CVE-2025-9187
+- CVE-2025-9184
+- CVE-2025-9185
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435116
+base-commit: 4b1b963a0f383be5772f41aa1c7febe7095097bc
