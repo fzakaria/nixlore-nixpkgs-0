@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gost: 3.2.3 -> 3.2.4
-Date: Tue, 19 Aug 2025 19:18:18 +0000
-Message-ID: <435072.patch.f997a7a57b51@nixpkgs.nixlore.dev>
-In-Reply-To: <435072@nixpkgs.nixlore.dev>
-References: <435072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: mark vulnerable
+Date: Tue, 19 Aug 2025 19:18:52 +0000
+Message-ID: <435067.c3201937350@nixpkgs.nixlore.dev>
+In-Reply-To: <435067@nixpkgs.nixlore.dev>
+References: <435067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435072/commits/f997a7a57b51d4b24150c8aae520d32050c38bb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067#issuecomment-3201937350
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+pyside users to check whether they need webengine:
 
-diff --git a/pkgs/by-name/go/gost/package.nix b/pkgs/by-name/go/gost/package.nix
-index 19c9260bdc57..1ab69ee74b86 100644
---- a/pkgs/by-name/go/gost/package.nix
-+++ b/pkgs/by-name/go/gost/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gost";
--  version = "3.2.3";
-+  version = "3.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "go-gost";
-     repo = "gost";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B2ffIGS0tURZI7uVALih7YM9thBWAjihdIdSHhQFnE8=";
-+    hash = "sha256-zFGoM+fYO/o70LJ2fbzhMv4qbjLozJGmGbudqHjCFRU=";
-   };
- 
--  vendorHash = "sha256-WvCNvmH/KpFivKMBqBMgKi9VieOegGIrh463YC9WwAg=";
-+  vendorHash = "sha256-W3CHttD9iGpl2wG/Pa21YY6ACf5M894p25nLfMX0+F4=";
- 
-   # Based on ldflags in upstream's .goreleaser.yaml
-   ldflags = [
+- [x] /nix/store/ic6mi0q0fmhvbc3amrgy769v167w00ak-python3.12-magicgui-0.10.1.drv x86_64-linux
+- [x] /nix/store/md28w1pdwv04f0bg5c8lk42cycaspvzs-renderdoc-1.39.drv x86_64-linux
+- [x] /nix/store/9b1scy06757n57w4jca0wf62b7qbsppw-kohighlights-2.3.1.0.drv x86_64-linux
+- [x] /nix/store/vpxjbn5hx0ajgz6whnl98izsvdd8mc8j-patray-0.1.2.drv x86_64-linux
+- [ ] ~~/nix/store/57cvbw7awqwd1kiwl9x0d88yw5rxk6xa-pyside2-tools-5.15.17.drv x86_64-linux~~
+- [ ] ~~/nix/store/8v3110szdj9k4v4rzqdfrn2nia4n53pa-rcu-4.0.24.drv x86_64-linux~~ ??? no source available
+- [x] /nix/store/5m2ah799qh8xhxz6h0y2sc2zsy0bcy8y-sl1-to-photon-0.1.3+.drv x86_64-linux
+- [x] /nix/store/hmaaj185500a843ijzgdlbcrpp1a3jqc-python3.12-napari-0.6.2.drv x86_64-linux
+- [x] /nix/store/bf3yqrqqc2pz4v5mxis61sn7whmahkwc-python3.12-napari-npe2-0.7.8.drv x86_64-linux
+- [x] /nix/store/lqdl2r921fv3b6hn0dp559xkmqxgy77b-shadps4-0.10.0.drv x86_64-linux
+
+None need webengine. Can't check rcu and pyside tools doesn't matter.
