@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests: migrate some tests from all-packages
-Date: Tue, 19 Aug 2025 16:00:29 +0000
-Message-ID: <435000.c3201333365@nixpkgs.nixlore.dev>
-In-Reply-To: <435000@nixpkgs.nixlore.dev>
-References: <435000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shaderc: use correct dependency revisions
+Date: Tue, 19 Aug 2025 16:01:29 +0000
+Message-ID: <435018.c3201336581@nixpkgs.nixlore.dev>
+In-Reply-To: <435018@nixpkgs.nixlore.dev>
+References: <435018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435000#issuecomment-3201333365
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435018#issuecomment-3201336581
+X-GitHub-Login: AsbjornOlling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The title sounds incomplete to me. What is the implication of this change?
+Whoops - I didn't realize that IFD stuff isn't allowed in nixpkgs. That's a shame. I guess we'll have to go back to manually copy/pasting the commit hashes.
