@@ -1,35 +1,30 @@
 From: "Alexis Simon" <alxsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] remove alxsimon
-Date: Tue, 19 Aug 2025 08:10:36 +0000
-Message-ID: <434934.patch.95711d31d431@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] remove maintainer: alxsimon
+Date: Tue, 19 Aug 2025 08:10:37 +0000
+Message-ID: <434934.patch.3caf8f6b8067@nixpkgs.nixlore.dev>
 In-Reply-To: <434934@nixpkgs.nixlore.dev>
 References: <434934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434934/commits/95711d31d4316d2050f94b1aeb12c223a19216f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434934/commits/3caf8f6b80673052636d8040e33f5a3ed58fca3a
 X-GitHub-Login: alxsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/python-modules/tskit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 945c9823dc68..7a74fb2c919a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1335,12 +1335,6 @@
-     githubId = 373;
-     name = "Alexandre Girard Davila";
+diff --git a/pkgs/development/python-modules/tskit/default.nix b/pkgs/development/python-modules/tskit/default.nix
+index b8572e0f3541..2ae3bd9faa8d 100644
+--- a/pkgs/development/python-modules/tskit/default.nix
++++ b/pkgs/development/python-modules/tskit/default.nix
+@@ -46,6 +46,6 @@ buildPythonPackage rec {
+     mainProgram = "tskit";
+     homepage = "https://github.com/tskit-dev/tskit";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ alxsimon ];
++    maintainers = with lib.maintainers; [ ];
    };
--  alxsimon = {
--    email = "alexis.simon@normalesup.org";
--    github = "alxsimon";
--    githubId = 9567176;
--    name = "Alexis Simon";
--  };
-   amadaluzia = {
-     email = "amad@atl.tools";
-     github = "amadaluzia";
+ }
