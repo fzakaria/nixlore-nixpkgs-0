@@ -1,23 +1,15 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
-Date: Tue, 19 Aug 2025 23:13:20 +0000
-Message-ID: <435004.c3202786139@nixpkgs.nixlore.dev>
-In-Reply-To: <435004@nixpkgs.nixlore.dev>
-References: <435004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] decent-sampler: 1.12.14 -> 1.13.5, add kaptcha0 as maintainer
+Date: Tue, 19 Aug 2025 23:32:57 +0000
+Message-ID: <434901.r3134264630@nixpkgs.nixlore.dev>
+In-Reply-To: <434901@nixpkgs.nixlore.dev>
+References: <434901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#issuecomment-3202786139
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434901#pullrequestreview-3134264630
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth Thanks for the deep review. I've:
-1. created a PR to https://github.com/louwrentius/fio-plot/pull/156 and used that commit to pull in my patch and removed my in-tree patch file;
-2. removed `with lib;` in the various `meta` sections;
-3. added a `pythonImportsCheck` for `pyan3` (module names itself "pyan", apparently);
-4. removed things like `python3Packages.foo` and instead moved `foo` into the args directly;
-5. added a `meta.mainProgram` to `fio-plot`;
-6. made sure that it still builds;
-
-I think that's everything. Please let me know if there's more work to do!
+Since the update doesn't work without `expat`, the third commit should be squashed with the second.
