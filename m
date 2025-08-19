@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "xavwe" <xavwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.92.2 -> 0.98.0
-Date: Tue, 19 Aug 2025 16:06:09 +0000
-Message-ID: <434824.c3201351354@nixpkgs.nixlore.dev>
-In-Reply-To: <434824@nixpkgs.nixlore.dev>
-References: <434824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-nerdy: init at 0.0.8
+Date: Tue, 19 Aug 2025 16:06:14 +0000
+Message-ID: <434862.rc2285718270@nixpkgs.nixlore.dev>
+In-Reply-To: <434862.rc2285616559@nixpkgs.nixlore.dev>
+References: <434862@nixpkgs.nixlore.dev> <434862.rc2285616559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824#issuecomment-3201351354
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862#discussion_r2285718270
+X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've manually restarted the failed jobs. Hopefully no failures this time.
+> diff --git a/pkgs/by-name/ro/rofi-nerdy/package.nix b/pkgs/by-name/ro/rofi-nerdy/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    owner = "Rolv-Apneseth";
+> +    repo = "rofi-nerdy";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Sfo9p/4aqR6DRo7mXihQpn0MvVCFPh/izNQiVEzk/LM=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+
+I have edited the `package.nix`
