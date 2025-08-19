@@ -1,108 +1,447 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: findutils
-Date: Tue, 19 Aug 2025 07:37:49 +0000
-Message-ID: <434925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.8 -> 3.2.9
+Date: Tue, 19 Aug 2025 07:38:12 +0000
+Message-ID: <434916.c3199588476@nixpkgs.nixlore.dev>
+In-Reply-To: <434916@nixpkgs.nixlore.dev>
+References: <434916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434925
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434916#issuecomment-3199588476
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs Revision
+## `nixpkgs-review` result
 
-fbcf476f790d8a217c3eab4e12033dc4a0f6d23c
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Introduction
-
-Building **findutils** multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
-
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
-
-### Steps to reproduce
-
-### 1. Build the package
-
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
-
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A findutils && nix-build '<nixpkgs>' -A findutils --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#findutils && nix build nixpkgs#findutils --rebuild --keep-failed
-```
-### 2. Compare the build artifacts
-
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-### 3. Examine the build log
-
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A findutils)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#findutils)
-```
-### Diffoscope log
-```console
---- /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0
-+++ /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0.check
-│   --- /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0/share
-├── +++ /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0.check/share
-│ │   --- /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0/share/man
-│ ├── +++ /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0.check/share/man
-│ │ │   --- /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0/share/man/man1
-│ │ ├── +++ /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0.check/share/man/man1
-│ │ │ │   --- /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0/share/man/man1/find.1.gz
-│ │ │ ├── +++ /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0.check/share/man/man1/find.1.gz
-│ │ │ │ ├── filetype from file(1)
-│ │ │ │ │ @@ -1 +1 @@
-│ │ │ │ │ +gzip compressed data, was "find.1", last modified: Tue Aug 19 07:31:19 2025, from Unix
-│ │ │ │ │ -gzip compressed data, was "find.1", last modified: Mon Jul 14 13:36:33 2025, from Unix
-│ │ │ │   --- /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0/share/man/man1/xargs.1.gz
-│ │ │ ├── +++ /nix/store/3xi6s71d3znq0ivl2r7ypg5rsz71j16h-findutils-4.10.0.check/share/man/man1/xargs.1.gz
-│ │ │ │ ├── filetype from file(1)
-│ │ │ │ │ @@ -1 +1 @@
-│ │ │ │ │ +gzip compressed data, was "xargs.1", last modified: Tue Aug 19 07:31:19 2025, from Unix
-│ │ │ │ │ -gzip compressed data, was "xargs.1", last modified: Mon Jul 14 13:36:33 2025, from Un
-```
-### Notify maintainers
-
-This package currently doesn't have any maintainers listed. Perhaps @dasJ who maintains the related coreutils or @dasJ / @Conni2461 / @helsinki-Jo who maintain the related diffutils would like to have a look?
+Command: `nixpkgs-review pr 434916`
+Commit: `9d719a32ef9b1d7dc36a9097767e4e3d995ceeb1`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 421 packages built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/434925
+- mailcatcher
+- rubyPackages_3_2.CFPropertyList
+- rubyPackages_3_2.actioncable
+- rubyPackages_3_2.actionmailbox
+- rubyPackages_3_2.actionmailer
+- rubyPackages_3_2.actionpack
+- rubyPackages_3_2.actiontext
+- rubyPackages_3_2.actionview
+- rubyPackages_3_2.activejob
+- rubyPackages_3_2.activemodel
+- rubyPackages_3_2.activerecord
+- rubyPackages_3_2.activestorage
+- rubyPackages_3_2.activesupport
+- rubyPackages_3_2.addressable
+- rubyPackages_3_2.algoliasearch
+- rubyPackages_3_2.ansi
+- rubyPackages_3_2.ast
+- rubyPackages_3_2.atk
+- rubyPackages_3_2.atomos
+- rubyPackages_3_2.awesome_print
+- rubyPackages_3_2.backport
+- rubyPackages_3_2.bacon
+- rubyPackages_3_2.base64
+- rubyPackages_3_2.benchmark
+- rubyPackages_3_2.bigdecimal
+- rubyPackages_3_2.bindata
+- rubyPackages_3_2.builder
+- rubyPackages_3_2.byebug
+- rubyPackages_3_2.cairo
+- rubyPackages_3_2.cairo-gobject
+- rubyPackages_3_2.camping
+- rubyPackages_3_2.certified
+- rubyPackages_3_2.cf-uaa-lib
+- rubyPackages_3_2.cf-uaac
+- rubyPackages_3_2.charlock_holmes
+- rubyPackages_3_2.childprocess
+- rubyPackages_3_2.claide
+- rubyPackages_3_2.clamp
+- rubyPackages_3_2.cld3
+- rubyPackages_3_2.cocoapods
+- rubyPackages_3_2.cocoapods-acknowledgements
+- rubyPackages_3_2.cocoapods-art
+- rubyPackages_3_2.cocoapods-browser
+- rubyPackages_3_2.cocoapods-clean
+- rubyPackages_3_2.cocoapods-clean_build_phases_scripts
+- rubyPackages_3_2.cocoapods-core
+- rubyPackages_3_2.cocoapods-coverage
+- rubyPackages_3_2.cocoapods-deintegrate
+- rubyPackages_3_2.cocoapods-dependencies
+- rubyPackages_3_2.cocoapods-deploy
+- rubyPackages_3_2.cocoapods-disable-podfile-validations
+- rubyPackages_3_2.cocoapods-downloader
+- rubyPackages_3_2.cocoapods-expert-difficulty
+- rubyPackages_3_2.cocoapods-fix-react-native
+- rubyPackages_3_2.cocoapods-generate
+- rubyPackages_3_2.cocoapods-git_url_rewriter
+- rubyPackages_3_2.cocoapods-keys
+- rubyPackages_3_2.cocoapods-open
+- rubyPackages_3_2.cocoapods-plugins
+- rubyPackages_3_2.cocoapods-search
+- rubyPackages_3_2.cocoapods-testing
+- rubyPackages_3_2.cocoapods-trunk
+- rubyPackages_3_2.cocoapods-try
+- rubyPackages_3_2.cocoapods-try-release-fix
+- rubyPackages_3_2.cocoapods-update-if-you-dare
+- rubyPackages_3_2.cocoapods-whitelist
+- rubyPackages_3_2.cocoapods-wholemodule
+- rubyPackages_3_2.coderay
+- rubyPackages_3_2.coffee-script
+- rubyPackages_3_2.coffee-script-source
+- rubyPackages_3_2.colorator
+- rubyPackages_3_2.colored2
+- rubyPackages_3_2.commonmarker
+- rubyPackages_3_2.concurrent-ruby
+- rubyPackages_3_2.connection_pool
+- rubyPackages_3_2.cookiejar
+- rubyPackages_3_2.crabstone
+- rubyPackages_3_2.crass
+- rubyPackages_3_2.csv
+- rubyPackages_3_2.curb
+- rubyPackages_3_2.curses
+- rubyPackages_3_2.daemons
+- rubyPackages_3_2.data_objects
+- rubyPackages_3_2.date
+- rubyPackages_3_2.dentaku
+- rubyPackages_3_2.dep-selector-libgecode
+- rubyPackages_3_2.diff-lcs
+- rubyPackages_3_2.differ
+- rubyPackages_3_2.digest-sha3
+- rubyPackages_3_2.dip
+- rubyPackages_3_2.dnsruby
+- rubyPackages_3_2.do_sqlite3
+- rubyPackages_3_2.docile
+- rubyPackages_3_2.domain_name
+- rubyPackages_3_2.dotenv
+- rubyPackages_3_2.drb
+- rubyPackages_3_2.elftools
+- rubyPackages_3_2.em-http-request
+- rubyPackages_3_2.em-socksify
+- rubyPackages_3_2.em-websocket
+- rubyPackages_3_2.erb-formatter
+- rubyPackages_3_2.erubi
+- rubyPackages_3_2.escape
+- rubyPackages_3_2.ethon
+- rubyPackages_3_2.eventmachine
+- rubyPackages_3_2.excon
+- rubyPackages_3_2.execjs
+- rubyPackages_3_2.faraday
+- rubyPackages_3_2.faraday-net_http
+- rubyPackages_3_2.ffi
+- rubyPackages_3_2.ffi-compiler
+- rubyPackages_3_2.ffi-rzmq-core
+- rubyPackages_3_2.fiddle
+- rubyPackages_3_2.fog-core
+- rubyPackages_3_2.fog-dnsimple
+- rubyPackages_3_2.fog-json
+- rubyPackages_3_2.formatador
+- rubyPackages_3_2.forwardable
+- rubyPackages_3_2.forwardable-extended
+- rubyPackages_3_2.fourflusher
+- rubyPackages_3_2.fuzzy_match
+- rubyPackages_3_2.gdk3
+- rubyPackages_3_2.gdk_pixbuf2
+- rubyPackages_3_2.gemoji
+- rubyPackages_3_2.gettext
+- rubyPackages_3_2.gh_inspector
+- rubyPackages_3_2.gio2
+- rubyPackages_3_2.git
+- rubyPackages_3_2.github-pages
+- rubyPackages_3_2.github-pages-health-check
+- rubyPackages_3_2.gitlab-markup
+- rubyPackages_3_2.glib2
+- rubyPackages_3_2.globalid
+- rubyPackages_3_2.gobject-introspection
+- rubyPackages_3_2.gpgme
+- rubyPackages_3_2.gtk3
+- rubyPackages_3_2.haml
+- rubyPackages_3_2.hashie
+- rubyPackages_3_2.highline
+- rubyPackages_3_2.hike
+- rubyPackages_3_2.hitimes
+- rubyPackages_3_2.hpricot
+- rubyPackages_3_2.html-pipeline
+- rubyPackages_3_2.htmlbeautifier
+- rubyPackages_3_2.http
+- rubyPackages_3_2.http-accept
+- rubyPackages_3_2.http-cookie
+- rubyPackages_3_2.http-form_data
+- rubyPackages_3_2.httpclient
+- rubyPackages_3_2.i18n
+- rubyPackages_3_2.iconv
+- rubyPackages_3_2.idn-ruby
+- rubyPackages_3_2.indieweb-endpoints
+- rubyPackages_3_2.io-console
+- rubyPackages_3_2.irb
+- rubyPackages_3_2.jaro_winkler
+- rubyPackages_3_2.jbuilder
+- rubyPackages_3_2.jekyll
+- rubyPackages_3_2.jekyll-archives
+- rubyPackages_3_2.jekyll-avatar
+- rubyPackages_3_2.jekyll-coffeescript
+- rubyPackages_3_2.jekyll-commonmark
+- rubyPackages_3_2.jekyll-commonmark-ghpages
+- rubyPackages_3_2.jekyll-default-layout
+- rubyPackages_3_2.jekyll-favicon
+- rubyPackages_3_2.jekyll-feed
+- rubyPackages_3_2.jekyll-gist
+- rubyPackages_3_2.jekyll-github-metadata
+- rubyPackages_3_2.jekyll-include-cache
+- rubyPackages_3_2.jekyll-mentions
+- rubyPackages_3_2.jekyll-optional-front-matter
+- rubyPackages_3_2.jekyll-paginate
+- rubyPackages_3_2.jekyll-readme-index
+- rubyPackages_3_2.jekyll-redirect-from
+- rubyPackages_3_2.jekyll-relative-links
+- rubyPackages_3_2.jekyll-remote-theme
+- rubyPackages_3_2.jekyll-sass-converter
+- rubyPackages_3_2.jekyll-seo-tag
+- rubyPackages_3_2.jekyll-sitemap
+- rubyPackages_3_2.jekyll-spaceship
+- rubyPackages_3_2.jekyll-swiss
+- rubyPackages_3_2.jekyll-theme-architect
+- rubyPackages_3_2.jekyll-theme-cayman
+- rubyPackages_3_2.jekyll-theme-dinky
+- rubyPackages_3_2.jekyll-theme-hacker
+- rubyPackages_3_2.jekyll-theme-leap-day
+- rubyPackages_3_2.jekyll-theme-merlot
+- rubyPackages_3_2.jekyll-theme-midnight
+- rubyPackages_3_2.jekyll-theme-minimal
+- rubyPackages_3_2.jekyll-theme-modernist
+- rubyPackages_3_2.jekyll-theme-primer
+- rubyPackages_3_2.jekyll-theme-slate
+- rubyPackages_3_2.jekyll-theme-tactile
+- rubyPackages_3_2.jekyll-theme-time-machine
+- rubyPackages_3_2.jekyll-titles-from-headings
+- rubyPackages_3_2.jekyll-watch
+- rubyPackages_3_2.jekyll-webmention_io
+- rubyPackages_3_2.jemoji
+- rubyPackages_3_2.jmespath
+- rubyPackages_3_2.json
+- rubyPackages_3_2.json-schema
+- rubyPackages_3_2.json_pure
+- rubyPackages_3_2.jsonpath
+- rubyPackages_3_2.jwt
+- rubyPackages_3_2.keystone-engine
+- rubyPackages_3_2.kramdown
+- rubyPackages_3_2.kramdown-parser-gfm
+- rubyPackages_3_2.kramdown-rfc2629
+- rubyPackages_3_2.language_server-protocol
+- rubyPackages_3_2.launchy
+- rubyPackages_3_2.libxml-ruby
+- rubyPackages_3_2.link-header-parser
+- rubyPackages_3_2.lint_roller
+- rubyPackages_3_2.liquid
+- rubyPackages_3_2.listen
+- rubyPackages_3_2.llhttp-ffi
+- rubyPackages_3_2.locale
+- rubyPackages_3_2.logger
+- rubyPackages_3_2.loofah
+- rubyPackages_3_2.mab
+- rubyPackages_3_2.magic
+- rubyPackages_3_2.mail
+- rubyPackages_3_2.marcel
+- rubyPackages_3_2.markaby
+- rubyPackages_3_2.matrix
+- rubyPackages_3_2.mercenary
+- rubyPackages_3_2.method_source
+- rubyPackages_3_2.mime-types
+- rubyPackages_3_2.mime-types-data
+- rubyPackages_3_2.mini_magick
+- rubyPackages_3_2.mini_mime
+- rubyPackages_3_2.mini_portile2
+- rubyPackages_3_2.minima
+- rubyPackages_3_2.minitest
+- rubyPackages_3_2.molinillo
+- rubyPackages_3_2.msgpack
+- rubyPackages_3_2.multi_json
+- rubyPackages_3_2.mustermann
+- rubyPackages_3_2.mutex_m
+- rubyPackages_3_2.mysql2
+- rubyPackages_3_2.nanaimo
+- rubyPackages_3_2.nap
+- rubyPackages_3_2.native-package-installer
+- rubyPackages_3_2.ncursesw
+- rubyPackages_3_2.net-http
+- rubyPackages_3_2.net-http-persistent
+- rubyPackages_3_2.net-imap
+- rubyPackages_3_2.net-pop
+- rubyPackages_3_2.net-protocol
+- rubyPackages_3_2.net-scp
+- rubyPackages_3_2.net-smtp
+- rubyPackages_3_2.net-ssh
+- rubyPackages_3_2.netrc
+- rubyPackages_3_2.nio4r
+- rubyPackages_3_2.nkf
+- rubyPackages_3_2.nokogiri
+- rubyPackages_3_2.observer
+- rubyPackages_3_2.octokit
+- rubyPackages_3_2.og-corefoundation
+- rubyPackages_3_2.one_gadget
+- rubyPackages_3_2.openssl
+- rubyPackages_3_2.optimist
+- rubyPackages_3_2.opus-ruby
+- rubyPackages_3_2.os
+- rubyPackages_3_2.ostruct
+- rubyPackages_3_2.ovirt-engine-sdk
+- rubyPackages_3_2.pandocomatic
+- rubyPackages_3_2.pango
+- rubyPackages_3_2.parallel
+- rubyPackages_3_2.parser
+- rubyPackages_3_2.paru
+- rubyPackages_3_2.pastel
+- rubyPackages_3_2.pathutil
+- rubyPackages_3_2.patron
+- rubyPackages_3_2.pcaprub
+- rubyPackages_3_2.pg
+- rubyPackages_3_2.pkg-config
+- rubyPackages_3_2.polyglot
+- rubyPackages_3_2.pp
+- rubyPackages_3_2.prettier
+- rubyPackages_3_2.prettier_print
+- rubyPackages_3_2.prettyprint
+- rubyPackages_3_2.prime
+- rubyPackages_3_2.prism
+- rubyPackages_3_2.process_executer
+- rubyPackages_3_2.pry
+- rubyPackages_3_2.pry-byebug
+- rubyPackages_3_2.pry-doc
+- rubyPackages_3_2.psych
+- rubyPackages_3_2.public_suffix
+- rubyPackages_3_2.puma
+- rubyPackages_3_2.pwntools
+- rubyPackages_3_2.racc
+- rubyPackages_3_2.rack
+- rubyPackages_3_2.rack-protection
+- rubyPackages_3_2.rack-session
+- rubyPackages_3_2.rack-test
+- rubyPackages_3_2.rackup
+- rubyPackages_3_2.rails
+- rubyPackages_3_2.rails-dom-testing
+- rubyPackages_3_2.rails-html-sanitizer
+- rubyPackages_3_2.railties
+- rubyPackages_3_2.rainbow
+- rubyPackages_3_2.rake
+- rubyPackages_3_2.rb-fsevent
+- rubyPackages_3_2.rb-inotify
+- rubyPackages_3_2.rb-readline
+- rubyPackages_3_2.rbnacl
+- rubyPackages_3_2.rbs
+- rubyPackages_3_2.rchardet
+- rubyPackages_3_2.rdoc
+- rubyPackages_3_2.re2
+- rubyPackages_3_2.red-colors
+- rubyPackages_3_2.redcarpet
+- rubyPackages_3_2.redis
+- rubyPackages_3_2.redis-client
+- rubyPackages_3_2.redis-rack
+- rubyPackages_3_2.redis-store
+- rubyPackages_3_2.regexp_parser
+- rubyPackages_3_2.reline
+- rubyPackages_3_2.rest-client
+- rubyPackages_3_2.reverse_markdown
+- rubyPackages_3_2.rexml
+- rubyPackages_3_2.rmagick
+- rubyPackages_3_2.rouge
+- rubyPackages_3_2.rpam2
+- rubyPackages_3_2.rspec
+- rubyPackages_3_2.rspec-core
+- rubyPackages_3_2.rspec-expectations
+- rubyPackages_3_2.rspec-mocks
+- rubyPackages_3_2.rspec-support
+- rubyPackages_3_2.rubocop
+- rubyPackages_3_2.rubocop-ast
+- rubyPackages_3_2.rubocop-performance
+- rubyPackages_3_2.ruby-graphviz
+- rubyPackages_3_2.ruby-keychain
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_2.ruby-lsp
+- rubyPackages_3_2.ruby-lxc
+- rubyPackages_3_2.ruby-macho
+- rubyPackages_3_2.ruby-progressbar
+- rubyPackages_3_2.ruby-terminfo
+- rubyPackages_3_2.ruby-vips
+- rubyPackages_3_2.ruby2_keywords
+- rubyPackages_3_2.ruby2ruby
+- rubyPackages_3_2.ruby_parser
+- rubyPackages_3_2.rubyserial
+- rubyPackages_3_2.rubyzip
+- rubyPackages_3_2.rugged
+- rubyPackages_3_2.safe_yaml
+- rubyPackages_3_2.sass
+- rubyPackages_3_2.sass-listen
+- rubyPackages_3_2.sassc
+- rubyPackages_3_2.sawyer
+- rubyPackages_3_2.scrypt
+- rubyPackages_3_2.seccomp-tools
+- rubyPackages_3_2.securerandom
+- rubyPackages_3_2.semian
+- rubyPackages_3_2.sequel
+- rubyPackages_3_2.sequel_pg
+- rubyPackages_3_2.sexp_processor
+- rubyPackages_3_2.simplecov
+- rubyPackages_3_2.simplecov-html
+- rubyPackages_3_2.simplecov_json_formatter
+- rubyPackages_3_2.simpleidn
+- rubyPackages_3_2.sinatra
+- rubyPackages_3_2.singleton
+- rubyPackages_3_2.slather
+- rubyPackages_3_2.slop
+- rubyPackages_3_2.snappy
+- rubyPackages_3_2.snmp
+- rubyPackages_3_2.solargraph
+- rubyPackages_3_2.sorbet-runtime
+- rubyPackages_3_2.sqlite3
+- rubyPackages_3_2.standard
+- rubyPackages_3_2.standard-custom
+- rubyPackages_3_2.standard-performance
+- rubyPackages_3_2.stringio
+- rubyPackages_3_2.syntax_tree
+- rubyPackages_3_2.syntax_tree-haml
+- rubyPackages_3_2.syntax_tree-rbs
+- rubyPackages_3_2.taglib-ruby
+- rubyPackages_3_2.temple
+- rubyPackages_3_2.terminal-table
+- rubyPackages_3_2.text
+- rubyPackages_3_2.thor
+- rubyPackages_3_2.thrift
+- rubyPackages_3_2.tilt
+- rubyPackages_3_2.timeout
+- rubyPackages_3_2.tiny_tds
+- rubyPackages_3_2.treetop
+- rubyPackages_3_2.tty-color
+- rubyPackages_3_2.tty-command
+- rubyPackages_3_2.tty-option
+- rubyPackages_3_2.typhoeus
+- rubyPackages_3_2.tzinfo
+- rubyPackages_3_2.uglifier
+- rubyPackages_3_2.unf_ext
+- rubyPackages_3_2.unicode-blocks
+- rubyPackages_3_2.unicode-display_width
+- rubyPackages_3_2.unicode-emoji
+- rubyPackages_3_2.unicode-name
+- rubyPackages_3_2.unicode-scripts
+- rubyPackages_3_2.unicode-types
+- rubyPackages_3_2.uri
+- rubyPackages_3_2.useragent
+- rubyPackages_3_2.uuid4r
+- rubyPackages_3_2.webmention
+- rubyPackages_3_2.webrick
+- rubyPackages_3_2.websocket-driver
+- rubyPackages_3_2.websocket-extensions
+- rubyPackages_3_2.whois
+- rubyPackages_3_2.xcodeproj
+- rubyPackages_3_2.xctasks
+- rubyPackages_3_2.yard
+- rubyPackages_3_2.yard-solargraph
+- rubyPackages_3_2.zeitwerk
+- rubyPackages_3_2.zookeeper
+- ruby_3_2
+- ruby_3_2.devdoc
+- sonic-pi
