@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pypy: make CFFI builds find libsqlite3
-Date: Mon, 18 Aug 2025 23:09:30 +0000
-Message-ID: <431707.merged.1755558570@nixpkgs.nixlore.dev>
-In-Reply-To: <431707@nixpkgs.nixlore.dev>
-References: <431707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 14.5.3 -> 14.5.4
+Date: Tue, 19 Aug 2025 01:11:25 +0000
+Message-ID: <431901.merged.1755565885@nixpkgs.nixlore.dev>
+In-Reply-To: <431901@nixpkgs.nixlore.dev>
+References: <431901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431707
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431901
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc2ad08bd938ad42dd2651b52a3787890ddafd0b.
+Merged into master as 8caadbfbfd6300006052c269d3ef340df8570ab4.
