@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoekt: 3.7.2-2-unstable-2025-08-05 -> 3.7.2-2-unstable-2025-08-18
-Date: Tue, 19 Aug 2025 21:05:54 +0000
-Message-ID: <434879.merged.1755637554@nixpkgs.nixlore.dev>
-In-Reply-To: <434879@nixpkgs.nixlore.dev>
-References: <434879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.13.22 -> 0.13.27
+Date: Tue, 19 Aug 2025 21:07:16 +0000
+Message-ID: <435051.c3202225800@nixpkgs.nixlore.dev>
+In-Reply-To: <435051@nixpkgs.nixlore.dev>
+References: <435051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434879
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435051#issuecomment-3202225800
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7c173796d121c2b43e0d66ab2283d15b57dc328.
+Nevermind, `0.13.22` is still the latest non-nightly release. Closing.
