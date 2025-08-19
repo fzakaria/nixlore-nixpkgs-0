@@ -1,13 +1,13 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
-Date: Tue, 19 Aug 2025 11:34:48 +0000
-Message-ID: <434791.rc2284967093@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 11:36:19 +0000
+Message-ID: <434791.rc2284970051@nixpkgs.nixlore.dev>
 In-Reply-To: <434791.rc2284335215@nixpkgs.nixlore.dev>
 References: <434791@nixpkgs.nixlore.dev> <434791.rc2284335215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#discussion_r2284967093
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#discussion_r2284970051
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  x86_64-darwin.sha256 = "163f07aa74wl29jk4csbp535rl4shsbxh2f4kkdbzi23m8fvmpx4";
 > +  aarch64-darwin.sha256 = "0pg617rb5kh3d3ci2sl25h2dci8p312igdl6sjjxmkr2ph70sbzp";
 
-Wait, hold on. let me see if i can implement it
+It shouldn't be too difficult, I don't think. You can use `nix hash convert` to convert the existing hashes.
