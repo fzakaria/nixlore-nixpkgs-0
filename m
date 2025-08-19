@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: use getOutput for MODULE_DIR
-Date: Tue, 19 Aug 2025 13:02:24 +0000
-Message-ID: <434983.merged.1755608544@nixpkgs.nixlore.dev>
-In-Reply-To: <434983@nixpkgs.nixlore.dev>
-References: <434983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2025.3.0 -> 2025.6.0
+Date: Tue, 19 Aug 2025 13:03:40 +0000
+Message-ID: <434721.c3200676052@nixpkgs.nixlore.dev>
+In-Reply-To: <434721@nixpkgs.nixlore.dev>
+References: <434721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434983
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434721#issuecomment-3200676052
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f20293476b594398cbf6476891d7c352515577a.
+Converted it to draft. I have time, and I'm checking to see if I can patch whatever needs to be patched.
