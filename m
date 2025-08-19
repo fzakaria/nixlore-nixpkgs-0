@@ -1,30 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tinygrad: 0.10.3 -> 0.11.0
-Date: Tue, 19 Aug 2025 21:55:42 +0000
-Message-ID: <435102.c3202365511@nixpkgs.nixlore.dev>
-In-Reply-To: <435102@nixpkgs.nixlore.dev>
-References: <435102@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tor-browser_14.5.5_=E2=86=92_14.5.6?=
+Date: Tue, 19 Aug 2025 21:57:18 +0000
+Message-ID: <435109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435102#issuecomment-3202365511
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435109
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so fast!
->
-> need some test skips on `test_llm_tokenizer` and maybe a few other places for internet access?
->
-> ```
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_basic - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_bytes - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_control_char - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_early_tokenize - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_pat - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_repeat - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_special1 - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_mnist_dataset.py::TestDataset::test_dataset_is_realized - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> tinygrad> FAILED test/unit/test_llm_tokenizer.py::TestLLMTokenizer::test_llama_special2 - urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-> ```
-Done!
+### Nixpkgs version
+
+- Stable (25.05)
+
+### Package name
+
+14.5.5
+
+### Upstream version
+
+14.5.6
+
+### Nixpkgs version
+
+tor-browser
+
+### Changelog
+
+https://blog.torproject.org/new-release-tor-browser-1456/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@felschr @panicgh @joachifm @hax404
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435109
