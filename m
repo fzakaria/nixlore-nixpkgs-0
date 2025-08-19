@@ -1,17 +1,94 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.5.9.* -> 6.5.10.*
-Date: Tue, 19 Aug 2025 15:10:27 +0000
-Message-ID: <435011.c3201157555@nixpkgs.nixlore.dev>
-In-Reply-To: <435011@nixpkgs.nixlore.dev>
-References: <435011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: clean unused hunks from CMakeLists.txt patch
+Date: Tue, 19 Aug 2025 15:11:10 +0000
+Message-ID: <435016.c3201160138@nixpkgs.nixlore.dev>
+In-Reply-To: <435016@nixpkgs.nixlore.dev>
+References: <435016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435011#issuecomment-3201157555
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435016#issuecomment-3201160138
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @Yarny0 can you rerun CI? Maybe it's an intermittent issue.
+## `nixpkgs-review` result
 
-Not sure how to do that.  I `git commit --amend`'ed the commit and force-pushed.  Let's see...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435016`
+Commit: `e6fc252db19d2d16c5c72774931474dce062744d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- mujoco
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mujoco
+- python312Packages.mujoco-mjx
+- python312Packages.mujoco-mjx.dist
+- python312Packages.mujoco.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
