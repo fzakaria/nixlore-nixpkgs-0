@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.openrgb-python: 0.3.3 -> 0.3.5
-Date: Tue, 19 Aug 2025 18:23:01 +0000
-Message-ID: <435061.patch.a26d1e50290c@nixpkgs.nixlore.dev>
-In-Reply-To: <435061@nixpkgs.nixlore.dev>
-References: <435061@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_envoy_1.34.2_=E2=86=92_1.35.1?=
+Date: Tue, 19 Aug 2025 18:24:51 +0000
+Message-ID: <435062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435061/commits/a26d1e50290c9987b0c99ff061e1b8e90f6672cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435062
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openrgb-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/openrgb-python/default.nix b/pkgs/development/python-modules/openrgb-python/default.nix
-index da2282506af1..c8569e645056 100644
---- a/pkgs/development/python-modules/openrgb-python/default.nix
-+++ b/pkgs/development/python-modules/openrgb-python/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "openrgb-python";
--  version = "0.3.3";
-+  version = "0.3.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XQnxYfs7VouABBNBg7mXT3XGfbEP3PNZzVO8TlTpSUc=";
-+    hash = "sha256-06efPdVHkZG9uR1W+bQcZzxqqEYXlKpmuXmiRk36TZA=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (25.11)
+
+### Package name
+
+envoy
+
+### Upstream version
+
+1.35.1
+
+### Nixpkgs version
+
+1.34.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Our current Envoy package only builds with Bazel 6, which will go EOL by the release of 25.11. Bumping to Bazel 7 doesn’t work and the complex patches we apply to the build system do not cleanly apply when bumping. Upstream is on Bazel 7, and there have been CVEs since the version we are on.
+
+### Notify maintainers
+
+@lukegb
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435062
