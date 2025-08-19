@@ -1,53 +1,60 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_fstar:_2025.03.25_=E2=86=92_2025.08.07?=
-Date: Tue, 19 Aug 2025 04:34:56 +0000
-Message-ID: <434902@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_fstar:_2025.03.25_=E2=86=92_2025.08.07?=
+Date: Tue, 19 Aug 2025 04:34:57 +0000
+Message-ID: <434902.patch.1eff09f25de4@nixpkgs.nixlore.dev>
+In-Reply-To: <434902@nixpkgs.nixlore.dev>
+References: <434902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434902/commits/1eff09f25de4149c1898ae577495f28151665b41
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fs/fstar/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434902
-base-commit: 97eb7ee0da337d385ab015a23e15022c865be75c
+diff --git a/pkgs/by-name/fs/fstar/package.nix b/pkgs/by-name/fs/fstar/package.nix
+index 03f9d1cbfa26..fc810157836f 100644
+--- a/pkgs/by-name/fs/fstar/package.nix
++++ b/pkgs/by-name/fs/fstar/package.nix
+@@ -1,7 +1,6 @@
+ {
+   callPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   installShellFiles,
+   lib,
+   makeWrapper,
+@@ -14,26 +13,19 @@
+ 
+ let
+   # The version of ocaml fstar uses.
+-  ocamlPackages = ocaml-ng.ocamlPackages_4_14;
++  ocamlPackages = ocaml-ng.ocamlPackages_5_3;
+ 
+   fstarZ3 = callPackage ./z3 { };
+ in
+ ocamlPackages.buildDunePackage rec {
+   pname = "fstar";
+-  version = "2025.03.25";
++  version = "2025.08.07";
+ 
+   src = fetchFromGitHub {
+     owner = "FStarLang";
+     repo = "FStar";
+     rev = "v${version}";
+-    hash = "sha256-PhjfThXF6fJlFHtNEURG4igCnM6VegWODypmRvnZPdA=";
+-  };
+-
+-  # Compatibility with sedlex ≥ 3.5
+-  patches = fetchpatch {
+-    url = "https://github.com/FStarLang/FStar/commit/11aff952b955d2c9582515ee2d64ca6993ce1b73.patch";
+-    hash = "sha256-HlppygegUAYYPDVSzFJvMHXdDSoug636bFa19v3TGkc=";
+-    excludes = [ "fstar.opam" ];
++    hash = "sha256-IfwMLMbyC1+iPIG48zm6bzhKCHKPOpVaHdlLhU5g3co=";
+   };
+ 
+   nativeBuildInputs = [
