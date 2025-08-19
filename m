@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/config/zram: `zramSwap.memoryMax` accepts value max at 50% of memory
-Date: Tue, 19 Aug 2025 18:42:13 +0000
-Message-ID: <435031.c3201813946@nixpkgs.nixlore.dev>
-In-Reply-To: <435031@nixpkgs.nixlore.dev>
-References: <435031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible: 11.8.0 -> 11.9.0
+Date: Tue, 19 Aug 2025 18:45:51 +0000
+Message-ID: <434975.r3133449376@nixpkgs.nixlore.dev>
+In-Reply-To: <434975@nixpkgs.nixlore.dev>
+References: <434975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435031#issuecomment-3201813946
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434975#pullrequestreview-3133449376
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably just deprecate this module in favour of the RFC 42‐compliant `services.zram-generator` that it is now a shim for.
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
