@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-slim_24: 24.5.0 -> 24.6.0
-Date: Tue, 19 Aug 2025 11:34:40 +0000
-Message-ID: <434964.patch.f8b837622dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <434964@nixpkgs.nixlore.dev>
-References: <434964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
+Date: Tue, 19 Aug 2025 11:34:48 +0000
+Message-ID: <434791.rc2284967093@nixpkgs.nixlore.dev>
+In-Reply-To: <434791.rc2284335215@nixpkgs.nixlore.dev>
+References: <434791@nixpkgs.nixlore.dev> <434791.rc2284335215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434964/commits/f8b837622dd095fcfa0aa3e6ee010d98f0677586
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#discussion_r2284967093
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
+> @@ -26,10 +26,10 @@ let
+> [...]
+> -  x86_64-linux.sha256 = "12ms6knzaawryf7qisfnj5fj7v1icvkq7r0fpw55aajm7y0mpmf0";
+> -  aarch64-linux.sha256 = "0qgvasic531crlckwqn8mm9aimm7kliab2y7i264k60pb8h5spmp";
+> -  x86_64-darwin.sha256 = "1dam3ig7z21vi6icd4ww46smgn4d7kis3r51h0r5cvi8mc9ahq1i";
+> -  aarch64-darwin.sha256 = "0wysa3kacxryv1g1rmqm4ikjv9hfp1bqjcv1yn8drsi80zscm4lj";
+> +  x86_64-linux.sha256 = "0mfmy6zj70z5003yzpj364vycv9sdmvnv43yk0rbvx4giral9d0s";
+> +  aarch64-linux.sha256 = "1y1lpznml7rabcy23gj04s42g6hji4qvmmidg98yaaic27cr9dvc";
+> +  x86_64-darwin.sha256 = "163f07aa74wl29jk4csbp535rl4shsbxh2f4kkdbzi23m8fvmpx4";
+> +  aarch64-darwin.sha256 = "0pg617rb5kh3d3ci2sl25h2dci8p312igdl6sjjxmkr2ph70sbzp";
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 5fd447dd5031..39db9d1328bf 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "24.5.0";
--  sha256 = "f1ba96204724bd1c6de7758e08b3718ba0b45d87fb3bebd7e30097874ccc8130";
-+  version = "24.6.0";
-+  sha256 = "8ad5c387b5d55d8f3b783b0f1b21bae03a3b3b10ac89a25d266cffa7b795e842";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Wait, hold on. let me see if i can implement it
