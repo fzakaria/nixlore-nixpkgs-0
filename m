@@ -1,82 +1,34 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_5: unpin go compiler
-Date: Tue, 19 Aug 2025 17:45:29 +0000
-Message-ID: <435055.patch.ff0316ae3b69@nixpkgs.nixlore.dev>
-In-Reply-To: <435055@nixpkgs.nixlore.dev>
-References: <435055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] chromium,electron: fix build with rust 1.89.0
+Date: Tue, 19 Aug 2025 17:47:49 +0000
+Message-ID: <434962.rc2285931190@nixpkgs.nixlore.dev>
+In-Reply-To: <434962.rc2285746607@nixpkgs.nixlore.dev>
+References: <434962@nixpkgs.nixlore.dev> <434962.rc2285746607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435055/commits/ff0316ae3b69f4230a1ca34414b38a409b12db79
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434962#discussion_r2285931190
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/etcd/3_5/default.nix | 28 +++++++++++++++++++---------
- pkgs/top-level/all-packages.nix   |  4 +---
- 2 files changed, 20 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+> @@ -151,6 +131,15 @@ in
+> [...]
+> +    # Fix build with Rust 1.89.0
+> +    ++ lib.optionals (lib.versionOlder info.version "38") [
+> +      # https://chromium-review.googlesource.com/c/chromium/src/+/6624733
+> +      (fetchpatch {
+> +        name = "Define-rust-no-alloc-shim-is-unstable-v2.patch";
+> +        url = "https://github.com/chromium/chromium/commit/6aae0e2353c857d98980ff677bf304288d7c58de.patch";
+> +        hash = "sha256-Dd38c/0hiH+PbGPJhhEFuW6kUR45A36XZqOVExoxlhM=";
+> +      })
 
-diff --git a/pkgs/servers/etcd/3_5/default.nix b/pkgs/servers/etcd/3_5/default.nix
-index 6d0234c6cbd1..c7a96d2af453 100644
---- a/pkgs/servers/etcd/3_5/default.nix
-+++ b/pkgs/servers/etcd/3_5/default.nix
-@@ -1,10 +1,12 @@
- {
--  lib,
-+  applyPatches,
-   buildGoModule,
-   fetchFromGitHub,
--  symlinkJoin,
--  nixosTests,
-+  fetchpatch,
-   k3s,
-+  lib,
-+  nixosTests,
-+  symlinkJoin,
- }:
- 
- let
-@@ -14,13 +16,21 @@ let
-   etcdUtlVendorHash = "sha256-S2pje2fTDaZwf6jnyE2YXWcs/fgqF51nxCVfEwg0Gsw=";
-   etcdCtlVendorHash = "sha256-lZ6o0oWUsc3WiCa87ynm7UAG6VxTf81a301QMSPOvW0=";
- 
--  src = fetchFromGitHub {
--    owner = "etcd-io";
--    repo = "etcd";
--    rev = "v${version}";
--    hash = etcdSrcHash;
--  };
-+  src = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "etcd-io";
-+      repo = "etcd";
-+      tag = "v${version}";
-+      hash = etcdSrcHash;
-+    };
- 
-+    patches = [
-+      (fetchpatch {
-+        url = "https://github.com/etcd-io/etcd/commit/31650ab0c8df43af05fc4c13b48ffee59271eec7.patch";
-+        hash = "sha256-Q94HOLFx2fnb61wMQsAUT4sIBXfxXqW9YEayukQXX18=";
-+      })
-+    ];
-+  };
-   env = {
-     CGO_ENABLED = 0;
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c60ad7b5884..53991056a616 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9982,9 +9982,7 @@ with pkgs;
- 
-   etcd = etcd_3_5;
-   etcd_3_4 = callPackage ../servers/etcd/3_4 { };
--  etcd_3_5 = callPackage ../servers/etcd/3_5 {
--    buildGoModule = buildGo123Module;
--  };
-+  etcd_3_5 = callPackage ../servers/etcd/3_5 { };
- 
-   prosody = callPackage ../servers/xmpp/prosody {
-     withExtraLibs = [ ];
+The changes in rust-1.89-mismatched_lifetime_syntaxes are required for old electron versions (in the chromium-134- variant), new electron versions (in the chromium-138- variant) and for the current chromium version (also in the chromium-138- variant).
+
+I found it more readable having the two versions of rust-1.89-mismatched_lifetime_syntaxes in one place, rather than
+
+- adding !isElectron in the chromium drv and duplicating the patch in electron
+- or version-gating the chromium-138- patch so that it is only added to versions where it applies, and having the chromium-134- patch only in electron
+
+If that is fine with you, we could move both versions of the patch to electron once chromium and ungoogled-chromium are updated to a version which includes the change.
