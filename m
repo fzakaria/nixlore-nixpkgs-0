@@ -1,31 +1,15 @@
-From: "notwinder" <winderdawshmaster@gmail.com>
+From: "joslynesser" <joslynesser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.11.15 -> 1.12.1
-Date: Tue, 19 Aug 2025 01:45:18 +0000
-Message-ID: <434883.patch.0a168947b37c@nixpkgs.nixlore.dev>
-In-Reply-To: <434883@nixpkgs.nixlore.dev>
-References: <434883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 1.2.0 -> 1.3.0
+Date: Tue, 19 Aug 2025 01:47:07 +0000
+Message-ID: <434800.c3198945430@nixpkgs.nixlore.dev>
+In-Reply-To: <434800@nixpkgs.nixlore.dev>
+References: <434800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434883/commits/0a168947b37ce8af6b57650edd0c672c9b049d33
-X-GitHub-Login: NotWinder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434800#issuecomment-3198945430
+X-GitHub-Login: joslynesser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 6f558689e0d5..b44c2f0faff2 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.11.15";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
+Figured out the error. It looks like `1.3.0` introduced a dependency on `librusty_v8`, which needs to be fetched due to package build running in sandbox mode without network access. Followed the strategy used in the `deno` package: https://github.com/NixOS/nixpkgs/blob/c14b2ae67e4841451196a09476d5fbe4ec3faf55/pkgs/by-name/de/deno/package.nix
