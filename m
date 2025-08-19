@@ -1,26 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frigate: 0.15.2 -> 0.16.0
-Date: Tue, 19 Aug 2025 19:17:11 +0000
-Message-ID: <434881.rc2286124357@nixpkgs.nixlore.dev>
-In-Reply-To: <434881.rc2285984643@nixpkgs.nixlore.dev>
-References: <434881@nixpkgs.nixlore.dev> <434881.rc2285984643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
+Date: Tue, 19 Aug 2025 19:20:39 +0000
+Message-ID: <434890.c3201941590@nixpkgs.nixlore.dev>
+In-Reply-To: <434890@nixpkgs.nixlore.dev>
+References: <434890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434881#discussion_r2286124357
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#issuecomment-3201941590
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -195,9 +197,11 @@ in
->  
->      checkConfig = mkOption {
->        type = bool;
-> -      default = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
-> -      defaultText = literalExpression ''
-> +      default =
->          pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform
-> +        && (!pkgs.stdenv.hostPlatform.isAarch64);
+> This feels cleaner! Made a few extra suggestions.
 
-See the commit message.
+resolved the comments and was also able to make this a bit smaller as we don't need the extra nativeBuildInputs
