@@ -1,57 +1,56 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peazip: restructure of icon install, addition of 48px icons
-Date: Tue, 19 Aug 2025 23:51:04 +0000
-Message-ID: <435127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] peazip: restructure of icon install, addition of 48px icons
+Date: Tue, 19 Aug 2025 23:51:05 +0000
+Message-ID: <435127.patch.3548ae103e64@nixpkgs.nixlore.dev>
+In-Reply-To: <435127@nixpkgs.nixlore.dev>
+References: <435127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435127/commits/3548ae103e64c37094668228d4a17a3849d314f5
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- the postInstall phase had a bunch of mkdir commands that could've been a for loop. they were not made into a for loop. this is less feasable for the icon copy operations as those are in very specific directories and copy very specific files.
-- the 48px icons have been added (fixes #421876)
-- substitute's deprecated --replace option has been replaced with --replace-fail (most appropriate in this instance)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pe/peazip/package.nix | 27 +++++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435127
-base-commit: 5be22e0b0c26ff4b803243e7af04a64de8401f4d
+diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
+index 06baea3e7fa4..5386e37d8ffb 100644
+--- a/pkgs/by-name/pe/peazip/package.nix
++++ b/pkgs/by-name/pe/peazip/package.nix
+@@ -96,12 +96,27 @@ stdenv.mkDerivation (finalAttrs: {
+     install -D res/share/batch/freedesktop_integration/KDE-servicemenus/KDE3-konqueror/*.desktop -t $out/share/apps/konqueror/servicemenus
+ 
+     # Install desktop entries's icons
+-    mkdir -p $out/share/icons/hicolor/256x256/apps
+-    ln -s $out/share/peazip/icons/peazip.png -t $out/share/icons/hicolor/256x256/apps/
+-    mkdir $out/share/icons/hicolor/256x256/mimetypes
+-    ln -s $out/share/peazip/icons/peazip_{7z,zip,cd}.png $out/share/icons/hicolor/256x256/mimetypes/
+-    mkdir $out/share/icons/hicolor/256x256/actions
+-    ln -s $out/share/peazip/icons/peazip_{add,extract,convert}.png $out/share/icons/hicolor/256x256/actions/
++    for size in {48,256}; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      mkdir $out/share/icons/hicolor/"$size"x"$size"/mimetypes
++      mkdir $out/share/icons/hicolor/"$size"x"$size"/actions
++    done
++
++    pushd res/share/batch/freedesktop_integration
++
++    cp peazip.png $out/share/icons/hicolor/256x256/apps/
++    pushd additional-desktop-files
++    cp peazip_{7z,cd,zip}.png $out/share/icons/hicolor/256x256/mimetypes/
++    cp peazip_{add,extract,convert}.png $out/share/icons/hicolor/256x256/actions/
++    popd
++
++    pushd alternative-icons/48px
++    # for some reason the maintainer only made 48px version of *some* icons
++    cp peazip.png $out/share/icons/hicolor/48x48/apps/
++    cp peazip_{add,extract}.png $out/share/icons/hicolor/48x48/actions/
++    popd
++
++    popd
+ 
+     runHook postInstall
+   '';
