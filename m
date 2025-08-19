@@ -1,23 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move to by-name part 3
-Date: Tue, 19 Aug 2025 19:40:27 +0000
-Message-ID: <434924.rc2286168728@nixpkgs.nixlore.dev>
-In-Reply-To: <434924.patch.890d03374fed@nixpkgs.nixlore.dev>
-References: <434924@nixpkgs.nixlore.dev> <434924.patch.890d03374fed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 0.20.0 -> 1.0.0
+Date: Tue, 19 Aug 2025 19:42:41 +0000
+Message-ID: <434888.r3133607479@nixpkgs.nixlore.dev>
+In-Reply-To: <434888@nixpkgs.nixlore.dev>
+References: <434888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434924#discussion_r2286168728
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434888#pullrequestreview-3133607479
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jm/jmol/package.nix b/pkgs/by-name/jm/jmol/package.nix
-> @@ -4,7 +4,7 @@
->    fetchurl,
->    unzip,
->    makeDesktopItem,
-> -  jre,
-> +  jre8,
+Approved.
 
-This would break existing in-place overrides due to the attribute name changing. Is that something we are concerned about?
+I have been running `1.0.0-rc.0` and `1.0.0` with the same hashes in conjunction with `1.136.0rc1`, `1.136.0rc2` and `1.136.0` for almost two weeks now without any problems
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
