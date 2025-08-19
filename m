@@ -1,15 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "xavwe" <xavwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zed-editor_0.189.5_=E2=86=92_0.199.10?=
-Date: Tue, 19 Aug 2025 15:50:51 +0000
-Message-ID: <434866.c3201302639@nixpkgs.nixlore.dev>
-In-Reply-To: <434866@nixpkgs.nixlore.dev>
-References: <434866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-nerdy: init at 0.0.8
+Date: Tue, 19 Aug 2025 15:50:59 +0000
+Message-ID: <434862.rc2285682296@nixpkgs.nixlore.dev>
+In-Reply-To: <434862.rc2285616559@nixpkgs.nixlore.dev>
+References: <434862@nixpkgs.nixlore.dev> <434862.rc2285616559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434866#issuecomment-3201302639
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434862#discussion_r2285682296
+X-GitHub-Login: xavwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I will use the according chaotic Nyx flake output, thanks!
+> diff --git a/pkgs/by-name/ro/rofi-nerdy/package.nix b/pkgs/by-name/ro/rofi-nerdy/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    owner = "Rolv-Apneseth";
+> +    repo = "rofi-nerdy";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Sfo9p/4aqR6DRo7mXihQpn0MvVCFPh/izNQiVEzk/LM=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+
+It got merged. I will now edit the `package.nix` file...
