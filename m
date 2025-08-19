@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppxlib:_0.33.0_=E2=86=92_0.36.0?=
-Date: Tue, 19 Aug 2025 04:17:40 +0000
-Message-ID: <433017.merged.1755577060@nixpkgs.nixlore.dev>
-In-Reply-To: <433017@nixpkgs.nixlore.dev>
-References: <433017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kylin-virtual-keyboard: init at 4.20.1.0
+Date: Tue, 19 Aug 2025 04:29:06 +0000
+Message-ID: <432767.r3130620154@nixpkgs.nixlore.dev>
+In-Reply-To: <432767@nixpkgs.nixlore.dev>
+References: <432767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433017
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432767#pullrequestreview-3130620154
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97eb7ee0da337d385ab015a23e15022c865be75c.
+Changes requested.
+
+Cleanup
