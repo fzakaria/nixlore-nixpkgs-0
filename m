@@ -1,39 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
-Date: Tue, 19 Aug 2025 19:24:22 +0000
-Message-ID: <434890.rc2286138048@nixpkgs.nixlore.dev>
-In-Reply-To: <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
-References: <434890@nixpkgs.nixlore.dev> <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frigate: 0.15.2 -> 0.16.0
+Date: Tue, 19 Aug 2025 19:27:44 +0000
+Message-ID: <434881.rc2286144395@nixpkgs.nixlore.dev>
+In-Reply-To: <434881.rc2285984643@nixpkgs.nixlore.dev>
+References: <434881@nixpkgs.nixlore.dev> <434881.rc2285984643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#discussion_r2286138048
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434881#discussion_r2286144395
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-> @@ -99,6 +99,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +
-> +      # resource dir + builtins from the unwrapped clang
-> +      resourceDir = "${clang-unwrapped.lib}/lib/clang/${major-version}";
-> +      includeDir = "${libclang-unwrapped}/lib/clang/${major-version}/include";
-> +    in
-> +    {
-> +      CC_wasm32_unknown_unknown = "${clang-unwrapped}/bin/clang";
-> +      CFLAGS_wasm32_unknown_unknown = "-isystem ${includeDir} -resource-dir ${resourceDir}";
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -195,9 +197,11 @@ in
+>  
+>      checkConfig = mkOption {
+>        type = bool;
+> -      default = pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform;
+> -      defaultText = literalExpression ''
+> +      default =
+>          pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform
+> +        && (!pkgs.stdenv.hostPlatform.isAarch64);
 
-```suggestion
-      inherit (llvmPackages) clang-unwrapped;
-      major-version = builtins.head (builtins.splitVersion clang-unwrapped.version);
-
-      # resource dir + builtins from the unwrapped clang
-      resourceDir = "${lib.getLib clang-unwrapped}/lib/clang/${major-version}";
-      includeDir = "${lib.getLib llvmPackages.libclang}/lib/clang/${major-version}/include";
-    in
-    {
-      CC_wasm32_unknown_unknown = lib.getExe clang-unwrapped;
-      CFLAGS_wasm32_unknown_unknown = "-isystem ${includeDir} -resource-dir ${resourceDir}";
-```
-Even simpler ;)
+But that's a runtime issue on *some* hardware that's missing features. I don't see why it should be blocked for all aarch64 hosts.
