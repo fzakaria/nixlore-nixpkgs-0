@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "python312Packages.tensorflow: 2.19.0 -> 2.19.1"
-Date: Tue, 19 Aug 2025 20:19:25 +0000
-Message-ID: <435084.r3133703546@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 20:19:55 +0000
+Message-ID: <435084.merged.1755634795@nixpkgs.nixlore.dev>
 In-Reply-To: <435084@nixpkgs.nixlore.dev>
 References: <435084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435084#pullrequestreview-3133703546
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435084
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as 6043886dd84e14946ca8d72ce66efe7d3a5ae160.
