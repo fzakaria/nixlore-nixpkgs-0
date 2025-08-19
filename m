@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnsh: init at 0.1.5
-Date: Tue, 19 Aug 2025 01:56:24 +0000
-Message-ID: <430126.rc2283871782@nixpkgs.nixlore.dev>
-In-Reply-To: <430126.rc2282685707@nixpkgs.nixlore.dev>
-References: <430126@nixpkgs.nixlore.dev> <430126.rc2282685707@nixpkgs.nixlore.dev>
+Subject: Re: Package request: PixiEditor
+Date: Tue, 19 Aug 2025 02:06:44 +0000
+Message-ID: <430314.c3198972725@nixpkgs.nixlore.dev>
+In-Reply-To: <430314@nixpkgs.nixlore.dev>
+References: <430314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430126#discussion_r2283871782
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430314#issuecomment-3198972725
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rn/rnsh/package.nix b/pkgs/by-name/rn/rnsh/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "acehoss";
-> +    repo = pname;
-> +    tag = "release/v${version}";
-> +    hash = "sha256-Dog5InfCRCxqe9pXpCAPdqGbEz2SvNOGq4BvR8oM05o=";
-> +  };
-> +
-> +  doCheck = true;
+Hi again. We've changed our policies recently, and unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-I think this is supposed to be a string truncation, so `f"{stream.name:.8} "` instead.
+That said, **we still encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
