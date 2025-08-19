@@ -1,17 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 25.07.26.04 -> 25.08.17.03
-Date: Tue, 19 Aug 2025 08:35:02 +0000
-Message-ID: <434910.r3131309517@nixpkgs.nixlore.dev>
-In-Reply-To: <434910@nixpkgs.nixlore.dev>
-References: <434910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nextcloud August updates
+Date: Tue, 19 Aug 2025 08:35:19 +0000
+Message-ID: <434760.r3131310433@nixpkgs.nixlore.dev>
+In-Reply-To: <434760@nixpkgs.nixlore.dev>
+References: <434760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434910#pullrequestreview-3131309517
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434760#pullrequestreview-3131310433
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Reviewed-by: britter <britter@users.noreply.github.com>
