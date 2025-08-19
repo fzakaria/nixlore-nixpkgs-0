@@ -1,32 +1,58 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] radicle-node: use canonical release reference
-Date: Tue, 19 Aug 2025 19:17:00 +0000
-Message-ID: <435071.patch.cda70f9efa65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] radicle-node: depend on gitMinimal instead of git
+Date: Tue, 19 Aug 2025 19:17:01 +0000
+Message-ID: <435071.patch.d6b07e06cc2e@nixpkgs.nixlore.dev>
 In-Reply-To: <435071@nixpkgs.nixlore.dev>
 References: <435071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435071/commits/cda70f9efa652d2d9d10e95909e660b0139b3e6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435071/commits/d6b07e06cc2ebe5698c2672ac02d644a9b54e0b3
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/radicle-node/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/ra/radicle-node/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 5d8100c6c41c..575be9bdd70c 100644
+index 575be9bdd70c..8f9f339fbea4 100644
 --- a/pkgs/by-name/ra/radicle-node/package.nix
 +++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -25,8 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "z3gqcJUoA1n9HaHKufZs5FCSGazv5";
--    node = "z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM";
--    tag = "v${finalAttrs.version}";
-+    tag = "releases/${finalAttrs.version}";
-     hash = "sha256-0gK+fM/YGGpxlcR1HQixbLK0/sv+HH29h6ajEP2w2pI=";
-     leaveDotGit = true;
-     postFetch = ''
+@@ -1,7 +1,7 @@
+ {
+   asciidoctor,
+   fetchFromRadicle,
+-  git,
++  gitMinimal,
+   installShellFiles,
+   jq,
+   lib,
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+     makeWrapper
+   ];
+-  nativeCheckInputs = [ git ];
++  nativeCheckInputs = [ gitMinimal ];
+ 
+   preBuild = ''
+     export GIT_HEAD=$(<$src/.git_head)
+@@ -90,7 +90,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       wrapProgram "$program" \
+         --prefix PATH : "${
+           lib.makeBinPath [
+-            git
++            gitMinimal
+             man-db
+             openssh
+             xdg-utils
+@@ -125,7 +125,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+             rad debug | jq -e '
+                 (.sshVersion | contains("${openssh.version}"))
+               and
+-                (.gitVersion | contains("${git.version}"))
++                (.gitVersion | contains("${gitMinimal.version}"))
+             '
+ 
+             touch $out
