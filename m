@@ -1,36 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] postgresql18Packages.pg_hint_plan: init at 1.8.0
-Date: Tue, 19 Aug 2025 08:19:41 +0000
-Message-ID: <434936.patch.ed5eed65d7ad@nixpkgs.nixlore.dev>
-In-Reply-To: <434936@nixpkgs.nixlore.dev>
-References: <434936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.05] discord: update various
+Date: Tue, 19 Aug 2025 08:20:09 +0000
+Message-ID: <434937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434936/commits/ed5eed65d7add9e88a4ed0c3f158e203eb0620f3
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/ossc-db/pg_hint_plan/releases/tag/REL18_1_8_0
----
- pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #434645.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
-index 3b98d5db6148..9e3cc3bd3fc1 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
-@@ -7,7 +7,10 @@
- 
- let
-   sources = {
--    # For v18, see https://github.com/ossc-db/pg_hint_plan/issues/224
-+    "18" = {
-+      version = "1.8.0";
-+      hash = "sha256-QsDppGN5TE7CSii3mNmwqT/riNNjyRTJk6d6Xcf0JMw=";
-+    };
-     "17" = {
-       version = "1.7.1";
-       hash = "sha256-9GKqyrNpi80I4WWIiRN8zeXBm5bkRuzOWrZVfpYOzag=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/434937
+base-commit: b6830a2741e01938561f5fc547e26d924cd6aae2
