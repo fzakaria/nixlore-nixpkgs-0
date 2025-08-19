@@ -1,89 +1,63 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-140-unwrapped: 140.1.0esr -> 140.2.0esr
-Date: Tue, 19 Aug 2025 22:52:58 +0000
-Message-ID: <435118.patch.9f4588925344@nixpkgs.nixlore.dev>
-In-Reply-To: <435118@nixpkgs.nixlore.dev>
-References: <435118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lanraragi: 0.9.41 -> 0.9.50
+Date: Tue, 19 Aug 2025 23:04:20 +0000
+Message-ID: <435119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435118/commits/9f458892534476a00d21c101f8c7e844c51eff29
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435119
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.2.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2025-67/
+## Description of changes
+- updated to [0.9.50](https://github.com/Difegue/LANraragi/releases/tag/v.0.9.50)
+- maintain patches, add locales and a "bail" patch
+- altered dependencies
+     - removed Logrotate [relevant upstream commit](https://github.com/Difegue/LANraragi/commit/41ec096c10cdc3089e468fc007c76807a2e36c48)
+     - changed ParallelLoops to MCEShared [relevant upstream commit](https://github.com/Difegue/LANraragi/commit/30999af5ca1a625ff2a65497d40f412b8549a51d)
+     - updated relevant perl packages
+     - better organisation of perl depedencies
 
-Fixes: CVE-2025-9179, CVE-2025-9180, CVE-2025-9181, CVE-2025-9183
-       CVE-2025-9184, CVE-2025-9185
+I do want to note that it's currently a draft as I'm interested in adding proper plugin and theme support. That would either involve patching the source to allow a package override or adding to the [services.lanraragi](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lanraragi.nix) module
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../browsers/firefox/packages/firefox-esr-140.nix |  4 ++--
- .../build-mozilla-mach/139-relax-apple-sdk.patch  | 13 -------------
- pkgs/build-support/build-mozilla-mach/default.nix | 15 +++++++++------
- 3 files changed, 11 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/build-support/build-mozilla-mach/139-relax-apple-sdk.patch
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 0364f6122a01..7cedf9d0f095 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.1.0esr";
-+  version = "140.2.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "1b5caff9b381cd449c40d148542501f7a31a7151a3f2f888e789c9743af8ee1d1eddbd970f8c0054902d1e1d739221db0cfcf1dc6ab704bb83bbb7b7b6a20055";
-+    sha512 = "e4597c4d83ae1a84fce9248fe6ca652af6c3615607fc8973bd917bfdbd2abbceca937fe4c629c0cdc89fa0a5c846b5e2d8a4b44dabf7feb201deb382de0ccc5b";
-   };
- 
-   meta = {
-diff --git a/pkgs/build-support/build-mozilla-mach/139-relax-apple-sdk.patch b/pkgs/build-support/build-mozilla-mach/139-relax-apple-sdk.patch
-deleted file mode 100644
-index 3c7e1271889a..000000000000
---- a/pkgs/build-support/build-mozilla-mach/139-relax-apple-sdk.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/build/moz.configure/toolchain.configure b/build/moz.configure/toolchain.configure
--index 769ac0379045..160734dd386d 100644
----- a/build/moz.configure/toolchain.configure
--+++ b/build/moz.configure/toolchain.configure
--@@ -233,7 +233,7 @@ with only_when(host_is_osx | target_is_osx):
--     )
-- 
--     def mac_sdk_min_version():
---        return "15.4"
--+        return "15.2"
-- 
--     @depends(
--         "--with-macos-sdk",
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 43928cdccb2d..75e94c5ccfd8 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -316,12 +316,15 @@ buildStdenv.mkDerivation {
-       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
-       ./139-wayland-drag-animation.patch
-     ]
--    ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "141.0.2") [
--      ./139-relax-apple-sdk.patch
--    ]
--    ++ lib.optionals (lib.versionAtLeast version "141.0.2") [
--      ./142-relax-apple-sdk.patch
--    ]
-+    ++
-+      lib.optionals
-+        (
-+          lib.versionAtLeast version "141.0.2"
-+          || (lib.versionAtLeast version "140.2.0" && lib.versionOlder version "141.0")
-+        )
-+        [
-+          ./142-relax-apple-sdk.patch
-+        ]
-     ++ lib.optionals (lib.versionOlder version "139") [
-       # Fix for missing vector header on macOS
-       # https://bugzilla.mozilla.org/show_bug.cgi?id=1959377
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435119
+base-commit: 7017d7ca947aadcb0c908db4f65ba58ab4508e74
