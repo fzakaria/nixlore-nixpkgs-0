@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.0.294 -> 3.0.296
-Date: Tue, 19 Aug 2025 16:41:02 +0000
-Message-ID: <435041.patch.087def039605@nixpkgs.nixlore.dev>
-In-Reply-To: <435041@nixpkgs.nixlore.dev>
-References: <435041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: 4.0.6.25-29387 -> 4.1.0.19-29668 for darwin
+Date: Tue, 19 Aug 2025 16:41:55 +0000
+Message-ID: <435017.c3201465010@nixpkgs.nixlore.dev>
+In-Reply-To: <435017@nixpkgs.nixlore.dev>
+References: <435017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435041/commits/087def039605a5a8b03a288e402f12e8e26bd2d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435017#issuecomment-3201465010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index bd5bc18d4bcd..91594d388ef3 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.294";
-+  version = "3.0.296";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${version}";
--    hash = "sha256-u7a90QObYcsZFLlKoaIanqadxrSaWEVB/FCHFBul/dI=";
-+    hash = "sha256-7LQUxUE31bFve3IyK9G+1XM6Fom888JQ2WZy2mpW9Fs=";
-     fetchSubmodules = true;
-   };
- 
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-435017-to-release-25.05 origin/release-25.05
+cd .worktree/backport-435017-to-release-25.05
+git switch --create backport-435017-to-release-25.05
+git cherry-pick -x 3507cf70c635e72c9a38daad9d61490cebcb2e88
+```
