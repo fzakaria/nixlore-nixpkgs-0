@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeyfetch: init at 1.5.0
-Date: Tue, 19 Aug 2025 21:37:30 +0000
-Message-ID: <430924.c3202313754@nixpkgs.nixlore.dev>
-In-Reply-To: <430924@nixpkgs.nixlore.dev>
-References: <430924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ifstate: init at 2.0.0
+Date: Tue, 19 Aug 2025 22:52:18 +0000
+Message-ID: <431047.rc2286541503@nixpkgs.nixlore.dev>
+In-Reply-To: <431047.patch.8d8c9633bf0a@nixpkgs.nixlore.dev>
+References: <431047@nixpkgs.nixlore.dev> <431047.patch.8d8c9633bf0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430924#issuecomment-3202313754
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431047#discussion_r2286541503
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
+> @@ -0,0 +1,306 @@
+> [...]
+> +      environment.etc = {
+> +        "ifstate/ifstate.initrd.yaml".source =
+> +          settingsFormat.generate "ifstate.initrd.yaml" initrdCfg.settings
+> +            initrdCfg.package;
+> +        "ifstate/ifstate.initrd-cleanup.yaml".source =
+> +          settingsFormat.generate "ifstate.initrd-cleanup.yaml" initrdCfg.cleanupSettings
+> +            initrdCfg.package;
+> +      };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5779
+Why are these being put in etc?
