@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zig_0_15: init at 0.15.0
-Date: Tue, 19 Aug 2025 13:33:46 +0000
-Message-ID: <434988.rc2285295289@nixpkgs.nixlore.dev>
-In-Reply-To: <434988.patch.ac8bce6bc107@nixpkgs.nixlore.dev>
-References: <434988@nixpkgs.nixlore.dev> <434988.patch.ac8bce6bc107@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 13:35:00 +0000
+Message-ID: <434988.rc2285298472@nixpkgs.nixlore.dev>
+In-Reply-To: <434988.rc2285295289@nixpkgs.nixlore.dev>
+References: <434988@nixpkgs.nixlore.dev> <434988.rc2285295289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434988#discussion_r2285295289
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434988#discussion_r2285298472
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    hash,
 > -  patches ? [ ],
 
-Why delete this?
+It's unused! I split it out into a separate commit
