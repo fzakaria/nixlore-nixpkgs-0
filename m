@@ -1,36 +1,47 @@
 From: "Petingoso" <petingavasco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] perlPackages.CacheFastMmap: 1.57 -> 1.60
-Date: Tue, 19 Aug 2025 23:04:22 +0000
-Message-ID: <435119.patch.5fe9d449d3cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] perlPackages.MCEShared: init at 1.893
+Date: Tue, 19 Aug 2025 23:04:23 +0000
+Message-ID: <435119.patch.c036172d1a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <435119@nixpkgs.nixlore.dev>
 References: <435119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435119/commits/5fe9d449d3cd931295e6e65e5fece661a831b8ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435119/commits/c036172d1a1a76e63fcfbe71dbf7b921102d6af6
 X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7dee6c1b06cb..ec3bdef97d89 100644
+index ec3bdef97d89..091db8a18e99 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2913,10 +2913,10 @@ with self;
- 
-   CacheFastMmap = buildPerlPackage {
-     pname = "Cache-FastMmap";
--    version = "1.57";
-+    version = "1.60";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.57.tar.gz";
--      hash = "sha256-4Es6KNmJ7bj7lur6zcK4f57MuE8EfrLifLJqp9CMx7g=";
-+      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.60.tar.gz";
-+      hash = "sha256-my07Cu8JXSxZs1akSClQ0MOiLoTm5puXu5bcwe3GQv8=";
+@@ -19713,6 +19713,24 @@ with self;
      };
-     buildInputs = [ TestDeep ];
-     meta = {
+   };
+ 
++  MCEShared = buildPerlPackage {
++    pname = "MCE-Shared";
++    version = "1.893";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MA/MARIOROY/MCE-Shared-1.893.tar.gz";
++      hash = "sha256-+kxIet+w2zyPK2qidNM9j4J/ojTGMbs689lPpKPJRi8=";
++    };
++    propagatedBuildInputs = [ MCE ];
++    meta = {
++      description = "MCE extension for sharing data supporting threads and processes";
++      homepage = "https://github.com/marioroy/mce-shared";
++      license = with lib.licenses; [
++        artistic1
++        gpl1Plus
++      ];
++    };
++  };
++
+   LogLog4perl = buildPerlPackage {
+     pname = "Log-Log4perl";
+     version = "1.57";
