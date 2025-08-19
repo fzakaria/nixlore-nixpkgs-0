@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Get julia working on aarch64-darwin (redux)
-Date: Tue, 19 Aug 2025 21:11:45 +0000
-Message-ID: <434986.rc2286344992@nixpkgs.nixlore.dev>
-In-Reply-To: <434986.patch.c43e88b708ed@nixpkgs.nixlore.dev>
-References: <434986@nixpkgs.nixlore.dev> <434986.patch.c43e88b708ed@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 21:12:06 +0000
+Message-ID: <434986.rc2286345513@nixpkgs.nixlore.dev>
+In-Reply-To: <434986.rc2286344992@nixpkgs.nixlore.dev>
+References: <434986@nixpkgs.nixlore.dev> <434986.rc2286344992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#discussion_r2286344992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#discussion_r2286345513
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Create entitlements for JIT compilation
 > +    cat > julia.entitlements << 'EOF'
 
-Maybe keep this as a separate file, heredoc is harder to read and thus harder to maintain.
+Also: why's is not handled by the upstream build system?
