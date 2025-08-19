@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] cudaPackages_{11,12_0,12_1,12_2,12_3,12_4,12_5}: drop
-Date: Tue, 19 Aug 2025 14:43:57 +0000
-Message-ID: <434827.c3201057994@nixpkgs.nixlore.dev>
-In-Reply-To: <434827@nixpkgs.nixlore.dev>
-References: <434827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.67 -> 1.0.68
+Date: Tue, 19 Aug 2025 14:44:36 +0000
+Message-ID: <434965.c3201060367@nixpkgs.nixlore.dev>
+In-Reply-To: <434965@nixpkgs.nixlore.dev>
+References: <434965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434827#issuecomment-3201057994
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434965#issuecomment-3201060367
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/435019 is now up, for which this is the remaining unmerged blocker.
+@NixOS/nixpkgs-merge-bot merge
