@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flightgear: use forked openscenegraph
-Date: Tue, 19 Aug 2025 20:36:53 +0000
-Message-ID: <432102.rc2286276036@nixpkgs.nixlore.dev>
-In-Reply-To: <432102.patch.d03caf08fd5d@nixpkgs.nixlore.dev>
-References: <432102@nixpkgs.nixlore.dev> <432102.patch.d03caf08fd5d@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 21:18:16 +0000
+Message-ID: <432102.rc2286357756@nixpkgs.nixlore.dev>
+In-Reply-To: <432102.rc2286276036@nixpkgs.nixlore.dev>
+References: <432102@nixpkgs.nixlore.dev> <432102.rc2286276036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432102#discussion_r2286276036
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432102#discussion_r2286357756
+X-GitHub-Login: guillaumematheron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  giflib,
 > +  fltk,
 
-I'd say that passing these is fine, and using `callPackage` is fine, but as it is these are just unused arguments, aren't they?
+Good catch I removed those!
