@@ -1,53 +1,68 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nxt-python: modernize, fix build
-Date: Tue, 19 Aug 2025 09:45:10 +0000
-Message-ID: <434945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nxt-python: modernize, fix build
+Date: Tue, 19 Aug 2025 09:45:11 +0000
+Message-ID: <434945.patch.e7b0cea4e74b@nixpkgs.nixlore.dev>
+In-Reply-To: <434945@nixpkgs.nixlore.dev>
+References: <434945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434945/commits/e7b0cea4e74b85340a749a1ac26825a6e29f8683
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/nxt-python/default.nix         | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/434945
-base-commit: 8c2f6c054f0710fc49b0513a7dc90d5bc9c94efd
+diff --git a/pkgs/development/python-modules/nxt-python/default.nix b/pkgs/development/python-modules/nxt-python/default.nix
+index bbe611db0734..655f9c10e481 100644
+--- a/pkgs/development/python-modules/nxt-python/default.nix
++++ b/pkgs/development/python-modules/nxt-python/default.nix
+@@ -5,8 +5,8 @@
+   poetry-core,
+   pybluez,
+   pytestCheckHook,
+-  pythonOlder,
+   pyusb,
++  pillow,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,8 +14,6 @@ buildPythonPackage rec {
+   version = "3.5.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "schodet";
+     repo = "nxt-python";
+@@ -25,7 +23,10 @@ buildPythonPackage rec {
+ 
+   build-system = [ poetry-core ];
+ 
+-  dependencies = [ pyusb ];
++  dependencies = [
++    pyusb
++    pillow
++  ];
+ 
+   optional-dependencies = {
+     bluetooth = [ pybluez ];
+@@ -35,11 +36,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "nxt" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python driver/interface for Lego Mindstorms NXT robot";
+     homepage = "https://github.com/schodet/nxt-python";
+     changelog = "https://github.com/schodet/nxt-python/releases/tag/${src.tag}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ ibizaman ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ibizaman ];
+   };
+ }
