@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.10.4 -> 1.11.0
-Date: Tue, 19 Aug 2025 21:10:38 +0000
-Message-ID: <435101.patch.f5a4b1dbdf60@nixpkgs.nixlore.dev>
-In-Reply-To: <435101@nixpkgs.nixlore.dev>
-References: <435101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvs: refactor
+Date: Tue, 19 Aug 2025 21:11:44 +0000
+Message-ID: <435098.r3133852059@nixpkgs.nixlore.dev>
+In-Reply-To: <435098@nixpkgs.nixlore.dev>
+References: <435098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435101/commits/f5a4b1dbdf6005594a7c06caeb013f4f0e1f65ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435098#pullrequestreview-3133852059
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clusterctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/clusterctl/package.nix b/pkgs/by-name/cl/clusterctl/package.nix
-index fde68338ab8a..166580a926a3 100644
---- a/pkgs/by-name/cl/clusterctl/package.nix
-+++ b/pkgs/by-name/cl/clusterctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.10.4";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${version}";
--    hash = "sha256-MMwM1hWZd1DdiymRAJrcFD4YoLqP0wrgDV5oIv7Lkxo=";
-+    hash = "sha256-OZhlHLbe/6RYcBos4QeshRq0YDDt/vDvwafV6uyJWr8=";
-   };
- 
--  vendorHash = "sha256-YFtlu9ml7ZHG+m8se4K229+kzbiBZ4+dcJhFFIH7XgA=";
-+  vendorHash = "sha256-kQ/hbeOoNO+F5NE2ZyEA902YCA/O6KbOrNwv1+tvSJM=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
+Looks good. The way you run updateScripts in nixpkgs is with
+`nix-shell maintainers/scripts/update.nix --argstr maintainer <your name>`
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
