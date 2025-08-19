@@ -1,32 +1,50 @@
-From: "Menken Philipp" <mepzbo@bosch.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/virtualbox: Enable virtualbox guest additions module on aarch64
-Date: Tue, 19 Aug 2025 10:05:56 +0000
-Message-ID: <434952.patch.fc85a7ff422f@nixpkgs.nixlore.dev>
-In-Reply-To: <434952@nixpkgs.nixlore.dev>
-References: <434952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.62.0 -> 0.63.0
+Date: Tue, 19 Aug 2025 10:09:08 +0000
+Message-ID: <434895.c3200106625@nixpkgs.nixlore.dev>
+In-Reply-To: <434895@nixpkgs.nixlore.dev>
+References: <434895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434952/commits/fc85a7ff422ffa4c7709b9fff5a361dada4f9193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434895#issuecomment-3200106625
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb36ed77b8e0edb2e09f09e01a131c60df930245)
----
- nixos/modules/virtualisation/virtualbox-guest.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
-index 68731ddc1783..66b0aeb83c7a 100644
---- a/nixos/modules/virtualisation/virtualbox-guest.nix
-+++ b/nixos/modules/virtualisation/virtualbox-guest.nix
-@@ -104,7 +104,7 @@ in
-       {
-         assertions = [
-           {
--            assertion = pkgs.stdenv.hostPlatform.isx86;
-+            assertion = pkgs.stdenv.hostPlatform.isx86 || pkgs.stdenv.hostPlatform.isAarch64;
-             message = "Virtualbox not currently supported on ${pkgs.stdenv.hostPlatform.system}";
-           }
-         ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434895`
+Commit: `436d2e38e725b2ac34ab6365f7eb815b14bbe011`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
