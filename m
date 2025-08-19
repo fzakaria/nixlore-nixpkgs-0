@@ -1,35 +1,29 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hidviz: fix path of internal library
-Date: Tue, 19 Aug 2025 12:50:26 +0000
-Message-ID: <434489.c3200631279@nixpkgs.nixlore.dev>
-In-Reply-To: <434489@nixpkgs.nixlore.dev>
-References: <434489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qman: init at 1.5.1
+Date: Tue, 19 Aug 2025 12:57:10 +0000
+Message-ID: <434438.c3200653177@nixpkgs.nixlore.dev>
+In-Reply-To: <434438@nixpkgs.nixlore.dev>
+References: <434438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434489#issuecomment-3200631279
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434438#issuecomment-3200653177
+X-GitHub-Login: AaronVerDow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > > > I had to add `documentation.man.generateCaches = true;` to my configuration.nix for this to work, but I don't think that's within the scope of an individual package.
+> > > > Added this to my personal configs, looks good and works well.
+> > > 
+> > > 
+> > > Interesting, I didn't have to enable that. What do you mean by not working?
+> > 
+> > 
+> > I get the error:
+> > ```
+> > 'apropos .' failed; did you run mandb/makewhatis?
+> > ```
+> 
+> Is `documentation.man.generateCaches = true;` slow for you? It takes forever on my machine, maybe something is blocking.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 434489`
-
-Logs: https://github.com/yapxuan/nixpkgs-review-gha/actions/runs/17070038087
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hidviz
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hidviz
+Not that I had noticed. I'm not sure how qman works without that option, on NixOS at least. Nixpkgs on another OS will probably be fine.
