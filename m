@@ -1,38 +1,124 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apko: 0.30.4 -> 0.30.5
-Date: Tue, 19 Aug 2025 11:38:55 +0000
-Message-ID: <434966.patch.104ccbb56303@nixpkgs.nixlore.dev>
-In-Reply-To: <434966@nixpkgs.nixlore.dev>
-References: <434966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.62.0 -> 0.63.0
+Date: Tue, 19 Aug 2025 11:42:22 +0000
+Message-ID: <434895.c3200405179@nixpkgs.nixlore.dev>
+In-Reply-To: <434895@nixpkgs.nixlore.dev>
+References: <434895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434966/commits/104ccbb563037198bd587f1d64b7e306ad76d0f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434895#issuecomment-3200405179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apko/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index bc9a0721a802..f0d0411adf42 100644
---- a/pkgs/by-name/ap/apko/package.nix
-+++ b/pkgs/by-name/ap/apko/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "apko";
--  version = "0.30.4";
-+  version = "0.30.5";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "apko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4bmfHgtxaoXyx6GAUTtdNr47/Weol4KqO4fnonOCkEM=";
-+    hash = "sha256-FYbk61+gVFmTynn2wywtiDIsTfMKWWO+WrZVPgV8KaU=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434895`
+Commit: `436d2e38e725b2ac34ab6365f7eb815b14bbe011`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
