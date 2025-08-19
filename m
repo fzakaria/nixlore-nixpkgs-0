@@ -1,62 +1,35 @@
-From: "dszakallas" <dszakallas@users.noreply.github.com>
+From: =?utf-8?q?D=C3=A1vid_Szak=C3=A1llas?= <5807322+dszakallas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubeconform: embed version into binary
-Date: Tue, 19 Aug 2025 19:25:07 +0000
-Message-ID: <435075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add ldflags to kubeconform
+Date: Tue, 19 Aug 2025 19:25:08 +0000
+Message-ID: <435075.patch.c2a8a9b6eca3@nixpkgs.nixlore.dev>
+In-Reply-To: <435075@nixpkgs.nixlore.dev>
+References: <435075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435075/commits/c2a8a9b6eca3d05c78327a4e57f89603b289d877
 X-GitHub-Login: dszakallas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Currently
-```bash
-$ kubeconform -v
-development
-```
-so that the installed tool cannot be conveniently version-tested.
-This PR specifies the version using the same pattern as the [upstream](https://github.com/yannh/kubeconform/blob/v0.7.0/.goreleaser.yml#L24).
-As an additional change, I also added the usual `-s -w` flags to bring down the size of the executable.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ku/kubeconform/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435075
-base-commit: 18562ddb7f1b60b902a469bf140087a99679845e
+diff --git a/pkgs/by-name/ku/kubeconform/package.nix b/pkgs/by-name/ku/kubeconform/package.nix
+index 2fcf666b5d40..6c9ce5ce1feb 100644
+--- a/pkgs/by-name/ku/kubeconform/package.nix
++++ b/pkgs/by-name/ku/kubeconform/package.nix
+@@ -15,6 +15,12 @@ buildGoModule rec {
+     sha256 = "sha256-FTUPARckpecz1V/Io4rY6SXhlih3VJr/rTGAiik4ALA=";
+   };
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${version}"
++  ];
++
+   vendorHash = null;
+ 
+   meta = with lib; {
