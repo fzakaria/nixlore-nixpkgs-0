@@ -1,17 +1,17 @@
-From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flightgear: use forked openscenegraph
-Date: Tue, 19 Aug 2025 14:57:56 +0000
-Message-ID: <432102.c3201109512@nixpkgs.nixlore.dev>
-In-Reply-To: <432102@nixpkgs.nixlore.dev>
-References: <432102@nixpkgs.nixlore.dev>
+Subject: Re: frigate: preset-vulkan requires ffmpeg-full
+Date: Tue, 19 Aug 2025 15:57:51 +0000
+Message-ID: <432298.c3201325298@nixpkgs.nixlore.dev>
+In-Reply-To: <432298@nixpkgs.nixlore.dev>
+References: <432298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432102#issuecomment-3201109512
-X-GitHub-Login: guillaumematheron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432298#issuecomment-3201325298
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> GitHub currently shows me a force-push where openscenegraph is still fully within the flightgear .nix file. Is this the intended outcome?
+With https://github.com/NixOS/nixpkgs/pull/434881 (frigate 0.16.0) you will be able to configure a custom ffmpeg package. The default will still be `ffmpeg-headless`, but this is a reasonable workaround.
 
-Sorry I messed up my commit, should be fixed now.
+https://github.com/user-attachments/assets/81a1c4be-b409-44f6-bb59-09f3ad82e792
