@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hopper
-Date: Tue, 19 Aug 2025 20:14:19 +0000
-Message-ID: <434435.closed.1755634459@nixpkgs.nixlore.dev>
-In-Reply-To: <434435@nixpkgs.nixlore.dev>
-References: <434435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: 1.1.27 -> 1.1.28
+Date: Tue, 19 Aug 2025 20:15:01 +0000
+Message-ID: <434485.r3133691237@nixpkgs.nixlore.dev>
+In-Reply-To: <434485@nixpkgs.nixlore.dev>
+References: <434485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434485#pullrequestreview-3133691237
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
