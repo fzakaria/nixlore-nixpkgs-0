@@ -1,38 +1,91 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "givtrah" <givtrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electron: fix build with rust 1.89.0
-Date: Tue, 19 Aug 2025 11:25:08 +0000
-Message-ID: <434962.patch.283050e8c7ee@nixpkgs.nixlore.dev>
-In-Reply-To: <434962@nixpkgs.nixlore.dev>
-References: <434962@nixpkgs.nixlore.dev>
+Subject: nixos/sddm: Unable to use other themes than breeze
+Date: Tue, 19 Aug 2025 11:28:25 +0000
+Message-ID: <434963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434962/commits/283050e8c7ee88b1bc3d2614449ade12b01c63cd
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434963
+X-GitHub-Login: givtrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index f2a2c60da5a8..3bc8a00dcae6 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -131,6 +131,15 @@ in
-         url = "https://github.com/chromium/chromium/commit/f8f21fb4aa01f75acbb12abf5ea8c263c6817141.patch";
-         hash = "sha256-z/aQ1oQjFZnkUeRnrD6P/WDZiYAI1ncGhOUM+HmjMZA=";
-       })
-+    ]
-+    # Fix build with Rust 1.89.0
-+    ++ lib.optionals (lib.versionOlder info.version "38") [
-+      # https://chromium-review.googlesource.com/c/chromium/src/+/6624733
-+      (fetchpatch {
-+        name = "Define-rust-no-alloc-shim-is-unstable-v2.patch";
-+        url = "https://github.com/chromium/chromium/commit/6aae0e2353c857d98980ff677bf304288d7c58de.patch";
-+        hash = "sha256-Dd38c/0hiH+PbGPJhhEFuW6kUR45A36XZqOVExoxlhM=";
-+      })
-     ];
- 
-   npmRoot = "third_party/node";
+- Unstable (25.11)
+
+### Describe the bug
+
+ services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+    theme = "breeze"; 
+};
+
+The above works. It also works if I remove the theme completely (as sddm defaults to the breeze theme). All other themes listed in "/run/current-system/sw/share/sddm/themes" does not work and gives me an un-themed SDDM.
+
+
+
+
+
+### Steps to reproduce
+
+ services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+    theme = "maldives"; 
+};
+
+### Expected behaviour
+
+I expect other themes than breeze to work
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11.20250812.005433b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/2fyl9bwhakvmp7gykgv3dhnpvwp9j8mn-source`
+
+### Notify maintainers
+
+@ElvishJerricco
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/434963
