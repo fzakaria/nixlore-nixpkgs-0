@@ -1,15 +1,22 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fabric-ai: 1.4.280 -> 1.4.291
-Date: Tue, 19 Aug 2025 07:14:24 +0000
-Message-ID: <434863.c3199519935@nixpkgs.nixlore.dev>
-In-Reply-To: <434863@nixpkgs.nixlore.dev>
-References: <434863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] decent-sampler: 1.12.14 -> 1.13.5, add kaptcha0 as maintainer
+Date: Tue, 19 Aug 2025 07:15:27 +0000
+Message-ID: <434901.rc2284348138@nixpkgs.nixlore.dev>
+In-Reply-To: <434901.rc2284046629@nixpkgs.nixlore.dev>
+References: <434901@nixpkgs.nixlore.dev> <434901.rc2284046629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434863#issuecomment-3199519935
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434901#discussion_r2284348138
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+> @@ -96,6 +97,7 @@ buildFHSEnv {
+>      maintainers = with maintainers; [
+>        adam248
+>        chewblacka
+> +      kaptcha0
+
+Two commits are alright for this. Be gentle with new contributors.
