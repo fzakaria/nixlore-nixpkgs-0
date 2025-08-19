@@ -1,19 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] etcd_3_5: 3.5.21 -> 3.5.22
-Date: Tue, 19 Aug 2025 17:57:25 +0000
-Message-ID: <430176.c3201674225@nixpkgs.nixlore.dev>
-In-Reply-To: <430176@nixpkgs.nixlore.dev>
-References: <430176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php.services.default: init
+Date: Tue, 19 Aug 2025 18:16:54 +0000
+Message-ID: <430490.rc2285989118@nixpkgs.nixlore.dev>
+In-Reply-To: <430490.rc2285419467@nixpkgs.nixlore.dev>
+References: <430490@nixpkgs.nixlore.dev> <430490.rc2285419467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430176#issuecomment-3201674225
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2285989118
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clarifying.
+> diff --git a/pkgs/development/interpreters/php/service.nix b/pkgs/development/interpreters/php/service.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +      error_log = "syslog";
+> +      daemonize = false;
+> +    };
+> +
+> +    process.argv = [
+> +      "${cfg.package}/bin/php-fpm"
+> +      "-y"
+> +      configFile
 
-> The versioned Go builders should be explicitly used as input instead of overriding in all-packages.nix, and the reason to do so should be documented.
-
-This breaks the **override interface**.
+- https://github.com/NixOS/nixpkgs/pull/435060
