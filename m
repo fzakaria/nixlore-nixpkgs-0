@@ -1,20 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wyoming-faster-whisper: fails to start do to no usable temp dir
-Date: Tue, 19 Aug 2025 10:52:46 +0000
-Message-ID: <434939.c3200248803@nixpkgs.nixlore.dev>
-In-Reply-To: <434939@nixpkgs.nixlore.dev>
-References: <434939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zram-generator: disable tests on loongarch64
+Date: Tue, 19 Aug 2025 11:07:11 +0000
+Message-ID: <434797.merged.1755601631@nixpkgs.nixlore.dev>
+In-Reply-To: <434797@nixpkgs.nixlore.dev>
+References: <434797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434939#issuecomment-3200248803
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434797
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On both setups I have (25.05 and unstable) `PrivateTmp` already defaults to `yes`. Not sure why that isn't the case for you.
-
-```
-# systemctl show -P PrivateTmp wyoming-faster-whisper-medium-en.service 
-yes
-```
+Merged into master as 2b0777920256f946586b445b9b4a3b6c8b2aad6f.
