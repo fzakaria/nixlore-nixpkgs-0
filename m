@@ -1,33 +1,46 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ipa: fix path to ldap.conf
-Date: Tue, 19 Aug 2025 17:28:56 +0000
-Message-ID: <435054.patch.579ef71b9653@nixpkgs.nixlore.dev>
-In-Reply-To: <435054@nixpkgs.nixlore.dev>
-References: <435054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.langchain*: 250819 update
+Date: Tue, 19 Aug 2025 17:32:09 +0000
+Message-ID: <435050.c3201603586@nixpkgs.nixlore.dev>
+In-Reply-To: <435050@nixpkgs.nixlore.dev>
+References: <435050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435054/commits/579ef71b96532b080810158db64b7f75138c50b0
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435050#issuecomment-3201603586
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know when this changed, but the openldap client looks for
-/etc/ldap.conf now, not /etc/openldap/ldap.conf.
----
- nixos/modules/security/ipa.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
-index 8de656367a0b..6ac406d12971 100644
---- a/nixos/modules/security/ipa.nix
-+++ b/nixos/modules/security/ipa.nix
-@@ -190,7 +190,7 @@ in
-           }
-       '';
- 
--      "openldap/ldap.conf".source = ldapConf;
-+      "ldap.conf".source = ldapConf;
-     };
- 
-     environment.etc."chromium/policies/managed/freeipa.json" = mkIf cfg.chromiumSupport {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435050`
+Commit: `3a35abd29733049cc76cbce400d33bb30f02affd`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-google-genai
+- python312Packages.langchain-google-genai.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-google-genai.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
