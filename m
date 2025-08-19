@@ -1,27 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rfaulhaber" <rfaulhaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.services.default: init
-Date: Tue, 19 Aug 2025 18:16:54 +0000
-Message-ID: <430490.rc2285989118@nixpkgs.nixlore.dev>
-In-Reply-To: <430490.rc2285419467@nixpkgs.nixlore.dev>
-References: <430490@nixpkgs.nixlore.dev> <430490.rc2285419467@nixpkgs.nixlore.dev>
+Subject: Re: Niri won't launch from login manager
+Date: Tue, 19 Aug 2025 18:26:41 +0000
+Message-ID: <430230.c3201761460@nixpkgs.nixlore.dev>
+In-Reply-To: <430230@nixpkgs.nixlore.dev>
+References: <430230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2285989118
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430230#issuecomment-3201761460
+X-GitHub-Login: rfaulhaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/service.nix b/pkgs/development/interpreters/php/service.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +      error_log = "syslog";
-> +      daemonize = false;
-> +    };
-> +
-> +    process.argv = [
-> +      "${cfg.package}/bin/php-fpm"
-> +      "-y"
-> +      configFile
+> > Was hoping I'd have the same luck but nope, double checked my logs and my symlinks and everything is fine. Upgraded nixpkgs and the issue still persists, EGL error is still showing up. Upgraded Niri though without upgrading nixpkgs and Niri is fine (I'm on the Niri master branch), so I'm wondering if something upstream changed.
+> 
+> I'm on the unstable channel, also using nvidia beta drivers package = config.boot.kernelPackages.nvidiaPackages.beta;
 
-- https://github.com/NixOS/nixpkgs/pull/435060
+Tried the beta drivers, still no dice. Just updated everything and tried again with no luck.
