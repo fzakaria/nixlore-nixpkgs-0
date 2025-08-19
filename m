@@ -1,55 +1,31 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wgnlpy: don't build on darwin
-Date: Tue, 19 Aug 2025 14:37:40 +0000
-Message-ID: <435020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wgnlpy: don't build on darwin
+Date: Tue, 19 Aug 2025 14:37:41 +0000
+Message-ID: <435020.patch.08c622a79446@nixpkgs.nixlore.dev>
+In-Reply-To: <435020@nixpkgs.nixlore.dev>
+References: <435020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435020/commits/08c622a794468af795ff856bd0d65289babd612c
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 netlink is a linux only api
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/wgnlpy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435020
-base-commit: 667083f561be9a2576e7c6b22b23ea595e98e1fc
+diff --git a/pkgs/development/python-modules/wgnlpy/default.nix b/pkgs/development/python-modules/wgnlpy/default.nix
+index 11cb4e38b046..b1eed14963bf 100644
+--- a/pkgs/development/python-modules/wgnlpy/default.nix
++++ b/pkgs/development/python-modules/wgnlpy/default.nix
+@@ -35,6 +35,7 @@ buildPythonPackage rec {
+     description = "Netlink connector to WireGuard";
+     homepage = "https://github.com/ArgosyLabs/wgnlpy";
+     license = with lib.licenses; [ mit ];
++    platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ marcel ];
+   };
+ }
