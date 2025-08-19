@@ -1,22 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_15: init at 0.15.0
-Date: Tue, 19 Aug 2025 13:36:29 +0000
-Message-ID: <434988.rc2285302427@nixpkgs.nixlore.dev>
-In-Reply-To: <434988.rc2285295289@nixpkgs.nixlore.dev>
-References: <434988@nixpkgs.nixlore.dev> <434988.rc2285295289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylibjpeg-openjpeg: 2.4.0 -> 2.5.0
+Date: Tue, 19 Aug 2025 13:37:26 +0000
+Message-ID: <434922.r3132391776@nixpkgs.nixlore.dev>
+In-Reply-To: <434922@nixpkgs.nixlore.dev>
+References: <434922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434988#discussion_r2285302427
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434922#pullrequestreview-3132391776
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-> @@ -13,7 +13,6 @@
->    callPackage,
->    version,
->    hash,
-> -  patches ? [ ],
+Approved.
 
-It's not, there's an `args.patches` reference.
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
