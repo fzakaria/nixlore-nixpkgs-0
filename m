@@ -1,29 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ante: unstable-2023-12-18 -> 0-unstable-2025-07-12
-Date: Tue, 19 Aug 2025 15:08:56 +0000
-Message-ID: <434788.rc2285572589@nixpkgs.nixlore.dev>
-In-Reply-To: <434788.rc2283174105@nixpkgs.nixlore.dev>
-References: <434788@nixpkgs.nixlore.dev> <434788.rc2283174105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.18 -> 0.0.1-alpha.19
+Date: Tue, 19 Aug 2025 15:09:18 +0000
+Message-ID: <435023.c3201153177@nixpkgs.nixlore.dev>
+In-Reply-To: <435023@nixpkgs.nixlore.dev>
+References: <435023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434788#discussion_r2285572589
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435023#issuecomment-3201153177
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ante/package.nix b/pkgs/by-name/an/ante/package.nix
-> @@ -1,54 +1,70 @@
-> [...]
-> +    # Ante uses the default LLVM target, which because we currently
-> +    # don’t include a Darwin version in the target seemingly defaults
-> +    # to the host macOS version, which makes `ld(1)` warn about the
-> +    # mismatching deployment targets, which breaks the tests.
-> +    #
-> +    # TODO: Remove this once it stops being necessary.
-> +    export MACOSX_DEPLOYMENT_TARGET=$(sw_vers -productVersion)
-> +  '';
+## `nixpkgs-review` result
 
-Eh, rebuilds of most packages are cheap and a bunch of string concatenation in phases when you have multiple comment blocks is annoying. But I’ve done it anyway :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I’ve adjusted the punctuation (also dropping the first comma as it is unnecessary and looks weird).
+Command: `nixpkgs-review pr 435023`
+Commit: `e413b4a9619cb68ac35d0c8f14bb99e6c1080621`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
