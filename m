@@ -1,19 +1,19 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk: 21.0.7+6 -> jdk-21.0.8+9
-Date: Mon, 18 Aug 2025 23:21:20 +0000
-Message-ID: <432442.c3198700862@nixpkgs.nixlore.dev>
-In-Reply-To: <432442@nixpkgs.nixlore.dev>
-References: <432442@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Buzz AI Audio Transcriber & Translator
+Date: Tue, 19 Aug 2025 02:05:48 +0000
+Message-ID: <432459.c3198971527@nixpkgs.nixlore.dev>
+In-Reply-To: <432459@nixpkgs.nixlore.dev>
+References: <432459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432442#issuecomment-3198700862
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432459#issuecomment-3198971527
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jdk-21.0.8-ga doesn't parse with an error about how `'a' is not a valid numerical value for VERSION_BUILD` (presumably from `-ga`) failing at the configure step similar to this error https://github.com/adoptium/temurin-build/issues/3911
+Hi again. We've changed our policies recently, and unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-Bumped version to `jdk-21.0.8+9` for retest
+That said, **we still encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
 
-**EDIT**: this tag worked (it's the same commit as the -ga tag also)
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
