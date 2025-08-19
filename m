@@ -1,39 +1,55 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vessel: deprecate phases
-Date: Tue, 19 Aug 2025 19:35:09 +0000
-Message-ID: <435079.patch.839f81216468@nixpkgs.nixlore.dev>
-In-Reply-To: <435079@nixpkgs.nixlore.dev>
-References: <435079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests.haskell.shellFor: deprecate phases
+Date: Tue, 19 Aug 2025 19:40:58 +0000
+Message-ID: <435080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435079/commits/839f8121646857dbe241804b092a1f93aa903b1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435080
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/vessel/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+part of #28910
 
-diff --git a/pkgs/games/vessel/default.nix b/pkgs/games/vessel/default.nix
-index 0aad0143aa60..353f05a157d1 100644
---- a/pkgs/games/vessel/default.nix
-+++ b/pkgs/games/vessel/default.nix
-@@ -29,7 +29,6 @@ stdenv.mkDerivation rec {
-     else
-       throw "unsupported platform ${stdenv.hostPlatform.system} only i686-linux supported for now.";
- 
--  phases = "installPhase";
-   ld_preload = ./isatty.c;
- 
-   libPath =
-@@ -44,7 +43,7 @@ stdenv.mkDerivation rec {
-       alsa-lib
-     ];
- 
--  installPhase = ''
-+  buildCommand = ''
-     mkdir -p $out/libexec/strangeloop/vessel/
-     mkdir -p $out/bin
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435080
+base-commit: 9b2a409e23a917a23d0d61f50803031f86a9317b
