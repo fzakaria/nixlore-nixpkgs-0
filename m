@@ -1,39 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtklib-ex: init at 2.5.0
-Date: Tue, 19 Aug 2025 12:19:00 +0000
-Message-ID: <434823.rc2285078678@nixpkgs.nixlore.dev>
-In-Reply-To: <434823.r3132072834@nixpkgs.nixlore.dev>
-References: <434823@nixpkgs.nixlore.dev> <434823.r3132072834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 0.30.4 -> 0.30.5
+Date: Tue, 19 Aug 2025 12:19:19 +0000
+Message-ID: <434966.c3200530487@nixpkgs.nixlore.dev>
+In-Reply-To: <434966@nixpkgs.nixlore.dev>
+References: <434966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434823#discussion_r2285078678
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434966#issuecomment-3200530487
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtklib-explorer/package.nix b/pkgs/by-name/rt/rtklib-explorer/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  ];
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "RTKLIB explorer";
+## `nixpkgs-review` result
 
-We need a better description here. Since we're not packaging the "original" RTKLIB, I think the description on https://github.com/rtklibexplorer/RTKLIB is not that helpful ("A version of RTKLIB ...").
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The original repo says:
+Command: `nixpkgs-review pr 434966`
 
-> RTKLIB: An Open Source Program Package for GNSS Positioning
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/17069126046
 
-So:
+---
+### `x86_64-linux`
 
-```suggestion
-    description = "Open Source Program Package for GNSS Positioning";
-```
+  :white_check_mark: 1 package built:
 
-WDYT?
+- apko
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- apko
