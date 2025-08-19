@@ -1,12 +1,12 @@
 From: "PixelSergey" <PixelSergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 0.2.72 -> 0.2.77
-Date: Tue, 19 Aug 2025 10:10:23 +0000
-Message-ID: <434929.r3131632211@nixpkgs.nixlore.dev>
-In-Reply-To: <434929@nixpkgs.nixlore.dev>
-References: <434929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segger-jlink: 824 -> 874
+Date: Tue, 19 Aug 2025 10:11:32 +0000
+Message-ID: <434950.r3131636285@nixpkgs.nixlore.dev>
+In-Reply-To: <434950@nixpkgs.nixlore.dev>
+References: <434950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434929#pullrequestreview-3131632211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434950#pullrequestreview-3131636285
 X-GitHub-Login: PixelSergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
