@@ -1,50 +1,47 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] supercollider: disable vulnerable qtwebengine by default
-Date: Tue, 19 Aug 2025 18:57:46 +0000
-Message-ID: <435067.patch.45ed32fbc612@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.pyside2: disable vulnerable qtwebengine by default
+Date: Tue, 19 Aug 2025 18:57:47 +0000
+Message-ID: <435067.patch.fdaf9ac0214d@nixpkgs.nixlore.dev>
 In-Reply-To: <435067@nixpkgs.nixlore.dev>
 References: <435067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067/commits/45ed32fbc612f7c70305bc0872fcdfa5eb84745f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067/commits/fdaf9ac0214d7dea1b3e573434cd96c0d10c9d76
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/supercollider/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyside2/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index 45e00a910d6d..7012f621380c 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -26,6 +26,7 @@
-   supercolliderPlugins,
-   writeText,
-   runCommand,
-+  withWebengine ? false, # vulnerable, so disabled by default
+diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
+index 29c1eae0a9cd..bae24f891b33 100644
+--- a/pkgs/development/python-modules/pyside2/default.nix
++++ b/pkgs/development/python-modules/pyside2/default.nix
+@@ -8,6 +8,7 @@
+   ninja,
+   qt5,
+   shiboken2,
++  withWebengine ? false, # vulnerable, so omit by default
  }:
- 
- mkDerivation rec {
-@@ -64,10 +65,10 @@ mkDerivation rec {
-     curl
-     libXt
-     qtbase
--    qtwebengine
-     qtwebsockets
-     readline
-   ]
-+  ++ lib.optional withWebengine qtwebengine
-   ++ lib.optional (!stdenv.hostPlatform.isDarwin) alsa-lib;
- 
-   hardeningDisable = [ "stackprotector" ];
-@@ -75,6 +76,7 @@ mkDerivation rec {
-   cmakeFlags = [
-     "-DSC_WII=OFF"
-     "-DSC_EL=${if useSCEL then "ON" else "OFF"}"
-+    (lib.cmakeBool "SC_USE_QTWEBENGINE" withWebengine)
-   ];
- 
-   passthru = {
+ stdenv.mkDerivation rec {
+   pname = "pyside2";
+@@ -67,13 +68,15 @@ stdenv.mkDerivation rec {
+       qtlocation
+       qtscript
+       qtwebsockets
+-      qtwebengine
+       qtwebchannel
+       qtcharts
+       qtsensors
+       qtsvg
+       qt3d
+     ])
++    ++ lib.optionals withWebengine [
++      qt5.qtwebengine
++    ]
+     ++ (with python.pkgs; [ setuptools ])
+     ++ (lib.optionals (python.pythonOlder "3.9") [
+       # see similar issue: 202262
