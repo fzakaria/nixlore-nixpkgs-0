@@ -1,43 +1,85 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tests: migrate home-assistant-component-tests from all-packages
-Date: Tue, 19 Aug 2025 13:45:11 +0000
-Message-ID: <435000.patch.d0f58c54f2c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.stdenv: migrate tests-stdenv-gcc-stageCompare from all-packages
+Date: Tue, 19 Aug 2025 13:45:12 +0000
+Message-ID: <435000.patch.9e568d613d1a@nixpkgs.nixlore.dev>
 In-Reply-To: <435000@nixpkgs.nixlore.dev>
 References: <435000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435000/commits/d0f58c54f2c7084740d453b3df74f527c27218c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435000/commits/9e568d613d1a6deb1150a88ce70ec2f715f4d8a4
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/default.nix           | 2 ++
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/release-small.nix          | 8 ++++++--
+ pkgs/test/stdenv/default.nix     | 2 ++
+ pkgs/top-level/all-packages.nix  | 2 --
+ pkgs/top-level/release-small.nix | 2 +-
+ 4 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index be7ee98212b3..283e96ec9690 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -254,4 +254,6 @@ in
-   prefer-remote-fetch = recurseIntoAttrs (
-     callPackages ../build-support/prefer-remote-fetch/tests.nix { }
-   );
+diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+index 58f5d413feb7..4a28503e149b 100644
+--- a/nixos/release-small.nix
++++ b/nixos/release-small.nix
+@@ -110,8 +110,12 @@ rec {
+       subversion
+       tarball
+       vim
+-      tests-stdenv-gcc-stageCompare
+       ;
++    tests.stdenv = {
++      inherit (nixpkgs'.tests.stdenv)
++        tests-stdenv-gcc-stageCompare
++        ;
++    };
+   };
+ 
+   tested =
+@@ -163,7 +167,7 @@ rec {
+           "nixos.tests.proxy"
+           "nixos.tests.simple"
+           "nixpkgs.jdk"
+-          "nixpkgs.tests-stdenv-gcc-stageCompare"
++          "nixpkgs.tetsts.stdenv.tests-stdenv-gcc-stageCompare"
+           "nixpkgs.opensshTest"
+         ])
+       ];
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index 6a8297fea01f..6e628997f0f8 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -452,6 +452,8 @@ in
+     stdenv' = bootStdenv;
+   };
+ 
++  tests-stdenv-gcc-stageCompare = pkgs.callPackage ./gcc-stageCompare.nix { };
 +
-+  home-assistant-component-tests = recurseIntoAttrs pkgs.home-assistant.tests.components;
- }
+   ensure-no-execve-in-setup-sh =
+     derivation {
+       name = "ensure-no-execve-in-setup-sh";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 566cb5480b7c..445b5e695a8e 100644
+index 445b5e695a8e..aa23847bf909 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8788,8 +8788,6 @@ with pkgs;
+@@ -11825,8 +11825,6 @@ with pkgs;
  
-   home-assistant-cli = callPackage ../servers/home-assistant/cli.nix { };
+   twmn = libsForQt5.callPackage ../applications/misc/twmn { };
  
--  home-assistant-component-tests = recurseIntoAttrs home-assistant.tests.components;
+-  tests-stdenv-gcc-stageCompare = callPackage ../test/stdenv/gcc-stageCompare.nix { };
 -
-   icingaweb2-ipl = callPackage ../servers/icingaweb2/ipl.nix { };
-   icingaweb2-thirdparty = callPackage ../servers/icingaweb2/thirdparty.nix { };
-   icingaweb2 = callPackage ../servers/icingaweb2 { };
+   twinkle = qt5.callPackage ../applications/networking/instant-messengers/twinkle { };
+ 
+   linphonePackages = recurseIntoAttrs (
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index 5370cc028964..e7b89beed282 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -175,5 +175,5 @@ in
+   xfsprogs = linux;
+   xkeyboard_config = linux;
+   zip = all;
+-  tests-stdenv-gcc-stageCompare = linux;
++  tests.stdenv.tests-stdenv-gcc-stageCompare = linux;
+ })
