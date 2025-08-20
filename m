@@ -1,31 +1,31 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] transset: 1.0.3 -> 1.0.4 && refactor and move to pkgs/by-name from xorg namespace
-Date: Wed, 20 Aug 2025 18:38:36 +0000
-Message-ID: <435351.patch.24a342d53569@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] xcmsdb: refactor and migrate to pkgs/by-name from xorg namespace
+Date: Wed, 20 Aug 2025 18:38:37 +0000
+Message-ID: <435351.patch.90990b93f2f7@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/24a342d53569310de913d243e048f28cd229367f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/90990b93f2f735335e7b89779a96306dfba81ff4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/transset/package.nix          | 51 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 38 +-------------
+ pkgs/by-name/xc/xcmsdb/package.nix            | 51 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 34 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 55 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/tr/transset/package.nix
+ 5 files changed, 55 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/by-name/xc/xcmsdb/package.nix
 
-diff --git a/pkgs/by-name/tr/transset/package.nix b/pkgs/by-name/tr/transset/package.nix
+diff --git a/pkgs/by-name/xc/xcmsdb/package.nix b/pkgs/by-name/xc/xcmsdb/package.nix
 new file mode 100644
-index 000000000000..57cbdf5fdff3
+index 000000000000..3b3a729f5b72
 --- /dev/null
-+++ b/pkgs/by-name/tr/transset/package.nix
++++ b/pkgs/by-name/xc/xcmsdb/package.nix
 @@ -0,0 +1,51 @@
 +{
 +  lib,
@@ -33,26 +33,22 @@ index 000000000000..57cbdf5fdff3
 +  fetchurl,
 +  pkg-config,
 +  libx11,
-+  xorgproto,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "transset";
-+  version = "1.0.4";
++  pname = "xcmsdb";
++  version = "1.0.7";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/transset-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-gamrdK8TdzOqjLajf4KSlIUm/n7wa4WfwP8nLEN8Czg=";
++    url = "mirror://xorg/individual/app/xcmsdb-${finalAttrs.version}.tar.xz";
++    hash = "sha256-XsQGjkiBh7BeqS7hNiyWt4qQ8ZzMehhExZIdcGJrvDg=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [ pkg-config ];
 +
-+  buildInputs = [
-+    libx11
-+    xorgproto
-+  ];
++  buildInputs = [ libx11 ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
@@ -66,59 +62,62 @@ index 000000000000..57cbdf5fdff3
 +  };
 +
 +  meta = {
-+    description = "Utility for setting opacity/transparency property on a window";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/transset";
++    description = "Device Color Characterization utility for X Color Management System";
++    longDescription = ''
++      xcmsdb is used to load, query, or remove Device Color Characterization data stored in
++      properties on the root window of the screen as specified in section 7, Device Color
++      Characterization, of the X11 Inter-Client Communication Conventions Manual (ICCCM).
++    '';
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xcmsdb";
 +    license = with lib.licenses; [
-+      mit
++      hpnd
 +      mitOpenGroup
-+      hpndSellVariant
 +    ];
-+    mainProgram = "transset";
++    mainProgram = "xcmsdb";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index dab99654eb6e..d8ffefe7de38 100644
+index dab99654eb6e..5f50f64073ea 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -19,6 +19,7 @@
-   makedepend,
-   pixman,
-   sessreg,
-+  transset,
+@@ -22,6 +22,7 @@
    util-macros,
    xbitmaps,
    xcb-proto,
-@@ -44,6 +45,7 @@ self: with self; {
-     makedepend
++  xcmsdb,
+   xkeyboard-config,
+   xorg-cf-files,
+   xorg-docs,
+@@ -45,6 +46,7 @@ self: with self; {
      pixman
      sessreg
-+    transset
      xbitmaps
++    xcmsdb
      xorgproto
      xtrans
-@@ -3304,42 +3306,6 @@ self: with self; {
+     ;
+@@ -3962,38 +3964,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  transset = callPackage (
+-  xcmsdb = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      libX11,
--      xorgproto,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "transset";
--      version = "1.0.4";
+-      pname = "xcmsdb";
+-      version = "1.0.7";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/transset-1.0.4.tar.xz";
--        sha256 = "0f0bgi1jq9zzq2gqaszhgvz2d1clja17z8xnijm36xqkmxsapac1";
+-        url = "mirror://xorg/individual/app/xcmsdb-1.0.7.tar.xz";
+-        sha256 = "0f5wddi707cjqm21hynckkqr12mpjqn3dq9fm5gb11w19270di2y";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -126,10 +125,7 @@ index dab99654eb6e..d8ffefe7de38 100644
 -      ];
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
--      buildInputs = [
--        libX11
--        xorgproto
--      ];
+-      buildInputs = [ libX11 ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
 -        pkgConfigModules = [ ];
@@ -139,49 +135,49 @@ index dab99654eb6e..d8ffefe7de38 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   twm = callPackage (
+   xcompmgr = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 2515d4bd7e24..249f76180997 100755
+index 2515d4bd7e24..789739daf78b 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -304,6 +304,7 @@ print OUT <<EOF;
-   makedepend,
-   pixman,
-   sessreg,
-+  transset,
+@@ -307,6 +307,7 @@ print OUT <<EOF;
    util-macros,
    xbitmaps,
    xcb-proto,
-@@ -329,6 +330,7 @@ self: with self; {
-     makedepend
++  xcmsdb,
+   xkeyboard-config,
+   xorg-cf-files,
+   xorg-docs,
+@@ -330,6 +331,7 @@ self: with self; {
      pixman
      sessreg
-+    transset
      xbitmaps
++    xcmsdb
      xorgproto
      xtrans
+     ;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 8416c836dd66..fe0a864b5518 100644
+index 8416c836dd66..d8c1095aa7d1 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -482,7 +482,6 @@ self: super:
-   mkfontscale = addMainProgram super.mkfontscale { };
-   oclock = addMainProgram super.oclock { };
-   smproxy = addMainProgram super.smproxy { };
--  transset = addMainProgram super.transset { };
+@@ -1100,7 +1100,6 @@ self: super:
  
-   viewres = addMainProgram super.viewres { };
- 
+   xbacklight = addMainProgram super.xbacklight { };
+   xclock = addMainProgram super.xclock { };
+-  xcmsdb = addMainProgram super.xcmsdb { };
+   xcompmgr = addMainProgram super.xcompmgr { };
+   xconsole = addMainProgram super.xconsole { };
+   xcursorgen = addMainProgram super.xcursorgen { };
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 059b308c7ed7..015254fc4984 100644
+index 059b308c7ed7..0fd4db7a5d6b 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -15,7 +15,6 @@ mirror://xorg/individual/app/mkfontscale-1.2.3.tar.xz
- mirror://xorg/individual/app/oclock-1.0.6.tar.xz
- mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
- mirror://xorg/individual/app/smproxy-1.0.8.tar.xz
--mirror://xorg/individual/app/transset-1.0.4.tar.xz
- mirror://xorg/individual/app/twm-1.0.13.1.tar.xz
- mirror://xorg/individual/app/viewres-1.0.8.tar.xz
- mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
+@@ -23,7 +23,6 @@ mirror://xorg/individual/app/xauth-1.1.4.tar.xz
+ mirror://xorg/individual/app/xbacklight-1.2.4.tar.xz
+ mirror://xorg/individual/app/xcalc-1.1.2.tar.xz
+ mirror://xorg/individual/app/xclock-1.1.1.tar.xz
+-mirror://xorg/individual/app/xcmsdb-1.0.7.tar.xz
+ mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
+ mirror://xorg/individual/app/xconsole-1.1.0.tar.xz
+ mirror://xorg/individual/app/xcursorgen-1.0.9.tar.xz
