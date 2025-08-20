@@ -1,19 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ci/github-script/prepare: move more steps from workflow
-Date: Wed, 20 Aug 2025 15:49:29 +0000
-Message-ID: <435302.rc2288593481@nixpkgs.nixlore.dev>
-In-Reply-To: <435302.patch.f94fd64d53b9@nixpkgs.nixlore.dev>
-References: <435302@nixpkgs.nixlore.dev> <435302.patch.f94fd64d53b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 15:51:13 +0000
+Message-ID: <435294.rc2288597985@nixpkgs.nixlore.dev>
+In-Reply-To: <435294.rc2288503175@nixpkgs.nixlore.dev>
+References: <435294@nixpkgs.nixlore.dev> <435294.rc2288503175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435302#discussion_r2288593481
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#discussion_r2288597985
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -1,3 +1,5 @@
-> +const { classify } = require('../supportedBranches.js')
+> diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+> @@ -9,6 +9,9 @@ on:
+>        targetSha:
+>          required: true
+>          type: string
+> +    secrets:
 
-Same question re: sparse-checkout. I assume this would fail to import.
+I think that might happen to infrequently then. I fear that the cache for treefmt will grow pretty quickly - and we'd probably want to have some semi-automatic invalidation. An update of pinned would happen every now and then, so that would give us that without manual maintenance.
