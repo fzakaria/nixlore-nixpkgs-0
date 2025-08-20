@@ -1,59 +1,40 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05]: tauno-monitor: 0.2.11 -> 0.2.15
-Date: Wed, 20 Aug 2025 22:04:34 +0000
-Message-ID: <435412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tauno-monitor: 0.2.11 -> 0.2.15
+Date: Wed, 20 Aug 2025 22:04:35 +0000
+Message-ID: <435412.patch.0775958f96c1@nixpkgs.nixlore.dev>
+In-Reply-To: <435412@nixpkgs.nixlore.dev>
+References: <435412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435412/commits/0775958f96c1706c61928f322434d9efed5166d5
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport `tauno-monitor`'s v0.2.11 to v0.2.14 and v0.2.14 to v0.2.15 update as #432551 is not merged into `release-25.05` yet and #434076 is already in master.
-
-Complete comparison: [https://github.com/taunoe/tauno-monitor/compare/v0.2.11...v0.2.15](https://github.com/taunoe/tauno-monitor/compare/v0.2.11...v0.2.15)
-
-I hope I did everything the right way with this manual backporting PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 976973ddfbf72420b1682bdf981a09abb370cab2)
 ---
+ pkgs/by-name/ta/tauno-monitor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435412
-base-commit: 9b25c330be40afe4b8be9a493439f81aaae27d5f
+diff --git a/pkgs/by-name/ta/tauno-monitor/package.nix b/pkgs/by-name/ta/tauno-monitor/package.nix
+index 4a3f9f16d348..123d0063ecec 100644
+--- a/pkgs/by-name/ta/tauno-monitor/package.nix
++++ b/pkgs/by-name/ta/tauno-monitor/package.nix
+@@ -13,14 +13,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "tauno-monitor";
+-  version = "0.2.11";
++  version = "0.2.15";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "taunoe";
+     repo = "tauno-monitor";
+     tag = "v${version}";
+-    hash = "sha256-FoNn+A0zqFf/Nl0MrK9/X5mwaq8mJBRH0uGnemDC0is=";
++    hash = "sha256-x2RgjKI+GSrZYY2sZWFTB1OkBF3s3O+XOpj1Es03ZwE=";
+   };
+ 
+   nativeBuildInputs = [
