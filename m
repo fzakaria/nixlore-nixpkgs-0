@@ -1,40 +1,17 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Wed, 20 Aug 2025 06:31:40 +0000
-Message-ID: <435189.patch.d4abfff176f4@nixpkgs.nixlore.dev>
-In-Reply-To: <435189@nixpkgs.nixlore.dev>
-References: <435189@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: gcc
+Date: Wed, 20 Aug 2025 06:31:59 +0000
+Message-ID: <435070.c3204376528@nixpkgs.nixlore.dev>
+In-Reply-To: <435070@nixpkgs.nixlore.dev>
+References: <435070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435189/commits/d4abfff176f427f31ec0512610a725f8a69e81ff
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435070#issuecomment-3204376528
+X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> I'm not sure about enabling it in the _default_ gcc build that we use everywhere. But adding it separately, sure, why not. (like we have `gfortran` attribute and several others)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 913c646f41f0..966bc9f11f4b 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4061,7 +4061,8 @@
-       ];
-     "numato" =
-       ps: with ps; [
--      ]; # missing inputs: numato-gpio
-+        numato-gpio
-+      ];
-     "number" =
-       ps: with ps; [
-       ];
-@@ -7460,6 +7461,7 @@
-     "ntfy"
-     "nuheat"
-     "nuki"
-+    "numato"
-     "number"
-     "nut"
-     "nws"
+Shipping two separate packages could lead to significant discrepancies between the two platforms. This approach may impose an unnecessary burden on package maintainers who distribute packages across both platforms and could be counterintuitive. If ObjC support is included in the default package on Darwin, why should it be separated on Linux?
