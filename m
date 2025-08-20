@@ -1,39 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharp-ls: 0.18.0 -> 0.19.0
-Date: Wed, 20 Aug 2025 11:03:06 +0000
-Message-ID: <435228.patch.e50c883d982e@nixpkgs.nixlore.dev>
-In-Reply-To: <435228@nixpkgs.nixlore.dev>
-References: <435228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.3.2 -> 4.3.3
+Date: Wed, 20 Aug 2025 11:05:29 +0000
+Message-ID: <435225.c3205667410@nixpkgs.nixlore.dev>
+In-Reply-To: <435225@nixpkgs.nixlore.dev>
+References: <435225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435228/commits/e50c883d982e8f6d4333880e900f6ed19215e8ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435225#issuecomment-3205667410
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/razzmatazz/csharp-language-server/compare/0.18.0...0.19.0
+## `nixpkgs-review` result
 
-Changelog:
-https://github.com/razzmatazz/csharp-language-server/releases/tag/0.19.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435225`
+Commit: `1f84f90af5d62e00e8fbeddd51d6a70959b280b7`
+
 ---
- pkgs/by-name/cs/csharp-ls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cs/csharp-ls/package.nix b/pkgs/by-name/cs/csharp-ls/package.nix
-index 4167fc1516e7..80251922c383 100644
---- a/pkgs/by-name/cs/csharp-ls/package.nix
-+++ b/pkgs/by-name/cs/csharp-ls/package.nix
-@@ -11,9 +11,9 @@ in
- 
- buildDotnetGlobalTool rec {
-   pname = "csharp-ls";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
--  nugetHash = "sha256-VSlyAt5c03Oiha21ZyQ4Xm/2iIse0h1eVrVpu+nWW3s=";
-+  nugetHash = "sha256-Xd4DTSvhOyz+pqk4bpUCAz69WG5hby5yJsd/lO6Cs/Y=";
- 
-   inherit dotnet-sdk;
-   dotnet-runtime = dotnet-sdk;
+  :white_check_mark: 4 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
