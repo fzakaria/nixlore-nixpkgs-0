@@ -1,35 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] workflows/build: prevent pushing tarball to cachix
-Date: Wed, 20 Aug 2025 16:54:49 +0000
-Message-ID: <435321.patch.4c5bae6e3f9a@nixpkgs.nixlore.dev>
-In-Reply-To: <435321@nixpkgs.nixlore.dev>
-References: <435321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] beamPackages.mixRelease: symlink mixFodDeps with MIX_DEPS_PATH
+Date: Wed, 20 Aug 2025 16:55:33 +0000
+Message-ID: <435322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435321/commits/4c5bae6e3f9af502f499e958abb9502a24566eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435322
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By definition the tarball changes on every commit, so it makes no sense
-to cache it - it will just waste disk space.
+Bot-based backport to `release-25.05`, triggered by a label in #434632.
 
-(cherry picked from commit ac938656970ac980f19370788fca225db9faff2b)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- .github/workflows/build.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 3b289413e6fb..b00335dc5f27 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -65,7 +65,7 @@ jobs:
-           name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
-           extraPullNames: nixpkgs-ci
-           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
--          pushFilter: -source$
-+          pushFilter: '(-source$|-nixpkgs-tarball-)'
- 
-       - run: nix-env --install -f pinned -A nix-build-uncached
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/435322
+base-commit: 9cb344e96d5b6918e94e1bca2d9f3ea1e9615545
