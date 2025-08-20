@@ -1,36 +1,56 @@
-From: "C4 Patino" <c4patino@gmail.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tor-browser: added maintainer @c4patino
-Date: Wed, 20 Aug 2025 01:31:02 +0000
-Message-ID: <435144.patch.187240e2841d@nixpkgs.nixlore.dev>
-In-Reply-To: <435144@nixpkgs.nixlore.dev>
-References: <435144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: 0.86.0 -> 0.86.1
+Date: Wed, 20 Aug 2025 01:34:11 +0000
+Message-ID: <435095.c3203815554@nixpkgs.nixlore.dev>
+In-Reply-To: <435095@nixpkgs.nixlore.dev>
+References: <435095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435144/commits/187240e2841d80329ed292322651d4c1a45773a9
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435095#issuecomment-3203815554
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tor-browser/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 3d340f45687b..80a0b6197d71 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -364,10 +364,11 @@ lib.warnIf (useHardenedMalloc != null)
-         changelog = "https://gitweb.torproject.org/builders/tor-browser-build.git/plain/projects/tor-browser/Bundle-Data/Docs/ChangeLog.txt?h=maint-${version}";
-         platforms = lib.attrNames sources;
-         maintainers = with lib.maintainers; [
-+          c4patino
-           felschr
--          panicgh
--          joachifm
-           hax404
-+          joachifm
-+          panicgh
-         ];
-         # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
-         # the compound is "libre" in a strict sense (some components place certain
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435095`
+Commit: `bb12092bfb7bc578a513e3364c2d1e3c935b408d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- aider-chat.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- aider-chat.dist
