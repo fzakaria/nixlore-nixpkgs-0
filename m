@@ -1,16 +1,15 @@
-From: "getreu" <getreu@users.noreply.github.com>
+From: "Siegema" <Siegema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kanata: using `configFile`; error: "Could not find the config file..."
-Date: Wed, 20 Aug 2025 10:47:12 +0000
-Message-ID: <434792.c3205545984@nixpkgs.nixlore.dev>
-In-Reply-To: <434792@nixpkgs.nixlore.dev>
-References: <434792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gotrue: 2.12.3 -> 2.12.4
+Date: Wed, 20 Aug 2025 10:48:55 +0000
+Message-ID: <434687.c3205551027@nixpkgs.nixlore.dev>
+In-Reply-To: <434687@nixpkgs.nixlore.dev>
+References: <434687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434792#issuecomment-3205545984
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434687#issuecomment-3205551027
+X-GitHub-Login: Siegema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it work when you do configFile = "${. /qwerty.kbd}"?
-Yes, it works! Thank you. I suggest adding this as example config.
+I see on pypi https://pypi.org/project/gotrue/, they have it set to 2.12.4 but the deployment that sent it to pypi is 2.12.3. Also oh no it's deprecated/changed names.
