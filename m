@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amusingimpala75" <amusingimpala75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-abbr: 6.3.2 -> 6.3.3
-Date: Wed, 20 Aug 2025 03:52:00 +0000
-Message-ID: <435163.patch.997775ff0927@nixpkgs.nixlore.dev>
-In-Reply-To: <435163@nixpkgs.nixlore.dev>
-References: <435163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: allow withXwidgets when on darwin with NS
+Date: Wed, 20 Aug 2025 03:57:20 +0000
+Message-ID: <435130.c3204100433@nixpkgs.nixlore.dev>
+In-Reply-To: <435130@nixpkgs.nixlore.dev>
+References: <435130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435163/commits/997775ff0927b75308ac49afefee52a508379742
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435130#issuecomment-3204100433
+X-GitHub-Login: amusingimpala75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-abbr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah when I ran `nixpkgs-review` it initially failed a build of `emacs-nox` until I guarded the withXwidgets value behind withNS as well (so `(stdenv.isDarwin && withNS)` instead of just `stdenv.isDarwin` for both the default value and the assertion), but I don't know if one would even want to build `emacs-nox` targeting Darwin so it might not matter.
 
-diff --git a/pkgs/by-name/zs/zsh-abbr/package.nix b/pkgs/by-name/zs/zsh-abbr/package.nix
-index 95c215a88092..57e89ab7d1c2 100644
---- a/pkgs/by-name/zs/zsh-abbr/package.nix
-+++ b/pkgs/by-name/zs/zsh-abbr/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "zsh-abbr";
--  version = "6.3.2";
-+  version = "6.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "olets";
-     repo = "zsh-abbr";
-     tag = "v${version}";
--    hash = "sha256-XSmDcAMovQ4sDLp6e1PeRlvU7bY6rl7wbCh66VsUBD0=";
-+    hash = "sha256-vu17UAainZDD+8y/t+vBdGUe2NTF5XZdnHy5T15pNUE=";
-     fetchSubmodules = true;
-   };
- 
+Other than that I think you have pretty much the same thing as I did. 
+
+Side note: I do think it's funny that after who knows how long of xwidgets not working on Darwin we both went to PR it within a few hours of each other lol. Great minds think alike as they say
