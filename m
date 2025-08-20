@@ -1,124 +1,79 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] kbd: do not compress by default
-Date: Wed, 20 Aug 2025 18:39:19 +0000
-Message-ID: <435351.patch.4049a3645f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] iptables: add separate lib output
+Date: Wed, 20 Aug 2025 18:39:20 +0000
+Message-ID: <435351.patch.5211a3ecb262@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/4049a3645f99f1e344d388e9afd730b8673e9063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/5211a3ecb262a319233da0ff21bfb3d78f3bcae8
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the dependency on bash.
+This enables us to use the lib output without pulling in bash.
 
-Increases the binary size by 2.3MiB. However, with the 9MiB saved
-by removing the excessive dictionary from cracklib (#429797), this still
-results in a net reduction of the mandatory closure size.
-
-Once kbd allows using the compression libraries instead of shelling out
-to the binaries (github.com/legionus/kbd/issues/138) we can compress by
-default again.
-
-Add the package `kbdCompressed` for users that want to load custom
-compressed fonts and keymaps. Alternatively, they can still uncompress
-custom fonts and keymaps themselves and then call loadkeys/setfont on
-it.
+- Enable structuredAttrs
+- Enable strictDeps
+- Add bash to disallowedRequisites
 ---
- pkgs/by-name/kb/kbd/package.nix | 25 +++++++++++++++++++------
- pkgs/top-level/all-packages.nix |  4 ++++
- 2 files changed, 23 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/iptables/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-index ff4a1c3403fd..09d694330a2d 100644
---- a/pkgs/by-name/kb/kbd/package.nix
-+++ b/pkgs/by-name/kb/kbd/package.nix
-@@ -9,6 +9,7 @@
-   check,
-   pam,
-   bash,
+diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+index aebb616eb39d..d9f2ee61c266 100644
+--- a/pkgs/os-specific/linux/iptables/default.nix
++++ b/pkgs/os-specific/linux/iptables/default.nix
+@@ -12,6 +12,8 @@
+   libnfnetlink,
+   libnftnl,
+   libpcap,
++  bash,
 +  bashNonInteractive,
-   coreutils,
-   gzip,
-   bzip2,
-@@ -16,12 +17,15 @@
-   zstd,
+   nftablesCompat ? true,
    gitUpdater,
-   withVlock ? true,
-+  compress ? false,
  }:
- 
- stdenv.mkDerivation rec {
-   pname = "kbd";
-   version = "2.8.0";
+@@ -20,6 +22,8 @@ stdenv.mkDerivation rec {
+   version = "1.8.11";
+   pname = "iptables";
  
 +  __structuredAttrs = true;
 +
    src = fetchurl {
-     url = "mirror://kernel/linux/utils/kbd/${pname}-${version}.tar.xz";
-     hash = "sha256-AfWAbafR009ZS3sqauGrIyFTRM8QZOjtzTqQ/vl3ahE=";
-@@ -48,6 +52,9 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
-     "ac_cv_func_malloc_0_nonnull=yes"
-     "ac_cv_func_realloc_0_nonnull=yes"
-+  ]
-+  ++ lib.optionals (!compress) [
-+    "--disable-compress"
+     url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.xz";
+     sha256 = "2HMD1V74ySvK1N0/l4sm0nIBNkKwKUJXdfW60QCf57I=";
+@@ -27,10 +31,13 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [
+     "out"
++    "lib"
+     "dev"
+     "man"
    ];
  
-   patches = [
-@@ -67,18 +74,19 @@ stdenv.mkDerivation rec {
-     mv colemak/{en-latin9,colemak}.map
-     popd
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+@@ -45,6 +52,7 @@ stdenv.mkDerivation rec {
+     libnfnetlink
+     libnftnl
+     libpcap
++    bash
+   ];
  
-+    sed -i '
-+      1i prefix:=$(vlock)
-+      1i bindir := $(vlock)/bin' \
-+      src/vlock/Makefile.in \
-+      src/vlock/Makefile.am
-+  ''
-+  + lib.optionalString compress ''
-     # Fix paths to decompressors. Trailing space to avoid replacing `xz` in `".xz"`.
-     substituteInPlace src/libkbdfile/kbdfile.c \
-       --replace-fail 'gzip '  '${gzip}/bin/gzip ' \
-       --replace-fail 'bzip2 ' '${bzip2.bin}/bin/bzip2 ' \
-       --replace-fail 'xz '    '${xz.bin}/bin/xz ' \
-       --replace-fail 'zstd '  '${zstd.bin}/bin/zstd '
--
--    sed -i '
--      1i prefix:=$(vlock)
--      1i bindir := $(vlock)/bin' \
--      src/vlock/Makefile.in \
--      src/vlock/Makefile.am
+   configureFlags = [
+@@ -68,6 +76,11 @@ stdenv.mkDerivation rec {
+     ln -sv xtables-nft-multi $out/bin/ip6tables-save
    '';
  
-   enableParallelBuilding = true;
-@@ -105,6 +113,11 @@ stdenv.mkDerivation rec {
-   ];
-   strictDeps = true;
- 
-+  outputChecks.out.disallowedRequisites = lib.optionals (!compress) [
++  outputChecks.lib.disallowedRequisites = [
 +    bash
 +    bashNonInteractive
 +  ];
 +
-   passthru.tests = {
-     inherit (nixosTests) keymap kbd-setfont-decompress kbd-update-search-paths-patch;
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47117587a8c9..2b4ea089eabd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12544,6 +12544,10 @@ with pkgs;
- 
-   kbibtex = libsForQt5.callPackage ../applications/office/kbibtex { };
- 
-+  kbdCompressed = callPackage ../by-name/kb/kbd/package.nix {
-+    compress = true;
-+  };
-+
-   kexi = libsForQt5.callPackage ../applications/office/kexi { };
- 
-   kiwix = libsForQt5.callPackage ../applications/misc/kiwix { };
+   passthru = {
+     updateScript = gitUpdater {
+       url = "https://git.netfilter.org/iptables";
