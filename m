@@ -1,31 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] muon: 0.4.0 -> 0.5.0, unbreak on darwin, enable tests
-Date: Wed, 20 Aug 2025 19:07:30 +0000
-Message-ID: <435249.rc2289047870@nixpkgs.nixlore.dev>
-In-Reply-To: <435249.patch.5a64c8630bf7@nixpkgs.nixlore.dev>
-References: <435249@nixpkgs.nixlore.dev> <435249.patch.5a64c8630bf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcd_3_4: remove
+Date: Wed, 20 Aug 2025 19:07:49 +0000
+Message-ID: <435349.c3207700181@nixpkgs.nixlore.dev>
+In-Reply-To: <435349@nixpkgs.nixlore.dev>
+References: <435349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435249#discussion_r2289047870
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435349#issuecomment-3207700181
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-> @@ -14,29 +16,47 @@
-> [...]
->    ]
->    ++ lib.optionals (!embedSamurai) [ samurai ]
-> -  ++ lib.optionals buildDocs [
-> -    (python3.withPackages (ps: [ ps.pyyaml ]))
-> -    scdoc
-> -  ];
-> +  ++ lib.optionals buildDocs [ scdoc ]
-> +  ++ lib.optionals stdenv.targetPlatform.isDarwin [ apple-sdk ];
+[patroni](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pa/patroni/package.nix) uses [python-etcd](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/python-etcd/default.nix#L36) which depends on `etcd_3_4`
 
-`apple-sdk` is in darwin stdenv
-
-```suggestion
-  ++ lib.optionals buildDocs [ scdoc ];
-```
+CC @de11n @invokes-su
