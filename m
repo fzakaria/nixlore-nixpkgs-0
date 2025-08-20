@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] catch2_3: 3.8.1 -> 3.9.1
-Date: Wed, 20 Aug 2025 19:25:08 +0000
-Message-ID: <435366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] catch2_3: 3.8.1 -> 3.9.1
+Date: Wed, 20 Aug 2025 19:25:09 +0000
+Message-ID: <435366.patch.4b43c3561041@nixpkgs.nixlore.dev>
+In-Reply-To: <435366@nixpkgs.nixlore.dev>
+References: <435366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435366/commits/4b43c35610412b944d76997068a2bf3200539c1a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,44 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/catchorg/Catch2/compare/v3.8.1...v3.9.1
 
 Changelog: https://github.com/catchorg/Catch2/blob/v3.9.1/docs/release-notes.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/catch2/3.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435366
-base-commit: 04831069e40e38863ae1628da5668e828dea5eea
+diff --git a/pkgs/development/libraries/catch2/3.nix b/pkgs/development/libraries/catch2/3.nix
+index 5ba4113754d2..7bc475e22559 100644
+--- a/pkgs/development/libraries/catch2/3.nix
++++ b/pkgs/development/libraries/catch2/3.nix
+@@ -8,15 +8,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "catch2";
+-  version = "3.8.1";
++  version = "3.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "catchorg";
+     repo = "Catch2";
+-    rev = "v${version}";
+-    hash = "sha256-blhSdtNXwe4wKPVKlopsE0omgikMdl12JjwqASwJM2w=";
++    tag = "v${version}";
++    hash = "sha256-mkNdjbnSf8bprZ9QMYTlfMM4KBPH0v7njWzqUF/jk84=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace CMake/*.pc.in \
++      --replace-fail "\''${prefix}/" ""
++  '';
++
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -53,7 +58,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Modern, C++-native, test framework for unit-tests";
+     homepage = "https://github.com/catchorg/Catch2";
+-    changelog = "https://github.com/catchorg/Catch2/blob/${src.rev}/docs/release-notes.md";
++    changelog = "https://github.com/catchorg/Catch2/blob/${src.tag}/docs/release-notes.md";
+     license = lib.licenses.boost;
+     maintainers = with lib.maintainers; [ dotlambda ];
+     platforms = with lib.platforms; unix ++ windows;
