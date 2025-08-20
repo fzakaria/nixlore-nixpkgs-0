@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nexusmods-app: 0.14.3 -> 0.15.2
-Date: Wed, 20 Aug 2025 13:33:03 +0000
-Message-ID: <433654.rc2288189854@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 14:12:44 +0000
+Message-ID: <433654.rc2288322570@nixpkgs.nixlore.dev>
 In-Reply-To: <433654.rc2282407025@nixpkgs.nixlore.dev>
 References: <433654@nixpkgs.nixlore.dev> <433654.rc2282407025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#discussion_r2288189854
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#discussion_r2288322570
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  gameHashes = callPackage ./game-hashes { };
 
-So is the idea that we'd just update the game hashes whenever `nexusmods-app` gets a new version, even though they're sort of versioned independently, and then it gets committed as part of the `nexusmods-app` update?
+Yeah, that's what I was thinking.
+
+I've made it so that the `gameHashes` update script is separate and can be run independently, but the main `nexusmods-app` update script will also run its "child" update scripts to keep maintenance simple.
+
+I would expect us to _usually_ only need to update `gameHashes` and `vendored/games.json` when updating the actual `nexusmods-app` package. And I'd imagine that we always want to attempt to update those when updating `nexusmods-app`.
