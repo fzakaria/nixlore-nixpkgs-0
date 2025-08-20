@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] workflows: use cachix consistently
-Date: Wed, 20 Aug 2025 16:54:01 +0000
-Message-ID: <435294.merged.1755708841@nixpkgs.nixlore.dev>
-In-Reply-To: <435294@nixpkgs.nixlore.dev>
-References: <435294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.05] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 16:54:42 +0000
+Message-ID: <435321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435321
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8aea5f2e94fff16936e63fb7260e7a861c9bc1d.
+Bot-based backport to `release-25.05`, triggered by a label in #435294.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435321
+base-commit: 9cb344e96d5b6918e94e1bca2d9f3ea1e9615545
