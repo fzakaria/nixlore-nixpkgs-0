@@ -1,15 +1,67 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0.20250717_=E2=86=92_2.3.0-untagged-20?= =?utf-8?q?25-08-14?=
-Date: Wed, 20 Aug 2025 11:15:19 +0000
-Message-ID: <433400.c3205713059@nixpkgs.nixlore.dev>
-In-Reply-To: <433400@nixpkgs.nixlore.dev>
-References: <433400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckstation-unofficial: init at 0.1-9483
+Date: Wed, 20 Aug 2025 11:20:36 +0000
+Message-ID: <433242.r3136110436@nixpkgs.nixlore.dev>
+In-Reply-To: <433242@nixpkgs.nixlore.dev>
+References: <433242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433400#issuecomment-3205713059
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433242#pullrequestreview-3136110436
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m mostly keeping the version up to date while checking the commit messages as I am an H2O server _user_ (not a lib user)—as well as having wrote the NixOS module—but that doesn’t mean I know a whole lot about the nitty-gritty of the C code either. As the release cycle name & this version naming debate says tho, all commits should be considered to be unbreaking, stable from a user standpoint according to upstream.
+From what I can tell, everything is working as intended. All options, cover art downloader, etc.
+
+The only 'issue' I have is it is loading the wrong KDE style/Breeze theme in the file picker. To see it quickly, click System -> Start File.
+
+This package:
+https://github.com/user-attachments/assets/342c7191-e4ce-44e9-bd0b-628f798d4f22
+
+Flatpak:
+https://github.com/user-attachments/assets/79997479-9154-4ed0-85f6-79ee7ef45c40
+
+Probably something with my settings, but just wanted to point it out.
+
+## `nixpkgs-review` result for [#433242](https://github.com/NixOS/nixpkgs/pull/433242)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 433242`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/17046393147
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- duckstation-unofficial
+- gpupad
+- spirv-cross
+- taisei
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- duckstation-unofficial
+- gpupad
+- spirv-cross
+- taisei
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- duckstation-unofficial
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- duckstation-unofficial
