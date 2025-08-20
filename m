@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 0.57.0 -> 0.58.0
-Date: Wed, 20 Aug 2025 00:37:06 +0000
-Message-ID: <434842.merged.1755650226@nixpkgs.nixlore.dev>
-In-Reply-To: <434842@nixpkgs.nixlore.dev>
-References: <434842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
+Date: Wed, 20 Aug 2025 00:43:16 +0000
+Message-ID: <435004.c3203556539@nixpkgs.nixlore.dev>
+In-Reply-To: <435004@nixpkgs.nixlore.dev>
+References: <435004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434842
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#issuecomment-3203556539
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 677f8f74c453e86e0133751dc1c683adf8f4907a.
+Hm taking a bit of a closer look, is the python module `fio_plot` the same thing as the binary `fio-plot` except run as a program?
