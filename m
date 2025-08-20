@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.74.9 -> 1.75.5
-Date: Wed, 20 Aug 2025 21:36:13 +0000
-Message-ID: <435006.merged.1755725773@nixpkgs.nixlore.dev>
-In-Reply-To: <435006@nixpkgs.nixlore.dev>
-References: <435006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.9.5 -> 0.9.7
+Date: Wed, 20 Aug 2025 21:52:50 +0000
+Message-ID: <434715.merged.1755726770@nixpkgs.nixlore.dev>
+In-Reply-To: <434715@nixpkgs.nixlore.dev>
+References: <434715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435006
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434715
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 832842c139657d5d2d883775b4bbcfb30d0a098f.
+Merged into master as 5c552e1698e6220a98a5789ae8e3666358e89c35.
