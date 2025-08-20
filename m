@@ -1,116 +1,37 @@
-From: "Katalin Rebhan" <me@dblsaiko.net>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] nixos/kerberos_server: add extraKDCArgs option
-Date: Wed, 20 Aug 2025 16:39:55 +0000
-Message-ID: <435318.patch.4e061d13938c@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] service/portable: Add meta placeholder
+Date: Wed, 20 Aug 2025 16:39:56 +0000
+Message-ID: <435318.patch.acd46fae6ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/4e061d13938c37ff7b4c50a06f3a33b78f539dbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/acd46fae6ee331d36331c393e958f17c8dcd65df
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/system/kerberos/default.nix |  9 +++++++++
- nixos/modules/services/system/kerberos/heimdal.nix | 11 ++++++++++-
- nixos/modules/services/system/kerberos/mit.nix     | 12 +++++++++++-
- 3 files changed, 30 insertions(+), 2 deletions(-)
+This fixes the evaluation of modules such as those tested by
+nix-build -A nixosTests.php.fpm-modular
 
-diff --git a/nixos/modules/services/system/kerberos/default.nix b/nixos/modules/services/system/kerberos/default.nix
-index 5e7210ca7629..5dfc3bed844f 100644
---- a/nixos/modules/services/system/kerberos/default.nix
-+++ b/nixos/modules/services/system/kerberos/default.nix
-@@ -7,6 +7,7 @@
- 
- let
-   inherit (lib) mkOption types;
-+  inherit (lib.types) listOf str;
-   cfg = config.services.kerberos_server;
-   inherit (config.security.krb5) package;
- 
-@@ -41,6 +42,14 @@ in
+... ahead of the proper fix that factors meta.maintainers out of
+NixOS.
+---
+ nixos/modules/system/service/portable/service.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/system/service/portable/service.nix b/nixos/modules/system/service/portable/service.nix
+index b62b23e09a67..78c516e34e28 100644
+--- a/nixos/modules/system/service/portable/service.nix
++++ b/nixos/modules/system/service/portable/service.nix
+@@ -44,5 +44,9 @@ in
          '';
-         default = { };
        };
-+
-+      extraKDCArgs = mkOption {
-+        type = listOf str;
-+        description = ''
-+          Extra arguments to pass to the KDC process. See {manpage}`kdc(8)`.
-+        '';
-+        default = [ ];
-+      };
      };
++    # TODO: use https://github.com/NixOS/nixpkgs/pull/431450
++    meta = lib.mkOption {
++      description = "The maintainers of this module. This is currently a placeholder option whose value may not evaluate to anything useful until https://github.com/NixOS/nixpkgs/pull/431450 is available and used here.";
++    };
    };
- 
-diff --git a/nixos/modules/services/system/kerberos/heimdal.nix b/nixos/modules/services/system/kerberos/heimdal.nix
-index 6daa86e79aae..2094a4dceb24 100644
---- a/nixos/modules/services/system/kerberos/heimdal.nix
-+++ b/nixos/modules/services/system/kerberos/heimdal.nix
-@@ -2,11 +2,14 @@
-   pkgs,
-   config,
-   lib,
-+  utils,
-   ...
- }:
- 
- let
-   inherit (lib) mapAttrs;
-+  inherit (utils) escapeSystemdExecArgs;
-+
-   cfg = config.services.kerberos_server;
-   package = config.security.krb5.package;
- 
-@@ -94,7 +97,13 @@ in
-         "info:heimdal"
-       ];
-       serviceConfig = {
--        ExecStart = "${package}/libexec/kdc --config-file=/etc/heimdal-kdc/kdc.conf";
-+        ExecStart = escapeSystemdExecArgs (
-+          [
-+            "${package}/libexec/kdc"
-+            "--config-file=/etc/heimdal-kdc/kdc.conf"
-+          ]
-+          ++ cfg.extraKDCArgs
-+        );
-         Slice = "system-kerberos-server.slice";
-         StateDirectory = "heimdal";
-       };
-diff --git a/nixos/modules/services/system/kerberos/mit.nix b/nixos/modules/services/system/kerberos/mit.nix
-index f1caa92c04df..0011f4cf1431 100644
---- a/nixos/modules/services/system/kerberos/mit.nix
-+++ b/nixos/modules/services/system/kerberos/mit.nix
-@@ -2,11 +2,14 @@
-   pkgs,
-   config,
-   lib,
-+  utils,
-   ...
- }:
- 
- let
-   inherit (lib) mapAttrs;
-+  inherit (utils) escapeSystemdExecArgs;
-+
-   cfg = config.services.kerberos_server;
-   package = config.security.krb5.package;
-   PIDFile = "/run/kdc.pid";
-@@ -91,7 +94,14 @@ in
-       serviceConfig = {
-         Type = "forking";
-         PIDFile = PIDFile;
--        ExecStart = "${package}/bin/krb5kdc -P ${PIDFile}";
-+        ExecStart = escapeSystemdExecArgs (
-+          [
-+            "${package}/bin/krb5kdc"
-+            "-P"
-+            "${PIDFile}"
-+          ]
-+          ++ cfg.extraKDCArgs
-+        );
-         Slice = "system-kerberos-server.slice";
-         StateDirectory = "krb5kdc";
-       };
+ }
