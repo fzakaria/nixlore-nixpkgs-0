@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drafolin" <drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trickest-cli: 2.1.3 -> 2.1.4
-Date: Wed, 20 Aug 2025 11:17:54 +0000
-Message-ID: <435160.merged.1755688674@nixpkgs.nixlore.dev>
-In-Reply-To: <435160@nixpkgs.nixlore.dev>
-References: <435160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] high-tide: 0.1.8 -> 1.0.0
+Date: Wed, 20 Aug 2025 11:19:15 +0000
+Message-ID: <435232.c3205734390@nixpkgs.nixlore.dev>
+In-Reply-To: <435232@nixpkgs.nixlore.dev>
+References: <435232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435160
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435232#issuecomment-3205734390
+X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d45072bf285bf8a108c8ff31489d62ec6f28d34a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435232`
+Commit: `a34e1c8be503b344108729a9e05994860fcf3aec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- high-tide
