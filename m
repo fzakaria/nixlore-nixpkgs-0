@@ -1,36 +1,137 @@
-From: "oluceps" <secinia@outlook.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] maintainers: add bizmyth
-Date: Wed, 20 Aug 2025 16:39:21 +0000
-Message-ID: <435318.patch.9be56eb3a031@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] apotris: init at 4.1.0
+Date: Wed, 20 Aug 2025 16:39:22 +0000
+Message-ID: <435318.patch.4e9e3205aef9@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/9be56eb3a03100cc7d0cadbf11b7df84c53d18ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/4e9e3205aef97f52ea4da3840e67a4e357adeb49
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 Co-authored-by: bizmythy <andrew.p.council@gmail.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ap/apotris/package.nix | 109 ++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apotris/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7a74fb2c919a..f59b4e4af201 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3347,6 +3347,12 @@
-     githubId = 10164833;
-     name = "Birk Bohne";
-   };
-+  bizmyth = {
-+    email = "andrew.p.council@gmail.com";
-+    github = "bizmythy";
-+    githubId = 45700916;
-+    name = "Drew Council";
+diff --git a/pkgs/by-name/ap/apotris/package.nix b/pkgs/by-name/ap/apotris/package.nix
+new file mode 100644
+index 000000000000..4b09797fba01
+--- /dev/null
++++ b/pkgs/by-name/ap/apotris/package.nix
+@@ -0,0 +1,109 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitea,
++  meson,
++  libGLU,
++  ninja,
++  python3,
++  cmake,
++  pkg-config,
++  xxd,
++  libopus,
++  libogg,
++  zlib,
++  SDL2,
++  SDL2_mixer,
++  libopenmpt,
++  libXrandr,
++  libXext,
++  libXfixes,
++  libXcursor,
++  libXi,
++  libXScrnSaver,
++  makeDesktopItem,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "apotris";
++  version = "4.1.0";
++
++  src = fetchFromGitea {
++    domain = "gitea.com";
++    owner = "akouzoukos";
++    repo = "apotris";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-jP0fmfAAjWkgI5I3OTLS5+7+xLvcGhV8yP80qDWDjC8=";
++    fetchSubmodules = true;
 +  };
-   bjesus = {
-     email = "nixpkgs@yoavmoshe.com";
-     github = "bjesus";
++
++  postPatch = ''
++    patchShebangs tools/bin2s.py
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    python3
++    cmake
++    pkg-config
++    xxd
++  ];
++
++  buildInputs = [
++    libGLU
++    libopus
++    libogg
++    zlib
++    SDL2_mixer
++    libopenmpt
++    SDL2
++    libXrandr
++    libXext
++    libXfixes
++    libXcursor
++    libXi
++    libXScrnSaver
++  ];
++
++  strictDeps = true;
++
++  dontUseCmakeConfigure = true;
++
++  desktopItem = makeDesktopItem {
++    name = "Apotris";
++    exec = "Apotris";
++    comment = "A block stacking game";
++    desktopName = "Apotris";
++    categories = [
++      "Game"
++    ];
++  };
++
++  meta = {
++    description = "Block stacking game";
++    longDescription = ''
++      Apotris is a multiplatform open-source block stacking game! What sets
++      Apotris apart from other block stacking games is its extensive
++      customization options, complemented by ultra-responsive controls that let
++      you execute your moves with precision. With 14 unique game modes and a
++      plethora of settings, you can tailor the game to your preferences,
++      ensuring a fresh and challenging experience every time you play. Whether
++      you're a casual player or a hardcore enthusiast, Apotris has something for
++      everyone. You can even battle your friends using the Gameboy Advance Link
++      Cable or Wireless Adapters in 2-Player Battle! While Apotris was
++      originally designed for Gameboy Advance, it now supports all kinds of
++      platforms, so between the ports and emulation you can play Apotris on
++      almost anything.
++    '';
++    homepage = "https://akouzoukos.com/apotris/";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [
++      oluceps
++      bizmyth
++    ];
++    mainProgram = "Apotris";
++    inherit (SDL2.meta) platforms;
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++})
