@@ -1,15 +1,41 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-25.05] ci/github-script/prepare: move more steps from workflow
-Date: Wed, 20 Aug 2025 17:51:01 +0000
-Message-ID: <435325.merged.1755712261@nixpkgs.nixlore.dev>
-In-Reply-To: <435325@nixpkgs.nixlore.dev>
-References: <435325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.84 -> 1.0.85
+Date: Wed, 20 Aug 2025 17:51:28 +0000
+Message-ID: <435183.c3207478377@nixpkgs.nixlore.dev>
+In-Reply-To: <435183@nixpkgs.nixlore.dev>
+References: <435183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435325
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435183#issuecomment-3207478377
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as a4251b76121908f38c286622eef9ae5851751653.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435183`
+Commit: `c72e6cd664a5eed872caf6caaff0a5fc424eb210`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
