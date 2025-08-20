@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] workflows: use cachix consistently
-Date: Wed, 20 Aug 2025 15:40:42 +0000
-Message-ID: <435294.rc2288571745@nixpkgs.nixlore.dev>
-In-Reply-To: <435294.rc2288551856@nixpkgs.nixlore.dev>
-References: <435294@nixpkgs.nixlore.dev> <435294.rc2288551856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: allow to override ROCM GPU targets
+Date: Wed, 20 Aug 2025 15:41:14 +0000
+Message-ID: <435263.c3206931046@nixpkgs.nixlore.dev>
+In-Reply-To: <435263@nixpkgs.nixlore.dev>
+References: <435263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#discussion_r2288571745
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435263#issuecomment-3206931046
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -97,6 +99,14 @@ jobs:
-> [...]
->  
-> +      - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-> +        with:
-> +          # The nixpkgs-ci cache should not be trusted or used outside of Nixpkgs CI.
-> +          name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
-> +          extraPullNames: nixpkgs-ci
-> +          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-> +          pushFilter: '(-source|-single-chunk)$'
-
-Exactly, the single chunk only happens in eval, it's defined in `ci/eval/default.nix`.
+Requesting review from known AMD GPU person @K900. Please forward if you know someone better.
