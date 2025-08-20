@@ -1,57 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "liske" <liske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sing-box: 1.11.15 -> 1.12.3, nixos/sing-box: add user and group, nixosTests.sing-box: migrate config
-Date: Wed, 20 Aug 2025 04:42:09 +0000
-Message-ID: <430835.c3204167876@nixpkgs.nixlore.dev>
-In-Reply-To: <430835@nixpkgs.nixlore.dev>
-References: <430835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ifstate: init at 2.0.0
+Date: Wed, 20 Aug 2025 04:44:29 +0000
+Message-ID: <431047.rc2286967160@nixpkgs.nixlore.dev>
+In-Reply-To: <431047.rc2286541503@nixpkgs.nixlore.dev>
+References: <431047@nixpkgs.nixlore.dev> <431047.rc2286541503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430835#issuecomment-3204167876
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431047#discussion_r2286967160
+X-GitHub-Login: liske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
+> @@ -0,0 +1,306 @@
+> [...]
+> +      environment.etc = {
+> +        "ifstate/ifstate.initrd.yaml".source =
+> +          settingsFormat.generate "ifstate.initrd.yaml" initrdCfg.settings
+> +            initrdCfg.package;
+> +        "ifstate/ifstate.initrd-cleanup.yaml".source =
+> +          settingsFormat.generate "ifstate.initrd-cleanup.yaml" initrdCfg.cleanupSettings
+> +            initrdCfg.package;
+> +      };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 430835 -p sing-box -p nixosTests.sing-box`
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17088627400
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sing-box
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+This also simplifies restoring the target configuration by just running `ifstatecli apply` if (unintended) changes have been made to the running IP configuration in the kernel.
