@@ -1,34 +1,35 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] workflows/eval: run misc job with same merge commit
-Date: Wed, 20 Aug 2025 13:22:32 +0000
-Message-ID: <435265.patch.19d5d69dc958@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] actions/get-merge-commit: remove push branch
+Date: Wed, 20 Aug 2025 13:22:33 +0000
+Message-ID: <435265.patch.ea9f67944fc7@nixpkgs.nixlore.dev>
 In-Reply-To: <435265@nixpkgs.nixlore.dev>
 References: <435265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435265/commits/19d5d69dc958bf36661b17f7b31506c6c367bc3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435265/commits/ea9f67944fc7889d6ace5157714a472a7c2807a3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an oversight when we introduced the ability for
-`get-merge-commit` to take the pre-computed sha as input.
+This action will not be called for push events anymore. For those, the
+`push.yml` workflow is run instead, which hardcodes `mergedSha`.
 
-(cherry picked from commit f5c5bc25ea407de260a89800e59066713bd8d2be)
+(cherry picked from commit 2087f1be30d4ee98d8df1c346848e61fa0cf8105)
 ---
- .github/workflows/eval.yml | 1 +
- 1 file changed, 1 insertion(+)
+ .github/actions/get-merge-commit/action.yml | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 53ad022a559f..a89f2e4d5f9b 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -378,6 +378,7 @@ jobs:
-       - name: Check if the PR can be merged and checkout the merge commit
-         uses: ./.github/actions/get-merge-commit
-         with:
-+          mergedSha: ${{ inputs.mergedSha }}
-           merged-as-untrusted: true
- 
-       - name: Install Nix
+diff --git a/.github/actions/get-merge-commit/action.yml b/.github/actions/get-merge-commit/action.yml
+index 041817bbb3c8..f54010d077a0 100644
+--- a/.github/actions/get-merge-commit/action.yml
++++ b/.github/actions/get-merge-commit/action.yml
+@@ -35,8 +35,6 @@ runs:
+       uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+       with:
+         script: |
+-          if (context.eventName == 'push') return core.setOutput('mergedSha', context.sha)
+-
+           for (const retryInterval of [5, 10, 20, 40, 80]) {
+             console.log("Checking whether the pull request can be merged...")
+             const prInfo = (await github.rest.pulls.get({
