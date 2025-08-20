@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sratoolkit: fix build due to undefined ATTRIBUTE_UNUSED
-Date: Wed, 20 Aug 2025 22:56:27 +0000
-Message-ID: <430074.c3208308779@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 22:56:42 +0000
+Message-ID: <430074.merged.1755730602@nixpkgs.nixlore.dev>
 In-Reply-To: <430074@nixpkgs.nixlore.dev>
 References: <430074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430074#issuecomment-3208308779
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430074
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 430074`
-Commit: `d1d1d334eadacb4d3a7d9dfa424c97c8f1243908`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sratoolkit
+Merged into master as ffd2bb5dbaccebe5a3ef6909ddbd54b285c426c8.
