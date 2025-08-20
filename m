@@ -1,27 +1,53 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "TheNeikos" <TheNeikos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Modular services `configData` (`etc` subdir)
-Date: Wed, 20 Aug 2025 07:51:53 +0000
-Message-ID: <435060.c3204694617@nixpkgs.nixlore.dev>
-In-Reply-To: <435060@nixpkgs.nixlore.dev>
-References: <435060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmtools: Add Debian 13 "Trixie" (amd64 and i386)
+Date: Wed, 20 Aug 2025 07:52:12 +0000
+Message-ID: <435200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435060#issuecomment-3204694617
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435200
+X-GitHub-Login: TheNeikos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @aanderse.
+## Things done
 
-> very compatible with systemd in that any change to argv will automatically cause a restart...
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I suspect that service managers that do not natively operate this way can be made to do so with a wrapper, but I don't have proof. Alternatively, doing a restart instead of a reload is perhaps acceptable for a less capable service manager.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> `reloadTriggers`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Let's do those in a separate PR. I've checked nix-processmgmt, and it doesn't [seem](https://github.com/svanderburg/nix-processmgmt/blob/master/nixproc/backends/systemd/generate-systemd-service.nix) to handle this aspect, so maybe this requires some tinkering, or more likely we should just have it and see if it causes problems for service managers other than systemd and finit.
+---
 
-Anyway, I didn't plan to implement this on my own until I realized we don't really have much of an established pattern for this kind of thing yet and it wouldn't be trivial. Now we have an example.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Also we should really expand the contributor base for this stuff. Would you like to implement the `reloadTriggers` option?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435200
+base-commit: 13ae56bd5b3019a2847434a071440c39b313ad80
