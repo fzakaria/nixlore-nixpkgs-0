@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: 1.37.0 -> 1.38.0
-Date: Wed, 20 Aug 2025 13:20:53 +0000
-Message-ID: <435260.c3206319935@nixpkgs.nixlore.dev>
-In-Reply-To: <435260@nixpkgs.nixlore.dev>
-References: <435260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] ci/github-script/prepare: init from actions/get-merge-commit
+Date: Wed, 20 Aug 2025 13:22:31 +0000
+Message-ID: <435265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435260#issuecomment-3206319935
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #434541.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435265
+base-commit: 0ee3848fea3e9c7dadf47cf1e89f8c13878e9f6f
