@@ -1,75 +1,125 @@
-From: "cupcakearmy" <hi@nicco.io>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nvs: init at 1.10.6
-Date: Wed, 20 Aug 2025 16:39:32 +0000
-Message-ID: <435318.patch.f7e138fd8db1@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gogh: init at 361
+Date: Wed, 20 Aug 2025 16:39:33 +0000
+Message-ID: <435318.patch.363bec700376@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/f7e138fd8db1f45b9387096b5ffee88bfed64f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/363bec7003760894dfd42adf95caeb876dd809cd
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nv/nvs/package.nix | 50 +++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/nv/nvs/package.nix
+ pkgs/by-name/go/gogh/package.nix | 100 +++++++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/go/gogh/package.nix
 
-diff --git a/pkgs/by-name/nv/nvs/package.nix b/pkgs/by-name/nv/nvs/package.nix
+diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
 new file mode 100644
-index 000000000000..a445c397b79c
+index 000000000000..e33a87955f32
 --- /dev/null
-+++ b/pkgs/by-name/nv/nvs/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/go/gogh/package.nix
+@@ -0,0 +1,100 @@
 +{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  writableTmpDirAsHomeHook,
 +  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  makeWrapper,
++  ncurses,
++  bashNonInteractive,
++  python3,
++  rustpython,
++  nix-update-script,
 +}:
-+buildGoModule (finalAttrs: {
-+  pname = "nvs";
-+  version = "1.10.6";
++
++let
++  pythonEnv = python3.withPackages (
++    ps: with ps; [
++      ruamel-yaml
++      unidecode
++      pyyaml
++      tomli
++      tomli-w
++      configobj
++    ]
++  );
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "gogh";
++  version = "361";
 +
 +  src = fetchFromGitHub {
-+    owner = "y3owk1n";
-+    repo = "nvs";
++    owner = "Gogh-Co";
++    repo = "Gogh";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hqIauWbAsWbD7P58BGnj6NlLtfuaR5YxOLgPOrpN++w=";
++    hash = "sha256-kzJiI1w8CYVYMcHo8mMqLseyFsU/PekjMkkk0gG+RH4=";
 +  };
 +
-+  vendorHash = "sha256-l2FdnXA+vKVRekcIKt1R+MxppraTsmo0b/B7RNqnxjA=";
++  postPatch = ''
++    # Remove the `SCRIPT_PATH` variable definition from `gogh.sh`,
++    # see `makeWrapperArgs`: `--set SCRIPT_PATH "$out/lib"` in `postInstall`
++    sed -i '/^SCRIPT_PATH=/d' gogh.sh
 +
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
++    patchShebangs .
 +
-+  # Completions
-+  nativeBuildInputs = [
-+    installShellFiles
-+    writableTmpDirAsHomeHook
-+  ];
-+  postInstall = ''
-+    installShellCompletion --cmd nvs \
-+      --bash <($out/bin/nvs completion bash) \
-+      --fish <($out/bin/nvs completion fish) \
-+      --zsh <($out/bin/nvs completion zsh)
++    substituteInPlace {gogh.sh,installs/*.sh} \
++      --replace-fail 'bash ' '${lib.getExe bashNonInteractive} '
++
++    substituteInPlace apply-colors.sh \
++      --replace-fail 'python3' '${lib.getExe' rustpython "rustpython"}'
 +  '';
 +
-+  __darwinAllowLocalNetworking = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir --parents $out/lib
++    cp --recursive {*.py,apply-colors.sh,installs,themes} $out/lib
++    install -Dm755 gogh.sh $out/bin/${finalAttrs.meta.mainProgram}
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
++      --set SCRIPT_PATH "$out/lib" \
++      --prefix PATH : "${lib.getBin bashNonInteractive}/bin" \
++      --prefix PATH : "${lib.getBin rustpython}/bin" \
++      --prefix PATH : "${lib.getBin ncurses}/bin" \
++      --prefix PATH : "${pythonEnv}/bin" \
++      --prefix PYTHONPATH : "${pythonEnv}/${pythonEnv.sitePackages}"
++  '';
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    mainProgram = "nvs";
-+    description = "Lightweight Neovim Version & Config Manager CLI tool to install, switch, list, uninstall, and reset Neovim versions";
-+    homepage = "https://github.com/y3owk1n/nvs";
-+    changelog = "https://github.com/y3owk1n/nvs/releases/tag/v${finalAttrs.version}";
++    description = "Collection of color schemes for terminal emulators";
++    longDescription = ''
++      Gogh is a collection of color schemes for various terminal
++      emulators, including Gnome Terminal, Pantheon Terminal, Tilix
++      and XFCE4 Terminal. These schemes are designed to make your
++      terminal more visually appealing and improve your productivity
++      by providing a better contrast and color differentiation. (This
++      fork of Gogh includes a color scheme named "Vaombe".)
++
++      The inspiration for Gogh came from the clean and minimalistic
++      design of Elementary OS, but the project has since grown to
++      include a variety of unique and beautiful options. Not only does
++      Gogh work on Linux systems, but it's also compatible with iTerm
++      on macOS, providing a consistent and visually appealing
++      experience across platforms.
++    '';
++    homepage = "https://github.com/Gogh-Co/Gogh";
++    changelog = "https://github.com/Gogh-Co/Gogh/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      cupcakearmy
-+    ];
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "gogh";
++    platforms = lib.platforms.all;
 +  };
 +})
