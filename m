@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] worldpainter: 2.25.1 -> 2.26.0
-Date: Wed, 20 Aug 2025 12:42:08 +0000
-Message-ID: <435255.patch.fd95f0dbc8d2@nixpkgs.nixlore.dev>
-In-Reply-To: <435255@nixpkgs.nixlore.dev>
-References: <435255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] high-tide: 0.1.8 -> 1.0.0
+Date: Wed, 20 Aug 2025 12:42:42 +0000
+Message-ID: <435232.c3206166455@nixpkgs.nixlore.dev>
+In-Reply-To: <435232@nixpkgs.nixlore.dev>
+References: <435232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435255/commits/fd95f0dbc8d2dc2e9ecd429452359080d2e805ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435232#issuecomment-3206166455
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/worldpainter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks correct to me, plays music too.
 
-diff --git a/pkgs/by-name/wo/worldpainter/package.nix b/pkgs/by-name/wo/worldpainter/package.nix
-index 7d90139cbcaf..36ca74e99b48 100644
---- a/pkgs/by-name/wo/worldpainter/package.nix
-+++ b/pkgs/by-name/wo/worldpainter/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "worldpainter";
--  version = "2.25.1";
-+  version = "2.26.0";
- 
-   src = fetchurl {
-     url = "https://www.worldpainter.net/files/${pname}_${version}.tar.gz";
--    hash = "sha256-AfqMerBvDfMw1WTeQVcPPt1nvBv7+66TolFCX4lFNVY=";
-+    hash = "sha256-/ppESrYoNbtxSWaCaKgwvtrW8IGLwigYgQuHF5F/26A=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/user-attachments/assets/19b1820e-54d3-4be6-b330-c8a89f632c7d
