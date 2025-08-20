@@ -1,62 +1,19 @@
-From: "keertip" <keertip@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: dart 3.7.3 -> 3.9.1
-Date: Wed, 20 Aug 2025 17:56:53 +0000
-Message-ID: <435340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kiesel: init (try 2)
+Date: Wed, 20 Aug 2025 17:57:22 +0000
+Message-ID: <435324.c3207495394@nixpkgs.nixlore.dev>
+In-Reply-To: <435324@nixpkgs.nixlore.dev>
+References: <435324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435340
-X-GitHub-Login: keertip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435324#issuecomment-3207495394
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> #435318 but (hopefully) without the mass ping.
 
-- Stable (25.05)
+There was no mass ping. Just because you have 84 participants, doesn't mean they were pinged. They would be pinged, if they were requested for review - but we got measures against that happening, no worries. You just branched off the wrong branch, I guess - could have been solved with a rebase.
 
-### Package name
-
-dart
-
-### Upstream version
-
-3.9.1
-
-### Nixpkgs version
-
-3.7.3
-
-### Changelog
-
-https://github.com/dart-lang/sdk/blob/3.9.1/CHANGELOG.md
-
-### Additional context
-
-Please update the `dart` package to the latest version, as the current nix package is old.
-
-### Notify maintainers
-
-@GRBurst 
-
----
-There is an open pull request to update dart to 3.9.0 - https://github.com/NixOS/nixpkgs/pull/431685
-
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/435340
+In any case - in this PR it seems fine, so nothing to worry about :)
