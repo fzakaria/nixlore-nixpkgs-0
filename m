@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python313Packages.tencentcloud-sdk-python: 3.0.1445 -> 3.0.1446
-Date: Wed, 20 Aug 2025 16:40:19 +0000
-Message-ID: <435318.patch.e24023e813b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] igir: 4.1.2 -> 4.2.0
+Date: Wed, 20 Aug 2025 16:40:20 +0000
+Message-ID: <435318.patch.72ff8e8747a3@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/e24023e813b2fa6e243ac28692106c0943f39a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/72ff8e8747a33dcc7d69fde73db30cd7330b7220
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.0.1445...3.0.1446
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1446/CHANGELOG.md
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ig/igir/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index a3ee07cf0e6d..9e16ce250940 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
+index 44ecd284648b..79900e342480 100644
+--- a/pkgs/by-name/ig/igir/package.nix
++++ b/pkgs/by-name/ig/igir/package.nix
+@@ -18,16 +18,16 @@
  
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1445";
-+  version = "3.0.1446";
-   pyproject = true;
+ buildNpmPackage rec {
+   pname = "igir";
+-  version = "4.1.2";
++  version = "4.2.0";
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-VULwBaGKe2/TNZLjrdDT1SiaVc/RUBCjyyb8q5LjEoY=";
-+    hash = "sha256-+lYLCcuM1BX80qEKYoYe/Zuqlk/QbebGICgoLqNbhts=";
+   src = fetchFromGitHub {
+     owner = "emmercm";
+     repo = "igir";
+     rev = "v${version}";
+-    hash = "sha256-L9bY3ep0HqRimYTqfW1yqbnnas4gjsD2emtJnWxGQaQ=";
++    hash = "sha256-t0iGQC3U95707n4iVLbWynh3CadOPFKBEoXPg4rNjVo=";
    };
  
-   build-system = [ setuptools ];
+-  npmDepsHash = "sha256-56pTJ1VZcoqDb56qzvfxEZUubu82n55O5R0JFRNy5HE=";
++  npmDepsHash = "sha256-qFgyqh3e2A6D+MaEUoV1jGRp1wJKvB8Dcr5XPrezlSk=";
+ 
+   # I have no clue why I have to do this
+   postPatch = ''
