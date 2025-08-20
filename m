@@ -1,52 +1,42 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] systemd: remove bashInteractive
-Date: Wed, 20 Aug 2025 18:39:23 +0000
-Message-ID: <435351.patch.9ddad561cce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] systemd: add bash to disallowedRequisites
+Date: Wed, 20 Aug 2025 18:39:24 +0000
+Message-ID: <435351.patch.294b2f54afb4@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/9ddad561cce6340172a3857de6249a3d81dd3f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/294b2f54afb46198e382ffd941595bcbe0a137eb
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only thing that needed bashInteractive were bash scripts for RPM.
-Remove the RPM scripts (we definitely do not need) to get rid of
-bashInteractive.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index ea84ed9dcbfc..5cf58f5ccbe8 100644
+index 5cf58f5ccbe8..5e1585164c5c 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -63,7 +63,6 @@
-   libseccomp,
+@@ -64,6 +64,7 @@
    withKexectools ? lib.meta.availableOn stdenv.hostPlatform kexec-tools,
    kexec-tools,
--  bashInteractive,
    bash,
++  bashNonInteractive,
    libmicrohttpd,
    libfido2,
-@@ -400,7 +399,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (if withPam then libcap else libcap.override { usePam = false; })
-     libuuid
-     linuxHeaders
--    bashInteractive # for patch shebangs
-   ]
+   p11-kit,
+@@ -908,6 +909,11 @@ stdenv.mkDerivation (finalAttrs: {
+         )
+       );
  
-   ++ lib.optionals withGcrypt [
-@@ -518,6 +516,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonOption "sshconfdir" "")
-     (lib.mesonOption "sshdconfdir" "no")
- 
-+    # RPM
-+    # This stops building/installing RPM specific tools.
-+    (lib.mesonOption "rpmmacrosdir" "no")
++  disallowedRequisites = [
++    bash
++    bashNonInteractive
++  ];
 +
-     # Features
- 
-     # Tests
+   passthru = {
+     # The `interfaceVersion` attribute below points out the incompatibilities
+     # between systemd versions. When the new systemd build is
