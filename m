@@ -1,15 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "andrewg-xyz" <andrewg-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renovate: 41.49.0 -> 41.81.0
-Date: Wed, 20 Aug 2025 13:58:48 +0000
-Message-ID: <434871.merged.1755698328@nixpkgs.nixlore.dev>
-In-Reply-To: <434871@nixpkgs.nixlore.dev>
-References: <434871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.92.2 -> 0.98.0
+Date: Wed, 20 Aug 2025 14:09:23 +0000
+Message-ID: <434824.c3206582352@nixpkgs.nixlore.dev>
+In-Reply-To: <434824@nixpkgs.nixlore.dev>
+References: <434824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434871
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824#issuecomment-3206582352
+X-GitHub-Login: andrewg-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4d7ecf4de38756dd3982f18473db667a65d02d9.
+> > * Introduce [update scripts](https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts?utm_source=chatgpt.com) `passthru.updateScript` to alleviate updates in the future.
+> 
+> Was this intended to be added? There isn't a change related to this in this PR.
+
+Originally I had included the `updateScript` but removed after a comment. Thank you for catching, I've removed from the PR description.
