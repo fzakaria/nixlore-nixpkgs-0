@@ -1,26 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci/github-script/prepare: init from actions/get-merge-commit
-Date: Wed, 20 Aug 2025 12:34:23 +0000
-Message-ID: <434541.rc2288024904@nixpkgs.nixlore.dev>
-In-Reply-To: <434541.rc2287975492@nixpkgs.nixlore.dev>
-References: <434541@nixpkgs.nixlore.dev> <434541.rc2287975492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromRadicle: init
+Date: Wed, 20 Aug 2025 12:47:12 +0000
+Message-ID: <434360.rc2288056136@nixpkgs.nixlore.dev>
+In-Reply-To: <434360.patch.0f4642c7961d@nixpkgs.nixlore.dev>
+References: <434360@nixpkgs.nixlore.dev> <434360.patch.0f4642c7961d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434541#discussion_r2288024904
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360#discussion_r2288056136
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -1,18 +1,19 @@
->  module.exports = async function ({ github, context, core }) {
-> +  const pull_number = context.payload.pull_request.number
+> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+> @@ -896,6 +896,15 @@ If `fetchSubmodules` is `true`, `fetchFromSourcehut` uses `fetchgit`
+> [...]
+> +## `fetchFromRadicle` {#fetchfromradicle}
 > +
->    for (const retryInterval of [5, 10, 20, 40, 80]) {
-> -    console.log('Checking whether the pull request can be merged...')
-> +    core.info('Checking whether the pull request can be merged...')
+> +This is used with Radicle repositories. The arguments expected are similar to `fetchgit`.
+> +
+> +Requires a `seed` argument (e.g. `seed.radicle.xyz` or `rosa.radicle.xyz`) and a `repo` argument
+> +(the repository id *without* the `rad:` prefix). Also accepts an optional `node` argument which
+> +contains the id of the node from which to fetch the specified ref. If `node` is `null` (the
+> +default), a canonical ref is fetched instead.
 
-> `ci/github-script/prepare: refactor` could be more specific. I.e. mention that the refactoring is about using the `core` loggers.
-
-It's more than just the loggers, though. It also uses `...context.repo` instead of separate `owner` and `repo` and factors out the `pull_number` upfront.
+Should we add an example?
