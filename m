@@ -1,60 +1,43 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "MultisampledNight" <contact@multisamplednight.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_otree:_0.3.0_=E2=86=92_0.5.0?=
-Date: Wed, 20 Aug 2025 00:43:48 +0000
-Message-ID: <435134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_otree:_0.3.0_=E2=86=92_0.5.0?=
+Date: Wed, 20 Aug 2025 00:43:49 +0000
+Message-ID: <435134.patch.1334ac6b10c3@nixpkgs.nixlore.dev>
+In-Reply-To: <435134@nixpkgs.nixlore.dev>
+References: <435134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435134/commits/1334ac6b10c3b4f1dc663821dee9404821bd63af
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regular package update, as well as fixing the changelog link.
-
-- https://github.com/fioncat/otree/releases/tag/v0.3.1
-- https://github.com/fioncat/otree/releases/tag/v0.4.0
-- https://github.com/fioncat/otree/releases/tag/v0.4.1
-- https://github.com/fioncat/otree/releases/tag/v0.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ot/otree/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435134
-base-commit: 270336f2eb04cfa9f13d1324708244d3698ce9e6
+diff --git a/pkgs/by-name/ot/otree/package.nix b/pkgs/by-name/ot/otree/package.nix
+index 2176bd9ed16c..78dfee42229b 100644
+--- a/pkgs/by-name/ot/otree/package.nix
++++ b/pkgs/by-name/ot/otree/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "otree";
+-  version = "v0.3.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fioncat";
+     repo = "otree";
+-    rev = version;
+-    hash = "sha256-WvoiTu6erNI5Cb9PSoHgL6+coIGWLe46pJVXBZHOLTE=";
++    tag = "v${version}";
++    hash = "sha256-zsBHra8X1nM8QINaxi3Vcs82T8S5WtfNRN5vb/ppuLU=";
+   };
+ 
+-  cargoHash = "sha256-tgw1R1UmXAHcrQFsY4i4efGCXQW3m0PVYdFSK2q+NUk=";
++  cargoHash = "sha256-Ncyj5s4EfbKsFGV29FDViK35nKOAZM+DODzIVRCpbuQ=";
+ 
+   meta = {
+     description = "Command line tool to view objects (json/yaml/toml) in TUI tree widget";
