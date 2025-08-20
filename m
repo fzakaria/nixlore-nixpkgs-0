@@ -1,17 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv-lang: 7.0 -> 9.0
-Date: Wed, 20 Aug 2025 22:46:52 +0000
-Message-ID: <430115.c3208294140@nixpkgs.nixlore.dev>
-In-Reply-To: <430115@nixpkgs.nixlore.dev>
-References: <430115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aligator: 0.14.0 -> 0.15.0
+Date: Wed, 20 Aug 2025 22:49:00 +0000
+Message-ID: <430299.merged.1755730140@nixpkgs.nixlore.dev>
+In-Reply-To: <430299@nixpkgs.nixlore.dev>
+References: <430299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430115#issuecomment-3208294140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430299
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to break veridian https://hydra.nixos.org/build/305196794
-
-Can it be fixed?
+Merged into master as 45aaa12ac195b1e3f85497b7bd43f2a9b58fe21c.
