@@ -1,22 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/immich: add support for VectorChord
-Date: Wed, 20 Aug 2025 00:11:39 +0000
-Message-ID: <428568.c3203308416@nixpkgs.nixlore.dev>
-In-Reply-To: <428568@nixpkgs.nixlore.dev>
-References: <428568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.18.7 -> 2.19.0
+Date: Wed, 20 Aug 2025 19:32:37 +0000
+Message-ID: <428656.c3207804430@nixpkgs.nixlore.dev>
+In-Reply-To: <428656@nixpkgs.nixlore.dev>
+References: <428656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428568#issuecomment-3203308416
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428656#issuecomment-3207804430
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dotlambda I thought the idea was to get this onto 25.05 so that we can ditch pgvecto.rs in 25.11? [#428568 (comment)](https://github.com/NixOS/nixpkgs/pull/428568#discussion_r2277652007)
-
-I guess you're right. Anyway, backporting this PR should wait until people have tested it more.
-
-> How would we handle the breaking change otherwise?
-
-If 25.11 never moves to an Immich version that doesn't support pgvecto.rs then people could always migrate from 25.05 to 25.11 and from there to unstable or (hopefully) 26.05.
-But since Immich sometimes introduces breaking changes that require migrating to intermediate versions first (see e.g. https://github.com/immich-app/immich/releases/tag/v1.137.0) that would be risky.
+As we cannot push to the bots repo we need to create a new pull request.
+The "new" one with the bumped `pythonOlder` version can be found here: https://github.com/NixOS/nixpkgs/pull/435368
