@@ -1,17 +1,17 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.103.15418 -> 1.103.15539
-Date: Wed, 20 Aug 2025 09:55:09 +0000
-Message-ID: <435211.r3135756178@nixpkgs.nixlore.dev>
-In-Reply-To: <435211@nixpkgs.nixlore.dev>
-References: <435211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.8.2 -> 25.8.4
+Date: Wed, 20 Aug 2025 10:01:29 +0000
+Message-ID: <435212.r3135784915@nixpkgs.nixlore.dev>
+In-Reply-To: <435212@nixpkgs.nixlore.dev>
+References: <435212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435211#pullrequestreview-3135756178
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435212#pullrequestreview-3135784915
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
+Reviewed-by: pbek <pbek@users.noreply.github.com>
