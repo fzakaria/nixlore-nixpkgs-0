@@ -1,57 +1,86 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] workflows/codeowners: move global env into jobs
-Date: Wed, 20 Aug 2025 15:16:16 +0000
-Message-ID: <435298.patch.4daef5d84736@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] workflows/codeowners: split comment for each job
+Date: Wed, 20 Aug 2025 15:16:17 +0000
+Message-ID: <435298.patch.f27f68194ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <435298@nixpkgs.nixlore.dev>
 References: <435298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435298/commits/4daef5d84736b9e7bc4399e138fd18c093b22f8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435298/commits/f27f68194ac7e70bd21ecc2799a82feeb1d6dbc6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preparation to split the whole file.
+Allows splitting the workflow file in the next step.
 
-(cherry picked from commit c9624615562f7227d4f4273aa2d506806e694c64)
+(cherry picked from commit 368a2d6254b33fd0a583db479fbfeb17eda4459e)
 ---
- .github/workflows/codeowners-v2.yml | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .github/workflows/codeowners-v2.yml | 43 ++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 23 deletions(-)
 
 diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
-index b8efcd549aea..e8786805397f 100644
+index e8786805397f..a6a19c2e0b99 100644
 --- a/.github/workflows/codeowners-v2.yml
 +++ b/.github/workflows/codeowners-v2.yml
-@@ -39,11 +39,6 @@ defaults:
-   run:
+@@ -1,25 +1,3 @@
+-# This workflow depends on two GitHub Apps with the following permissions:
+-# - For checking code owners:
+-#   - Permissions:
+-#     - Repository > Administration: read-only
+-#     - Organization > Members: read-only
+-#   - Install App on this repository, setting these variables:
+-#     - OWNER_RO_APP_ID (variable)
+-#     - OWNER_RO_APP_PRIVATE_KEY (secret)
+-# - For requesting code owners:
+-#   - Permissions:
+-#     - Repository > Administration: read-only
+-#     - Organization > Members: read-only
+-#     - Repository > Pull Requests: read-write
+-#   - Install App on this repository, setting these variables:
+-#     - OWNER_APP_ID (variable)
+-#     - OWNER_APP_PRIVATE_KEY (secret)
+-#
+-# This split is done because checking code owners requires handling untrusted PR input,
+-# while requesting code owners requires PR write access, and those shouldn't be mixed.
+-#
+-# Note that the latter is also used for ./eval.yml requesting reviewers.
+-
+ name: Codeowners v2
+ 
+ on:
+@@ -40,7 +18,16 @@ defaults:
      shell: bash
  
--env:
--  OWNERS_FILE: ci/OWNERS
--  # Don't do anything on draft PRs
--  DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
--
  jobs:
-   # Check that code owners is valid
+-  # Check that code owners is valid
++  # For checking code owners, this job depends on a GitHub App with the following permissions:
++  # - Permissions:
++  #   - Repository > Administration: read-only
++  #   - Organization > Members: read-only
++  # - Install App on this repository, setting these variables:
++  #   - OWNER_RO_APP_ID (variable)
++  #   - OWNER_RO_APP_PRIVATE_KEY (secret)
++  #
++  # This should not use the same app as the job to request reviewers, because this job requires
++  # handling untrusted PR input.
    check:
-@@ -91,7 +86,7 @@ jobs:
-       - name: Validate codeowners
-         if: steps.app-token.outputs.token
-         env:
--          OWNERS_FILE: untrusted/${{ env.OWNERS_FILE }}
-+          OWNERS_FILE: untrusted/ci/OWNERS
-           GITHUB_ACCESS_TOKEN: ${{ steps.app-token.outputs.token }}
-           REPOSITORY_PATH: untrusted
-           OWNER_CHECKER_REPOSITORY: ${{ github.repository }}
-@@ -142,7 +137,9 @@ jobs:
-         if: steps.app-token.outputs.token
-         env:
-           GH_TOKEN: ${{ steps.app-token.outputs.token }}
--        run: result/bin/request-code-owner-reviews.sh ${{ github.repository }} ${{ github.event.number }} "$OWNERS_FILE"
-+          # Don't do anything on draft PRs
-+          DRY_MODE: ${{ github.event.pull_request.draft && '1' || '' }}
-+        run: result/bin/request-code-owner-reviews.sh ${{ github.repository }} ${{ github.event.number }} ci/OWNERS
+     name: Check
+     runs-on: ubuntu-24.04-arm
+@@ -101,6 +88,16 @@ jobs:
+         run: gh api /rate_limit | jq
  
-       - name: Log current API rate limits
-         if: steps.app-token.outputs.token
+   # Request reviews from code owners
++  # For requesting code owners, this job depends on a GitHub App with the following permissions:
++  # - Permissions:
++  #   - Repository > Administration: read-only
++  #   - Organization > Members: read-only
++  #   - Repository > Pull Requests: read-write
++  # - Install App on this repository, setting these variables:
++  #   - OWNER_APP_ID (variable)
++  #   - OWNER_APP_PRIVATE_KEY (secret)
++  #
++  # Note that this app is also used for ./eval.yml requesting reviewers.
+   request:
+     name: Request
+     runs-on: ubuntu-24.04-arm
