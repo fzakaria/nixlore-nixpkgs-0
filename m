@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] font-bh-type1: refactor, move to pkgs/by-name and rename from xorg.fontbhtype1
-Date: Wed, 20 Aug 2025 23:54:28 +0000
-Message-ID: <435433.patch.472fb3da5adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] font-mutt-misc: refactor, move to pkgs/by-name and rename from xorg.fontmuttmisc
+Date: Wed, 20 Aug 2025 23:54:29 +0000
+Message-ID: <435433.patch.a525a830f29b@nixpkgs.nixlore.dev>
 In-Reply-To: <435433@nixpkgs.nixlore.dev>
 References: <435433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435433/commits/472fb3da5adfbfe3a1289e020c9b4eb1bcc58514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435433/commits/a525a830f29bbabd662bb322c6eaa09cfb4bfc00
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,38 +18,41 @@ relevant changes:
   i have no idea why fonts would be in lib, so lets see if this breaks
   anything
 ---
- pkgs/by-name/fo/font-bh-type1/package.nix     | 38 ++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +------------------
+ pkgs/by-name/fo/font-mutt-misc/package.nix    | 42 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 42 +------------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 42 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-bh-type1/package.nix
+ 4 files changed, 46 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/fo/font-mutt-misc/package.nix
 
-diff --git a/pkgs/by-name/fo/font-bh-type1/package.nix b/pkgs/by-name/fo/font-bh-type1/package.nix
+diff --git a/pkgs/by-name/fo/font-mutt-misc/package.nix b/pkgs/by-name/fo/font-mutt-misc/package.nix
 new file mode 100644
-index 000000000000..6685aa085356
+index 000000000000..7f49a552d17b
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-bh-type1/package.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/fo/font-mutt-misc/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  bdftopcf,
 +  mkfontscale,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-bh-type1";
++  pname = "font-mutt-misc";
 +  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/font-bh-type1-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Gd7D7Aar3mvt0QCUV56Si+Dw/DvbT76T9MaczkBtcqY=";
++    url = "mirror://xorg/individual/font/font-mutt-misc-${finalAttrs.version}.tar.xz";
++    hash = "sha256-sSNZ9OEsI7z8tEi5GCl+l1+pG+9Sk9iNPCU0PMdouyQ=";
 +  };
 +
 +  strictDeps = true;
-+  nativeBuildInputs = [ mkfontscale ];
++  nativeBuildInputs = [
++    bdftopcf
++    mkfontscale
++  ];
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
@@ -63,54 +66,55 @@ index 000000000000..6685aa085356
 +  };
 +
 +  meta = {
-+    description = "Luxi PostScript Type 1 fonts";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/bh-type1";
-+    license = lib.licenses.unfreeRedistributable;
++    description = "ClearU pcf fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/mutt-misc";
++    license = lib.licenses.mit;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index a8a2227e1cda..4b9beec3c5ea 100644
+index 4b9beec3c5ea..a35d19314269 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -4,6 +4,7 @@
-   bdftopcf,
-   font-alias,
+@@ -6,6 +6,7 @@
    font-bh-ttf,
-+  font-bh-type1,
+   font-bh-type1,
    font-encodings,
++  font-mutt-misc,
    font-util,
    gccmakedep,
-@@ -90,6 +91,7 @@ self: with self; {
-   encodings = font-encodings;
+   ico,
+@@ -92,6 +93,7 @@ self: with self; {
    fontalias = font-alias;
    fontbhttf = font-bh-ttf;
-+  fontbhtype1 = font-bh-type1;
+   fontbhtype1 = font-bh-type1;
++  fontmuttmisc = font-mutt-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
    libFS = libfs;
-@@ -650,44 +652,6 @@ self: with self; {
+@@ -1283,46 +1285,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fontbhtype1 = callPackage (
+-  fontmuttmisc = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      fontutil,
+-      bdftopcf,
 -      mkfontscale,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "font-bh-type1";
+-      pname = "font-mutt-misc";
 -      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/font-bh-type1-1.0.4.tar.xz";
--        sha256 = "19kjdm0cx766yj9vwkyv7gyg1q4bjag5g500s7nnppmb0vnc7phr";
+-        url = "mirror://xorg/individual/font/font-mutt-misc-1.0.4.tar.xz";
+-        sha256 = "095vd33kqd157j6xi4sjxwdsjpwpgqliifa8nkybq8rcw7s5j8xi";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -119,6 +123,7 @@ index a8a2227e1cda..4b9beec3c5ea 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [
 -        pkg-config
+-        bdftopcf
 -        mkfontscale
 -      ];
 -      buildInputs = [ fontutil ];
@@ -133,49 +138,37 @@ index a8a2227e1cda..4b9beec3c5ea 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontbitstream100dpi = callPackage (
+   fontschumachermisc = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 2a8bb3ff6731..923b5519255a 100755
+index 923b5519255a..0f13681e4bdd 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -297,6 +297,7 @@ print OUT <<EOF;
-   bdftopcf,
-   font-alias,
+@@ -299,6 +299,7 @@ print OUT <<EOF;
    font-bh-ttf,
-+  font-bh-type1,
+   font-bh-type1,
    font-encodings,
++  font-mutt-misc,
    font-util,
    gccmakedep,
-@@ -383,6 +384,7 @@ self: with self; {
-   encodings = font-encodings;
+   ico,
+@@ -385,6 +386,7 @@ self: with self; {
    fontalias = font-alias;
    fontbhttf = font-bh-ttf;
-+  fontbhtype1 = font-bh-type1;
+   fontbhtype1 = font-bh-type1;
++  fontmuttmisc = font-mutt-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
    libFS = libfs;
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 1f2d895ec9a8..39db76965261 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1187,7 +1187,6 @@ self: super:
-       "fontadobeutopiatype1"
-       "fontadobeutopia100dpi"
-       "fontadobeutopia75dpi"
--      "fontbhtype1"
-       "fontibmtype1"
-       "fontbh100dpi"
-       "fontbh75dpi"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index d3124198452e..23c197139e10 100644
+index 23c197139e10..e857de36a4d2 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -115,7 +115,6 @@ mirror://xorg/individual/font/font-bh-75dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bh-100dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bh-lucidatypewriter-75dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bh-lucidatypewriter-100dpi-1.0.4.tar.xz
--mirror://xorg/individual/font/font-bh-type1-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bitstream-75dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bitstream-100dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bitstream-speedo-1.0.2.tar.gz
+@@ -131,7 +131,6 @@ mirror://xorg/individual/font/font-misc-cyrillic-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-misc-ethiopic-1.0.5.tar.xz
+ mirror://xorg/individual/font/font-misc-meltho-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-misc-misc-1.1.3.tar.xz
+-mirror://xorg/individual/font/font-mutt-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-schumacher-misc-1.1.3.tar.xz
+ mirror://xorg/individual/font/font-screen-cyrillic-1.0.5.tar.xz
+ mirror://xorg/individual/font/font-sony-misc-1.0.4.tar.xz
