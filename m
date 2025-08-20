@@ -1,31 +1,32 @@
-From: "Menken Philipp" <mepzbo@bosch.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nixos/virtualbox: Enable virtualbox guest additions module on aarch64
-Date: Wed, 20 Aug 2025 16:39:29 +0000
-Message-ID: <435318.patch.43023b9630f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] zram-generator: disable tests on loongarch64
+Date: Wed, 20 Aug 2025 16:39:30 +0000
+Message-ID: <435318.patch.67505f3e5a6e@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/43023b9630f2de78ecd82bb60a765e5c44bde194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/67505f3e5a6e257df5b01734769e0139be905181
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/virtualbox-guest.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/zr/zram-generator/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
-index 68731ddc1783..66b0aeb83c7a 100644
---- a/nixos/modules/virtualisation/virtualbox-guest.nix
-+++ b/nixos/modules/virtualisation/virtualbox-guest.nix
-@@ -104,7 +104,7 @@ in
-       {
-         assertions = [
-           {
--            assertion = pkgs.stdenv.hostPlatform.isx86;
-+            assertion = pkgs.stdenv.hostPlatform.isx86 || pkgs.stdenv.hostPlatform.isAarch64;
-             message = "Virtualbox not currently supported on ${pkgs.stdenv.hostPlatform.system}";
-           }
-         ];
+diff --git a/pkgs/by-name/zr/zram-generator/package.nix b/pkgs/by-name/zr/zram-generator/package.nix
+index b433aa08ab63..18cfabbd3b0c 100644
+--- a/pkgs/by-name/zr/zram-generator/package.nix
++++ b/pkgs/by-name/zr/zram-generator/package.nix
+@@ -52,6 +52,9 @@ rustPlatform.buildRustPackage rec {
+     export SYSTEMD_UTIL_DIR=$($PKG_CONFIG --variable=systemdutildir systemd)
+   '';
+ 
++  # error[E0432]: unresolved import `self::consts`
++  doCheck = !stdenv.hostPlatform.isLoongArch64;
++
+   dontCargoInstall = true;
+ 
+   installFlags = [
