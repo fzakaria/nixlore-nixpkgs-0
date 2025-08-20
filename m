@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e1s: 1.0.49 -> 1.0.50
-Date: Wed, 20 Aug 2025 14:46:06 +0000
-Message-ID: <435287.patch.a86058914c36@nixpkgs.nixlore.dev>
-In-Reply-To: <435287@nixpkgs.nixlore.dev>
-References: <435287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] invoiceplane: 1.6.2 -> 1.6.3
+Date: Wed, 20 Aug 2025 14:49:51 +0000
+Message-ID: <435288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435287/commits/a86058914c366151bbf03a87b477e449ae724e75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435288
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/e1/e1s/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #431713.
 
-diff --git a/pkgs/by-name/e1/e1s/package.nix b/pkgs/by-name/e1/e1s/package.nix
-index 0b6b98695f59..ede9a3c7840f 100644
---- a/pkgs/by-name/e1/e1s/package.nix
-+++ b/pkgs/by-name/e1/e1s/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "e1s";
--  version = "1.0.49";
-+  version = "1.0.50";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,7 +14,7 @@ buildGoModule {
-     owner = "keidarcy";
-     repo = "e1s";
-     tag = "v${version}";
--    hash = "sha256-7GHNhX0hiRHQ0OH1DuHG9SPcTmm8W5CLU1Idx1pJnwE=";
-+    hash = "sha256-ntuFMxuCrA0meE8tOnA9oPLLvYfXyhQgebBuKELeDgQ=";
-   };
- 
-   vendorHash = "sha256-1lise/u40Q8W9STsuyrWIbhf2HY+SFCytUL1PTSWvfY=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435288
+base-commit: 1a7150442715499cd67164c00312d2c3e5c1bbc7
