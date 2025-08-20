@@ -1,56 +1,50 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "guttermonk" <guttermonk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
-Date: Wed, 20 Aug 2025 01:21:43 +0000
-Message-ID: <435142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] yaziPlugins.recycle-bin: init v1.0.0
+Date: Wed, 20 Aug 2025 01:21:44 +0000
+Message-ID: <435142.patch.ca57ae7acc83@nixpkgs.nixlore.dev>
+In-Reply-To: <435142@nixpkgs.nixlore.dev>
+References: <435142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142/commits/ca57ae7acc8339491274d6a50828385277f88b1f
 X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Added yazi recycle-bin plugin to nixpkgs: https://github.com/uhs-robert/recycle-bin.yazi/releases/tag/v1.0.0
-
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ya/yazi/plugins/recycle-bin/default.nix   | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435142
-base-commit: b40f6ad296fa44ef1616f62e62a9bd6d7acd8ce7
+diff --git a/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix b/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix
+new file mode 100644
+index 000000000000..5b76e3294a2a
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix
+@@ -0,0 +1,24 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkYaziPlugin,
++}:
++mkYaziPlugin {
++  pname = "recycle-bin.yazi";
++  version = "1.0.0-unstable-2025-08-20";
++
++  src = fetchFromGitHub {
++    owner = "uhs-robert";
++    repo = "recycle-bin.yazi";
++    rev = "3f36069567b4602f841f2377c5f182f9a2480dea";
++    hash = "sha256-1z92wbadcnljj019b1r89l38zyd0nnpm22m269502drbj65grlkz";
++  };
++
++  meta = {
++    description = "A Recycle Bin for Yazi with browse, restore, and cleanup capabilities";
++    homepage = "https://github.com/uhs-robert/recycle-bin.yazi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++    platforms = lib.platforms.linux;
++  };
++}
