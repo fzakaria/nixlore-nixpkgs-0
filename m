@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: fix cargoDeps inherited attribute overriding
-Date: Wed, 20 Aug 2025 11:49:07 +0000
-Message-ID: <435239.c3205898169@nixpkgs.nixlore.dev>
-In-Reply-To: <435239@nixpkgs.nixlore.dev>
-References: <435239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-macport: use a different hammer for the `CF_NOESCAPE` bug
+Date: Wed, 20 Aug 2025 11:50:30 +0000
+Message-ID: <435148.r3136235292@nixpkgs.nixlore.dev>
+In-Reply-To: <435148@nixpkgs.nixlore.dev>
+References: <435148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435239#issuecomment-3205898169
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435148#pullrequestreview-3136235292
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-it-possible-to-override-cargosha256-in-buildrustpackage/4393/28
+I am not familiar with `emacs-macport`.  Maybe @Atemu (#155360) and @tnytown (#252244) have something to say?
