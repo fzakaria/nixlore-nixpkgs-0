@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "thattemperature" <thattemperature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reproducible builds: build date leaks into compressed manpages
-Date: Wed, 20 Aug 2025 08:41:52 +0000
-Message-ID: <434930.c3204860356@nixpkgs.nixlore.dev>
-In-Reply-To: <434930@nixpkgs.nixlore.dev>
-References: <434930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.eaf-js-video-player: init at 0-unstable-2025-07-26
+Date: Wed, 20 Aug 2025 08:44:19 +0000
+Message-ID: <434647.c3204867626@nixpkgs.nixlore.dev>
+In-Reply-To: <434647@nixpkgs.nixlore.dev>
+References: <434647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434930#issuecomment-3204860356
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434647#issuecomment-3204867626
+X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this was caused by #406922 dropping the `-n` parameter to gzip, testing to make sure, will PR in a bit. /cc @DavHau
+@jian-lin I suspect that maybe it does not support some video coding system. I can play videos created by gnome screen recorder (can be found in the menu of `PrtSc` key in gnome) with ".webm" suffix by this application.
