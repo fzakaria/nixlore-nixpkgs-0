@@ -1,18 +1,18 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "alippai" <alippai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.buildRustPackage: miscelaneous modernization to unify `unpackPhase` and `cargoDeps.unpackPhase`
-Date: Wed, 20 Aug 2025 15:08:12 +0000
-Message-ID: <435278.c3206810526@nixpkgs.nixlore.dev>
-In-Reply-To: <435278@nixpkgs.nixlore.dev>
-References: <435278@nixpkgs.nixlore.dev>
+Subject: DuckDB extensions support
+Date: Wed, 20 Aug 2025 15:09:25 +0000
+Message-ID: <435297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435278#issuecomment-3206810526
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435297
+X-GitHub-Login: alippai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nnd
-@ofborg build scuba
-@ofborg build tests.fetchtorrent.http-link-rqbit tests.fetchtorrent.http-link-rqbit-flattened 
-tests.fetchtorrent.http-link-rqbit-unflattened tests.fetchtorrent.magnet-link-rqbit tests.fetchtorrent.magnet-link-rqbit-flattened tests.fetchtorrent.magnet-link-rqbit-unflattened
+Is there a way to add DuckDB extensions? Or should they be simply downloaded?
+
+@cpcloud @GaetanLepage @sarahec I saw you created the DuckDB 1.3.2 PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435297
