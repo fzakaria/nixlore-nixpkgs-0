@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-gateway: 2.27.1 -> 2.27.2
-Date: Wed, 20 Aug 2025 18:58:04 +0000
-Message-ID: <435360.patch.84486e60865d@nixpkgs.nixlore.dev>
-In-Reply-To: <435360@nixpkgs.nixlore.dev>
-References: <435360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 4.1.3 -> 4.1.4
+Date: Wed, 20 Aug 2025 18:58:16 +0000
+Message-ID: <435146.r3137863812@nixpkgs.nixlore.dev>
+In-Reply-To: <435146@nixpkgs.nixlore.dev>
+References: <435146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435360/commits/84486e60865d01bd220d7e94a12a192b48dab921
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435146#pullrequestreview-3137863812
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc-gateway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gr/grpc-gateway/package.nix b/pkgs/by-name/gr/grpc-gateway/package.nix
-index 1f9dc8232834..6c6ea6a78097 100644
---- a/pkgs/by-name/gr/grpc-gateway/package.nix
-+++ b/pkgs/by-name/gr/grpc-gateway/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "grpc-gateway";
--  version = "2.27.1";
-+  version = "2.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-gateway";
-     tag = "v${version}";
--    sha256 = "sha256-a7i3tONdSzKq0pWx3okIu65XFTFcXbJd21UItCFz7TA=";
-+    sha256 = "sha256-NWMpCPtZZVa53SR8NqSaDpo6fauB3hHb1PeqNs0OO+M=";
-   };
- 
--  vendorHash = "sha256-Sa2AOwX0McSGQs1Y0evVhdhpjHNNcgyouOtu6H9/AYI=";
-+  vendorHash = "sha256-NYiHnarNAndE3QIKPI51plWNNB9kP2DlpYgW43Uw/gw=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
+Thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435146`
+Commit: `92ac3cdaa7875d624ab7a86b2805c446bace66b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- newsflash
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
