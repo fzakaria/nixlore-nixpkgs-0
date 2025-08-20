@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 11.66.1 -> 11.68.0
-Date: Wed, 20 Aug 2025 09:51:35 +0000
-Message-ID: <435113.merged.1755683495@nixpkgs.nixlore.dev>
-In-Reply-To: <435113@nixpkgs.nixlore.dev>
-References: <435113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.103.15418 -> 1.103.15539
+Date: Wed, 20 Aug 2025 09:55:09 +0000
+Message-ID: <435211.r3135756178@nixpkgs.nixlore.dev>
+In-Reply-To: <435211@nixpkgs.nixlore.dev>
+References: <435211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435113
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435211#pullrequestreview-3135756178
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6a7685be201a7cce82f267e7f44d631d46441ac.
+Approved.
+
+Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
