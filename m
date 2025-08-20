@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost189: init at 1.89.0
-Date: Wed, 20 Aug 2025 13:43:37 +0000
-Message-ID: <434269.c3206403187@nixpkgs.nixlore.dev>
-In-Reply-To: <434269@nixpkgs.nixlore.dev>
-References: <434269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: 2025.1.2.1 -> 2025.2.2
+Date: Wed, 20 Aug 2025 13:46:00 +0000
+Message-ID: <434197.r3136691293@nixpkgs.nixlore.dev>
+In-Reply-To: <434197@nixpkgs.nixlore.dev>
+References: <434197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434269#issuecomment-3206403187
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434197#pullrequestreview-3136691293
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5783
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
