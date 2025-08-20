@@ -1,20 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] riffdiff: 3.4.0 -> 3.4.1
-Date: Wed, 20 Aug 2025 18:39:50 +0000
-Message-ID: <435353@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] stdenv: cleanup after bump of minver (#433055)
+Date: Wed, 20 Aug 2025 18:39:51 +0000
+Message-ID: <435351.patch.6ed3b21f759e@nixpkgs.nixlore.dev>
+In-Reply-To: <435351@nixpkgs.nixlore.dev>
+References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435353
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/6ed3b21f759e1b135ca96344f91a13d2cf753ff8
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #434652.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435353
-base-commit: a0f2ebcbfa7022daf4cb85d809c456ec547039b4
+[nixlore: commit 6ed3b21f759e1b135ca96344f91a13d2cf753ff8 is a merge and has no patch of its own.]
