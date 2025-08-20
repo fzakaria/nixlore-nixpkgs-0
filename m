@@ -1,41 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.18.0 -> 0.19.0
-Date: Wed, 20 Aug 2025 11:46:49 +0000
-Message-ID: <435228.c3205884025@nixpkgs.nixlore.dev>
-In-Reply-To: <435228@nixpkgs.nixlore.dev>
-References: <435228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: fix cargoDeps inherited attribute overriding
+Date: Wed, 20 Aug 2025 11:49:07 +0000
+Message-ID: <435239.c3205898169@nixpkgs.nixlore.dev>
+In-Reply-To: <435239@nixpkgs.nixlore.dev>
+References: <435239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435228#issuecomment-3205884025
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435239#issuecomment-3205898169
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435228`
-Commit: `e50c883d982e8f6d4333880e900f6ed19215e8ea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
+https://discourse.nixos.org/t/is-it-possible-to-override-cargosha256-in-buildrustpackage/4393/28
