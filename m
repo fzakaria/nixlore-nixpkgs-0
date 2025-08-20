@@ -1,39 +1,27 @@
-From: "Sapphire" <imsapphire0@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.12.10 -> 1.12.12
-Date: Wed, 20 Aug 2025 07:40:26 +0000
-Message-ID: <435199.patch.af7981ed1451@nixpkgs.nixlore.dev>
-In-Reply-To: <435199@nixpkgs.nixlore.dev>
-References: <435199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Modular services `configData` (`etc` subdir)
+Date: Wed, 20 Aug 2025 07:51:53 +0000
+Message-ID: <435060.c3204694617@nixpkgs.nixlore.dev>
+In-Reply-To: <435060@nixpkgs.nixlore.dev>
+References: <435060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435199/commits/af7981ed14511a756c236a1f55798fe959a71ac1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435060#issuecomment-3204694617
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f15d572a7806abd399cc7c9a6d504f5a46e43248)
----
- pkgs/by-name/ve/vencord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you @aanderse.
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 292894c3ea83..2e468da846a5 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.12.10";
-+  version = "1.12.12";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-1id5efh9Zr2hpLnLAej2EMDQHpjdM7U5ZZBDE2p5Ljc=";
-+    hash = "sha256-44Jiel/Y8ueZkZW0BFltgxrvSKkWmeKs8zVgFBJU+BI=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
+> very compatible with systemd in that any change to argv will automatically cause a restart...
+
+I suspect that service managers that do not natively operate this way can be made to do so with a wrapper, but I don't have proof. Alternatively, doing a restart instead of a reload is perhaps acceptable for a less capable service manager.
+
+> `reloadTriggers`
+
+Let's do those in a separate PR. I've checked nix-processmgmt, and it doesn't [seem](https://github.com/svanderburg/nix-processmgmt/blob/master/nixproc/backends/systemd/generate-systemd-service.nix) to handle this aspect, so maybe this requires some tinkering, or more likely we should just have it and see if it causes problems for service managers other than systemd and finit.
+
+Anyway, I didn't plan to implement this on my own until I realized we don't really have much of an established pattern for this kind of thing yet and it wouldn't be trivial. Now we have an example.
+
+Also we should really expand the contributor base for this stuff. Would you like to implement the `reloadTriggers` option?
