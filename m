@@ -1,48 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pretalx: pin django-hierarkey at 1.2.1
-Date: Wed, 20 Aug 2025 20:29:15 +0000
-Message-ID: <435384.patch.5e8718c39ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.django-hierarkey: 1.2.1 -> 2.0.0
+Date: Wed, 20 Aug 2025 20:29:16 +0000
+Message-ID: <435384.patch.407b282847dd@nixpkgs.nixlore.dev>
 In-Reply-To: <435384@nixpkgs.nixlore.dev>
 References: <435384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435384/commits/5e8718c39ba78e8baf0695bedefbd135a32e7b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435384/commits/407b282847ddfb26eb5aa80d9118e95e937b7a77
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On production installs this update requires a migration.
+https://github.com/raphaelm/django-hierarkey/compare/1.2.1...2.0.0
 ---
- pkgs/by-name/pr/pretalx/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/django-hierarkey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 0f684765681a..7984f5da15f4 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -19,6 +19,16 @@ let
-         # https://github.com/django-extensions/django-extensions/issues/1885
-         doCheck = false;
-       };
-+
-+      django-hierarkey = prev.django-hierarkey.overridePythonAttrs rec {
-+        version = "1.2.1";
-+        src = fetchFromGitHub {
-+          owner = "raphaelm";
-+          repo = "django-hierarkey";
-+          tag = version;
-+          hash = "sha256-GkCNVovo2bDCp6m2GBvusXsaBhcmJkPNu97OdtsYROY=";
-+        };
-+      };
-     };
+diff --git a/pkgs/development/python-modules/django-hierarkey/default.nix b/pkgs/development/python-modules/django-hierarkey/default.nix
+index 9eff82130b88..bd9702b356b2 100644
+--- a/pkgs/development/python-modules/django-hierarkey/default.nix
++++ b/pkgs/development/python-modules/django-hierarkey/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-hierarkey";
+-  version = "1.2.1";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "raphaelm";
+     repo = "django-hierarkey";
+     tag = version;
+-    hash = "sha256-GkCNVovo2bDCp6m2GBvusXsaBhcmJkPNu97OdtsYROY=";
++    hash = "sha256-vXc31tUQrukdXeiMHZYP12o0C3R28CsC5fHjhMgRdU0=";
    };
  
-@@ -89,7 +99,6 @@ python.pkgs.buildPythonApplication rec {
-     "django-compressor"
-     "django-csp"
-     "django-filter"
--    "django-hierarkey"
-     "django-i18nfield"
-     "djangorestframework"
-     "markdown"
+   build-system = [ setuptools ];
