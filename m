@@ -1,15 +1,41 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_{24,25}: Fully bootstrap from source on supported platforms
-Date: Wed, 20 Aug 2025 20:55:01 +0000
-Message-ID: <435345.c3208061583@nixpkgs.nixlore.dev>
-In-Reply-To: <435345@nixpkgs.nixlore.dev>
-References: <435345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.18.0 -> 0.19.0
+Date: Wed, 20 Aug 2025 20:55:24 +0000
+Message-ID: <435228.c3208062534@nixpkgs.nixlore.dev>
+In-Reply-To: <435228@nixpkgs.nixlore.dev>
+References: <435228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435345#issuecomment-3208061583
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435228#issuecomment-3208062534
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we keep the binary bootstrap for loongarch64-linux, for which only [Go >=1.21](https://areweloongyet.com/en/) are known to have good support?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435228`
+Commit: `e50c883d982e8f6d4333880e900f6ed19215e8ea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
