@@ -1,57 +1,55 @@
-From: "amusingimpala75" <69653100+amusingimpala75@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: allow withXwidgets when on darwin with NS
-Date: Wed, 20 Aug 2025 00:11:20 +0000
-Message-ID: <435130.patch.fea0fe2ca5bf@nixpkgs.nixlore.dev>
-In-Reply-To: <435130@nixpkgs.nixlore.dev>
-References: <435130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filius,ipfetch,starfetch: fix use of deprecated command options
+Date: Wed, 20 Aug 2025 00:11:25 +0000
+Message-ID: <435131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435130/commits/fea0fe2ca5bfe04272bf8c214a58c48160f4ef2d
-X-GitHub-Login: amusingimpala75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435131
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This:
-1. Modifies the default value of withXwidgets, so that it is true on darwin with NS
-2. Modifies the assertion to allow Xwidgets on darwin with NS
-3. Only includes webkitgtk when on Linux (macOS bundles WebKit.framework)
----
- pkgs/applications/editors/emacs/make-emacs.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+- replaced the deprecated option "--replace" of the substitute command with appropriate replacements in packages maintained by annaaurora
 
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index e088d9610b70..cc815253a9e9 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -96,10 +96,8 @@
-   withX ? !(stdenv.hostPlatform.isDarwin || noGui || withPgtk),
-   withXinput2 ? withX,
-   withXwidgets ?
--    !stdenv.hostPlatform.isDarwin
--    && !noGui
--    && (withGTK3 || withPgtk)
--    && (lib.versionOlder version "30"), # XXX: upstream bug 66068 precludes newer versions of webkit2gtk (https://lists.gnu.org/archive/html/bug-gnu-emacs/2024-09/msg00695.html)
-+    (stdenv.hostPlatform.isDarwin && withNS)
-+    || (!noGui && (withGTK3 || withPgtk) && (lib.versionOlder version "30")), # XXX: upstream bug 66068 precludes newer versions of webkit2gtk (https://lists.gnu.org/archive/html/bug-gnu-emacs/2024-09/msg00695.html)
-   withSmallJaDic ? false,
-   withCompressInstall ? true,
- 
-@@ -129,7 +127,7 @@ assert withGpm -> stdenv.hostPlatform.isLinux;
- assert withImageMagick -> (withX || withNS);
- assert withNS -> stdenv.hostPlatform.isDarwin && !(withX || variant == "macport");
- assert withPgtk -> withGTK3 && !withX;
--assert withXwidgets -> !noGui && (withGTK3 || withPgtk);
-+assert withXwidgets -> (stdenv.isDarwin && withNS) || (!noGui && (withGTK3 || withPgtk));
- 
- let
-   libGccJitLibraryPaths = [
-@@ -348,7 +346,7 @@ mkDerivation (finalAttrs: {
-   ++ lib.optionals withXinput2 [
-     libXi
-   ]
--  ++ lib.optionals withXwidgets [
-+  ++ lib.optionals (withXwidgets && stdenv.isLinux) [
-     webkitgtk_4_0
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435131
+base-commit: 226bb7c9df5f953fd7533e199b8d9e5475458a8a
