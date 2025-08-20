@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ramalama: 0.11.3 -> 0.12.0
-Date: Wed, 20 Aug 2025 19:54:22 +0000
-Message-ID: <435375.patch.65be6a801d01@nixpkgs.nixlore.dev>
-In-Reply-To: <435375@nixpkgs.nixlore.dev>
-References: <435375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.buildRustPackage: miscelaneous modernization to unify `unpackPhase` and `cargoDeps.unpackPhase`
+Date: Wed, 20 Aug 2025 19:55:48 +0000
+Message-ID: <435278.c3207890217@nixpkgs.nixlore.dev>
+In-Reply-To: <435278@nixpkgs.nixlore.dev>
+References: <435278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435375/commits/65be6a801d01b4bc6747dba5cb86e62c5c27e3b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435278#issuecomment-3207890217
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ramalama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ofborg build cargo
 
-diff --git a/pkgs/by-name/ra/ramalama/package.nix b/pkgs/by-name/ra/ramalama/package.nix
-index e064d7824700..6b7f1b37f0e0 100644
---- a/pkgs/by-name/ra/ramalama/package.nix
-+++ b/pkgs/by-name/ra/ramalama/package.nix
-@@ -13,14 +13,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ramalama";
--  version = "0.11.3";
-+  version = "0.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "ramalama";
-     tag = "v${version}";
--    hash = "sha256-dvNFSPPdMnxgwGK2rVSsyaYwvz0wHutqjLFhsCps80A=";
-+    hash = "sha256-Hozyf0yfB0XhxWeA3SS24BPfDDXYa2AXY8/gLh8ZFcU=";
-   };
- 
-   build-system = with python3.pkgs; [
+`rustPlatform.buildRustPackage` + `cargoHash`
+@ofborg build uwc
+
+`rustPlatform.buildRustPackage` + `cargoHash` + `postPatch`
+@ofborg build rqbit
+
+`stdenv.mkDerivation` + `rustPlatform.cargoSetupHook`
+@ofborg build libchewing
+
+`pkgsCross.musl64.rustPlatform.buildRustPackage` + `cargoHash`
+@ofborg build nnd
+
+`pkgsStatic.rustPlatform.buildRustPackage` + `cargoHash` + `sourceRoot` used inside a Python application
+@ofborg build scuba
+
+`RUSTFLAGS` specified as a list; additional `env` specified
+@ofborg build cosmic-edit
