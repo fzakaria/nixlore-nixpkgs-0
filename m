@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_otree:_0.3.0_=E2=86=92_0.5.0?=
-Date: Wed, 20 Aug 2025 16:03:13 +0000
-Message-ID: <435134.merged.1755705793@nixpkgs.nixlore.dev>
-In-Reply-To: <435134@nixpkgs.nixlore.dev>
-References: <435134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.102.4 -> 1.102.5
+Date: Wed, 20 Aug 2025 16:03:33 +0000
+Message-ID: <435264.merged.1755705813@nixpkgs.nixlore.dev>
+In-Reply-To: <435264@nixpkgs.nixlore.dev>
+References: <435264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435134
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435264
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95823c7aa423183c553030d03acc65776ecb417.
+Merged into master as e4b53915217ac7de9511d80aaffec4e3bf48a1c2.
