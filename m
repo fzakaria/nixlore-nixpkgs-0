@@ -1,12 +1,12 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] junixsocket{,-native}-common: init at 2.10.1
-Date: Wed, 20 Aug 2025 16:32:41 +0000
-Message-ID: <427538.c3207120510@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 16:46:12 +0000
+Message-ID: <427538.c3207222716@nixpkgs.nixlore.dev>
 In-Reply-To: <427538@nixpkgs.nixlore.dev>
 References: <427538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427538#issuecomment-3207120510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427538#issuecomment-3207222716
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 427538`
 Commit: `1838087f6899480b2d52a6e9c819a3cdb5d96ea8`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
