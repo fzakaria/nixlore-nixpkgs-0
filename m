@@ -1,38 +1,44 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] varnish77: 7.7.1 -> 7.7.2
-Date: Wed, 20 Aug 2025 22:09:50 +0000
-Message-ID: <435415.patch.0128aea5a299@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Revert "tiled: 1.11.2 -> 1.11.90", disable auto update
+Date: Wed, 20 Aug 2025 22:09:51 +0000
+Message-ID: <435415.patch.162d3d95622a@nixpkgs.nixlore.dev>
 In-Reply-To: <435415@nixpkgs.nixlore.dev>
 References: <435415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435415/commits/0128aea5a299c42acb2e4a907281c78525567df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435415/commits/162d3d95622ab7e3cbde27b494466e0fa2c2bd7c
 X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-8671
-https://varnish-cache.org/security/VSV00017.html
+1.11.90 is an alpha pre-release, and is actually older than 1.11.2
 
-Changes:
-https://github.com/varnishcache/varnish-cache/blob/7.7/doc/changes.rst#varnish-cache-772-2025-08-05
-(cherry picked from commit 134bc5057c88c5babde60ea61b5a074eb38324ee)
+This revert commit c7320fe37790168250d413bddfd0ad6b16b22719
+
+(cherry picked from commit 7b5046a88d7218ccb2ef837806aa0b996c922a3c)
 ---
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/tiled/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index c49203664fad..72a3bc7d1919 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -95,7 +95,7 @@ in
+diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
+index 773b149a0b6f..e5e031b2b1f4 100644
+--- a/pkgs/applications/editors/tiled/default.nix
++++ b/pkgs/applications/editors/tiled/default.nix
+@@ -28,13 +28,14 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "tiled";
+-  version = "1.11.90";
++  # nixpkgs-update: no auto update
++  version = "1.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mapeditor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-gGsozdFEE5c315DF+EsIY9wGv50wwrOBycejTkVwEHA=";
++    sha256 = "sha256-9oUKn51MQcsStgIJrp9XW5YAIpAUcO0kzfGnYA3gz/E=";
    };
-   # EOL 2026-03-15
-   varnish77 = common {
--    version = "7.7.1";
--    hash = "sha256-TAbFyZaApCm3KTT5/VE5Y/fhuoVTszyn7BLIWlwrdRo=";
-+    version = "7.7.2";
-+    hash = "sha256-/ad1DhKBog6czMbGZkgdJDf6fA2BZZLIbk+3un/EZK0=";
-   };
- }
+ 
+   nativeBuildInputs = [
