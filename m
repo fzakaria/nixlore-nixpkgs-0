@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] avalonia: 11.3.3 -> 11.3.4
-Date: Wed, 20 Aug 2025 16:39:38 +0000
-Message-ID: <435318.patch.552e32565098@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.hf-xet: 1.1.7 -> 1.1.8
+Date: Wed, 20 Aug 2025 16:39:39 +0000
+Message-ID: <435318.patch.6680510aef5c@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/552e32565098ed34a9c70344a99887965885abd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/6680510aef5c0219c1cad2e7f4fb226650db8192
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/avalonia/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/huggingface/xet-core/compare/v1.1.7...v1.1.8
 
-diff --git a/pkgs/by-name/av/avalonia/package.nix b/pkgs/by-name/av/avalonia/package.nix
-index 61e21f616fe0..0d5ae0a43190 100644
---- a/pkgs/by-name/av/avalonia/package.nix
-+++ b/pkgs/by-name/av/avalonia/package.nix
-@@ -46,14 +46,14 @@ stdenvNoCC.mkDerivation (
-     }
-     rec {
-       pname = "Avalonia";
--      version = "11.3.3";
-+      version = "11.3.4";
+Changelog: https://github.com/huggingface/xet-core/releases/tag/v1.1.8
+---
+ pkgs/development/python-modules/hf-xet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hf-xet/default.nix b/pkgs/development/python-modules/hf-xet/default.nix
+index 39b8a914051b..049d870a81d7 100644
+--- a/pkgs/development/python-modules/hf-xet/default.nix
++++ b/pkgs/development/python-modules/hf-xet/default.nix
+@@ -9,14 +9,14 @@
  
-       src = fetchFromGitHub {
-         owner = "AvaloniaUI";
-         repo = "Avalonia";
-         tag = version;
-         fetchSubmodules = true;
--        hash = "sha256-+u0VCUqGT6D84GdApkThJB295nHIZInRtPFWr9UOsFk=";
-+        hash = "sha256-zEQKflqdM3ZGm6aMk1zlKHHH3efTX0OZ+xRFwlLAu2M=";
-       };
+ buildPythonPackage rec {
+   pname = "hf-xet";
+-  version = "1.1.7";
++  version = "1.1.8";
+   pyproject = true;
  
-       patches = [
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "xet-core";
+     tag = "v${version}";
+-    hash = "sha256-jOw9ltijM4KB3MyJ5z3XpIpNc2D9DVEP3CyyT6r8xlY=";
++    hash = "sha256-6KANNPFFZCpmDPnMgIBDBypYkkkeI0Las7BFiCHwzXI=";
+   };
+ 
+   sourceRoot = "${src.name}/hf_xet";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-WoMs7GeELuhZitv59aD6X43wiscSFMKKW7mYxaPZ/mQ=";
++    hash = "sha256-G/O2PxdXDCFBSy0PvC8uvRhWib4+DAKPeK5WNV1gxAY=";
+   };
+ 
+   nativeBuildInputs = [
