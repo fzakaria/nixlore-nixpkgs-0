@@ -1,48 +1,56 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] xwud: refactor and move to pkgs/by-name from xorg namespace
-Date: Wed, 20 Aug 2025 18:38:41 +0000
-Message-ID: <435351.patch.83ea1c364681@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] libxv: refactor and migrate to pkgs/by-name from xorg.libXv
+Date: Wed, 20 Aug 2025 18:38:42 +0000
+Message-ID: <435351.patch.9ad3a410d24b@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/83ea1c364681c44cee98a939580cb0e0df9db58e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/9ad3a410d24b53f1b023548fd88ec7d99e3e432c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xw/xwud/package.nix              | 47 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 38 +--------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/by-name/li/libxv/package.nix             | 64 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +-----------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
+ pkgs/servers/x11/xorg/overrides.nix           |  9 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 51 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/xw/xwud/package.nix
+ 5 files changed, 69 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxv/package.nix
 
-diff --git a/pkgs/by-name/xw/xwud/package.nix b/pkgs/by-name/xw/xwud/package.nix
+diff --git a/pkgs/by-name/li/libxv/package.nix b/pkgs/by-name/li/libxv/package.nix
 new file mode 100644
-index 000000000000..c7bf3f5cdd63
+index 000000000000..df8cd9625aaa
 --- /dev/null
-+++ b/pkgs/by-name/xw/xwud/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/li/libxv/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  libx11,
 +  xorgproto,
++  libX11,
++  libXext,
 +  writeScript,
++  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xwud";
-+  version = "1.0.7";
++  pname = "libxv";
++  version = "1.0.13";
++
++  outputs = [
++    "out"
++    "dev"
++    "devdoc"
++  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xwud-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-5Vy+2rNtel9nGr+OWUiIr8SMqhFtUdQp6lPqMX7Axh4=";
++    url = "mirror://xorg/individual/lib/libXv-${finalAttrs.version}.tar.xz";
++    hash = "sha256-fTSRCVjhwfjRk9go/qG32hkilygKNUN68GkvADugN1U=";
 +  };
 +
 +  strictDeps = true;
@@ -50,71 +58,81 @@ index 000000000000..c7bf3f5cdd63
 +  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
-+    libx11
 +    xorgproto
++    libX11
++    libXext
 +  ];
++
++  configureFlags = lib.optional (
++    stdenv.hostPlatform != stdenv.buildPlatform
++  ) "--enable-malloc0returnsnull";
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/app/ \
++      version="$(list-directory-versions --pname libXv \
++        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +  };
 +
 +  meta = {
-+    description = "Utility to display an image in XWD (X Window Dump) format";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xwud";
-+    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "xwud";
++    description = "Xlib-based library for the X Video (Xv) extension to the X Window System";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxv";
++    license = with lib.licenses; [
++      hpnd
++      hpndSellVariant
++    ];
 +    maintainers = [ ];
++    pkgConfigModules = [ "xv" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 156feb26f737..f553ed6ce866 100644
+index dab99654eb6e..8cdb225e101a 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -29,6 +29,7 @@
-   xorg-sgml-doctools,
-   xtrans,
-   xwininfo,
-+  xwud,
- }:
- 
- self: with self; {
-@@ -49,6 +50,7 @@ self: with self; {
-     xorgproto
-     xtrans
-     xwininfo
-+    xwud
-     ;
-   fontalias = font-alias;
-   fontutil = font-util;
-@@ -7740,40 +7742,4 @@ self: with self; {
+@@ -14,6 +14,7 @@
+   libxcvt,
+   libxdmcp,
+   libxext,
++  libxv,
+   lndir,
+   luit,
+   makedepend,
+@@ -55,6 +56,7 @@ self: with self; {
+   libXau = libxau;
+   libXdmcp = libxdmcp;
+   libXext = libxext;
++  libXv = libxv;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xkeyboardconfig = xkeyboard-config;
+@@ -2763,44 +2765,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xwud = callPackage (
+-  libXv = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libX11,
 -      xorgproto,
+-      libX11,
+-      libXext,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xwud";
--      version = "1.0.7";
+-      pname = "libXv";
+-      version = "1.0.13";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xwud-1.0.7.tar.xz";
--        sha256 = "07n6q1z33sjkx8lx8lbd26m8ri5gi145k3mz39kmyykdngdbwp75";
+-        url = "mirror://xorg/individual/lib/libXv-1.0.13.tar.xz";
+-        sha256 = "0m9pl0xh0bv9y1x46d8a52bj46fsnyhzwa6qjg8zihg1b04r2d3x";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -123,59 +141,78 @@ index 156feb26f737..f553ed6ce866 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libX11
 -        xorgproto
+-        libX11
+-        libXext
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ ];
+-        pkgConfigModules = [ "xv" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
- }
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libXvMC = callPackage (
+     {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index d7e0297c320a..88628c31ac74 100755
+index 2515d4bd7e24..4028e5a126c8 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -314,6 +314,7 @@ print OUT <<EOF;
-   xorg-sgml-doctools,
-   xtrans,
-   xwininfo,
-+  xwud,
- }:
- 
- self: with self; {
-@@ -334,6 +335,7 @@ self: with self; {
-     xorgproto
-     xtrans
-     xwininfo
-+    xwud
-     ;
-   fontalias = font-alias;
-   fontutil = font-util;
+@@ -47,6 +47,7 @@ $pcMap{"xcb-proto"} = "xcbproto";
+ $pcMap{"xdmcp"} = "libXdmcp";
+ $pcMap{"xext"} = "libXext";
+ $pcMap{"xtrans"} = "xtrans";
++$pcMap{"xv"} = "libXv";
+ $pcMap{"\$PIXMAN"} = "pixman";
+ $pcMap{"\$RENDERPROTO"} = "xorgproto";
+ $pcMap{"\$DRI3PROTO"} = "xorgproto";
+@@ -299,6 +300,7 @@ print OUT <<EOF;
+   libxcvt,
+   libxdmcp,
+   libxext,
++  libxv,
+   lndir,
+   luit,
+   makedepend,
+@@ -340,6 +342,7 @@ self: with self; {
+   libXau = libxau;
+   libXdmcp = libxdmcp;
+   libXext = libxext;
++  libXv = libxv;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xkeyboardconfig = xkeyboard-config;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 89dfdb6cdb98..627c790e5a15 100644
+index 8416c836dd66..b047f7ec5dc0 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1238,7 +1238,6 @@ self: super:
-   xsm = addMainProgram super.xsm { };
-   xstdcmap = addMainProgram super.xstdcmap { };
-   xwd = addMainProgram super.xwd { };
--  xwud = addMainProgram super.xwud { };
+@@ -404,15 +404,6 @@ self: super:
+     configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
+   });
  
-   # convert Type1 vector fonts to OpenType fonts
-   fontbitstreamtype1 = super.fontbitstreamtype1.overrideAttrs (attrs: {
+-  libXv = super.libXv.overrideAttrs (attrs: {
+-    outputs = [
+-      "out"
+-      "dev"
+-      "devdoc"
+-    ];
+-    configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
+-  });
+-
+   libXvMC = super.libXvMC.overrideAttrs (attrs: {
+     outputs = [
+       "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 5f35df1d84fa..b3f1a06a2ae1 100644
+index 059b308c7ed7..98fcd3c62b01 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -66,7 +66,6 @@ mirror://xorg/individual/app/xstdcmap-1.0.5.tar.xz
- mirror://xorg/individual/app/xtrap-1.0.3.tar.bz2
- mirror://xorg/individual/app/xvinfo-1.1.5.tar.xz
- mirror://xorg/individual/app/xwd-1.0.9.tar.xz
--mirror://xorg/individual/app/xwud-1.0.7.tar.xz
- mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
- mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
- mirror://xorg/individual/driver/xf86-input-joystick-1.6.4.tar.xz
+@@ -184,7 +184,6 @@ mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz
+ mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
+ mirror://xorg/individual/lib/libXt-1.3.1.tar.xz
+ mirror://xorg/individual/lib/libXtst-1.2.5.tar.xz
+-mirror://xorg/individual/lib/libXv-1.0.13.tar.xz
+ mirror://xorg/individual/lib/libXvMC-1.0.14.tar.xz
+ mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
+ mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
