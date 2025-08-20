@@ -1,59 +1,31 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] doc: fix biome linting errors
-Date: Wed, 20 Aug 2025 13:07:32 +0000
-Message-ID: <435259.patch.3c0eec623643@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] ci/treefmt: enable biome for doc/
+Date: Wed, 20 Aug 2025 13:07:33 +0000
+Message-ID: <435259.patch.f668934bfdfa@nixpkgs.nixlore.dev>
 In-Reply-To: <435259@nixpkgs.nixlore.dev>
 References: <435259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435259/commits/3c0eec623643bc543197a3a6997c096aaebfc396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435259/commits/f668934bfdfa2a8069c7dc250c7d00daff44eef1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/anchor-use.js | 2 +-
- doc/style.css     | 5 ++---
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ ci/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/anchor-use.js b/doc/anchor-use.js
-index 76177ee773cf..20693ba01c8a 100644
---- a/doc/anchor-use.js
-+++ b/doc/anchor-use.js
-@@ -1,4 +1,4 @@
--document.addEventListener('DOMContentLoaded', (event) => {
-+document.addEventListener('DOMContentLoaded', () => {
-   anchors.add(
-     'h1[id]:not(div.note h1, div.warning h1, div.tip h1, div.caution h1, div.important h1), h2[id]:not(div.note h2, div.warning h2, div.tip h2, div.caution h2, div.important h2), h3[id]:not(div.note h3, div.warning h3, div.tip h3, div.caution h3, div.important h3), h4[id]:not(div.note h4, div.warning h4, div.tip h4, div.caution h4, div.important h4), h5[id]:not(div.note h5, div.warning h5, div.tip h5, div.caution h5, div.important h5), h6[id]:not(div.note h6, div.warning h6, div.tip h6, div.caution h6, div.important h6)',
-   )
-diff --git a/doc/style.css b/doc/style.css
-index d2b31e84b66f..a4bb35d923b4 100644
---- a/doc/style.css
-+++ b/doc/style.css
-@@ -50,7 +50,7 @@ hr {
- }
+diff --git a/ci/default.nix b/ci/default.nix
+index 0b24da8f170c..0aeb2356e9ae 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -54,7 +54,7 @@ let
+           settings.json.formatter.enabled = false;
+         };
+         settings.formatter.biome.excludes = [
+-          "doc/*"
++          "*.min.js"
+           "pkgs/*"
+         ];
  
- pre {
--  font-family: monospace, monospace;
-+  font-family: monospace;
-   font-size: 1em;
- }
- 
-@@ -63,7 +63,7 @@ strong {
- }
- 
- code {
--  font-family: monospace, monospace;
-+  font-family: monospace;
-   font-size: 1em;
- }
- 
-@@ -293,7 +293,6 @@ div.appendix .caution > .title,
- div.appendix .important > .title {
-   font-weight: 800;
-   line-height: 110%;
--  margin-bottom: 1rem;
-   color: inherit;
-   margin-bottom: 0;
- }
