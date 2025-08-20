@@ -1,33 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_6_12: 6.12.42 -> 6.12.43
-Date: Wed, 20 Aug 2025 18:08:46 +0000
-Message-ID: <435344.patch.85d832189b21@nixpkgs.nixlore.dev>
-In-Reply-To: <435344@nixpkgs.nixlore.dev>
-References: <435344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] flyctl: 0.3.169 -> 0.3.171
+Date: Wed, 20 Aug 2025 18:10:09 +0000
+Message-ID: <435331.c3207531656@nixpkgs.nixlore.dev>
+In-Reply-To: <435331@nixpkgs.nixlore.dev>
+References: <435331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435344/commits/85d832189b216ee6db075f00b78d7e2d4f631ad5
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435331#issuecomment-3207531656
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 673912cdc215..71cf61687254 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:0p6yjifwyrqlppn40isgxb0b5vqmljggmnp7w75vlc2c6fvzxll0"
-     },
-     "6.12": {
--        "version": "6.12.42",
--        "hash": "sha256:1yy17c06sn6l0skz8n1kxqhzldgwxxd0xhs11fd3086d56554128"
-+        "version": "6.12.43",
-+        "hash": "sha256:1vmxywg11z946i806sg7rk7jr9px87spmwwbzjxpps2nsjybpjqg"
-     },
-     "6.15": {
-         "version": "6.15.11",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435331`
+Commit: `e0654c9c9af9c73a4beb5b548aaf83357fbca43d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flyctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flyctl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flyctl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flyctl
