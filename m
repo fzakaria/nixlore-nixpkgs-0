@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.databricks-sdk: 0.62.0 -> 0.63.0
-Date: Wed, 20 Aug 2025 16:39:36 +0000
-Message-ID: <435318.patch.c5f701458609@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] vmTools: reference modules closure already created
+Date: Wed, 20 Aug 2025 16:39:37 +0000
+Message-ID: <435318.patch.8aee59c33357@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/c5f701458609ff5dac4038a88063622b95b46b90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/8aee59c333571a719072a240944c305c7e5510a5
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/databricks-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/vm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/databricks-sdk/default.nix b/pkgs/development/python-modules/databricks-sdk/default.nix
-index 8ba153ab1792..c8969cf654ef 100644
---- a/pkgs/development/python-modules/databricks-sdk/default.nix
-+++ b/pkgs/development/python-modules/databricks-sdk/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index c83df456a717..467ea80d879c 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -212,7 +212,7 @@ rec {
+     fi
  
- buildPythonPackage rec {
-   pname = "databricks-sdk";
--  version = "0.62.0";
-+  version = "0.63.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "databricks";
-     repo = "databricks-sdk-py";
-     tag = "v${version}";
--    hash = "sha256-7bjCfss7xqUqAd5NcfkfmAuyQBxDT/K3/vLMPc/rcNE=";
-+    hash = "sha256-6y2I+a13aWafnkDL5P0uqOWoLAm5BbMhNU/XJHABRjA=";
-   };
- 
-   build-system = [
+     # Set up automatic kernel module loading.
+-    export MODULE_DIR=${kernel}/lib/modules/
++    export MODULE_DIR=${modulesClosure}/lib/modules/
+     ${coreutils}/bin/cat <<EOF > /run/modprobe
+     #! ${bash}/bin/sh
+     export MODULE_DIR=$MODULE_DIR
