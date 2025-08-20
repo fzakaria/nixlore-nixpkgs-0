@@ -1,15 +1,15 @@
-From: "tobz619" <tobz619@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mediasynclite: fails to launch on x86_64-linux
-Date: Wed, 20 Aug 2025 17:11:42 +0000
-Message-ID: <435251.c3207329608@nixpkgs.nixlore.dev>
-In-Reply-To: <435251@nixpkgs.nixlore.dev>
-References: <435251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpy_1: unpin Cython
+Date: Wed, 20 Aug 2025 17:16:41 +0000
+Message-ID: <435176.merged.1755710201@nixpkgs.nixlore.dev>
+In-Reply-To: <435176@nixpkgs.nixlore.dev>
+References: <435176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435251#issuecomment-3207329608
-X-GitHub-Login: tobz619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435176
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I thought I fixed this. I'm also on Wayland. I'll take a look at this on the weekend when I have more time! I have, but locally: I'll get that fixed and pushed up Friday night :)
+Merged into staging-next as 8cb33e5372ace4d4e4602109a7b9624fd30c30b8.
