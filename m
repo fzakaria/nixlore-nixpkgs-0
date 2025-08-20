@@ -1,15 +1,27 @@
-From: "drafolin" <drafolin@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neolight: init at 1.4.0
-Date: Wed, 20 Aug 2025 13:27:16 +0000
-Message-ID: <434361.c3206342713@nixpkgs.nixlore.dev>
-In-Reply-To: <434361@nixpkgs.nixlore.dev>
-References: <434361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromRadicle: init
+Date: Wed, 20 Aug 2025 13:30:18 +0000
+Message-ID: <434360.rc2288181017@nixpkgs.nixlore.dev>
+In-Reply-To: <434360.rc2288056136@nixpkgs.nixlore.dev>
+References: <434360@nixpkgs.nixlore.dev> <434360.rc2288056136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434361#issuecomment-3206342713
-X-GitHub-Login: drafolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360#discussion_r2288181017
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed the maintainer commit since it got merged with #435232
+> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+> @@ -896,6 +896,15 @@ If `fetchSubmodules` is `true`, `fetchFromSourcehut` uses `fetchgit`
+> [...]
+> +## `fetchFromRadicle` {#fetchfromradicle}
+> +
+> +This is used with Radicle repositories. The arguments expected are similar to `fetchgit`.
+> +
+> +Requires a `seed` argument (e.g. `seed.radicle.xyz` or `rosa.radicle.xyz`) and a `repo` argument
+> +(the repository id *without* the `rad:` prefix). Also accepts an optional `node` argument which
+> +contains the id of the node from which to fetch the specified ref. If `node` is `null` (the
+> +default), a canonical ref is fetched instead.
+
+done
