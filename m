@@ -1,49 +1,48 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] libfs: refactor and migrate to pkgs/by-name from xorg.libFS
-Date: Wed, 20 Aug 2025 18:38:35 +0000
-Message-ID: <435351.patch.60fd33046a3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] transset: 1.0.3 -> 1.0.4 && refactor and move to pkgs/by-name from xorg namespace
+Date: Wed, 20 Aug 2025 18:38:36 +0000
+Message-ID: <435351.patch.24a342d53569@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/60fd33046a3d2c63a8a171db9d1d28910237aca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/24a342d53569310de913d243e048f28cd229367f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libfs/package.nix             | 56 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 38 +------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           |  3 -
+ pkgs/by-name/tr/transset/package.nix          | 51 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 38 +-------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 61 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/li/libfs/package.nix
+ 5 files changed, 55 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/tr/transset/package.nix
 
-diff --git a/pkgs/by-name/li/libfs/package.nix b/pkgs/by-name/li/libfs/package.nix
+diff --git a/pkgs/by-name/tr/transset/package.nix b/pkgs/by-name/tr/transset/package.nix
 new file mode 100644
-index 000000000000..0cc70de9e0d9
+index 000000000000..57cbdf5fdff3
 --- /dev/null
-+++ b/pkgs/by-name/li/libfs/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/tr/transset/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
++  libx11,
 +  xorgproto,
-+  xtrans,
 +  writeScript,
-+  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libfs";
-+  version = "1.0.10";
++  pname = "transset";
++  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libFS-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-m6u9PIYGnJhWPaBEBF/cDs5OwMk9zdLGiqdOs0tPO3c=";
++    url = "mirror://xorg/individual/app/transset-${finalAttrs.version}.tar.xz";
++    hash = "sha256-gamrdK8TdzOqjLajf4KSlIUm/n7wa4WfwP8nLEN8Czg=";
 +  };
 +
 +  strictDeps = true;
@@ -51,79 +50,75 @@ index 000000000000..0cc70de9e0d9
 +  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
++    libx11
 +    xorgproto
-+    xtrans
 +  ];
-+
-+  configureFlags = lib.optional (
-+    stdenv.hostPlatform != stdenv.buildPlatform
-+  ) "--enable-malloc0returnsnull";
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libFS \
-+        --url https://xorg.freedesktop.org/releases/individual/lib/ \
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +  };
 +
 +  meta = {
-+    description = "X Font Service client library";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libfs";
++    description = "Utility for setting opacity/transparency property on a window";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/transset";
 +    license = with lib.licenses; [
++      mit
 +      mitOpenGroup
 +      hpndSellVariant
 +    ];
++    mainProgram = "transset";
 +    maintainers = [ ];
-+    pkgConfigModules = [ "libfs" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 3eb1113ad451..df84d66f15b6 100644
+index dab99654eb6e..d8ffefe7de38 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -10,6 +10,7 @@
-   libapplewm,
-   libdmx,
-   libfontenc,
-+  libfs,
-   libpciaccess,
-   libpthread-stubs,
-   libx11,
-@@ -58,6 +59,7 @@ self: with self; {
-   fontalias = font-alias;
-   fontutil = font-util;
-   libAppleWM = libapplewm;
-+  libFS = libfs;
-   libpthreadstubs = libpthread-stubs;
-   libX11 = libx11;
-   libXau = libxau;
-@@ -1705,42 +1707,6 @@ self: with self; {
+@@ -19,6 +19,7 @@
+   makedepend,
+   pixman,
+   sessreg,
++  transset,
+   util-macros,
+   xbitmaps,
+   xcb-proto,
+@@ -44,6 +45,7 @@ self: with self; {
+     makedepend
+     pixman
+     sessreg
++    transset
+     xbitmaps
+     xorgproto
+     xtrans
+@@ -3304,42 +3306,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libFS = callPackage (
+-  transset = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
+-      libX11,
 -      xorgproto,
--      xtrans,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libFS";
--      version = "1.0.10";
+-      pname = "transset";
+-      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libFS-1.0.10.tar.xz";
--        sha256 = "0xrv9x5v6km7ib3d5k9xr704xkhfvigh8i507mb9i706hqybvawv";
+-        url = "mirror://xorg/individual/app/transset-1.0.4.tar.xz";
+-        sha256 = "0f0bgi1jq9zzq2gqaszhgvz2d1clja17z8xnijm36xqkmxsapac1";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -132,71 +127,61 @@ index 3eb1113ad451..df84d66f15b6 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
+-        libX11
 -        xorgproto
--        xtrans
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "libfs" ];
+-        pkgConfigModules = [ ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libICE = callPackage (
+   twm = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 144a9834b2ea..657b686c1bdc 100755
+index 2515d4bd7e24..249f76180997 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -39,6 +39,7 @@ $pcMap{"hwdata"} = "hwdata";
- $pcMap{"dmx"} = "libdmx";
- $pcMap{"fontenc"} = "libfontenc";
- $pcMap{"fontutil"} = "fontutil";
-+$pcMap{"libfs"} = "libFS";
- $pcMap{"pciaccess"} = "libpciaccess";
- $pcMap{"pthread-stubs"} = "libpthreadstubs";
- $pcMap{"x11"} = "libX11";
-@@ -297,6 +298,7 @@ print OUT <<EOF;
-   libapplewm,
-   libdmx,
-   libfontenc,
-+  libfs,
-   libpciaccess,
-   libpthread-stubs,
-   libx11,
-@@ -345,6 +347,7 @@ self: with self; {
-   fontalias = font-alias;
-   fontutil = font-util;
-   libAppleWM = libapplewm;
-+  libFS = libfs;
-   libpthreadstubs = libpthread-stubs;
-   libX11 = libx11;
-   libXau = libxau;
+@@ -304,6 +304,7 @@ print OUT <<EOF;
+   makedepend,
+   pixman,
+   sessreg,
++  transset,
+   util-macros,
+   xbitmaps,
+   xcb-proto,
+@@ -329,6 +330,7 @@ self: with self; {
+     makedepend
+     pixman
+     sessreg
++    transset
+     xbitmaps
+     xorgproto
+     xtrans
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index bc259ee05ffa..56fb6a8a3cfc 100644
+index 8416c836dd66..fe0a864b5518 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -179,9 +179,6 @@ self: super:
-   libXxf86misc = super.libXxf86misc.overrideAttrs (attrs: {
-     configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
-   });
--  libFS = super.libFS.overrideAttrs (attrs: {
--    configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
--  });
-   libWindowsWM = super.libWindowsWM.overrideAttrs (attrs: {
-     configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
-   });
+@@ -482,7 +482,6 @@ self: super:
+   mkfontscale = addMainProgram super.mkfontscale { };
+   oclock = addMainProgram super.oclock { };
+   smproxy = addMainProgram super.smproxy { };
+-  transset = addMainProgram super.transset { };
+ 
+   viewres = addMainProgram super.viewres { };
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index c5fee5ef8f94..73c4a1b97574 100644
+index 059b308c7ed7..015254fc4984 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -153,7 +153,6 @@ mirror://xorg/individual/font/font-sony-misc-1.0.4.tar.xz
- mirror://xorg/individual/font/font-sun-misc-1.0.4.tar.xz
- mirror://xorg/individual/font/font-winitzki-cyrillic-1.0.4.tar.xz
- mirror://xorg/individual/font/font-xfree86-type1-1.0.5.tar.xz
--mirror://xorg/individual/lib/libFS-1.0.10.tar.xz
- mirror://xorg/individual/lib/libICE-1.1.2.tar.xz
- mirror://xorg/individual/lib/libSM-1.2.6.tar.xz
- mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
+@@ -15,7 +15,6 @@ mirror://xorg/individual/app/mkfontscale-1.2.3.tar.xz
+ mirror://xorg/individual/app/oclock-1.0.6.tar.xz
+ mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
+ mirror://xorg/individual/app/smproxy-1.0.8.tar.xz
+-mirror://xorg/individual/app/transset-1.0.4.tar.xz
+ mirror://xorg/individual/app/twm-1.0.13.1.tar.xz
+ mirror://xorg/individual/app/viewres-1.0.8.tar.xz
+ mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
