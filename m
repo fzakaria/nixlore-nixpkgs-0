@@ -1,27 +1,17 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nexusmods-app: 0.14.3 -> 0.15.2
-Date: Wed, 20 Aug 2025 14:15:03 +0000
-Message-ID: <433654.rc2288329138@nixpkgs.nixlore.dev>
-In-Reply-To: <433654.rc2282407025@nixpkgs.nixlore.dev>
-References: <433654@nixpkgs.nixlore.dev> <433654.rc2282407025@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 14:15:37 +0000
+Message-ID: <433654.r3136848964@nixpkgs.nixlore.dev>
+In-Reply-To: <433654@nixpkgs.nixlore.dev>
+References: <433654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#discussion_r2288329138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#pullrequestreview-3136848964
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -23,15 +23,17 @@ let
-> [...]
->      url = "https://github.com/Nexus-Mods/NexusMods.App.git";
->      rev = "refs/tags/v${finalAttrs.version}";
-> -    hash = "sha256-B2gIRVeaTwYEnESMovwEJgdmLwRNA7/nJs7opNhiyyA=";
-> +    hash = "sha256-WI6ulYDPOBGGt3snimCHswuIaII1aWNT/TZqvJxrQRQ=";
->      fetchSubmodules = true;
->    };
->  
-> +  gameHashes = callPackage ./game-hashes { };
+Approved.
 
-Yeah, that sounds reasonable
+Reviewed-by: corngood <corngood@users.noreply.github.com>
