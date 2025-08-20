@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: add options for all secret files
-Date: Wed, 20 Aug 2025 19:32:47 +0000
-Message-ID: <429983.c3207804917@nixpkgs.nixlore.dev>
-In-Reply-To: <429983@nixpkgs.nixlore.dev>
-References: <429983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subsurface: 6.0.5231 -> 6.0.5414
+Date: Wed, 20 Aug 2025 22:44:04 +0000
+Message-ID: <429829.merged.1755729844@nixpkgs.nixlore.dev>
+In-Reply-To: <429829@nixpkgs.nixlore.dev>
+References: <429829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429983#issuecomment-3207804917
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429829
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(pinging the miniflux maintainers. please let me know if this is bad etiquette)
+Merged into master as cb1781d641c5aaa4936c5aef3e8ba7502baaa600.
