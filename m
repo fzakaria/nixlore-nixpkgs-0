@@ -1,10 +1,12 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "Dominic Wrege" <dominic.wrege001@stud.fh-dortmund.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-bin-unwrapped: 141.0.3-1 -> 142.0.1
-Date: Wed, 20 Aug 2025 21:00:18 +0000
-Message-ID: <435395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-bin-unwrapped: 141.0.3-1 -> 142.0.1
+Date: Wed, 20 Aug 2025 21:00:19 +0000
+Message-ID: <435395.patch.3c1ea317dce9@nixpkgs.nixlore.dev>
+In-Reply-To: <435395@nixpkgs.nixlore.dev>
+References: <435395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435395/commits/3c1ea317dce928d15610456d625ce9ffdd9417ec
 X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,45 +27,33 @@ Fixes:
     CVE-2025-9187
     CVE-2025-9184
     CVE-2025-9185
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435395
-base-commit: baf1b700c4939374179d38f852e31ae62902803a
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index 1f9c238d409e..acd5fa5bfc48 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -37,7 +37,7 @@ let
+ 
+   pname = "librewolf-bin-unwrapped";
+ 
+-  version = "141.0.3-1";
++  version = "142.0-1";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -47,9 +47,9 @@ stdenv.mkDerivation {
+     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        i686-linux = "sha256-B3fTYNV6kHDo+Ae5r02oXIvcrzlnaZuOO/bAevjU3mk=";
+-        x86_64-linux = "sha256-bIKqHQS4daqAQcbXHxLjWdK5MFrSg5ctzfhKe2OrO5c=";
+-        aarch64-linux = "sha256-JPidpVXQ8DOwpmBUQn/aBJfydrUSfl6ekgnxCjL7Vgg=";
++        i686-linux = "sha256-2A5pSh2mKKhBiNgAoU4rvNxAm/XjhwZeeyCk6SSetdw=";
++        x86_64-linux = "sha256-dxGDR0Kb+InjCRCKdK6zBhn1qULdK1eQHf7/npPL58w=";
++        aarch64-linux = "sha256-u5eMu+o8Ne3Cvrc+HPv/hFunRpz1F/DOvxZDI65ux0A=";
+       }
+       .${stdenv.hostPlatform.system} or throwSystem;
+   };
