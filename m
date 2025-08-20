@@ -1,53 +1,73 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcftools: switch from fetchurl to fetchFromGitHub
-Date: Wed, 20 Aug 2025 20:49:55 +0000
-Message-ID: <435392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcftools: switch from fetchurl to fetchFromGitHub
+Date: Wed, 20 Aug 2025 20:49:56 +0000
+Message-ID: <435392.patch.7d8ff0b4e6ea@nixpkgs.nixlore.dev>
+In-Reply-To: <435392@nixpkgs.nixlore.dev>
+References: <435392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435392/commits/7d8ff0b4e6eaa35d5d047306423a53567f9689fe
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bc/bcftools/package.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435392
-base-commit: e1dc1121a7d9637319da698f5b54b9f7e843b211
+diff --git a/pkgs/by-name/bc/bcftools/package.nix b/pkgs/by-name/bc/bcftools/package.nix
+index 95ad717271fa..29d200a18e2f 100644
+--- a/pkgs/by-name/bc/bcftools/package.nix
++++ b/pkgs/by-name/bc/bcftools/package.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoreconfHook,
+   htslib,
+   zlib,
+   bzip2,
+@@ -12,16 +13,19 @@
+   bash,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bcftools";
+   version = "1.22";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/samtools/bcftools/releases/download/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-8queL2BbEgOn6cv7Cj63aJMiKX+MNLRdxSN/5X2YSJ8=";
++  src = fetchFromGitHub {
++    owner = "samtools";
++    repo = "bcftools";
++    tag = finalAttrs.version;
++    hash = "sha256-S+FuqjiOf38sAQKWYOixv/MlXGnuDmkx9z4Co/pk/eM=";
+   };
+ 
+   nativeBuildInputs = [
++    autoreconfHook
+     perl
+     python3
+   ];
+@@ -34,6 +38,10 @@ stdenv.mkDerivation rec {
+     curl
+   ];
+ 
++  nativeCheckInputs = [
++    htslib
++  ];
++
+   strictDeps = true;
+ 
+   makeFlags = [
+@@ -59,4 +67,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = [ maintainers.mimame ];
+   };
+-}
++})
