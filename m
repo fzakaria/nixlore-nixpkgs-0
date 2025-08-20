@@ -1,22 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.92.2 -> 0.98.0
-Date: Wed, 20 Aug 2025 02:19:44 +0000
-Message-ID: <434824.rc2286818573@nixpkgs.nixlore.dev>
-In-Reply-To: <434824.rc2285858655@nixpkgs.nixlore.dev>
-References: <434824@nixpkgs.nixlore.dev> <434824.rc2285858655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidjson: disable tests when valgrind is unavailable
+Date: Wed, 20 Aug 2025 02:24:47 +0000
+Message-ID: <434801.merged.1755656687@nixpkgs.nixlore.dev>
+In-Reply-To: <434801@nixpkgs.nixlore.dev>
+References: <434801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434824#discussion_r2286818573
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434801
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-> @@ -75,7 +75,7 @@ buildGoModule (finalAttrs: {
->      substituteInPlace test/cli/db_providers_test.go \
->        --replace-fail "TestDBProviders" "SkipDBProviders"
->      substituteInPlace grype/presenter/cyclonedx/presenter_test.go \
-> -      --replace-fail "TestCycloneDxPresenterDir" "SkipCycloneDxPresenterDir"
-
-formatting looks wrong can you check again.
+Merged into master as 24e28f11f3f99fdf07085deb8d3c652ba1bde6d5.
