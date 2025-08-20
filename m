@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cairo
-Date: Wed, 20 Aug 2025 15:33:28 +0000
-Message-ID: <435300.c3206906129@nixpkgs.nixlore.dev>
-In-Reply-To: <435300@nixpkgs.nixlore.dev>
-References: <435300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] invoiceplane: 1.6.2 -> 1.6.3
+Date: Wed, 20 Aug 2025 15:33:56 +0000
+Message-ID: <435288.c3206907593@nixpkgs.nixlore.dev>
+In-Reply-To: <435288@nixpkgs.nixlore.dev>
+References: <435288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435300#issuecomment-3206906129
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435288#issuecomment-3206907593
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking into it
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435288 --package nixosTests.invoiceplane`
+Commit: `a0c2500457d3626a067700df1777ab0c41134d49`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.invoiceplane
