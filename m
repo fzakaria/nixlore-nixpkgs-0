@@ -1,50 +1,52 @@
 From: "Shakhzod Kudratov" <shakhzodkudratov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add shakhzodkudratov
-Date: Wed, 20 Aug 2025 11:12:58 +0000
-Message-ID: <435230.patch.f9b5c0967a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-rinf-cli: init at 8.7.2
+Date: Wed, 20 Aug 2025 11:12:59 +0000
+Message-ID: <435230.patch.29efad2d7d28@nixpkgs.nixlore.dev>
 In-Reply-To: <435230@nixpkgs.nixlore.dev>
 References: <435230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435230/commits/f9b5c0967a971451b5c42bf670214f0d574d8b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435230/commits/29efad2d7d289f2e7435ec06852dcd12b798009c
 X-GitHub-Login: aeshakhzod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- maintainers/team-list.nix       | 1 +
- 2 files changed, 9 insertions(+)
+ pkgs/by-name/ca/cargo-rinf-cli/package.nix | 27 ++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cargo-rinf-cli/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b1cae7ea481a..01ef064c98ce 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23228,6 +23228,14 @@
-     githubId = 1588288;
-     name = "Shahrukh Khan";
-   };
-+  shakhzodkudratov = {
-+    github = "shakhzodkudratov";
-+    githubId = 37299109;
-+    name = "Shakhzod Kudratov";
-+    keys = [
-+      { fingerprint = "5A1E 1590 CA20 1638 ECCF  834F D98C 2DC5 9CFA 95D4"; }
+diff --git a/pkgs/by-name/ca/cargo-rinf-cli/package.nix b/pkgs/by-name/ca/cargo-rinf-cli/package.nix
+new file mode 100644
+index 000000000000..fe9162cf8c86
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-rinf-cli/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cargo-rinf-cli";
++  version = "8.7.2";
++
++  src = fetchCrate {
++    inherit (finalAttrs) version;
++    pname = "rinf_cli";
++    hash = "sha256-IUeo8B6cjJRvOomTbr9NX6JVeQrO0aRlmLaYDivUqJE=";
++  };
++
++  cargoHash = "sha256-iqTXEab38UUQuNVQmEiRNZHjLxhXk1rIA1ih9U5beHo=";
++
++  meta = {
++    description = "Rust for native business logic, Flutter for flexible and beautiful GUI";
++    mainProgram = "rinf";
++    homepage = "https://github.com/cunarist/rinf";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      shakhzodkudratov
 +    ];
 +  };
-   shamilton = {
-     email = "sgn.hamilton@protonmail.com";
-     github = "SCOTT-HAMILTON";
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 6cbbf8f719e1..62884bd1b246 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -1257,6 +1257,7 @@ with lib.maintainers;
-       orzklv
-       bahrom04
-       bemeritus
-+      shakhzodkudratov
-     ];
-     scope = "Maintain Uzbek Linux state & community packages and modules.";
-     shortName = "Uzinfocom Open Source";
++})
