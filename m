@@ -1,17 +1,15 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
-Date: Wed, 20 Aug 2025 02:13:19 +0000
-Message-ID: <435004.c3203916396@nixpkgs.nixlore.dev>
-In-Reply-To: <435004@nixpkgs.nixlore.dev>
-References: <435004@nixpkgs.nixlore.dev>
+Subject: Re: Reproducible builds: build date leaks into compressed manpages
+Date: Wed, 20 Aug 2025 02:16:15 +0000
+Message-ID: <434930.c3203922831@nixpkgs.nixlore.dev>
+In-Reply-To: <434930@nixpkgs.nixlore.dev>
+References: <434930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#issuecomment-3203916396
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434930#issuecomment-3203922831
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You also need to squash your commits to follow the commit convention.
-
-Alright. I'll do that if the current state of all the files look good (as of 4558e93e7d269e3750083f03c659637847395294). Let me know and then I'll squash. I kept the history around in case I needed to revert and to support the review.
+Might make sense to track this in one issue and bisect the root cause rather than opening a bunch of issues for the same bug. I think we had an Autotools update recently?
