@@ -1,38 +1,55 @@
-From: =?utf-8?q?Alexander_Lagerstr=C3=B6m?= <edika32@gmail.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odafileconverter: 25.12.0.0 -> 26.7.0.0
-Date: Wed, 20 Aug 2025 14:17:29 +0000
-Message-ID: <435275.patch.526a6fed057c@nixpkgs.nixlore.dev>
-In-Reply-To: <435275@nixpkgs.nixlore.dev>
-References: <435275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpq: 17.5 -> 17.6
+Date: Wed, 20 Aug 2025 14:21:00 +0000
+Message-ID: <435276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435275/commits/526a6fed057c619f2e585e9706ac8956f07eda7a
-X-GitHub-Login: lagerstrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435276
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odafileconverter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+as part of https://github.com/NixOS/nixpkgs/pull/433756 we missed libpq, it is still missing on release-25.05 (fixed on 25.11 staging)
 
-diff --git a/pkgs/by-name/od/odafileconverter/package.nix b/pkgs/by-name/od/odafileconverter/package.nix
-index 78d18506c27f..60ba539566ae 100644
---- a/pkgs/by-name/od/odafileconverter/package.nix
-+++ b/pkgs/by-name/od/odafileconverter/package.nix
-@@ -22,12 +22,12 @@ stdenv.mkDerivation rec {
-   # To obtain the version you will need to run the following command:
-   #
-   # dpkg-deb -I ${odafileconverter.src} | grep Version
--  version = "25.12.0.0";
-+  version = "26.7.0.0";
- 
-   src = fetchurl {
-     # NB: this URL is not stable (i.e. the underlying file and the corresponding version will change over time)
--    url = "https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_lnxX64_8.3dll_25.12.deb";
--    hash = "sha256-bc5gFg7101GKqiKAx1w7DpoO24d3JpFccPKUUAfOrdw=";
-+    url = "https://www.opendesign.com/guestfiles/get?filename=ODAFileConverter_QT6_lnxX64_8.3dll_26.7.deb";
-+    hash = "sha256-MqST9Se66OJ+L0IKzuZkkFjCl3nb07gTO17j+lOWrHI=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435276
+base-commit: 1a7150442715499cd67164c00312d2c3e5c1bbc7
