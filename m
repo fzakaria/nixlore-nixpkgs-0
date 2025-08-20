@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mypy: propagate pathspec; python3Packages.charset-normalizer: 3.4.2 -> 3.4.3
-Date: Wed, 20 Aug 2025 00:41:42 +0000
-Message-ID: <435122.merged.1755650502@nixpkgs.nixlore.dev>
-In-Reply-To: <435122@nixpkgs.nixlore.dev>
-References: <435122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-bin: add withAppleEmojis option
+Date: Wed, 20 Aug 2025 00:42:07 +0000
+Message-ID: <435132.r3134405024@nixpkgs.nixlore.dev>
+In-Reply-To: <435132@nixpkgs.nixlore.dev>
+References: <435132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435122
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435132#pullrequestreview-3134405024
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dde0ac2c301894fa0b051fd2f9f49807d28a57c2.
+Changes requested.
+
+This does not work; the FOD hashes would change. See https://github.com/NixOS/nixpkgs/pull/345265.
+
+It would be better to think about deprecating the binary package IMO, as it’s somewhat pointless duplicated effort at this point and e.g. the AArch64 binary source is a bit dubious.
