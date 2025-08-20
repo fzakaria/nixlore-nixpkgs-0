@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nginx-variants: bring back handling of duplicate package names
-Date: Wed, 20 Aug 2025 12:44:00 +0000
-Message-ID: <433380.merged.1755693840@nixpkgs.nixlore.dev>
-In-Reply-To: <433380@nixpkgs.nixlore.dev>
-References: <433380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] libx11: don't propagate libxcb, fix all packages i could find that need it
+Date: Wed, 20 Aug 2025 13:54:55 +0000
+Message-ID: <433420.c3206456004@nixpkgs.nixlore.dev>
+In-Reply-To: <433420@nixpkgs.nixlore.dev>
+References: <433420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433380
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433420#issuecomment-3206456004
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebc99ff22a6b0f215aa3deef1e5bb251fe0e8350.
+`git filter-branch` is so op
