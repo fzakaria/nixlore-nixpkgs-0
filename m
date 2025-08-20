@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.numpy_1: unpin Cython
-Date: Wed, 20 Aug 2025 16:53:51 +0000
-Message-ID: <435176.rc2288773684@nixpkgs.nixlore.dev>
-In-Reply-To: <435176.rc2287885533@nixpkgs.nixlore.dev>
-References: <435176@nixpkgs.nixlore.dev> <435176.rc2287885533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 16:54:01 +0000
+Message-ID: <435294.merged.1755708841@nixpkgs.nixlore.dev>
+In-Reply-To: <435294@nixpkgs.nixlore.dev>
+References: <435294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435176#discussion_r2288773684
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/1.nix b/pkgs/development/python-modules/numpy/1.nix
-> @@ -94,6 +94,7 @@ buildPythonPackage rec {
->        --replace 'py.full_path()' "'python'"
-> 
->      substituteInPlace pyproject.toml \
-> +      --replace-fail "Cython>=0.29.34,<3.1" Cython \
-
-Why would I quote it if it's not needed?
+Merged into master as c8aea5f2e94fff16936e63fb7260e7a861c9bc1d.
