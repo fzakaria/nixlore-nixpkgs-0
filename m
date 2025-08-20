@@ -1,20 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: zedless
-Date: Wed, 20 Aug 2025 21:16:20 +0000
-Message-ID: <435399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-util: switch from fetchurl to fetchFromGitLab
+Date: Wed, 20 Aug 2025 21:16:21 +0000
+Message-ID: <435396.reopened.1755724581@nixpkgs.nixlore.dev>
+In-Reply-To: <435396@nixpkgs.nixlore.dev>
+References: <435396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435399
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435396
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zedless is a fork of Zed, with a number of cloud/AI/online features removed.
-
-https://github.com/zedless-editor/zed
-
-Hopefully it's trivial to re-use packaging for Zed itself...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/435399
+Reopened.
