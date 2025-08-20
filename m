@@ -1,15 +1,15 @@
 From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] tutanota-desktop: 277.250414.1 -> 301.250806.1, adopt by s0ssh
-Date: Wed, 20 Aug 2025 20:43:05 +0000
-Message-ID: <432112.c3208031135@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 20:43:06 +0000
+Message-ID: <432112.closed.1755722586@nixpkgs.nixlore.dev>
 In-Reply-To: <432112@nixpkgs.nixlore.dev>
 References: <432112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112#issuecomment-3208031135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432112
 X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will create new PR. Thank you.
+Closed without merging.
