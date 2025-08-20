@@ -1,60 +1,95 @@
-From: "p-louis" <p-louis@users.noreply.github.com>
+From: "Patrick Louis" <patrick.louis@linked-planet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kotlin-lsp: init at 0.253.10629
-Date: Wed, 20 Aug 2025 04:42:32 +0000
-Message-ID: <435169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kotlin-lsp: init at 0.253.10629
+Date: Wed, 20 Aug 2025 04:42:33 +0000
+Message-ID: <435169.patch.0512c8ca8937@nixpkgs.nixlore.dev>
+In-Reply-To: <435169@nixpkgs.nixlore.dev>
+References: <435169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435169/commits/0512c8ca89378bd609c739d793442eda839673ac
 X-GitHub-Login: p-louis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the kotlin-lsp package in the latest available version at the time of writing this.
-
-Considering this is the official LSP implementation it will supersede `kotlin-language-server` in the long run.
+Considering this is the official LSP implementation it will supersede
+`kotlin-language-server` in the long run.
 
 Release notes:
 https://github.com/Kotlin/kotlin-lsp/releases/tag/kotlin-lsp%2Fv0.253.10629
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ko/kotlin-lsp/package.nix | 65 ++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/ko/kotlin-lsp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435169
-base-commit: 4f6e174127aafd914262d23a4ea48e091a09a4b1
+diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
+new file mode 100644
+index 000000000000..12ee1384398a
+--- /dev/null
++++ b/pkgs/by-name/ko/kotlin-lsp/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  openjdk,
++  gradle,
++  makeWrapper,
++  maven,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kotlin-lsp";
++  version = "0.253.10629";
++  src = fetchzip {
++    stripRoot = false;
++    url = "https://download-cdn.jetbrains.com/kotlin-lsp/${version}/kotlin-${version}.zip";
++    hash = "sha256-LCLGo3Q8/4TYI7z50UdXAbtPNgzFYtmUY/kzo2JCln0=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/lib
++    mkdir -p $out/native
++    mkdir -p $out/bin
++    cp -r lib/* $out/lib
++    ls -la
++    cp -r native/* $out/native
++    chmod +x kotlin-lsp.sh
++    cp "kotlin-lsp.sh" "$out/kotlin-lsp.sh"
++    ln -s $out/kotlin-lsp.sh $out/bin/kotlin-lsp
++  '';
++
++  nativeBuildInputs = [
++    gradle
++    makeWrapper
++  ];
++  buildInputs = [
++    openjdk
++    gradle
++  ];
++
++  postFixup = ''
++    wrapProgram "$out/bin/kotlin-lsp" --set JAVA_HOME ${openjdk} --prefix PATH : ${
++      lib.strings.makeBinPath [
++        openjdk
++        maven
++      ]
++    }
++  '';
++
++  meta = {
++    description = "Kotlin LSP";
++    longDescription = ''
++      Official LSP implementation for Kotlin code completion, linting and more
++      for any editor/IDE'';
++    maintainers = with lib.maintainers; [ p-louis ];
++    homepage = "https://github.com/Kotlin/kotlin-lsp";
++    changelog = "https://github.com/Kotlin/kotlin-lsp/blob/main/RELEASES.md";
++    license = lib.licenses.als20;
++    platforms = lib.platforms.unix;
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
++    mainProgram = "kotlin-lsp";
++  };
++}
