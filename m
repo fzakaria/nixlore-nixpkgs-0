@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] yyjson: 0.11.1 -> 0.12.0
-Date: Wed, 20 Aug 2025 16:39:23 +0000
-Message-ID: <435318.patch.25087d94638f@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python313Packages.word2number: fix build
+Date: Wed, 20 Aug 2025 16:39:24 +0000
+Message-ID: <435318.patch.985439714b92@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/25087d94638f915fee11a3cadea1d856be80747a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/985439714b920bac6b137ec6e957f2c04ca9a082
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yy/yyjson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/word2number/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/yy/yyjson/package.nix b/pkgs/by-name/yy/yyjson/package.nix
-index 7958e5fcc7d6..59d447c92d36 100644
---- a/pkgs/by-name/yy/yyjson/package.nix
-+++ b/pkgs/by-name/yy/yyjson/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/word2number/default.nix b/pkgs/development/python-modules/word2number/default.nix
+index fbfc25cf889f..0d5d92686d4d 100644
+--- a/pkgs/development/python-modules/word2number/default.nix
++++ b/pkgs/development/python-modules/word2number/default.nix
+@@ -5,6 +5,7 @@
+   setuptools-scm,
+   future,
+   python,
++  pythonOlder,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yyjson";
--  version = "0.11.1";
-+  version = "0.12.0";
+ buildPythonPackage rec {
+@@ -23,7 +24,7 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
  
-   src = fetchFromGitHub {
-     owner = "ibireme";
-     repo = "yyjson";
-     rev = finalAttrs.version;
--    hash = "sha256-V5wjhclZaLgViVsIJCwoRhYyacyflc4+BshkM6tR9ME=";
-+    hash = "sha256-1CYnEgUMUc7eqdkv6M/KyL/MdVQBMov9HgLCycF6++w=";
-   };
+-  dependencies = [
++  dependencies = lib.optionals (pythonOlder "3.13") [
+     future
+   ];
  
-   nativeBuildInputs = [
