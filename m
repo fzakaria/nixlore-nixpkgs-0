@@ -1,25 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/treefmt: add biome
-Date: Wed, 20 Aug 2025 13:23:59 +0000
-Message-ID: <435259.rc2288163531@nixpkgs.nixlore.dev>
-In-Reply-To: <435259.rc2288149700@nixpkgs.nixlore.dev>
-References: <435259@nixpkgs.nixlore.dev> <435259.rc2288149700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 141.0.3 -> 142.0; 140.1.0esr -> 140.2.0esr
+Date: Wed, 20 Aug 2025 13:24:02 +0000
+Message-ID: <435118.c3206330904@nixpkgs.nixlore.dev>
+In-Reply-To: <435118@nixpkgs.nixlore.dev>
+References: <435118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435259#discussion_r2288163531
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435118#issuecomment-3206330904
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/style.css b/doc/style.css
-> @@ -1,267 +1,267 @@
->  html {
-> -    line-height: 1.15;
-> -    -webkit-text-size-adjust: 100%;
-> +	line-height: 1.15;
-> +	-webkit-text-size-adjust: 100%;
-
-Oh, that's spaces -> tabs, yes I agree. I somehow thought it was the other way around - didn't look closely enough.
-
-I will add an editorconfig entry, that should do it.
+Keeps crashing on me with a new profile.
