@@ -1,49 +1,39 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] ci/treefmt: add biome for .js files
-Date: Wed, 20 Aug 2025 14:35:41 +0000
-Message-ID: <435283.patch.4fdb13500630@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] .editorconfig: indent css with spaces
+Date: Wed, 20 Aug 2025 14:35:42 +0000
+Message-ID: <435283.patch.1516b4435df2@nixpkgs.nixlore.dev>
 In-Reply-To: <435283@nixpkgs.nixlore.dev>
 References: <435283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435283/commits/4fdb135006305b8ec13c4d36376439ef65931008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435283/commits/1516b4435df2445f5f98a9b2bb9be733e4df5fe9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This excludes doc and pkgs folders, because there are way too many files
-to fix at the moment.
+We already do in doc/style.css, but we should tell our editors and
+formatters, too.
 
-(cherry picked from commit 9d5164bdb89b23103e8fb94d6f0bef75ac85f747)
+The comment.. doesn't really make sense, it's purely repetitive with the
+code itself. Thus, removed.
+
+(cherry picked from commit 08c315672d2c902bf50c53efc823c6257b852162)
 ---
- ci/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .editorconfig | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/ci/default.nix b/ci/default.nix
-index c75de0ff2b9a..0b24da8f170c 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -42,6 +42,22 @@ let
+diff --git a/.editorconfig b/.editorconfig
+index de4715d5c902..2d877d20b825 100644
+--- a/.editorconfig
++++ b/.editorconfig
+@@ -23,8 +23,7 @@ insert_final_newline = false
  
-         programs.actionlint.enable = true;
+ # see https://nixos.org/nixpkgs/manual/#chap-conventions
  
-+        programs.biome = {
-+          enable = true;
-+          settings.formatter = {
-+            useEditorconfig = true;
-+          };
-+          settings.javascript.formatter = {
-+            quoteStyle = "single";
-+            semicolons = "asNeeded";
-+          };
-+          settings.json.formatter.enabled = false;
-+        };
-+        settings.formatter.biome.excludes = [
-+          "doc/*"
-+          "pkgs/*"
-+        ];
-+
-         programs.keep-sorted.enable = true;
+-# Match json/lockfiles/markdown/nix/perl/python/ruby/shell/docbook files, set indent to spaces
+-[*.{bash,js,json,lock,md,nix,pl,pm,py,rb,sh,xml}]
++[*.{bash,css,js,json,lock,md,nix,pl,pm,py,rb,sh,xml}]
+ indent_style = space
  
-         # This uses nixfmt underneath,
+ # Match docbook files, set indent width of one
