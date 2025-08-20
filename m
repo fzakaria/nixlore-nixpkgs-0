@@ -1,42 +1,29 @@
-From: "K900" <me@0upti.me>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 25.2.0 -> 25.2.1
-Date: Wed, 20 Aug 2025 15:44:37 +0000
-Message-ID: <435307.patch.aa6f03cf8de6@nixpkgs.nixlore.dev>
-In-Reply-To: <435307@nixpkgs.nixlore.dev>
-References: <435307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 15:46:19 +0000
+Message-ID: <435294.rc2288585645@nixpkgs.nixlore.dev>
+In-Reply-To: <435294.rc2288550640@nixpkgs.nixlore.dev>
+References: <435294@nixpkgs.nixlore.dev> <435294.rc2288550640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435307/commits/aa6f03cf8de69507aee27efc04f7e25a3b1c2dd1
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#discussion_r2288585645
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/mesa/mesa/-/compare/mesa-25.2.0...mesa-25.2.1
+> diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+> @@ -64,9 +64,11 @@ jobs:
+> [...]
+> -          # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+> -          name: nixpkgs-ci
+> -          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+> +          # The nixpkgs-ci cache should not be trusted or used outside of Nixpkgs CI.
+> +          name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
+> +          extraPullNames: nixpkgs-ci
+> +          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+> +          pushFilter: -source$
 
-Changelog: https://docs.mesa3d.org/relnotes/25.2.1.html
----
- pkgs/development/libraries/mesa/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm definitely not looking for a solution or change here in this PR, but it would be amazing to fork this action for our purposes, so that we could invent a declarative syntax here instead of concatenating and copy-and-pasting regular expressions.
 
-diff --git a/pkgs/development/libraries/mesa/common.nix b/pkgs/development/libraries/mesa/common.nix
-index 84e68f87fa4b..fc7f12a6bbef 100644
---- a/pkgs/development/libraries/mesa/common.nix
-+++ b/pkgs/development/libraries/mesa/common.nix
-@@ -5,14 +5,14 @@
- # nix build .#legacyPackages.x86_64-darwin.mesa .#legacyPackages.aarch64-darwin.mesa
- rec {
-   pname = "mesa";
--  version = "25.2.0";
-+  version = "25.2.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = "mesa";
-     rev = "mesa-${version}";
--    hash = "sha256-is5CWcyC0O4Jn08makxowDAiloxYJmMrfuxecu12fyQ=";
-+    hash = "sha256-BlOjNdQc7RtFk0EvqbPg3nccsiAAbGMKuwNLn+HcyEU=";
-   };
- 
-   meta = {
+I also have a mild preference for the scheme used in the so-called "Magic Nix Cache" where the GitHub actions cache is used.
