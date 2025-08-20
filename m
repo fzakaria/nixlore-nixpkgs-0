@@ -1,20 +1,15 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 141.0.3-1 -> 142.0.1
-Date: Wed, 20 Aug 2025 21:13:21 +0000
-Message-ID: <435395.c3208105379@nixpkgs.nixlore.dev>
-In-Reply-To: <435395@nixpkgs.nixlore.dev>
-References: <435395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.18.0 -> 0.19.0
+Date: Wed, 20 Aug 2025 21:13:25 +0000
+Message-ID: <435228.merged.1755724405@nixpkgs.nixlore.dev>
+In-Reply-To: <435228@nixpkgs.nixlore.dev>
+References: <435228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435395#issuecomment-3208105379
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435228
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435395`
-Commit: `3c1ea317dce928d15610456d625ce9ffdd9417ec`
+Merged into master as 09e0764085cd5a76900063aa0640dc4d0490cf78.
