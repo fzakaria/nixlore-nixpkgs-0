@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] igir: 4.1.2 -> 4.2.0
-Date: Wed, 20 Aug 2025 16:40:20 +0000
-Message-ID: <435318.patch.72ff8e8747a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] rundeck: 5.13.0 -> 5.14.1
+Date: Wed, 20 Aug 2025 16:40:21 +0000
+Message-ID: <435318.patch.74ee94b18dfa@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/72ff8e8747a33dcc7d69fde73db30cd7330b7220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/74ee94b18dfad8bd7fd87406e348e37409af1da4
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ig/igir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/rundeck/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index 44ecd284648b..79900e342480 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -18,16 +18,16 @@
+diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
+index c56b3c2082cd..d778eb973a97 100644
+--- a/pkgs/by-name/ru/rundeck/package.nix
++++ b/pkgs/by-name/ru/rundeck/package.nix
+@@ -12,11 +12,11 @@
  
- buildNpmPackage rec {
-   pname = "igir";
--  version = "4.1.2";
-+  version = "4.2.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rundeck";
+-  version = "5.13.0-20250625";
++  version = "5.14.1-20250818";
  
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-L9bY3ep0HqRimYTqfW1yqbnnas4gjsD2emtJnWxGQaQ=";
-+    hash = "sha256-t0iGQC3U95707n4iVLbWynh3CadOPFKBEoXPg4rNjVo=";
+   src = fetchurl {
+     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
+-    hash = "sha256-RqyJ0/gZQ1gIYSPoYfGGN5VB5ubUMl00pHPlw6v6tBQ=";
++    hash = "sha256-x+Le75dX5NcnOAMK77VyKltbwqNy0tfpXB/HeXKCS4A=";
    };
  
--  npmDepsHash = "sha256-56pTJ1VZcoqDb56qzvfxEZUubu82n55O5R0JFRNy5HE=";
-+  npmDepsHash = "sha256-qFgyqh3e2A6D+MaEUoV1jGRp1wJKvB8Dcr5XPrezlSk=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
+   nativeBuildInputs = [ makeWrapper ];
