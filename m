@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tandoor-recipes_1.5.35_=E2=86=92_2.0.1?=
-Date: Fri, 15 Aug 2025 02:21:22 +0000
-Message-ID: <430065.closed.1755224482@nixpkgs.nixlore.dev>
-In-Reply-To: <430065@nixpkgs.nixlore.dev>
-References: <430065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sratoolkit: fix build due to undefined ATTRIBUTE_UNUSED
+Date: Wed, 20 Aug 2025 22:56:27 +0000
+Message-ID: <430074.c3208308779@nixpkgs.nixlore.dev>
+In-Reply-To: <430074@nixpkgs.nixlore.dev>
+References: <430074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430065
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430074#issuecomment-3208308779
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 430074`
+Commit: `d1d1d334eadacb4d3a7d9dfa424c97c8f1243908`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sratoolkit
