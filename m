@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] xwayland-satellite: 0.6 -> 0.7
-Date: Wed, 20 Aug 2025 21:34:05 +0000
-Message-ID: <435356.r3138327712@nixpkgs.nixlore.dev>
-In-Reply-To: <435356@nixpkgs.nixlore.dev>
-References: <435356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] sydbox: 3.37.6 -> 3.37.8
+Date: Wed, 20 Aug 2025 21:34:55 +0000
+Message-ID: <435359.r3138331815@nixpkgs.nixlore.dev>
+In-Reply-To: <435359@nixpkgs.nixlore.dev>
+References: <435359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435356#pullrequestreview-3138327712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435359#pullrequestreview-3138331815
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,14 +18,15 @@ Approved.
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 435356`
-Commit: `8622d9ff885f5f660830c606a5b7372c04945ea4`
+Command: `nixpkgs-review pr 435359`
+Commit: `9268ef3c0301f446ecf242fc9107861369c98887`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- xwayland-satellite
+- sydbox
+- sydbox.man
 
 Reviewed-by: getchoo <getchoo@users.noreply.github.com>
