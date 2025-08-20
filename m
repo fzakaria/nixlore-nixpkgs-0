@@ -1,74 +1,33 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/shells-environment: add environment.shell.enable option
-Date: Wed, 20 Aug 2025 23:08:57 +0000
-Message-ID: <435428.patch.70852ab2da9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/top-level: only include preSwitchChecks when they are set
+Date: Wed, 20 Aug 2025 23:08:58 +0000
+Message-ID: <435428.patch.26cf6ffe5429@nixpkgs.nixlore.dev>
 In-Reply-To: <435428@nixpkgs.nixlore.dev>
 References: <435428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435428/commits/70852ab2da9b528aaa86ceb17d379f68e3817424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435428/commits/26cf6ffe54291ae6e31546524ca5b2b70b2c9c42
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/shells-environment.nix | 29 +++++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ nixos/modules/system/activation/top-level.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index a3ee4d6507f9..0623ae6fdaeb 100644
---- a/nixos/modules/config/shells-environment.nix
-+++ b/nixos/modules/config/shells-environment.nix
-@@ -36,6 +36,24 @@ in
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index c218bb15ba14..9a1cde27bf77 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -376,7 +376,9 @@ in
+       );
+       # End if legacy environment variables
  
-   options = {
+-      preSwitchCheck = config.system.preSwitchChecksScript;
++      preSwitchCheck = lib.mkIf (
++        config.system.preSwitchChecks != { }
++      ) config.system.preSwitchChecksScript;
  
-+    environment.shell.enable = lib.mkEnableOption "" // {
-+      default = true;
-+      internal = true;
-+      description = ''
-+        Whether to enable the shell environment.
-+
-+        This does NOT necessarily disable all shells on your system. Instead it
-+        just disables the shell environment that configures user shells (i.e.
-+        those in `environment.shells`).
-+
-+        System services might still depend on and use shells even if this
-+        option is set to false.
-+
-+        Only set this option if you're sure that you can recover from potential
-+        issues.
-+      '';
-+    };
-+
-     environment.variables = lib.mkOption {
-       default = { };
-       example = {
-@@ -175,10 +193,10 @@ in
-     };
- 
-     environment.binsh = lib.mkOption {
--      default = "${config.system.build.binsh}/bin/sh";
--      defaultText = lib.literalExpression ''"''${config.system.build.binsh}/bin/sh"'';
-+      default = null;
-+      defaultText = lib.literalExpression ''"''${pkgs.bashInteractive}/bin/sh"'';
-       example = lib.literalExpression ''"''${pkgs.dash}/bin/dash"'';
--      type = lib.types.path;
-+      type = lib.types.nullOr lib.types.path;
-       visible = false;
-       description = ''
-         The shell executable that is linked system-wide to
-@@ -201,9 +219,10 @@ in
- 
-   };
- 
--  config = {
-+  config = lib.mkIf cfg.shell.enable {
- 
--    system.build.binsh = pkgs.bashInteractive;
-+    # Set this here so its enabled only when shell support is enabled
-+    environment.binsh = lib.mkDefault "${pkgs.bashInteractive}/bin/sh";
- 
-     # Set session variables in the shell as well. This is usually
-     # unnecessary, but it allows changes to session variables to take
+       # Not actually used in the builder. `passedChecks` is just here to create
+       # the build dependencies. Checks are similar to build dependencies in the
