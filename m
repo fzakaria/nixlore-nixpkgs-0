@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.14 -> 0.2.15
-Date: Wed, 20 Aug 2025 21:51:01 +0000
-Message-ID: <434076.c3208187793@nixpkgs.nixlore.dev>
-In-Reply-To: <434076@nixpkgs.nixlore.dev>
-References: <434076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone-ui: 1.0.4 -> 1.7.1
+Date: Wed, 20 Aug 2025 21:51:07 +0000
+Message-ID: <434516.c3208187976@nixpkgs.nixlore.dev>
+In-Reply-To: <434516@nixpkgs.nixlore.dev>
+References: <434516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434076#issuecomment-3208187793
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434516#issuecomment-3208187976
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-434076-to-release-25.05 origin/release-25.05
-cd .worktree/backport-434076-to-release-25.05
-git switch --create backport-434076-to-release-25.05
-git cherry-pick -x 976973ddfbf72420b1682bdf981a09abb370cab2
-```
+The patch performs both import reordering and formatting changes, please minimize it to do only what is needed.
