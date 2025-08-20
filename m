@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jhentai: 8.0.9 -> 8.0.10+297
-Date: Wed, 20 Aug 2025 05:08:39 +0000
-Message-ID: <435175.patch.8ad253274cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <435175@nixpkgs.nixlore.dev>
-References: <435175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotlin-lsp: init at 0.253.10629
+Date: Wed, 20 Aug 2025 05:09:21 +0000
+Message-ID: <435169.rc2286996338@nixpkgs.nixlore.dev>
+In-Reply-To: <435169.patch.8713d58358e2@nixpkgs.nixlore.dev>
+References: <435169@nixpkgs.nixlore.dev> <435169.patch.8713d58358e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435175/commits/8ad253274cd485e49391efe8319b6cf6af0a613d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435169#discussion_r2286996338
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jh/jhentai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    mkdir -p $out/native
+> +    mkdir -p $out/bin
+> +    cp -r lib/* $out/lib
+> +    cp -r native/* $out/native
+> +    chmod +x kotlin-lsp.sh
+> +    cp "kotlin-lsp.sh" "$out/kotlin-lsp.sh"
+> +    ln -s $out/kotlin-lsp.sh $out/bin/kotlin-lsp
+> +  '';
 
-diff --git a/pkgs/by-name/jh/jhentai/package.nix b/pkgs/by-name/jh/jhentai/package.nix
-index b430a92a6727..754711de2579 100644
---- a/pkgs/by-name/jh/jhentai/package.nix
-+++ b/pkgs/by-name/jh/jhentai/package.nix
-@@ -14,13 +14,13 @@
- 
- flutter329.buildFlutterApplication rec {
-   pname = "jhentai";
--  version = "8.0.9";
-+  version = "8.0.10+297";
- 
-   src = fetchFromGitHub {
-     owner = "jiangtian616";
-     repo = "JHenTai";
-     tag = "v${version}";
--    hash = "sha256-Yclj0oJ35iuqopRgJRgmi5r/WSNfT4080WW99nvnO/0=";
-+    hash = "sha256-/wmovLEjRzKU5mSM6yqWnPcT/Gt3kyLDHa/ssDx2xrc=";
-   };
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
+```suggestion
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out/lib
+    mkdir -p $out/native
+    mkdir -p $out/bin
+    cp -r lib/* $out/lib
+    cp -r native/* $out/native
+    chmod +x kotlin-lsp.sh
+    cp "kotlin-lsp.sh" "$out/kotlin-lsp.sh"
+    ln -s $out/kotlin-lsp.sh $out/bin/kotlin-lsp
+
+    runHook postInstall
+  '';
+```
