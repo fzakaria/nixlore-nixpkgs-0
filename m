@@ -1,39 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meson: 1.8.3 -> 1.8.4
-Date: Wed, 20 Aug 2025 11:45:08 +0000
-Message-ID: <435240.patch.c34e4aeeac71@nixpkgs.nixlore.dev>
-In-Reply-To: <435240@nixpkgs.nixlore.dev>
-References: <435240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.18.0 -> 0.19.0
+Date: Wed, 20 Aug 2025 11:46:49 +0000
+Message-ID: <435228.c3205884025@nixpkgs.nixlore.dev>
+In-Reply-To: <435228@nixpkgs.nixlore.dev>
+References: <435228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435240/commits/c34e4aeeac712b12350ea92aa62174a2f23f3594
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435228#issuecomment-3205884025
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-index ca0071b30231..0a44cd066294 100644
---- a/pkgs/by-name/me/meson/package.nix
-+++ b/pkgs/by-name/me/meson/package.nix
-@@ -16,14 +16,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "1.8.3";
-+  version = "1.8.4";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "mesonbuild";
-     repo = "meson";
-     tag = version;
--    hash = "sha256-Htjr/gZ4G53XY/kuGsbToZOo+ptDoNA737aaqDT1AUo=";
-+    hash = "sha256-HWxf+4p8OuEC3uZPaklUh831PRIt/860aWyIhUj+a90=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435228`
+Commit: `e50c883d982e8f6d4333880e900f6ed19215e8ea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
