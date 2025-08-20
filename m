@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchFromRadicle: init
-Date: Wed, 20 Aug 2025 12:49:16 +0000
-Message-ID: <434360.rc2288061794@nixpkgs.nixlore.dev>
-In-Reply-To: <434360.patch.1ddbbb16715d@nixpkgs.nixlore.dev>
-References: <434360@nixpkgs.nixlore.dev> <434360.patch.1ddbbb16715d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ci/github-script/prepare: init from actions/get-merge-commit
+Date: Wed, 20 Aug 2025 13:04:20 +0000
+Message-ID: <434541.rc2288103874@nixpkgs.nixlore.dev>
+In-Reply-To: <434541.rc2287975492@nixpkgs.nixlore.dev>
+References: <434541@nixpkgs.nixlore.dev> <434541.rc2287975492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360#discussion_r2288061794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434541#discussion_r2288103874
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
-> @@ -16,9 +16,11 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    rev = "refs/namespaces/z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM/refs/tags/v${version}";
-> +  src = fetchFromRadicle {
-> +    seed = "seed.radicle.xyz";
-> +    repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
-> +    node = "z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM";
-> +    tag = "v${version}";
->      hash = "sha256-9rJH4ECqOJ9wnYxCbEFHXo3PlhbPdeOnF+Pf1MzX25c=";
->      sparseCheckout = [ "radicle-httpd" ];
+> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
+> @@ -1,18 +1,19 @@
+>  module.exports = async function ({ github, context, core }) {
+> +  const pull_number = context.payload.pull_request.number
+> +
+>    for (const retryInterval of [5, 10, 20, 40, 80]) {
+> -    console.log('Checking whether the pull request can be merged...')
+> +    core.info('Checking whether the pull request can be merged...')
 
-sparseCheckout changes the hash, right? Then I would recommend writing the hash last to make that obvious.
+Maybe some brief bullet points in the commit message body then?
