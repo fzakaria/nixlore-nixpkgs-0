@@ -1,19 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
-Date: Wed, 20 Aug 2025 22:03:17 +0000
-Message-ID: <431450.r3138400092@nixpkgs.nixlore.dev>
-In-Reply-To: <431450@nixpkgs.nixlore.dev>
-References: <431450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopamine: 3.0.0-preview.38 -> 3.0.0-preview.39
+Date: Wed, 20 Aug 2025 23:10:35 +0000
+Message-ID: <431194.c3208333533@nixpkgs.nixlore.dev>
+In-Reply-To: <431194@nixpkgs.nixlore.dev>
+References: <431194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#pullrequestreview-3138400092
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431194#issuecomment-3208333533
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-The diff LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Command: `nixpkgs-review pr 431194`
+Commit: `f33d0ca45357dda16907d3e4a9ba85072935ddcb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dopamine
