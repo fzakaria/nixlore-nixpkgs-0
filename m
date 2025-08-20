@@ -1,47 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] ghostfolio: 2.189.0 -> 2.191.1
-Date: Wed, 20 Aug 2025 16:40:03 +0000
-Message-ID: <435318.patch.8f0b92408210@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] muffon: 2.2.0 -> 2.3.0
+Date: Wed, 20 Aug 2025 16:40:04 +0000
+Message-ID: <435318.patch.94763a8afd3b@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/8f0b924082102f72f255eb87b111294ffd8f84e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/94763a8afd3b7e9fa12ae9b00a317dcc83779e44
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mu/muffon/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 204a7075b6e9..1ac015eb2dff 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/mu/muffon/package.nix b/pkgs/by-name/mu/muffon/package.nix
+index 70030c4925e8..8cb1e4ad2523 100644
+--- a/pkgs/by-name/mu/muffon/package.nix
++++ b/pkgs/by-name/mu/muffon/package.nix
+@@ -7,10 +7,10 @@
  
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.189.0";
-+  version = "2.191.1";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-rHqg7ziUdir6jWL4Xo/n9I2lNCmpBWFI34LQAS5mPsM=";
-+    hash = "sha256-goaR1R1jgcZ7mPeSBYAu+kd59GCIThdjvuq1t5rTdRI=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
+ let
+   pname = "muffon";
+-  version = "2.2.0";
++  version = "2.3.0";
+   src = fetchurl {
+     url = "https://github.com/staniel359/muffon/releases/download/v${version}/muffon-${version}-linux-x86_64.AppImage";
+-    hash = "sha256-VzT/jlNmUYFmUUqi8EzE4ilawezqhSgXHz32+S3FMTo=";
++    hash = "sha256-C9oaRXS4w89i4tq/hWh5n5uHUETzaoEid49OII/+5dg=";
    };
- 
--  npmDepsHash = "sha256-hRDBNt2JIdjWYJLmW5BkW5wJ8yzcqQRwS2jRJKFrZL0=";
-+  npmDepsHash = "sha256-RkpVmpKYHen06LxcQ1gFx6L8P/WOnjkVaHcDk8uqAKI=";
- 
-   nativeBuildInputs = [
-     prisma
+   appimageContents = appimageTools.extractType2 { inherit pname src version; };
+ in
