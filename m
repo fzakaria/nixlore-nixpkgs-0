@@ -1,24 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Lite5h4dow" <Lite5h4dow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] {gcc9,gcc10,gcc11,gcc12}: drop
-Date: Wed, 20 Aug 2025 12:39:32 +0000
-Message-ID: <435019.rc2288036849@nixpkgs.nixlore.dev>
-In-Reply-To: <435019.rc2287726189@nixpkgs.nixlore.dev>
-References: <435019@nixpkgs.nixlore.dev> <435019.rc2287726189@nixpkgs.nixlore.dev>
+Subject: Re: Freecad: Freecad V1.0.1 seg fault on loading project / starting new project
+Date: Wed, 20 Aug 2025 12:46:28 +0000
+Message-ID: <434706.c3206186232@nixpkgs.nixlore.dev>
+In-Reply-To: <434706@nixpkgs.nixlore.dev>
+References: <434706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435019#discussion_r2288036849
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434706#issuecomment-3206186232
+X-GitHub-Login: Lite5h4dow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1642,6 +1665,9 @@ mapAliases {
->    tex-match = throw "'tex-match' has been removed due to lack of maintenance upstream. Consider using 'hieroglyphic' instead"; # Added 2024-09-24
->    texinfo5 = throw "'texinfo5' has been removed from nixpkgs"; # Added 2024-09-10
->    timescaledb = throw "'timescaledb' has been removed. Use 'postgresqlPackages.timescaledb' instead."; # Added 2025-07-19
-> +  titanion = throw "titanion has been removed from Nixpkgs, as it depends on GDC which was removed"; # Added 2025-08-08
-> +  torus-trooper = throw "torus-trooper has been removed from Nixpkgs, as it depends on GDC which was removed"; # Added 2025-08-08
-> +  tumiki-fighters = throw "tumiki-fighters has been removed from Nixpkgs, as it depends on GDC which was removed"; # Added 2025-08-08
-
-I managed to build them with DMD/LDC thanks to one more patch from Debian: #435252
+looks like anything that actually touches the 3d rendering just shits bricks instantly
