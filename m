@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.griffe: 1.8.0 -> 1.12.1
-Date: Wed, 20 Aug 2025 10:44:29 +0000
-Message-ID: <434656.merged.1755686669@nixpkgs.nixlore.dev>
-In-Reply-To: <434656@nixpkgs.nixlore.dev>
-References: <434656@nixpkgs.nixlore.dev>
+Subject: Re: kanata: using `configFile`; error: "Could not find the config file..."
+Date: Wed, 20 Aug 2025 10:47:12 +0000
+Message-ID: <434792.c3205545984@nixpkgs.nixlore.dev>
+In-Reply-To: <434792@nixpkgs.nixlore.dev>
+References: <434792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434656
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434792#issuecomment-3205545984
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb8a8f2d25e2d5987a04ef35ba192354bb5c7131.
+> Does it work when you do configFile = "${. /qwerty.kbd}"?
+Yes, it works! Thank you. I suggest adding this as example config.
