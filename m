@@ -1,132 +1,49 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] lvm2: move scripts to separate output
+Subject: [PATCH 1/1] skim: 0.20.4 -> 0.20.5
 Date: Wed, 20 Aug 2025 18:39:17 +0000
-Message-ID: <435351.patch.8c8d4b0eea46@nixpkgs.nixlore.dev>
-In-Reply-To: <435351@nixpkgs.nixlore.dev>
-References: <435351@nixpkgs.nixlore.dev>
+Message-ID: <435352.patch.0af6a5438e4d@nixpkgs.nixlore.dev>
+In-Reply-To: <435352@nixpkgs.nixlore.dev>
+References: <435352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/8c8d4b0eea464f661faaa53283de3f9a6b96c3e0
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435352/commits/0af6a5438e4d1b88fb85aa2f343b8479e4bb0d75
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables us to use the lib and bin output without pulling in bash.
-
-- Enable structuredAttrs
-- Enable strictDeps
-- Add bash to disallowedRequisites
+(cherry picked from commit b79258635a082ece18ede34908854cc2e6982305)
 ---
- pkgs/os-specific/linux/lvm2/common.nix | 54 +++++++++++++++++++++-----
- 1 file changed, 45 insertions(+), 9 deletions(-)
+ pkgs/by-name/sk/skim/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-index cc612e8ddaf8..371b4c7aa0a3 100644
---- a/pkgs/os-specific/linux/lvm2/common.nix
-+++ b/pkgs/os-specific/linux/lvm2/common.nix
-@@ -8,6 +8,8 @@
-   coreutils,
-   libuuid,
-   libaio,
-+  bash,
-+  bashNonInteractive,
-   replaceVars,
-   enableCmdlib ? false,
-   enableDmeventd ? false,
-@@ -39,6 +41,8 @@ stdenv.mkDerivation rec {
-     + lib.optionalString enableVDO "-with-vdo";
-   inherit version;
+diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
+index a1e81a57f949..c9c447cc9c92 100644
+--- a/pkgs/by-name/sk/skim/package.nix
++++ b/pkgs/by-name/sk/skim/package.nix
+@@ -12,7 +12,7 @@
  
-+  __structuredAttrs = true;
-+
-   src = fetchurl {
-     urls = [
-       "https://mirrors.kernel.org/sourceware/lvm2/LVM2.${version}.tgz"
-@@ -47,9 +51,12 @@ stdenv.mkDerivation rec {
-     inherit hash;
+ rustPlatform.buildRustPackage rec {
+   pname = "skim";
+-  version = "0.20.4";
++  version = "0.20.5";
+ 
+   outputs = [
+     "out"
+@@ -24,14 +24,14 @@ rustPlatform.buildRustPackage rec {
+     owner = "skim-rs";
+     repo = "skim";
+     tag = "v${version}";
+-    hash = "sha256-KgJ22Q0+tAfO6fHLYBM5mxqYJjjfmIb7hY+FcQM4j3c=";
++    hash = "sha256-BX0WW7dNpNLwxlclFCxj0QnrQ58lchKiEnmethzceqk=";
    };
  
-+  strictDeps = true;
-+
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals udevSupport [ udevCheckHook ];
-   buildInputs = [
-     libaio
-+    bash
-   ]
-   ++ lib.optionals udevSupport [
-     udev
-@@ -70,12 +77,20 @@ stdenv.mkDerivation rec {
-     "--with-systemd-run=/run/current-system/systemd/bin/systemd-run"
-     "--with-default-profile-subdir=profile.d"
-   ]
--  ++ lib.optionals (!enableCmdlib && !onlyLib) [
--    "--bindir=${placeholder "bin"}/bin"
--    "--sbindir=${placeholder "bin"}/bin"
--    "--libdir=${placeholder "lib"}/lib"
--    "--with-libexecdir=${placeholder "lib"}/libexec"
--  ]
-+  ++ lib.optionals (!onlyLib) (
-+    if enableCmdlib then
-+      [
-+        "--bindir=${placeholder "out"}/bin"
-+        "--sbindir=${placeholder "out"}/bin"
-+      ]
-+    else
-+      [
-+        "--bindir=${placeholder "bin"}/bin"
-+        "--sbindir=${placeholder "bin"}/bin"
-+        "--libdir=${placeholder "lib"}/lib"
-+        "--with-libexecdir=${placeholder "lib"}/libexec"
-+      ]
-+  )
-   ++ lib.optional enableCmdlib "--enable-cmdlib"
-   ++ lib.optionals enableDmeventd [
-     "--enable-dmeventd"
-@@ -92,6 +107,7 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals enableVDO [
-     "--enable-vdo"
-+    "--with-vdo-format=${vdo}/bin/vdoformat"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isStatic [
-     "--enable-static_link"
-@@ -173,15 +189,35 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals (!onlyLib) [
-     "dev"
-     "man"
-+    "scripts"
-   ]
-   ++ lib.optionals (!onlyLib && !enableCmdlib) [
-     "bin"
-     "lib"
-   ];
+   postPatch = ''
+     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
+   '';
  
--  postInstall = lib.optionalString (enableCmdlib != true) ''
--    moveToOutput lib/libdevmapper.so $lib
--  '';
-+  postInstall =
-+    lib.optionalString (!onlyLib) ''
-+      moveToOutput bin/fsadm $scripts
-+      moveToOutput bin/blkdeactivate $scripts
-+      moveToOutput bin/lvmdump $scripts
-+      moveToOutput bin/lvm_import_vdo $scripts
-+      moveToOutput libexec/lvresize_fs_helper $scripts/lib
-+    ''
-+    + lib.optionalString (!enableCmdlib) ''
-+      moveToOutput lib/libdevmapper.so $lib
-+    '';
-+
-+  outputChecks = lib.optionalString (!enableVDO) {
-+    out.disallowedRequisites = [
-+      bash
-+      bashNonInteractive
-+    ];
-+    lib.disallowedRequisites = [
-+      bash
-+      bashNonInteractive
-+    ];
-+  };
+-  cargoHash = "sha256-H9hCYPpsefLu35RIr3qURmrwnAOIevsd2E5LkK6Ay+4=";
++  cargoHash = "sha256-t2hkWTb/GhesNCWe2/YunZFo26xcXMjoNCiaKaFLOBk=";
  
-   passthru.tests = {
-     installer = nixosTests.installer.lvm;
+   nativeBuildInputs = [ installShellFiles ];
+ 
