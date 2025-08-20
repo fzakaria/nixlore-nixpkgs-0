@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] invoiceplane: 1.6.2 -> 1.6.3
-Date: Wed, 20 Aug 2025 15:33:59 +0000
-Message-ID: <435288.merged.1755704039@nixpkgs.nixlore.dev>
-In-Reply-To: <435288@nixpkgs.nixlore.dev>
-References: <435288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 15:34:48 +0000
+Message-ID: <435294.c3206910272@nixpkgs.nixlore.dev>
+In-Reply-To: <435294@nixpkgs.nixlore.dev>
+References: <435294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435288
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#issuecomment-3206910272
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9cb344e96d5b6918e94e1bca2d9f3ea1e9615545.
+Resolved conflicts after the codeowner merge.
