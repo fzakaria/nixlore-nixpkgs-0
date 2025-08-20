@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_9: switch to libxml2_13 that has patches for 5 CVEs
-Date: Wed, 20 Aug 2025 10:06:20 +0000
-Message-ID: <434331.c3205332969@nixpkgs.nixlore.dev>
-In-Reply-To: <434331@nixpkgs.nixlore.dev>
-References: <434331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpman: 1.2.2 -> 2.1.0 (Rust rewrite)
+Date: Wed, 20 Aug 2025 10:14:46 +0000
+Message-ID: <434270.merged.1755684886@nixpkgs.nixlore.dev>
+In-Reply-To: <434270@nixpkgs.nixlore.dev>
+References: <434270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434331#issuecomment-3205332969
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434270
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think a backport is needed, the libxml2 dependency was added in d697bfcf7b202271c97c1b616829383fcfa37356 which is not on release-25.05
+Merged into master as 4665ea93b5f2b90387dc340cfd28937b0c64456c.
