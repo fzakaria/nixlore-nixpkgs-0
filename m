@@ -1,46 +1,29 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nebkor" <nebkor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] runescape: add maintainer iedame
-Date: Wed, 20 Aug 2025 16:44:02 +0000
-Message-ID: <435319.patch.25c9b81ba81b@nixpkgs.nixlore.dev>
-In-Reply-To: <435319@nixpkgs.nixlore.dev>
-References: <435319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jocalsend: init at 1.6.1803
+Date: Wed, 20 Aug 2025 16:44:34 +0000
+Message-ID: <435106.rc2288749639@nixpkgs.nixlore.dev>
+In-Reply-To: <435106.rc2286731734@nixpkgs.nixlore.dev>
+References: <435106@nixpkgs.nixlore.dev> <435106.rc2286731734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435319/commits/25c9b81ba81be9e3a2bf7fe6d0e69452fdfa8d4b
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435106#discussion_r2288749639
+X-GitHub-Login: nebkor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runescape/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/jo/jocalsend/package.nix b/pkgs/by-name/jo/jocalsend/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    openssl
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://git.kittencollective.com/nebkor/joecalsend";
+> +    description = "Rust terminal client for Localsend";
+> +    changelog = "https://git.kittencollective.com/nebkor/joecalsend/releases/tag/${finalAttrs.src.rev}";
+> +    license = with lib.licenses; [ asl20 ];
 
-diff --git a/pkgs/by-name/ru/runescape/package.nix b/pkgs/by-name/ru/runescape/package.nix
-index f7231fd44cf4..f097ee43ca31 100644
---- a/pkgs/by-name/ru/runescape/package.nix
-+++ b/pkgs/by-name/ru/runescape/package.nix
-@@ -99,7 +99,10 @@ let
-       homepage = "https://www.runescape.com/";
-       sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-       license = licenses.unfree;
--      maintainers = with maintainers; [ grburst ];
-+      maintainers = with maintainers; [
-+        grburst
-+        iedame
-+      ];
-       platforms = [ "x86_64-linux" ];
-     };
-   };
-@@ -149,7 +152,10 @@ buildFHSEnv {
-     description = "RuneScape Game Client (NXT) - Launcher for RuneScape 3";
-     homepage = "https://www.runescape.com/";
-     license = licenses.unfree;
--    maintainers = with maintainers; [ grburst ];
-+    maintainers = with maintainers; [
-+      grburst
-+      iedame
-+    ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+Hi @Cameo007, thanks for reaching out.
+
+I'm totally cool with adding this to Nix packages/OS! That said, I don't know what license you'd have in mind; I don't want to release under the normal OSS ones like MIT or Apache. "Unfree redistributable" seems like a reasonable description.
