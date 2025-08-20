@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryubing: fix filepicker crash
-Date: Wed, 20 Aug 2025 12:11:18 +0000
-Message-ID: <435043.r3136318617@nixpkgs.nixlore.dev>
-In-Reply-To: <435043@nixpkgs.nixlore.dev>
-References: <435043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.52.0 -> 0.53.0
+Date: Wed, 20 Aug 2025 12:14:10 +0000
+Message-ID: <434996.r3136328409@nixpkgs.nixlore.dev>
+In-Reply-To: <434996@nixpkgs.nixlore.dev>
+References: <434996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435043#pullrequestreview-3136318617
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434996#pullrequestreview-3136328409
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-TYVM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
