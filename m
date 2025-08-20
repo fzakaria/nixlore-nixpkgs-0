@@ -1,17 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.openusd: 25.05.01 -> 25.08"
-Date: Wed, 20 Aug 2025 17:00:24 +0000
-Message-ID: <435178.c3207285481@nixpkgs.nixlore.dev>
-In-Reply-To: <435178@nixpkgs.nixlore.dev>
-References: <435178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] immich: 1.138.0 -> 1.138.1
+Date: Wed, 20 Aug 2025 17:00:31 +0000
+Message-ID: <435326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435178#issuecomment-3207285481
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435326
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or bump to -unstable
+Bot-based backport to `release-25.05`, triggered by a label in #435036.
 
-I didn't try that.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435326
+base-commit: 3860ee7e15585b166815527e828fbd9258ce7ea0
