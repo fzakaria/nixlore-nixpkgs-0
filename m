@@ -1,27 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchFromRadicle: init
-Date: Wed, 20 Aug 2025 13:30:18 +0000
-Message-ID: <434360.rc2288181017@nixpkgs.nixlore.dev>
-In-Reply-To: <434360.rc2288056136@nixpkgs.nixlore.dev>
-References: <434360@nixpkgs.nixlore.dev> <434360.rc2288056136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost189: init at 1.89.0
+Date: Wed, 20 Aug 2025 13:43:37 +0000
+Message-ID: <434269.c3206403187@nixpkgs.nixlore.dev>
+In-Reply-To: <434269@nixpkgs.nixlore.dev>
+References: <434269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360#discussion_r2288181017
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434269#issuecomment-3206403187
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-> @@ -896,6 +896,15 @@ If `fetchSubmodules` is `true`, `fetchFromSourcehut` uses `fetchgit`
-> [...]
-> +## `fetchFromRadicle` {#fetchfromradicle}
-> +
-> +This is used with Radicle repositories. The arguments expected are similar to `fetchgit`.
-> +
-> +Requires a `seed` argument (e.g. `seed.radicle.xyz` or `rosa.radicle.xyz`) and a `repo` argument
-> +(the repository id *without* the `rad:` prefix). Also accepts an optional `node` argument which
-> +contains the id of the node from which to fetch the specified ref. If `node` is `null` (the
-> +default), a canonical ref is fetched instead.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-done
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5783
