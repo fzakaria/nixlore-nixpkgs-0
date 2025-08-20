@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: unpin go compiler
-Date: Wed, 20 Aug 2025 07:41:00 +0000
-Message-ID: <435055.merged.1755675660@nixpkgs.nixlore.dev>
-In-Reply-To: <435055@nixpkgs.nixlore.dev>
-References: <435055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: use PartOf instead of BindsTo for taskbar service to prevent logout problems
+Date: Wed, 20 Aug 2025 07:43:45 +0000
+Message-ID: <434733.c3204662906@nixpkgs.nixlore.dev>
+In-Reply-To: <434733@nixpkgs.nixlore.dev>
+References: <434733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435055
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434733#issuecomment-3204662906
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13ae56bd5b3019a2847434a071440c39b313ad80.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5781
