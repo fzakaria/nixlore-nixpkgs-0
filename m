@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kernel updates for 2025-08-20
-Date: Wed, 20 Aug 2025 18:59:53 +0000
-Message-ID: <435344.merged.1755716393@nixpkgs.nixlore.dev>
-In-Reply-To: <435344@nixpkgs.nixlore.dev>
-References: <435344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.apexcharts-card: 2.1.2 -> 2.2.0
+Date: Wed, 20 Aug 2025 19:00:08 +0000
+Message-ID: <435357.merged.1755716408@nixpkgs.nixlore.dev>
+In-Reply-To: <435357@nixpkgs.nixlore.dev>
+References: <435357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435344
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435357
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65a8259e4d254c5ca686b37e1b8afb5ea8c556e3.
+Merged into master as fc00e5192167ff8752fc47c5cab341c73b370ec5.
