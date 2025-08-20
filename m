@@ -1,56 +1,57 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.7.0 -> 0.7.1, modernize
-Date: Wed, 20 Aug 2025 18:26:57 +0000
-Message-ID: <435226.r3137775534@nixpkgs.nixlore.dev>
-In-Reply-To: <435226@nixpkgs.nixlore.dev>
-References: <435226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyproj: 3.7.1 -> 3.7.2
+Date: Wed, 20 Aug 2025 18:28:20 +0000
+Message-ID: <435347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435226#pullrequestreview-3137775534
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435347
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff: https://github.com/pyproj4/pyproj/compare/3.7.1...3.7.2
 
-LGTM so far.
+Changelog: https://github.com/pyproj4/pyproj/blob/refs/tags/3.7.2/docs/history.rst
 
-Do I understand it correctly that this pulls down a chrome binary at runtime? Not sure if it is even possible to prevent that, but ideally it would take a binary from nix instead of from somewhere. This going through playwright might make that impossible though.
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 435226`
-Commit: `486732f3171cec342485c01e2edf49d983dac7a8`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- d2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- d2
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- d2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- d2
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/435347
+base-commit: 952c800fa057055890da4cc5fc2c3655389c4338
