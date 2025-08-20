@@ -1,23 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ci/github-script/prepare: move more steps from workflow
-Date: Wed, 20 Aug 2025 16:05:00 +0000
-Message-ID: <435302.rc2288631291@nixpkgs.nixlore.dev>
-In-Reply-To: <435302.rc2288589415@nixpkgs.nixlore.dev>
-References: <435302@nixpkgs.nixlore.dev> <435302.rc2288589415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 141.0.3-1 -> 142.0.1
+Date: Wed, 20 Aug 2025 16:05:05 +0000
+Message-ID: <435116.merged.1755705905@nixpkgs.nixlore.dev>
+In-Reply-To: <435116@nixpkgs.nixlore.dev>
+References: <435116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435302#discussion_r2288631291
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435116
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -49,6 +49,9 @@ module.exports = async ({ github, context, core }) => {
->      )
->      core.setOutput('mergedSha', mergedSha)
->      core.setOutput('targetSha', targetSha)
-> +
-> +    core.setOutput('systems', require('../supportedSystems.json'))
-
-Thank you!
+Merged into master as 3a2ad3b3d9e1a1db7bb9c4d700748b0ab20bddc1.
