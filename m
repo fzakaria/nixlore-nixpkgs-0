@@ -1,32 +1,39 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] workflows/pr.prepare: specify cone mode explicitly
-Date: Wed, 20 Aug 2025 15:23:59 +0000
-Message-ID: <435302.patch.f35d1cd2cc4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] actions/checkout: remove unused input types
+Date: Wed, 20 Aug 2025 15:24:00 +0000
+Message-ID: <435302.patch.f01b6b4754c4@nixpkgs.nixlore.dev>
 In-Reply-To: <435302@nixpkgs.nixlore.dev>
 References: <435302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435302/commits/f35d1cd2cc4e703530a003e2e6d4ea08d40cab8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435302/commits/f01b6b4754c46d89f40e5d4be5539ad066558dd7
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the default, but who's supposed to know about that? Let's make
-it explicit to be clear about the availability of files in `ci/`.
+The two as-at inputs, were not boolean anymore, but GHA didn't complain.
+Input types are actually not a thing for composite actions - they are
+only documented for callable workflows.
 ---
- .github/workflows/pr.yml | 1 +
- 1 file changed, 1 insertion(+)
+ .github/actions/checkout/action.yml | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index a09c51eeae7e..80deea95624c 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -32,6 +32,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-+          sparse-checkout-cone-mode: true # default, for clarity
-           sparse-checkout: |
-             ci/github-script
-       - id: prepare
+diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
+index 751eef7600cd..a07edb097d7b 100644
+--- a/.github/actions/checkout/action.yml
++++ b/.github/actions/checkout/action.yml
+@@ -5,13 +5,10 @@ description: 'Checkout into trusted / untrusted / pinned folders consistently.'
+ inputs:
+   merged-as-untrusted-at:
+     description: "Whether and which SHA to checkout for the merge commit in the ./untrusted folder."
+-    type: boolean
+   pinned-from:
+     description: "Whether to checkout the pinned nixpkgs for CI and from where (trusted, untrusted)."
+-    type: string
+   target-as-trusted-at:
+     description: "Whether and which SHA to checkout for the target commit in the ./trusted folder."
+-    type: boolean
+ 
+ runs:
+   using: composite
