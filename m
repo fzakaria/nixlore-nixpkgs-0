@@ -1,12 +1,12 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyebox: init at 1.1.4
-Date: Wed, 20 Aug 2025 04:47:07 +0000
-Message-ID: <435166.c3204175387@nixpkgs.nixlore.dev>
-In-Reply-To: <435166@nixpkgs.nixlore.dev>
-References: <435166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyirishrail: init at 0.0.2
+Date: Wed, 20 Aug 2025 04:49:58 +0000
+Message-ID: <435171.c3204180217@nixpkgs.nixlore.dev>
+In-Reply-To: <435171@nixpkgs.nixlore.dev>
+References: <435171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435166#issuecomment-3204175387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435171#issuecomment-3204180217
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 435166`
-Commit: `525aed41a9f91f246cd41bfc1f5dc871d4008368`
+Command: `nixpkgs-review pr 435171`
+Commit: `ae2e210fbe4b2a37ee5748f0cbeae0c78bc1bba3`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.pyebox
-- python312Packages.pyebox.dist
-- python313Packages.pyebox
-- python313Packages.pyebox.dist
+- python312Packages.pyirishrail
+- python312Packages.pyirishrail.dist
+- python313Packages.pyirishrail
+- python313Packages.pyirishrail.dist
