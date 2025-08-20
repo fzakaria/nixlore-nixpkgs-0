@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] systemd: remove bash
-Date: Wed, 20 Aug 2025 18:13:10 +0000
-Message-ID: <429972.c3207539925@nixpkgs.nixlore.dev>
-In-Reply-To: <429972@nixpkgs.nixlore.dev>
-References: <429972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
+Date: Wed, 20 Aug 2025 18:19:58 +0000
+Message-ID: <429745.c3207557442@nixpkgs.nixlore.dev>
+In-Reply-To: <429745@nixpkgs.nixlore.dev>
+References: <429745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429972#issuecomment-3207539925
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#issuecomment-3207557442
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `libaio` is a valid reference in propagated build inputs though. We can't just outright delete propagation, or else consumers of `lvm2` will break.
-
-Right…
+I thought we already knew the why:
+1. Funky splicing of `buildPackages` vs `pkgs` which causes `useLLVM = false` at some point, making libc++ not used 
+2. libunwind was being provided by `lib.optional () []` which causes it to not propagate
