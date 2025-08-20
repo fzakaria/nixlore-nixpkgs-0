@@ -1,55 +1,49 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] maintainers: `donteatoreo` -> `FlameFlag`, treewide: `donteatoreo` -> `FlameFlag`
-Date: Wed, 20 Aug 2025 17:33:44 +0000
-Message-ID: <435332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: `donteatoreo` -> `FlameFlag`
+Date: Wed, 20 Aug 2025 17:33:45 +0000
+Message-ID: <435332.patch.99fac9c2b31b@nixpkgs.nixlore.dev>
+In-Reply-To: <435332@nixpkgs.nixlore.dev>
+References: <435332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435332/commits/99fac9c2b31b23284ea04e4c6ede90f8d9c13ae3
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of: https://github.com/NixOS/nixpkgs/pull/435327
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 7a07eec4eb734e1d589d402bfeb367be284a3071)
 ---
+ maintainers/maintainer-list.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435332
-base-commit: db93f9263581457386835a933ebb9d6443ff8c37
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1d99109a5b5f..675c5a36f0a0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6503,12 +6503,6 @@
+     name = "Donovan Glover";
+     keys = [ { fingerprint = "EE7D 158E F9E7 660E 0C33  86B2 8FC5 F7D9 0A5D 8F4D"; } ];
+   };
+-  donteatoreo = {
+-    name = "DontEatOreo";
+-    github = "DontEatOreo";
+-    githubId = 57304299;
+-    matrix = "@donteatoreo:matrix.org";
+-  };
+   dopplerian = {
+     name = "Dopplerian";
+     github = "Dopplerian";
+@@ -8208,6 +8202,12 @@
+     name = "Sebastian Neubauer";
+     keys = [ { fingerprint = "2F93 661D AC17 EA98 A104  F780 ECC7 55EE 583C 1672"; } ];
+   };
++  FlameFlag = {
++    name = "FlameFlag";
++    github = "FlameFlag";
++    githubId = 57304299;
++    matrix = "@donteatoreo:matrix.org";
++  };
+   Flameopathic = {
+     email = "flameopathic@gmail.com";
+     github = "Flameopathic";
