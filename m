@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cppcheck: 2.18.0 -> 2.18.1
-Date: Wed, 20 Aug 2025 18:03:12 +0000
-Message-ID: <435329.closed.1755712992@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 18:03:16 +0000
+Message-ID: <435329.reopened.1755712996@nixpkgs.nixlore.dev>
 In-Reply-To: <435329@nixpkgs.nixlore.dev>
 References: <435329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
