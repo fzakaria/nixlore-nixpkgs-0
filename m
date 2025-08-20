@@ -1,32 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] ci/treefmt: enable biome for doc/
-Date: Wed, 20 Aug 2025 14:35:45 +0000
-Message-ID: <435283.patch.1304c547d836@nixpkgs.nixlore.dev>
-In-Reply-To: <435283@nixpkgs.nixlore.dev>
-References: <435283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] yt-dlp: 2025.08.11 -> 2025.08.20
+Date: Wed, 20 Aug 2025 14:35:47 +0000
+Message-ID: <435284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435283/commits/1304c547d8365d89757fbd7e1ead5993e3bc2366
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f668934bfdfa2a8069c7dc250c7d00daff44eef1)
----
- ci/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #435167.
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 0b24da8f170c..0aeb2356e9ae 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -54,7 +54,7 @@ let
-           settings.json.formatter.enabled = false;
-         };
-         settings.formatter.biome.excludes = [
--          "doc/*"
-+          "*.min.js"
-           "pkgs/*"
-         ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435284
+base-commit: 1a7150442715499cd67164c00312d2c3e5c1bbc7
