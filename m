@@ -1,25 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ci/github-script/prepare: move more steps from workflow
-Date: Wed, 20 Aug 2025 16:04:10 +0000
-Message-ID: <435302.rc2288629518@nixpkgs.nixlore.dev>
-In-Reply-To: <435302.rc2288589415@nixpkgs.nixlore.dev>
-References: <435302@nixpkgs.nixlore.dev> <435302.rc2288589415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] raycast: 1.102.4 -> 1.102.5
+Date: Wed, 20 Aug 2025 16:04:29 +0000
+Message-ID: <435311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435302#discussion_r2288629518
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -49,6 +49,9 @@ module.exports = async ({ github, context, core }) => {
->      )
->      core.setOutput('mergedSha', mergedSha)
->      core.setOutput('targetSha', targetSha)
-> +
-> +    core.setOutput('systems', require('../supportedSystems.json'))
+Bot-based backport to `release-25.05`, triggered by a label in #435264.
 
-> explicitly turn on cone mode
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Did that!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435311
+base-commit: 9cb344e96d5b6918e94e1bca2d9f3ea1e9615545
