@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridtracker2: 2.250809.0 -> 2.250815.0
-Date: Wed, 20 Aug 2025 21:48:45 +0000
-Message-ID: <434381.merged.1755726525@nixpkgs.nixlore.dev>
-In-Reply-To: <434381@nixpkgs.nixlore.dev>
-References: <434381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.14 -> 0.2.15
+Date: Wed, 20 Aug 2025 21:51:01 +0000
+Message-ID: <434076.c3208187793@nixpkgs.nixlore.dev>
+In-Reply-To: <434076@nixpkgs.nixlore.dev>
+References: <434076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434381
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434076#issuecomment-3208187793
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a19bd7d3070ed0bacdca26cc2b18f7b7c8a8956.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-434076-to-release-25.05 origin/release-25.05
+cd .worktree/backport-434076-to-release-25.05
+git switch --create backport-434076-to-release-25.05
+git cherry-pick -x 976973ddfbf72420b1682bdf981a09abb370cab2
+```
