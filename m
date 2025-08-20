@@ -1,27 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neolight: init at 1.4.0
-Date: Wed, 20 Aug 2025 14:47:11 +0000
-Message-ID: <434361.rc2288427954@nixpkgs.nixlore.dev>
-In-Reply-To: <434361.patch.f414de75796d@nixpkgs.nixlore.dev>
-References: <434361@nixpkgs.nixlore.dev> <434361.patch.f414de75796d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workflows/codeowners: move into PR workflow
+Date: Wed, 20 Aug 2025 14:56:53 +0000
+Message-ID: <434555.rc2288457477@nixpkgs.nixlore.dev>
+In-Reply-To: <434555.patch.15be04f7a2e2@nixpkgs.nixlore.dev>
+References: <434555@nixpkgs.nixlore.dev> <434555.patch.15be04f7a2e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434361#discussion_r2288427954
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434555#discussion_r2288457477
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/neolight.nix b/nixos/modules/services/x11/neolight.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+> @@ -70,3 +81,72 @@ jobs:
 > [...]
-> +  options.services.xserver.xkb.neolight = {
-> +    package = lib.mkPackageOption pkgs "neolight" { };
-> +    enable = lib.mkEnableOption "neolight xkb layout, extra keyboard layers for programming based on Neo";
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-> +    environment.sessionVariables.XKB_CONFIG_ROOT = lib.mkForce "${cfg.package}/share/X11/xkb";
+> +  # handling untrusted PR input.
+> +  owners:
+> +    runs-on: ubuntu-24.04-arm
+> +    timeout-minutes: 5
+> +    steps:
+> +      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+> +        with:
+> +          sparse-checkout: .github/actions
 
-Since this is incompatible with extraLayouts there should be a warning of some kind. Maybe an assertion.
+```suggestion
+          sparse-checkout: .github/actions
+
+```
+
+(Consistent whitespace between steps)
+
+---
+
+EDIT: this matches the prior whitespace in the old `codeowners-v2.yml` workflow, so it isn't any worse than before.
