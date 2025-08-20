@@ -1,39 +1,137 @@
-From: =?utf-8?q?Gabriel_Ostroluck=C3=BD?= <gabriel.ostrolucky@gmail.com>
+From: "Kek5chen" <kx@imkx.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] perl buildPerlPackage: use patchShebangs by default
-Date: Wed, 20 Aug 2025 18:38:20 +0000
-Message-ID: <435351.patch.536822567340@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] libxmlxx3: 3.0.1 -> 3.2.5
+Date: Wed, 20 Aug 2025 18:38:21 +0000
+Message-ID: <435351.patch.dfbb8d8b83fc@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/5368225673400136286646c3ce5288648bab366f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/dfbb8d8b83fc5511652c5118fe8eee5e91d9577c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/perl-modules/generic/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/libxmlxx/v3.nix | 81 ++++++++++++++++++----
+ 1 file changed, 66 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
-index 583a8c862ceb..2f478cf42f9e 100644
---- a/pkgs/development/perl-modules/generic/default.nix
-+++ b/pkgs/development/perl-modules/generic/default.nix
-@@ -35,6 +35,8 @@
- 
-   env ? { },
- 
-+  postPatch ? "patchShebangs .",
+diff --git a/pkgs/development/libraries/libxmlxx/v3.nix b/pkgs/development/libraries/libxmlxx/v3.nix
+index c40631e78b9a..5dabe98bd711 100644
+--- a/pkgs/development/libraries/libxmlxx/v3.nix
++++ b/pkgs/development/libraries/libxmlxx/v3.nix
+@@ -7,36 +7,82 @@
+   glibmm,
+   perl,
+   gnome,
++  meson,
++  ninja,
++  docbook5,
++  docbook-xsl-ns,
++  doxygen,
++  libxslt,
++  fop,
++  dblatex,
++  graphviz,
 +
-   ...
- }@attrs:
++  withDocumentation ? false,
++  withManual ? false, # Broken due to not being allowed to fetch file from web
++  withPDF ? false,
++  withExamples ? false,
+ }:
  
-@@ -66,6 +68,7 @@ lib.throwIf (attrs ? name)
-             doCheck
-             checkTarget
-             enableParallelBuilding
-+            postPatch
-             ;
-           env = {
-             inherit PERL_AUTOINSTALL AUTOMATED_TESTING PERL_USE_UNSAFE_INC;
+ stdenv.mkDerivation rec {
+   pname = "libxml++";
+-  version = "3.0.1";
++  version = "3.2.5";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/libxml++/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "19kik79fmg61nv0by0a5f9wchrcfjwzvih4v2waw01hqflhqvp0r";
++    url = "mirror://gnome/sources/libxml++/${lib.versions.majorMinor version}/libxml++-${version}.tar.xz";
++    hash = "sha256-DJs4G1qD1rOrSwuGXXJW2rJ9V1mBtjvi+Fnty5TaWcc=";
+   };
+ 
+-  outputs = [
+-    "out"
+-    "dev"
+-    "doc"
+-    "devdoc"
+-  ];
++  outputs =
++    [
++      "out"
++      "dev"
++    ]
++    ++ lib.lists.optionals withDocumentation [
++      "doc"
++      "devdoc"
++    ];
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-    perl
+-  ];
++  nativeBuildInputs =
++    [
++      ninja
++      meson
++      pkg-config
++    ]
++    ++ lib.lists.optionals withDocumentation [
++      perl
++      doxygen
++      libxslt
++      graphviz
++    ]
++    ++ lib.lists.optionals withManual [
++      docbook5
++      docbook-xsl-ns
++    ]
++    ++ lib.lists.optional withPDF [
++      fop
++      dblatex
++    ];
+ 
+   buildInputs = [ glibmm ];
+ 
+   propagatedBuildInputs = [ libxml2 ];
+ 
++  mesonFlags = [
++    (lib.mesonBool "maintainer-mode" false)
++    (lib.mesonBool "build-documentation" withDocumentation)
++    (lib.mesonBool "build-manual" withManual)
++    (lib.mesonBool "build-pdf" withPDF)
++    (lib.mesonBool "build-examples" withExamples)
++    (lib.mesonBool "build-tests" doCheck)
++  ];
++
++  preBuild = lib.strings.optionalString withDocumentation ''
++    doxygen -u docs/reference/Doxyfile
++  '';
++
+   postFixup = ''
+     substituteInPlace $dev/lib/pkgconfig/libxml++-3.0.pc \
+-      --replace 'docdir=''${datarootdir}' "docdir=$doc/share"
++      --replace-fail 'docdir=''${datarootdir}' "docdir=$doc/share"
+   '';
+ 
+   passthru = {
+@@ -48,11 +94,16 @@ stdenv.mkDerivation rec {
+     };
+   };
+ 
++  doCheck = true;
++
+   meta = with lib; {
+     homepage = "https://libxmlplusplus.sourceforge.net/";
+     description = "C++ wrapper for the libxml2 XML parser library, version 3";
+     license = licenses.lgpl2Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ loskutov ];
++    maintainers = with maintainers; [
++      loskutov
++      willow
++    ];
+   };
+ }
