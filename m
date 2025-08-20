@@ -1,113 +1,59 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] workflows/lint: add cachix
-Date: Wed, 20 Aug 2025 16:54:45 +0000
-Message-ID: <435321.patch.b431f97a1c6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] ci/nixpkgs-vet: memoize filesets
+Date: Wed, 20 Aug 2025 16:54:46 +0000
+Message-ID: <435321.patch.053b8e38d659@nixpkgs.nixlore.dev>
 In-Reply-To: <435321@nixpkgs.nixlore.dev>
 References: <435321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435321/commits/b431f97a1c6b4f446bf0ea68796e890d305e6341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435321/commits/053b8e38d659af9dc7f6a352a2e1c69cc417c27e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For PRs targeting a fast moving branch like master, it might not
-actually help because the merge commit will still be different on each
-run. But on slower moving branches or when testing in a fork, it can
-speed things up.
+Speeds up evaluation a bit, because `filtered head` doesn't need to be
+evaluated 3x.
 
-Since each of these build results is only a few hundred bytes without
-any dependencies, it has essentially no cost.
-
-Not adding this to `treefmt`, because this looks at *all* the files in
-the repo, so needs to re-run even when iterating on CI only.
-
-(cherry picked from commit 6ee40e79314d07ffc58537fbe33ad27373748353)
+(cherry picked from commit c4fa63da496154e74c8fa790a7a9d42f1a4d94ca)
 ---
- .github/workflows/lint.yml        | 23 +++++++++++++++++++++++
- .github/workflows/merge-group.yml |  2 ++
- .github/workflows/pr.yml          |  2 ++
- 3 files changed, 27 insertions(+)
+ ci/nixpkgs-vet.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index 44cb7fe7bada..d9168c4210d0 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -9,6 +9,9 @@ on:
-       targetSha:
-         required: true
-         type: string
-+    secrets:
-+      CACHIX_AUTH_TOKEN:
-+        required: true
- 
- permissions: {}
- 
-@@ -33,6 +36,10 @@ jobs:
- 
-       - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
- 
-+      # TODO: Figure out how to best enable caching for the treefmt job. Cachix won't work well,
-+      # because the cache would be invalidated on every commit - treefmt checks every file.
-+      # Maybe we can cache treefmt's eval-cache somehow.
+diff --git a/ci/nixpkgs-vet.nix b/ci/nixpkgs-vet.nix
+index 58b5024589bd..d3103579730d 100644
+--- a/ci/nixpkgs-vet.nix
++++ b/ci/nixpkgs-vet.nix
+@@ -16,6 +16,9 @@ let
+       fileset = (gitTracked path);
+       root = path;
+     };
 +
-       - name: Check that files are formatted
-         run: |
-           # Note that it's fine to run this on untrusted code because:
-@@ -65,6 +72,14 @@ jobs:
++  filteredBase = filtered base;
++  filteredHead = filtered head;
+ in
+ runCommand "nixpkgs-vet"
+   {
+@@ -27,11 +30,11 @@ runCommand "nixpkgs-vet"
+   ''
+     export NIX_STATE_DIR=$(mktemp -d)
  
-       - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
+-    nixpkgs-vet --base ${filtered base} ${filtered head}
++    nixpkgs-vet --base ${filteredBase} ${filteredHead}
  
-+      - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-+        with:
-+          # The nixpkgs-ci cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-+          name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
-+          extraPullNames: nixpkgs-ci
-+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-+          pushFilter: -source$
-+
-       - name: Parse all nix files
-         run: |
-           # Tests multiple versions at once, let's make sure all of them run, so keep-going.
-@@ -88,6 +103,14 @@ jobs:
+     # TODO: Upstream into nixpkgs-vet, see:
+     # https://github.com/NixOS/nixpkgs-vet/issues/164
+-    badFiles=$(find ${filtered head}/pkgs -type f -name '*.nix' -print | xargs grep -l '^[^#]*<nixpkgs/' || true)
++    badFiles=$(find ${filteredHead}/pkgs -type f -name '*.nix' -print | xargs grep -l '^[^#]*<nixpkgs/' || true)
+     if [[ -n $badFiles ]]; then
+       echo "Nixpkgs is not allowed to use <nixpkgs> to refer to itself."
+       echo "The offending files:"
+@@ -41,7 +44,7 @@ runCommand "nixpkgs-vet"
  
-       - uses: cachix/install-nix-action@fc6e360bedc9ee72d75e701397f0bb30dce77568 # v31
- 
-+      - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-+        with:
-+          # The nixpkgs-ci cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-+          name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
-+          extraPullNames: nixpkgs-ci
-+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-+          pushFilter: -source$
-+
-       - name: Running nixpkgs-vet
-         env:
-           # Force terminal colors to be enabled. The library that `nixpkgs-vet` uses respects https://bixense.com/clicolors/
-diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-index 72b8deeb2dbc..9ed7125c76d2 100644
---- a/.github/workflows/merge-group.yml
-+++ b/.github/workflows/merge-group.yml
-@@ -9,6 +9,8 @@ jobs:
-   lint:
-     name: Lint
-     uses: ./.github/workflows/lint.yml
-+    secrets:
-+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-     with:
-       mergedSha: ${{ github.event.merge_group.head_sha }}
-       targetSha: ${{ github.event.merge_group.base_sha }}
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 1de7d6614c9c..e7535378b734 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -100,6 +100,8 @@ jobs:
-     name: Lint
-     needs: [prepare]
-     uses: ./.github/workflows/lint.yml
-+    secrets:
-+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-     with:
-       mergedSha: ${{ needs.prepare.outputs.mergedSha }}
-       targetSha: ${{ needs.prepare.outputs.targetSha }}
+     # TODO: Upstream into nixpkgs-vet, see:
+     # https://github.com/NixOS/nixpkgs-vet/issues/166
+-    conflictingPaths=$(find ${filtered head} | awk '{ print $1 " " tolower($1) }' | sort -k2 | uniq -D -f 1 | cut -d ' ' -f 1)
++    conflictingPaths=$(find ${filteredHead} | awk '{ print $1 " " tolower($1) }' | sort -k2 | uniq -D -f 1 | cut -d ' ' -f 1)
+     if [[ -n $conflictingPaths ]]; then
+       echo "Files in nixpkgs must not vary only by case."
+       echo "The offending paths:"
