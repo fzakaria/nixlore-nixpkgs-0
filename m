@@ -1,15 +1,15 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: recycle-bin.yazi
-Date: Wed, 20 Aug 2025 00:05:22 +0000
-Message-ID: <435128.c3203253062@nixpkgs.nixlore.dev>
-In-Reply-To: <435128@nixpkgs.nixlore.dev>
-References: <435128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.17.0-2 -> 1.17.1-1
+Date: Wed, 20 Aug 2025 00:05:25 +0000
+Message-ID: <435126.merged.1755648325@nixpkgs.nixlore.dev>
+In-Reply-To: <435126@nixpkgs.nixlore.dev>
+References: <435126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435128#issuecomment-3203253062
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435126
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry in advance for submitting as a bug. Per [this thread](https://discourse.nixos.org/t/package-requests/41497), I also don't see any option for package requests using this link: [Issues · NixOS/nixpkgs · GitHub](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22)
+Merged into master as 226bb7c9df5f953fd7533e199b8d9e5475458a8a.
