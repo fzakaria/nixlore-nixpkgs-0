@@ -1,30 +1,17 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: provide GIT_HASH at compile time for codegen in 1.3.0
-Date: Wed, 20 Aug 2025 13:42:42 +0000
-Message-ID: <435103.r3136675647@nixpkgs.nixlore.dev>
-In-Reply-To: <435103@nixpkgs.nixlore.dev>
-References: <435103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weasis: 4.6.2 -> 4.6.3; add support for aarch64-darwin and aarch64-linux
+Date: Wed, 20 Aug 2025 13:43:38 +0000
+Message-ID: <435242.c3206403246@nixpkgs.nixlore.dev>
+In-Reply-To: <435242@nixpkgs.nixlore.dev>
+References: <435242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435103#pullrequestreview-3136675647
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435242#issuecomment-3206403246
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435103`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spacetimedb
-
-Reviewed-by: akotro <akotro@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5783
