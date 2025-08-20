@@ -1,91 +1,43 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.numato-gpio: init at 0.14.0
+Subject: [PATCH 1/1] magnetico: 0.12.1 -> 0.13.0
 Date: Wed, 20 Aug 2025 06:31:39 +0000
-Message-ID: <435189.patch.e5a5b0de7dad@nixpkgs.nixlore.dev>
-In-Reply-To: <435189@nixpkgs.nixlore.dev>
-References: <435189@nixpkgs.nixlore.dev>
+Message-ID: <435190.patch.b9b5563e11d1@nixpkgs.nixlore.dev>
+In-Reply-To: <435190@nixpkgs.nixlore.dev>
+References: <435190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435189/commits/e5a5b0de7dad339f23e30a061551d545a7340c93
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435190/commits/b9b5563e11d1a1c40735eb6d02e4039425f8f2b8
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/numato-gpio/default.nix    | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/numato-gpio/default.nix
+ pkgs/by-name/ma/magnetico/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numato-gpio/default.nix b/pkgs/development/python-modules/numato-gpio/default.nix
-new file mode 100644
-index 000000000000..126e3993635d
---- /dev/null
-+++ b/pkgs/development/python-modules/numato-gpio/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pyserial,
-+  rich,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "numato-gpio";
-+  version = "0.14.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "clssn";
-+    repo = "numato-gpio";
-+    tag = "v${version}";
-+    hash = "sha256-9kbPEtJOQhCxYh8cjyCAufV63mV7ZF1x7CdUyJLfqII=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    pyserial
-+    rich
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Exclude system tests that require hardware
-+    "sys_tests"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "numato_gpio"
-+  ];
-+
-+  meta = {
-+    description = "Python API for Numato GPIO Expanders";
-+    homepage = "https://github.com/clssn/numato-gpio";
-+    changelog = "https://github.com/clssn/numato-gpio/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2df3ddcf44b..9882a2f5d200 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10577,6 +10577,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ma/magnetico/package.nix b/pkgs/by-name/ma/magnetico/package.nix
+index a002f229c57a..f3106dd91a3d 100644
+--- a/pkgs/by-name/ma/magnetico/package.nix
++++ b/pkgs/by-name/ma/magnetico/package.nix
+@@ -9,17 +9,17 @@
  
-   num2words = callPackage ../development/python-modules/num2words { };
+ buildGoModule rec {
+   pname = "magnetico";
+-  version = "0.12.1";
++  version = "0.13.0";
  
-+  numato-gpio = callPackage ../development/python-modules/numato-gpio { };
-+
-   numba = callPackage ../development/python-modules/numba { inherit (pkgs.config) cudaSupport; };
+   src = fetchFromGitea {
+     domain = "maxwell.eurofusion.eu/git";
+     owner = "rnhmjoj";
+     repo = "magnetico";
+     rev = "v${version}";
+-    hash = "sha256-cO5TVtQ1jdW1YkFtj35kmRfJG46/lXjXyz870NCPT0g=";
++    hash = "sha256-TqzsgUSPIBQT+k+ZrJPkF7uIt8o018ZN5p8nHom8cXM=";
+   };
  
-   numba-scipy = callPackage ../development/python-modules/numba-scipy { };
+-  vendorHash = "sha256-jIVMQtPCq9RYaYsH4LSZJFspH6TpCbgzHN0GX8cM/CI=";
++  vendorHash = "sha256-ZUtmQib6BD7P07ALYXKp/JAQodYnQCuvWZnWl9888Mg=";
+ 
+   buildInputs = [ sqlite ];
+ 
