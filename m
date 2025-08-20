@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mame: remove `coreaudio_sound.cpp` patch (upstreamed)
-Date: Wed, 20 Aug 2025 14:23:13 +0000
-Message-ID: <435273.rc2288353142@nixpkgs.nixlore.dev>
-In-Reply-To: <435273.patch.05a87535497e@nixpkgs.nixlore.dev>
-References: <435273@nixpkgs.nixlore.dev> <435273.patch.05a87535497e@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 14:23:43 +0000
+Message-ID: <435273.rc2288354478@nixpkgs.nixlore.dev>
+In-Reply-To: <435273.rc2288353142@nixpkgs.nixlore.dev>
+References: <435273@nixpkgs.nixlore.dev> <435273.rc2288353142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435273#discussion_r2288353142
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435273#discussion_r2288354478
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    # Backport mamedev/mame#13890 until the next time we update MAME.
 > -    (fetchpatch {
 
-Can you remove `fetchpatch` from inputs?
+Oops. Yeah, just a sec.
