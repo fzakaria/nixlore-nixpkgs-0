@@ -1,81 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: linuxPackages.zfs_2_3 (staging-next)
-Date: Wed, 20 Aug 2025 15:01:21 +0000
-Message-ID: <435293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 15:03:39 +0000
+Message-ID: <435294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435293
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This uses the `nixpkgs-ci` cachix cache in most of the CI jobs. This mostly has an effect when iterating on CI in a fork, where the target branch (and thus the merge commit) is not moving at all. It can also have a benefit when pushing to PRs targeting slower moving branches (release branches or even stable staging, which doesn't receive many commits at all). If lucky, you might also benefit from this caching if fixing a commit message or squashing commits immediately after CI has run on your PR and the target branch hasn't advanced, yet.
 
-- Unstable (25.11)
+It also allows setting up a cachix cache in a fork, which is important to be able to test changes related to that. I am currently doing that, trying to replace some of the artifact download stuff for Eval with cachix instead (not part of this PR).
 
-### Steps to reproduce
+This should also make the nixpkgs-vet job a few seconds faster in general.
 
-Build `linuxPackages.zfs_2_3` on staging-next 2025-08-10 (#432489).
+## Things done
 
-### Can Hydra reproduce this build failure?
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Yes, Hydra can reproduce this build failure.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Link to Hydra build job
-
-https://hydra.nixos.org/job/nixpkgs/staging-next/linuxKernel.packages.linux_6_12.zfs_2_3.x86_64-linux
-
-### Relevant log output
-
-```console
-Running phase: configurePhase
-...
-checking whether make supports the include directive... yes (GNU style)
-checking for gcc... /nix/store/qdknxw57cwy1jkrhq7fzmiis73j42jv6-gcc-14.3.0/bin/gcc    (!!!) (on master: checking for gcc... gcc)
-checking whether the C compiler works... no
-configure: error: in `/build/source':
-configure: error: C compiler cannot create executables
-See `config.log' for more details
-```
-
-### Additional context
-
-This prevents the build of the minimal ISO, so it must be a channel blocker...
-
-In addition, the build failure is likely due to #402198. Thanks @Shawn8901!
-
-### System metadata
-
- - system: `"loongarch64-linux"`
- - host os: `Linux 6.16.1, NixOS, 25.11 (Xantusia), 25.11.20250818.af1e037`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.30.2`
- - channels(root): `"nixos"`
- - nixpkgs: `not found`
-
-### Notify maintainers
-
-@alyssais @RossComputerGuy 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/435293
+GitHub: https://github.com/NixOS/nixpkgs/pull/435294
+base-commit: 94a713a9314ef2defd320be694e9198aec57cfda
