@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-builder: remove dns hack
-Date: Wed, 20 Aug 2025 02:03:38 +0000
-Message-ID: <434893.c3203894051@nixpkgs.nixlore.dev>
-In-Reply-To: <434893@nixpkgs.nixlore.dev>
-References: <434893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Wed, 20 Aug 2025 02:06:45 +0000
+Message-ID: <434941.c3203901027@nixpkgs.nixlore.dev>
+In-Reply-To: <434941@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434893#issuecomment-3203894051
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#issuecomment-3203901027
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qemu_full` etal. are broken because `ceph` is broken in `master` (already fixed in `staging`).
+While we’re getting people to test Emacs on macOS stuff… https://github.com/NixOS/nixpkgs/pull/435148 :)
