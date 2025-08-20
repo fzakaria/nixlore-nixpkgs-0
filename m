@@ -1,46 +1,58 @@
-From: "yuanw" <me@yuanwang.ca>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add PyQt6.QtWebChannel
-Date: Wed, 20 Aug 2025 01:27:58 +0000
-Message-ID: <435143.patch.2dff4ff66c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <435143@nixpkgs.nixlore.dev>
-References: <435143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tor-browser: 14.5.5 -> 14.5.6
+Date: Wed, 20 Aug 2025 01:31:00 +0000
+Message-ID: <435144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435143/commits/2dff4ff66c7a885c22729bd373cf2edebe68808d
-X-GitHub-Login: yuanw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435144
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqt/6.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+- updated tor-browser to version 14.5.5 -> 14.5.6
+- added myself to maintainers list
 
-diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-index 8671534aa7a1..a40f5d812798 100644
---- a/pkgs/development/python-modules/pyqt/6.x.nix
-+++ b/pkgs/development/python-modules/pyqt/6.x.nix
-@@ -15,6 +15,7 @@
-   mesa,
-   withMultimedia ? true,
-   withWebSockets ? true,
-+  withWebChannel ? true,
-   withLocation ? true,
-   # Not currently part of PyQt6
-   #, withConnectivity ? true
-@@ -119,6 +120,7 @@ buildPythonPackage rec {
-     ]
-     # ++ lib.optional withConnectivity qtconnectivity
-     ++ lib.optional withWebSockets qtwebsockets
-+    ++ lib.optional withWebChannel qtwebchannel
-     ++ lib.optional withLocation qtlocation
-     ++ lib.optional withSerialPort qtserialport;
- 
-@@ -146,6 +148,7 @@ buildPythonPackage rec {
-     "PyQt6.QtQuick"
-   ]
-   ++ lib.optional withWebSockets "PyQt6.QtWebSockets"
-+  ++ lib.optional withWebChannel "PyQt6.QtWebChannel"
-   ++ lib.optional withMultimedia "PyQt6.QtMultimedia"
-   # ++ lib.optional withConnectivity "PyQt6.QtConnectivity"
-   ++ lib.optional withLocation "PyQt6.QtPositioning"
+Resolves #435109
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435144
+base-commit: b40f6ad296fa44ef1616f62e62a9bd6d7acd8ce7
