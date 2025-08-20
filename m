@@ -1,133 +1,64 @@
-From: "winston" <hey@winston.sh>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] muon: use two-stage build, only use needed srcs
-Date: Wed, 20 Aug 2025 12:28:57 +0000
-Message-ID: <435249.patch.5a64c8630bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <435249@nixpkgs.nixlore.dev>
-References: <435249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: fix cargoDeps inherited attribute overriding
+Date: Wed, 20 Aug 2025 12:29:22 +0000
+Message-ID: <435239.c3206112078@nixpkgs.nixlore.dev>
+In-Reply-To: <435239@nixpkgs.nixlore.dev>
+References: <435239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435249/commits/5a64c8630bf72aad82c2d7059e34c605b62102ea
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435239#issuecomment-3206112078
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to work around an issue with the fetchFromSourcehut fetcher. #441478
----
- pkgs/by-name/mu/muon/package.nix | 22 ++++++++--------------
- pkgs/by-name/mu/muon/update.nix  | 12 ++++++------
- 2 files changed, 14 insertions(+), 20 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-index de78b476f1e7..dd760d4519f4 100644
---- a/pkgs/by-name/mu/muon/package.nix
-+++ b/pkgs/by-name/mu/muon/package.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "muon" + lib.optionalString embedSamurai "-embedded-samurai";
-   version = "0.5.0";
- 
--  srcs = builtins.attrValues finalAttrs.passthru.srcs;
-+  srcs = builtins.attrValues (lib.filterAttrs (_: v: v.use or true) finalAttrs.passthru.srcsAttrs);
- 
-   sourceRoot = "muon-src";
- 
-@@ -93,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-       muonEnable = lib.mesonEnable;
-       muonOption = lib.mesonOption;
- 
-+      bootstrapFlags = lib.optionalString (!embedSamurai) "CFLAGS=\"$CFLAGS -DBOOTSTRAP_NO_SAMU\"";
-       # see `muon options -a` to see built-in options
-       cmdlineForMuon = lib.concatStringsSep " " [
-         (muonOption "prefix" (placeholder "out"))
-@@ -115,16 +116,10 @@ stdenv.mkDerivation (finalAttrs: {
-     ''
-       runHook preBuild
- 
--      ${
--        lib.optionalString (!embedSamurai) "CFLAGS=\"$CFLAGS -DBOOTSTRAP_NO_SAMU\""
--      } ./bootstrap.sh stage-1
--
-+      ${bootstrapFlags} ./bootstrap.sh stage-1
-       ./stage-1/muon-bootstrap setup ${cmdlineForMuon} stage-2
-       ${lib.optionalString embedSamurai "./stage-1/muon-bootstrap"} samu ${cmdlineForSamu} -C stage-2
- 
--      ./stage-2/muon setup ${cmdlineForMuon} stage-3
--      ${lib.optionalString embedSamurai "./stage-2/muon"} samu ${cmdlineForSamu} -C stage-3
--
-       runHook postBuild
-     '';
- 
-@@ -147,10 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
-   checkPhase = ''
-     runHook preCheck
- 
--    ${lib.optionalString (
--      stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
--    ) "NIX_BUILD_CORES=1"}
--    ./stage-3/muon -C stage-3 test -d dots -S -j$NIX_BUILD_CORES
-+    ./stage-2/muon -C stage-2 test -d dots -S -j$NIX_BUILD_CORES
- 
-     runHook postCheck
-   '';
-@@ -158,12 +150,12 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    stage-3/muon -C stage-3 install
-+    stage-2/muon -C stage-2 install
- 
-     runHook postInstall
-   '';
- 
--  passthru.srcs = {
-+  passthru.srcsAttrs = {
-     muon-src = fetchFromSourcehut {
-       name = "muon-src";
-       owner = "~lattis";
-@@ -177,6 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "muon-build";
-       rev = "1017b3413601044fb41ad04977445e68a80e8181";
-       hash = "sha256-aFpyJFIqybLNKhm/kyfCjYylj7DE6muI1+OUh4Cq4WY=";
-+      passthru.use = buildDocs;
-     };
-     meson-tests = fetchFromGitHub {
-       name = "meson-tests";
-@@ -184,6 +177,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "muon-build";
-       rev = "db92588773a24f67cda2f331b945825ca3a63fa7";
-       hash = "sha256-z4Fc1lr/m2MwIwhXJwoFWpzeNg+udzMxuw5Q/zVvpSM=";
-+      passthru.use = finalAttrs.doCheck;
-     };
-   };
- 
-diff --git a/pkgs/by-name/mu/muon/update.nix b/pkgs/by-name/mu/muon/update.nix
-index 7c907ef2cec0..e870efce07c1 100644
---- a/pkgs/by-name/mu/muon/update.nix
-+++ b/pkgs/by-name/mu/muon/update.nix
-@@ -16,20 +16,20 @@ lib.getExe (writeShellApplication {
-   ];
- 
-   text = ''
--    REPO=$(nix-instantiate --raw --eval -E "with import ./. {}; muon.passthru.srcs.muon-src.meta.homepage")
-+    REPO=$(nix-instantiate --raw --eval -E "with import ./. {}; muon.srcsAttrs.muon-src.meta.homepage")
-     MUON_VERSION=$(list-git-tags --url="$REPO" | tail -1)
- 
-     update-source-version "muon" \
-       "$MUON_VERSION" \
-       --version-key=version \
--      --source-key=passthru.srcs.muon-src
-+      --source-key=srcsAttrs.muon-src
-     update-source-version "muon" \
-       "$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-docs.wrap" | grep -oP "revision = \K.+$")" \
--      --version-key=passthru.srcs.meson-docs.rev \
--      --source-key=passthru.srcs.meson-docs
-+      --version-key=srcsAttrs.meson-docs.rev \
-+      --source-key=srcsAttrs.meson-docs
-     update-source-version "muon" \
-       "$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-tests.wrap" | grep -oP "revision = \K.+$")" \
--      --version-key=passthru.srcs.meson-tests.rev \
--      --source-key=passthru.srcs.meson-tests
-+      --version-key=srcsAttrs.meson-tests.rev \
-+      --source-key=srcsAttrs.meson-tests
-   '';
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435239`
+Commit: `eb0312ede099f36e2a390c4f85ff940950c3bf2c`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- lixStatic
+- lixStatic.dev
+
+  :white_check_mark: 7 packages built:
+
+- nnd
+- scuba
+- scuba.dist
+- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
+- tests.fetchtorrent.http-link-rqbit-unflattened
+- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
+- tests.fetchtorrent.magnet-link-rqbit-unflattened
+
+---
+
+Error logs: `x86_64-linux`
+
+lixStatic
+<pre>collect2: error: ld returned 1 exit status
+[321/325] x86_64-unknown-linux-musl-g++ -Itests/unit/liblixmain-tests.p -Itests/unit -I../tests/unit -Isrc/libmain -I../src/libmain -Isrc/libexpr -I../src/libexpr -Isrc/libutil -I../src/libutil -Isrc/libstore -I../src/libstore -fdiagnostics-color=always -fpch-preprocess -include precompiled-headers.hh -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -std=c++2a -O2 -g -DLOWDOWN_SEPARATE_TERM_OPTS -include config.h -Wno-deprecated-declarations -Wimplicit-fallthrough -Werror=switch -Werror=switch-enum -Werror=unused-result -Wdeprecated-copy -Wignored-qualifiers -Werror=suggest-override -D_GLIBCXX_ASSERTIONS=1 -fsanitize=signed-integer-overflow -fsanitize-undefined-trap-on-error -ffile-prefix-map=../src=src -DBOOST_CONTAINER_STATIC_LINK=1 -DBOOST_ALL_NO_LIB -DGTEST_HAS_PTHREAD=1 -MD -MQ tests/unit/liblixmain-tests.p/libmain_progress-bar.cc.o -MF tests/unit/liblixmain-tests.p/libmain_progress-bar.cc.o.d -o tests/unit/liblixmain-tests.p/libmain_progress-bar.cc.o -c ../tests/unit/libmain/progress-bar.cc
+In file included from ../src/libutil/types.hh:4,
+                 from ../src/libexpr/symbol-table.hh:8,
+                 from ../src/libexpr/value.hh:11,
+                 from ../src/libexpr/nixexpr.hh:7,
+                 from ../src/libexpr/attr-set.hh:4,
+                 from ../src/libexpr/eval.hh:4,
+                 from ../tests/unit/libmain/progress-bar.cc:3:
+../src/libutil/ref.hh:28:20: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   28 |     explicit ref<T>(const std::shared_ptr<T> & p)
+      |                    ^
+../src/libutil/ref.hh:28:20: note: remove the '< >'
+../src/libutil/ref.hh:35:21: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+   35 |     explicit ref<T>(T * p)
+      |                     ^
+../src/libutil/ref.hh:35:21: note: remove the '< >'
+[322/325] x86_64-unknown-linux-musl-g++  -o tests/unit/liblixstore-tests tests/unit/liblixstore-tests.p/libstore_common-protocol.cc.o tests/unit/liblixstore-tests.p/libstore_derivation.cc.o tests/unit/liblixstore-tests.p/libstore_derived-path.cc.o tests/unit/liblixstore-tests.p/libstore_downstream-placeholder.cc.o tests/unit/liblixstore-tests.p/libstore_filetransfer.cc.o tests/unit/liblixstore-tests.p/libstore_machines.cc.o tests/unit/liblixstore-tests.p/libstore_nar-info-disk-cache.cc.o tests/unit/liblixstore-tests.p/libstore_outputs-spec.cc.o tests/unit/liblixstore-tests.p/libstore_path.cc.o tests/unit/liblixstore-tests.p/libstore_references.cc.o tests/unit/liblixstore-tests.p/libstore_serve-protocol.cc.o tests/unit/liblixstore-tests.p/libstore_worker-protocol.cc.o -Wl,--as-needed -Wl,--no-undefined -Wl,--whole-archive -Wl,--start-group src/liblibasanoptions.a src/libstore/liblixstore.a -Wl,--no-whole-archive -fsanitize=signed-integer-overflow -fsanitize-undefined-trap-on-error -pthread -Wl,--no-copy-dt-needed-entries tests/unit/liblixstore-test-support.a tests/unit/liblixutil-test-support.a src/libutil/liblixutil.a src/libexpr/liblixexpr.a src/libfetchers/liblixfetchers.a -lrapidcheck /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgtest.a /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgtest_main.a /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgmock.a /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgmock_main.a -lrapidcheck /nix/store/xalxwybk1gn1gmi7mi45qrdvpkidndb0-boehm-gc-static-x86_64-unknown-linux-musl-8.2.8/lib/libgc.a -lpthread -ldl -lrapidcheck /nix/store/mmgd3ff3bkzqp1v25w9mw0hzrb77nql5-boost-static-x86_64-unknown-linux-musl-1.87.0/lib/libboost_container.a /nix/store/w9024j0i1l2p1wp0zlxzmcn9zcs203ic-libcpuid-static-x86_64-unknown-linux-musl-0.8.0/lib/libcpuid.a /nix/store/g12lm22lmymf4rdj5v1h9irwr95pqk77-libseccomp-static-x86_64-unknown-linux-musl-2.6.0-lib/lib/libseccomp.a /nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib/libarchive.a /nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib/libcrypto.a /nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib/liblzma.a /nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib/libxml2.a -lm -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlicommon.a /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlidec.a /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlienc.a -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz /nix/store/3ckxla4d8hsx7mb4mdn5y0chg8d7qzy3-sqlite-static-x86_64-unknown-linux-musl-3.50.2/lib/libsqlite3.a -L/nix/store/3ckxla4d8hsx7mb4mdn5y0chg8d7qzy3-sqlite-static-x86_64-unknown-linux-musl-3.50.2/lib -lz /nix/store/z9n2156vfm07nycrcd7z04sjgdypijkf-libsodium-static-x86_64-unknown-linux-musl-1.0.20/lib/libsodium.a /nix/store/qiamim7zrjv4dj1pwx4gmpyr52xsf2l7-curl-static-x86_64-unknown-linux-musl-8.14.1/lib/libcurl.a /nix/store/xs5z9i17ns2na47kfyv3x7la3kqyachz-nghttp2-static-x86_64-unknown-linux-musl-1.65.0-lib/lib/libnghttp2.a /nix/store/a83k8yhkk5r77bw7590j9vc1lg06l1w8-libidn2-static-x86_64-unknown-linux-musl-2.3.8/lib/libidn2.a /nix/store/mvdkgbwcac1k0p1zqqaq6v3apm4sp2bq-libssh2-static-x86_64-unknown-linux-musl-1.11.1/lib/libssh2.a /nix/store/17xy7m7lh883jx5xpm1ld0zhgp8w71c6-libpsl-static-x86_64-unknown-linux-musl-0.21.5/lib/libpsl.a /nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib/libssl.a /nix/store/40kja02wfnw1gdlrcyh75c7x7iibrwvn-zstd-static-x86_64-unknown-linux-musl-1.5.7/lib/libzstd.a /nix/store/8r4xf3v70mqdl8f3jy1y5zjgwrd4x4ym-zlib-static-x86_64-unknown-linux-musl-1.3.1/lib/libz.a -L/nix/store/8r4xf3v70mqdl8f3jy1y5zjgwrd4x4ym-zlib-static-x86_64-unknown-linux-musl-1.3.1/lib -L/nix/store/40kja02wfnw1gdlrcyh75c7x7iibrwvn-zstd-static-x86_64-unknown-linux-musl-1.5.7/lib -L/nix/store/qiamim7zrjv4dj1pwx4gmpyr52xsf2l7-curl-static-x86_64-unknown-linux-musl-8.14.1/lib -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/17xy7m7lh883jx5xpm1ld0zhgp8w71c6-libpsl-static-x86_64-unknown-linux-musl-0.21.5/lib -L/nix/store/a83k8yhkk5r77bw7590j9vc1lg06l1w8-libidn2-static-x86_64-unknown-linux-musl-2.3.8/lib -L/nix/store/xs5z9i17ns2na47kfyv3x7la3kqyachz-nghttp2-static-x86_64-unknown-linux-musl-1.65.0-lib/lib -L/nix/store/mvdkgbwcac1k0p1zqqaq6v3apm4sp2bq-libssh2-static-x86_64-unknown-linux-musl-1.11.1/lib -L/nix/store/rr598iz9x2p5ll8l97mm7pkgdbqmcsl9-libssh2-static-x86_64-unknown-linux-musl-1.11.1-dev/lib -lunistring -Wl,--end-group
+[323/325] x86_64-unknown-linux-musl-g++  -o tests/unit/liblixexpr-tests tests/unit/liblixexpr-tests.p/libexpr_derived-path.cc.o tests/unit/liblixexpr-tests.p/libexpr_error_traces.cc.o tests/unit/liblixexpr-tests.p/libexpr_flakeref.cc.o tests/unit/liblixexpr-tests.p/libexpr_json.cc.o tests/unit/liblixexpr-tests.p/libexpr_primops.cc.o tests/unit/liblixexpr-tests.p/libexpr_search-path.cc.o tests/unit/liblixexpr-tests.p/libexpr_trivial.cc.o tests/unit/liblixexpr-tests.p/libexpr_expr-print.cc.o tests/unit/liblixexpr-tests.p/libexpr_value_context.cc.o tests/unit/liblixexpr-tests.p/libexpr_value_print.cc.o -Wl,--as-needed -Wl,--no-undefined -Wl,--whole-archive -Wl,--start-group src/liblibasanoptions.a src/libstore/liblixstore.a src/libexpr/liblixexpr.a src/libfetchers/liblixfetchers.a -Wl,--no-whole-archive -fsanitize=signed-integer-overflow -fsanitize-undefined-trap-on-error -pthread -Wl,--no-copy-dt-needed-entries tests/unit/liblixexpr-test-support.a tests/unit/liblixstore-test-support.a tests/unit/liblixutil-test-support.a src/libutil/liblixutil.a -lrapidcheck /nix/store/xalxwybk1gn1gmi7mi45qrdvpkidndb0-boehm-gc-static-x86_64-unknown-linux-musl-8.2.8/lib/libgc.a -lpthread -ldl /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgtest.a /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgtest_main.a /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgmock.a /nix/store/9j1ng3qx0hwahp6hglkbc0c4m9pc7vnc-gtest-static-x86_64-unknown-linux-musl-1.17.0/lib/libgmock_main.a -lrapidcheck -lrapidcheck -lrapidcheck /nix/store/mmgd3ff3bkzqp1v25w9mw0hzrb77nql5-boost-static-x86_64-unknown-linux-musl-1.87.0/lib/libboost_container.a /nix/store/w9024j0i1l2p1wp0zlxzmcn9zcs203ic-libcpuid-static-x86_64-unknown-linux-musl-0.8.0/lib/libcpuid.a /nix/store/g12lm22lmymf4rdj5v1h9irwr95pqk77-libseccomp-static-x86_64-unknown-linux-musl-2.6.0-lib/lib/libseccomp.a /nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib/libarchive.a /nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib/libcrypto.a /nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib/liblzma.a /nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib/libxml2.a -lm -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlicommon.a /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlidec.a /nix/store/623b15b6p3qi3x0b7lrmz3invd57qix4-brotli-static-x86_64-unknown-linux-musl-1.1.0-lib/lib/libbrotlienc.a -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/b5r4hw3gsb9db785l867mr8ckflkchjg-libarchive-static-x86_64-unknown-linux-musl-3.8.1-lib/lib -L/nix/store/x4hsb41rjhfxsl2s22mdni3g69ig17w2-xz-static-x86_64-unknown-linux-musl-5.8.1/lib -L/nix/store/54qzw5h35186a8bb02fb3x8nalszhpi5-libxml2-static-x86_64-unknown-linux-musl-2.14.4-unstable-2025-06-20/lib -lacl -lzstd -lbz2 -lz /nix/store/3ckxla4d8hsx7mb4mdn5y0chg8d7qzy3-sqlite-static-x86_64-unknown-linux-musl-3.50.2/lib/libsqlite3.a -L/nix/store/3ckxla4d8hsx7mb4mdn5y0chg8d7qzy3-sqlite-static-x86_64-unknown-linux-musl-3.50.2/lib -lz /nix/store/z9n2156vfm07nycrcd7z04sjgdypijkf-libsodium-static-x86_64-unknown-linux-musl-1.0.20/lib/libsodium.a /nix/store/qiamim7zrjv4dj1pwx4gmpyr52xsf2l7-curl-static-x86_64-unknown-linux-musl-8.14.1/lib/libcurl.a /nix/store/xs5z9i17ns2na47kfyv3x7la3kqyachz-nghttp2-static-x86_64-unknown-linux-musl-1.65.0-lib/lib/libnghttp2.a /nix/store/a83k8yhkk5r77bw7590j9vc1lg06l1w8-libidn2-static-x86_64-unknown-linux-musl-2.3.8/lib/libidn2.a /nix/store/mvdkgbwcac1k0p1zqqaq6v3apm4sp2bq-libssh2-static-x86_64-unknown-linux-musl-1.11.1/lib/libssh2.a /nix/store/17xy7m7lh883jx5xpm1ld0zhgp8w71c6-libpsl-static-x86_64-unknown-linux-musl-0.21.5/lib/libpsl.a /nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib/libssl.a /nix/store/40kja02wfnw1gdlrcyh75c7x7iibrwvn-zstd-static-x86_64-unknown-linux-musl-1.5.7/lib/libzstd.a /nix/store/8r4xf3v70mqdl8f3jy1y5zjgwrd4x4ym-zlib-static-x86_64-unknown-linux-musl-1.3.1/lib/libz.a -L/nix/store/8r4xf3v70mqdl8f3jy1y5zjgwrd4x4ym-zlib-static-x86_64-unknown-linux-musl-1.3.1/lib -L/nix/store/40kja02wfnw1gdlrcyh75c7x7iibrwvn-zstd-static-x86_64-unknown-linux-musl-1.5.7/lib -L/nix/store/qiamim7zrjv4dj1pwx4gmpyr52xsf2l7-curl-static-x86_64-unknown-linux-musl-8.14.1/lib -L/nix/store/sp6d6xjc541vd0dvyi7h4wy1fx1yy2q1-openssl-static-x86_64-unknown-linux-musl-3.5.1/lib -L/nix/store/17xy7m7lh883jx5xpm1ld0zhgp8w71c6-libpsl-static-x86_64-unknown-linux-musl-0.21.5/lib -L/nix/store/a83k8yhkk5r77bw7590j9vc1lg06l1w8-libidn2-static-x86_64-unknown-linux-musl-2.3.8/lib -L/nix/store/xs5z9i17ns2na47kfyv3x7la3kqyachz-nghttp2-static-x86_64-unknown-linux-musl-1.65.0-lib/lib -L/nix/store/mvdkgbwcac1k0p1zqqaq6v3apm4sp2bq-libssh2-static-x86_64-unknown-linux-musl-1.11.1/lib -L/nix/store/rr598iz9x2p5ll8l97mm7pkgdbqmcsl9-libssh2-static-x86_64-unknown-linux-musl-1.11.1-dev/lib -lunistring -Wl,--end-group
+ninja: build stopped: subcommand failed.</pre>
