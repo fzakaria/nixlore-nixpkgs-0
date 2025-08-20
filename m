@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
-Date: Wed, 20 Aug 2025 18:51:22 +0000
-Message-ID: <435217.merged.1755715882@nixpkgs.nixlore.dev>
-In-Reply-To: <435217@nixpkgs.nixlore.dev>
-References: <435217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] xwayland-satellite: 0.6 -> 0.7
+Date: Wed, 20 Aug 2025 18:53:04 +0000
+Message-ID: <435356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435217
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d8836b5a79717eb66b51122e61aee078cf140c2.
+Bot-based backport to `release-25.05`, triggered by a label in #434737.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435356
+base-commit: a0f2ebcbfa7022daf4cb85d809c456ec547039b4
