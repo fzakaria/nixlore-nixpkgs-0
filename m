@@ -1,51 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.hf-xet: 1.1.7 -> 1.1.8
-Date: Wed, 20 Aug 2025 16:39:39 +0000
-Message-ID: <435318.patch.6680510aef5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] bookstack: 25.07 -> 25.07.1
+Date: Wed, 20 Aug 2025 16:39:40 +0000
+Message-ID: <435318.patch.397aa1e9a637@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/6680510aef5c0219c1cad2e7f4fb226650db8192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/397aa1e9a63793012a6d3de9347332502607dca9
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/xet-core/compare/v1.1.7...v1.1.8
-
-Changelog: https://github.com/huggingface/xet-core/releases/tag/v1.1.8
 ---
- pkgs/development/python-modules/hf-xet/default.nix | 6 +++---
+ pkgs/by-name/bo/bookstack/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hf-xet/default.nix b/pkgs/development/python-modules/hf-xet/default.nix
-index 39b8a914051b..049d870a81d7 100644
---- a/pkgs/development/python-modules/hf-xet/default.nix
-+++ b/pkgs/development/python-modules/hf-xet/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
+index c570f4d75a35..8e0448d60990 100644
+--- a/pkgs/by-name/bo/bookstack/package.nix
++++ b/pkgs/by-name/bo/bookstack/package.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "hf-xet";
--  version = "1.1.7";
-+  version = "1.1.8";
-   pyproject = true;
+ php83.buildComposerProject2 (finalAttrs: {
+   pname = "bookstack";
+-  version = "25.07";
++  version = "25.07.1";
  
    src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "xet-core";
-     tag = "v${version}";
--    hash = "sha256-jOw9ltijM4KB3MyJ5z3XpIpNc2D9DVEP3CyyT6r8xlY=";
-+    hash = "sha256-6KANNPFFZCpmDPnMgIBDBypYkkkeI0Las7BFiCHwzXI=";
+     owner = "bookstackapp";
+     repo = "bookstack";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NlG5b/uiXplvV4opL6+SMDh4UhHAhN1wuGX7eyEnTew=";
++    hash = "sha256-POStEhG8c3gQyAT9KsRZYEafN3OrI3X/Esar/ZCBrZA=";
    };
  
-   sourceRoot = "${src.name}/hf_xet";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-WoMs7GeELuhZitv59aD6X43wiscSFMKKW7mYxaPZ/mQ=";
-+    hash = "sha256-G/O2PxdXDCFBSy0PvC8uvRhWib4+DAKPeK5WNV1gxAY=";
-   };
+-  vendorHash = "sha256-8wnNHFo+faut7qqHHy9/jvcUfLFD45uapBFGP4xAYFs=";
++  vendorHash = "sha256-LQKZjGabmAcpK1j+J5uwu/vCk3EHLB2UvuUpAr0pFxc=";
  
-   nativeBuildInputs = [
+   passthru = {
+     phpPackage = php83;
