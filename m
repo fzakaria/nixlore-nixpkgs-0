@@ -1,15 +1,15 @@
-From: "ZhiZe-ZG" <ZhiZe-ZG@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update description and example of users.users.<name>.shell in users-groups.nix
-Date: Wed, 20 Aug 2025 06:17:34 +0000
-Message-ID: <431072.c3204340361@nixpkgs.nixlore.dev>
-In-Reply-To: <431072@nixpkgs.nixlore.dev>
-References: <431072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.6.0 -> 1.12.0
+Date: Wed, 20 Aug 2025 06:55:13 +0000
+Message-ID: <431066.c3204438856@nixpkgs.nixlore.dev>
+In-Reply-To: <431066@nixpkgs.nixlore.dev>
+References: <431066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431072#issuecomment-3204340361
-X-GitHub-Login: ZhiZe-ZG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431066#issuecomment-3204438856
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think this should be reopened, because `bashInteractive` cannot be found in [NixOS packages](https://search.nixos.org/packages?channel=unstable&query=bashInteractive) , which may lead to misunderstandings.
+@toastal Heads up that I just bumped this PR's update version from 1.9.0 (latest when I raised the PR) to 1.12.0 (latest as of this writing).
