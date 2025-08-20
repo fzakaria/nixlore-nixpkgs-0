@@ -1,15 +1,27 @@
-From: "Joelgranados" <Joelgranados@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
-Date: Wed, 20 Aug 2025 10:38:55 +0000
-Message-ID: <433639.c3205516740@nixpkgs.nixlore.dev>
-In-Reply-To: <433639@nixpkgs.nixlore.dev>
-References: <433639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
+Date: Wed, 20 Aug 2025 11:22:08 +0000
+Message-ID: <433722.rc2287852281@nixpkgs.nixlore.dev>
+In-Reply-To: <433722.patch.c36dbedd95db@nixpkgs.nixlore.dev>
+References: <433722@nixpkgs.nixlore.dev> <433722.patch.c36dbedd95db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639#issuecomment-3205516740
-X-GitHub-Login: Joelgranados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2287852281
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unfamiliar with the process. so I'll ask. Is the PR faling a check? or is it waiting on human interaction?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3196,6 +3196,41 @@ with haskellLib;
+> [...]
+> +
+> +  # 2025-8-13: Too strict bound on tasty <1.15; relaxed on Hackage as of today
+> +  smtlib-backends-tests = doJailbreak super.smtlib-backends-tests;
+> +
+> +  # 2025-8-13: the test suite depends on Z3 being available at run time
+> +  smtlib-backends-process = overrideCabal (drv: {
+> +    testSystemDepends = (drv.testSystemDepends or [ ]) ++ [ pkgs.z3 ];
+> +  }) super.smtlib-backends-process;
+
+The overrides for testSystemDepends/libraryToolDepends technically belong in configuration-nix.nix (concerns three overrides)
