@@ -1,38 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] workflows: use cachix consistently
-Date: Wed, 20 Aug 2025 15:16:12 +0000
-Message-ID: <435294.rc2288508729@nixpkgs.nixlore.dev>
-In-Reply-To: <435294.patch.4d996cfb2f82@nixpkgs.nixlore.dev>
-References: <435294@nixpkgs.nixlore.dev> <435294.patch.4d996cfb2f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.05] workflows/codeowners: move into PR workflow
+Date: Wed, 20 Aug 2025 15:16:15 +0000
+Message-ID: <435298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#discussion_r2288508729
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435298
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/nixpkgs-vet.nix b/ci/nixpkgs-vet.nix
-> @@ -16,6 +16,9 @@ let
->        fileset = (gitTracked path);
->        root = path;
->      };
-> +
-> +  base' = filtered base;
-> +  head' = filtered head;
+Bot-based backport to `release-25.05`, triggered by a label in #434555.
 
-Nice!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Is it worth naming these more explicitly, e.g:
-
-```suggestion
-  filteredBase = filtered base;
-  filteredHead = filtered head;
-```
-
-```suggestion
-  baseFiltered = filtered base;
-  headFiltered = filtered head;
-```
-
-?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435298
+base-commit: 97fd412bc4489fa37008d4a2bb988cc65fc860e4
