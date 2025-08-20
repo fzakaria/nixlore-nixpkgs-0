@@ -1,56 +1,55 @@
-From: "J0schu" <J0schu@users.noreply.github.com>
+From: "J0schu" <Joschu@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.typstwatch-nvim: init at 2025-08-20
-Date: Wed, 20 Aug 2025 19:44:06 +0000
-Message-ID: <435371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.typstwatch-nvim: init at 2025-08-20
+Date: Wed, 20 Aug 2025 19:44:07 +0000
+Message-ID: <435371.patch.f0664d3e65f7@nixpkgs.nixlore.dev>
+In-Reply-To: <435371@nixpkgs.nixlore.dev>
+References: <435371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435371/commits/f0664d3e65f7160864ca1b4b8042b1776ed28e30
 X-GitHub-Login: J0schu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add https://github.com/J0schu/typstwatch.nvim, which is a plugin that automatically recompiles Typst documents upon changes and opens the PDF output
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435371
-base-commit: 3ecd031b66320e5ca9837b3b994fca8292967112
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 08bad542161d..90196ace947f 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15639,6 +15639,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  typstwatch-nvim = buildVimPlugin {
++    pname = "typstwatch.nvim";
++    version = "2025-08-20";
++    src = fetchFromGitHub {
++      owner = "J0schu";
++      repo = "typstwatch.nvim";
++      rev = "570c71b11c7d7ddd969df257290c10d82bbe2861";
++      sha256 = "1fd9lyisj46byxr9gdcyqkydmpfzqfz07nihmij2p935w0fm9ndb";
++    };
++    meta.homepage = "https://github.com/J0schu/typstwatch.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   ultimate-autopair-nvim = buildVimPlugin {
+     pname = "ultimate-autopair.nvim";
+     version = "2025-02-14";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 24cf47d261ef..e5f8e333882e 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1200,6 +1200,7 @@ https://github.com/jose-elias-alvarez/typescript.nvim/,,
+ https://github.com/MrPicklePinosaur/typst-conceal.vim/,HEAD,
+ https://github.com/chomosuke/typst-preview.nvim/,HEAD,
+ https://github.com/kaarmu/typst.vim/,HEAD,
++https://github.com/J0schu/typstwatch.nvim/,HEAD,
+ https://github.com/altermo/ultimate-autopair.nvim/,HEAD,
+ https://github.com/SirVer/ultisnips/,,
+ https://github.com/mbbill/undotree/,,
