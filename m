@@ -1,17 +1,27 @@
-From: "Sewer56" <Sewer56@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nexusmods-app: 0.14.3 -> 0.15.2
-Date: Wed, 20 Aug 2025 16:10:14 +0000
-Message-ID: <433654.rc2288643583@nixpkgs.nixlore.dev>
-In-Reply-To: <433654.rc2279864623@nixpkgs.nixlore.dev>
-References: <433654@nixpkgs.nixlore.dev> <433654.rc2279864623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
+Date: Wed, 20 Aug 2025 16:13:03 +0000
+Message-ID: <433722.rc2288649694@nixpkgs.nixlore.dev>
+In-Reply-To: <433722.rc2287852281@nixpkgs.nixlore.dev>
+References: <433722@nixpkgs.nixlore.dev> <433722.rc2287852281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#discussion_r2288643583
-X-GitHub-Login: Sewer56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2288649694
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/vendored/games.json b/pkgs/by-name/ne/nexusmods-app/vendored/games.json
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3196,6 +3196,41 @@ with haskellLib;
+> [...]
+> +
+> +  # 2025-8-13: Too strict bound on tasty <1.15; relaxed on Hackage as of today
+> +  smtlib-backends-tests = doJailbreak super.smtlib-backends-tests;
+> +
+> +  # 2025-8-13: the test suite depends on Z3 being available at run time
+> +  smtlib-backends-process = overrideCabal (drv: {
+> +    testSystemDepends = (drv.testSystemDepends or [ ]) ++ [ pkgs.z3 ];
+> +  }) super.smtlib-backends-process;
 
-Yup, we're all good here.
+The fact that the override is needed to make the package build in nixpkgs is not a bug of the package but a nix specific problem. That's the distinction.
