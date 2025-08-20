@@ -1,46 +1,39 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.reflex: disable tests that fail in Darwin sandbox
-Date: Wed, 20 Aug 2025 16:40:34 +0000
-Message-ID: <435318.patch.1e5a388e9b4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] libretro.stella: 0-unstable-2025-08-07 -> 0-unstable-2025-08-18
+Date: Wed, 20 Aug 2025 16:40:35 +0000
+Message-ID: <435318.patch.d9504e46264e@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/1e5a388e9b4edc1f78fbb45f5970bbc9b2265ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/d9504e46264e1b5063ba3dc5622c31643529c5e4
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/reflex/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/applications/emulators/libretro/cores/stella.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index 4a826e65aa47..70e5c6bc02a2 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -31,6 +31,7 @@
-   rich,
-   sqlmodel,
-   starlette-admin,
-+  stdenv,
-   typer,
-   typing-extensions,
-   unzip,
-@@ -124,8 +125,14 @@ buildPythonPackage rec {
-     # tries to run bun or npm
-     "test_output_system_info"
-     # Comparison with magic string
--    # TODO Recheck on next update as it appears to be fixed in 8.0.x
-     "test_background_task_no_block"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # PermissionError: [Errno 1] Operation not permitted (fails in sandbox)
-+    "test_is_process_on_port_free_port"
-+    "test_is_process_on_port_occupied_port"
-+    "test_is_process_on_port_both_protocols"
-+    "test_is_process_on_port_concurrent_access"
-   ];
+diff --git a/pkgs/applications/emulators/libretro/cores/stella.nix b/pkgs/applications/emulators/libretro/cores/stella.nix
+index 763063b464da..d630487fb56d 100644
+--- a/pkgs/applications/emulators/libretro/cores/stella.nix
++++ b/pkgs/applications/emulators/libretro/cores/stella.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "stella";
+-  version = "0-unstable-2025-08-07";
++  version = "0-unstable-2025-08-18";
  
-   disabledTestPaths = [
+   src = fetchFromGitHub {
+     owner = "stella-emu";
+     repo = "stella";
+-    rev = "92313128c3e2afdb9b3decf6642d342af18a1ab5";
+-    hash = "sha256-b1GaRB9Iv3qqyb3I9XKmEbkiplV+Wi3TflJdnQboLbw=";
++    rev = "ad52b906d91e20adc5e2c287ae567de2317adcb5";
++    hash = "sha256-9qgK3N3h+1iZSsqVwfDvZPHc4VJ3GY7ekAqnLozNayw=";
+   };
+ 
+   makefile = "Makefile";
