@@ -1,48 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-pgtrigger: 4.15.3 -> 4.15.4
-Date: Wed, 20 Aug 2025 12:17:41 +0000
-Message-ID: <435247.patch.ced2124cd1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <435247@nixpkgs.nixlore.dev>
-References: <435247@nixpkgs.nixlore.dev>
+Subject: linuxManualConfig: kernelPatches are not applied in patchPhase
+Date: Wed, 20 Aug 2025 12:22:52 +0000
+Message-ID: <435248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435247/commits/ced2124cd1f10cbd22c7d0d901d8603b159dbc69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435248
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/django-pgtrigger/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/django-pgtrigger/default.nix b/pkgs/development/python-modules/django-pgtrigger/default.nix
-index 766cd20a2e79..43e70755a1d4 100644
---- a/pkgs/development/python-modules/django-pgtrigger/default.nix
-+++ b/pkgs/development/python-modules/django-pgtrigger/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-pgtrigger";
--  version = "4.15.3";
-+  version = "4.15.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AmbitionEng";
-     repo = "django-pgtrigger";
-     tag = version;
--    hash = "sha256-aFjg4rCWM1F2O1zDBVo2zN1LhOPN+UyIZphuTHMAjhQ=";
-+    hash = "sha256-3v/YWcWZAiEH9EtxC901kEqja0TTzbNSTkjoH+cEUN4=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Write Postgres triggers for your Django models";
-     homepage = "https://github.com/Opus10/django-pgtrigger";
--    changelog = "https://github.com/Opus10/django-pgtrigger/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/Opus10/django-pgtrigger/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       raitobezarius
+- Unstable (25.11)
+
+### Describe the bug
+
+The kernelPatches are not applied at all after updating nixpkgs to the latest nixos-unstable. I found something seems related but not sure: https://github.com/NixOS/nixpkgs/pull/434213 https://github.com/NixOS/nixpkgs/pull/423933
+
+### Steps to reproduce
+
+Update nixpkgs to the latest nixos-unstable version, and rebuild the kernel configured with linuxManualConfig, with some necessary kernelPatches.
+
+### Expected behaviour
+
+The kernelPatches are applied to the unpacked source.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+nixpkgs version failed to apply the patches: 'github:NixOS/nixpkgs/20075955deac2583bb12f07151c2df830ef346b4?narHash=sha256-HMwfAJBdrr8wXAkbGhtcby1zGFvs%2BStOp19xNsbqdOg%3D'
+
+```
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.1, NixOS, 25.11 (Xantusia), 25.11.20250814.fbcf476`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/75d0qr8zvhv921ili0y2fqxa5drk9xpi-source`
+```
+
+### Notify maintainers
+
+
+@K900 @jmbaur 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435248
