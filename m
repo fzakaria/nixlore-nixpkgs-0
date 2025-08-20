@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.05] workflows/codeowners: move into PR workflow
-Date: Wed, 20 Aug 2025 15:30:50 +0000
-Message-ID: <435298.merged.1755703850@nixpkgs.nixlore.dev>
-In-Reply-To: <435298@nixpkgs.nixlore.dev>
-References: <435298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 15:31:00 +0000
+Message-ID: <435294.rc2288547436@nixpkgs.nixlore.dev>
+In-Reply-To: <435294.patch.ac938656970a@nixpkgs.nixlore.dev>
+References: <435294@nixpkgs.nixlore.dev> <435294.patch.ac938656970a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435298
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#discussion_r2288547436
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 07e771bc7915949adca5f67828586fb9eed08a6f.
+> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+> @@ -61,9 +61,11 @@ jobs:
+> [...]
+>        - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+>          with:
+> -          # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+> -          name: nixpkgs-ci
+> -          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+> +          # The nixpkgs-ci cache should not be trusted or used outside of Nixpkgs CI.
+> +          name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
+> +          extraPullNames: nixpkgs-ci
+
+What does this mean? Is this the same thing as the name above?
