@@ -1,19 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] {gcc9,gcc10,gcc11,gcc12}: drop
-Date: Wed, 20 Aug 2025 06:24:27 +0000
-Message-ID: <435019.r3134944512@nixpkgs.nixlore.dev>
-In-Reply-To: <435019@nixpkgs.nixlore.dev>
-References: <435019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig_0_15: init at 0.15.0
+Date: Wed, 20 Aug 2025 06:39:10 +0000
+Message-ID: <434988.merged.1755671950@nixpkgs.nixlore.dev>
+In-Reply-To: <434988@nixpkgs.nixlore.dev>
+References: <434988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435019#pullrequestreview-3134944512
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434988
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yes please.
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+Merged into master as 09f370c7e70fb8a8c53fab7f310cdc5fda273e2f.
