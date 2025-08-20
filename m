@@ -1,34 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beancount-periodic: init at 0.2.1
-Date: Wed, 20 Aug 2025 22:06:01 +0000
-Message-ID: <435313.rc2289407392@nixpkgs.nixlore.dev>
-In-Reply-To: <435313.patch.3ff3aaa44437@nixpkgs.nixlore.dev>
-References: <435313@nixpkgs.nixlore.dev> <435313.patch.3ff3aaa44437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jocalsend: init at 1.6.1803
+Date: Wed, 20 Aug 2025 22:06:05 +0000
+Message-ID: <435413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435313#discussion_r2289407392
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beancount-periodic/default.nix b/pkgs/development/python-modules/beancount-periodic/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "beancount_periodic" ];
-> +
-> +  meta = with lib; {
-> +    description = "Beancount plugin to generate periodic transactions";
-> +    homepage = "https://github.com/dallaslu/beancount-periodic";
-> +    license = with licenses; [ unlicense ];
-> +    maintainers = with maintainers; [ polyfloyd ];
+Bot-based backport to `release-25.05`, triggered by a label in #435106.
 
-```suggestion
-  meta = {
-    description = "Beancount plugin to generate periodic transactions";
-    homepage = "https://github.com/dallaslu/beancount-periodic";
-    license = with lib.licenses; [ unlicense ];
-    maintainers = with lib.maintainers; [ polyfloyd ];
-```
-with lib; is outdate
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435413
+base-commit: 9b25c330be40afe4b8be9a493439f81aaae27d5f
