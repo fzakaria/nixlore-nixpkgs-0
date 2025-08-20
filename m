@@ -1,104 +1,38 @@
-From: "Sergei Zimmerman" <xokdvium@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] lib2geom: use ctestCheckHook
-Date: Wed, 20 Aug 2025 16:40:27 +0000
-Message-ID: <435318.patch.27d031c37e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] ttyplot: 1.7.3 -> 1.7.4
+Date: Wed, 20 Aug 2025 16:40:28 +0000
+Message-ID: <435318.patch.67545bbd13ba@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/27d031c37e76315eaee8ebed672b906d1b166593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/67545bbd13ba30efeff3089921ff7acd4b5b0a06
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Resolves a todo.
-- Needs `dontUseNinjaCheck = true` to not use ninja's checkPhase.
 ---
- pkgs/by-name/li/lib2geom/package.nix | 55 ++++++++++++----------------
- 1 file changed, 24 insertions(+), 31 deletions(-)
+ pkgs/by-name/tt/ttyplot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lib2geom/package.nix b/pkgs/by-name/li/lib2geom/package.nix
-index 437c79c94500..db3331621e28 100644
---- a/pkgs/by-name/li/lib2geom/package.nix
-+++ b/pkgs/by-name/li/lib2geom/package.nix
-@@ -10,6 +10,7 @@
-   cairo,
-   double-conversion,
-   gtest,
-+  ctestCheckHook,
-   lib,
-   inkscape,
-   pkgsCross,
-@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/tt/ttyplot/package.nix b/pkgs/by-name/tt/ttyplot/package.nix
+index b3a30e588634..74c37dbd0e1c 100644
+--- a/pkgs/by-name/tt/ttyplot/package.nix
++++ b/pkgs/by-name/tt/ttyplot/package.nix
+@@ -8,13 +8,13 @@
  
-   nativeCheckInputs = [
-     gtest
-+    ctestCheckHook
-   ];
+ stdenv.mkDerivation rec {
+   pname = "ttyplot";
+-  version = "1.7.3";
++  version = "1.7.4";
  
-   cmakeFlags = [
-@@ -56,41 +58,32 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   src = fetchFromGitHub {
+     owner = "tenox7";
+     repo = "ttyplot";
+     rev = version;
+-    hash = "sha256-IWOdl9tMGaX1C92zh/p/BWkXJxuUZbSOnazHHiD7Gzg=";
++    hash = "sha256-hWjjl11NGhbv0VrLpdJ/W+a8tJPjg8OtUTKgDIqpsfs=";
+   };
  
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  dontUseNinjaCheck = true;
-+  disabledTests =
-+    lib.optionals stdenv.hostPlatform.isMusl [
-+      # Fails due to rounding differences
-+      # https://gitlab.com/inkscape/lib2geom/-/issues/70
-+      "circle-test"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.system != "x86_64-linux") [
-+      # Broken on all platforms, test just accidentally passes on some.
-+      # https://gitlab.com/inkscape/lib2geom/-/issues/63
-+      "elliptical-arc-test"
- 
--  # TODO: Update cmake hook to make it simpler to selectively disable cmake tests: #113829
--  checkPhase =
--    let
--      disabledTests =
--        lib.optionals stdenv.hostPlatform.isMusl [
--          # Fails due to rounding differences
--          # https://gitlab.com/inkscape/lib2geom/-/issues/70
--          "circle-test"
--        ]
--        ++ lib.optionals (stdenv.hostPlatform.system != "x86_64-linux") [
--          # Broken on all platforms, test just accidentally passes on some.
--          # https://gitlab.com/inkscape/lib2geom/-/issues/63
--          "elliptical-arc-test"
-+      # https://gitlab.com/inkscape/lib2geom/-/issues/69
-+      "polynomial-test"
- 
--          # https://gitlab.com/inkscape/lib2geom/-/issues/69
--          "polynomial-test"
-+      # https://gitlab.com/inkscape/lib2geom/-/issues/75
-+      "line-test"
- 
--          # https://gitlab.com/inkscape/lib2geom/-/issues/75
--          "line-test"
-+      # Failure observed on i686
-+      "angle-test"
-+      "self-intersections-test"
- 
--          # Failure observed on i686
--          "angle-test"
--          "self-intersections-test"
--
--          # Failure observed on aarch64-darwin
--          "bezier-test"
--          "ellipse-test"
--        ];
--    in
--    ''
--      runHook preCheck
--      ctest --output-on-failure -E '^${lib.concatStringsSep "|" disabledTests}$'
--      runHook postCheck
--    '';
-+      # Failure observed on aarch64-darwin
-+      "bezier-test"
-+      "ellipse-test"
-+    ];
- 
-   passthru = {
-     tests = {
+   nativeBuildInputs = [
