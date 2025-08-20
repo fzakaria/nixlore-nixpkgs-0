@@ -1,19 +1,19 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: per arch derivation
-Date: Wed, 20 Aug 2025 11:45:10 +0000
-Message-ID: <434672.c3205879680@nixpkgs.nixlore.dev>
-In-Reply-To: <434672@nixpkgs.nixlore.dev>
-References: <434672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.eaf-js-video-player: init at 0-unstable-2025-07-26
+Date: Wed, 20 Aug 2025 11:56:29 +0000
+Message-ID: <434647.r3136258801@nixpkgs.nixlore.dev>
+In-Reply-To: <434647@nixpkgs.nixlore.dev>
+References: <434647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434672#issuecomment-3205879680
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434647#pullrequestreview-3136258801
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frontear
+Approved.
 
-the `debugpy` extensions contains binaries only in the fully vendored pydevd and it seems that regardless of platform it delivers everything, dylib, so, exes...  with a notable exception of aarch64. So to me it doesn't seem that package needs per arch derivations.
+Tested it with a Gnome screen record video. It (kind of) works.
 
-I never used it so if it doesn't work there may be a different reason.
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
