@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibrePlugins.epubmerge: init at 3.2.0
-Date: Wed, 20 Aug 2025 15:12:56 +0000
-Message-ID: <435104.c3206827656@nixpkgs.nixlore.dev>
-In-Reply-To: <435104@nixpkgs.nixlore.dev>
-References: <435104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 15:14:00 +0000
+Message-ID: <435294.rc2288503175@nixpkgs.nixlore.dev>
+In-Reply-To: <435294.patch.6ee40e79314d@nixpkgs.nixlore.dev>
+References: <435294@nixpkgs.nixlore.dev> <435294.patch.6ee40e79314d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435104#issuecomment-3206827656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#discussion_r2288503175
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+> @@ -9,6 +9,9 @@ on:
+>        targetSha:
+>          required: true
+>          type: string
+> +    secrets:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5784
+> Not adding this to `treefmt`, because this looks at *all* the files in the repo, so needs to re-run even when iterating on CI only.
+
+Should we be explicit about this with a comment in the `treefmt` job/step?
