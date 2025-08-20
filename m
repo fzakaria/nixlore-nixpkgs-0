@@ -1,58 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity: 4.3.2 -> 4.3.3
-Date: Wed, 20 Aug 2025 10:56:45 +0000
-Message-ID: <435225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity: 4.3.2 -> 4.3.3
+Date: Wed, 20 Aug 2025 10:56:46 +0000
+Message-ID: <435225.patch.1f84f90af5d6@nixpkgs.nixlore.dev>
+In-Reply-To: <435225@nixpkgs.nixlore.dev>
+References: <435225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435225/commits/1f84f90af5d62e00e8fbeddd51d6a70959b280b7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/sylabs/singularity/compare/v4.3.2...v4.3.3
+
 Changelog: https://github.com/sylabs/singularity/releases/tag/v4.3.3
-
-cc @jbedo @ShamrockLee
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435225
-base-commit: bf4dc6c34ffe2ff196c8ac044f8712f2cc2f35ba
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index 4f75a01d4c3e..556e7cce0e5a 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -46,19 +46,19 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "singularity-ce";
+-        version = "4.3.2";
++        version = "4.3.3";
+         projectName = "singularity";
+ 
+         src = fetchFromGitHub {
+           owner = "sylabs";
+           repo = "singularity";
+           tag = "v${version}";
+-          hash = "sha256-lYYY449agINk1cwRl06gstGhkwQKaeZdLnwT6bW6HY4=";
++          hash = "sha256-gQuakfQgB5gLVYLmmThy06CyGBhlBOCJI9jaEm7ucf0=";
+         };
+ 
+         # Override vendorHash with overrideAttrs.
+         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
+-        vendorHash = "sha256-3CEkaG8k6W1/8v8tsVLXdSV68QHUgn5/BEd8qjkW7ik=";
++        vendorHash = "sha256-z8bLbudm1b5xFCAUpL/m90vxwLJlBqpQCjAEjSYOQH8=";
+ 
+         extraConfigureFlags = [
+           # Do not build squashfuse from the Git submodule sources, use Nixpkgs provided version
