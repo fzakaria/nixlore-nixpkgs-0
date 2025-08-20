@@ -1,27 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: 5.8.4 -> 5.9.15
-Date: Wed, 20 Aug 2025 15:20:46 +0000
-Message-ID: <435209.c3206860944@nixpkgs.nixlore.dev>
-In-Reply-To: <435209@nixpkgs.nixlore.dev>
-References: <435209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nirius: init at 0.4.3
+Date: Wed, 20 Aug 2025 15:22:15 +0000
+Message-ID: <435170.rc2288525048@nixpkgs.nixlore.dev>
+In-Reply-To: <435170.rc2286979096@nixpkgs.nixlore.dev>
+References: <435170@nixpkgs.nixlore.dev> <435170.rc2286979096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435209#issuecomment-3206860944
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435170#discussion_r2288525048
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ni/nirius/package.nix b/pkgs/by-name/ni/nirius/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  cargoHash = "sha256-8Io3edeWvgb7LXEmXG2l2ESTLBeltHliyG8dD71j2K0=";
+> +
+> +  meta = with lib; {
+> +    description = "Utility commands for the niri wayland compositor";
+> +    mainProgram = "nirius";
+> +    homepage = "https://git.sr.ht/~tsdh/nirius";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ tylerjl ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435209`
-Commit: `8eade609a5a1cfd032a530c44e454245eee6a6c1`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nchat
+Oops, forgot about that, thanks for catching it. Forced-push squashed change in https://github.com/NixOS/nixpkgs/commit/65f7f121677a0aca27537705b173ed1441e71bb4
