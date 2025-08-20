@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utpm: 0-unstable-2024-12-17 -> 0.2.0
-Date: Wed, 20 Aug 2025 10:57:31 +0000
-Message-ID: <431420.merged.1755687451@nixpkgs.nixlore.dev>
-In-Reply-To: <431420@nixpkgs.nixlore.dev>
-References: <431420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
+Date: Wed, 20 Aug 2025 13:23:06 +0000
+Message-ID: <431450.c3206327725@nixpkgs.nixlore.dev>
+In-Reply-To: <431450@nixpkgs.nixlore.dev>
+References: <431450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431420
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#issuecomment-3206327725
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457855fc080b83e26dd8ff11c12818f4eb6abc3c.
+The only remaining points are significant changes to the module, which I believe should not be part of this PR.
+- Customizing the maintainer validity check
+- Perhaps unifying this with the `lib.maintainers` test somehow
+
+This suggests that the PR is ready, or do you wish to perform another round of review?
