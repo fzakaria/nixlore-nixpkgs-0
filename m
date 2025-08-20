@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-pull-request-github: 0.116.0 -> 0.116.1
-Date: Wed, 20 Aug 2025 20:17:47 +0000
-Message-ID: <435056.merged.1755721067@nixpkgs.nixlore.dev>
-In-Reply-To: <435056@nixpkgs.nixlore.dev>
-References: <435056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 11.4.0 -> 11.5.0
+Date: Wed, 20 Aug 2025 20:18:44 +0000
+Message-ID: <435362.c3207970446@nixpkgs.nixlore.dev>
+In-Reply-To: <435362@nixpkgs.nixlore.dev>
+References: <435362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435056
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435362#issuecomment-3207970446
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00de1ad20244d8540abce2d052a410cf79a8fd58.
+@NixOS/nixpkgs-merge-bot merge
