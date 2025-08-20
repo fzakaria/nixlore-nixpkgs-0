@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "gale-explores" <gale-explores@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.50.1 -> 2.51.0
-Date: Wed, 20 Aug 2025 23:00:46 +0000
-Message-ID: <434809.r3138491448@nixpkgs.nixlore.dev>
-In-Reply-To: <434809@nixpkgs.nixlore.dev>
-References: <434809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimevr: 0.16.0 -> 0.16.2
+Date: Wed, 20 Aug 2025 23:21:57 +0000
+Message-ID: <434907.c3208350082@nixpkgs.nixlore.dev>
+In-Reply-To: <434907@nixpkgs.nixlore.dev>
+References: <434907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434809#pullrequestreview-3138491448
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434907#issuecomment-3208350082
+X-GitHub-Login: gale-explores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+@pbsds I was actually waiting to approve, because there was a freezing issue. Luckily, it was resolved with a system update, but it still would have been better to not merge before reviews are finished.
