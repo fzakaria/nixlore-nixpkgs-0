@@ -1,12 +1,12 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mqtt-exporter: 1.7.0 -> 1.8.1-1
-Date: Wed, 20 Aug 2025 15:09:11 +0000
-Message-ID: <432469.c3206814402@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 18:15:59 +0000
+Message-ID: <432469.c3207547293@nixpkgs.nixlore.dev>
 In-Reply-To: <432469@nixpkgs.nixlore.dev>
 References: <432469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432469#issuecomment-3206814402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432469#issuecomment-3207547293
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,27 +31,16 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - netbox_4_1
 - netbox_4_2
 
-  :x: 422 packages failed to build:
+  :x: 233 packages failed to build:
 
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
-- cantor (libsForQt5.cantor, plasma5Packages.cantor)
 - datadog-agent
 - datadog-process-agent
 - fittrackee
 - fittrackee.dist
-- glances
-- glances.dist
-- ihaskell
-- jupyter
-- jupyter-all
-- labplot
-- nbqa
-- nbqa.dist
-- open-webui
-- open-webui.dist
 - python312Packages.ale-py
 - python312Packages.ale-py.dist
 - python312Packages.ansible-kernel
@@ -84,10 +73,6 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python312Packages.dm-sonnet.dist
 - python312Packages.dockerspawner
 - python312Packages.dockerspawner.dist
-- python312Packages.dramatiq
-- python312Packages.dramatiq-abort
-- python312Packages.dramatiq-abort.dist
-- python312Packages.dramatiq.dist
 - python312Packages.einops
 - python312Packages.einops.dist
 - python312Packages.encodec
@@ -98,8 +83,6 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python312Packages.experiment-utilities.dist
 - python312Packages.fastjet
 - python312Packages.fastjet.dist
-- python312Packages.flask-dramatiq
-- python312Packages.flask-dramatiq.dist
 - python312Packages.flax
 - python312Packages.flax.dist
 - python312Packages.flowjax
@@ -202,8 +185,6 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python312Packages.optuna-dashboard.dist
 - python312Packages.pdfplumber
 - python312Packages.pdfplumber.dist
-- python312Packages.periodiq
-- python312Packages.periodiq.dist
 - python312Packages.pettingzoo
 - python312Packages.pettingzoo.dist
 - python312Packages.ploomber-extension
@@ -274,6 +255,165 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python312Packages.x-transformers.dist
 - python312Packages.xarray-einstats
 - python312Packages.xarray-einstats.dist
+- python313Packages.dramatiq
+- python313Packages.dramatiq-abort
+- python313Packages.dramatiq-abort.dist
+- python313Packages.dramatiq.dist
+- python313Packages.flask-dramatiq
+- python313Packages.flask-dramatiq.dist
+- python313Packages.periodiq
+- python313Packages.periodiq.dist
+- sage
+- sageWithDoc
+- wolfram-notebook
+
+  :white_check_mark: 378 packages built:
+
+- authentik
+- calendar-cli
+- calendar-cli.dist
+- cantor (libsForQt5.cantor, plasma5Packages.cantor)
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- errands
+- exo
+- exo.dist
+- flaresolverr
+- fritz-exporter
+- fritz-exporter.dist
+- glances
+- glances.dist
+- glitchtip
+- gtg
+- home-assistant-component-tests.caldav
+- home-assistant-component-tests.prometheus
+- home-assistant-component-tests.uptime_kuma
+- ihaskell
+- jupyter
+- jupyter-all
+- labplot
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-plugins.synapse-http-antispam
+- matrix-synapse-plugins.synapse-http-antispam.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- mktxp
+- mqtt-exporter
+- mqtt-exporter.dist
+- nbqa
+- nbqa.dist
+- netbox (netbox_4_3)
+- open-web-calendar
+- open-web-calendar.dist
+- open-webui
+- open-webui.dist
+- paperless-ngx
+- paperless-ngx.dist
+- peering-manager
+- prefect
+- prefect.dist
+- prometheus-bitcoin-exporter
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+- prometheus-deluge-exporter
+- prometheus-deluge-exporter.dist
+- prometheus-kea-exporter
+- prometheus-kea-exporter.dist
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- prometheus-mailman3-exporter
+- prometheus-pve-exporter
+- prometheus-pve-exporter.dist
+- prometheus-rasdaemon-exporter
+- prometheus-rasdaemon-exporter.dist
+- prometheus-restic-exporter
+- prometheus-sabnzbd-exporter
+- prometheus-xmpp-alerts
+- prometheus-xmpp-alerts.dist
+- pyCA
+- pyCA.dist
+- pyrosimple
+- pyrosimple.dist
+- python312Packages.aiohttp-openmetrics
+- python312Packages.aiohttp-openmetrics.dist
+- python312Packages.bytewax
+- python312Packages.bytewax.dist
+- python312Packages.caldav
+- python312Packages.caldav.dist
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.django-prometheus
+- python312Packages.django-prometheus.dist
+- python312Packages.dramatiq
+- python312Packages.dramatiq-abort
+- python312Packages.dramatiq-abort.dist
+- python312Packages.dramatiq.dist
+- python312Packages.finitude
+- python312Packages.finitude.dist
+- python312Packages.flask-dramatiq
+- python312Packages.flask-dramatiq.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.gradient
+- python312Packages.gradient-utils
+- python312Packages.gradient-utils.dist
+- python312Packages.gradient.dist
+- python312Packages.karton-dashboard
+- python312Packages.karton-dashboard.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-routing
+- python312Packages.netbox-routing.dist
+- python312Packages.opentelemetry-exporter-prometheus
+- python312Packages.opentelemetry-exporter-prometheus.dist
+- python312Packages.oslo-metrics
+- python312Packages.oslo-metrics.dist
+- python312Packages.periodiq
+- python312Packages.periodiq.dist
+- python312Packages.powerapi
+- python312Packages.powerapi.dist
+- python312Packages.prometheus-async
+- python312Packages.prometheus-async.dist
+- python312Packages.prometheus-client
+- python312Packages.prometheus-client.dist
+- python312Packages.prometheus-fastapi-instrumentator
+- python312Packages.prometheus-fastapi-instrumentator.dist
+- python312Packages.prometheus-flask-exporter
+- python312Packages.prometheus-flask-exporter.dist
+- python312Packages.pulsar-client
+- python312Packages.pulsar-client.dist
+- python312Packages.py-air-control-exporter
+- python312Packages.py-air-control-exporter.dist
+- python312Packages.pythonkuma
+- python312Packages.pythonkuma.dist
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
+- python312Packages.uptime-kuma-monitor
+- python312Packages.uptime-kuma-monitor.dist
+- python313Packages.aiohttp-openmetrics
+- python313Packages.aiohttp-openmetrics.dist
 - python313Packages.ansible-kernel
 - python313Packages.ansible-kernel.dist
 - python313Packages.augmax
@@ -286,16 +426,18 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python313Packages.bqplot.dist
 - python313Packages.bqscales
 - python313Packages.bqscales.dist
+- python313Packages.caldav
+- python313Packages.caldav.dist
 - python313Packages.coffea
 - python313Packages.coffea.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
 - python313Packages.compressai
 - python313Packages.compressai.dist
+- python313Packages.django-prometheus
+- python313Packages.django-prometheus.dist
 - python313Packages.dockerspawner
 - python313Packages.dockerspawner.dist
-- python313Packages.dramatiq
-- python313Packages.dramatiq-abort
-- python313Packages.dramatiq-abort.dist
-- python313Packages.dramatiq.dist
 - python313Packages.einops
 - python313Packages.einops.dist
 - python313Packages.encodec
@@ -304,8 +446,10 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python313Packages.experiment-utilities.dist
 - python313Packages.fastjet
 - python313Packages.fastjet.dist
-- python313Packages.flask-dramatiq
-- python313Packages.flask-dramatiq.dist
+- python313Packages.finitude
+- python313Packages.finitude.dist
+- python313Packages.flower
+- python313Packages.flower.dist
 - python313Packages.fmpy
 - python313Packages.fmpy.dist
 - python313Packages.guidance
@@ -366,6 +510,8 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python313Packages.jupytext.dist
 - python313Packages.k-diffusion
 - python313Packages.k-diffusion.dist
+- python313Packages.karton-dashboard
+- python313Packages.karton-dashboard.dist
 - python313Packages.layoutparser
 - python313Packages.layoutparser.dist
 - python313Packages.llm-sentence-transformers
@@ -378,224 +524,6 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python313Packages.nbclassic.dist
 - python313Packages.nbdime
 - python313Packages.nbdime.dist
-- python313Packages.nglview
-- python313Packages.nglview.dist
-- python313Packages.nikola
-- python313Packages.nikola.dist
-- python313Packages.nix-kernel
-- python313Packages.nix-kernel.dist
-- python313Packages.notebook
-- python313Packages.notebook-shim
-- python313Packages.notebook-shim.dist
-- python313Packages.notebook.dist
-- python313Packages.notedown
-- python313Packages.notedown.dist
-- python313Packages.oauthenticator
-- python313Packages.oauthenticator.dist
-- python313Packages.optuna-dashboard
-- python313Packages.optuna-dashboard.dist
-- python313Packages.pdfplumber
-- python313Packages.pdfplumber.dist
-- python313Packages.periodiq
-- python313Packages.periodiq.dist
-- python313Packages.ploomber-extension
-- python313Packages.ploomber-extension.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pydeck
-- python313Packages.pydeck.dist
-- python313Packages.pymoo
-- python313Packages.pymoo.dist
-- python313Packages.pytest-notebook
-- python313Packages.pytest-notebook.dist
-- python313Packages.pythreejs
-- python313Packages.pythreejs.dist
-- python313Packages.qcengine
-- python313Packages.qcengine.dist
-- python313Packages.qgrid
-- python313Packages.qgrid.dist
-- python313Packages.rotary-embedding-torch
-- python313Packages.rotary-embedding-torch.dist
-- python313Packages.simple-dftd3
-- python313Packages.simple-dftd3.dist
-- python313Packages.skops
-- python313Packages.skops.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- streamlit (python313Packages.streamlit)
-- streamlit.dist (python313Packages.streamlit.dist)
-- python313Packages.torchio
-- python313Packages.torchio.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
-- python313Packages.vector
-- python313Packages.vector.dist
-- python313Packages.vega
-- python313Packages.vega.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- python313Packages.x-transformers
-- python313Packages.x-transformers.dist
-- python313Packages.xarray-einstats
-- python313Packages.xarray-einstats.dist
-- quarto
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- sage
-- sageWithDoc
-- tocpdf
-- tocpdf.dist
-- unstructured-api
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wolfram-notebook
-
-  :white_check_mark: 189 packages built:
-
-- authentik
-- calendar-cli
-- calendar-cli.dist
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- errands
-- exo
-- exo.dist
-- flaresolverr
-- fritz-exporter
-- fritz-exporter.dist
-- glitchtip
-- gtg
-- home-assistant-component-tests.caldav
-- home-assistant-component-tests.prometheus
-- home-assistant-component-tests.uptime_kuma
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- mktxp
-- mqtt-exporter
-- mqtt-exporter.dist
-- netbox (netbox_4_3)
-- open-web-calendar
-- open-web-calendar.dist
-- paperless-ngx
-- paperless-ngx.dist
-- peering-manager
-- prefect
-- prefect.dist
-- prometheus-bitcoin-exporter
-- prometheus-borgmatic-exporter
-- prometheus-borgmatic-exporter.dist
-- prometheus-deluge-exporter
-- prometheus-deluge-exporter.dist
-- prometheus-kea-exporter
-- prometheus-kea-exporter.dist
-- prometheus-knot-exporter
-- prometheus-knot-exporter.dist
-- prometheus-mailman3-exporter
-- prometheus-pve-exporter
-- prometheus-pve-exporter.dist
-- prometheus-rasdaemon-exporter
-- prometheus-rasdaemon-exporter.dist
-- prometheus-restic-exporter
-- prometheus-sabnzbd-exporter
-- prometheus-xmpp-alerts
-- prometheus-xmpp-alerts.dist
-- pyCA
-- pyCA.dist
-- pyrosimple
-- pyrosimple.dist
-- python312Packages.aiohttp-openmetrics
-- python312Packages.aiohttp-openmetrics.dist
-- python312Packages.bytewax
-- python312Packages.bytewax.dist
-- python312Packages.caldav
-- python312Packages.caldav.dist
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python312Packages.django-prometheus
-- python312Packages.django-prometheus.dist
-- python312Packages.finitude
-- python312Packages.finitude.dist
-- python312Packages.flower
-- python312Packages.flower.dist
-- python312Packages.gradient
-- python312Packages.gradient-utils
-- python312Packages.gradient-utils.dist
-- python312Packages.gradient.dist
-- python312Packages.karton-dashboard
-- python312Packages.karton-dashboard.dist
-- python312Packages.libretranslate
-- python312Packages.libretranslate.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python312Packages.opentelemetry-exporter-prometheus
-- python312Packages.opentelemetry-exporter-prometheus.dist
-- python312Packages.oslo-metrics
-- python312Packages.oslo-metrics.dist
-- python312Packages.powerapi
-- python312Packages.powerapi.dist
-- python312Packages.prometheus-async
-- python312Packages.prometheus-async.dist
-- python312Packages.prometheus-client
-- python312Packages.prometheus-client.dist
-- python312Packages.prometheus-fastapi-instrumentator
-- python312Packages.prometheus-fastapi-instrumentator.dist
-- python312Packages.prometheus-flask-exporter
-- python312Packages.prometheus-flask-exporter.dist
-- python312Packages.pulsar-client
-- python312Packages.pulsar-client.dist
-- python312Packages.py-air-control-exporter
-- python312Packages.py-air-control-exporter.dist
-- python312Packages.pythonkuma
-- python312Packages.pythonkuma.dist
-- rucio (python312Packages.rucio)
-- rucio.dist (python312Packages.rucio.dist)
-- python312Packages.uptime-kuma-monitor
-- python312Packages.uptime-kuma-monitor.dist
-- python313Packages.aiohttp-openmetrics
-- python313Packages.aiohttp-openmetrics.dist
-- python313Packages.caldav
-- python313Packages.caldav.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python313Packages.django-prometheus
-- python313Packages.django-prometheus.dist
-- python313Packages.finitude
-- python313Packages.finitude.dist
-- python313Packages.flower
-- python313Packages.flower.dist
-- python313Packages.karton-dashboard
-- python313Packages.karton-dashboard.dist
 - python313Packages.netbox-attachments
 - python313Packages.netbox-attachments.dist
 - python313Packages.netbox-bgp
@@ -620,10 +548,32 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python313Packages.netbox-routing.dist
 - python313Packages.netbox-topology-views
 - python313Packages.netbox-topology-views.dist
+- python313Packages.nglview
+- python313Packages.nglview.dist
+- python313Packages.nikola
+- python313Packages.nikola.dist
+- python313Packages.nix-kernel
+- python313Packages.nix-kernel.dist
+- python313Packages.notebook
+- python313Packages.notebook-shim
+- python313Packages.notebook-shim.dist
+- python313Packages.notebook.dist
+- python313Packages.notedown
+- python313Packages.notedown.dist
+- python313Packages.oauthenticator
+- python313Packages.oauthenticator.dist
 - python313Packages.opentelemetry-exporter-prometheus
 - python313Packages.opentelemetry-exporter-prometheus.dist
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
 - python313Packages.oslo-metrics
 - python313Packages.oslo-metrics.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.ploomber-extension
+- python313Packages.ploomber-extension.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
 - python313Packages.powerapi
 - python313Packages.powerapi.dist
 - python313Packages.prometheus-async
@@ -638,13 +588,63 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 - python313Packages.pulsar-client.dist
 - python313Packages.py-air-control-exporter
 - python313Packages.py-air-control-exporter.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pydeck
+- python313Packages.pydeck.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+- python313Packages.pytest-notebook
+- python313Packages.pytest-notebook.dist
 - python313Packages.pythonkuma
 - python313Packages.pythonkuma.dist
+- python313Packages.pythreejs
+- python313Packages.pythreejs.dist
+- python313Packages.qcengine
+- python313Packages.qcengine.dist
+- python313Packages.qgrid
+- python313Packages.qgrid.dist
+- python313Packages.rotary-embedding-torch
+- python313Packages.rotary-embedding-torch.dist
+- python313Packages.simple-dftd3
+- python313Packages.simple-dftd3.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- streamlit (python313Packages.streamlit)
+- streamlit.dist (python313Packages.streamlit.dist)
+- python313Packages.torchio
+- python313Packages.torchio.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
 - python313Packages.uptime-kuma-monitor
 - python313Packages.uptime-kuma-monitor.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+- python313Packages.vega
+- python313Packages.vega.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python313Packages.x-transformers
+- python313Packages.x-transformers.dist
+- python313Packages.xarray-einstats
+- python313Packages.xarray-einstats.dist
+- quarto
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
 - spoolman
 - spoolman.dist
 - tandoor-recipes
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
 - xandikos
 - xandikos.dist
 
@@ -652,71 +652,27 @@ Commit: `99815b6cb770aa7d3209021b277027d894106c26`
 
 Error logs: `x86_64-linux`
 
-glances
-<pre>            try:
-                sock = socket(af, socktype, proto)
-                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
-                    sock.settimeout(timeout)
-                if source_address:
-                    sock.bind(source_address)
->               sock.connect(sa)
-E               ConnectionRefusedError: [Errno 111] Connection refused
-
-/nix/store/9yh9ak97gn659bk4d3n411fx6c0ng7s2-python3-3.13.5/lib/python3.13/socket.py:849: ConnectionRefusedError
------------------------------ Captured stdout call -----------------------------
-
-==============================================================================
-INFO: [TEST_002] Get plugins list
-XML-RPC request: getAllPlugins()
-=========================== short test summary info ============================
-FAILED tests/test_restful.py::TestGlances::test_001_all - requests.exceptions.ConnectionError: HTTPConnectionPool(host='localhost', p...
-FAILED tests/test_xmlrpc.py::TestGlances::test_001_all - ConnectionRefusedError: [Errno 111] Connection refused
-FAILED tests/test_xmlrpc.py::TestGlances::test_002_pluginslist - ConnectionRefusedError: [Errno 111] Connection refused
-=================== 3 failed, 71 passed in 70.32s (0:01:10) ====================</pre>
-
-python312Packages.dramatiq
-<pre>
-  During handling of the above exception, another exception occurred:
-
-  Traceback (most recent call last):
-    File "/build/source/dramatiq/asyncio.py", line 137, in wrapped_coro
-      return await coro
-             ^^^^^^^^^^
-    File "/build/source/tests/middleware/test_asyncio.py", line 98, in sleep_interrupt
-      await asyncio.sleep(0.01)
-    File "/nix/store/2i76abyx06asxr2k3rgsp8zx647qj38h-python3-3.12.11/lib/python3.12/asyncio/tasks.py", line 659, in sleep
-      loop = events.get_running_loop()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^
-  RuntimeError: no running event loop
-
-    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/middleware/test_asyncio.py::test_event_loop_thread_run_coroutine_interrupted - assert False
-= 1 failed, 142 passed, 141 skipped, 22 deselected, 8 warnings in 76.05s (0:01:16) =</pre>
-
 python312Packages.jupyter-server
-<pre>
+<pre>test_culling passed 1 out of the required 1 times. Success!
+
 ===End Flaky Test Report===
 ============================= slowest 10 durations =============================
-20.10s call     tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config1]
-15.49s call     tests/services/kernels/test_execution_state.py::test_execution_state
-12.34s call     tests/test_terminal.py::test_culling
-8.69s call     tests/extension/test_serverextension.py::test_help_output
-8.35s call     tests/services/kernels/test_connection.py::test_websocket_connection
-6.83s call     tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config0]
-5.74s call     tests/extension/test_launch.py::test_token_file
-5.42s call     tests/extension/test_launch.py::test_launch_instance
-5.13s call     tests/test_terminal.py::test_terminal_create_with_cwd
-4.96s call     tests/extension/test_launch.py::test_base_url
+12.19s call     tests/test_terminal.py::test_culling
+12.10s call     tests/services/kernels/test_execution_state.py::test_execution_state
+11.80s call     tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config1]
+5.65s call     tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config0]
+5.12s call     tests/test_terminal.py::test_terminal_create_with_cwd
+3.11s call     tests/services/sessions/test_manager.py::test_pending_kernel
+2.06s call     tests/test_serverapp.py::test_help_output
+1.82s call     tests/services/nbconvert/test_api.py::test_list_formats
+1.71s call     tests/services/kernels/test_connection.py::test_websocket_connection
+1.53s call     tests/extension/test_serverextension.py::test_help_output
 =========================== short test summary info ============================
 SKIPPED [1] tests/test_terminal.py:161: Not yet working
 SKIPPED [1] tests/test_terminal.py:198: Not yet working
 SKIPPED [7] tests/conftest.py:42: Skipping this test because it's marked 'integration_test'. Run integration tests using the `--integration_tests` flag.
-FAILED tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config0] - tornado.websocket.WebSocketClosedError
-FAILED tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config1] - tornado.simple_httpclient.HTTPTimeoutError: Timeout during request
-===== 2 failed, 840 passed, 9 skipped, 72 deselected in 334.29s (0:05:34) ======</pre>
+FAILED tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config0] - assert not True
+===== 1 failed, 841 passed, 9 skipped, 72 deselected in 137.11s (0:02:17) ======</pre>
 
 python313Packages.dramatiq
 <pre>  /nix/store/irg9b8cr3rxqkmgvalddzh5ps6lxzva3-python3.13-pytest-8.3.5/lib/python3.13/site-packages/_pytest/unraisableexception.py:85: PytestUnraisableExceptionWarning: Exception ignored in PyMapping_HasKeyString(); consider using PyMapping_HasKeyStringWithError(), PyMapping_GetOptionalItemString() or PyMapping_GetItemString(): None
@@ -737,27 +693,5 @@ python313Packages.dramatiq
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-FAILED tests/test_pidfile.py::test_cli_with_pidfile_can_be_reloaded - AssertionError: assert -1 == 0
-= 1 failed, 142 passed, 141 skipped, 22 deselected, 76 warnings in 69.20s (0:01:09) =</pre>
-
-python313Packages.jupyter-server
-<pre>test_culling passed 1 out of the required 1 times. Success!
-
-===End Flaky Test Report===
-============================= slowest 10 durations =============================
-20.09s call     tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config0]
-15.30s call     tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config1]
-14.49s call     tests/services/kernels/test_execution_state.py::test_execution_state
-12.18s call     tests/test_terminal.py::test_culling
-8.41s call     tests/services/kernels/test_connection.py::test_websocket_connection
-5.24s call     tests/extension/test_serverextension.py::test_help_output
-5.12s call     tests/test_terminal.py::test_terminal_create_with_cwd
-3.12s call     tests/services/sessions/test_manager.py::test_pending_kernel
-3.04s call     tests/extension/test_launch.py::test_launch_instance
-2.93s call     tests/extension/test_launch.py::test_base_url
-=========================== short test summary info ============================
-SKIPPED [1] tests/test_terminal.py:161: Not yet working
-SKIPPED [1] tests/test_terminal.py:198: Not yet working
-SKIPPED [7] tests/conftest.py:42: Skipping this test because it's marked 'integration_test'. Run integration tests using the `--integration_tests` flag.
-FAILED tests/services/kernels/test_cull.py::test_cull_connected[jp_server_config0] - tornado.simple_httpclient.HTTPTimeoutError: Timeout during request
-===== 1 failed, 841 passed, 9 skipped, 72 deselected in 272.55s (0:04:32) ======</pre>
+FAILED tests/middleware/test_asyncio.py::test_event_loop_thread_run_coroutine_interrupted - assert False
+=== 1 failed, 142 passed, 141 skipped, 22 deselected, 76 warnings in 55.92s ====</pre>
