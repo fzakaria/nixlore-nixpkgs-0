@@ -1,56 +1,78 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Ashlynne Mitchell" <ovy@ovyerus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] wechat: 4.0.6.25-29387 -> 4.1.0.19-29668 for darwin
-Date: Wed, 20 Aug 2025 16:40:12 +0000
-Message-ID: <435318.patch.c609bbb5e9c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] actual-server: 25.7.1 -> 25.8.0
+Date: Wed, 20 Aug 2025 16:40:13 +0000
+Message-ID: <435318.patch.f0a86d604909@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/c609bbb5e9c9fe45e21f05aa2ae2736b025d8854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/f0a86d604909b7dc227ee6934fc2355385f5df5f
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/wechat/darwin.nix  | 5 +++++
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ac/actual-server/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/we/wechat/darwin.nix b/pkgs/by-name/we/wechat/darwin.nix
-index e82885d27d6f..3ecc69dba97a 100644
---- a/pkgs/by-name/we/wechat/darwin.nix
-+++ b/pkgs/by-name/we/wechat/darwin.nix
-@@ -17,6 +17,11 @@ stdenvNoCC.mkDerivation {
+diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+index eafbd1a588f4..a8f4c4a8aef0 100644
+--- a/pkgs/by-name/ac/actual-server/package.nix
++++ b/pkgs/by-name/ac/actual-server/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  jq,
+   makeWrapper,
+   nodejs_22,
+   python3,
+@@ -10,13 +11,13 @@
+ }:
+ let
+   yarn-berry = yarn-berry_4;
+-  version = "25.7.1";
++  version = "25.8.0";
+   src = fetchFromGitHub {
+     name = "actualbudget-actual-source";
+     owner = "actualbudget";
+     repo = "actual";
+     tag = "v${version}";
+-    hash = "sha256-BXF9VL2HTNOOsX+l6G+5CHRi+ycGJTizky8cypijR7M=";
++    hash = "sha256-9Ov9AR+WEKtjiX+C2lvjxerc295DWSRHpTb4Lu1stoo=";
+   };
+   translations = fetchFromGitHub {
+     name = "actualbudget-translations-source";
+@@ -24,8 +25,8 @@ let
+     repo = "translations";
+     # Note to updaters: this repo is not tagged, so just update this to the Git
+     # tip at the time the update is performed.
+-    rev = "319e1b8f099b77c2ff939c8728182a0a3afdec49";
+-    hash = "sha256-63Uc/2HTYOm2hQEr7grhNTLWtage6oyl4J/a6fGonVI=";
++    rev = "c1c2f298013ca3223e6cd6a4a4720bca5e8b8274";
++    hash = "sha256-3dtdymdKfEzUIzButA3L88GrehO4EjCrd/gq0Y5bcuE=";
+   };
  
-   # dmg is APFS formatted
-   nativeBuildInputs = [ _7zz ];
-+  # ERROR: Dangerous link path was ignored : WeChat.app/Contents/MacOS/WeChatAppEx.app/Contents/Frameworks/WeChatAppEx Framework.framework/Versions/C/Libraries/xfile/libxfile_skia.dylib : ../xeditor/libxeditor_app.dylib
-+  unpackCmd = ''
-+    7zz x -snld "$curSrc"
-+  '';
+ in
+@@ -60,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Allow `remove-untranslated-languages` to do its job.
+     chmod -R u+w ./packages/desktop-client/locale
 +
-   sourceRoot = ".";
++    # Disable the postinstall script for `protoc-gen-js` because it tries to
++    # use network in buildPhase. It's just used as a dev tool and the generated
++    # protobuf code is committed in the repository.
++    cat <<< $(${lib.getExe jq} '.dependenciesMeta."protoc-gen-js".built = false' ./package.json) > ./package.json
+   '';
  
-   installPhase = ''
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index d68959fcdf4a..1849187a4b0c 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.0.6.25-29387";
-+          version = "4.1.0.19-29668";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-vdeUUJdbIxT8tX5Xo9QIzbWTwRjtSXwrNoImMwt5xkY=";
-+            hash = "sha256-EAKfskB3zY4C05MVCoyxzW6wuRw8b2nXIynyEjx8Rvw=";
-           };
-         };
-     in
+   buildPhase = ''
+@@ -76,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+   missingHashes = ./missing-hashes.json;
+   offlineCache = yarn-berry.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-SPLosaI2r8PshhqG+dbJktVmjcaDX1GmIXBO0bF+mY4=";
++    hash = "sha256-kbQjtZivn9ni6PLk04kAJTzhhGgubhnxgHqMnGwEXZk=";
+   };
+ 
+   pname = "actual-server";
