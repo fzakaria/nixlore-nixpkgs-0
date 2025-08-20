@@ -1,27 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ifstate: init at 2.0.0
-Date: Tue, 19 Aug 2025 23:36:57 +0000
-Message-ID: <431047.rc2286622767@nixpkgs.nixlore.dev>
-In-Reply-To: <431047.rc2286549731@nixpkgs.nixlore.dev>
-References: <431047@nixpkgs.nixlore.dev> <431047.rc2286549731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sing-box: 1.11.15 -> 1.12.3, nixos/sing-box: add user and group, nixosTests.sing-box: migrate config
+Date: Wed, 20 Aug 2025 02:18:03 +0000
+Message-ID: <430835.c3203926600@nixpkgs.nixlore.dev>
+In-Reply-To: <430835@nixpkgs.nixlore.dev>
+References: <430835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431047#discussion_r2286622767
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430835#issuecomment-3203926600
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ifstate.nix b/nixos/modules/services/networking/ifstate.nix
-> @@ -0,0 +1,306 @@
-> [...]
-> +          "systemd-modules-load.service"
-> +        ];
-> +        before = [
-> +          "network.target"
-> +          "network-online.target"
-> +          "shutdown.target"
-> +        ];
-> +        conflicts = [ "shutdown.target" ];
-
-Will look into that tomorrow.
+https://github.com/SagerNet/sing-box/releases/tag/v1.12.2
