@@ -1,30 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "PedroMAdorno4" <PedroMAdorno4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
-Date: Wed, 20 Aug 2025 02:47:45 +0000
-Message-ID: <435142.rc2286846838@nixpkgs.nixlore.dev>
-In-Reply-To: <435142.patch.b2782b4176d0@nixpkgs.nixlore.dev>
-References: <435142@nixpkgs.nixlore.dev> <435142.patch.b2782b4176d0@nixpkgs.nixlore.dev>
+Subject: Java game not finding dependencies
+Date: Wed, 20 Aug 2025 02:49:51 +0000
+Message-ID: <435154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142#discussion_r2286846838
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435154
+X-GitHub-Login: PedroMAdorno4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix b/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    owner = "uhs-robert";
-> +    repo = "recycle-bin.yazi";
-> +    rev = "3f36069567b4602f841f2377c5f182f9a2480dea";
-> +    hash = "sha256-1z92wbadcnljj019b1r89l38zyd0nnpm22m269502drbj65grlkz";
-> +  };
-> +
-> +  meta = {
-> +    description = "A Recycle Bin for Yazi with browse, restore, and cleanup capabilities";
+I have a Java game I want to run (Mindustry). It is a .jar file, and the contributing page mentions using jdk17, so thats what I went with. However, after that, I keep getting standard libs missing errors, even though I specified them in my shell file.
 
-```suggestion
-    description = "Recycle Bin for Yazi with browse, restore, and cleanup capabilities";
-```
-Not start with the definite or an indefinite article
+Here is the output
+
+https://github.com/user-attachments/assets/d636724b-bfa8-448d-bc59-f7e027d68276
+
+Input
+
+https://github.com/user-attachments/assets/af3375f8-fdf8-4838-8506-b3857bcc91c6
+
+I  clearly specified the libs with nix-locate. What am I missing?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435154
