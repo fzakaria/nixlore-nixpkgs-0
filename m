@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] invoiceplane: 1.6.2 -> 1.6.3
-Date: Wed, 20 Aug 2025 15:20:03 +0000
-Message-ID: <435288.c3206857224@nixpkgs.nixlore.dev>
-In-Reply-To: <435288@nixpkgs.nixlore.dev>
-References: <435288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: 5.8.4 -> 5.9.15
+Date: Wed, 20 Aug 2025 15:20:46 +0000
+Message-ID: <435209.c3206860944@nixpkgs.nixlore.dev>
+In-Reply-To: <435209@nixpkgs.nixlore.dev>
+References: <435209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435288#issuecomment-3206857224
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435209#issuecomment-3206860944
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 435288`
-Commit: `a0c2500457d3626a067700df1777ab0c41134d49`
+Command: `nixpkgs-review pr 435209`
+Commit: `8eade609a5a1cfd032a530c44e454245eee6a6c1`
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
+### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- invoiceplane
+- nchat
