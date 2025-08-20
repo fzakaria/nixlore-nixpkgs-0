@@ -1,59 +1,59 @@
-From: "Chandler Swift" <chandler@chandlerswift.com>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] factorio, factorio-experimental: 2.0.{43,45} -> 2.0.55
-Date: Wed, 20 Aug 2025 22:00:07 +0000
-Message-ID: <435411.patch.3a1c2246fd2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] factorio: 2.0.55 -> 2.0.60
+Date: Wed, 20 Aug 2025 22:00:08 +0000
+Message-ID: <435411.patch.5e3fde4f8cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <435411@nixpkgs.nixlore.dev>
 References: <435411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435411/commits/3a1c2246fd2efd0694d4a9352fddea0f99dc3495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435411/commits/5e3fde4f8cfe74a9409b3516af73ad40d61a1fb1
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 348ec8c846cce39c467cac90ddbbc9ce9bf61bd8)
+(cherry picked from commit df7b71810f398785fcf753f638cd6c6cbc5366ca)
 ---
  pkgs/by-name/fa/factorio/versions.json | 64 +++++++++++++-------------
  1 file changed, 32 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index f8f6ea32e40f..234b3816a717 100644
+index 234b3816a717..cb59bb061465 100644
 --- a/pkgs/by-name/fa/factorio/versions.json
 +++ b/pkgs/by-name/fa/factorio/versions.json
 @@ -3,25 +3,25 @@
      "alpha": {
        "experimental": {
          "candidateHashFilenames": [
--          "factorio_linux_2.0.45.tar.xz"
-+          "factorio_linux_2.0.55.tar.xz"
+-          "factorio_linux_2.0.55.tar.xz"
++          "factorio_linux_2.0.60.tar.xz"
          ],
--        "name": "factorio_alpha_x64-2.0.45.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.55.tar.xz",
+-        "name": "factorio_alpha_x64-2.0.55.tar.xz",
++        "name": "factorio_alpha_x64-2.0.60.tar.xz",
          "needsAuth": true,
--        "sha256": "32b004a648dfc8b8e2bb6b82f648e5be458a13b7fefad79487a1d663c6f3b711",
-+        "sha256": "f9f4821809a2a2a475683e820853f65b1105a6910e72b4a192843244fedc4819",
+-        "sha256": "f9f4821809a2a2a475683e820853f65b1105a6910e72b4a192843244fedc4819",
++        "sha256": "d022ee9a9b7376077687232c16a3c809e847dab00e02915ec146fb4b548dd24f",
          "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.45/alpha/linux64",
--        "version": "2.0.45"
-+        "url": "https://factorio.com/get-download/2.0.55/alpha/linux64",
-+        "version": "2.0.55"
+-        "url": "https://factorio.com/get-download/2.0.55/alpha/linux64",
+-        "version": "2.0.55"
++        "url": "https://factorio.com/get-download/2.0.60/alpha/linux64",
++        "version": "2.0.60"
        },
        "stable": {
          "candidateHashFilenames": [
--          "factorio_linux_2.0.43.tar.xz"
-+          "factorio_linux_2.0.55.tar.xz"
+-          "factorio_linux_2.0.55.tar.xz"
++          "factorio_linux_2.0.60.tar.xz"
          ],
--        "name": "factorio_alpha_x64-2.0.43.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.55.tar.xz",
+-        "name": "factorio_alpha_x64-2.0.55.tar.xz",
++        "name": "factorio_alpha_x64-2.0.60.tar.xz",
          "needsAuth": true,
--        "sha256": "971c293f46d2e021be762eb23c45c17746aa5b8ec74e30fef5f46fa32bb7e1aa",
-+        "sha256": "f9f4821809a2a2a475683e820853f65b1105a6910e72b4a192843244fedc4819",
+-        "sha256": "f9f4821809a2a2a475683e820853f65b1105a6910e72b4a192843244fedc4819",
++        "sha256": "d022ee9a9b7376077687232c16a3c809e847dab00e02915ec146fb4b548dd24f",
          "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.43/alpha/linux64",
--        "version": "2.0.43"
-+        "url": "https://factorio.com/get-download/2.0.55/alpha/linux64",
-+        "version": "2.0.55"
+-        "url": "https://factorio.com/get-download/2.0.55/alpha/linux64",
+-        "version": "2.0.55"
++        "url": "https://factorio.com/get-download/2.0.60/alpha/linux64",
++        "version": "2.0.60"
        }
      },
      "demo": {
@@ -61,73 +61,73 @@ index f8f6ea32e40f..234b3816a717 100644
      "expansion": {
        "experimental": {
          "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.45.tar.xz"
-+          "factorio-space-age_linux_2.0.55.tar.xz"
+-          "factorio-space-age_linux_2.0.55.tar.xz"
++          "factorio-space-age_linux_2.0.60.tar.xz"
          ],
--        "name": "factorio_expansion_x64-2.0.45.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.55.tar.xz",
+-        "name": "factorio_expansion_x64-2.0.55.tar.xz",
++        "name": "factorio_expansion_x64-2.0.60.tar.xz",
          "needsAuth": true,
--        "sha256": "7a81be62a051b80166c9f6c9e94fca2e19a0ac65f19769f99a624772f87cdab4",
-+        "sha256": "4c70f5dba5ad7236b56163e5224bea2bcfa08c16d6e2ea2b55f55dd118517a95",
+-        "sha256": "4c70f5dba5ad7236b56163e5224bea2bcfa08c16d6e2ea2b55f55dd118517a95",
++        "sha256": "56a933745f2cf3144bc984031229cb7b8a16eace523fa9288e8eca915e4d8186",
          "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.45/expansion/linux64",
--        "version": "2.0.45"
-+        "url": "https://factorio.com/get-download/2.0.55/expansion/linux64",
-+        "version": "2.0.55"
+-        "url": "https://factorio.com/get-download/2.0.55/expansion/linux64",
+-        "version": "2.0.55"
++        "url": "https://factorio.com/get-download/2.0.60/expansion/linux64",
++        "version": "2.0.60"
        },
        "stable": {
          "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.43.tar.xz"
-+          "factorio-space-age_linux_2.0.55.tar.xz"
+-          "factorio-space-age_linux_2.0.55.tar.xz"
++          "factorio-space-age_linux_2.0.60.tar.xz"
          ],
--        "name": "factorio_expansion_x64-2.0.43.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.55.tar.xz",
+-        "name": "factorio_expansion_x64-2.0.55.tar.xz",
++        "name": "factorio_expansion_x64-2.0.60.tar.xz",
          "needsAuth": true,
--        "sha256": "43d98f9dfa4edc15a622b9881f71673902710ef8aa12cccc7f6e8ccd7962488e",
-+        "sha256": "4c70f5dba5ad7236b56163e5224bea2bcfa08c16d6e2ea2b55f55dd118517a95",
+-        "sha256": "4c70f5dba5ad7236b56163e5224bea2bcfa08c16d6e2ea2b55f55dd118517a95",
++        "sha256": "56a933745f2cf3144bc984031229cb7b8a16eace523fa9288e8eca915e4d8186",
          "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.43/expansion/linux64",
--        "version": "2.0.43"
-+        "url": "https://factorio.com/get-download/2.0.55/expansion/linux64",
-+        "version": "2.0.55"
+-        "url": "https://factorio.com/get-download/2.0.55/expansion/linux64",
+-        "version": "2.0.55"
++        "url": "https://factorio.com/get-download/2.0.60/expansion/linux64",
++        "version": "2.0.60"
        }
      },
      "headless": {
        "experimental": {
          "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.45.tar.xz",
--          "factorio_headless_x64_2.0.45.tar.xz"
-+          "factorio-headless_linux_2.0.55.tar.xz",
-+          "factorio_headless_x64_2.0.55.tar.xz"
+-          "factorio-headless_linux_2.0.55.tar.xz",
+-          "factorio_headless_x64_2.0.55.tar.xz"
++          "factorio-headless_linux_2.0.60.tar.xz",
++          "factorio_headless_x64_2.0.60.tar.xz"
          ],
--        "name": "factorio_headless_x64-2.0.45.tar.xz",
-+        "name": "factorio_headless_x64-2.0.55.tar.xz",
+-        "name": "factorio_headless_x64-2.0.55.tar.xz",
++        "name": "factorio_headless_x64-2.0.60.tar.xz",
          "needsAuth": false,
--        "sha256": "4fd7e04bb3ea7d12da8e1c3befc6b53b3c0064775c960a5a9db6a943f2259fc2",
-+        "sha256": "ef12a54d1556ae1f84ff99edc23706d13b7ad41f1c02d74ca1dfadf9448fcbae",
+-        "sha256": "ef12a54d1556ae1f84ff99edc23706d13b7ad41f1c02d74ca1dfadf9448fcbae",
++        "sha256": "69b5be1a867fd99524f9914dfee900a1ac386cf4e74c4a63768c05dc4d2b2b0b",
          "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.45/headless/linux64",
--        "version": "2.0.45"
-+        "url": "https://factorio.com/get-download/2.0.55/headless/linux64",
-+        "version": "2.0.55"
+-        "url": "https://factorio.com/get-download/2.0.55/headless/linux64",
+-        "version": "2.0.55"
++        "url": "https://factorio.com/get-download/2.0.60/headless/linux64",
++        "version": "2.0.60"
        },
        "stable": {
          "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.43.tar.xz",
--          "factorio_headless_x64_2.0.43.tar.xz"
-+          "factorio-headless_linux_2.0.55.tar.xz",
-+          "factorio_headless_x64_2.0.55.tar.xz"
+-          "factorio-headless_linux_2.0.55.tar.xz",
+-          "factorio_headless_x64_2.0.55.tar.xz"
++          "factorio-headless_linux_2.0.60.tar.xz",
++          "factorio_headless_x64_2.0.60.tar.xz"
          ],
--        "name": "factorio_headless_x64-2.0.43.tar.xz",
-+        "name": "factorio_headless_x64-2.0.55.tar.xz",
+-        "name": "factorio_headless_x64-2.0.55.tar.xz",
++        "name": "factorio_headless_x64-2.0.60.tar.xz",
          "needsAuth": false,
--        "sha256": "bde6e167330c4439ce7df3ac519ea445120258ef676f1f6ad31d0c2816d3aee3",
-+        "sha256": "ef12a54d1556ae1f84ff99edc23706d13b7ad41f1c02d74ca1dfadf9448fcbae",
+-        "sha256": "ef12a54d1556ae1f84ff99edc23706d13b7ad41f1c02d74ca1dfadf9448fcbae",
++        "sha256": "69b5be1a867fd99524f9914dfee900a1ac386cf4e74c4a63768c05dc4d2b2b0b",
          "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.43/headless/linux64",
--        "version": "2.0.43"
-+        "url": "https://factorio.com/get-download/2.0.55/headless/linux64",
-+        "version": "2.0.55"
+-        "url": "https://factorio.com/get-download/2.0.55/headless/linux64",
+-        "version": "2.0.55"
++        "url": "https://factorio.com/get-download/2.0.60/headless/linux64",
++        "version": "2.0.60"
        }
      }
    }
