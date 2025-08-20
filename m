@@ -1,15 +1,43 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: per arch derivation
-Date: Wed, 20 Aug 2025 20:42:06 +0000
-Message-ID: <434672.c3208028612@nixpkgs.nixlore.dev>
-In-Reply-To: <434672@nixpkgs.nixlore.dev>
-References: <434672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.71 -> 0.9.72
+Date: Wed, 20 Aug 2025 21:01:15 +0000
+Message-ID: <434847.c3208076917@nixpkgs.nixlore.dev>
+In-Reply-To: <434847@nixpkgs.nixlore.dev>
+References: <434847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434672#issuecomment-3208028612
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434847#issuecomment-3208076917
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I did not know that. I took the liberty of also doing the same for debugpy then, see https://github.com/NixOS/nixpkgs/pull/435388
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434847`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/17109777345
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
