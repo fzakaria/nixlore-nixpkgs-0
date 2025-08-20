@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] img4tool: init at 217
-Date: Wed, 20 Aug 2025 13:15:52 +0000
-Message-ID: <426901.c3206301917@nixpkgs.nixlore.dev>
-In-Reply-To: <426901@nixpkgs.nixlore.dev>
-References: <426901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: 0.25.0 -> 0.26.0
+Date: Wed, 20 Aug 2025 22:14:04 +0000
+Message-ID: <426982.merged.1755728044@nixpkgs.nixlore.dev>
+In-Reply-To: <426982@nixpkgs.nixlore.dev>
+References: <426982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426901#issuecomment-3206301917
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426982
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, fixed it!
+Merged into master as b5e97e447864f79f9185da6021bb5744b7762ac5.
