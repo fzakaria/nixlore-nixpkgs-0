@@ -1,68 +1,98 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] esphome: 2025.7.5 -> 2025.8.0
-Date: Wed, 20 Aug 2025 15:01:10 +0000
-Message-ID: <435292.patch.c24b121fc528@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.esp-idf-size: init at 1.7.1
+Date: Wed, 20 Aug 2025 15:01:11 +0000
+Message-ID: <435292.patch.d6febe133b10@nixpkgs.nixlore.dev>
 In-Reply-To: <435292@nixpkgs.nixlore.dev>
 References: <435292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435292/commits/c24b121fc528e2636872dfc4207f14f2b152e991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435292/commits/d6febe133b10d5157e1773a9f5612c8ea48699f6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.8.0
 ---
- pkgs/by-name/es/esphome/dashboard.nix | 6 +++---
- pkgs/by-name/es/esphome/package.nix   | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/esp-idf-size/default.nix   | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/esp-idf-size/default.nix
 
-diff --git a/pkgs/by-name/es/esphome/dashboard.nix b/pkgs/by-name/es/esphome/dashboard.nix
-index cdbab8d18f13..301bb8ae675b 100644
---- a/pkgs/by-name/es/esphome/dashboard.nix
-+++ b/pkgs/by-name/es/esphome/dashboard.nix
-@@ -13,19 +13,19 @@
+diff --git a/pkgs/development/python-modules/esp-idf-size/default.nix b/pkgs/development/python-modules/esp-idf-size/default.nix
+new file mode 100644
+index 000000000000..71b492d97f74
+--- /dev/null
++++ b/pkgs/development/python-modules/esp-idf-size/default.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  pyyaml,
++  rich,
++
++  # tests
++  esptool,
++  jsonschema,
++  pytestCheckHook,
++  distutils,
++}:
++
++buildPythonPackage rec {
++  pname = "esp-idf-size";
++  version = "1.7.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "espressif";
++    repo = "esp-idf-size";
++    tag = "v${version}";
++    hash = "sha256-dgvmrwnaipudKyNJ/xFAwvfjGmtDRnFbXxI2VuC/SKo=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    pyyaml
++    rich
++  ];
++
++  doCheck = false; # requires ESP-IDF
++
++  nativeCheckInputs = [
++    distutils
++    esptool
++    jsonschema
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "esp_idf_size"
++  ];
++
++  meta = {
++    description = "";
++    homepage = "https://github.com/espressif/esp-idf-size";
++    changelog = "https://github.com/espressif/esp-idf-size/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index afb3dbb3fda4..aafdab065454 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4739,6 +4739,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "esphome-dashboard";
--  version = "20250514.0";
-+  version = "20250814.0";
-   pyproject = true;
+   esig = callPackage ../development/python-modules/esig { };
  
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "dashboard";
-     rev = "refs/tags/${version}";
--    hash = "sha256-t0+YlITnxgnLrK/SN0bSmMIv3djR9DKMlnFrR9Btwx8=";
-+    hash = "sha256-WQsyv3s3LKKOwYEkX5GcAPnbH061q1ts7TU4HU6I8CI=";
-   };
++  esp-idf-size = callPackage ../development/python-modules/esp-idf-size { };
++
+   espeak-phonemizer = callPackage ../development/python-modules/espeak-phonemizer { };
  
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-Uiz26kPxoz32t/GRppiYiVBVwWcQqUzPr0kScVUZak8=";
-+    hash = "sha256-ShuJPS7qP2XZ3lwJrFeKRkQwX7tvyiC/0L7sGn0cMn8=";
-   };
- 
-   build-system = [ setuptools ];
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index ef77f7baaf53..8ddc1417ae04 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -34,14 +34,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.7.5";
-+  version = "2025.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-f6HBgjg6yiFCQk6hIvQMYw+5/KjIVvUJaK+c/xmIseM=";
-+    hash = "sha256-LOHsiSiqeCLrKLcVfAiPZl54aDTaYuKw073h0XMDiTE=";
-   };
- 
-   build-system = with python.pkgs; [
+   esper = callPackage ../development/python-modules/esper { };
