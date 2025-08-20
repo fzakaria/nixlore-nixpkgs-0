@@ -1,56 +1,91 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magnetico: 0.12.1 -> 0.13.0
-Date: Wed, 20 Aug 2025 06:31:38 +0000
-Message-ID: <435190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.numato-gpio: init at 0.14.0
+Date: Wed, 20 Aug 2025 06:31:39 +0000
+Message-ID: <435189.patch.e5a5b0de7dad@nixpkgs.nixlore.dev>
+In-Reply-To: <435189@nixpkgs.nixlore.dev>
+References: <435189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435190
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435189/commits/e5a5b0de7dad339f23e30a061551d545a7340c93
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump
-
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/numato-gpio/default.nix    | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/numato-gpio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435190
-base-commit: 8f29d98022148c866e3843c2e3106e8d27b1a44d
+diff --git a/pkgs/development/python-modules/numato-gpio/default.nix b/pkgs/development/python-modules/numato-gpio/default.nix
+new file mode 100644
+index 000000000000..126e3993635d
+--- /dev/null
++++ b/pkgs/development/python-modules/numato-gpio/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pyserial,
++  rich,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "numato-gpio";
++  version = "0.14.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "clssn";
++    repo = "numato-gpio";
++    tag = "v${version}";
++    hash = "sha256-9kbPEtJOQhCxYh8cjyCAufV63mV7ZF1x7CdUyJLfqII=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    pyserial
++    rich
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Exclude system tests that require hardware
++    "sys_tests"
++  ];
++
++  pythonImportsCheck = [
++    "numato_gpio"
++  ];
++
++  meta = {
++    description = "Python API for Numato GPIO Expanders";
++    homepage = "https://github.com/clssn/numato-gpio";
++    changelog = "https://github.com/clssn/numato-gpio/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c2df3ddcf44b..9882a2f5d200 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10577,6 +10577,8 @@ self: super: with self; {
+ 
+   num2words = callPackage ../development/python-modules/num2words { };
+ 
++  numato-gpio = callPackage ../development/python-modules/numato-gpio { };
++
+   numba = callPackage ../development/python-modules/numba { inherit (pkgs.config) cudaSupport; };
+ 
+   numba-scipy = callPackage ../development/python-modules/numba-scipy { };
