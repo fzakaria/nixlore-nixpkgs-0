@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgpt: 2.10.0 -> 2.11.0
-Date: Wed, 20 Aug 2025 11:17:19 +0000
-Message-ID: <435045.merged.1755688639@nixpkgs.nixlore.dev>
-In-Reply-To: <435045@nixpkgs.nixlore.dev>
-References: <435045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] util-macros: refactor
+Date: Wed, 20 Aug 2025 11:17:27 +0000
+Message-ID: <434691.rc2287840971@nixpkgs.nixlore.dev>
+In-Reply-To: <434691.rc2281921945@nixpkgs.nixlore.dev>
+References: <434691@nixpkgs.nixlore.dev> <434691.rc2281921945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435045
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434691#discussion_r2287840971
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 547ab5d8f86e46979d1133b7397ca2eb47290dd7.
+> diff --git a/pkgs/by-name/ut/util-macros/package.nix b/pkgs/by-name/ut/util-macros/package.nix
+> @@ -48,7 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
+>        hpndSellVariant
+>        mit
+>      ];
+> -    maintainers = [ ];
+> +    maintainers = with lib.maintainers; [
+> +      raboof
+
+I don't feel strongly about it, will merge
