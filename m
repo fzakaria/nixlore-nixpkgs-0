@@ -1,32 +1,36 @@
-From: "Zitrone" <general@dev.quantenzitrone.eu>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] font-encodings: refactor, move to pkgs/by-name and rename from xorg.encodings
-Date: Wed, 20 Aug 2025 23:54:26 +0000
-Message-ID: <435433.patch.2fa8f417f169@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] font-bh-ttf: refactor, move to pkgs/by-name and rename from xorg.fontbhttf
+Date: Wed, 20 Aug 2025 23:54:27 +0000
+Message-ID: <435433.patch.0fec3fb91cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <435433@nixpkgs.nixlore.dev>
 References: <435433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435433/commits/2fa8f417f169dc2b9a441d44c18dffe4e5710f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435433/commits/0fec3fb91cf5f6f2a116b58b754065f920818942
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 relevant changes:
-- remove some unneeded dependencies
+- remove some dependencies that don't seem to be needed
+- font is now in $out/share/fonts/X11 instead of $out/lib/X11/fonts
+  i have no idea why fonts would be in lib, so lets see if this breaks
+  anything
 ---
- pkgs/by-name/fo/font-encodings/package.nix    | 38 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 37 +-----------------
+ pkgs/by-name/fo/font-bh-ttf/package.nix       | 38 ++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +------------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 4 files changed, 42 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-encodings/package.nix
+ 5 files changed, 42 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/fo/font-bh-ttf/package.nix
 
-diff --git a/pkgs/by-name/fo/font-encodings/package.nix b/pkgs/by-name/fo/font-encodings/package.nix
+diff --git a/pkgs/by-name/fo/font-bh-ttf/package.nix b/pkgs/by-name/fo/font-bh-ttf/package.nix
 new file mode 100644
-index 000000000000..9b60deb6337a
+index 000000000000..384996e99917
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-encodings/package.nix
++++ b/pkgs/by-name/fo/font-bh-ttf/package.nix
 @@ -0,0 +1,38 @@
 +{
 +  lib,
@@ -36,12 +40,12 @@ index 000000000000..9b60deb6337a
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-encodings";
-+  version = "1.1.0";
++  pname = "font-bh-ttf";
++  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/encodings-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-n/E8YhdWz6EulfMrpIpbI4Oej1d9AEi+2mbGfatN6XU=";
++    url = "mirror://xorg/individual/font/font-bh-ttf-${finalAttrs.version}.tar.xz";
++    hash = "sha256-haX5DQDEjCsG/RJeqK28i47pdCnjB1CByHEJJu/sOlY=";
 +  };
 +
 +  strictDeps = true;
@@ -51,7 +55,7 @@ index 000000000000..9b60deb6337a
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname encodings \
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
 +        --url https://xorg.freedesktop.org/releases/individual/font/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -59,53 +63,54 @@ index 000000000000..9b60deb6337a
 +  };
 +
 +  meta = {
-+    description = "Font encoding tables for libfontenc";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/encodings";
-+    license = lib.licenses.publicDomain;
++    description = "Luxi TrueType fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/bh-ttf";
++    license = lib.licenses.unfreeRedistributable;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ab48f6f94e2c..c8fe23bc9e1b 100644
+index c8fe23bc9e1b..a8a2227e1cda 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
 @@ -3,6 +3,7 @@
    lib,
    bdftopcf,
    font-alias,
-+  font-encodings,
++  font-bh-ttf,
+   font-encodings,
    font-util,
    gccmakedep,
-   ico,
-@@ -85,6 +86,7 @@ self: with self; {
-     xwininfo
-     xwud
+@@ -88,6 +89,7 @@ self: with self; {
      ;
-+  encodings = font-encodings;
+   encodings = font-encodings;
    fontalias = font-alias;
++  fontbhttf = font-bh-ttf;
    fontutil = font-util;
    libAppleWM = libapplewm;
-@@ -240,41 +242,6 @@ self: with self; {
+   libFS = libfs;
+@@ -648,44 +650,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  encodings = callPackage (
+-  fontbhttf = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
+-      fontutil,
 -      mkfontscale,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "encodings";
--      version = "1.1.0";
+-      pname = "font-bh-ttf";
+-      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/encodings-1.1.0.tar.xz";
--        sha256 = "0xg99nmpvik6vaz4h03xay7rx0r3bf5a8azkjlpa3ksn2xi3rwcz";
+-        url = "mirror://xorg/individual/font/font-bh-ttf-1.0.4.tar.xz";
+-        sha256 = "0misxkpjc2bir20m01z355sfk3lbpjnshphjzl32p364006zk9c5";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -116,7 +121,9 @@ index ab48f6f94e2c..c8fe23bc9e1b 100644
 -        pkg-config
 -        mkfontscale
 -      ];
--      buildInputs = [ ];
+-      buildInputs = [ fontutil ];
+-      configureFlags = [ "--with-fontrootdir=$(out)/lib/X11/fonts" ];
+-      postPatch = ''substituteInPlace configure --replace 'MAPFILES_PATH=`pkg-config' 'MAPFILES_PATH=`$PKG_CONFIG' '';
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
 -        pkgConfigModules = [ ];
@@ -126,37 +133,49 @@ index ab48f6f94e2c..c8fe23bc9e1b 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontadobe100dpi = callPackage (
+   fontbhtype1 = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9ea02810f2e6..ae509cd39ed0 100755
+index ae509cd39ed0..2a8bb3ff6731 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 @@ -296,6 +296,7 @@ print OUT <<EOF;
    lib,
    bdftopcf,
    font-alias,
-+  font-encodings,
++  font-bh-ttf,
+   font-encodings,
    font-util,
    gccmakedep,
-   ico,
-@@ -378,6 +379,7 @@ self: with self; {
-     xwininfo
-     xwud
+@@ -381,6 +382,7 @@ self: with self; {
      ;
-+  encodings = font-encodings;
+   encodings = font-encodings;
    fontalias = font-alias;
++  fontbhttf = font-bh-ttf;
    fontutil = font-util;
    libAppleWM = libapplewm;
+   libFS = libfs;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index b47078df2711..1f2d895ec9a8 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1189,7 +1189,6 @@ self: super:
+       "fontadobeutopia75dpi"
+       "fontbhtype1"
+       "fontibmtype1"
+-      "fontbhttf"
+       "fontbh100dpi"
+       "fontbh75dpi"
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 8333d91a4a82..790e6a2ec310 100644
+index 790e6a2ec310..d3124198452e 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -105,7 +105,6 @@ mirror://xorg/individual/driver/xf86-video-vesa-2.6.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-vmware-13.4.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-voodoo-1.2.6.tar.xz
- mirror://xorg/individual/driver/xf86-video-wsfb-0.4.0.tar.bz2
--mirror://xorg/individual/font/encodings-1.1.0.tar.xz
- mirror://xorg/individual/font/font-adobe-75dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-adobe-100dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-adobe-utopia-75dpi-1.0.5.tar.xz
+@@ -115,7 +115,6 @@ mirror://xorg/individual/font/font-bh-75dpi-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bh-100dpi-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bh-lucidatypewriter-75dpi-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bh-lucidatypewriter-100dpi-1.0.4.tar.xz
+-mirror://xorg/individual/font/font-bh-ttf-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bh-type1-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bitstream-75dpi-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bitstream-100dpi-1.0.4.tar.xz
