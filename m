@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.10.3 -> 3.10.4
-Date: Wed, 20 Aug 2025 20:57:08 +0000
-Message-ID: <435161.r3138217456@nixpkgs.nixlore.dev>
-In-Reply-To: <435161@nixpkgs.nixlore.dev>
-References: <435161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.usb-protocol: 0.9.1 -> 0.9.2
+Date: Wed, 20 Aug 2025 20:58:30 +0000
+Message-ID: <435338.merged.1755723510@nixpkgs.nixlore.dev>
+In-Reply-To: <435338@nixpkgs.nixlore.dev>
+References: <435338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435161#pullrequestreview-3138217456
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435338
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Bugfix release, tested sending email back and forth with gmail.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as baf1b700c4939374179d38f852e31ae62902803a.
