@@ -1,61 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python313Packages.pydevccu: 0.1.11 -> 0.1.15
-Date: Wed, 20 Aug 2025 16:39:51 +0000
-Message-ID: <435318.patch.2e084b8810f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] halo: 2.21.6 -> 2.21.7
+Date: Wed, 20 Aug 2025 16:39:52 +0000
+Message-ID: <435318.patch.7e2b348f0678@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/2e084b8810f8047467c15a8de40f1996a9f3a993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/7e2b348f067872b313c690a1b14ece37d84aba92
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SukramJ/pydevccu/releases/tag/0.1.15
 ---
- pkgs/development/python-modules/pydevccu/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/halo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydevccu/default.nix b/pkgs/development/python-modules/pydevccu/default.nix
-index 3441611d1f0b..c7c72dd62b46 100644
---- a/pkgs/development/python-modules/pydevccu/default.nix
-+++ b/pkgs/development/python-modules/pydevccu/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  orjson,
-   pythonOlder,
-   setuptools,
+diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
+index 2c645fbdb1ef..56afa174378f 100644
+--- a/pkgs/by-name/ha/halo/package.nix
++++ b/pkgs/by-name/ha/halo/package.nix
+@@ -8,10 +8,10 @@
  }:
- 
- buildPythonPackage rec {
-   pname = "pydevccu";
--  version = "0.1.11";
-+  version = "0.1.15";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-     owner = "SukramJ";
-     repo = "pydevccu";
-     tag = version;
--    hash = "sha256-Ar9KNOkiy60HTGKz8br701v8xF470dz1jv8sp/CZbpw=";
-+    hash = "sha256-wyv/ObAIZmkiytNSVNfbM8M5rkJc5czc1N6PJJd5A6Q=";
+ stdenv.mkDerivation rec {
+   pname = "halo";
+-  version = "2.21.6";
++  version = "2.21.7";
+   src = fetchurl {
+     url = "https://github.com/halo-dev/halo/releases/download/v${version}/halo-${version}.jar";
+-    hash = "sha256-kMz97dsWUbP4taRjxS84I+NWPyefVlP/WaY6pk7K6Q0=";
++    hash = "sha256-uHM/rqKwHs+THH4+jdGXfbPe2A+NtkbN2OUcsnJL8R0=";
    };
  
-   postPatch = ''
-@@ -25,8 +26,12 @@ buildPythonPackage rec {
-       --replace-fail "setuptools==75.6.0" setuptools
-   '';
- 
-+  pythonRelaxDeps = [ "orjson" ];
-+
-   build-system = [ setuptools ];
- 
-+  dependencies = [ orjson ];
-+
-   # Module has no tests
-   doCheck = false;
- 
+   nativeBuildInputs = [
