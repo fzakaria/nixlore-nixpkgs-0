@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2025.08.11 -> 2025.08.20
-Date: Wed, 20 Aug 2025 08:00:24 +0000
-Message-ID: <435167.r3135289481@nixpkgs.nixlore.dev>
-In-Reply-To: <435167@nixpkgs.nixlore.dev>
-References: <435167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 141.0.3 -> 142.0; 140.1.0esr -> 140.2.0esr
+Date: Wed, 20 Aug 2025 08:08:42 +0000
+Message-ID: <435118.c3204756985@nixpkgs.nixlore.dev>
+In-Reply-To: <435118@nixpkgs.nixlore.dev>
+References: <435118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435167#pullrequestreview-3135289481
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435118#issuecomment-3204756985
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+On x86_64 NixOS `firefox` crashes when its starts up (for me).  But when I click to restart in the crash reporter, it seems to run OK.
