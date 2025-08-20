@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ashish0kumar" <ashish0kumar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.polyfactory: 2.22.1 -> 2.22.2
-Date: Wed, 20 Aug 2025 09:11:15 +0000
-Message-ID: <435180.c3205025585@nixpkgs.nixlore.dev>
-In-Reply-To: <435180@nixpkgs.nixlore.dev>
-References: <435180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typtea: 0.1.5 -> 0.1.6
+Date: Wed, 20 Aug 2025 09:15:16 +0000
+Message-ID: <435208.c3205051352@nixpkgs.nixlore.dev>
+In-Reply-To: <435208@nixpkgs.nixlore.dev>
+References: <435208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435180#issuecomment-3205025585
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435208#issuecomment-3205051352
+X-GitHub-Login: ashish0kumar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 merge not permitted (#305350): 
-pkgs/development/python-modules/polyfactory/default.nix is not in pkgs/by-name/
+@NixOS/nixpkgs-merge-bot merge
