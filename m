@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci/github-script/labels: auto close package request issues
-Date: Wed, 20 Aug 2025 18:10:35 +0000
-Message-ID: <434730.rc2288930913@nixpkgs.nixlore.dev>
-In-Reply-To: <434730.patch.b5dee53399e9@nixpkgs.nixlore.dev>
-References: <434730@nixpkgs.nixlore.dev> <434730.patch.b5dee53399e9@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 18:11:04 +0000
+Message-ID: <434730.rc2288931940@nixpkgs.nixlore.dev>
+In-Reply-To: <434730.rc2288930913@nixpkgs.nixlore.dev>
+References: <434730@nixpkgs.nixlore.dev> <434730.rc2288930913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434730#discussion_r2288930913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434730#discussion_r2288931940
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        '',
 > +        '*This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).*',
 
-I don't see any dynamic interpolation (etc). Would it be more maintainable to store this text in a dedicated file?
+Also: where possible I prefer to use reference-style links. As per https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2288910748
 
-We already need a `ci` checkout to have access to this script, anyway.
+Also: some of this phrasing is the same as #434609. If my nit-picks are accepted there, then the wording here should be kept in sync 😅
