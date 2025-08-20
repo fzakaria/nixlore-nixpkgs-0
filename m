@@ -1,67 +1,92 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] docs: Update installShellFiles docs for Nushell completions
-Date: Wed, 20 Aug 2025 18:38:59 +0000
-Message-ID: <435351.patch.c2f9c14b9d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] llvmPackages.tblgen: only install the tools we use
+Date: Wed, 20 Aug 2025 18:39:00 +0000
+Message-ID: <435351.patch.cbe92242d016@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/c2f9c14b9d2435408a5dd50e1f352e3dab6b724a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/cbe92242d016a6d87f17411ab1286a50d5d30b48
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/hooks/installShellFiles.section.md | 8 +++++---
- doc/release-notes/rl-2511.section.md   | 2 ++
- 2 files changed, 7 insertions(+), 3 deletions(-)
+Otherwise we install a weird `update_core_linalg_named_ops.sh`
+maintainer script that refers to the build directory.
 
-diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
-index 223c47f2e684..26ccf29f2fdb 100644
---- a/doc/hooks/installShellFiles.section.md
-+++ b/doc/hooks/installShellFiles.section.md
-@@ -58,8 +58,8 @@ The `installShellCompletion` function takes one or more paths to shell
- completion files.
+There are explicit install targets for some of these and probably
+better ways we could install the others, but the Clang derivation
+also just explicitly copies a bunch of them, so meh.
+---
+ .../compilers/llvm/common/tblgen.nix          | 42 +++++++++++--------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+index beebce95d021..33409745e0d4 100644
+--- a/pkgs/development/compilers/llvm/common/tblgen.nix
++++ b/pkgs/development/compilers/llvm/common/tblgen.nix
+@@ -56,12 +56,31 @@ let
+     else
+       src;
  
- By default it will autodetect the shell type from the completion file extension,
--but you may also specify it by passing one of `--bash`, `--fish`, or
--`--zsh`. These flags apply to all paths listed after them (up until another
-+but you may also specify it by passing one of `--bash`, `--fish`, `--zsh`, or
-+`--nushell`. These flags apply to all paths listed after them (up until another
- shell flag is given). Each path may also have a custom installation name
- provided by providing a flag `--name NAME` before the path. If this flag is not
- provided, zsh completions will be renamed automatically such that `foobar.zsh`
-@@ -77,9 +77,10 @@ zsh).
-     # explicit behavior
-     installShellCompletion --bash --name foobar.bash share/completions.bash
-     installShellCompletion --fish --name foobar.fish share/completions.fish
-+    installShellCompletion --nushell --name foobar share/completions.nu
-     installShellCompletion --zsh --name _foobar share/completions.zsh
-     # implicit behavior
--    installShellCompletion share/completions/foobar.{bash,fish,zsh}
-+    installShellCompletion share/completions/foobar.{bash,fish,zsh,nu}
-   '';
- }
- ```
-@@ -104,6 +105,7 @@ failure. To prevent this, guard the completion generation commands.
-     installShellCompletion --cmd foobar \
-       --bash <($out/bin/foobar --bash-completion) \
-       --fish <($out/bin/foobar --fish-completion) \
-+      --nushell <($out/bin/foobar --nushell-completion) \
-       --zsh <($out/bin/foobar --zsh-completion)
-   '';
- }
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 34277e0abf9d..812e4d7fd02e 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -78,6 +78,8 @@
- 
- - [`homebox` 0.20.0](https://github.com/sysadminsmedia/homebox/releases/tag/v0.20.0) changed how assets are stored and hashed. It is recommended to back up your database before this update.
- 
-+- `installShellCompletion`: now supports Nushell completion files
++  # List of tablegen targets.
++  targets = [
++    "clang-tblgen"
++    "llvm-tblgen"
++  ]
++  ++ lib.optionals (lib.versionAtLeast release_version "15") [
++    "clang-tidy-confusable-chars-gen"
++  ]
++  ++ lib.optionals (lib.versionAtLeast release_version "16") [
++    "mlir-tblgen"
++  ]
++  ++
++    lib.optionals ((lib.versionAtLeast release_version "15") && (lib.versionOlder release_version "20"))
++      [
++        "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
++      ];
 +
- - New hardening flags, `strictflexarrays1` and `strictflexarrays3` were made available, corresponding to the gcc/clang options `-fstrict-flex-arrays=1` and `-fstrict-flex-arrays=3` respectively.
+   self = stdenv.mkDerivation (finalAttrs: {
+     inherit pname version patches;
  
- - `gramps` has been updated to 6.0.0
+     src = src';
+     sourceRoot = "${finalAttrs.src.name}/llvm";
+ 
++    __structuredAttrs = true;
++
+     postPatch = ''
+       (
+         cd ../clang
+@@ -100,26 +119,13 @@ let
+     ]
+     ++ devExtraCmakeFlags;
+ 
+-    # List of tablegen targets.
+-    ninjaFlags = [
+-      "clang-tblgen"
+-      "llvm-tblgen"
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast release_version "15") [
+-      "clang-tidy-confusable-chars-gen"
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast release_version "16") [
+-      "mlir-tblgen"
+-    ]
+-    ++
+-      lib.optionals ((lib.versionAtLeast release_version "15") && (lib.versionOlder release_version "20"))
+-        [
+-          "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
+-        ];
++    ninjaFlags = targets;
++
++    inherit targets;
+ 
+     installPhase = ''
+-      mkdir -p $out
+-      cp -ar bin $out/bin
++      mkdir -p $out/bin
++      cp "''${targets[@]/#/bin/}" $out/bin
+     '';
+   });
+ in
