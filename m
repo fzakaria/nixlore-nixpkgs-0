@@ -1,69 +1,56 @@
-From: "Josh Hoffer" <jhoffer@sansorgan.es>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] audiofile: add many CVE patches
-Date: Wed, 20 Aug 2025 18:39:54 +0000
-Message-ID: <435351.patch.def9ecde9393@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] patchelf: 0.15.0 -> 0.15.2
+Date: Wed, 20 Aug 2025 18:39:55 +0000
+Message-ID: <435351.patch.0dc5987f3111@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/def9ecde939309ac0e3020a6d1333bb3a6cc1a1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/0dc5987f31114c78c5f65544d1fe812234f91b76
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch the following CVEs using debian patches.
+See the 0.15.1 and 0.15.2 changelogs: https://github.com/NixOS/patchelf/releases
 
-* CVE-2018-13440
-* CVE-2018-17095
-* CVE-2022-24599
-* CVE-2019-13147
+I've carefully backported *just* some quality of life improvements (C++
+warning fixes, shellcheck fixes, build system and CI infra). No behavior
+should be changed, except for the simplest bugfixes (e.g. close file
+before throwing exception). Therefore, this should be safe to bump in in
+Nixpkgs right away.
 ---
- pkgs/by-name/au/audiofile/package.nix | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/patchelf/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/au/audiofile/package.nix b/pkgs/by-name/au/audiofile/package.nix
-index de5ce22b017a..04233447d471 100644
---- a/pkgs/by-name/au/audiofile/package.nix
-+++ b/pkgs/by-name/au/audiofile/package.nix
-@@ -16,7 +16,7 @@ let
-     }:
-     fetchpatch {
-       inherit sha256 name;
--      url = "https://salsa.debian.org/multimedia-team/audiofile/raw/debian/0.3.6-4/debian/patches/${debname}";
-+      url = "https://salsa.debian.org/multimedia-team/audiofile/raw/debian/0.3.6-7/debian/patches/${debname}";
-     };
+diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
+index 7b65465a2b10..1164a4f7aee2 100644
+--- a/pkgs/development/tools/misc/patchelf/default.nix
++++ b/pkgs/development/tools/misc/patchelf/default.nix
+@@ -11,11 +11,11 @@
  
- in
-@@ -97,6 +97,31 @@ stdenv.mkDerivation rec {
-       debname = "10_Check-for-division-by-zero-in-BlockCodec-runPull.patch";
-       sha256 = "1rlislkjawq98bbcf1dgl741zd508wwsg85r37ca7pfdf6wgl6z7";
-     })
-+    (fetchDebianPatch {
-+      name = "CVE-2018-13440.patch";
-+      debname = "11_CVE-2018-13440.patch";
-+      sha256 = "sha256-qDfjiBJ4QXgn8588Ra1X0ViH0jBjtFS/+2zEGIUIhuo=";
-+    })
-+    (fetchDebianPatch {
-+      name = "CVE-2018-17095.patch";
-+      debname = "12_CVE-2018-17095.patch";
-+      sha256 = "sha256-FC89EFZuRLcj5x4wZVqUlitEMTRPSZk+qzQpIoVk9xY=";
-+    })
-+    (fetchDebianPatch {
-+      name = "CVE-2022-24599.patch";
-+      debname = "0013-Fix-CVE-2022-24599.patch";
-+      sha256 = "sha256-DHJQ4B6cvKfSlXy66ZC5RNaCMDaygj8dWLZZhJnhw1E=";
-+    })
-+    (fetchDebianPatch {
-+      name = "1_CVE-2019-13147.patch";
-+      debname = "0014-Partial-fix-of-CVE-2019-13147.patch";
-+      sha256 = "sha256-clb/XiIZbmttPr2dT9AZsbQ97W6lwifEwMO4l2ZEh0k=";
-+    })
-+    (fetchDebianPatch {
-+      name = "2_CVE-2019-13147.patch";
-+      debname = "0015-Partial-fix-of-CVE-2019-13147.patch";
-+      sha256 = "sha256-JOZIw962ae7ynnjJXGO29i8tuU5Dhk67DmB0o5/vSf4=";
-+    })
-   ];
+ stdenv.mkDerivation rec {
+   pname = "patchelf";
+-  version = "0.15.0";
++  version = "0.15.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/NixOS/${pname}/releases/download/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-9ANtPuTY4ijewb7/8PbkbYpA6eVw4AaOOdd+YuLIvcI=";
++    sha256 = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
+   };
+ 
+   strictDeps = true;
+@@ -25,11 +25,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   # fails 8 out of 24 tests, problems when loading libc.so.6
+-  doCheck =
+-    stdenv.name == "stdenv-linux"
+-    # test scripts require unprefixed bintools binaries
+-    # https://github.com/NixOS/patchelf/issues/417
+-    && stdenv.cc.targetPrefix == "";
++  doCheck = stdenv.name == "stdenv-linux";
  
    meta = with lib; {
+     homepage = "https://github.com/NixOS/patchelf";
