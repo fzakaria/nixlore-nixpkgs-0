@@ -1,108 +1,97 @@
-From: "Emily" <vcs@emily.moe>
+From: "m3l6h" <8094643+M3L6H@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] ante: unstable-2023-12-18 -> 0-unstable-2025-07-12
-Date: Wed, 20 Aug 2025 16:40:07 +0000
-Message-ID: <435318.patch.013fdca6ac01@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] mdsf: 0.5.1 -> 0.10.4
+Date: Wed, 20 Aug 2025 16:40:08 +0000
+Message-ID: <435318.patch.ec4a2c8e6d03@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/013fdca6ac0173201284b16279a931bdca4fff28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/ec4a2c8e6d03575a3c36b61c9567cc377e6d65da
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/hougesen/mdsf/blob/v0.10.4/CHANGELOG.md#v0104
 ---
- pkgs/by-name/an/ante/package.nix | 46 +++++++++++++++++++++-----------
- 1 file changed, 31 insertions(+), 15 deletions(-)
+ pkgs/by-name/md/mdsf/package.nix | 49 ++++++++++++++++++++++++++------
+ 1 file changed, 40 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/an/ante/package.nix b/pkgs/by-name/an/ante/package.nix
-index 7dbb7bcaf0cf..31db0243ecd9 100644
---- a/pkgs/by-name/an/ante/package.nix
-+++ b/pkgs/by-name/an/ante/package.nix
-@@ -1,54 +1,70 @@
- {
-+  stdenv,
-   fetchFromGitHub,
-   lib,
-+  zlib,
-   libffi,
-   libxml2,
--  llvmPackages_16,
-+  llvmPackages_18,
-   ncurses,
-+  darwin,
-   rustPlatform,
+diff --git a/pkgs/by-name/md/mdsf/package.nix b/pkgs/by-name/md/mdsf/package.nix
+index 0637d345e27b..c9bdd1c25159 100644
+--- a/pkgs/by-name/md/mdsf/package.nix
++++ b/pkgs/by-name/md/mdsf/package.nix
+@@ -7,7 +7,7 @@
  }:
- 
+ let
+   pname = "mdsf";
+-  version = "0.5.1";
++  version = "0.10.4";
+ in
  rustPlatform.buildRustPackage {
-   pname = "ante";
--  version = "unstable-2023-12-18";
-+  version = "0-unstable-2025-07-12";
-   src = fetchFromGitHub {
-     owner = "jfecher";
-     repo = "ante";
--    rev = "e38231ffa51b84a2ca53b4b0439d1ca5e0dea32a";
--    hash = "sha256-UKEoOm+Jc0YUwO74Tn038MLeX/c3d2z8I0cTBVfX61U=";
-+    rev = "e1f68f00937ae39badcc42a48c0078b608f294bf";
-+    fetchSubmodules = true;
-+    hash = "sha256-mbjV7S705bSseA/P31jiJiktpUEQ8hS+M4kcs2AM1/Y=";
+   inherit pname version;
+@@ -16,17 +16,48 @@ rustPlatform.buildRustPackage {
+     owner = "hougesen";
+     repo = "mdsf";
+     tag = "v${version}";
+-    hash = "sha256-KHTWE3ENRc/VHrgwAag6DsnEU3c8Nqw15jR5jWlNrk4=";
++    hash = "sha256-NH3DE6ef1HuS5ADVFros+iDQMZVVgG8V9OuFzzkig8g=";
    };
  
--  cargoHash = "sha256-uOOSxRoc59XzJT5oVO2NOYC0BwrNq4X6Jd/gQz0ZBp8=";
-+  cargoHash = "sha256-cRF1JFqWpGGQO3fIGcatVY1pp65CvNeM/6LFYDJxdpM=";
+-  cargoHash = "sha256-kgqRwYjDc/eV9wv1G6aAhfrGpoYDPCFfqaTm+T2p7uw=";
++  cargoHash = "sha256-dGqFRXezzqOpHA74fnLUGQAI8KgbPmWIL46UP0wza40=";
  
--  /*
--     https://crates.io/crates/llvm-sys#llvm-compatibility
--     llvm-sys requires a specific version of llvmPackages,
--     that is not the same as the one included by default with rustPlatform.
--  */
--  nativeBuildInputs = [ llvmPackages_16.llvm ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ llvmPackages_18.llvm ];
-   buildInputs = [
-+    zlib
-     libffi
-     libxml2
-     ncurses
+   checkFlags = [
+-    "--skip=tests::it_should_add_go_package_if_missing"
+-    "--skip=tests::it_should_format_the_code"
+-    "--skip=tests::it_should_format_the_codeblocks_that_start_with_whitespace"
+-    "--skip=tests::it_should_not_care_if_go_package_is_set"
+-    "--skip=tests::it_should_not_modify_outside_blocks"
++    # Failing due to the method under test trying to create a directory & write to the filesystem
++    "--skip=caching::test_cache_entry::it_should_work"
++    # Permissions denied due to the test trying to remove a directory
++    "--skip=commands::prune_cache::test_run::it_should_remove_cache_directory"
++    # Permissions denied due to the test trying to write to a file
++    "--skip=config::test_config::it_should_error_on_broken_config"
++    # The following tests try to create tmp files
++    "--skip=format::accepts_multiple_file_paths"
++    "--skip=format::accepts_multiple_file_paths_with_thread_argument"
++    "--skip=format::accepts_multiple_file_paths_with_thread_argument_zero"
++    "--skip=format::format_with_cache_arg"
++    "--skip=format::formats_broken_input"
++    "--skip=format::formats_broken_input_stdin"
++    "--skip=format::formats_broken_input_with_debug_arg"
++    "--skip=format::on_missing_tool_binary_fail_cli"
++    "--skip=format::on_missing_tool_binary_fail_config"
++    "--skip=format::on_missing_tool_binary_fail_fast_cli"
++    "--skip=format::on_missing_tool_binary_fail_fast_config"
++    "--skip=format::on_missing_tool_binary_ignore_cli"
++    "--skip=format::on_missing_tool_binary_ignore_config"
++    "--skip=format::on_missing_tool_binary_prioritize_cli"
++    "--skip=format::supports_config_path_argument"
++    # Depends on one of gofumpt, gofmt, or crlfmt being available
++    "--skip=test_lib::it_should_add_go_package_if_missing"
++    # The following tests depend on rustfmt being available
++    "--skip=test_lib::it_should_format_the_code"
++    "--skip=test_lib::it_should_format_the_codeblocks_that_start_with_whitespace"
++    "--skip=test_lib::it_should_not_care_if_go_package_is_set"
++    "--skip=test_lib::it_should_not_modify_outside_blocks"
++    # The following tests try to interact with the file system
++    "--skip=verify::accepts_multiple_file_paths_broken"
++    "--skip=verify::accepts_multiple_file_paths_mixed"
++    "--skip=verify::fails_with_broken_input"
++    # The following tests try to interact with stdin
++    "--skip=verify::success_with_formatted_input_stdin"
++    "--skip=verify::supports_log_level_argument"
    ];
  
-   postPatch = ''
--    substituteInPlace tests/golden_tests.rs --replace \
-+    substituteInPlace tests/golden_tests.rs --replace-fail \
-       'target/debug' "target/$(rustc -vV | sed -n 's|host: ||p')/release"
-+
-+    substituteInPlace src/util/mod.rs \
-+      --replace-fail '"gcc"' '"${lib.getExe llvmPackages_18.clang}"'
-   '';
-   preBuild =
-     let
--      major = lib.versions.major llvmPackages_16.llvm.version;
--      minor = lib.versions.minor llvmPackages_16.llvm.version;
-+      major = lib.versions.major llvmPackages_18.llvm.version;
-+      minor = lib.versions.minor llvmPackages_18.llvm.version;
-       llvm-sys-ver = "${major}${builtins.substring 0 1 minor}";
-     in
-     ''
-       # On some architectures llvm-sys is not using the package listed inside nativeBuildInputs
--      export LLVM_SYS_${llvm-sys-ver}_PREFIX=${llvmPackages_16.llvm.dev}
-+      export LLVM_SYS_${llvm-sys-ver}_PREFIX=${llvmPackages_18.llvm.dev}
-       export ANTE_STDLIB_DIR=$out/lib
-       mkdir -p $ANTE_STDLIB_DIR
-       cp -r $src/stdlib/* $ANTE_STDLIB_DIR
-     '';
-+  # Ante uses the default LLVM target which, because we currently
-+  # don’t include a Darwin version in the target, seemingly defaults
-+  # to the host macOS version, which makes `ld(1)` warn about the
-+  # mismatching deployment targets, which breaks the tests.
-+  #
-+  # TODO: Remove this once it stops being necessary.
-+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    export MACOSX_DEPLOYMENT_TARGET=$(
-+      ${lib.getExe' darwin.DarwinTools "sw_vers"} -productVersion
-+    )
-+  '';
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -34,7 +65,7 @@ rustPlatform.buildRustPackage {
+   passthru.updateScript = nix-update-script { };
  
-   meta = with lib; {
-     homepage = "https://antelang.org/";
+   meta = {
+-    description = "Tool for formatting a linting markdown code snippets using language specific tools";
++    description = "Format markdown code blocks using your favorite tools";
+     homepage = "https://github.com/hougesen/mdsf";
+     changelog = "https://github.com/hougesen/mdsf/releases";
+     license = lib.licenses.mit;
