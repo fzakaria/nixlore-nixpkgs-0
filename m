@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: fix building on darwin
-Date: Wed, 20 Aug 2025 23:14:51 +0000
-Message-ID: <431276.merged.1755731691@nixpkgs.nixlore.dev>
-In-Reply-To: <431276@nixpkgs.nixlore.dev>
-References: <431276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qmplay2: 25.01.19 -> 25.06.27
+Date: Wed, 20 Aug 2025 23:15:21 +0000
+Message-ID: <431405.c3208340726@nixpkgs.nixlore.dev>
+In-Reply-To: <431405@nixpkgs.nixlore.dev>
+References: <431405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431276
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431405#issuecomment-3208340726
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 528f7a627328ca146357e5c33c73e10fc995f520.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431405`
+Commit: `89d4d19c27085dc519dc198bbcad2863d4e4d61a`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
