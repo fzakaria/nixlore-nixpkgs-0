@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] esphome: 2025.7.5 -> 2025.8.0
-Date: Wed, 20 Aug 2025 15:17:31 +0000
-Message-ID: <435292.c3206844632@nixpkgs.nixlore.dev>
-In-Reply-To: <435292@nixpkgs.nixlore.dev>
-References: <435292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] workflows: use cachix consistently
+Date: Wed, 20 Aug 2025 15:18:02 +0000
+Message-ID: <435294.r3137079854@nixpkgs.nixlore.dev>
+In-Reply-To: <435294@nixpkgs.nixlore.dev>
+References: <435294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435292#issuecomment-3206844632
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294#pullrequestreview-3137079854
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaks flashing over serial.
+Approved.
+
+Seems good, can't see any issues.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
