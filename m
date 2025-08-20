@@ -1,42 +1,57 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viber: fix libxml2.so.2 not found
-Date: Wed, 20 Aug 2025 22:16:53 +0000
-Message-ID: <435418.patch.76b1cd34de2f@nixpkgs.nixlore.dev>
-In-Reply-To: <435418@nixpkgs.nixlore.dev>
-References: <435418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.sphinx: disable racy tests
+Date: Wed, 20 Aug 2025 22:17:51 +0000
+Message-ID: <435419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435418/commits/76b1cd34de2f95f0306052166207e7f7cb595f13
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435419
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/viber/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Disable two more racy tests.
 
-diff --git a/pkgs/by-name/vi/viber/package.nix b/pkgs/by-name/vi/viber/package.nix
-index dc12285fcf3a..b470335816c0 100644
---- a/pkgs/by-name/vi/viber/package.nix
-+++ b/pkgs/by-name/vi/viber/package.nix
-@@ -124,7 +124,7 @@ stdenv.mkDerivation {
- 
-     for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
--      patchelf --set-rpath $libPath:$out/opt/viber/lib $file || true
-+      patchelf --set-rpath $libPath:$out/opt/viber/lib:$out/lib $file || true
-     done
- 
-     # qt.conf is not working, so override everything using environment variables
-@@ -143,6 +143,10 @@ stdenv.mkDerivation {
-     substituteInPlace $out/share/applications/viber.desktop \
-       --replace /opt/viber/Viber $out/opt/viber/Viber \
-       --replace /usr/share/ $out/share/
-+
-+    # Fix libxml2 breakage. See https://github.com/NixOS/nixpkgs/pull/396195#issuecomment-2881757108
-+    mkdir -p "$out/lib"
-+    ln -s "${lib.getLib libxml2}/lib/libxml2.so" "$out/opt/viber/lib/libxml2.so.2"
-   '';
- 
-   dontStrip = true;
+I come across these regularly (almost every staging build) on a powerful builder.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435419
+base-commit: cc78bd7742e14c404329d8eab428ef1130ee71e6
