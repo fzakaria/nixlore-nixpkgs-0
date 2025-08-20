@@ -1,29 +1,78 @@
-From: "nebkor" <nebkor@users.noreply.github.com>
+From: "shojoramune" <shojoramune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jocalsend: init at 1.6.1803
-Date: Wed, 20 Aug 2025 16:44:34 +0000
-Message-ID: <435106.rc2288749639@nixpkgs.nixlore.dev>
-In-Reply-To: <435106.rc2286731734@nixpkgs.nixlore.dev>
-References: <435106@nixpkgs.nixlore.dev> <435106.rc2286731734@nixpkgs.nixlore.dev>
+Subject: bottles: missing nautilus dependency
+Date: Wed, 20 Aug 2025 16:46:25 +0000
+Message-ID: <435320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435106#discussion_r2288749639
-X-GitHub-Login: nebkor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435320
+X-GitHub-Login: shojoramune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/jocalsend/package.nix b/pkgs/by-name/jo/jocalsend/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    openssl
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://git.kittencollective.com/nebkor/joecalsend";
-> +    description = "Rust terminal client for Localsend";
-> +    changelog = "https://git.kittencollective.com/nebkor/joecalsend/releases/tag/${finalAttrs.src.rev}";
-> +    license = with lib.licenses; [ asl20 ];
+### Nixpkgs version
 
-Hi @Cameo007, thanks for reaching out.
+- Unstable (25.11)
 
-I'm totally cool with adding this to Nix packages/OS! That said, I don't know what license you'd have in mind; I don't want to release under the normal OSS ones like MIT or Apache. "Unfree redistributable" seems like a reasonable description.
+### Describe the bug
+
+Any button requiring a file picker will not work without Nautilus. Seems to be a hard dependency, so it should be added to the package as such. I also tried it with Krusader and Dolphin installed, didn't work.
+
+### Steps to reproduce
+
+Launch bottles gui, click Run Executable without Nautilus installed. Will not work. 
+
+### Expected behaviour
+
+Packages preinstalls Nautilus as a hard dependency
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.1, NixOS, 25.11 (Xantusia), 25.11.20250819.97eb7ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/0nhqsm3lzxj71a9asqy05l1v9y7pqfc1-source`
+
+### Notify maintainers
+
+@psydvl
+@SCOTT-HAMILTON 
+@Gliczy 
+@XBagon  
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435320
