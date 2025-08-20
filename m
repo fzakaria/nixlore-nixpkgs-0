@@ -1,29 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_flex-ncat:_0.5-2025031901_=E2=86=92_0.6-2025080?= =?utf-8?q?1.0?=
-Date: Wed, 20 Aug 2025 22:50:34 +0000
-Message-ID: <430349.rc2289462485@nixpkgs.nixlore.dev>
-In-Reply-To: <430349.patch.adfa3fbab8e9@nixpkgs.nixlore.dev>
-References: <430349@nixpkgs.nixlore.dev> <430349.patch.adfa3fbab8e9@nixpkgs.nixlore.dev>
+Subject: Re: add manpage of wpaperd
+Date: Wed, 20 Aug 2025 22:58:04 +0000
+Message-ID: <430409.closed.1755730684@nixpkgs.nixlore.dev>
+In-Reply-To: <430409@nixpkgs.nixlore.dev>
+References: <430409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430349#discussion_r2289462485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430409
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flex-ncat/package.nix b/pkgs/by-name/fl/flex-ncat/package.nix
-> @@ -5,26 +5,27 @@
-> [...]
-> +  vendorHash = "sha256-daMeYk64xzDPIyZl7SdXaQbu2Dvdw/yVV87/8Agvxk0=";
->  
->    passthru.updateScript = nix-update-script { };
->  
->    meta = {
->      homepage = "https://github.com/kc2g-flex-tools/nCAT";
->      description = "FlexRadio remote control (CAT) via hamlib/rigctl protocol";
-> +    changelog = "https://github.com/kc2g-flex-tools/nDAX/releases/tag/v${finalAttrs.version}";
-
-```suggestion
-    changelog = "https://github.com/kc2g-flex-tools/nCAT/releases/tag/v${finalAttrs.version}";
-```
+Closed.
