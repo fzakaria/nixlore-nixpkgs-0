@@ -1,15 +1,27 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] raycast: 1.102.4 -> 1.102.5
-Date: Wed, 20 Aug 2025 17:06:15 +0000
-Message-ID: <435311.merged.1755709575@nixpkgs.nixlore.dev>
-In-Reply-To: <435311@nixpkgs.nixlore.dev>
-References: <435311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jocalsend: init at 1.6.1803
+Date: Wed, 20 Aug 2025 17:07:26 +0000
+Message-ID: <435106.rc2288801855@nixpkgs.nixlore.dev>
+In-Reply-To: <435106.rc2286731734@nixpkgs.nixlore.dev>
+References: <435106@nixpkgs.nixlore.dev> <435106.rc2286731734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435311
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435106#discussion_r2288801855
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 92aed5bd9797ad47b515746e4082745e2794ab81.
+> diff --git a/pkgs/by-name/jo/jocalsend/package.nix b/pkgs/by-name/jo/jocalsend/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    openssl
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://git.kittencollective.com/nebkor/joecalsend";
+> +    description = "Rust terminal client for Localsend";
+> +    changelog = "https://git.kittencollective.com/nebkor/joecalsend/releases/tag/${finalAttrs.src.rev}";
+> +    license = with lib.licenses; [ asl20 ];
+
+I saw it in the Terminal Trove newsletter yesterday and it looked nice
