@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.17.0-2 -> 1.17.1-1
-Date: Wed, 20 Aug 2025 00:05:26 +0000
-Message-ID: <435126.c3203253638@nixpkgs.nixlore.dev>
-In-Reply-To: <435126@nixpkgs.nixlore.dev>
-References: <435126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-25.05] freetube: 0.23.5 -> 0.23.7
+Date: Wed, 20 Aug 2025 00:09:25 +0000
+Message-ID: <435124.c3203289703@nixpkgs.nixlore.dev>
+In-Reply-To: <435124@nixpkgs.nixlore.dev>
+References: <435124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435126#issuecomment-3203253638
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435124#issuecomment-3203289703
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Thank you @SigmaSquadron !
