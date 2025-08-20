@@ -1,60 +1,107 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "gileri" <e+pgp9225@linuxw.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] kiesel: init
-Date: Wed, 20 Aug 2025 16:39:05 +0000
-Message-ID: <435318@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cortex-command-community-project: init at 6.2.2
+Date: Wed, 20 Aug 2025 16:39:06 +0000
+Message-ID: <435318.patch.d88952e1a5fb@nixpkgs.nixlore.dev>
+In-Reply-To: <435318@nixpkgs.nixlore.dev>
+References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/d88952e1a5fb4775d0c3f0d2dadf6ce86ca32823
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: apologies for the mass ping, rebase went wrong locally
-
-Introduce a new package, Kiesel. It's a small JS runtime in Zig, written for fun while aiming to implement the spec rather closely. See also https://kiesel.dev.
-
-> [!CAUTION]
-> This depends on #387337. Merging this before #387337 will lead to build failure.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../package.nix                               | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/co/cortex-command-community-project/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435318
-base-commit: 60fd662d961f63082d6d3f6631b1e38f79631c27
+diff --git a/pkgs/by-name/co/cortex-command-community-project/package.nix b/pkgs/by-name/co/cortex-command-community-project/package.nix
+new file mode 100644
+index 000000000000..ec2f85a455bf
+--- /dev/null
++++ b/pkgs/by-name/co/cortex-command-community-project/package.nix
+@@ -0,0 +1,82 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  flac,
++  lib,
++  libGL,
++  libpng,
++  libpulseaudio,
++  lz4,
++  luajit,
++  meson,
++  minizip,
++  ninja,
++  nix-update-script,
++  pkg-config,
++  SDL2,
++  SDL2_image,
++  tbb,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cortex-command-community-project";
++  version = "6.2.2";
++
++  src = fetchFromGitHub {
++    owner = "cortex-command-community";
++    repo = "Cortex-Command-Community-Project";
++    tag = "v${version}";
++    hash = "sha256-srbV6Nh+ecyV0dkY835vhzpMSzmnvANym453L72cmGI=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "runner.patch";
++      url = "https://github.com/cortex-command-community/Cortex-Command-Community-Project/commit/0aa22156567d48cb12ac39e31aec8aeb0ea7fb83.patch";
++      hash = "sha256-2rpJtKjRebjVOjj3wlNfFBQjbn9UdEcIBWCkyZgzd+8=";
++    })
++  ];
++
++  postFixup = ''
++    patchelf --set-rpath ${lib.makeLibraryPath [ libpulseaudio ]} $out/lib/CortexCommand/libfmod.so*
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    flac
++    libpng
++    libpulseaudio
++    libGL
++    lz4
++    luajit
++    minizip
++    SDL2_image
++    tbb
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cortex Command Community Project";
++    longDescription = ''
++      The Cortex Command Community Project is Free/Libre and Open Source under GNU AGPL v3.
++      This is a community-driven effort to continue the development of Cortex Command.
++    '';
++    homepage = "https://cortex-command-community.github.io/";
++    changelog = "https://github.com/cortex-command-community/Cortex-Command-Community-Project/blob/v${version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      agpl3Only # Cortex Command Community Project
++      unfreeRedistributable # fmod
++    ];
++    maintainers = with lib.maintainers; [ gileri ];
++    mainProgram = "CortexCommand";
++    platforms = [ "x86_64-linux" ];
++  };
++}
