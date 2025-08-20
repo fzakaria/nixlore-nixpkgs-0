@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeseal: 0.30.0 -> 0.31.0
-Date: Wed, 20 Aug 2025 10:30:08 +0000
-Message-ID: <435222.patch.bf5a48c1fb4c@nixpkgs.nixlore.dev>
-In-Reply-To: <435222@nixpkgs.nixlore.dev>
-References: <435222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250815 -> 1.0.2.20250820
+Date: Wed, 20 Aug 2025 10:30:41 +0000
+Message-ID: <435218.c3205459650@nixpkgs.nixlore.dev>
+In-Reply-To: <435218@nixpkgs.nixlore.dev>
+References: <435218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435222/commits/bf5a48c1fb4c27d2ef3a93bef15be89e4d4a1295
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435218#issuecomment-3205459650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubeseal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubeseal/package.nix b/pkgs/by-name/ku/kubeseal/package.nix
-index 6b2f051fd735..c7edf75114b5 100644
---- a/pkgs/by-name/ku/kubeseal/package.nix
-+++ b/pkgs/by-name/ku/kubeseal/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kubeseal";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitnami-labs";
-     repo = "sealed-secrets";
-     rev = "v${version}";
--    sha256 = "sha256-lcRrLzM+/F5PRcLbrUjAjoOp35TRlte00QuWjKk1PrY=";
-+    sha256 = "sha256-hHCHAvBLsTb0316/I5N3lUBEJul7Uh7ViZVqNVCBtog=";
-   };
- 
--  vendorHash = "sha256-JpPfj8xZ1jmawazQ9LmkuxC5L2xIdLp4E43TpD+p71o=";
-+  vendorHash = "sha256-KUSwNnMYn1XlKJdEEsHDeyTGi9gATVvCQoQDRHx+Z3A=";
- 
-   subPackages = [ "cmd/kubeseal" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435218`
+Commit: `ac18438cb8077d7e0206c37f2d5d8d290562a07e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist
