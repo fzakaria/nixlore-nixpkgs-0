@@ -1,157 +1,174 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] muon: add updateScript and update meta
-Date: Wed, 20 Aug 2025 12:28:55 +0000
-Message-ID: <435249.patch.53889b7b8e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] muon: only run tests in `passthru.tests`
+Date: Wed, 20 Aug 2025 12:28:56 +0000
+Message-ID: <435249.patch.1992ee89431f@nixpkgs.nixlore.dev>
 In-Reply-To: <435249@nixpkgs.nixlore.dev>
 References: <435249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435249/commits/53889b7b8e8c9fd3d33f6d9a70ee98287f9afd43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435249/commits/1992ee89431f2f1f8976dc1984d69af58dc9da27
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was done to for `muonStandalone` to have minimal dependencies.
+
+Other edits:
+
+- Additional cleanup to the postUnpack.
+
+- I've added `cmdlineForMuon` flags that I've learned about since
+  starting work on the `setupHook`. Without these, we get warnings about
+  `fortify` requiring `-O2`, and muon defaults to `-O0` when "plain"
+  isn't given.
 ---
- pkgs/by-name/mu/muon/package.nix | 69 ++++++++++++++++----------------
- pkgs/by-name/mu/muon/update.nix  | 35 ++++++++++++++++
- 2 files changed, 70 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/by-name/mu/muon/update.nix
+ pkgs/by-name/mu/muon/package.nix | 74 +++++++++++++++++++++++++-------
+ 1 file changed, 59 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-index eed22dd00eab..1c1fb6f24485 100644
+index 1c1fb6f24485..de78b476f1e7 100644
 --- a/pkgs/by-name/mu/muon/package.nix
 +++ b/pkgs/by-name/mu/muon/package.nix
-@@ -1,8 +1,9 @@
- {
-   lib,
-   stdenv,
--  fetchFromSourcehut,
-   fetchFromGitHub,
-+  fetchFromSourcehut,
-+  callPackage,
-   coreutils,
-   curl,
+@@ -9,13 +9,20 @@
    libarchive,
-@@ -20,31 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   libpkgconf,
+   pkgconf,
+-  python3,
+   samurai,
+-  scdoc,
+-  writableTmpDirAsHomeHook,
+   zlib,
+   embedSamurai ? false,
++  # docs
+   buildDocs ? true,
++  scdoc,
++  # tests
++  runTests ? false,
++  gettext,
++  muon,
++  nasm,
++  pkg-config,
++  python3,
++  writableTmpDirAsHomeHook,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
    pname = "muon" + lib.optionalString embedSamurai "-embedded-samurai";
-   version = "0.5.0";
+@@ -23,16 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
  
--  srcs = [
--    (fetchFromSourcehut {
--      name = "muon-src";
--      owner = "~lattis";
--      repo = "muon";
--      tag = finalAttrs.version;
--      hash = "sha256-bWEYWUD+GK8R3yVnDTnzFWmm4KAuVPI+1yMfCXWcG/A=";
--    })
--    (fetchFromGitHub {
--      name = "meson-tests";
--      repo = "meson-tests";
--      owner = "muon-build";
--      rev = "db92588773a24f67cda2f331b945825ca3a63fa7";
--      hash = "sha256-z4Fc1lr/m2MwIwhXJwoFWpzeNg+udzMxuw5Q/zVvpSM=";
--    })
--  ]
--  ++ lib.optionals buildDocs [
--    (fetchFromGitHub {
--      name = "meson-docs";
--      repo = "meson-docs";
--      owner = "muon-build";
--      rev = "1017b3413601044fb41ad04977445e68a80e8181";
--      hash = "sha256-aFpyJFIqybLNKhm/kyfCjYylj7DE6muI1+OUh4Cq4WY=";
--    })
--  ];
-+  srcs = builtins.attrValues finalAttrs.passthru.srcs;
+   srcs = builtins.attrValues finalAttrs.passthru.srcs;
  
-   sourceRoot = "./muon-src";
+-  sourceRoot = "./muon-src";
++  sourceRoot = "muon-src";
  
-@@ -151,15 +128,39 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
+   outputs = [ "out" ] ++ lib.optionals buildDocs [ "man" ];
+ 
+   nativeBuildInputs = [
+     pkgconf
+-    (python3.withPackages (ps: [ ps.pyyaml ]))
+   ]
+   ++ lib.optionals (!embedSamurai) [ samurai ]
+-  ++ lib.optionals buildDocs [ scdoc ];
++  ++ lib.optionals buildDocs [
++    scdoc
++  ]
++  ++ lib.optionals (buildDocs || finalAttrs.doCheck) [
++    (python3.withPackages (ps: [ ps.pyyaml ]))
++  ];
+ 
+   buildInputs = [
+     curl
+@@ -44,19 +55,25 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   postUnpack = ''
+-    for subproject in ${lib.optionalString buildDocs "meson-docs"} meson-tests; do
+-      cp -r "$subproject" "$sourceRoot/subprojects/$subproject"
+-      chmod +w -R "$sourceRoot/subprojects/$subproject"
+-      rm "$sourceRoot/subprojects/$subproject.wrap"
++    for src in $srcs; do
++      name=$(stripHash $src)
++
++      # skip the main project, only move subprojects
++      [ "$name" == "$sourceRoot" ] && continue
++
++      cp -r "$name" "$sourceRoot/subprojects/$name"
++      chmod +w -R "$sourceRoot/subprojects/$name"
++      rm "$sourceRoot/subprojects/$name.wrap"
+     done
    '';
  
--  meta = with lib; {
--    homepage = "https://muon.build/";
--    description = "Implementation of Meson build system in C99";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ ];
--    platforms = platforms.unix;
-+  passthru.srcs = {
-+    muon-src = fetchFromSourcehut {
-+      name = "muon-src";
-+      owner = "~lattis";
-+      repo = "muon";
-+      tag = finalAttrs.version;
-+      hash = "sha256-bWEYWUD+GK8R3yVnDTnzFWmm4KAuVPI+1yMfCXWcG/A=";
-+    };
-+    meson-docs = fetchFromGitHub {
-+      name = "meson-docs";
-+      repo = "meson-docs";
-+      owner = "muon-build";
-+      rev = "1017b3413601044fb41ad04977445e68a80e8181";
-+      hash = "sha256-aFpyJFIqybLNKhm/kyfCjYylj7DE6muI1+OUh4Cq4WY=";
-+    };
-+    meson-tests = fetchFromGitHub {
-+      name = "meson-tests";
-+      repo = "meson-tests";
-+      owner = "muon-build";
-+      rev = "db92588773a24f67cda2f331b945825ca3a63fa7";
-+      hash = "sha256-z4Fc1lr/m2MwIwhXJwoFWpzeNg+udzMxuw5Q/zVvpSM=";
-+    };
-+  };
-+  passthru.updateScript = callPackage ./update.nix { };
-+
-+  meta = {
-+    homepage = "https://muon.build";
-+    description = "Implementation of the meson build system in C99";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "muon";
+   patches = [ ./darwin-clang.patch ];
+ 
+   postPatch = ''
+-    find subprojects/meson-tests -name "*.py" -exec chmod +x {} \;
+-    patchShebangs .
+-
++    find subprojects -name "*.py" -exec chmod +x {} \;
++    patchShebangs subprojects
++  ''
++  + lib.optionalString finalAttrs.doCheck ''
+     substituteInPlace \
+       "subprojects/meson-tests/common/14 configure file/test.py.in" \
+       "subprojects/meson-tests/common/274 customtarget exe for test/generate.py" \
+@@ -76,12 +93,22 @@ stdenv.mkDerivation (finalAttrs: {
+       muonEnable = lib.mesonEnable;
+       muonOption = lib.mesonOption;
+ 
++      # see `muon options -a` to see built-in options
+       cmdlineForMuon = lib.concatStringsSep " " [
+         (muonOption "prefix" (placeholder "out"))
++        # don't let muon override stdenv C flags
++        (muonEnable "auto_features" true)
++        (muonOption "buildtype" "plain")
++        (muonOption "optimization" "plain")
++        (muonOption "wrap_mode" "nodownload")
++        # muon features
+         (muonBool "static" stdenv.targetPlatform.isStatic)
++        (muonEnable "man-pages" buildDocs)
+         (muonEnable "meson-docs" buildDocs)
++        (muonEnable "meson-tests" finalAttrs.doCheck)
+         (muonEnable "samurai" embedSamurai)
+         (muonEnable "tracy" false)
++        (muonEnable "website" false)
+       ];
+       cmdlineForSamu = "-j$NIX_BUILD_CORES";
+     in
+@@ -102,11 +129,19 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   # tests only pass when samurai is embedded
+-  doCheck = embedSamurai;
++  doCheck = embedSamurai && runTests;
+ 
+   nativeCheckInputs = [
+-    # needed for "common/220 fs module"
++    # "common/220 fs module"
+     writableTmpDirAsHomeHook
++    # "common/44 pkgconfig-gen"
++    pkg-config
++    # "frameworks/6 gettext"
++    gettext
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++    # "nasm/*" tests
++    nasm
+   ];
+ 
+   checkPhase = ''
+@@ -151,6 +186,15 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-z4Fc1lr/m2MwIwhXJwoFWpzeNg+udzMxuw5Q/zVvpSM=";
+     };
    };
- })
- # TODO LIST:
--# 1. automate sources acquisition (especially wraps)
--# 2. setup hook
-+# 1. setup hook
-diff --git a/pkgs/by-name/mu/muon/update.nix b/pkgs/by-name/mu/muon/update.nix
-new file mode 100644
-index 000000000000..7c907ef2cec0
---- /dev/null
-+++ b/pkgs/by-name/mu/muon/update.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  writeShellApplication,
-+  common-updater-scripts,
-+  curl,
-+  gnugrep,
-+}:
 +
-+lib.getExe (writeShellApplication {
-+  name = "update-muon";
++  # tests are run here in package tests, rather than enabling doCheck by
++  # default, to reduce the number of required dependencies.
++  passthru.tests.test = (muon.overrideAttrs { pname = "muon-tests"; }).override {
++    buildDocs = false;
++    embedSamurai = true;
++    runTests = true;
++  };
 +
-+  runtimeInputs = [
-+    common-updater-scripts
-+    curl
-+    gnugrep
-+  ];
-+
-+  text = ''
-+    REPO=$(nix-instantiate --raw --eval -E "with import ./. {}; muon.passthru.srcs.muon-src.meta.homepage")
-+    MUON_VERSION=$(list-git-tags --url="$REPO" | tail -1)
-+
-+    update-source-version "muon" \
-+      "$MUON_VERSION" \
-+      --version-key=version \
-+      --source-key=passthru.srcs.muon-src
-+    update-source-version "muon" \
-+      "$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-docs.wrap" | grep -oP "revision = \K.+$")" \
-+      --version-key=passthru.srcs.meson-docs.rev \
-+      --source-key=passthru.srcs.meson-docs
-+    update-source-version "muon" \
-+      "$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-tests.wrap" | grep -oP "revision = \K.+$")" \
-+      --version-key=passthru.srcs.meson-tests.rev \
-+      --source-key=passthru.srcs.meson-tests
-+  '';
-+})
+   passthru.updateScript = callPackage ./update.nix { };
+ 
+   meta = {
