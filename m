@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.typstwatch-nvim: init at 2025-08-20
-Date: Wed, 20 Aug 2025 20:47:42 +0000
-Message-ID: <435371.r3138186460@nixpkgs.nixlore.dev>
-In-Reply-To: <435371@nixpkgs.nixlore.dev>
-References: <435371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp-light: 2025.08.11 -> 2025.08.20
+Date: Wed, 20 Aug 2025 20:47:58 +0000
+Message-ID: <435168.c3208043735@nixpkgs.nixlore.dev>
+In-Reply-To: <435168@nixpkgs.nixlore.dev>
+References: <435168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435371#pullrequestreview-3138186460
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435168#issuecomment-3208043735
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Tested `/nix/store/la9j9jhpj0h9744xccirlxl4v3np2spz-yt-dlp-2025.08.20/bin/yt-dlp https://www.youtube.com/watch?v=dQw4w9WgXcQ`
