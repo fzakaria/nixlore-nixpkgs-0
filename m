@@ -1,75 +1,43 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] ci/github-script/prepare: determine changed files
-Date: Wed, 20 Aug 2025 15:23:57 +0000
-Message-ID: <435302.patch.46a1b0a7bc7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] ci/github-script/prepare: fix logging of branch classification
+Date: Wed, 20 Aug 2025 15:23:58 +0000
+Message-ID: <435302.patch.f94fd64d53b9@nixpkgs.nixlore.dev>
 In-Reply-To: <435302@nixpkgs.nixlore.dev>
 References: <435302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435302/commits/46a1b0a7bc7a424a84f7660f31ab205ddee68368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435302/commits/f94fd64d53b9b5ca371bbd908a70b719beec3d90
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Logging objects to stdout is not possible with `core.info`, so we
+fallback to `console.log` instead. There's no functional difference for
+these anyway.
 ---
- .github/workflows/pr.yml    | 16 +---------------
- ci/github-script/prepare.js | 11 +++++++++++
- 2 files changed, 12 insertions(+), 15 deletions(-)
+ ci/github-script/prepare.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index 51b0d41ddf1d..a09c51eeae7e 100644
---- a/.github/workflows/pr.yml
-+++ b/.github/workflows/pr.yml
-@@ -28,7 +28,7 @@ jobs:
-       mergedSha: ${{ steps.prepare.outputs.mergedSha }}
-       targetSha: ${{ steps.prepare.outputs.targetSha }}
-       systems: ${{ steps.prepare.outputs.systems }}
--      touched: ${{ steps.files.outputs.touched }}
-+      touched: ${{ steps.prepare.outputs.touched }}
-     steps:
-       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-         with:
-@@ -44,20 +44,6 @@ jobs:
-               core,
-             })
- 
--      - name: Determine changed files
--        id: files
--        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
--        with:
--          script: |
--            const files = (await github.paginate(github.rest.pulls.listFiles, {
--              ...context.repo,
--              pull_number: context.payload.pull_request.number,
--              per_page: 100,
--            })).map(file => file.filename)
--
--            if (files.includes('ci/pinned.json')) core.setOutput('touched', ['pinned'])
--            else core.setOutput('touched', [])
--
-   check:
-     name: Check
-     needs: [prepare]
 diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-index 1f56a502ca8a..d47dd86308dd 100644
+index d47dd86308dd..fb000cb6820a 100644
 --- a/ci/github-script/prepare.js
 +++ b/ci/github-script/prepare.js
-@@ -68,6 +68,17 @@ module.exports = async ({ github, context, core }) => {
-     core.setOutput('head', headClassification)
-     core.info('head classification:', headClassification)
+@@ -58,7 +58,7 @@ module.exports = async ({ github, context, core }) => {
  
-+    const files = (
-+      await github.paginate(github.rest.pulls.listFiles, {
-+        ...context.repo,
-+        pull_number: context.payload.pull_request.number,
-+        per_page: 100,
-+      })
-+    ).map((file) => file.filename)
-+
-+    if (files.includes('ci/pinned.json')) core.setOutput('touched', ['pinned'])
-+    else core.setOutput('touched', [])
-+
-     return
-   }
-   throw new Error(
+     const baseClassification = classify(base.ref)
+     core.setOutput('base', baseClassification)
+-    core.info('base classification:', baseClassification)
++    console.log('base classification:', baseClassification)
+ 
+     const headClassification =
+       base.repo.full_name === head.repo.full_name
+@@ -66,7 +66,7 @@ module.exports = async ({ github, context, core }) => {
+         : // PRs from forks are always considered WIP.
+           { type: ['wip'] }
+     core.setOutput('head', headClassification)
+-    core.info('head classification:', headClassification)
++    console.log('head classification:', headClassification)
+ 
+     const files = (
+       await github.paginate(github.rest.pulls.listFiles, {
