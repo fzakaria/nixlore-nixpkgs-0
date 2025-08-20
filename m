@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-api-core: add sarahec as maintainer
-Date: Wed, 20 Aug 2025 00:18:36 +0000
-Message-ID: <434505.c3203365092@nixpkgs.nixlore.dev>
-In-Reply-To: <434505@nixpkgs.nixlore.dev>
-References: <434505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enzyme: 0.0.188 -> 0.0.189
+Date: Wed, 20 Aug 2025 00:55:10 +0000
+Message-ID: <434246.c3203644013@nixpkgs.nixlore.dev>
+In-Reply-To: <434246@nixpkgs.nixlore.dev>
+References: <434246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434505#issuecomment-3203365092
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434246#issuecomment-3203644013
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange. Since this feature branch is on your fork you should be able to force push to it. If you get an error please post it here so we can make the CI team aware of this possibly new behavior.
+@NixOS/nixpkgs-merge-bot merge
