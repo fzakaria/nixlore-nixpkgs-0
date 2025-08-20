@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] gale: 1.9.2 -> 1.9.5
-Date: Wed, 20 Aug 2025 16:40:00 +0000
-Message-ID: <435318.patch.f5877d4cb3ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] forgejo-runner: 9.0.3 -> 9.1.0
+Date: Wed, 20 Aug 2025 16:40:01 +0000
+Message-ID: <435318.patch.9e3535825285@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/f5877d4cb3ce8edf83d2e04afd9658c8cddf9221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/9e3535825285ce5863b773c8f31a63acb1e0aecc
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v9.1.0
 ---
- pkgs/by-name/ga/gale/package.nix | 6 +++---
+ pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gale/package.nix b/pkgs/by-name/ga/gale/package.nix
-index a4588738b211..7631b0e56b4e 100644
---- a/pkgs/by-name/ga/gale/package.nix
-+++ b/pkgs/by-name/ga/gale/package.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index f3112688e9d7..6b6e4072d5ce 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -41,17 +41,17 @@ let
+ in
+ buildGoModule rec {
+   pname = "forgejo-runner";
+-  version = "9.0.3";
++  version = "9.1.0";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gale";
--  version = "1.9.2";
-+  version = "1.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "Kesomannen";
-     repo = "gale";
-     tag = finalAttrs.version;
--    hash = "sha256-AADU89Nxy7dpmamRdvCSe5ItwoVsRvgQocoMKs7qUZo=";
-+    hash = "sha256-LdMuAQ7eTPiEZRxxjGdycrI53JwJQ3grK5QORPhfo50=";
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-Zanx6Hg05+mvxdga8zQoCv13/kdAMnyCBMfuihvQv3M=";
++    hash = "sha256-w8tFpJeEx0rgzz0z3916FKEjvpewsCAXDWdSTSXo/bg=";
    };
  
-   postPatch = ''
-@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
+-  vendorHash = "sha256-PvqG4ogIiFeDN7gwM+cECXFjo9FBkdzglf+nuLqAZhE=";
++  vendorHash = "sha256-vjsrnPg5D9+Ugf3Oeajkif6YmUX3D88QULYVgXiLJ/o=";
  
--  cargoHash = "sha256-+eSEOcmrY+3LpOssJzXHFQYKkvdacl5K6FPfcf7LTUQ=";
-+  cargoHash = "sha256-0wWU9Tf5NlYXrflIDghEwyjeR8j96CK0TATU1tWO418=";
- 
-   nativeBuildInputs = [
-     jq
+   # See upstream Makefile
+   # https://code.forgejo.org/forgejo/runner/src/branch/main/Makefile
