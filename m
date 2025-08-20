@@ -1,19 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 8.0.1 -> 8.1.4
-Date: Wed, 20 Aug 2025 16:23:30 +0000
-Message-ID: <429112.r3137356978@nixpkgs.nixlore.dev>
-In-Reply-To: <429112@nixpkgs.nixlore.dev>
-References: <429112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dtlssocket: 0.2.2 -> 0.2.3
+Date: Wed, 20 Aug 2025 18:15:55 +0000
+Message-ID: <429107.merged.1755713755@nixpkgs.nixlore.dev>
+In-Reply-To: <429107@nixpkgs.nixlore.dev>
+References: <429107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429112#pullrequestreview-3137356978
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429107
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on `aarch64-linux`
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Merged into master as 183cc3f89de0256192e7cabe7f3f5559714ae261.
