@@ -1,40 +1,55 @@
-From: "MayNiklas" <info@niklas-steffen.de>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spoolman: add doc for env variables
-Date: Wed, 20 Aug 2025 14:13:49 +0000
-Message-ID: <435272.patch.a949c93c68ca@nixpkgs.nixlore.dev>
-In-Reply-To: <435272@nixpkgs.nixlore.dev>
-References: <435272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mame: remove `coreaudio_sound.cpp` patch (upstreamed)
+Date: Wed, 20 Aug 2025 14:15:36 +0000
+Message-ID: <435273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435272/commits/a949c93c68caa9b1cf424b9de79772a90d027b97
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435273
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/spoolman.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+This patch is no longer needed after the most recent update (#431692), and is breaking macOS/Darwin builds ([`x86-64`](https://hydra.nixos.org/build/305124760), [`aarch64`](https://hydra.nixos.org/build/305124762)).
 
-diff --git a/nixos/modules/services/misc/spoolman.nix b/nixos/modules/services/misc/spoolman.nix
-index 3421a66d4123..6c115c8ca815 100644
---- a/nixos/modules/services/misc/spoolman.nix
-+++ b/nixos/modules/services/misc/spoolman.nix
-@@ -16,8 +16,17 @@ in
-     environment = lib.mkOption {
-       type = lib.types.attrs;
-       default = { };
-+      example = {
-+        SPOOLMAN_DB_TYPE = "sqlite";
-+        SPOOLMAN_LOGGING_LEVEL = "DEBUG";
-+        SPOOLMAN_AUTOMATIC_BACKUP = "TRUE";
-+        SPOOLMAN_BASE_PATH = "/spoolman";
-+        SPOOLMAN_METRICS_ENABLED = "TRUE";
-+        SPOOLMAN_CORS_ORIGIN = "source1.domain.com:p1, source2.domain.com:p2";
-+      };
-       description = ''
-         Environment variables to be passed to the spoolman service.
-+        Refer to https://github.com/Donkie/Spoolman/blob/master/.env.example for details on supported variables.
-       '';
-     };
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435273
+base-commit: 46818a04d3718674449ca300bdffa528e139c7f4
