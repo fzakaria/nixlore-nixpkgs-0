@@ -1,19 +1,17 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/prosody: add muc_moderation
-Date: Wed, 20 Aug 2025 14:01:11 +0000
-Message-ID: <431289.r3136779992@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 14:04:51 +0000
+Message-ID: <431289.c3206546997@nixpkgs.nixlore.dev>
 In-Reply-To: <431289@nixpkgs.nixlore.dev>
 References: <431289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431289#pullrequestreview-3136779992
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431289#issuecomment-3206546997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Maybe we can test it via some cli or debugging output to see if it is loaded but not sure if that is really that useful.
 
-Would it be difficult to test whether the module is actually enabled in a nixos-test?
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+For testing it e2e I currently lack the time to properly implement that.
