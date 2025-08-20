@@ -1,17 +1,15 @@
-From: "wozeparrot" <wozeparrot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tinygrad: 0.10.3 -> 0.11.0
-Date: Wed, 20 Aug 2025 00:40:44 +0000
-Message-ID: <435102.r3134402000@nixpkgs.nixlore.dev>
-In-Reply-To: <435102@nixpkgs.nixlore.dev>
-References: <435102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mypy: propagate pathspec; python3Packages.charset-normalizer: 3.4.2 -> 3.4.3
+Date: Wed, 20 Aug 2025 00:41:42 +0000
+Message-ID: <435122.merged.1755650502@nixpkgs.nixlore.dev>
+In-Reply-To: <435122@nixpkgs.nixlore.dev>
+References: <435122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435102#pullrequestreview-3134402000
-X-GitHub-Login: wozeparrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435122
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wozeparrot <wozeparrot@users.noreply.github.com>
+Merged into staging as dde0ac2c301894fa0b051fd2f9f49807d28a57c2.
