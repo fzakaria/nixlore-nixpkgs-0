@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiera-eyaml: 3.0.0 -> 4.3.0
-Date: Wed, 20 Aug 2025 15:59:49 +0000
-Message-ID: <432907.merged.1755705589@nixpkgs.nixlore.dev>
-In-Reply-To: <432907@nixpkgs.nixlore.dev>
-References: <432907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet: fix problems with --runtime flags
+Date: Wed, 20 Aug 2025 16:28:25 +0000
+Message-ID: <432571.merged.1755707305@nixpkgs.nixlore.dev>
+In-Reply-To: <432571@nixpkgs.nixlore.dev>
+References: <432571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432907
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432571
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd505df1d620545ee48bb9d11799977362a6cb21.
+Merged into master as d02f749240328f943fe34e03cbad1cc140f5deab.
