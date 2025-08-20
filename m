@@ -1,27 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tsduck: 3.40-4165 -> 3.41-4299
-Date: Wed, 20 Aug 2025 10:23:17 +0000
-Message-ID: <432115.rc2287709555@nixpkgs.nixlore.dev>
-In-Reply-To: <432115.patch.7d7691eb2ab9@nixpkgs.nixlore.dev>
-References: <432115@nixpkgs.nixlore.dev> <432115.patch.7d7691eb2ab9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: jailbreak and patch tests
+Date: Wed, 20 Aug 2025 11:16:41 +0000
+Message-ID: <432513.c3205722490@nixpkgs.nixlore.dev>
+In-Reply-To: <432513@nixpkgs.nixlore.dev>
+References: <432513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432115#discussion_r2287709555
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432513#issuecomment-3205722490
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ts/tsduck/package.nix b/pkgs/by-name/ts/tsduck/package.nix
-> @@ -67,13 +71,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
->    # remove tests which break the sandbox
->    patches = [ ./tests.patch ];
->    checkTarget = "test";
->    doCheck = true;
-> -  doInstallCheck = true;
-> +  doInstallCheck = false;
-
-What's the reason for this? We include `udevCheckHook` to check the udev rules of the package, but it won't run when we disable the install checks.
+Well, technically the ".ghc" part in the commit message is wrong.
