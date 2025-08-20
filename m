@@ -1,44 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] kubescape: 3.0.37 -> 3.0.38
-Date: Wed, 20 Aug 2025 16:39:25 +0000
-Message-ID: <435318.patch.f2dfc27263df@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] fzf-make: 0.59.0 -> 0.60.0
+Date: Wed, 20 Aug 2025 16:39:26 +0000
+Message-ID: <435318.patch.dc7ed2fd314a@nixpkgs.nixlore.dev>
 In-Reply-To: <435318@nixpkgs.nixlore.dev>
 References: <435318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/f2dfc27263dfd4cc71743d157d2066615e1f80ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435318/commits/dc7ed2fd314ae757cfbd334f443f598072a31159
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubescape/package.nix | 6 +++---
+ pkgs/by-name/fz/fzf-make/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
-index a240061cf6e2..86238601ec2d 100644
---- a/pkgs/by-name/ku/kubescape/package.nix
-+++ b/pkgs/by-name/ku/kubescape/package.nix
-@@ -9,18 +9,18 @@
+diff --git a/pkgs/by-name/fz/fzf-make/package.nix b/pkgs/by-name/fz/fzf-make/package.nix
+index da1723128764..410005991c8d 100644
+--- a/pkgs/by-name/fz/fzf-make/package.nix
++++ b/pkgs/by-name/fz/fzf-make/package.nix
+@@ -11,16 +11,16 @@
  
- buildGoModule rec {
-   pname = "kubescape";
--  version = "3.0.37";
-+  version = "3.0.38";
+ rustPlatform.buildRustPackage rec {
+   pname = "fzf-make";
+-  version = "0.59.0";
++  version = "0.60.0";
  
    src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     tag = "v${version}";
--    hash = "sha256-EMNWt84mEKy96NAygRVhwTKFNYoEZEKggI37MllQTW0=";
-+    hash = "sha256-G6oz72/q7EAjkBeUzeoHTMcKqRjLtTy+ZUnVFCXGjRE=";
-     fetchSubmodules = true;
+     owner = "kyu08";
+     repo = "fzf-make";
+     rev = "v${version}";
+-    hash = "sha256-KH2tcQngc3LVgybdmw/obhbMiLoj3GZVnyWaDXXBJNs=";
++    hash = "sha256-5/hGTU8jQQvGp0c4FpB29H9wBbae8lVjlohivcVFFwI=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-JIs0HQrUk/oTf7eVd558qe9BgfKFcbprj1zn3ZebApA=";
-+  vendorHash = "sha256-cvYjkf2TOi327MjcUvjyME5JRTJzxF4J0HssfiH9P7E=";
+-  cargoHash = "sha256-GCnzqfTBvckWtgXCz0Yd0SHh82bC3bS7uLOAdY37z+s=";
++  cargoHash = "sha256-Cz0qR24zRXivF3pAo95GNnx8bjUKK96GFnntb68Lz1U=";
  
-   subPackages = [ "." ];
+   nativeBuildInputs = [ makeBinaryWrapper ];
  
