@@ -1,18 +1,17 @@
-From: "JianleiZhang" <JianleiZhang@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: joplin-desktop: The incorrect time zone was used
-Date: Wed, 20 Aug 2025 13:28:58 +0000
-Message-ID: <431447.c3206348988@nixpkgs.nixlore.dev>
-In-Reply-To: <431447@nixpkgs.nixlore.dev>
-References: <431447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Factor out the NixOS `meta.maintainers` module
+Date: Wed, 20 Aug 2025 13:32:18 +0000
+Message-ID: <431450.c3206361077@nixpkgs.nixlore.dev>
+In-Reply-To: <431450@nixpkgs.nixlore.dev>
+References: <431450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431447#issuecomment-3206348988
-X-GitHub-Login: JianleiZhang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431450#issuecomment-3206361077
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unable to repro this. I imagine the time it's reporting is Joplin's default (Joplin Missouri is in a GMT-5 timezone) 🤔 What's your config.time.timezone setting, and your config.i18n settings?
+> This suggests that the PR is ready, or do you wish to perform another round of review?
 
-time.timeZone = "Asia/Shanghai";
-i18n.defaultLocale = lib.mkForce "zh_CN.UTF-8";
+Note: I did not actually perform any review, I just asked myself (and you) these higher level questions. I do agree they don't have to be solved in this PR at all. I'll defer to @MattSturgeon who reviewed the code for whether it's ready or not.
