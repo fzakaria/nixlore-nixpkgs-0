@@ -1,33 +1,17 @@
-From: "b521f771d8991e6f1d8e65ae05a8d783" <177119872+b521f771d8991e6f1d8e65ae05a8d783@users.noreply.github.com>
+From: "223740" <223740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update default.nix
-Date: Wed, 20 Aug 2025 06:16:34 +0000
-Message-ID: <435186.patch.583aca3e7249@nixpkgs.nixlore.dev>
-In-Reply-To: <435186@nixpkgs.nixlore.dev>
-References: <435186@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: gcc
+Date: Wed, 20 Aug 2025 06:19:02 +0000
+Message-ID: <435070.c3204343627@nixpkgs.nixlore.dev>
+In-Reply-To: <435070@nixpkgs.nixlore.dev>
+References: <435070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435186/commits/583aca3e72494600981993993e5aaebc1533087d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435070#issuecomment-3204343627
 X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am good with either option, I just think it should be available somehow, because clang can be a hassle on Linux on some scenarios. (Like having to mix clangStdenv and stdEnv in a single project).
 
-diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 0e4a70f870d5..10f493b0937c 100644
---- a/pkgs/development/compilers/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/default.nix
-@@ -9,8 +9,8 @@
-   langCC ? true,
-   langFortran ? false,
-   langAda ? false,
--  langObjC ? stdenv.targetPlatform.isDarwin,
--  langObjCpp ? stdenv.targetPlatform.isDarwin,
-+  langObjC ? true,
-+  langObjCpp ? true,
-   langD ? false,
-   langGo ? false,
-   reproducibleBuild ? true,
+I am not really a nix expert, but I have started to work on a pull request (see here: https://github.com/b521f771d8991e6f1d8e65ae05a8d783/nixpkgs). I think the discussion on how to deal with this exactly should be best done there or in the forums :)
