@@ -1,72 +1,53 @@
-From: "Daniel J. Rollins" <me@deej.io>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] enpass-cli: init at 1.6.5
-Date: Wed, 20 Aug 2025 14:33:25 +0000
-Message-ID: <435281.patch.fc5f4f8247d6@nixpkgs.nixlore.dev>
-In-Reply-To: <435281@nixpkgs.nixlore.dev>
-References: <435281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 139.0.7258.127 -> 139.0.7258.138
+Date: Wed, 20 Aug 2025 14:34:03 +0000
+Message-ID: <435282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435281/commits/fc5f4f8247d6f14c315d3a46ba967bc8aa29fbf3
-X-GitHub-Login: deej-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435282
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enpass-cli/package.nix | 47 ++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/en/enpass-cli/package.nix
+https://chromereleases.googleblog.com/2025/08/stable-channel-update-for-desktop_19.html
 
-diff --git a/pkgs/by-name/en/enpass-cli/package.nix b/pkgs/by-name/en/enpass-cli/package.nix
-new file mode 100644
-index 000000000000..4b973979fff9
---- /dev/null
-+++ b/pkgs/by-name/en/enpass-cli/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  sqlcipher,
-+  pkg-config,
-+  nix-update-script,
-+}:
-+
-+buildGoModule rec {
-+  pname = "enpass-cli";
-+  version = "1.6.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "HazCod";
-+    repo = "enpass-cli";
-+    tag = "v${version}";
-+    hash = "sha256-13AhK0qDDANEgicggy1Sdlmo5b0Vlf2sEDzJerhUvG8=";
-+  };
-+
-+  vendorHash = "sha256-7K7gdMjJ4cfv6xmuI73U+oW9JlmdN6wGg8vMcD/YThQ=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    sqlcipher
-+  ];
-+
-+  env.CGO_ENABLED = "1";
-+
-+  postInstall = ''
-+    mv $out/bin/enpasscli $out/bin/enpass-cli
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Command line client for Enpass password manager";
-+    mainProgram = "enpass-cli";
-+    homepage = "https://github.com/HazCod/enpass-cli";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ deej-io ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+This update includes 1 security fix.
+
+CVEs:
+CVE-2025-9132
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435282
+base-commit: 9670af42427c31f6a0c56ba7b5b0cb84c32a3d9b
