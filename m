@@ -1,76 +1,88 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] libpcap: add separate lib output
-Date: Wed, 20 Aug 2025 18:39:15 +0000
-Message-ID: <435351.patch.da89a2d075f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] linux-pam: move scripts to separate output
+Date: Wed, 20 Aug 2025 18:39:16 +0000
+Message-ID: <435351.patch.6fda4f93ee26@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/da89a2d075f2279a09585c1b217b8f7382817339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435351/commits/6fda4f93ee26114d10d3a9869f1018812638be3f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables us to use the lib output without pulling in bash.
+This enables us to use the lib and out output without pulling in bash.
 
 - Enable structuredAttrs
 - Enable strictDeps
 - Add bash to disallowedRequisites
 ---
- pkgs/by-name/li/libpcap/package.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/linux-pam/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/by-name/li/libpcap/package.nix b/pkgs/by-name/li/libpcap/package.nix
-index 1e77e3388084..4936b39c8833 100644
---- a/pkgs/by-name/li/libpcap/package.nix
-+++ b/pkgs/by-name/li/libpcap/package.nix
-@@ -4,6 +4,8 @@
-   fetchurl,
-   flex,
-   bison,
+diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
+index 3d41329f2701..5cc358a92025 100644
+--- a/pkgs/by-name/li/linux-pam/package.nix
++++ b/pkgs/by-name/li/linux-pam/package.nix
+@@ -9,6 +9,8 @@
+   ninja,
+   audit,
+   libxcrypt,
 +  bash,
 +  bashNonInteractive,
-   bluez,
-   libnl,
-   libxcrypt,
-@@ -26,13 +28,25 @@ stdenv.mkDerivation rec {
-   pname = "libpcap";
-   version = "1.10.5";
+   nixosTests,
+   meson,
+   pkg-config,
+@@ -31,8 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "linux-pam";
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-kANcwxifQz2tYPSrSBSFiYNTm51Gr10L/zroCqm8ZHQ=";
++
+   };
  
 +  __structuredAttrs = true;
 +
-   src = fetchurl {
-     url = "https://www.tcpdump.org/release/${pname}-${version}.tar.gz";
-     hash = "sha256-N87ZChmjAqfzLkWCJKAMNlwReQXCzTWsVEtogKgUiPA=";
-   };
+   # patching unix_chkpwd is required as the nix store entry does not have the necessary bits
+   postPatch = ''
+     substituteInPlace modules/module-meson.build \
+@@ -43,9 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+     "doc"
+     "man"
++    "scripts"
+     # "modules"
+   ];
  
--  buildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [ libnl ] ++ lib.optionals withRemote [ libxcrypt ];
-+  outputs = [
-+    "out"
-+    "lib"
-+  ];
-+
 +  strictDeps = true;
 +
-+  buildInputs = [
-+    bash
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libnl ]
-+  ++ lib.optionals withRemote [ libxcrypt ];
- 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
    nativeBuildInputs = [
      flex
-@@ -62,6 +76,11 @@ stdenv.mkDerivation rec {
+@@ -65,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     db4
+     libxcrypt
++    bash
+   ]
+   ++ lib.optionals stdenv.buildPlatform.isLinux [
+     audit
+@@ -89,8 +98,18 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "examples" false)
+   ];
  
-   enableParallelBuilding = true;
++  postInstall = ''
++    moveToOutput sbin/pam_namespace_helper $scripts
++    moveToOutput etc/security/namespace.init $scripts
++  '';
++
+   doCheck = false; # fails
  
-+  outputChecks.lib.disallowedRequisites = [
++  outputChecks.out.disallowedRequisites = [
 +    bash
 +    bashNonInteractive
 +  ];
 +
-   passthru.tests = {
-     inherit
-       ettercap
+   passthru = {
+     tests = {
+       inherit (nixosTests)
