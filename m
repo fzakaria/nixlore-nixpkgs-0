@@ -1,27 +1,19 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
-Date: Wed, 20 Aug 2025 16:26:07 +0000
-Message-ID: <433722.rc2288687742@nixpkgs.nixlore.dev>
-In-Reply-To: <433722.rc2287852281@nixpkgs.nixlore.dev>
-References: <433722@nixpkgs.nixlore.dev> <433722.rc2287852281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nexusmods-app: 0.14.3 -> 0.15.2
+Date: Wed, 20 Aug 2025 16:27:08 +0000
+Message-ID: <433654.r3137373303@nixpkgs.nixlore.dev>
+In-Reply-To: <433654@nixpkgs.nixlore.dev>
+References: <433654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2288687742
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#pullrequestreview-3137373303
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3196,6 +3196,41 @@ with haskellLib;
-> [...]
-> +
-> +  # 2025-8-13: Too strict bound on tasty <1.15; relaxed on Hackage as of today
-> +  smtlib-backends-tests = doJailbreak super.smtlib-backends-tests;
-> +
-> +  # 2025-8-13: the test suite depends on Z3 being available at run time
-> +  smtlib-backends-process = overrideCabal (drv: {
-> +    testSystemDepends = (drv.testSystemDepends or [ ]) ++ [ pkgs.z3 ];
-> +  }) super.smtlib-backends-process;
+Approved.
 
-buit it won't build outside nixpkgs just as well if there's no Z3 available :upside_down_face: but that's all right, I'll try to keep it in mind going forward! Thanks for reviewing and merging!
+LGTM, thanks!
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
