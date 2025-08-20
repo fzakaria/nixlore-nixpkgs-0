@@ -1,29 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nexusmods-app: 0.14.3 -> 0.15.2
-Date: Wed, 20 Aug 2025 13:01:50 +0000
-Message-ID: <433654.rc2288095174@nixpkgs.nixlore.dev>
-In-Reply-To: <433654.rc2282407025@nixpkgs.nixlore.dev>
-References: <433654@nixpkgs.nixlore.dev> <433654.rc2282407025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
+Date: Wed, 20 Aug 2025 13:16:44 +0000
+Message-ID: <433722.rc2288144755@nixpkgs.nixlore.dev>
+In-Reply-To: <433722.rc2287852281@nixpkgs.nixlore.dev>
+References: <433722@nixpkgs.nixlore.dev> <433722.rc2287852281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433654#discussion_r2288095174
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2288144755
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -23,15 +23,17 @@ let
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3196,6 +3196,41 @@ with haskellLib;
 > [...]
->      url = "https://github.com/Nexus-Mods/NexusMods.App.git";
->      rev = "refs/tags/v${finalAttrs.version}";
-> -    hash = "sha256-B2gIRVeaTwYEnESMovwEJgdmLwRNA7/nJs7opNhiyyA=";
-> +    hash = "sha256-WI6ulYDPOBGGt3snimCHswuIaII1aWNT/TZqvJxrQRQ=";
->      fetchSubmodules = true;
->    };
->  
-> +  gameHashes = callPackage ./game-hashes { };
+> +
+> +  # 2025-8-13: Too strict bound on tasty <1.15; relaxed on Hackage as of today
+> +  smtlib-backends-tests = doJailbreak super.smtlib-backends-tests;
+> +
+> +  # 2025-8-13: the test suite depends on Z3 being available at run time
+> +  smtlib-backends-process = overrideCabal (drv: {
+> +    testSystemDepends = (drv.testSystemDepends or [ ]) ++ [ pkgs.z3 ];
+> +  }) super.smtlib-backends-process;
 
-Yeah, `gameHashes`' update script is called manually in `nexumods-app`'s update script.
+Done!
 
-I'll remove `gameHashes.updateScript` to avoid confusion.
+I must say I'm totally confused about distinction between -nix and -common, although I did read the docs. To me, the fact that a test suite depends on Z3 is an objective fact of reality rather than a nix-specific detail, that's why I put it in -common initially. Due to all the confusion, If it was for me, I'd probably just keep one configuration file... But I have no stake in this game, so I did as you said.
