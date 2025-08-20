@@ -1,15 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pip: fix build failure caused by sphinx-8.2.3
-Date: Wed, 20 Aug 2025 22:33:45 +0000
-Message-ID: <430459.merged.1755729225@nixpkgs.nixlore.dev>
-In-Reply-To: <430459@nixpkgs.nixlore.dev>
-References: <430459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: 7.0 -> 9.0
+Date: Wed, 20 Aug 2025 22:46:52 +0000
+Message-ID: <430115.c3208294140@nixpkgs.nixlore.dev>
+In-Reply-To: <430115@nixpkgs.nixlore.dev>
+References: <430115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430115#issuecomment-3208294140
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46b5bc30beaec7b2a6a64966289e8fda08b73b9e.
+seems to break veridian https://hydra.nixos.org/build/305196794
+
+Can it be fixed?
