@@ -1,15 +1,20 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp: 11.29.0 -> 11.30.0
-Date: Wed, 20 Aug 2025 17:38:51 +0000
-Message-ID: <435207.merged.1755711531@nixpkgs.nixlore.dev>
-In-Reply-To: <435207@nixpkgs.nixlore.dev>
-References: <435207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] floorp: 11.29.0 -> 11.30.0
+Date: Wed, 20 Aug 2025 17:39:33 +0000
+Message-ID: <435334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435207
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d26611c3c38960461fc47d28ff3ac749c40e7a3.
+Bot-based backport to `release-25.05`, triggered by a label in #435207.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435334
+base-commit: e3efe951932a5218184103ab4fe996ba3b6ad877
