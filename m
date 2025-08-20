@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vencord: 1.12.10 -> 1.12.12
-Date: Wed, 20 Aug 2025 08:15:20 +0000
-Message-ID: <435199.merged.1755677720@nixpkgs.nixlore.dev>
-In-Reply-To: <435199@nixpkgs.nixlore.dev>
-References: <435199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 141.0.3-1 -> 142.0.1
+Date: Wed, 20 Aug 2025 08:16:28 +0000
+Message-ID: <435116.r3135344874@nixpkgs.nixlore.dev>
+In-Reply-To: <435116@nixpkgs.nixlore.dev>
+References: <435116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435199
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435116#pullrequestreview-3135344874
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4fd1f307ef8f77eb074781313531e9c34f9f36e1.
+For the future: Can you add the release notes as well as the references to fixed CVEs into your commit message? That way, it becomes much easier to `git log --grep CVE-<...>` to see if a security issue was addressed yet.
+
+It'd be nice if you edited this PRs commit too. I updated the PR description with the relevant details already, just needs a copy-paste + push.
