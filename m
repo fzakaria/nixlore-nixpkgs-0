@@ -1,59 +1,46 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] workflows: support cachix in forks
-Date: Wed, 20 Aug 2025 15:03:40 +0000
-Message-ID: <435294.patch.025424913f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] workflows: never push source to cachix
+Date: Wed, 20 Aug 2025 15:03:41 +0000
+Message-ID: <435294.patch.2400bdf0d4d4@nixpkgs.nixlore.dev>
 In-Reply-To: <435294@nixpkgs.nixlore.dev>
 References: <435294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294/commits/025424913f19dfbee0c791c68619142b94a0e6f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435294/commits/2400bdf0d4d4c408964525b4d5f12c33647aa708
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows setting up a custom cachix cache in a contributor's fork.
-That's most valuable when working on CI itself, testing and interating
-in a fork. It's required when working on cachix related features
-directly.
+Pushing the source path to cachix is pointless, because the only source
+we're using is Nixpkgs - and that will always be available already via
+checkout. No need to ever substitute it, so no need to push it either.
 ---
- .github/workflows/build.yml | 7 ++++---
- .github/workflows/check.yml | 7 ++++---
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ .github/workflows/build.yml | 1 +
+ .github/workflows/check.yml | 1 +
+ 2 files changed, 2 insertions(+)
 
 diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index ef3c71ca4fbe..60aed67cea03 100644
+index 60aed67cea03..3b289413e6fb 100644
 --- a/.github/workflows/build.yml
 +++ b/.github/workflows/build.yml
-@@ -61,9 +61,10 @@ jobs:
- 
-       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-         with:
--          # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
--          name: nixpkgs-ci
--          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-+          # The nixpkgs-ci cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-+          name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
-+          extraPullNames: nixpkgs-ci
-+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+@@ -65,6 +65,7 @@ jobs:
+           name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
+           extraPullNames: nixpkgs-ci
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
++          pushFilter: -source$
  
        - run: nix-env --install -f pinned -A nix-build-uncached
  
 diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index c06729fa7f5d..d58358e23aa7 100644
+index d58358e23aa7..3dbbb9d2dff7 100644
 --- a/.github/workflows/check.yml
 +++ b/.github/workflows/check.yml
-@@ -112,9 +112,10 @@ jobs:
- 
-       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-         with:
--          # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
--          name: nixpkgs-ci
--          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-+          # The nixpkgs-ci cache should not be trusted or used outside of Nixpkgs and its forks' CI.
-+          name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
-+          extraPullNames: nixpkgs-ci
-+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+@@ -116,6 +116,7 @@ jobs:
+           name: ${{ vars.CACHIX_NAME || 'nixpkgs-ci' }}
+           extraPullNames: nixpkgs-ci
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
++          pushFilter: -source$
  
        - name: Build codeowners validator
          run: nix-build trusted/ci --arg nixpkgs ./pinned -A codeownersValidator
