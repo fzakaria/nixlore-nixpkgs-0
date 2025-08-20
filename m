@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.14 -> 0.2.15
-Date: Wed, 20 Aug 2025 21:37:07 +0000
-Message-ID: <434076.merged.1755725827@nixpkgs.nixlore.dev>
-In-Reply-To: <434076@nixpkgs.nixlore.dev>
-References: <434076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebrowser: 2.40.1 -> 2.42.5, add update script
+Date: Wed, 20 Aug 2025 21:39:35 +0000
+Message-ID: <434216.merged.1755725975@nixpkgs.nixlore.dev>
+In-Reply-To: <434216@nixpkgs.nixlore.dev>
+References: <434216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434216
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bb0f9d2999c23755777efd01d4c7dab3e4113bc.
+Merged into master as 4d02d55073941562e89437ea65417ec653d00f68.
