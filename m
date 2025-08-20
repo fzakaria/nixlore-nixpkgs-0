@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e1s: 1.0.49 -> 1.0.50
-Date: Wed, 20 Aug 2025 17:20:04 +0000
-Message-ID: <435287.c3207363394@nixpkgs.nixlore.dev>
-In-Reply-To: <435287@nixpkgs.nixlore.dev>
-References: <435287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers-list: update c4thebomb -> c4patino and add gpg key
+Date: Wed, 20 Aug 2025 17:22:24 +0000
+Message-ID: <435328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435287#issuecomment-3207363394
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435328
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #416182.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435328
+base-commit: 92aed5bd9797ad47b515746e4082745e2794ab81
