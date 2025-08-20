@@ -1,19 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.numpy_1: unpin Cython
-Date: Wed, 20 Aug 2025 11:37:48 +0000
-Message-ID: <435176.r3136180584@nixpkgs.nixlore.dev>
-In-Reply-To: <435176@nixpkgs.nixlore.dev>
-References: <435176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: 0.4.1 -> 0.4.2
+Date: Wed, 20 Aug 2025 11:37:50 +0000
+Message-ID: <435237.c3205849245@nixpkgs.nixlore.dev>
+In-Reply-To: <435237@nixpkgs.nixlore.dev>
+References: <435237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435176#pullrequestreview-3136180584
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435237#issuecomment-3205849245
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Unpinning python doesn't break newer python versions and enables building numpy for python 3.11 which is necessary for blender to work. Thank you.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Command: `nixpkgs-review pr 435237`
+Commit: `c7cbb23678d66125afa471881140f1a05003c2b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tdf
