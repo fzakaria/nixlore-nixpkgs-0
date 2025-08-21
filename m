@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] go,buildGoModule: 1.24 -> 1.25; go_1_23,buildGo123Module: remove
-Date: Thu, 21 Aug 2025 07:06:51 +0000
-Message-ID: <433348.merged.1755760011@nixpkgs.nixlore.dev>
-In-Reply-To: <433348@nixpkgs.nixlore.dev>
-References: <433348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chickenPackages.chickenEggs: Adapt update script to infrastructure changes
+Date: Thu, 21 Aug 2025 07:14:01 +0000
+Message-ID: <433457.c3209306957@nixpkgs.nixlore.dev>
+In-Reply-To: <433457@nixpkgs.nixlore.dev>
+References: <433457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433348
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433457#issuecomment-3209306957
+X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 876dc057be2de9b16b85fd3849d25c22835a32f6.
+@nagy Very good, let's switch over to your suggested approach then! @mario-goulart Thanks for making the repos also available via HTTPS - the fact that they were only accessible via the plain `git` protocol made me shy away from using it. The only drawback compared to using the index is that it doesn't allow us to (conveniently) access old egg versions but that shouldn't be an issue. I'll close this PR here to preserve it for future reference and make a new one!
