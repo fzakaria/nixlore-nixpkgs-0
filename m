@@ -1,25 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] various: move to by-name
-Date: Thu, 21 Aug 2025 13:28:21 +0000
-Message-ID: <435514.rc2291068936@nixpkgs.nixlore.dev>
-In-Reply-To: <435514.patch.1535d4e5048a@nixpkgs.nixlore.dev>
-References: <435514@nixpkgs.nixlore.dev> <435514.patch.1535d4e5048a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: add completions and adopt
+Date: Thu, 21 Aug 2025 13:29:39 +0000
+Message-ID: <435549.r3140696993@nixpkgs.nixlore.dev>
+In-Reply-To: <435549@nixpkgs.nixlore.dev>
+References: <435549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514#discussion_r2291068936
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435549#pullrequestreview-3140696993
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epkowa/package.nix b/pkgs/by-name/ep/epkowa/package.nix
-> @@ -474,7 +474,7 @@ in
->  let
->    fwdir = symlinkJoin {
->      name = "esci-firmware-dir";
-> -    paths = lib.mapAttrsToList (name: value: value + /share/esci) plugins;
-> +    paths = lib.mapAttrsToList (name: value: value + "/share/esci") plugins;
+Approved.
 
-Does nixpkgs-vet trigger on this? If yes, that's probably a bug.
-
-cc @philiptaron
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
