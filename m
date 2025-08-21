@@ -1,18 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-kms: skip bulk updates
-Date: Thu, 21 Aug 2025 23:37:45 +0000
-Message-ID: <435709.c3212429430@nixpkgs.nixlore.dev>
-In-Reply-To: <435709@nixpkgs.nixlore.dev>
-References: <435709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default.nix: say which old Nix version is being used
+Date: Thu, 21 Aug 2025 23:38:34 +0000
+Message-ID: <435683.r3142577233@nixpkgs.nixlore.dev>
+In-Reply-To: <435683@nixpkgs.nixlore.dev>
+References: <435683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435709#issuecomment-3212429430
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435683#pullrequestreview-3142577233
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will also close two similar gitUpdater PRs.
+Approved.
 
-Why close them? `passthru.updateScript` is still honored by @r-ryantm.
-You could set `passthru.skipBulkUpdate` in those PRs too.
+LGTM, would hardly fail due to the fallback.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
