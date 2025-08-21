@@ -1,15 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [tracking] Superfluous definition of CMAKE_BUILD_TYPE
-Date: Thu, 21 Aug 2025 04:30:43 +0000
-Message-ID: <427019.c3208958665@nixpkgs.nixlore.dev>
-In-Reply-To: <427019@nixpkgs.nixlore.dev>
-References: <427019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] img4tool: init at 217
+Date: Thu, 21 Aug 2025 12:40:02 +0000
+Message-ID: <426901.merged.1755780002@nixpkgs.nixlore.dev>
+In-Reply-To: <426901@nixpkgs.nixlore.dev>
+References: <426901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427019#issuecomment-3208958665
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426901
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FEX was fixed in #431921 so can be checked off the list
+Merged into master as f94208fc4206ae255e54bdbf02e56f9c0347eb28.
