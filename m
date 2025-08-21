@@ -1,8 +1,8 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-cloud-asset: use gitUpdater
-Date: Thu, 21 Aug 2025 23:36:43 +0000
-Message-ID: <434277.closed.1755819403@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 23:46:44 +0000
+Message-ID: <434277.reopened.1755820004@nixpkgs.nixlore.dev>
 In-Reply-To: <434277@nixpkgs.nixlore.dev>
 References: <434277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
