@@ -1,48 +1,55 @@
-From: "aln730" <arnavgawas707@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_Update_Request:_topiary_0.6.0_=E2=86=92_0.6.1?=
-Date: Thu, 21 Aug 2025 19:47:22 +0000
-Message-ID: <435648.patch.6ce4203ef49e@nixpkgs.nixlore.dev>
-In-Reply-To: <435648@nixpkgs.nixlore.dev>
-References: <435648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/orca: Be careful about setting the display-manager path
+Date: Thu, 21 Aug 2025 19:48:17 +0000
+Message-ID: <435649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435648/commits/6ce4203ef49e7a39174c4273b93bff6698817563
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435649
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topiary/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Without this `mkIf`, it was accidentally disabling `getty@tty1.service` on non-display-manager systems.
 
-diff --git a/pkgs/by-name/to/topiary/package.nix b/pkgs/by-name/to/topiary/package.nix
-index 9391a437a739..58e52414521e 100644
---- a/pkgs/by-name/to/topiary/package.nix
-+++ b/pkgs/by-name/to/topiary/package.nix
-@@ -11,19 +11,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topiary";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "tweag";
-     repo = "topiary";
-     tag = "v${version}";
--    hash = "sha256-nRVxjdEtYvgF8Vpw0w64hUd1scZh7f+NjFtbTg8L5Qc=";
-+    hash = "sha256-CyqZhkzAOqC3xWhwUzCpkDO0UFsO0S4/3sV7zIILiVg=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  cargoHash = "sha256-EqalIF1wx3F/5CiD21IaYsPdks6Mv1VfwL8OTRWsWaU=";
-+  cargoHash = "sha256-akAjn9a7dMwjPSNveDY2KJ62evjHCAWpRR3A7Ghkb5A=";
-+
-+  # Tests fail on CI
-+  doCheck = false;
- 
-   # https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2542418786
-   depsExtraArgs.postBuild = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435649
+base-commit: e09c97f5382e87fe32d5dc828e48aa36a4d193b1
