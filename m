@@ -1,27 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fio-plot: 1.1.16
-Date: Thu, 21 Aug 2025 18:32:36 +0000
-Message-ID: <435004.rc2291843320@nixpkgs.nixlore.dev>
-In-Reply-To: <435004.rc2290432430@nixpkgs.nixlore.dev>
-References: <435004@nixpkgs.nixlore.dev> <435004.rc2290432430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frigate: 0.15.2 -> 0.16.0
+Date: Thu, 21 Aug 2025 18:41:52 +0000
+Message-ID: <434881.rc2291860509@nixpkgs.nixlore.dev>
+In-Reply-To: <434881.patch.932a20ef923f@nixpkgs.nixlore.dev>
+References: <434881@nixpkgs.nixlore.dev> <434881.patch.932a20ef923f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435004#discussion_r2291843320
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434881#discussion_r2291860509
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyan3/default.nix b/pkgs/development/python-modules/pyan3/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  pythonImportsCheck = [ "pyan" ];
-> +
-> +  meta = {
-> +    description = "Static call graph generator. The official Python 3 version.";
-> +    homepage = "https://github.com/Technologicat/pyan";
-> +    license = lib.licenses.gpl2;
-> +    maintainers = with lib.maintainers; [ johnrichardrinehart ];
-> +  };
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -549,6 +560,23 @@ in
+>                add_header Cache-Control "public";
+>              '';
+>            };
+> +          "/locales/" = {
+> +            root = cfg.package.web;
+> +            extraCofnig = ''
 
-This is a package. It does not have a mainProgram. At least not how it is used here.
+`extraConfig`
