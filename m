@@ -1,78 +1,112 @@
 From: "sdubey-ks" <sdubey@keepersecurity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.aioice: init at 0.9.0
-Date: Thu, 21 Aug 2025 08:07:56 +0000
-Message-ID: <435507.patch.848968fff1bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.aiortc: init at 1.5.0
+Date: Thu, 21 Aug 2025 08:07:57 +0000
+Message-ID: <435507.patch.ecf2bdef9ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <435507@nixpkgs.nixlore.dev>
 References: <435507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435507/commits/848968fff1bcbbaf58a74cce4efc805609ef58c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435507/commits/ecf2bdef9ad8881e5e94ec2a61e753ad73952c76
 X-GitHub-Login: sdubey-ks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioice/default.nix         | 39 +++++++++++++++++++
+ .../python-modules/aiortc/default.nix         | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioice/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiortc/default.nix
 
-diff --git a/pkgs/development/python-modules/aioice/default.nix b/pkgs/development/python-modules/aioice/default.nix
+diff --git a/pkgs/development/python-modules/aiortc/default.nix b/pkgs/development/python-modules/aiortc/default.nix
 new file mode 100644
-index 000000000000..325464e59c0e
+index 000000000000..c49e47010787
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioice/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/aiortc/default.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
-+  attrs,
++  pkg-config,
++  ffmpeg,
++  libvpx,
++  libopus,
++  srtp,
++  av,
++  cryptography,
++  numpy,
++  pyee,
 +  dnspython,
 +  netifaces,
-+  ifaddr,
++  google-crc32c,
++  pyopenssl,
++  aioice,
++  pylibsrtp,
++  audioop-lts,
++  pythonAtLeast,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aioice";
-+  version = "0.9.0";
++  pname = "aiortc";
++  version = "1.5.0";
++
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-/CQBscS24ZNy6q6qKP0b2cv2sOQS5IYlKXxTtJXuvR4=";
++    hash = "sha256-grQTHYT4YuJOHDVQtz94QSzJVUFAoldVd+s/BGdbutI=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    attrs
-+    dnspython
-+    netifaces
-+    ifaddr
++  build-system = [
++    setuptools
++    pkg-config
++  ];
++  buildInputs = [
++    ffmpeg
++    libvpx
++    libopus
++    srtp
 +  ];
 +
-+  pythonImportsCheck = [ "aioice" ];
++  dependencies = [
++    av
++    cryptography
++    numpy
++    pyee
++    dnspython
++    netifaces
++    google-crc32c
++    pyopenssl
++    aioice
++    pylibsrtp
++  ]
++  ++ lib.optionals (pythonAtLeast "3.13") [
++    audioop-lts
++  ];
++
++  pythonImportsCheck = [ "aiortc" ];
++
++  dontCheckRuntimeDeps = true; # Avoid runtime dependency checks that may fail due to missing ffmpeg or other media libraries.
 +
 +  meta = {
-+    description = "ICE (Interactive Connectivity Establishment) library for asyncio";
-+    homepage = "https://github.com/aiortc/aioice";
++    description = "WebRTC and ORTC implementation for Python using asyncio";
++    homepage = "https://github.com/aiortc/aiortc";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ sdubey-ks ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e722cfc7ae0c..dd8ab51bfa0a 100644
+index dd8ab51bfa0a..26e5004b18e0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -338,6 +338,8 @@ self: super: with self; {
+@@ -450,6 +450,8 @@ self: super: with self; {
  
-   aiohwenergy = callPackage ../development/python-modules/aiohwenergy { };
+   aiorpcx = callPackage ../development/python-modules/aiorpcx { };
  
-+  aioice = callPackage ../development/python-modules/aioice { };
++  aiortc = callPackage ../development/python-modules/aiortc { };
 +
-   aioimaplib = callPackage ../development/python-modules/aioimaplib { };
+   aiortm = callPackage ../development/python-modules/aiortm { };
  
-   aioimmich = callPackage ../development/python-modules/aioimmich { };
+   aiortsp = callPackage ../development/python-modules/aiortsp { };
