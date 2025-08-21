@@ -1,44 +1,56 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci: disable aliases in CI's pkgs instance
-Date: Thu, 21 Aug 2025 17:36:51 +0000
-Message-ID: <435622.patch.13605ada4d47@nixpkgs.nixlore.dev>
-In-Reply-To: <435622@nixpkgs.nixlore.dev>
-References: <435622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] firefox-{beta,devedition}-unwrapped: 142.0b9 -> 143.0b2 (+ nss_latest: 3.114 -> 3.115, nss_3_114: init)
+Date: Thu, 21 Aug 2025 17:38:54 +0000
+Message-ID: <435623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435622/commits/13605ada4d475bd6c100ca2b1a75b1dd2c201ff6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435623
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures we don't accidentally use aliases in the nixpkgs shell or
-other places that depend on the CI-pinned pkgs instance.
+https://www.firefox.com/en-US/firefox/143.0beta/releasenotes/
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_115.rst
 
-Nixpkgs generally — and CI specifically — do not use aliases, because we
-want to ensure they are not load-bearing and can be removed safely.
+## Things done
 
-See: https://github.com/NixOS/nixpkgs/blob/ce9979ec1c/pkgs/top-level/release-outpaths.nix#L28
-(cherry picked from commit f646e56d7af1aded3eea109b949a4acdd925f307)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 6aa82cb716e5..da6e3f877e3b 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -17,7 +17,12 @@ let
-     else
-       nixpkgs;
- 
--  pkgs = import nixpkgs' { inherit system; };
-+  pkgs = import nixpkgs' {
-+    inherit system;
-+    # Nixpkgs generally — and CI specifically — do not use aliases,
-+    # because we want to ensure they are not load-bearing.
-+    allowAliases = false;
-+  };
- 
-   fmt =
-     let
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435623
+base-commit: 763ef459b3847d4f58c3994f264a4bf35f3c215e
