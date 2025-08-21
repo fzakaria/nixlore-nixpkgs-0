@@ -1,17 +1,29 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.certmgr.{command,systemd}: fix tests
-Date: Thu, 21 Aug 2025 18:06:23 +0000
-Message-ID: <435141.c3211597129@nixpkgs.nixlore.dev>
-In-Reply-To: <435141@nixpkgs.nixlore.dev>
-References: <435141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/test: init
+Date: Thu, 21 Aug 2025 18:08:27 +0000
+Message-ID: <435547.rc2291794666@nixpkgs.nixlore.dev>
+In-Reply-To: <435547.patch.534d41ee9c97@nixpkgs.nixlore.dev>
+References: <435547@nixpkgs.nixlore.dev> <435547.patch.534d41ee9c97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435141#issuecomment-3211597129
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#discussion_r2291794666
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I must say I barely remember how this stuff ties together. I'm mostly baffled by the extra config -- is it that any config at all loses the defaults, and therefore you need to set everything?
+> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+> @@ -0,0 +1,70 @@
+> [...]
+> +    name: PR
+> +    needs: [prepare]
+> +    uses: ./.github/workflows/pr.yml
+> +    # Those are not actually used on pull_request, but will throw an error if not set.
+> +    permissions:
+> +      issues: write
+> +      pull-requests: write
+> +      statuses: write
 
-The StateDir shenanigans are probably fine considering it's just a test but I guess one could have considered overriding the preStart of cfssl itself. I'm not even sure if I think that's really any better, but maybe fewer moving parts to synchronize.
+`pull_request` event-triggered runs do not have access to `write` permissions if the PR is from a fork.
+
+> Workflows triggered via `pull_request_target` have write permission to the target repository. They also have access to target repository secrets. The same is true for workflows triggered on `pull_request` from a branch in the same repository, but not from external forks.
