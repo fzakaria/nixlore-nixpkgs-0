@@ -1,56 +1,39 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-tools: 1.33.0 -> 1.34.0
-Date: Thu, 21 Aug 2025 08:16:32 +0000
-Message-ID: <435510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-tools: 1.33.0 -> 1.34.0
+Date: Thu, 21 Aug 2025 08:16:33 +0000
+Message-ID: <435510.patch.67cbd7414c36@nixpkgs.nixlore.dev>
+In-Reply-To: <435510@nixpkgs.nixlore.dev>
+References: <435510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435510/commits/67cbd7414c36709528b051a40ca199303dbeb268
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
+ pkgs/by-name/cr/cri-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc @NixOS/podman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435510
-base-commit: 02b90df8371b83f861582471940739f2bb4484e2
+diff --git a/pkgs/by-name/cr/cri-tools/package.nix b/pkgs/by-name/cr/cri-tools/package.nix
+index 13a301626b67..3a35a2c682d1 100644
+--- a/pkgs/by-name/cr/cri-tools/package.nix
++++ b/pkgs/by-name/cr/cri-tools/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule rec {
+   pname = "cri-tools";
+-  version = "1.33.0";
++  version = "1.34.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = "cri-tools";
+     rev = "v${version}";
+-    hash = "sha256-KxckDpZ3xfD+buCGrQ+udJF0X2D9sg/d3TLSQEcWyV4=";
++    hash = "sha256-nWbxPw8lz1FYLHXJ2G4kzOl5nBPXSl4nEJ9KgzS/wmA=";
+   };
+ 
+   vendorHash = null;
