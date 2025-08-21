@@ -1,69 +1,74 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cargo-tauri_1: cleanup dependencies
-Date: Thu, 21 Aug 2025 23:59:20 +0000
-Message-ID: <435717.patch.1f9e69f7535e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cargo-tauri_1: 1.8.1 -> 1.6.6
+Date: Thu, 21 Aug 2025 23:59:21 +0000
+Message-ID: <435717.patch.e3a9a74a5e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <435717@nixpkgs.nixlore.dev>
 References: <435717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435717/commits/1f9e69f7535e03f12e103bf2a655681a9cca6955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435717/commits/e3a9a74a5e3e7fdcdf71a2b79dd7a74dddc7a229
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the {,webkit}gtk dependencies that aren't directly used by
-the CLI, while explicitly declaring the some dependencies that
-were previously being pulled in through {,webkit}gtk or just vendored by
-crates
+This appears to be a downgrade, but is actually a upgrade!
+
+Previously this package tracked the main `tauri` crate, and not the
+actual CLI. Oops.
+
+Diff: https://github.com/tauri-apps/tauri/compare/tauri-v1.8.1...tauri-cli-v1.6.6
+
+Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v1.6.6
 ---
- pkgs/by-name/ca/cargo-tauri_1/package.nix | 26 ++++++++++++-----------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/by-name/ca/cargo-tauri_1/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-tauri_1/package.nix b/pkgs/by-name/ca/cargo-tauri_1/package.nix
-index 9c82a73ca686..0facf494764b 100644
+index 0facf494764b..fd19b708fdcd 100644
 --- a/pkgs/by-name/ca/cargo-tauri_1/package.nix
 +++ b/pkgs/by-name/ca/cargo-tauri_1/package.nix
-@@ -1,14 +1,13 @@
- {
+@@ -2,7 +2,6 @@
    lib,
    stdenv,
--  rustPlatform,
-+  bzip2,
-   fetchFromGitHub,
--  cargo-tauri,
--  gtk3,
--  libsoup_2_4,
--  openssl,
+   bzip2,
+-  fetchFromGitHub,
    pkg-config,
--  webkitgtk_4_0,
-+  rustPlatform,
-+  xz,
-+  zstd,
-+  cargo-tauri,
+   rustPlatform,
+   xz,
+@@ -11,28 +10,25 @@
  }:
  
  cargo-tauri.overrideAttrs (
-@@ -39,13 +38,16 @@ cargo-tauri.overrideAttrs (
+-  newAttrs: oldAttrs: {
+-    version = "1.8.1";
++  finalAttrs: oldAttrs: {
++    version = "1.6.6";
+ 
+-    src = fetchFromGitHub {
+-      owner = "tauri-apps";
+-      repo = "tauri";
+-      rev = "tauri-v${newAttrs.version}";
+-      hash = "sha256-z8dfiLghN6m95PLCMDgpBMNo+YEvvsGN9F101fAcVF4=";
++    src = oldAttrs.src.override {
++      hash = "sha256-UE/mJ0WdbVT4E1YuUCtu80UB+1WR+KRWs+4Emy3Nclc=";
+     };
+ 
+     # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+     # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+-    sourceRoot = "${newAttrs.src.name}/tooling/cli";
++    sourceRoot = "${finalAttrs.src.name}/tooling/cli";
+ 
+     cargoDeps = rustPlatform.fetchCargoVendor {
+-      inherit (newAttrs)
++      inherit (finalAttrs)
+         pname
+         version
+         src
+         sourceRoot
+         ;
+-      hash = "sha256-t5sR02qC06H7A2vukwyZYKA2XMVUzJrgIOYuNSf42mE=";
++      hash = "sha256-kAaq6Kam3e5n8569Y4zdFEiClI8q97XFX1hBD7NkUqw=";
+     };
+ 
      nativeBuildInputs = oldAttrs.nativeBuildInputs or [ ] ++ [ pkg-config ];
- 
-     buildInputs = [
--      openssl
-+      # Required by `zip` in `tauri-bundler`
-+      bzip2
-+      zstd
-     ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      gtk3
--      libsoup_2_4
--      webkitgtk_4_0
--    ];
-+    # Required by `rpm` in `tauri-bundler`
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ xz ];
-+
-+    env = {
-+      ZSTD_SYS_USE_PKG_CONFIG = true;
-+    };
- 
-     passthru = {
-       inherit (oldAttrs.passthru) hook;
