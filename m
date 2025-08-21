@@ -1,211 +1,141 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/40] gutenprint: move to by-name
-Date: Thu, 21 Aug 2025 16:51:20 +0000
-Message-ID: <435614.patch.634dd2f74375@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/40] cups-pk-helper: move to by-name
+Date: Thu, 21 Aug 2025 16:51:21 +0000
+Message-ID: <435614.patch.f881edd2302b@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/634dd2f743756b6461f6f89dcb4b3ba880a27d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/f881edd2302b954fc745effb1f1783391bbcd2d3
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/gutenprint/package.nix   | 82 ++++++++++++++++++++++++
- pkgs/misc/drivers/gutenprint/default.nix | 82 ------------------------
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 82 insertions(+), 84 deletions(-)
- create mode 100644 pkgs/by-name/gu/gutenprint/package.nix
- delete mode 100644 pkgs/misc/drivers/gutenprint/default.nix
+ pkgs/by-name/cu/cups-pk-helper/package.nix | 47 ++++++++++++++++++++++
+ pkgs/misc/cups/cups-pk-helper.nix          | 47 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 47 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/cu/cups-pk-helper/package.nix
+ delete mode 100644 pkgs/misc/cups/cups-pk-helper.nix
 
-diff --git a/pkgs/by-name/gu/gutenprint/package.nix b/pkgs/by-name/gu/gutenprint/package.nix
+diff --git a/pkgs/by-name/cu/cups-pk-helper/package.nix b/pkgs/by-name/cu/cups-pk-helper/package.nix
 new file mode 100644
-index 000000000000..385e8491546c
+index 000000000000..ede219235422
 --- /dev/null
-+++ b/pkgs/by-name/gu/gutenprint/package.nix
-@@ -0,0 +1,82 @@
-+# this package was called gimp-print in the past
++++ b/pkgs/by-name/cu/cups-pk-helper/package.nix
+@@ -0,0 +1,47 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchurl,
-+  makeWrapper,
++  intltool,
 +  pkg-config,
-+  ijs,
-+  zlib,
-+  gimp2Support ? false,
-+  gimp,
-+  cupsSupport ? true,
++  glib,
++  polkit,
 +  cups,
-+  libusb1,
-+  perl,
++  fetchpatch,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "gutenprint";
-+  version = "5.3.5";
++  version = "0.2.6";
++  pname = "cups-pk-helper";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/gimp-print/gutenprint-${version}.tar.xz";
-+    hash = "sha256-9an0feKFMLGuIGnPvGR6mmQbruq+gJuw7ys+xblmjXA=";
++    url = "https://www.freedesktop.org/software/cups-pk-helper/releases/cups-pk-helper-${version}.tar.xz";
++    sha256 = "0a52jw6rm7lr5nbyksiia0rn7sasyb5cjqcb95z1wxm2yprgi6lm";
 +  };
 +
-+  strictDeps = true;
 +  nativeBuildInputs = [
-+    makeWrapper
 +    pkg-config
-+  ]
-+  ++ lib.optionals cupsSupport [
-+    cups
-+    perl
-+  ]; # for cups-config
++    intltool
++  ];
 +  buildInputs = [
-+    ijs
-+    zlib
-+  ]
-+  ++ lib.optionals gimp2Support [
-+    gimp.gtk
-+    gimp
-+  ]
-+  ++ lib.optionals cupsSupport [
++    glib
++    polkit
 +    cups
-+    libusb1
-+    perl
 +  ];
 +
-+  configureFlags = lib.optionals cupsSupport [
-+    "--disable-static-genppd" # should be harmless on NixOS
++  patches = [
++    # Don't use etc/dbus-1/system.d
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/cups-pk-helper/cups-pk-helper/merge_requests/2.patch";
++      sha256 = "1kamhr5kn8c1y0q8xbip0fgr7maf3dyddlvab4n0iypk7rwwikl0";
++    })
 +  ];
-+
-+  # FIXME: hacky because we modify generated configure, but I haven't found a better way.
-+  # makeFlags doesn't change this everywhere (e.g. in cups-genppdupdate).
-+  preConfigure =
-+    lib.optionalString cupsSupport ''
-+      sed -i \
-+        -e "s,cups_conf_datadir=.*,cups_conf_datadir=\"$out/share/cups\",g" \
-+        -e "s,cups_conf_serverbin=.*,cups_conf_serverbin=\"$out/lib/cups\",g" \
-+        -e "s,cups_conf_serverroot=.*,cups_conf_serverroot=\"$out/etc/cups\",g" \
-+        configure
-+    ''
-+    + lib.optionalString gimp2Support ''
-+      sed -i \
-+        -e "s,gimp2_plug_indir=.*,gimp2_plug_indir=\"$out/lib/gimp/${gimp.majorVersion}\",g" \
-+        configure
-+    '';
-+
-+  enableParallelBuilding = true;
-+
-+  # Testing is very, very long.
-+  # doCheck = true;
 +
 +  meta = with lib; {
-+    description = "Ghostscript and cups printer drivers";
-+    homepage = "https://sourceforge.net/projects/gimp-print/";
++    description = "PolicyKit helper to configure cups with fine-grained privileges";
++    homepage = "https://www.freedesktop.org/wiki/Software/cups-pk-helper/";
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
-+    isGutenprint = true;
++    maintainers = [ maintainers.bjornfor ];
 +  };
 +}
-diff --git a/pkgs/misc/drivers/gutenprint/default.nix b/pkgs/misc/drivers/gutenprint/default.nix
+diff --git a/pkgs/misc/cups/cups-pk-helper.nix b/pkgs/misc/cups/cups-pk-helper.nix
 deleted file mode 100644
-index 385e8491546c..000000000000
---- a/pkgs/misc/drivers/gutenprint/default.nix
+index ede219235422..000000000000
+--- a/pkgs/misc/cups/cups-pk-helper.nix
 +++ /dev/null
-@@ -1,82 +0,0 @@
--# this package was called gimp-print in the past
+@@ -1,47 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  stdenv,
 -  fetchurl,
--  makeWrapper,
+-  intltool,
 -  pkg-config,
--  ijs,
--  zlib,
--  gimp2Support ? false,
--  gimp,
--  cupsSupport ? true,
+-  glib,
+-  polkit,
 -  cups,
--  libusb1,
--  perl,
+-  fetchpatch,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "gutenprint";
--  version = "5.3.5";
+-  version = "0.2.6";
+-  pname = "cups-pk-helper";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/gimp-print/gutenprint-${version}.tar.xz";
--    hash = "sha256-9an0feKFMLGuIGnPvGR6mmQbruq+gJuw7ys+xblmjXA=";
+-    url = "https://www.freedesktop.org/software/cups-pk-helper/releases/cups-pk-helper-${version}.tar.xz";
+-    sha256 = "0a52jw6rm7lr5nbyksiia0rn7sasyb5cjqcb95z1wxm2yprgi6lm";
 -  };
 -
--  strictDeps = true;
 -  nativeBuildInputs = [
--    makeWrapper
 -    pkg-config
--  ]
--  ++ lib.optionals cupsSupport [
--    cups
--    perl
--  ]; # for cups-config
+-    intltool
+-  ];
 -  buildInputs = [
--    ijs
--    zlib
--  ]
--  ++ lib.optionals gimp2Support [
--    gimp.gtk
--    gimp
--  ]
--  ++ lib.optionals cupsSupport [
+-    glib
+-    polkit
 -    cups
--    libusb1
--    perl
 -  ];
 -
--  configureFlags = lib.optionals cupsSupport [
--    "--disable-static-genppd" # should be harmless on NixOS
+-  patches = [
+-    # Don't use etc/dbus-1/system.d
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/cups-pk-helper/cups-pk-helper/merge_requests/2.patch";
+-      sha256 = "1kamhr5kn8c1y0q8xbip0fgr7maf3dyddlvab4n0iypk7rwwikl0";
+-    })
 -  ];
--
--  # FIXME: hacky because we modify generated configure, but I haven't found a better way.
--  # makeFlags doesn't change this everywhere (e.g. in cups-genppdupdate).
--  preConfigure =
--    lib.optionalString cupsSupport ''
--      sed -i \
--        -e "s,cups_conf_datadir=.*,cups_conf_datadir=\"$out/share/cups\",g" \
--        -e "s,cups_conf_serverbin=.*,cups_conf_serverbin=\"$out/lib/cups\",g" \
--        -e "s,cups_conf_serverroot=.*,cups_conf_serverroot=\"$out/etc/cups\",g" \
--        configure
--    ''
--    + lib.optionalString gimp2Support ''
--      sed -i \
--        -e "s,gimp2_plug_indir=.*,gimp2_plug_indir=\"$out/lib/gimp/${gimp.majorVersion}\",g" \
--        configure
--    '';
--
--  enableParallelBuilding = true;
--
--  # Testing is very, very long.
--  # doCheck = true;
 -
 -  meta = with lib; {
--    description = "Ghostscript and cups printer drivers";
--    homepage = "https://sourceforge.net/projects/gimp-print/";
+-    description = "PolicyKit helper to configure cups with fine-grained privileges";
+-    homepage = "https://www.freedesktop.org/wiki/Software/cups-pk-helper/";
 -    license = licenses.gpl2Plus;
 -    platforms = platforms.linux;
--    isGutenprint = true;
+-    maintainers = [ maintainers.bjornfor ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4af2803115eb..712827fb410f 100644
+index 712827fb410f..d91bd0710c74 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15320,8 +15320,6 @@ with pkgs;
+@@ -15314,8 +15314,6 @@ with pkgs;
+ 
+   cups-filters = callPackage ../misc/cups/filters.nix { };
+ 
+-  cups-pk-helper = callPackage ../misc/cups/cups-pk-helper.nix { };
+-
+   foomatic-db-ppds-withNonfreeDb = callPackage ../by-name/fo/foomatic-db-ppds/package.nix {
      withNonfreeDb = true;
    };
- 
--  gutenprint = callPackage ../misc/drivers/gutenprint { };
--
-   dcp375cwlpr = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp375cw { }).driver;
- 
-   dcp375cw-cupswrapper = (callPackage ../misc/cups/drivers/brother/dcp375cw { }).cupswrapper;
