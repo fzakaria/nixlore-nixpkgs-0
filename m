@@ -1,17 +1,48 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
-Date: Thu, 21 Aug 2025 15:39:22 +0000
-Message-ID: <435382.r3141262571@nixpkgs.nixlore.dev>
-In-Reply-To: <435382@nixpkgs.nixlore.dev>
-References: <435382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.5.6 -> 0.5.13
+Date: Thu, 21 Aug 2025 15:42:12 +0000
+Message-ID: <435530.c3211149912@nixpkgs.nixlore.dev>
+In-Reply-To: <435530@nixpkgs.nixlore.dev>
+References: <435530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435382#pullrequestreview-3141262571
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435530#issuecomment-3211149912
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: qbisi <qbisi@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435530`
+Commit: `1f3cf074dc54549ff031aab5fdd318dc05b2a127`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opencode
