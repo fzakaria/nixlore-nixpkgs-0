@@ -1,25 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] various: move to by-name
-Date: Thu, 21 Aug 2025 15:47:53 +0000
-Message-ID: <435514.rc2291470485@nixpkgs.nixlore.dev>
-In-Reply-To: <435514.patch.1535d4e5048a@nixpkgs.nixlore.dev>
-References: <435514@nixpkgs.nixlore.dev> <435514.patch.1535d4e5048a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roslyn-ls: pin net8/9 versions
+Date: Thu, 21 Aug 2025 15:48:13 +0000
+Message-ID: <435341.c3211171324@nixpkgs.nixlore.dev>
+In-Reply-To: <435341@nixpkgs.nixlore.dev>
+References: <435341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514#discussion_r2291470485
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435341#issuecomment-3211171324
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15847,10 +15847,6 @@ with pkgs;
->      }
->    );
->  
-> -  wraith = callPackage ../applications/networking/irc/wraith {
-> -    openssl = openssl_1_1;
+> > EDIT: This appears to be just in non NixOS systems
+> 
+> Is this definitely a new problem?  This isn't a self-contained app, so I'm surprised that this would change anything about how it finds libssl.
 
-I suspect that @emilazy would have dropped this package as a result. 
+It is a new problem. 
+Building from master works as per my screenshot 
 
-Note that the new location is https://github.com/wraith/wraith and as of https://github.com/wraith/wraith/commit/cb07eea210794a3767942f62ba889691b7d28e47 OpenSSL 3 works.
+I don't know if it's a blocker though
