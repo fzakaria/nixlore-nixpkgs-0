@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libtatsu: init at 1.0.5; idevicerestore: 1.0.0+date=2023-05-23 -> 1.0.0-unstable-2025-08-21
-Date: Thu, 21 Aug 2025 13:38:09 +0000
-Message-ID: <435575.r3140707677@nixpkgs.nixlore.dev>
-In-Reply-To: <435575@nixpkgs.nixlore.dev>
-References: <435575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.3.2 -> 0.3.3
+Date: Thu, 21 Aug 2025 13:45:45 +0000
+Message-ID: <435578.c3210683180@nixpkgs.nixlore.dev>
+In-Reply-To: <435578@nixpkgs.nixlore.dev>
+References: <435578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435575#pullrequestreview-3140707677
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435578#issuecomment-3210683180
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Looks good.
