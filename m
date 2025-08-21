@@ -1,38 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncdu: 2.9 -> 2.9.1
-Date: Thu, 21 Aug 2025 20:59:48 +0000
-Message-ID: <435661.patch.8c36e4d44e36@nixpkgs.nixlore.dev>
-In-Reply-To: <435661@nixpkgs.nixlore.dev>
-References: <435661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: fix esptool import for entrypoints
+Date: Thu, 21 Aug 2025 20:59:59 +0000
+Message-ID: <435591.c3212054663@nixpkgs.nixlore.dev>
+In-Reply-To: <435591@nixpkgs.nixlore.dev>
+References: <435591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435661/commits/8c36e4d44e3641b1a10fb853cd851d362f7730a9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435591#issuecomment-3212054663
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://dev.yorhel.nl/ncdu/changes2
-(cherry picked from commit 6cec4af21a4117c46776476b2ae74b49f01c5dbd)
----
- pkgs/by-name/nc/ncdu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nc/ncdu/package.nix b/pkgs/by-name/nc/ncdu/package.nix
-index 90e3869f525c..630dca3a9331 100644
---- a/pkgs/by-name/nc/ncdu/package.nix
-+++ b/pkgs/by-name/nc/ncdu/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ncdu";
--  version = "2.9";
-+  version = "2.9.1";
- 
-   src = fetchurl {
-     url = "https://dev.yorhel.nl/download/ncdu-${finalAttrs.version}.tar.gz";
--    hash = "sha256-dfCsO85PwBLoGYtyUY21F56QMHmFjvzgi5EtXcxwlNM=";
-+    hash = "sha256-v9EJThQA7onP1ZIA6rlA8CXM3AwjgGcQXJhKPEhXv34=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435591`
+Commit: `21a14ae8ccade36d76d0ca61e565192c8e82b821`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- esphome
+- esphome.dist
+- esptool
+- esptool.dist
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python312Packages.rns
+- python312Packages.rns.dist
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- rns (python313Packages.rns)
+- rns.dist (python313Packages.rns.dist)
