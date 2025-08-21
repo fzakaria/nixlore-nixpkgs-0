@@ -1,18 +1,29 @@
 From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ente-auth: 4.4.3 -> 4.4.4
-Date: Thu, 21 Aug 2025 01:43:00 +0000
-Message-ID: <435445.c3208647594@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 01:46:17 +0000
+Message-ID: <435445.c3208652980@nixpkgs.nixlore.dev>
 In-Reply-To: <435445@nixpkgs.nixlore.dev>
 References: <435445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435445#issuecomment-3208647594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435445#issuecomment-3208652980
 X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-nix-build was successful! Marking this PR as ready for review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/17114695710)
+Command: `nixpkgs-review pr 435445`
+Commit: `25a2995ae1e4d81cdc4e8cbb46fc91a3ab319608`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
