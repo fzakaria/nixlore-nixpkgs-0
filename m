@@ -1,19 +1,17 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cryptsetup: 2.8.0 -> 2.8.1
-Date: Thu, 21 Aug 2025 15:27:17 +0000
-Message-ID: <434959.r3141216384@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 15:28:44 +0000
+Message-ID: <434959.c3211106170@nixpkgs.nixlore.dev>
 In-Reply-To: <434959@nixpkgs.nixlore.dev>
 References: <434959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434959#pullrequestreview-3141216384
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434959#issuecomment-3211106170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks!  Since nothing really changed (in particular, the hash is the same), all my observations from [my previous review](https://github.com/NixOS/nixpkgs/pull/434959#pullrequestreview-3136602964) are still valid.  This looks good to merge from my point of view.
-
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2524
