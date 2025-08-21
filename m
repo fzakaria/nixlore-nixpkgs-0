@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skeema: 1.12.3 -> 1.13.0
-Date: Thu, 21 Aug 2025 22:00:58 +0000
-Message-ID: <435687.patch.f81cd13dc5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <435687@nixpkgs.nixlore.dev>
-References: <435687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] envoy: switch default WASM runtime to wasmtime
+Date: Thu, 21 Aug 2025 22:01:33 +0000
+Message-ID: <435633.c3212202215@nixpkgs.nixlore.dev>
+In-Reply-To: <435633@nixpkgs.nixlore.dev>
+References: <435633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435687/commits/f81cd13dc5ee39fbfaae30772b9b0a2ef982b037
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435633#issuecomment-3212202215
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skeema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Though with that logic, is there a reason why V8 is not the default then?
 
-diff --git a/pkgs/by-name/sk/skeema/package.nix b/pkgs/by-name/sk/skeema/package.nix
-index a9a84e9c9517..0341610ff3dd 100644
---- a/pkgs/by-name/sk/skeema/package.nix
-+++ b/pkgs/by-name/sk/skeema/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "skeema";
--  version = "1.12.3";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "skeema";
-     repo = "skeema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3sxUy/TkacuRN8UDGgrvkdUQi//6VufoYoVFN1+X3BM=";
-+    hash = "sha256-rTfB34ELNSJ3VX7cJednWnjx0OGm2r120r5KILFVTUo=";
-   };
- 
-   vendorHash = null;
+So it's mostly around difficulty of getting the build to work. When I was first trying to get Envoy to build, WAMR was the easiest, and wasmtime was basically out of the question because of the difficulties getting the Rust toolchain into the build. Nowadays we need a Rust toolchain in the build anyway, so adding wasmtime support was mostly a case of continuing along the lines of fixing up the rules_rust support I'd already had to add.
+
+To be honest at the time I was considering just disabling WASM support entirely, because it looked like a pain :) The envoy-bin derivation exists because updating the envoy derivation continues to be thorny, and will likely still be tricky until Bazel 8 (and probably still even then).
+
+In general, though, I'd prefer to drag more Rust into the build than dragging more C/C++ in, so I'd prefer to avoid V8, but that's somewhat personal bias.
+
+> This is a configurable option, but if a user changes it (say back to WAMR), does resulting build actually work?
+
+For WAMR it should work, since WAMR is pretty lowdep, but you'll need to regenerate your own depsHash (as noted in the comment), since the dependencies that get pulled in are different and we don't currently generate a 'generic' depsball. Maybe we add a test for this, but in practice few people have changed this.
+
+> I mainly believe that WAMR is probably a fine choice for Envoy since it is an edge computing thingy
+
+I think that's somewhat use-case dependent. Envoy is really just yet-another-HTTP-proxy, so it is what you make of it :shrug:
