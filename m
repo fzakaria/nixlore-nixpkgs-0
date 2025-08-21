@@ -1,38 +1,27 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 26.3.2 -> 26.3.3
-Date: Thu, 21 Aug 2025 08:01:36 +0000
-Message-ID: <435506.patch.e61a31f1bbc8@nixpkgs.nixlore.dev>
-In-Reply-To: <435506@nixpkgs.nixlore.dev>
-References: <435506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beancount-periodic: init at 0.2.1
+Date: Thu, 21 Aug 2025 08:03:31 +0000
+Message-ID: <435313.rc2290233364@nixpkgs.nixlore.dev>
+In-Reply-To: <435313.rc2289407392@nixpkgs.nixlore.dev>
+References: <435313@nixpkgs.nixlore.dev> <435313.rc2289407392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435506/commits/e61a31f1bbc8177c194d3cdfda17c3a93af4489c
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435313#discussion_r2290233364
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/keycloak/keycloak/releases/tag/26.3.3
-Full changelog: https://github.com/keycloak/keycloak/compare/26.3.2...26.3.3
----
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/beancount-periodic/default.nix b/pkgs/development/python-modules/beancount-periodic/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "beancount_periodic" ];
+> +
+> +  meta = with lib; {
+> +    description = "Beancount plugin to generate periodic transactions";
+> +    homepage = "https://github.com/dallaslu/beancount-periodic";
+> +    license = with licenses; [ unlicense ];
+> +    maintainers = with maintainers; [ polyfloyd ];
 
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index e1eb318be548..29416d37277a 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keycloak";
--  version = "26.3.2";
-+  version = "26.3.3";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
--    hash = "sha256-LC12W13plMu8byU0kuFkNipUMOK1TLOphr1MFK0Qzcc=";
-+    hash = "sha256-5+KmaLz6pZjgOI3CoXk1wC/LXiYzRiV2s2l0Jkwb45M=";
-   };
- 
-   nativeBuildInputs = [
+Sure
