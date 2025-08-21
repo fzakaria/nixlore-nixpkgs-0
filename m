@@ -1,17 +1,20 @@
-From: "mikedlr" <mikedlr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd/firefox: NixOS is bad at handling various memory overload situations; should be fixed in firefox, systemd and maybe other browsers; upstream bugs apply.
-Date: Thu, 21 Aug 2025 16:36:03 +0000
-Message-ID: <435587.c3211330039@nixpkgs.nixlore.dev>
-In-Reply-To: <435587@nixpkgs.nixlore.dev>
-References: <435587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] librewolf-bin-unwrapped: 141.0.3-1 -> 142.0.1
+Date: Thu, 21 Aug 2025 16:37:22 +0000
+Message-ID: <435611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435587#issuecomment-3211330039
-X-GitHub-Login: mikedlr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435611
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran similar tests a while ago using earlyoom. Almost all of the time that successfully avoid deadlocks and helpfully killed more or less correct firefox processes. Some of the time, however, it killed random other (sometimes important) processes, particularly when doing something where I started some big batch process like a compilation or syntax check or similar. 
+Bot-based backport to `release-25.05`, triggered by a label in #435395.
 
-I have not tried earlyoom on this system, but I don't want to be running both earlyoom and systemd-oom and have them tripping over each other.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435611
+base-commit: 020247d1d88831836a7d1573c5df9fa80caa55dc
