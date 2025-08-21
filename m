@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [25.05] Backport of #413251
-Date: Thu, 21 Aug 2025 15:18:40 +0000
-Message-ID: <435588.reopened.1755789520@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 15:21:49 +0000
+Message-ID: <435588.closed.1755789709@nixpkgs.nixlore.dev>
 In-Reply-To: <435588@nixpkgs.nixlore.dev>
 References: <435588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435588
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
