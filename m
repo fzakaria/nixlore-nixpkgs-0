@@ -1,124 +1,191 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] x{cursor{gen,-themes},ev,fsinfo,randr,vinfo}: refactor and move to pkgs/by-name from xorg namespace
-Date: Thu, 21 Aug 2025 02:19:35 +0000
-Message-ID: <435457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xcursorgen: refactor and move to pkgs/by-name from xorg namespace
+Date: Thu, 21 Aug 2025 02:19:36 +0000
+Message-ID: <435457.patch.22b9ac1e5cf9@nixpkgs.nixlore.dev>
+In-Reply-To: <435457@nixpkgs.nixlore.dev>
+References: <435457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435457/commits/22b9ac1e5cf9ef1ad47ced474173467b814e23d7
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it shouldn't conflict with any of my other open xorg migration prs
-(although i cheated a bit for xcursor-themes by not keeping everything perfectly in order)
-
-this is the script i use to get the packages that don't depend on other xorg packages:
-```nix
-let
-  inherit (import <nixpkgs> { }) lib;
-
-  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
-
-  pkgs =
-    (import ./default.nix { }).xorg
-    |> lib.filterAttrs (
-      n: v:
-      lib.isAttrs v
-      && v ? pname
-      && !lib.elem n done
-      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem v.pname done
-      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem (lib.toLower n) done
-      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-    );
-
-  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
-
-  filteredPkgs =
-    pkgs
-    |> lib.filterAttrs (
-      n: v:
-      true
-      && !v.meta.unfree
-      && !v.meta.broken
-      && !v.meta.unsupported
-      && !lib.hasPrefix "font" n
-      && !lib.hasPrefix "xf86" n
-    );
-in
-filteredPkgs
-# get deps
-|> lib.mapAttrs (
-  _: v:
-  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
-)
-# filter deps for xorg packages
-|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
-# map deps to list and count
-|> lib.mapAttrsToList (
-  name: value: {
-    inherit name;
-    deps = map (x: x.pname or "error") value |> lib.unique;
-    count = lib.length value;
-  }
-)
-# sort
-|> lib.sort (
-  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
-)
-|> lib.reverseList
-# represent as string
-|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
-```
-you can call it like this to get a nice output:
-```sh
-nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] x86_64-linux static
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - only help and version output
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-  - [x] ran passthru.updateScript
-  - [x] ran nixpkgs-hammer
-  - [x] ran nix-check-deps
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xc/xcursorgen/package.nix        | 51 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 42 +--------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 55 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/xc/xcursorgen/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435457
-base-commit: 9ef597f289a88fc49b38f04d2cb2c059938472d7
+diff --git a/pkgs/by-name/xc/xcursorgen/package.nix b/pkgs/by-name/xc/xcursorgen/package.nix
+new file mode 100644
+index 000000000000..19f65724d1bf
+--- /dev/null
++++ b/pkgs/by-name/xc/xcursorgen/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libpng,
++  libx11,
++  libxcursor,
++  xorgproto,
++  writeScript,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xcursorgen";
++  version = "1.0.9";
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/app/xcursorgen-${finalAttrs.version}.tar.xz";
++    hash = "sha256-DMnhVqyEyhbqkCcQrzXg+v+lHRN5cHHjtLbMfL1JO7w=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    libpng
++    libx11
++    libxcursor
++    xorgproto
++  ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++  };
++
++  meta = {
++    description = "prepares X11 cursor sets for use with libXcursor";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xcursorgen";
++    license = lib.licenses.hpndSellVariant;
++    mainProgram = "xcursorgen";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index ab48f6f94e2c..2327ddd5e3e3 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -35,6 +35,7 @@
+   xbitmaps,
+   xcb-proto,
+   xcmsdb,
++  xcursorgen,
+   xdriinfo,
+   xkeyboard-config,
+   xlsatoms,
+@@ -73,6 +74,7 @@ self: with self; {
+     transset
+     xbitmaps
+     xcmsdb
++    xcursorgen
+     xdriinfo
+     xlsatoms
+     xlsclients
+@@ -3646,46 +3648,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  xcursorgen = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      libpng,
+-      libX11,
+-      libXcursor,
+-      xorgproto,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "xcursorgen";
+-      version = "1.0.9";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/app/xcursorgen-1.0.9.tar.xz";
+-        sha256 = "1g1v96yprk5nnkip2w3r2cfsbzzsw0ssy417j3m1djl4mibf3j8c";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [ pkg-config ];
+-      buildInputs = [
+-        libpng
+-        libX11
+-        libXcursor
+-        xorgproto
+-      ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ ];
+-        platforms = lib.platforms.unix;
+-      };
+-    })
+-  ) { };
+-
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   xcursorthemes = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 9ea02810f2e6..3c5f9bb7b812 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -328,6 +328,7 @@ print OUT <<EOF;
+   xbitmaps,
+   xcb-proto,
+   xcmsdb,
++  xcursorgen,
+   xdriinfo,
+   xkeyboard-config,
+   xlsatoms,
+@@ -366,6 +367,7 @@ self: with self; {
+     transset
+     xbitmaps
+     xcmsdb
++    xcursorgen
+     xdriinfo
+     xlsatoms
+     xlsclients
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index b47078df2711..0ca4e82299a9 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1026,7 +1026,6 @@ self: super:
+   xclock = addMainProgram super.xclock { };
+   xcompmgr = addMainProgram super.xcompmgr { };
+   xconsole = addMainProgram super.xconsole { };
+-  xcursorgen = addMainProgram super.xcursorgen { };
+ 
+   xcursorthemes = super.xcursorthemes.overrideAttrs (attrs: {
+     nativeBuildInputs = attrs.nativeBuildInputs ++ [ xorg.xcursorgen ];
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 8333d91a4a82..80dd8385668b 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -22,7 +22,6 @@ mirror://xorg/individual/app/xcalc-1.1.2.tar.xz
+ mirror://xorg/individual/app/xclock-1.1.1.tar.xz
+ mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
+ mirror://xorg/individual/app/xconsole-1.1.0.tar.xz
+-mirror://xorg/individual/app/xcursorgen-1.0.9.tar.xz
+ mirror://xorg/individual/app/xdm-1.1.17.tar.xz
+ mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
+ mirror://xorg/individual/app/xev-1.2.6.tar.xz
