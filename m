@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Revert "python3Packages.google-cloud-kms: 3.4.1 -> 3.31.3" due to package switch
-Date: Thu, 21 Aug 2025 21:45:20 +0000
-Message-ID: <435351.closed.1755812720@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 21:45:21 +0000
+Message-ID: <435351.reopened.1755812721@nixpkgs.nixlore.dev>
 In-Reply-To: <435351@nixpkgs.nixlore.dev>
 References: <435351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
