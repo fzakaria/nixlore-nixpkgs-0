@@ -1,24 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/github-script/prepare: identify real base branch
-Date: Thu, 21 Aug 2025 16:00:11 +0000
-Message-ID: <435596.c3211213432@nixpkgs.nixlore.dev>
-In-Reply-To: <435596@nixpkgs.nixlore.dev>
-References: <435596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vrcx: 2025.06.30 -> 2025.08.17
+Date: Thu, 21 Aug 2025 16:01:45 +0000
+Message-ID: <435602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#issuecomment-3211213432
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting CI [failure](https://github.com/NixOS/nixpkgs/actions/runs/17132102986/job/48598837555) for `nixpkgs-vet`:
+Bot-based backport to `release-25.05`, triggered by a label in #435430.
 
-```
-building '/nix/store/c597vvqnp1c9d00p38pxp0gpax7jr3ax-nixpkgs-vet.drv'...
-error: SQLite database '/build/tmp.ZkNPukokVI/db/db.sqlite' is busy
-- Nix evaluation failed for some package in `pkgs/by-name`, see error above
-This PR introduces the problems listed above. Please fix them before merging, otherwise the base branch would break.
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I wonder.. whether that appears in the same case that the "symlink creation errors" have appeared in before...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435602
+base-commit: 020247d1d88831836a7d1573c5df9fa80caa55dc
