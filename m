@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ci/github-script/prepare: identify real base branch
-Date: Thu, 21 Aug 2025 16:52:08 +0000
-Message-ID: <435596.rc2291634062@nixpkgs.nixlore.dev>
-In-Reply-To: <435596.patch.87d9b08ffbb7@nixpkgs.nixlore.dev>
-References: <435596@nixpkgs.nixlore.dev> <435596.patch.87d9b08ffbb7@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 16:54:28 +0000
+Message-ID: <435596.rc2291638757@nixpkgs.nixlore.dev>
+In-Reply-To: <435596.rc2291634062@nixpkgs.nixlore.dev>
+References: <435596@nixpkgs.nixlore.dev> <435596.rc2291634062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2291634062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2291638757
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,19 @@ Content-Transfer-Encoding: 8bit
 > +        '  ```bash',
 > +        `  # git rebase --onto \$(git merge-base upstream/${current.branch} HEAD) \$(git merge-base upstream/${real.branch} HEAD)`,
 
-Q: why does `$(` need escaping here? Is it significant for JS or for markdown?
+In my testing it makes no difference:
+
+
+```js
+> const world = "earth"
+undefined
+
+> `hello ${world}`
+"hello earth"
+
+> `hello $(world)`
+"hello $(world)"
+
+> `hello \$(world)`
+"hello $(world)" 
+```
