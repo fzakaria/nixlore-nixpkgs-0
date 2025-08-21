@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] github-runner: 2.326.0 -> 2.327.1
-Date: Thu, 21 Aug 2025 13:55:48 +0000
-Message-ID: <431455.merged.1755784548@nixpkgs.nixlore.dev>
-In-Reply-To: <431455@nixpkgs.nixlore.dev>
-References: <431455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: add all meta-test
+Date: Thu, 21 Aug 2025 21:50:08 +0000
+Message-ID: <431498.c3212180123@nixpkgs.nixlore.dev>
+In-Reply-To: <431498@nixpkgs.nixlore.dev>
+References: <431498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431455
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431498#issuecomment-3212180123
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6b4a1d740e7f826bbd1db2c179e913e8e939b79c.
+@rorosen I'm neutral on this. If you think this is not worth having. Let's close this PR.
