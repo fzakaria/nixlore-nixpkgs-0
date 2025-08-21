@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tutanota-desktop: 299.250725.1 -> 301.250806.1, adopt
-Date: Thu, 21 Aug 2025 12:40:13 +0000
-Message-ID: <435402.c3210438011@nixpkgs.nixlore.dev>
-In-Reply-To: <435402@nixpkgs.nixlore.dev>
-References: <435402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.numato-gpio: init at 0.14.0
+Date: Thu, 21 Aug 2025 12:42:39 +0000
+Message-ID: <435189.rc2290945560@nixpkgs.nixlore.dev>
+In-Reply-To: <435189.patch.e5a5b0de7dad@nixpkgs.nixlore.dev>
+References: <435189@nixpkgs.nixlore.dev> <435189.patch.e5a5b0de7dad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435402#issuecomment-3210438011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435189#discussion_r2290945560
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/numato-gpio/default.nix b/pkgs/development/python-modules/numato-gpio/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    "sys_tests"
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "numato_gpio"
+> +  ];
+> +
+> +  meta = {
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-435402-to-release-25.05 origin/release-25.05
-cd .worktree/backport-435402-to-release-25.05
-git switch --create backport-435402-to-release-25.05
-git cherry-pick -x 61accd1d09b6269bed42aaf792466152d60e4859 feb7fb167804cb9378a1ac67d674c806e3636437 f1bd6cc5832761dc9cf93ff5ffb1aaf5331b9324
+```suggestion
+  meta = {
+    changelog = "https://github.com/clssn/numato-gpio/releases/tag/${src.tag}";
 ```
