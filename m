@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: enable hardware video decode & improve wayland experience.
-Date: Thu, 21 Aug 2025 06:59:51 +0000
-Message-ID: <432832.c3209262684@nixpkgs.nixlore.dev>
-In-Reply-To: <432832@nixpkgs.nixlore.dev>
-References: <432832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] garnet: 1.0.80 -> 1.0.81
+Date: Thu, 21 Aug 2025 07:27:32 +0000
+Message-ID: <432973.c3209343520@nixpkgs.nixlore.dev>
+In-Reply-To: <432973@nixpkgs.nixlore.dev>
+References: <432973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432832#issuecomment-3209262684
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432973#issuecomment-3209343520
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash (at least) the two commits related to `libva`.
+Superseded by https://github.com/NixOS/nixpkgs/pull/435420
