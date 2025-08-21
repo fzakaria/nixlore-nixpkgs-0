@@ -1,241 +1,234 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/40] fahclient: move to by-name
-Date: Thu, 21 Aug 2025 16:51:18 +0000
-Message-ID: <435614.patch.3b5ed6c7888a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/40] gutenprint-bin: move to by-name
+Date: Thu, 21 Aug 2025 16:51:19 +0000
+Message-ID: <435614.patch.abf4e3a84661@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/3b5ed6c7888ac952a4d6fe275fa9a5f1e8d4f79d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/abf4e3a84661392ac37d84666754c88899529540
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/misc/foldingathome/client.nix     | 97 -------------------
- pkgs/by-name/fa/fahclient/package.nix         | 97 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 97 insertions(+), 99 deletions(-)
- delete mode 100644 pkgs/applications/science/misc/foldingathome/client.nix
- create mode 100644 pkgs/by-name/fa/fahclient/package.nix
+ pkgs/by-name/gu/gutenprint-bin/package.nix | 87 ++++++++++++++++++++++
+ pkgs/misc/drivers/gutenprint/bin.nix       | 87 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  2 -
+ 4 files changed, 88 insertions(+), 89 deletions(-)
+ create mode 100644 pkgs/by-name/gu/gutenprint-bin/package.nix
+ delete mode 100644 pkgs/misc/drivers/gutenprint/bin.nix
 
-diff --git a/pkgs/applications/science/misc/foldingathome/client.nix b/pkgs/applications/science/misc/foldingathome/client.nix
-deleted file mode 100644
-index 4c2ffc4b6439..000000000000
---- a/pkgs/applications/science/misc/foldingathome/client.nix
-+++ /dev/null
-@@ -1,97 +0,0 @@
--{
--  lib,
--  buildFHSEnv,
--  fetchFromGitHub,
--  ocl-icd,
--  openssl,
--  re2,
--  libevent,
--  git,
--  zlib,
--  expat,
--  scons,
--  stdenv,
--  extraPkgs ? [ ],
--}:
--let
--  pname = "fah-client";
--  version = "8.4.9";
--
--  cbangSrc = fetchFromGitHub {
--    owner = "cauldrondevelopmentllc";
--    repo = "cbang";
--    rev = "bastet-v${version}";
--    sha256 = "sha256-xApE5m8YyIFRJLQYeboWelWukuuIjHNZxPDyq0RzSL4=";
--  };
--
--  fah-client = stdenv.mkDerivation {
--    inherit pname version;
--
--    src = fetchFromGitHub {
--      owner = "FoldingAtHome";
--      repo = "fah-client-bastet";
--      rev = "v${version}";
--      sha256 = "sha256-PewXhmkTru2yJhMkenbn7pcmVsa7eomjrMvs1PUGph8=";
--    };
--
--    nativeBuildInputs = [
--      scons
--      re2
--      libevent
--      git
--    ];
--
--    buildInputs = [ openssl ];
--
--    postUnpack = ''
--      export CBANG_HOME=$NIX_BUILD_TOP/cbang
--
--      cp -r --no-preserve=mode ${cbangSrc} $CBANG_HOME
--    '';
--
--    preBuild = ''
--      scons -C $CBANG_HOME
--    '';
--
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p $out/{bin,share/applications}
--
--      cp fah-client $out/bin/fah-client
--
--      cp install/lin/fah-client.desktop.in $out/share/applications/fah-client.desktop
--      sed \
--        -e "s|Icon=.*|Icon=$out/share/feh-client/images/fahlogo.png|g" \
--        -e "s|%(PACKAGE_URL)s|https://github.com/FoldingAtHome/fah-client-bastet|g" \
--        -i $out/share/applications/fah-client.desktop
--
--      runHook postInstall
--    '';
--
--  };
--in
--buildFHSEnv {
--  inherit pname version;
--
--  targetPkgs =
--    _:
--    [
--      fah-client
--      ocl-icd
--      zlib
--      expat
--    ]
--    ++ extraPkgs;
--
--  runScript = "/bin/fah-client";
--
--  meta = {
--    description = "Folding@home client";
--    homepage = "https://foldingathome.org/";
--    license = lib.licenses.gpl3;
--    mainProgram = "fah-client";
--    maintainers = [ lib.maintainers.zimbatm ];
--    platforms = [ "x86_64-linux" ];
--  };
--}
-diff --git a/pkgs/by-name/fa/fahclient/package.nix b/pkgs/by-name/fa/fahclient/package.nix
+diff --git a/pkgs/by-name/gu/gutenprint-bin/package.nix b/pkgs/by-name/gu/gutenprint-bin/package.nix
 new file mode 100644
-index 000000000000..4c2ffc4b6439
+index 000000000000..bfd52df28b88
 --- /dev/null
-+++ b/pkgs/by-name/fa/fahclient/package.nix
-@@ -0,0 +1,97 @@
++++ b/pkgs/by-name/gu/gutenprint-bin/package.nix
+@@ -0,0 +1,87 @@
 +{
 +  lib,
-+  buildFHSEnv,
-+  fetchFromGitHub,
-+  ocl-icd,
-+  openssl,
-+  re2,
-+  libevent,
-+  git,
-+  zlib,
-+  expat,
-+  scons,
 +  stdenv,
-+  extraPkgs ? [ ],
++  fetchurl,
++  rpm,
++  cpio,
++  zlib,
 +}:
-+let
-+  pname = "fah-client";
-+  version = "8.4.9";
 +
-+  cbangSrc = fetchFromGitHub {
-+    owner = "cauldrondevelopmentllc";
-+    repo = "cbang";
-+    rev = "bastet-v${version}";
-+    sha256 = "sha256-xApE5m8YyIFRJLQYeboWelWukuuIjHNZxPDyq0RzSL4=";
-+  };
++/*
++  usage: (sorry, its still impure but works!)
 +
-+  fah-client = stdenv.mkDerivation {
-+    inherit pname version;
++  impure directory:
++  mkdir /opt/gutenprint; sudo cp -r $(nix-build -A gutenprint-bin -f $NIXPGS_ALL) /opt/gutenprint
 +
-+    src = fetchFromGitHub {
-+      owner = "FoldingAtHome";
-+      repo = "fah-client-bastet";
-+      rev = "v${version}";
-+      sha256 = "sha256-PewXhmkTru2yJhMkenbn7pcmVsa7eomjrMvs1PUGph8=";
-+    };
++  add the following lines to bindirCmds property of  printing/cupsd.nix:
 +
-+    nativeBuildInputs = [
-+      scons
-+      re2
-+      libevent
-+      git
-+    ];
++    ln -s ${pkgs.gutenprint-bin}/lib/cups/backend/* $out/lib/cups/backend/
++    ln -s ${pkgs.gutenprint-bin}/lib/cups/filter/* $out/lib/cups/filter/
++    mkdir -p $out/lib/cups/model
++    cat ${pkgs.gutenprint-bin}/ppds/Canon/Canon-PIXMA_iP4000-gutenprint.5.0.sim-en.ppd.gz |gunzip > $out/lib/cups/model/Canon-PIXMA_iP4000-gutenprint.5.0.sim-en.ppd
++    sed -i 's@/opt/gutenprint/cups@${pkgs.gutenprint-bin}/cups@' $out/lib/cups/model/Canon-PIXMA_iP4000-gutenprint.5.0.sim-en.ppd
 +
-+    buildInputs = [ openssl ];
++  Then rebuild your system and add your printer using the the localhost:603 cups web interface
++  select the extracted .ppd file which can be found in the model directory of
++  sed -n 's/^ServerBin //p' $(sed -n 's/respawn.*-c \(.*''\) -F.*''/\1/p' /etc/event.d/cupsd)
++  (sorry, cups still doesn't see it. You could copy it into /nix/store/
++  *-cups/lib/cups/model/ and you would be able to select canon -> PIXMA 4000
++  then. I've tried that.
 +
-+    postUnpack = ''
-+      export CBANG_HOME=$NIX_BUILD_TOP/cbang
++  TODO tidy this all up. Find source instead of binary. Fix paths ... Find out how to check ink levels etc
++*/
 +
-+      cp -r --no-preserve=mode ${cbangSrc} $CBANG_HOME
-+    '';
++stdenv.mkDerivation {
++  pname = "cups-gutenprint-binary";
++  version = "5.0.1";
 +
-+    preBuild = ''
-+      scons -C $CBANG_HOME
-+    '';
++  src =
++    if stdenv.hostPlatform.system == "x86_64-linux" then
++      fetchurl {
++        url = "https://www.openprinting.org/download/printdriver/debian/dists/lsb3.1/main/binary-amd64/gutenprint_5.0.1-1lsb3.1_amd64.deb";
++        sha256 = "0an5gba6r6v54r53s2gj2fjk8fzpl4lrksjas2333528b0k8gbbc";
++      }
++    else
++      throw "TODO"; # get from openprint.com -> drivers -> gutenprint
 +
-+    installPhase = ''
-+      runHook preInstall
++  buildInputs = [
++    rpm
++    cpio
++  ];
 +
-+      mkdir -p $out/{bin,share/applications}
++  dontUnpack = true;
++  dontInstall = true;
++  dontFixup = true;
 +
-+      cp fah-client $out/bin/fah-client
++  libPath = lib.makeLibraryPath [
++    stdenv.cc.cc
++    zlib
++  ];
 +
-+      cp install/lin/fah-client.desktop.in $out/share/applications/fah-client.desktop
-+      sed \
-+        -e "s|Icon=.*|Icon=$out/share/feh-client/images/fahlogo.png|g" \
-+        -e "s|%(PACKAGE_URL)s|https://github.com/FoldingAtHome/fah-client-bastet|g" \
-+        -i $out/share/applications/fah-client.desktop
++  buildPhase = ''
++    ar -x $src data.tar.gz
++    tar xfz data.tar.gz
++    cp -r opt/gutenprint $out
 +
-+      runHook postInstall
-+    '';
++    for p in \
++        $out/cups/lib/driver/gutenprint.5.0 \
++        $out/bin/{escputil,cups-calibrate} \
++        $out/cups/lib/driver/gutenprint.5.0 \
++        $out/cups/lib/filter/{rastertogutenprint.5.0,commandtocanon,commandtoepson} \
++        $out/cups/lib/backend/{canon,epson} \
++        $out/sbin/cups-genppd.5.0 \
++      ; do
++      patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath $libPath $p
++    done
 +
-+  };
-+in
-+buildFHSEnv {
-+  inherit pname version;
-+
-+  targetPkgs =
-+    _:
-+    [
-+      fah-client
-+      ocl-icd
-+      zlib
-+      expat
-+    ]
-+    ++ extraPkgs;
-+
-+  runScript = "/bin/fah-client";
++    mkdir $out/lib
++    ln -s $out/cups/lib $out/lib/cups
++  '';
 +
 +  meta = {
-+    description = "Folding@home client";
-+    homepage = "https://foldingathome.org/";
-+    license = lib.licenses.gpl3;
-+    mainProgram = "fah-client";
-+    maintainers = [ lib.maintainers.zimbatm ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    description = "Some additional CUPS drivers including Canon drivers";
 +    platforms = [ "x86_64-linux" ];
 +  };
 +}
+diff --git a/pkgs/misc/drivers/gutenprint/bin.nix b/pkgs/misc/drivers/gutenprint/bin.nix
+deleted file mode 100644
+index 66cf34baa2aa..000000000000
+--- a/pkgs/misc/drivers/gutenprint/bin.nix
++++ /dev/null
+@@ -1,87 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  rpm,
+-  cpio,
+-  zlib,
+-}:
+-
+-/*
+-  usage: (sorry, its still impure but works!)
+-
+-  impure directory:
+-  mkdir /opt/gutenprint; sudo cp -r $(nix-build -A gutenprintBin -f $NIXPGS_ALL) /opt/gutenprint
+-
+-  add the following lines to bindirCmds property of  printing/cupsd.nix:
+-
+-    ln -s ${pkgs.gutenprintBin}/lib/cups/backend/* $out/lib/cups/backend/
+-    ln -s ${pkgs.gutenprintBin}/lib/cups/filter/* $out/lib/cups/filter/
+-    mkdir -p $out/lib/cups/model
+-    cat ${pkgs.gutenprintBin}/ppds/Canon/Canon-PIXMA_iP4000-gutenprint.5.0.sim-en.ppd.gz |gunzip > $out/lib/cups/model/Canon-PIXMA_iP4000-gutenprint.5.0.sim-en.ppd
+-    sed -i 's@/opt/gutenprint/cups@${pkgs.gutenprintBin}/cups@' $out/lib/cups/model/Canon-PIXMA_iP4000-gutenprint.5.0.sim-en.ppd
+-
+-  Then rebuild your system and add your printer using the the localhost:603 cups web interface
+-  select the extracted .ppd file which can be found in the model directory of
+-  sed -n 's/^ServerBin //p' $(sed -n 's/respawn.*-c \(.*''\) -F.*''/\1/p' /etc/event.d/cupsd)
+-  (sorry, cups still doesn't see it. You could copy it into /nix/store/
+-  *-cups/lib/cups/model/ and you would be able to select canon -> PIXMA 4000
+-  then. I've tried that.
+-
+-  TODO tidy this all up. Find source instead of binary. Fix paths ... Find out how to check ink levels etc
+-*/
+-
+-stdenv.mkDerivation {
+-  pname = "cups-gutenprint-binary";
+-  version = "5.0.1";
+-
+-  src =
+-    if stdenv.hostPlatform.system == "x86_64-linux" then
+-      fetchurl {
+-        url = "https://www.openprinting.org/download/printdriver/debian/dists/lsb3.1/main/binary-amd64/gutenprint_5.0.1-1lsb3.1_amd64.deb";
+-        sha256 = "0an5gba6r6v54r53s2gj2fjk8fzpl4lrksjas2333528b0k8gbbc";
+-      }
+-    else
+-      throw "TODO"; # get from openprint.com -> drivers -> gutenprint
+-
+-  buildInputs = [
+-    rpm
+-    cpio
+-  ];
+-
+-  dontUnpack = true;
+-  dontInstall = true;
+-  dontFixup = true;
+-
+-  libPath = lib.makeLibraryPath [
+-    stdenv.cc.cc
+-    zlib
+-  ];
+-
+-  buildPhase = ''
+-    ar -x $src data.tar.gz
+-    tar xfz data.tar.gz
+-    cp -r opt/gutenprint $out
+-
+-    for p in \
+-        $out/cups/lib/driver/gutenprint.5.0 \
+-        $out/bin/{escputil,cups-calibrate} \
+-        $out/cups/lib/driver/gutenprint.5.0 \
+-        $out/cups/lib/filter/{rastertogutenprint.5.0,commandtocanon,commandtoepson} \
+-        $out/cups/lib/backend/{canon,epson} \
+-        $out/sbin/cups-genppd.5.0 \
+-      ; do
+-      patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          --set-rpath $libPath $p
+-    done
+-
+-    mkdir $out/lib
+-    ln -s $out/cups/lib $out/lib/cups
+-  '';
+-
+-  meta = {
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    description = "Some additional CUPS drivers including Canon drivers";
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 420b5c033719..97dcb738c696 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -918,6 +918,7 @@ mapAliases {
+   gtkperf = throw "'gtkperf' has been removed due to lack of maintenance upstream"; # Added 2024-09-14
+   guardian-agent = throw "'guardian-agent' has been removed, as it hasn't been maintained upstream in years and accumulated many vulnerabilities"; # Added 2024-06-09
+   guile-disarchive = disarchive; # Added 2023-10-27
++  gutenprintBin = gutenprint-bin; # Added 2025-08-21
+ 
+   ### H ###
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfc514d882da..ae9960872814 100644
+index ae9960872814..4af2803115eb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15351,8 +15351,6 @@ with pkgs;
+@@ -15322,8 +15322,6 @@ with pkgs;
  
-   flashprint = libsForQt5.callPackage ../applications/misc/flashprint { };
+   gutenprint = callPackage ../misc/drivers/gutenprint { };
  
--  fahclient = callPackage ../applications/science/misc/foldingathome/client.nix { };
+-  gutenprintBin = callPackage ../misc/drivers/gutenprint/bin.nix { };
 -
-   gajim = callPackage ../applications/networking/instant-messengers/gajim {
-     inherit (gst_all_1) gstreamer gst-plugins-base gst-libav;
-     gst-plugins-good = gst_all_1.gst-plugins-good.override { gtkSupport = true; };
+   dcp375cwlpr = (pkgsi686Linux.callPackage ../misc/cups/drivers/brother/dcp375cw { }).driver;
+ 
+   dcp375cw-cupswrapper = (callPackage ../misc/cups/drivers/brother/dcp375cw { }).cupswrapper;
