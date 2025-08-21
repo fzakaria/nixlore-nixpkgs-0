@@ -1,66 +1,66 @@
-From: "Casey Link" <unnamedrambler@gmail.com>
+From: "Omar Jatoi" <git@omarjatoi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/46] claude-code: 1.0.0 -> 1.0.2
-Date: Thu, 21 Aug 2025 06:24:41 +0000
-Message-ID: <435492.patch.8fc6025da07d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/46] claude-code: 1.0.2 -> 1.0.3
+Date: Thu, 21 Aug 2025 06:24:42 +0000
+Message-ID: <435492.patch.13f1f46b48ef@nixpkgs.nixlore.dev>
 In-Reply-To: <435492@nixpkgs.nixlore.dev>
 References: <435492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435492/commits/8fc6025da07dc34d2e13b8b4ac2fe720f01592bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435492/commits/13f1f46b48ef7cbeb6bbd3370f3c77f80fd17a0a
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d14503ba2faab3046122a7067f25dadc9be1eb8)
+(cherry picked from commit c9a4d7bea86441a63c5f77fdf952ab5b83bb3f63)
 ---
  pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
  pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
  2 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 8bf9d38634eb..320bb49a8443 100644
+index 320bb49a8443..035b36b59263 100644
 --- a/pkgs/by-name/cl/claude-code/package-lock.json
 +++ b/pkgs/by-name/cl/claude-code/package-lock.json
 @@ -5,13 +5,13 @@
    "packages": {
      "": {
        "dependencies": {
--        "@anthropic-ai/claude-code": "^1.0.0"
-+        "@anthropic-ai/claude-code": "^1.0.2"
+-        "@anthropic-ai/claude-code": "^1.0.2"
++        "@anthropic-ai/claude-code": "^1.0.3"
        }
      },
      "node_modules/@anthropic-ai/claude-code": {
--      "version": "1.0.0",
--      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.0.tgz",
--      "integrity": "sha512-5+FV9oNtV3sZ8rq1pw3B6KX24Ib+qs9FoLR1ghxOAzk4ZXKzCSSHhW4GOWJy+6N9926KHN2wFNVcuZC9NW75Xg==",
-+      "version": "1.0.2",
-+      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.2.tgz",
-+      "integrity": "sha512-6p7RMXEcVfymsJ7v0GyMfA3gcD2AbFVSb9b1Py4tbxM2ensjyaSx3wVQW2QiFk+9mhoRkYc0ETVnJ1x/G0LW7g==",
+-      "version": "1.0.2",
+-      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.2.tgz",
+-      "integrity": "sha512-6p7RMXEcVfymsJ7v0GyMfA3gcD2AbFVSb9b1Py4tbxM2ensjyaSx3wVQW2QiFk+9mhoRkYc0ETVnJ1x/G0LW7g==",
++      "version": "1.0.3",
++      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.3.tgz",
++      "integrity": "sha512-a4aBhcXGG7k4YtyF2aYVKt08h48BG+F12RA/G3K1vb6unl9CAvWDP/A7xudtCOzxFKxLwxctrn74pHEdpmHSPw==",
        "hasInstallScript": true,
        "license": "SEE LICENSE IN README.md",
        "bin": {
 diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 2d651b9e6702..53519341a4c2 100644
+index 53519341a4c2..456488949cad 100644
 --- a/pkgs/by-name/cl/claude-code/package.nix
 +++ b/pkgs/by-name/cl/claude-code/package.nix
 @@ -7,16 +7,16 @@
  
  buildNpmPackage rec {
    pname = "claude-code";
--  version = "1.0.0";
-+  version = "1.0.2";
+-  version = "1.0.2";
++  version = "1.0.3";
  
    nodejs = nodejs_20; # required for sandboxed Nix builds on Darwin
  
    src = fetchzip {
      url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
--    hash = "sha256-DwZJDl+Yt6ULpumSnwktWCJZPxFgdsDkRHAt+6C/BcM=";
-+    hash = "sha256-mQv2o9uaOZiZSdkNmLiqJs66fe9fiHfEmrXQZwmME34=";
+-    hash = "sha256-mQv2o9uaOZiZSdkNmLiqJs66fe9fiHfEmrXQZwmME34=";
++    hash = "sha256-LjDxVv6KSTuRZhCHztvf81E5DQbkqs8cbrnbbGkCeQU=";
    };
  
--  npmDepsHash = "sha256-taZ6yFGWj6oSa0llhByX49qfID9grzNpBt9dQhLl1vo=";
-+  npmDepsHash = "sha256-Diii1tBBzYlB4svlphtu1VAOoijoq9WudxtJFSXXbbE=";
+-  npmDepsHash = "sha256-Diii1tBBzYlB4svlphtu1VAOoijoq9WudxtJFSXXbbE=";
++  npmDepsHash = "sha256-muMukVEj6uXkupSoyp41FihsLth0ENgfzBlD5CwlE2w=";
  
    postPatch = ''
      cp ${./package-lock.json} package-lock.json
