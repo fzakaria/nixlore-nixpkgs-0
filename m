@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lock: 1.7.1 -> 1.7.3
-Date: Thu, 21 Aug 2025 07:09:47 +0000
-Message-ID: <435497.patch.ade9139165e7@nixpkgs.nixlore.dev>
-In-Reply-To: <435497@nixpkgs.nixlore.dev>
-References: <435497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recastnavigation: fix for CMake v4
+Date: Thu, 21 Aug 2025 07:12:33 +0000
+Message-ID: <435496.c3209303196@nixpkgs.nixlore.dev>
+In-Reply-To: <435496@nixpkgs.nixlore.dev>
+References: <435496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435497/commits/ade9139165e7ea46e164972b65455514cb27cc2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435496#issuecomment-3209303196
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lo/lock/package.nix b/pkgs/by-name/lo/lock/package.nix
-index 9bb3dda26a7f..82d4a4b955c5 100644
---- a/pkgs/by-name/lo/lock/package.nix
-+++ b/pkgs/by-name/lo/lock/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lock";
--  version = "1.7.1";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "konstantintutsch";
-     repo = "Lock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RYsdULExsLLp0NDa3OAf52H+WIypYZT2AUci0ytwHNw=";
-+    hash = "sha256-NxSw77GpcLoLfbD46QECORdJKWBfWS8zQE+SU3J9GK8=";
-   };
- 
-   strictDeps = true;
+ping @NixOS/nixpkgs-vet : `./ci/nixpkgs-vet.sh recast 'https://github.com/nim65s/nixpkgs.git'` says `Validated successfully` for me, and I don't have access to the "just retry that CI" button :/
