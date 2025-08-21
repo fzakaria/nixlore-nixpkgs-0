@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ci/nixpkgs-vet: use Nix 2.30+ inside sandbox
-Date: Thu, 21 Aug 2025 13:01:41 +0000
-Message-ID: <435570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/nixpkgs-vet: use Nix 2.30+ inside sandbox
+Date: Thu, 21 Aug 2025 13:01:42 +0000
+Message-ID: <435570.patch.09a3e3cf1855@nixpkgs.nixlore.dev>
+In-Reply-To: <435570@nixpkgs.nixlore.dev>
+References: <435570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435570/commits/09a3e3cf18554bf85e72f78e4a9a42848c90daef
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #435499.
+This should fix the random symlink creation errors.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 067ca97d1de354ad6079892e90fc597cbfcc5614)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/435570
-base-commit: 12c01ab2feb32230a1e7427d64258213f27b2427
+ ci/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/ci/default.nix b/ci/default.nix
+index 0aeb2356e9ae..9be9aa93aea7 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -134,7 +134,9 @@ rec {
+   manual-nixos = (import ../nixos/release.nix { }).manual.${system} or null;
+   manual-nixpkgs = (import ../doc { inherit pkgs; });
+   manual-nixpkgs-tests = (import ../doc { inherit pkgs; }).tests;
+-  nixpkgs-vet = pkgs.callPackage ./nixpkgs-vet.nix { };
++  nixpkgs-vet = pkgs.callPackage ./nixpkgs-vet.nix {
++    nix = pkgs.nixVersions.latest;
++  };
+   parse = pkgs.lib.recurseIntoAttrs {
+     latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
+     lix = pkgs.callPackage ./parse.nix { nix = pkgs.lix; };
