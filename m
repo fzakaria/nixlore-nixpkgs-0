@@ -1,46 +1,48 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cinny-unwrapped: 4.9.0 -> 4.10.0
-Date: Thu, 21 Aug 2025 08:20:37 +0000
-Message-ID: <435511.patch.cf54bd9a1663@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinny-desktop: 4.9.0 -> 4.10.0
+Date: Thu, 21 Aug 2025 08:20:38 +0000
+Message-ID: <435511.patch.fc2627665df4@nixpkgs.nixlore.dev>
 In-Reply-To: <435511@nixpkgs.nixlore.dev>
 References: <435511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435511/commits/cf54bd9a1663b68727e92cb65294574a61503991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435511/commits/fc2627665df4f815f2409effcaf7bb0f427e303c
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes:
-  - https://github.com/cinnyapp/cinny/releases/tag/v4.9.1
-  - https://github.com/cinnyapp/cinny/releases/tag/v4.10.0
-Full changelog: https://github.com/cinnyapp/cinny/compare/v4.9.0...v4.10.0
+  - https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.9.1
+  - https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.10.0
+Full changelog: https://github.com/cinnyapp/cinny-desktop/compare/v4.9.0...v4.10.0
 ---
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 99b9a061cd15..0d19a7278a25 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage rec {
-   pname = "cinny-unwrapped";
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 88887908b2aa..447fb84165d0 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -18,18 +18,18 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cinny-desktop";
+   # We have to be using the same version as cinny-web or this isn't going to work.
 -  version = "4.9.0";
 +  version = "4.10.0";
  
    src = fetchFromGitHub {
      owner = "cinnyapp";
-     repo = "cinny";
-     tag = "v${version}";
--    hash = "sha256-tvBaONJwfkCK77aHmWJ/UAAZHq2WIc7geNT2tEFKuZ0=";
-+    hash = "sha256-KpN6ul+kzGarBKnXXSP3gf9KlRII869xnfT95mzacRc=";
+     repo = "cinny-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-C4wAl9H0ZCsUk5hJk8u0Om70UqX4D9/iWDYOgalksu8=";
++    hash = "sha256-YEu1qTI2ExfS+WKFxNGkubr+HOCCuWGpZFk3hS3srCU=";
    };
  
--  npmDepsHash = "sha256-9faffTlXEI1lMrVrkSyso/tfjs/4W+TVzmiv+bZAv18=";
-+  npmDepsHash = "sha256-N5xHu4AmgRdd3gM+YTu+fbtAw1YDp4SMXdXUbbJnIZc=";
+   sourceRoot = "${finalAttrs.src.name}/src-tauri";
  
-   nativeBuildInputs = [
-     python3
+-  cargoHash = "sha256-XQLp5copZLClscPv9Eb3ceOw0WGlNHwIH69MdFih84w=";
++  cargoHash = "sha256-NksWHI2TJR0YMGRIDHBxrQPGHiir2Kn4bxnSvO7EzoA=";
+ 
+   postPatch =
+     let
