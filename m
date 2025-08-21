@@ -1,15 +1,20 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.81.135 -> 1.81.136
-Date: Thu, 21 Aug 2025 05:14:00 +0000
-Message-ID: <435435.merged.1755753240@nixpkgs.nixlore.dev>
-In-Reply-To: <435435@nixpkgs.nixlore.dev>
-References: <435435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] brave: 1.81.135 -> 1.81.136
+Date: Thu, 21 Aug 2025 05:14:40 +0000
+Message-ID: <435483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435435
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1cde25b53d0262d7d99ab61c6185f7f2e1375f3.
+Bot-based backport to `release-25.05`, triggered by a label in #435435.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435483
+base-commit: d5c9d443fbdb6e6ac4ad3b0559a672583e1aaf47
