@@ -1,19 +1,20 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release 25.05]: gradia: 1.6.1 -> 1.9.0, add passthru.updateScript, 1.9.0 -> 1.11.1
-Date: Thu, 21 Aug 2025 14:11:16 +0000
-Message-ID: <435580.c3210780894@nixpkgs.nixlore.dev>
-In-Reply-To: <435580@nixpkgs.nixlore.dev>
-References: <435580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] p2pool: 4.9 -> 4.9.1, maintenance
+Date: Thu, 21 Aug 2025 14:12:35 +0000
+Message-ID: <435582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435580#issuecomment-3210780894
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a few branch resets and cherry-pick issues the checks pass now but I wonder whether I should squash [gradia: fix gtksourceview dependency](https://github.com/NixOS/nixpkgs/pull/435580/commits/2355512a87159ba0ddefe97490a1431a85af78f2) into [gradia: 1.6.1 -> 1.9.0](https://github.com/NixOS/nixpkgs/pull/435580/commits/c69deea986abaa932bdb409a2c7d2ee0391ffdb7) because the fix doesn't make sense on it's own.
+Bot-based backport to `release-25.05`, triggered by a label in #435550.
 
-However, I assume the original fix commit wouldn't probably be mentioned anymore which could cause problems with the cherry-pick check.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I'll leave it for now and if you know how to deal with it, let me know!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435582
+base-commit: 7bfd34a3d76b253216d1c3a151b5169e2d1dcd62
