@@ -1,119 +1,237 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/40] avell-unofficial-control-center: move to by-name
-Date: Thu, 21 Aug 2025 16:51:24 +0000
-Message-ID: <435614.patch.5f7d2e6cc7bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/40] golly: move to by-name
+Date: Thu, 21 Aug 2025 16:51:25 +0000
+Message-ID: <435614.patch.ccdc27d78cad@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/5f7d2e6cc7bff2bb160183d084243bc8891e00d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/ccdc27d78cad18e5cd5fee8e65656d67b555c631
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 35 -------------------
- .../package.nix                               | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ---
- 3 files changed, 35 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/applications/misc/avell-unofficial-control-center/default.nix
- create mode 100644 pkgs/by-name/av/avell-unofficial-control-center/package.nix
+ .../science/misc/golly/default.nix            | 94 -------------------
+ pkgs/by-name/go/golly/package.nix             | 94 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 94 insertions(+), 98 deletions(-)
+ delete mode 100644 pkgs/applications/science/misc/golly/default.nix
+ create mode 100644 pkgs/by-name/go/golly/package.nix
 
-diff --git a/pkgs/applications/misc/avell-unofficial-control-center/default.nix b/pkgs/applications/misc/avell-unofficial-control-center/default.nix
+diff --git a/pkgs/applications/science/misc/golly/default.nix b/pkgs/applications/science/misc/golly/default.nix
 deleted file mode 100644
-index 8001a3d168cf..000000000000
---- a/pkgs/applications/misc/avell-unofficial-control-center/default.nix
+index b45a945fec46..000000000000
+--- a/pkgs/applications/science/misc/golly/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,94 +0,0 @@
 -{
 -  lib,
--  fetchFromGitHub,
--  python3Packages,
+-  stdenv,
+-  fetchurl,
+-  wrapGAppsHook3,
+-  wxGTK,
+-  python3,
+-  zlib,
+-  libGLU,
+-  libGL,
+-  libX11,
+-  SDL2,
 -}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "golly";
+-  version = "4.3";
 -
--python3Packages.buildPythonApplication {
--  pname = "avell-unofficial-control-center";
--  version = "1.0.4";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "rodgomesc";
--    repo = "avell-unofficial-control-center";
--    # https://github.com/rodgomesc/avell-unofficial-control-center/issues/58
--    rev = "e32e243e31223682a95a719bc58141990eef35e6";
--    sha256 = "1qz1kv7p09nxffndzz9jlkzpfx26ppz66f8603zyamjq9dqdmdin";
+-  src = fetchurl {
+-    hash = "sha256-UdJHgGPn7FDN4rYTgfPBAoYE5FGC43TP8OFBmYIqCB0=";
+-    url = "mirror://sourceforge/project/golly/golly/golly-${finalAttrs.version}/golly-${finalAttrs.version}-src.tar.gz";
 -  };
 -
--  # No tests included
--  doCheck = false;
--
--  propagatedBuildInputs = with python3Packages; [
--    pyusb
--    elevate
+-  buildInputs = [
+-    wxGTK
+-    python3
+-    zlib
+-    libGLU
+-    libGL
+-    libX11
+-    SDL2
 -  ];
 -
--  meta = with lib; {
--    homepage = "https://github.com/rodgomesc/avell-unofficial-control-center";
--    description = "Software for controlling RGB keyboard lights on some gaming laptops that use ITE Device(8291) Rev 0.03";
--    mainProgram = "aucc";
--    license = licenses.mit;
--    maintainers = with maintainers; [ rkitover ];
+-  nativeBuildInputs = [
+-    (python3.withPackages (ps: [ ps.setuptools ]))
+-    wrapGAppsHook3
+-  ];
+-
+-  # fails nondeterministically on darwin
+-  enableParallelBuilding = false;
+-
+-  setSourceRoot = ''
+-    sourceRoot=$(echo */gui-wx)
+-  '';
+-
+-  postPatch = ''
+-    substituteInPlace wxprefs.cpp \
+-      --replace-fail 'PYTHON_SHLIB' '${python3}/lib/libpython3.so'
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace makefile-gtk \
+-      --replace-fail '-Wl,--as-needed' "" \
+-      --replace-fail '-lGL ' "" \
+-      --replace-fail '-lGLU' ""
+-  '';
+-
+-  makeFlags = [
+-    "-f"
+-    "makefile-gtk"
+-    "ENABLE_SOUND=1"
+-    "GOLLYDIR=${placeholder "out"}/share/golly"
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-    "CXX=${stdenv.cc.targetPrefix}c++"
+-    "CXXC=${stdenv.cc.targetPrefix}c++"
+-    "LD=${stdenv.cc.targetPrefix}c++"
+-    "WX_CONFIG=${lib.getExe' (lib.getDev wxGTK) "wx-config"}"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p "$out/bin"
+-    cp ../golly ../bgolly "$out/bin"
+-
+-    mkdir -p "$out/share/doc/golly/"
+-    cp ../docs/*  "$out/share/doc/golly/"
+-
+-    mkdir -p "$out/share/golly"
+-    cp -r ../{Help,Patterns,Scripts,Rules} "$out/share/golly"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Cellular automata simulation program";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [
+-      raskin
+-      siraben
+-    ];
+-    platforms = lib.platforms.unix;
+-    homepage = "https://golly.sourceforge.io/";
+-    downloadPage = "https://sourceforge.net/projects/golly/files/golly";
 -  };
--}
-diff --git a/pkgs/by-name/av/avell-unofficial-control-center/package.nix b/pkgs/by-name/av/avell-unofficial-control-center/package.nix
+-})
+diff --git a/pkgs/by-name/go/golly/package.nix b/pkgs/by-name/go/golly/package.nix
 new file mode 100644
-index 000000000000..8001a3d168cf
+index 000000000000..1388a41d10b8
 --- /dev/null
-+++ b/pkgs/by-name/av/avell-unofficial-control-center/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/go/golly/package.nix
+@@ -0,0 +1,94 @@
 +{
 +  lib,
-+  fetchFromGitHub,
-+  python3Packages,
++  stdenv,
++  fetchurl,
++  wrapGAppsHook3,
++  wxGTK32,
++  python3,
++  zlib,
++  libGLU,
++  libGL,
++  libX11,
++  SDL2,
 +}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "golly";
++  version = "4.3";
 +
-+python3Packages.buildPythonApplication {
-+  pname = "avell-unofficial-control-center";
-+  version = "1.0.4";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "rodgomesc";
-+    repo = "avell-unofficial-control-center";
-+    # https://github.com/rodgomesc/avell-unofficial-control-center/issues/58
-+    rev = "e32e243e31223682a95a719bc58141990eef35e6";
-+    sha256 = "1qz1kv7p09nxffndzz9jlkzpfx26ppz66f8603zyamjq9dqdmdin";
++  src = fetchurl {
++    hash = "sha256-UdJHgGPn7FDN4rYTgfPBAoYE5FGC43TP8OFBmYIqCB0=";
++    url = "mirror://sourceforge/project/golly/golly/golly-${finalAttrs.version}/golly-${finalAttrs.version}-src.tar.gz";
 +  };
 +
-+  # No tests included
-+  doCheck = false;
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pyusb
-+    elevate
++  buildInputs = [
++    wxGTK32
++    python3
++    zlib
++    libGLU
++    libGL
++    libX11
++    SDL2
 +  ];
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/rodgomesc/avell-unofficial-control-center";
-+    description = "Software for controlling RGB keyboard lights on some gaming laptops that use ITE Device(8291) Rev 0.03";
-+    mainProgram = "aucc";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rkitover ];
++  nativeBuildInputs = [
++    (python3.withPackages (ps: [ ps.setuptools ]))
++    wrapGAppsHook3
++  ];
++
++  # fails nondeterministically on darwin
++  enableParallelBuilding = false;
++
++  setSourceRoot = ''
++    sourceRoot=$(echo */gui-wx)
++  '';
++
++  postPatch = ''
++    substituteInPlace wxprefs.cpp \
++      --replace-fail 'PYTHON_SHLIB' '${python3}/lib/libpython3.so'
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace makefile-gtk \
++      --replace-fail '-Wl,--as-needed' "" \
++      --replace-fail '-lGL ' "" \
++      --replace-fail '-lGLU' ""
++  '';
++
++  makeFlags = [
++    "-f"
++    "makefile-gtk"
++    "ENABLE_SOUND=1"
++    "GOLLYDIR=${placeholder "out"}/share/golly"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "CXX=${stdenv.cc.targetPrefix}c++"
++    "CXXC=${stdenv.cc.targetPrefix}c++"
++    "LD=${stdenv.cc.targetPrefix}c++"
++    "WX_CONFIG=${lib.getExe' (lib.getDev wxGTK32) "wx-config"}"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/bin"
++    cp ../golly ../bgolly "$out/bin"
++
++    mkdir -p "$out/share/doc/golly/"
++    cp ../docs/*  "$out/share/doc/golly/"
++
++    mkdir -p "$out/share/golly"
++    cp -r ../{Help,Patterns,Scripts,Rules} "$out/share/golly"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Cellular automata simulation program";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      raskin
++      siraben
++    ];
++    platforms = lib.platforms.unix;
++    homepage = "https://golly.sourceforge.io/";
++    downloadPage = "https://sourceforge.net/projects/golly/files/golly";
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfa45aa510e5..843981ca7e6b 100644
+index 843981ca7e6b..a39f82402cec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15304,10 +15304,6 @@ with pkgs;
+@@ -15260,10 +15260,6 @@ with pkgs;
  
-   autotiling = python3Packages.callPackage ../misc/autotiling { };
+   gplates = libsForQt5.callPackage ../applications/science/misc/gplates { };
  
--  avell-unofficial-control-center =
--    callPackage ../applications/misc/avell-unofficial-control-center
--      { };
+-  golly = callPackage ../applications/science/misc/golly {
+-    wxGTK = wxGTK32;
+-  };
 -
-   brgenml1lpr = pkgsi686Linux.callPackage ../misc/cups/drivers/brgenml1lpr { };
- 
-   foomatic-db-ppds-withNonfreeDb = callPackage ../by-name/fo/foomatic-db-ppds/package.nix {
+   megam = callPackage ../applications/science/misc/megam {
+     inherit (ocaml-ng.ocamlPackages_4_14) ocaml;
+   };
