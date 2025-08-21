@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ci/github-script/prepare: identify real base branch
-Date: Thu, 21 Aug 2025 16:47:45 +0000
-Message-ID: <435596.rc2291622503@nixpkgs.nixlore.dev>
-In-Reply-To: <435596.patch.87d9b08ffbb7@nixpkgs.nixlore.dev>
-References: <435596@nixpkgs.nixlore.dev> <435596.patch.87d9b08ffbb7@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 16:49:41 +0000
+Message-ID: <435596.rc2291628547@nixpkgs.nixlore.dev>
+In-Reply-To: <435596.rc2291622503@nixpkgs.nixlore.dev>
+References: <435596@nixpkgs.nixlore.dev> <435596.rc2291622503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2291622503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2291628547
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    const real = candidates[0]
 
-We've used `candidates[0]` a lot before getting here. Could we define this constant earlier so that it can be used there as well? _EDIT: Ah, I see. We're mutating the `candidates` variable. Nevermind._
-
----
-
-Also: do we handle `candidates` being empty anywhere?
+Also, how do we know that the first candidate is the correct one? What's stopping `candidates[1]` or `candidates[2]` from being `real`?
