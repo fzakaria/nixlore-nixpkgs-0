@@ -1,47 +1,24 @@
-From: "Liam Murphy" <liampm32@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charset-normalizer: fix build with pypy
-Date: Thu, 21 Aug 2025 22:49:43 +0000
-Message-ID: <435696.patch.759bde0737f8@nixpkgs.nixlore.dev>
-In-Reply-To: <435696@nixpkgs.nixlore.dev>
-References: <435696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-python-libraries: support GitHub repositories with tag releases only
+Date: Thu, 21 Aug 2025 22:50:36 +0000
+Message-ID: <435695.rc2292289235@nixpkgs.nixlore.dev>
+In-Reply-To: <435695.patch.3b64826e42b8@nixpkgs.nixlore.dev>
+References: <435695@nixpkgs.nixlore.dev> <435695.patch.3b64826e42b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435696/commits/759bde0737f829ba6ddab4ec245761179827fcd0
-X-GitHub-Login: Liamolucko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435695#discussion_r2292289235
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mypyc cannot be run with pypy, so disable it when pypy is in use.
----
- .../python-modules/charset-normalizer/default.nix          | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/up/update-python-libraries/update-python-libraries.py b/pkgs/by-name/up/update-python-libraries/update-python-libraries.py
+> @@ -457,6 +461,7 @@ def _update_package(path, target):
+>              successful_fetch = True
+>              break
+>          except ValueError:
+> +            logging.exception("Failed to fetch")
 
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index 61cfd11b077f..e110b8d41cb2 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -3,6 +3,7 @@
-   aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  isPyPy,
-   mypy,
-   pytestCheckHook,
-   requests,
-@@ -23,12 +24,12 @@ buildPythonPackage rec {
-   };
- 
-   build-system = [
--    mypy
-     setuptools
-     setuptools-scm
--  ];
-+  ]
-+  ++ lib.optionals (!isPyPy) [ mypy ];
- 
--  env.CHARSET_NORMALIZER_USE_MYPYC = "1";
-+  env.CHARSET_NORMALIZER_USE_MYPYC = !isPyPy;
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+```suggestion
+            logging.exception(f"Failed to fetch releases for {pname}")
+```
