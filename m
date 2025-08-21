@@ -1,33 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-server: 3.8.0 -> 3.9.0
-Date: Thu, 21 Aug 2025 11:56:06 +0000
-Message-ID: <435554.patch.4ca39ab5133a@nixpkgs.nixlore.dev>
-In-Reply-To: <435554@nixpkgs.nixlore.dev>
-References: <435554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] added GCC as an objective c compiler, added gnustep-packages that use gcc
+Date: Thu, 21 Aug 2025 11:57:59 +0000
+Message-ID: <435551.r3140329586@nixpkgs.nixlore.dev>
+In-Reply-To: <435551@nixpkgs.nixlore.dev>
+References: <435551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435554/commits/4ca39ab5133ae62db8339d9aa688feb5c953d72f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435551#pullrequestreview-3140329586
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/woodpecker-ci/woodpecker/releases/tag/v3.9.0
----
- .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+GNUstep upstream [specifically recommend against using GCC](https://developer.gnustep.org/Guides/Setup/Linux/index.html):
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index 9494ff61a362..036e7283cd1c 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- let
--  version = "3.8.0";
--  srcHash = "sha256-vU8lyWnXU2KnayZ863MMTMOc1/AkQ6p+uNiJOFqDNJk=";
-+  version = "3.9.0";
-+  srcHash = "sha256-Ymg6nJr83jt2EAv/p1B1wmZv3jvpx/3xRVRii3S1cNU=";
-   # The tarball contains vendored dependencies
-   vendorHash = null;
- in
+> Avoid your distribution packages – it is often outdated and sometimes is compiled using GCC, which disables ARC and modern Objective-C features.
+
+Is there a reason we should diverge from that recommendation, given that mixing code compiled with GCC and Clang is a fully‐supported use case and should not cause any issues? We certainly don’t want to introduce new separate copy‐pasted `*-gcc` variant packages for something that can be done with a simple override, in any case.
