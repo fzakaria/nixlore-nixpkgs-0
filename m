@@ -1,141 +1,231 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/40] obitools3: move to by-name
-Date: Thu, 21 Aug 2025 16:51:48 +0000
-Message-ID: <435614.patch.42f42f268541@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/40] nest: move to by-name
+Date: Thu, 21 Aug 2025 16:51:49 +0000
+Message-ID: <435614.patch.47a1c7e207eb@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/42f42f268541c37f9a8e26c991cb4a4b81552d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/47a1c7e207ebb73c1928f330b60286ad925becf7
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/obitools/obitools3.nix    | 47 -------------------
- pkgs/by-name/ob/obitools3/package.nix         | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 47 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/science/biology/obitools/obitools3.nix
- create mode 100644 pkgs/by-name/ob/obitools3/package.nix
+ .../science/biology/nest/default.nix          | 91 -------------------
+ pkgs/by-name/ne/nest/package.nix              | 91 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 92 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/nest/default.nix
+ create mode 100644 pkgs/by-name/ne/nest/package.nix
 
-diff --git a/pkgs/applications/science/biology/obitools/obitools3.nix b/pkgs/applications/science/biology/obitools/obitools3.nix
+diff --git a/pkgs/applications/science/biology/nest/default.nix b/pkgs/applications/science/biology/nest/default.nix
 deleted file mode 100644
-index 501b7f9c6750..000000000000
---- a/pkgs/applications/science/biology/obitools/obitools3.nix
+index 827e0a2f417a..000000000000
+--- a/pkgs/applications/science/biology/nest/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,91 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchurl,
--  python3Packages,
+-  stdenv,
+-  fetchFromGitHub,
+-  testers,
 -  cmake,
+-  gsl,
+-  libtool,
+-  findutils,
+-  llvmPackages,
+-  mpi,
+-  nest,
+-  pkg-config,
+-  boost,
 -  python3,
+-  readline,
+-  withPython ? false,
+-  withMpi ? false,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "obitools3";
--  version = "3.0.1b11";
--  format = "setuptools";
+-stdenv.mkDerivation rec {
+-  pname = "nest";
+-  version = "3.8";
 -
--  src = fetchurl {
--    url = "https://git.metabarcoding.org/obitools/${pname}/repository/v${version}/archive.tar.gz";
--    sha256 = "1x7a0nrr9agg1pfgq8i1j8r1p6c0jpyxsv196ylix1dd2iivmas1";
+-  src = fetchFromGitHub {
+-    owner = "nest";
+-    repo = "nest-simulator";
+-    rev = "v${version}";
+-    hash = "sha256-hysOe1ZZpCClVOGo0+UeCP7imAakXrZlnJ4V95zfiyA=";
 -  };
+-
+-  postPatch = ''
+-    patchShebangs cmake/CheckFiles/check_return_val.sh
+-    # fix PyNEST installation path
+-    # it expects CMAKE_INSTALL_LIBDIR to be relative
+-    substituteInPlace cmake/ProcessOptions.cmake \
+-      --replace "\''${CMAKE_INSTALL_LIBDIR}/python" "lib/python"
+-  '';
 -
 -  nativeBuildInputs = [
--    python3Packages.cython
 -    cmake
+-    pkg-config
+-    findutils
 -  ];
 -
--  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
--    substituteInPlace setup.py \
--    --replace "'-msse2'," ""
+-  buildInputs = [
+-    gsl
+-    readline
+-    libtool # libltdl
+-    boost
+-  ]
+-  ++ lib.optionals withPython [
+-    python3
+-    python3.pkgs.cython
+-  ]
+-  ++ lib.optional withMpi mpi
+-  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    numpy
+-  ];
+-
+-  cmakeFlags = [
+-    "-Dwith-python=${if withPython then "ON" else "OFF"}"
+-    "-Dwith-mpi=${if withMpi then "ON" else "OFF"}"
+-    "-Dwith-openmp=ON"
+-  ];
+-
+-  postInstall = ''
+-    # Alternative to autoPatchElf, moves libraries where
+-    # Nest expects them to be
+-    find $out/lib/nest -exec ln -s {} $out/lib \;
 -  '';
 -
--  preBuild = ''
--    substituteInPlace src/CMakeLists.txt --replace \$'{PYTHONLIB}' "$out/${python3.sitePackages}";
--    export NIX_CFLAGS_COMPILE="-L $out/${python3.sitePackages} $NIX_CFLAGS_COMPILE"
--  '';
+-  passthru.tests.version = testers.testVersion {
+-    package = nest;
+-    command = "nest --version";
+-  };
 -
--  dontConfigure = true;
--
--  doCheck = true;
--
--  meta = with lib; {
--    description = "Management of analyses and data in DNA metabarcoding";
--    mainProgram = "obi";
--    homepage = "https://git.metabarcoding.org/obitools/obitools3";
--    license = licenses.cecill20;
--    maintainers = [ maintainers.bzizou ];
--    platforms = platforms.all;
+-  meta = {
+-    description = "Command line tool for simulating neural networks";
+-    homepage = "https://www.nest-simulator.org/";
+-    changelog = "https://github.com/nest/nest-simulator/releases/tag/v${version}";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [
+-      jiegec
+-      davidcromp
+-    ];
+-    platforms = lib.platforms.unix;
 -  };
 -}
-diff --git a/pkgs/by-name/ob/obitools3/package.nix b/pkgs/by-name/ob/obitools3/package.nix
+diff --git a/pkgs/by-name/ne/nest/package.nix b/pkgs/by-name/ne/nest/package.nix
 new file mode 100644
-index 000000000000..501b7f9c6750
+index 000000000000..827e0a2f417a
 --- /dev/null
-+++ b/pkgs/by-name/ob/obitools3/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/ne/nest/package.nix
+@@ -0,0 +1,91 @@
 +{
-+  stdenv,
 +  lib,
-+  fetchurl,
-+  python3Packages,
++  stdenv,
++  fetchFromGitHub,
++  testers,
 +  cmake,
++  gsl,
++  libtool,
++  findutils,
++  llvmPackages,
++  mpi,
++  nest,
++  pkg-config,
++  boost,
 +  python3,
++  readline,
++  withPython ? false,
++  withMpi ? false,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "obitools3";
-+  version = "3.0.1b11";
-+  format = "setuptools";
++stdenv.mkDerivation rec {
++  pname = "nest";
++  version = "3.8";
 +
-+  src = fetchurl {
-+    url = "https://git.metabarcoding.org/obitools/${pname}/repository/v${version}/archive.tar.gz";
-+    sha256 = "1x7a0nrr9agg1pfgq8i1j8r1p6c0jpyxsv196ylix1dd2iivmas1";
++  src = fetchFromGitHub {
++    owner = "nest";
++    repo = "nest-simulator";
++    rev = "v${version}";
++    hash = "sha256-hysOe1ZZpCClVOGo0+UeCP7imAakXrZlnJ4V95zfiyA=";
 +  };
 +
++  postPatch = ''
++    patchShebangs cmake/CheckFiles/check_return_val.sh
++    # fix PyNEST installation path
++    # it expects CMAKE_INSTALL_LIBDIR to be relative
++    substituteInPlace cmake/ProcessOptions.cmake \
++      --replace "\''${CMAKE_INSTALL_LIBDIR}/python" "lib/python"
++  '';
++
 +  nativeBuildInputs = [
-+    python3Packages.cython
 +    cmake
++    pkg-config
++    findutils
 +  ];
 +
-+  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+    substituteInPlace setup.py \
-+    --replace "'-msse2'," ""
++  buildInputs = [
++    gsl
++    readline
++    libtool # libltdl
++    boost
++  ]
++  ++ lib.optionals withPython [
++    python3
++    python3.pkgs.cython
++  ]
++  ++ lib.optional withMpi mpi
++  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
++
++  propagatedBuildInputs = with python3.pkgs; [
++    numpy
++  ];
++
++  cmakeFlags = [
++    "-Dwith-python=${if withPython then "ON" else "OFF"}"
++    "-Dwith-mpi=${if withMpi then "ON" else "OFF"}"
++    "-Dwith-openmp=ON"
++  ];
++
++  postInstall = ''
++    # Alternative to autoPatchElf, moves libraries where
++    # Nest expects them to be
++    find $out/lib/nest -exec ln -s {} $out/lib \;
 +  '';
 +
-+  preBuild = ''
-+    substituteInPlace src/CMakeLists.txt --replace \$'{PYTHONLIB}' "$out/${python3.sitePackages}";
-+    export NIX_CFLAGS_COMPILE="-L $out/${python3.sitePackages} $NIX_CFLAGS_COMPILE"
-+  '';
++  passthru.tests.version = testers.testVersion {
++    package = nest;
++    command = "nest --version";
++  };
 +
-+  dontConfigure = true;
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "Management of analyses and data in DNA metabarcoding";
-+    mainProgram = "obi";
-+    homepage = "https://git.metabarcoding.org/obitools/obitools3";
-+    license = licenses.cecill20;
-+    maintainers = [ maintainers.bzizou ];
-+    platforms = platforms.all;
++  meta = {
++    description = "Command line tool for simulating neural networks";
++    homepage = "https://www.nest-simulator.org/";
++    changelog = "https://github.com/nest/nest-simulator/releases/tag/v${version}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      jiegec
++      davidcromp
++    ];
++    platforms = lib.platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41f0920c9bb3..d50c4a123674 100644
+index d50c4a123674..b64cc9b1c3b9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14795,8 +14795,6 @@ with pkgs;
-     inherit (perlPackages) perl TextFormat;
+@@ -14780,9 +14780,7 @@ with pkgs;
+     inherit (llvmPackages) openmp;
    };
  
--  obitools3 = callPackage ../applications/science/biology/obitools/obitools3.nix { };
+-  nest = callPackage ../applications/science/biology/nest { };
 -
-   raxml-mpi = raxml.override { useMpi = true; };
+-  nest-mpi = callPackage ../applications/science/biology/nest { withMpi = true; };
++  nest-mpi = nest.override { withMpi = true; };
  
-   trimmomatic = callPackage ../applications/science/biology/trimmomatic {
+   neuron-mpi = neuron.override { useMpi = true; };
+ 
