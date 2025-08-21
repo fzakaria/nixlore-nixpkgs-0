@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.polyswarm-api: 3.13.2 -> 3.14.0
-Date: Thu, 21 Aug 2025 05:53:56 +0000
-Message-ID: <435488.patch.d8de93738508@nixpkgs.nixlore.dev>
-In-Reply-To: <435488@nixpkgs.nixlore.dev>
-References: <435488@nixpkgs.nixlore.dev>
+Subject: poor interaction between nixos/lib/make-ext4-fs.nix and sdImage.expandOnBoot leads to failure on first boot
+Date: Thu, 21 Aug 2025 05:57:48 +0000
+Message-ID: <435489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435488/commits/d8de93738508080514565b09f698911f1e51cc96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435489
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/polyswarm-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+depending on the files included in the rootfs (adding a lot of small files via `installer/cd-dvd/channel.nix` for example), `make-ext4-fs.nix` can wind up creating a disk image that only has 68 inodes free
 
-diff --git a/pkgs/development/python-modules/polyswarm-api/default.nix b/pkgs/development/python-modules/polyswarm-api/default.nix
-index 176492757262..59a10938b29e 100644
---- a/pkgs/development/python-modules/polyswarm-api/default.nix
-+++ b/pkgs/development/python-modules/polyswarm-api/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "polyswarm-api";
--  version = "3.13.2";
-+  version = "3.14.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "polyswarm";
-     repo = "polyswarm-api";
-     tag = version;
--    hash = "sha256-yDnE32/6dzFCops5xQAvvg45R0coR0H/LdWIM0f+wME=";
-+    hash = "sha256-hf3TKUYkCgKqJYAQLMamcwDBl4uJG/8Gtv/DNHePcZI=";
-   };
- 
-   build-system = [ setuptools ];
+`setup-etc.pl` then fails to create critical things like `/etc/systemd`
+and AFTER that failed, `sdImage.expandOnBoot` then expands things, and now it has plenty of free space
+
+then systemd explodes due to no `default.target` and the machine hangs
+
+`nix build github:cleverca22/rpi-nixos-example/broken#packages.aarch64-linux.sdImage` should reproduce a broken image with only 68 inodes free
+
+moving the rootfs expand earlier (either initrd, or an activate script) would be one solution to the problem
+changing `make-ext4-fs.nix` to leave more free space is another
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435489
