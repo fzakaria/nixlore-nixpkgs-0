@@ -1,22 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
-Date: Thu, 21 Aug 2025 10:47:55 +0000
-Message-ID: <435382.rc2290654539@nixpkgs.nixlore.dev>
-In-Reply-To: <435382.rc2289691112@nixpkgs.nixlore.dev>
-References: <435382@nixpkgs.nixlore.dev> <435382.rc2289691112@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages.zfs_2_3 (staging-next)
+Date: Thu, 21 Aug 2025 10:51:07 +0000
+Message-ID: <435293.c3210028667@nixpkgs.nixlore.dev>
+In-Reply-To: <435293@nixpkgs.nixlore.dev>
+References: <435293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435382#discussion_r2290654539
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435293#issuecomment-3210028667
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -91,6 +93,7 @@
->    # we set mpiSupport to false by default.
->    mpiSupport ? false,
->    pythonSupport ? false,
-> +  enableVtkDicom ? !stdenv.hostPlatform.isDarwin,
-
-I have Tested the darwin build, it's okay
+Yes, that looks about right. It's a bit more complicated than the fix I had in mind. I'm just waiting to confirm it builds.
