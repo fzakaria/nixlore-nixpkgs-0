@@ -1,21 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logind: migrate to settings option
-Date: Thu, 21 Aug 2025 20:42:16 +0000
-Message-ID: <435407.r3142215465@nixpkgs.nixlore.dev>
-In-Reply-To: <435407@nixpkgs.nixlore.dev>
-References: <435407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/test: init
+Date: Thu, 21 Aug 2025 20:43:18 +0000
+Message-ID: <435547.rc2292094373@nixpkgs.nixlore.dev>
+In-Reply-To: <435547.rc2291794666@nixpkgs.nixlore.dev>
+References: <435547@nixpkgs.nixlore.dev> <435547.rc2291794666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435407#pullrequestreview-3142215465
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#discussion_r2292094373
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably be done the way `systemd.settings.Manager` was done:
+> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+> @@ -0,0 +1,70 @@
+> [...]
+> +    name: PR
+> +    needs: [prepare]
+> +    uses: ./.github/workflows/pr.yml
+> +    # Those are not actually used on pull_request, but will throw an error if not set.
+> +    permissions:
+> +      issues: write
+> +      pull-requests: write
+> +      statuses: write
 
-https://github.com/NixOS/nixpkgs/blob/874be15f3c74c7d15cb804e485428fd444f8755f/nixos/modules/system/boot/systemd.nix#L409-L419
+If explicitly asking for permissions we can't have doesn't lead to errors, then this is fine. Or at least, no worse than before.
 
-For one thing, systemd conf files are *not* exactly the same as INI, as close as they might be. So the `utils.systemdUtils.unitOptions.unitOption` type, and the `utils.systemdUtils.lib.attrsToSection` function are the correct ones to use.
+I guess if this is already what we're doing in each of the individual workflows that had a `pull_request` trigger, then it _must_ be ok.
 
-And we decided with `settings.Manager` that it was probably better to just explicitly have `settings.Manager` as the option, rather than having `settings` as an `attrsOf` of sections, because that config file allows only the one section. It's just a little more specific, leaves less room for people to mistakenly use the wrong section name, and still allows us to switch to `attrsOf` for more sections in the future if systemd ever adds more sections to that conf file. I suggest we do the same here for logind.
+I assume the token will just get read access to the things it asked for write access on?
