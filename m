@@ -1,17 +1,27 @@
-From: "thefeiter" <thefeiter@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud30: Forms page is blank
-Date: Thu, 21 Aug 2025 19:39:07 +0000
-Message-ID: <435644.c3211850399@nixpkgs.nixlore.dev>
-In-Reply-To: <435644@nixpkgs.nixlore.dev>
-References: <435644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.116 -> 0.117
+Date: Thu, 21 Aug 2025 19:42:43 +0000
+Message-ID: <435628.c3211859586@nixpkgs.nixlore.dev>
+In-Reply-To: <435628@nixpkgs.nixlore.dev>
+References: <435628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435644#issuecomment-3211850399
-X-GitHub-Login: thefeiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435628#issuecomment-3211859586
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox reports a 404 on `/nix-apps/forms/css/forms-style.css?v=4acdb660-0`.
+## `nixpkgs-review` result
 
-This could also relate.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435628`
+Commit: `5c60b33ecbad94eae9d221796ca28f340b843825`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- got
