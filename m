@@ -1,151 +1,119 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/40] spass: move to by-name
-Date: Thu, 21 Aug 2025 16:51:40 +0000
-Message-ID: <435614.patch.51c20b27d85e@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/40] leo3-bin: move to by-name
+Date: Thu, 21 Aug 2025 16:51:41 +0000
+Message-ID: <435614.patch.85693031b6f7@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/51c20b27d85ed7967ae13a48b5012406d0891b7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/85693031b6f79fa44132f20700ed81c33e0e0f39
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/spass/default.nix           | 51 -------------------
- pkgs/by-name/sp/spass/package.nix             | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 51 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/spass/default.nix
- create mode 100644 pkgs/by-name/sp/spass/package.nix
+ .../science/logic/leo3/binary.nix             | 36 -------------------
+ pkgs/by-name/le/leo3-bin/package.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/science/logic/leo3/binary.nix
+ create mode 100644 pkgs/by-name/le/leo3-bin/package.nix
 
-diff --git a/pkgs/applications/science/logic/spass/default.nix b/pkgs/applications/science/logic/spass/default.nix
+diff --git a/pkgs/applications/science/logic/leo3/binary.nix b/pkgs/applications/science/logic/leo3/binary.nix
 deleted file mode 100644
-index fff6a6b0858b..000000000000
---- a/pkgs/applications/science/logic/spass/default.nix
+index cf0c9ba0806e..000000000000
+--- a/pkgs/applications/science/logic/leo3/binary.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  bison,
--  flex,
+-  openjdk,
+-  runtimeShell,
 -}:
--
--let
--  baseVersion = "3";
--  minorVersion = "9";
--
--  extraTools =
--    "FLOTTER prolog2dfg dfg2otter dfg2dimacs dfg2tptp"
--    + " dfg2ascii dfg2dfg tptp2dfg dimacs2dfg pgen rescmp";
--in
--
--stdenv.mkDerivation {
--  pname = "spass";
--  version = "${baseVersion}.${minorVersion}";
+-stdenv.mkDerivation rec {
+-  pname = "leo3";
+-  version = "1.2";
 -
 -  src = fetchurl {
--    url = "http://www.spass-prover.org/download/sources/spass${baseVersion}${minorVersion}.tgz";
--    sha256 = "11cyn3kcff4r79rsw2s0xm6rdb8bi0kpkazv2b48jhcms7xw75qp";
+-    url = "https://github.com/leoprover/Leo-III/releases/download/v${version}/leo3.jar";
+-    sha256 = "1lgwxbr1rnk72rnvc8raq5i1q71ckhn998pwd9xk6zf27wlzijk7";
 -  };
 -
--  sourceRoot = ".";
+-  dontUnpack = true;
 -
--  nativeBuildInputs = [
--    bison
--    flex
--  ];
--
--  buildPhase = ''
--    make RM="rm -f" proparser.c ${extraTools} opt
--  '';
 -  installPhase = ''
--    mkdir -p $out/bin
--    install -m0755 SPASS ${extraTools} $out/bin/
+-    mkdir -p "$out"/{bin,lib/java/leo3}
+-    cp "${src}" "$out/lib/java/leo3/leo3.jar"
+-    echo "#!${runtimeShell}" > "$out/bin/leo3"
+-    echo "'${openjdk}/bin/java' -jar '$out/lib/java/leo3/leo3.jar' \"\$@\""  >> "$out/bin/leo3"
+-    chmod a+x "$out/bin/leo3"
 -  '';
 -
 -  meta = with lib; {
--    description = "Automated theorem prover for first-order logic";
--    maintainers = with maintainers; [
--      raskin
--    ];
--    platforms = platforms.unix;
--    license = licenses.bsd2;
--    downloadPage = "http://www.spass-prover.org/download/index.html";
+-    description = "Automated theorem prover for classical higher-order logic with choice";
+-    mainProgram = "leo3";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.raskin ];
+-    platforms = platforms.linux;
+-    homepage = "https://page.mi.fu-berlin.de/lex/leo3/";
 -  };
 -}
-diff --git a/pkgs/by-name/sp/spass/package.nix b/pkgs/by-name/sp/spass/package.nix
+diff --git a/pkgs/by-name/le/leo3-bin/package.nix b/pkgs/by-name/le/leo3-bin/package.nix
 new file mode 100644
-index 000000000000..2d98238a14ae
+index 000000000000..cf0c9ba0806e
 --- /dev/null
-+++ b/pkgs/by-name/sp/spass/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/le/leo3-bin/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
-+  gccStdenv,
++  stdenv,
 +  fetchurl,
-+  bison,
-+  flex,
++  openjdk,
++  runtimeShell,
 +}:
-+
-+let
-+  baseVersion = "3";
-+  minorVersion = "9";
-+
-+  extraTools =
-+    "FLOTTER prolog2dfg dfg2otter dfg2dimacs dfg2tptp"
-+    + " dfg2ascii dfg2dfg tptp2dfg dimacs2dfg pgen rescmp";
-+in
-+
-+gccStdenv.mkDerivation {
-+  pname = "spass";
-+  version = "${baseVersion}.${minorVersion}";
++stdenv.mkDerivation rec {
++  pname = "leo3";
++  version = "1.2";
 +
 +  src = fetchurl {
-+    url = "http://www.spass-prover.org/download/sources/spass${baseVersion}${minorVersion}.tgz";
-+    sha256 = "11cyn3kcff4r79rsw2s0xm6rdb8bi0kpkazv2b48jhcms7xw75qp";
++    url = "https://github.com/leoprover/Leo-III/releases/download/v${version}/leo3.jar";
++    sha256 = "1lgwxbr1rnk72rnvc8raq5i1q71ckhn998pwd9xk6zf27wlzijk7";
 +  };
 +
-+  sourceRoot = ".";
++  dontUnpack = true;
 +
-+  nativeBuildInputs = [
-+    bison
-+    flex
-+  ];
-+
-+  buildPhase = ''
-+    make RM="rm -f" proparser.c ${extraTools} opt
-+  '';
 +  installPhase = ''
-+    mkdir -p $out/bin
-+    install -m0755 SPASS ${extraTools} $out/bin/
++    mkdir -p "$out"/{bin,lib/java/leo3}
++    cp "${src}" "$out/lib/java/leo3/leo3.jar"
++    echo "#!${runtimeShell}" > "$out/bin/leo3"
++    echo "'${openjdk}/bin/java' -jar '$out/lib/java/leo3/leo3.jar' \"\$@\""  >> "$out/bin/leo3"
++    chmod a+x "$out/bin/leo3"
 +  '';
 +
 +  meta = with lib; {
-+    description = "Automated theorem prover for first-order logic";
-+    maintainers = with maintainers; [
-+      raskin
-+    ];
-+    platforms = platforms.unix;
-+    license = licenses.bsd2;
-+    downloadPage = "http://www.spass-prover.org/download/index.html";
++    description = "Automated theorem prover for classical higher-order logic with choice";
++    mainProgram = "leo3";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    license = licenses.bsd3;
++    maintainers = [ maintainers.raskin ];
++    platforms = platforms.linux;
++    homepage = "https://page.mi.fu-berlin.de/lex/leo3/";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aca6eea8ff3f..c89af425f8dc 100644
+index c89af425f8dc..1efd523c152a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15091,10 +15091,6 @@ with pkgs;
-     inherit (ocaml-ng.ocamlPackages_4_14) ocaml;
+@@ -15081,8 +15081,6 @@ with pkgs;
+     inherit (ocaml-ng.ocamlPackages_4_14_unsafe_string) ocaml camlp4;
    };
  
--  spass = callPackage ../applications/science/logic/spass {
--    stdenv = gccStdenv;
--  };
+-  leo3-bin = callPackage ../applications/science/logic/leo3/binary.nix { };
 -
-   statverif = callPackage ../applications/science/logic/statverif {
-     ocaml = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
+   prooftree = callPackage ../applications/science/logic/prooftree {
+     ocamlPackages = ocaml-ng.ocamlPackages_4_12;
    };
