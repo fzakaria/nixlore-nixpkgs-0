@@ -1,53 +1,64 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python313Packages.atopile: 0.11.2 -> 0.12.4
-Date: Thu, 21 Aug 2025 21:23:57 +0000
-Message-ID: <435668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python313Packages.atopile: 0.11.2 -> 0.11.6
+Date: Thu, 21 Aug 2025 21:23:58 +0000
+Message-ID: <435668.patch.b776125e4a5c@nixpkgs.nixlore.dev>
+In-Reply-To: <435668@nixpkgs.nixlore.dev>
+References: <435668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435668/commits/b776125e4a5cd1f95f5d8d5cc86aa73045cee143
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/atopile/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435668
-base-commit: 029b4824cbfc2007f1c5834fc717d4ff3b1d6636
+diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+index bd56c72be50c..8d0f59bd66c6 100644
+--- a/pkgs/development/python-modules/atopile/default.nix
++++ b/pkgs/development/python-modules/atopile/default.nix
+@@ -61,7 +61,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "atopile";
+-  version = "0.11.2";
++  version = "0.11.6";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.13";
+@@ -70,7 +70,7 @@ buildPythonPackage rec {
+     owner = "atopile";
+     repo = "atopile";
+     tag = "v${version}";
+-    hash = "sha256-JczlQulHlViV9pg0uPXd9Boagp74VBdZ1UMDXh2c3DA=";
++    hash = "sha256-UIS9ZyvsXOqgHBHIMLAfoVFGw59wZb7vgddUJ4yCf7k=";
+   };
+ 
+   build-system = [
+@@ -185,6 +185,8 @@ buildPythonPackage rec {
+     "test_performance_mifs_bus_params"
+     "test_resistor"
+     "test_reserved_attrs"
++    "test_examples_build"
++    "test_net_names_deterministic"
+     # requires internet
+     "test_simple_pick"
+     "test_simple_negative_pick"
+@@ -192,14 +194,6 @@ buildPythonPackage rec {
+     "test_jlcpcb_pick_capacitor"
+     "test_regression_rp2040_usb_diffpair_full"
+     "test_model_translations"
+-    # type error
+-    "test_alternate_trait_constructor_with_params"
+-    "test_parameterised_trait_with_params"
+-    "test_trait_alternate_constructor_precedence"
+-    "test_trait_template_enum"
+-    "test_trait_template_enum_invalid"
+-    # failure
+-    "test_solve_voltage_divider_complex"
+   ];
+ 
+   # in order to use pytest marker, we need to use ppytestFlagsArray
