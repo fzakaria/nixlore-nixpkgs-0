@@ -1,15 +1,27 @@
-From: "aporro1" <aporro1@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/podman: doesn't replace the docker socket with a symlink to its own
-Date: Thu, 21 Aug 2025 07:31:28 +0000
-Message-ID: <433630.c3209353921@nixpkgs.nixlore.dev>
-In-Reply-To: <433630@nixpkgs.nixlore.dev>
-References: <433630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake: split into multiple files
+Date: Thu, 21 Aug 2025 09:50:45 +0000
+Message-ID: <433695.rc2290523943@nixpkgs.nixlore.dev>
+In-Reply-To: <433695.rc2278835089@nixpkgs.nixlore.dev>
+References: <433695@nixpkgs.nixlore.dev> <433695.rc2278835089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433630#issuecomment-3209353921
-X-GitHub-Login: aporro1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433695#discussion_r2290523943
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right you are, that's my lack of nix proficiency showing. But to clarify activation doesn't fail because the podman.socket unit doesn't fail because the systemd code doesn't treat symlink creation failure as fatal, it's completely silent unless you specifically check the logs. It seems the systemd folks have had this discussion several times too but i didn't know what to look for
+> diff --git a/flake.nix b/flake.nix
+> @@ -1,256 +1,44 @@
+> [...]
+> -                nixpkgs.pkgs = nixpkgs.legacyPackages.x86_64-linux;
+> -              }
+> -        */
+> -        readOnlyPkgs = ./nixos/modules/misc/nixpkgs/read-only.nix;
+> +        inherit (imports.nixos.outputs.htmlDocs) nixosManual;
+> +        inherit (imports.doc.outputs.htmlDocs) nixpkgsManual;
+>        };
+> +      inherit (imports.nixos.outputs) nixosModules;
+
+Well, using `intersectAttrs` and `//` is not as elegant as we would like Nixpkgs flake.nix. Not a good look, either. Any chance of `inherit` inheriting the source position any time soon? Is that merely a matter of implementation? Was it discussed?
