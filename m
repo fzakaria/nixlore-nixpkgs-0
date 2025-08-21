@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ome-zarr: 0.12rc1 -> 0.12.1
-Date: Thu, 21 Aug 2025 23:53:40 +0000
-Message-ID: <435460.merged.1755820420@nixpkgs.nixlore.dev>
-In-Reply-To: <435460@nixpkgs.nixlore.dev>
-References: <435460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_{24,25}: Fully bootstrap from source on supported platforms
+Date: Thu, 21 Aug 2025 23:56:57 +0000
+Message-ID: <435345.c3212495738@nixpkgs.nixlore.dev>
+In-Reply-To: <435345@nixpkgs.nixlore.dev>
+References: <435345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435460
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435345#issuecomment-3212495738
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8d49646132c8fed9c1dc02669339d6b1e32435c.
+I believe this is now in a state where I would consider this mergeable. Reviews and comments are appreciated.
