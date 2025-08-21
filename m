@@ -1,108 +1,185 @@
 From: "Abdelhakim Qbaich" <abdelhakim@qbaich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] conda: 25.3.1 -> 25.5.1; darwin support
-Date: Thu, 21 Aug 2025 03:44:23 +0000
-Message-ID: <435471.patch.24085e4d6419@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Second failed attempt
+Date: Thu, 21 Aug 2025 03:44:24 +0000
+Message-ID: <435471.patch.a9c832447650@nixpkgs.nixlore.dev>
 In-Reply-To: <435471@nixpkgs.nixlore.dev>
 References: <435471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435471/commits/24085e4d6419a1f28952de8bf50beb3a9140be50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435471/commits/a9c83244765064ad21045aefd871ba3ca114d848
 X-GitHub-Login: abdelq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/conda/package.nix | 38 +++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ pkgs/by-name/co/conda/package.nix | 119 ++++++++++++++++++++----------
+ 1 file changed, 82 insertions(+), 37 deletions(-)
 
 diff --git a/pkgs/by-name/co/conda/package.nix b/pkgs/by-name/co/conda/package.nix
-index 8ebd8825a82a..251ea705d2df 100644
+index 251ea705d2df..975e58b875c1 100644
 --- a/pkgs/by-name/co/conda/package.nix
 +++ b/pkgs/by-name/co/conda/package.nix
-@@ -15,6 +15,9 @@
+@@ -15,11 +15,12 @@
    # Conda manages most pkgs itself, but expects a few to be on the system.
    condaDeps ? [
      stdenv.cc
-+    zlib
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     xorg.libSM
++    libarchive
+     zlib
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    xorg.libSM
      xorg.libICE
++    xorg.libSM
      xorg.libX11
-@@ -23,7 +26,6 @@
-     xorg.libXrender
+     xorg.libXau
+     xorg.libXi
+@@ -27,7 +28,7 @@
      libselinux
      libGL
--    zlib
    ],
-   # Any extra nixpkgs you'd like available in the FHS env for Conda to use
+-  # Any extra nixpkgs you'd like available in the FHS env for Conda to use
++  # Any extra nixpkgs you'd like available in the FHS env for Conda to use (Linux only)
    extraPkgs ? [ ],
-@@ -43,7 +45,7 @@
- # $ conda-shell
- # $ conda install spyder
- let
--  version = "25.3.1-1";
-+  version = "25.5.1-1";
+ }:
  
-   src =
-     let
-@@ -54,13 +56,23 @@ let
-       arch = selectSystem {
-         x86_64-linux = "x86_64";
-         aarch64-linux = "aarch64";
-+        x86_64-darwin = "x86_64";
-+        aarch64-darwin = "arm64";
-+      };
-+      osName = selectSystem {
-+        x86_64-linux = "Linux";
-+        aarch64-linux = "Linux";
-+        x86_64-darwin = "MacOSX";
-+        aarch64-darwin = "MacOSX";
-       };
-     in
-     fetchurl {
--      url = "https://repo.anaconda.com/miniconda/Miniconda3-py313_${version}-Linux-${arch}.sh";
-+      url = "https://repo.anaconda.com/miniconda/Miniconda3-py313_${version}-${osName}-${arch}.sh";
-       hash = selectSystem {
--        x86_64-linux = "sha256-U6hhCUY8/XC6esqzltQW5iMBKRTu4ARynh7Nb+lOjGk=";
--        aarch64-linux = "sha256-TKoMJmq3JrRAzK1Ap0d0FnSU4AHaXeKBt08tVnPkrOk=";
-+        x86_64-linux = "sha256-YSrxE7SdsDaOK+QaxNUbcIjuvV8x2u64nyP/+Pkg21g=";
-+        aarch64-linux = "sha256-t9YR3Kpjjv1wCkpOsk+8ufe5TMF3PXxlWVnDMNC2jhY=";
-+        x86_64-darwin = "sha256-QVLyYAQNRSv+AMZ6xrQprsf/O5j2K6uKvkxGjpjlGJE=";
-+        aarch64-darwin = "sha256-Lsb3mBdwszlqmrQm4HrI71sStDk6ouS8yYQ3b+OqMn4=";
-       };
-     };
+@@ -94,32 +95,19 @@ let
+       # of bytes from the top of the installer script
+       # and unsetting the library path prevents the zlib library from being discovered
+       ''
+-        mkdir -p $out/bin
++        mkdir -p "$out/bin"
  
-@@ -114,11 +126,15 @@ buildFHSEnv {
-     export PATH=${installationPath}/bin:$PATH
-     # Paths for gcc if compiling some C sources with pip
-     export NIX_CFLAGS_COMPILE="-I${installationPath}/include"
--    export NIX_CFLAGS_LINK="-L${installationPath}lib"
-+    export NIX_CFLAGS_LINK="-L${installationPath}/lib"
-     # Some other required environment variables
--    export FONTCONFIG_FILE=/etc/fonts/fonts.conf
--    export QTCOMPOSE=${xorg.libX11}/share/X11/locale
--    export LIBARCHIVE=${lib.getLib libarchive}/lib/libarchive.so
-+    ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+      export FONTCONFIG_FILE=/etc/fonts/fonts.conf
-+      export QTCOMPOSE=${xorg.libX11}/share/X11/locale
-+    ''}
-+    export LIBARCHIVE=${lib.getLib libarchive}/lib/libarchive.${
-+      if stdenv.hostPlatform.isDarwin then "dylib" else "so"
-+    }
-     # Allows `conda activate` to work properly
+-        sed 's/unset LD_LIBRARY_PATH/#nset LD_LIBRARY_PATH/' ${src} > $out/bin/miniconda-installer.sh
+-        chmod +x $out/bin/miniconda-installer.sh
++        sed 's/unset LD_LIBRARY_PATH/#nset LD_LIBRARY_PATH/' ${src} > "$out/bin/miniconda-installer.sh"
++        chmod +x "$out/bin/miniconda-installer.sh"
+ 
+-        makeWrapper                            \
+-          $out/bin/miniconda-installer.sh      \
+-          $out/bin/install-conda               \
+-          --add-flags "-p ${installationPath}" \
+-          --add-flags "-b"                     \
+-          --prefix "LD_LIBRARY_PATH" : "${libPath}"
++        makeWrapper                              \
++          "$out/bin/miniconda-installer.sh"      \
++          "$out/bin/install-conda"               \
++          --add-flags "-p ${installationPath}"   \
++          --add-flags "-b"                       \
++          --prefix LD_LIBRARY_PATH : "${libPath}"
+       ''
+   );
+-in
+-
+-buildFHSEnv {
+-  pname = "conda-shell";
+-  inherit version;
+-
+-  targetPkgs =
+-    pkgs:
+-    (builtins.concatLists [
+-      [ conda ]
+-      condaDeps
+-      extraPkgs
+-    ]);
+ 
+   profile = ''
+     # Add conda to PATH
+@@ -135,27 +123,84 @@ buildFHSEnv {
+     export LIBARCHIVE=${lib.getLib libarchive}/lib/libarchive.${
+       if stdenv.hostPlatform.isDarwin then "dylib" else "so"
+     }
+-    # Allows `conda activate` to work properly
++    # Allows \`conda activate\` to work properly
      condaSh=${installationPath}/etc/profile.d/conda.sh
-     if [ ! -f $condaSh ]; then
-@@ -134,8 +150,10 @@ buildFHSEnv {
+-    if [ ! -f $condaSh ]; then
+-      install-conda
++    if [ ! -f "\$condaSh" ]; then
++      $out/bin/install-conda
+     fi
+-    source $condaSh
++    source "\$condaSh"
+   '';
+ 
+-  runScript = "bash -l";
+-
+   meta = {
+     description = "Package manager for Python";
      mainProgram = "conda-shell";
      homepage = "https://conda.io";
-     platforms = [
+-    platforms = [
+-      "x86_64-linux"
 -      "aarch64-linux"
-       "x86_64-linux"
-+      "aarch64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-     ];
+-      "x86_64-darwin"
+-      "aarch64-darwin"
+-    ];
      license = with lib.licenses; [ bsd3 ];
      maintainers = with lib.maintainers; [ jluttine ];
+   };
+-}
++in
++
++if stdenv.hostPlatform.isDarwin then
++  stdenv.mkDerivation {
++    pname = "conda-shell";
++    inherit version;
++
++    nativeBuildInputs = [ makeWrapper ];
++    buildInputs = [
++      libarchive
++      zlib
++    ];
++
++    dontUnpack = true;
++
++    installPhase = ''
++      mkdir -p "$out/bin"
++
++      # Copy installer and its wrapper into the output
++      cp ${conda}/bin/miniconda-installer.sh "$out/bin/"
++      cp ${conda}/bin/install-conda "$out/bin/"
++
++      # Create an rcfile that sets up Conda and then launch an interactive shell
++      mkdir -p "$out/etc"
++      cat > "$out/etc/conda-shell.rc" <<EOF
++        ${profile}
++      EOF
++
++      # Create the conda-shell launcher
++      cat > "$out/bin/conda-shell" <<EOF
++        #!/bin/sh
++        exec bash --rcfile "$out/etc/conda-shell.rc" -i
++      EOF
++
++      chmod +x "$out/bin/conda-shell"
++    '';
++
++    meta = meta // {
++      platforms = [
++        "x86_64-darwin"
++        "aarch64-darwin"
++      ];
++    };
++  }
++else
++  buildFHSEnv {
++    pname = "conda-shell";
++    inherit version profile;
++
++    targetPkgs =
++      pkgs:
++      (builtins.concatLists [
++        [ conda ]
++        condaDeps
++        extraPkgs
++      ]);
++
++    runScript = "bash -l";
++
++    meta = meta // {
++      platforms = [
++        "x86_64-linux"
++        "aarch64-linux"
++      ];
++    };
++  }
