@@ -1,33 +1,44 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.commasemi-nvim: init at 2025-03-06
-Date: Thu, 21 Aug 2025 08:52:34 +0000
-Message-ID: <435518.r3139722767@nixpkgs.nixlore.dev>
-In-Reply-To: <435518@nixpkgs.nixlore.dev>
-References: <435518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2025-08-03 -> 0.12-unstable-2025-08-19
+Date: Thu, 21 Aug 2025 08:53:50 +0000
+Message-ID: <435486.r3139727605@nixpkgs.nixlore.dev>
+In-Reply-To: <435486@nixpkgs.nixlore.dev>
+References: <435486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435518#pullrequestreview-3139722767
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435486#pullrequestreview-3139727605
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+Approved.
 
-This PR adds the commasemi-nvim plugin to the nixpkgs vim plugins collection. The plugin provides functionality to quickly add and remove commas and semi-colons in code.
+## `nixpkgs-review` result
 
-- Added commasemi-nvim plugin entry to vim-plugin-names configuration
-- Generated corresponding plugin definition in generated.nix with proper metadata
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Reviewed Changes
+Command: `nixpkgs-review pr 435486`
 
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/applications/editors/vim/plugins/vim-plugin-names | Added repository URL entry for commasemi-nvim plugin |
-| pkgs/applications/editors/vim/plugins/generated.nix | Added generated plugin definition with build configuration and metadata |
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/17121413289
 
 ---
+### `x86_64-linux`
 
-**Tip:** Customize your code reviews with copilot-instructions.md. Create the file </NixOS/nixpkgs/new/master/.github?filename=copilot-instructions.md> or learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 1 package built:
+
+- icestudio
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
