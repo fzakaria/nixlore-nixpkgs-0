@@ -1,219 +1,246 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] pari: move to by-name
-Date: Thu, 21 Aug 2025 16:51:31 +0000
-Message-ID: <435614.patch.e63d260e7642@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] geogebra6: move to by-name
+Date: Thu, 21 Aug 2025 16:51:32 +0000
+Message-ID: <435614.patch.826df19a28ca@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/e63d260e7642c1f25fc4f1f8f342d09660730cad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/826df19a28ca8a46416ebbfeafbe74748aec14e9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/pari/default.nix             | 86 -------------------
- pkgs/by-name/pa/pari/package.nix              | 86 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 86 insertions(+), 88 deletions(-)
- delete mode 100644 pkgs/applications/science/math/pari/default.nix
- create mode 100644 pkgs/by-name/pa/pari/package.nix
+ .../science/math/geogebra/geogebra6.nix       | 100 ------------------
+ pkgs/by-name/ge/geogebra6/package.nix         | 100 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   1 -
+ 3 files changed, 100 insertions(+), 101 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/geogebra/geogebra6.nix
+ create mode 100644 pkgs/by-name/ge/geogebra6/package.nix
 
-diff --git a/pkgs/applications/science/math/pari/default.nix b/pkgs/applications/science/math/pari/default.nix
+diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
 deleted file mode 100644
-index d51d6875cbc2..000000000000
---- a/pkgs/applications/science/math/pari/default.nix
+index 3f9b349401b1..000000000000
+--- a/pkgs/applications/science/math/geogebra/geogebra6.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
+@@ -1,100 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  unzip,
 -  fetchurl,
--  gmp,
--  libX11,
--  libpthreadstubs,
--  perl,
--  readline,
--  texliveBasic,
--  withThread ? true,
+-  electron,
+-  makeWrapper,
+-  geogebra,
 -}:
+-let
+-  pname = "geogebra";
+-  version = "6-0-794-0";
 -
--assert withThread -> libpthreadstubs != null;
--
--stdenv.mkDerivation rec {
--  pname = "pari";
--  version = "2.17.2";
--
--  src = fetchurl {
--    urls = [
--      "https://pari.math.u-bordeaux.fr/pub/pari/unix/${pname}-${version}.tar.gz"
--      # old versions are at the url below
--      "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz"
--    ];
--    hash = "sha256-fTBXj1z5exN6KB9FSNExqvwM3oa8/RDMHhvXKoHmUGE=";
--  };
--
--  buildInputs = [
--    gmp
--    libX11
--    perl
--    readline
--    texliveBasic
--  ]
--  ++ lib.optionals withThread [
--    libpthreadstubs
--  ];
--
--  configureScript = "./Configure";
--  configureFlags = [
--    "--with-gmp=${lib.getDev gmp}"
--    "--with-readline=${lib.getDev readline}"
--  ]
--  ++ lib.optional withThread "--mt=pthread";
--
--  preConfigure = ''
--    export LD=$CC
--  '';
--
--  makeFlags = [ "all" ];
+-  srcIcon = geogebra.srcIcon;
+-  desktopItem = geogebra.desktopItem;
 -
 -  meta = with lib; {
--    homepage = "http://pari.math.u-bordeaux.fr";
--    description = "Computer algebra system for high-performance number theory computations";
+-    description = "Dynamic mathematics software with graphics, algebra and spreadsheets";
 -    longDescription = ''
--      PARI/GP is a widely used computer algebra system designed for fast
--      computations in number theory (factorizations, algebraic number theory,
--      elliptic curves...), but also contains a large number of other useful
--      functions to compute with mathematical entities such as matrices,
--      polynomials, power series, algebraic numbers etc., and a lot of
--      transcendental functions. PARI is also available as a C library to allow
--      for faster computations.
--
--      Originally developed by Henri Cohen and his co-workers (Université
--      Bordeaux I, France), PARI is now under the GPL and maintained by Karim
--      Belabas with the help of many volunteer contributors.
--
--      - PARI is a C library, allowing fast computations.
--      - gp is an easy-to-use interactive shell giving access to the PARI
--        functions.
--      - GP is the name of gp's scripting language.
--      - gp2c, the GP-to-C compiler, combines the best of both worlds by
--        compiling GP scripts to the C language and transparently loading the
--        resulting functions into gp. (gp2c-compiled scripts will typically run
--        3 or 4 times faster.) gp2c currently only understands a subset of the
--        GP language.
+-      Dynamic mathematics software for all levels of education that brings
+-      together geometry, algebra, spreadsheets, graphing, statistics and
+-      calculus in one easy-to-use package.
 -    '';
--    downloadPage = "http://pari.math.u-bordeaux.fr/download.html";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ertes ];
--    teams = [ teams.sage ];
--    platforms = platforms.linux ++ platforms.darwin;
--    mainProgram = "gp";
+-    homepage = "https://www.geogebra.org/";
+-    maintainers = with maintainers; [
+-      voidless
+-      sikmir
+-    ];
+-    license = licenses.geogebra;
+-    sourceProvenance = with sourceTypes; [
+-      binaryBytecode
+-      binaryNativeCode # some jars include native binaries
+-    ];
+-    platforms = with platforms; linux ++ darwin;
+-    hydraPlatforms = [ ];
 -  };
--}
-diff --git a/pkgs/by-name/pa/pari/package.nix b/pkgs/by-name/pa/pari/package.nix
+-
+-  linuxPkg = stdenv.mkDerivation {
+-    inherit pname version meta;
+-
+-    src = fetchurl {
+-      urls = [
+-        "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+-        "https://web.archive.org/web/20230824011801/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+-      ];
+-      hash = "sha256-sNCq1Xcx/Y5r+SIRiqQYcG9dVsfIC2Ef5KJf+tgfxC8=";
+-    };
+-
+-    dontConfigure = true;
+-    dontBuild = true;
+-
+-    nativeBuildInputs = [
+-      unzip
+-      makeWrapper
+-    ];
+-
+-    unpackPhase = ''
+-      unzip $src
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/libexec/geogebra/ $out/bin
+-      cp -r GeoGebra-linux-x64/{resources,locales} "$out/"
+-      makeWrapper ${lib.getBin electron}/bin/electron $out/bin/geogebra \
+-        --add-flags "$out/resources/app" \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+-      install -Dm644 "${desktopItem}/share/applications/"* \
+-        -t $out/share/applications/
+-
+-      install -Dm644 "${srcIcon}" \
+-        "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
+-    '';
+-  };
+-
+-  darwinPkg = stdenv.mkDerivation {
+-    inherit pname version;
+-
+-    src = fetchurl {
+-      urls = [
+-        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+-        "https://web.archive.org/web/20230824012900/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+-      ];
+-      hash = "sha256-CrSoKAjXiejfJHyv8wIpcRr2d8u/50HnatiDm1CdnGQ=";
+-    };
+-
+-    dontUnpack = true;
+-
+-    nativeBuildInputs = [ unzip ];
+-
+-    installPhase = ''
+-      install -dm755 $out/Applications
+-      unzip $src -d $out/Applications
+-    '';
+-
+-    meta = meta // {
+-      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    };
+-  };
+-in
+-if stdenv.hostPlatform.isDarwin then darwinPkg else linuxPkg
+diff --git a/pkgs/by-name/ge/geogebra6/package.nix b/pkgs/by-name/ge/geogebra6/package.nix
 new file mode 100644
-index 000000000000..d51d6875cbc2
+index 000000000000..3f9b349401b1
 --- /dev/null
-+++ b/pkgs/by-name/pa/pari/package.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/by-name/ge/geogebra6/package.nix
+@@ -0,0 +1,100 @@
 +{
 +  lib,
 +  stdenv,
++  unzip,
 +  fetchurl,
-+  gmp,
-+  libX11,
-+  libpthreadstubs,
-+  perl,
-+  readline,
-+  texliveBasic,
-+  withThread ? true,
++  electron,
++  makeWrapper,
++  geogebra,
 +}:
++let
++  pname = "geogebra";
++  version = "6-0-794-0";
 +
-+assert withThread -> libpthreadstubs != null;
-+
-+stdenv.mkDerivation rec {
-+  pname = "pari";
-+  version = "2.17.2";
-+
-+  src = fetchurl {
-+    urls = [
-+      "https://pari.math.u-bordeaux.fr/pub/pari/unix/${pname}-${version}.tar.gz"
-+      # old versions are at the url below
-+      "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz"
-+    ];
-+    hash = "sha256-fTBXj1z5exN6KB9FSNExqvwM3oa8/RDMHhvXKoHmUGE=";
-+  };
-+
-+  buildInputs = [
-+    gmp
-+    libX11
-+    perl
-+    readline
-+    texliveBasic
-+  ]
-+  ++ lib.optionals withThread [
-+    libpthreadstubs
-+  ];
-+
-+  configureScript = "./Configure";
-+  configureFlags = [
-+    "--with-gmp=${lib.getDev gmp}"
-+    "--with-readline=${lib.getDev readline}"
-+  ]
-+  ++ lib.optional withThread "--mt=pthread";
-+
-+  preConfigure = ''
-+    export LD=$CC
-+  '';
-+
-+  makeFlags = [ "all" ];
++  srcIcon = geogebra.srcIcon;
++  desktopItem = geogebra.desktopItem;
 +
 +  meta = with lib; {
-+    homepage = "http://pari.math.u-bordeaux.fr";
-+    description = "Computer algebra system for high-performance number theory computations";
++    description = "Dynamic mathematics software with graphics, algebra and spreadsheets";
 +    longDescription = ''
-+      PARI/GP is a widely used computer algebra system designed for fast
-+      computations in number theory (factorizations, algebraic number theory,
-+      elliptic curves...), but also contains a large number of other useful
-+      functions to compute with mathematical entities such as matrices,
-+      polynomials, power series, algebraic numbers etc., and a lot of
-+      transcendental functions. PARI is also available as a C library to allow
-+      for faster computations.
-+
-+      Originally developed by Henri Cohen and his co-workers (Université
-+      Bordeaux I, France), PARI is now under the GPL and maintained by Karim
-+      Belabas with the help of many volunteer contributors.
-+
-+      - PARI is a C library, allowing fast computations.
-+      - gp is an easy-to-use interactive shell giving access to the PARI
-+        functions.
-+      - GP is the name of gp's scripting language.
-+      - gp2c, the GP-to-C compiler, combines the best of both worlds by
-+        compiling GP scripts to the C language and transparently loading the
-+        resulting functions into gp. (gp2c-compiled scripts will typically run
-+        3 or 4 times faster.) gp2c currently only understands a subset of the
-+        GP language.
++      Dynamic mathematics software for all levels of education that brings
++      together geometry, algebra, spreadsheets, graphing, statistics and
++      calculus in one easy-to-use package.
 +    '';
-+    downloadPage = "http://pari.math.u-bordeaux.fr/download.html";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ ertes ];
-+    teams = [ teams.sage ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+    mainProgram = "gp";
++    homepage = "https://www.geogebra.org/";
++    maintainers = with maintainers; [
++      voidless
++      sikmir
++    ];
++    license = licenses.geogebra;
++    sourceProvenance = with sourceTypes; [
++      binaryBytecode
++      binaryNativeCode # some jars include native binaries
++    ];
++    platforms = with platforms; linux ++ darwin;
++    hydraPlatforms = [ ];
 +  };
-+}
++
++  linuxPkg = stdenv.mkDerivation {
++    inherit pname version meta;
++
++    src = fetchurl {
++      urls = [
++        "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
++        "https://web.archive.org/web/20230824011801/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
++      ];
++      hash = "sha256-sNCq1Xcx/Y5r+SIRiqQYcG9dVsfIC2Ef5KJf+tgfxC8=";
++    };
++
++    dontConfigure = true;
++    dontBuild = true;
++
++    nativeBuildInputs = [
++      unzip
++      makeWrapper
++    ];
++
++    unpackPhase = ''
++      unzip $src
++    '';
++
++    installPhase = ''
++      mkdir -p $out/libexec/geogebra/ $out/bin
++      cp -r GeoGebra-linux-x64/{resources,locales} "$out/"
++      makeWrapper ${lib.getBin electron}/bin/electron $out/bin/geogebra \
++        --add-flags "$out/resources/app" \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++      install -Dm644 "${desktopItem}/share/applications/"* \
++        -t $out/share/applications/
++
++      install -Dm644 "${srcIcon}" \
++        "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
++    '';
++  };
++
++  darwinPkg = stdenv.mkDerivation {
++    inherit pname version;
++
++    src = fetchurl {
++      urls = [
++        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
++        "https://web.archive.org/web/20230824012900/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
++      ];
++      hash = "sha256-CrSoKAjXiejfJHyv8wIpcRr2d8u/50HnatiDm1CdnGQ=";
++    };
++
++    dontUnpack = true;
++
++    nativeBuildInputs = [ unzip ];
++
++    installPhase = ''
++      install -dm755 $out/Applications
++      unzip $src -d $out/Applications
++    '';
++
++    meta = meta // {
++      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    };
++  };
++in
++if stdenv.hostPlatform.isDarwin then darwinPkg else linuxPkg
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fa5ae7a5043..e8fc02fac437 100644
+index e8fc02fac437..657de53fc7fb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15222,8 +15222,6 @@ with pkgs;
-     };
-   };
+@@ -15207,7 +15207,6 @@ with pkgs;
+   gap-full = lowPrio (gap.override { packageSet = "full"; });
  
--  pari = callPackage ../applications/science/math/pari { };
--
-   yacas = libsForQt5.callPackage ../applications/science/math/yacas { };
+   geogebra = callPackage ../applications/science/math/geogebra { };
+-  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix { };
  
-   yacas-gui = yacas.override {
+   maxima = callPackage ../applications/science/math/maxima {
+     lisp-compiler = sbcl;
