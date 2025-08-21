@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitrise: 2.33.0 -> 2.33.2
-Date: Thu, 21 Aug 2025 17:10:01 +0000
-Message-ID: <435618.patch.63a9da2879b5@nixpkgs.nixlore.dev>
-In-Reply-To: <435618@nixpkgs.nixlore.dev>
-References: <435618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: disable `allowAliases` in the pinned pkgs instance
+Date: Thu, 21 Aug 2025 17:15:08 +0000
+Message-ID: <435597.rc2291688325@nixpkgs.nixlore.dev>
+In-Reply-To: <435597.rc2291653433@nixpkgs.nixlore.dev>
+References: <435597@nixpkgs.nixlore.dev> <435597.rc2291653433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435618/commits/63a9da2879b5c8d5daf565a5cb614ee05353a4ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435597#discussion_r2291688325
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitrise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/default.nix b/ci/default.nix
+> @@ -17,7 +17,13 @@ let
+> [...]
+>        nixpkgs;
+>  
+> -  pkgs = import nixpkgs' { inherit system; };
+> +  pkgs = import nixpkgs' {
+> +    inherit system;
+> +    # We have a pinned nixpkgs revision, so we can safely disable aliases.
+> +    # This ensures we don't inadvertently break the shell for anyone who
+> +    # disables aliases globally.
 
-diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
-index 6f75e4e69fa1..3eb2e43690b3 100644
---- a/pkgs/by-name/bi/bitrise/package.nix
-+++ b/pkgs/by-name/bi/bitrise/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule rec {
-   pname = "bitrise";
--  version = "2.33.0";
-+  version = "2.33.2";
- 
-   src = fetchFromGitHub {
-     owner = "bitrise-io";
-     repo = "bitrise";
-     rev = "v${version}";
--    hash = "sha256-MpXJQHmpE9s3GYpqyrWCTBIzMCdb+nBAw+2DXmnK3Lw=";
-+    hash = "sha256-ckiozGSk8a0bzTzj8PuN55rrL2r95BylYRUHZdQF+Kc=";
-   };
- 
-   # many tests rely on writable $HOME/.bitrise and require network access
+I've updated the comment and commit message. LMK what you think.
