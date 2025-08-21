@@ -1,126 +1,121 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] xcursorgen: refactor and move to pkgs/by-name from xorg namespace
-Date: Thu, 21 Aug 2025 02:19:36 +0000
-Message-ID: <435457.patch.22b9ac1e5cf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] xcursor-themes: refactor, move to pkgs/by-name and rename from xorg.xcursorthemes
+Date: Thu, 21 Aug 2025 02:19:37 +0000
+Message-ID: <435457.patch.66ca0ad28cff@nixpkgs.nixlore.dev>
 In-Reply-To: <435457@nixpkgs.nixlore.dev>
 References: <435457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435457/commits/22b9ac1e5cf9ef1ad47ced474173467b814e23d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435457/commits/66ca0ad28cff983efd2dca71e9e4a7cd544508ad
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xc/xcursorgen/package.nix        | 51 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 42 +--------------
+ pkgs/by-name/xc/xcursor-themes/package.nix    | 49 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 34 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/servers/x11/xorg/overrides.nix           |  6 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 55 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/xc/xcursorgen/package.nix
+ 5 files changed, 53 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/xc/xcursor-themes/package.nix
 
-diff --git a/pkgs/by-name/xc/xcursorgen/package.nix b/pkgs/by-name/xc/xcursorgen/package.nix
+diff --git a/pkgs/by-name/xc/xcursor-themes/package.nix b/pkgs/by-name/xc/xcursor-themes/package.nix
 new file mode 100644
-index 000000000000..19f65724d1bf
+index 000000000000..628d9b71baf6
 --- /dev/null
-+++ b/pkgs/by-name/xc/xcursorgen/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/xc/xcursor-themes/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  libpng,
-+  libx11,
-+  libxcursor,
++  xcursorgen,
 +  xorgproto,
++  libxcursor,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xcursorgen";
-+  version = "1.0.9";
++  pname = "xcursor-themes";
++  version = "1.0.7";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/xcursorgen-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-DMnhVqyEyhbqkCcQrzXg+v+lHRN5cHHjtLbMfL1JO7w=";
++    url = "mirror://xorg/individual/data/xcursor-themes-${finalAttrs.version}.tar.xz";
++    hash = "sha256-lbro9Igj2JSgW/Qt+/RTZ0q3296xHivAeehSWtRzeMg=";
 +  };
 +
 +  strictDeps = true;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
++  nativeBuildInputs = [
++    pkg-config
++    xcursorgen
++  ];
 +  buildInputs = [
-+    libpng
-+    libx11
-+    libxcursor
 +    xorgproto
++    libxcursor
 +  ];
 +
++  configureFlags = [ "--with-cursordir=$(out)/share/icons" ];
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
 +      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/app/ \
++        --url https://xorg.freedesktop.org/releases/individual/data/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
 +  };
 +
 +  meta = {
-+    description = "prepares X11 cursor sets for use with libXcursor";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xcursorgen";
-+    license = lib.licenses.hpndSellVariant;
-+    mainProgram = "xcursorgen";
++    description = "Default set of cursor themes for use with libXcursor.";
++    homepage = "https://gitlab.freedesktop.org/xorg/data/cursors";
++    license = lib.licenses.x11;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ab48f6f94e2c..2327ddd5e3e3 100644
+index 2327ddd5e3e3..55cbd6a08dae 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -35,6 +35,7 @@
-   xbitmaps,
+@@ -36,6 +36,7 @@
    xcb-proto,
    xcmsdb,
-+  xcursorgen,
+   xcursorgen,
++  xcursor-themes,
    xdriinfo,
    xkeyboard-config,
    xlsatoms,
-@@ -73,6 +74,7 @@ self: with self; {
-     transset
-     xbitmaps
-     xcmsdb
-+    xcursorgen
-     xdriinfo
-     xlsatoms
-     xlsclients
-@@ -3646,46 +3648,6 @@ self: with self; {
+@@ -104,6 +105,7 @@ self: with self; {
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xkeyboardconfig = xkeyboard-config;
++  xcursorthemes = xcursor-themes;
+   xorgcffiles = xorg-cf-files;
+   xorgdocs = xorg-docs;
+   xorgsgmldoctools = xorg-sgml-doctools;
+@@ -3648,38 +3650,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xcursorgen = callPackage (
+-  xcursorthemes = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libpng,
--      libX11,
 -      libXcursor,
--      xorgproto,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xcursorgen";
--      version = "1.0.9";
+-      pname = "xcursor-themes";
+-      version = "1.0.7";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xcursorgen-1.0.9.tar.xz";
--        sha256 = "1g1v96yprk5nnkip2w3r2cfsbzzsw0ssy417j3m1djl4mibf3j8c";
+-        url = "mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz";
+-        sha256 = "1j3qfga5llp8g702n7mivvdvfjk7agsgnbglbfh99n13i3sfiflm";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -128,12 +123,7 @@ index ab48f6f94e2c..2327ddd5e3e3 100644
 -      ];
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
--      buildInputs = [
--        libpng
--        libX11
--        libXcursor
--        xorgproto
--      ];
+-      buildInputs = [ libXcursor ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
 -        pkgConfigModules = [ ];
@@ -143,49 +133,54 @@ index ab48f6f94e2c..2327ddd5e3e3 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xcursorthemes = callPackage (
+   xdm = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9ea02810f2e6..3c5f9bb7b812 100755
+index 3c5f9bb7b812..dc886549e70f 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -328,6 +328,7 @@ print OUT <<EOF;
-   xbitmaps,
+@@ -329,6 +329,7 @@ print OUT <<EOF;
    xcb-proto,
    xcmsdb,
-+  xcursorgen,
+   xcursorgen,
++  xcursor-themes,
    xdriinfo,
    xkeyboard-config,
    xlsatoms,
-@@ -366,6 +367,7 @@ self: with self; {
-     transset
-     xbitmaps
-     xcmsdb
-+    xcursorgen
-     xdriinfo
-     xlsatoms
-     xlsclients
+@@ -397,6 +398,7 @@ self: with self; {
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xkeyboardconfig = xkeyboard-config;
++  xcursorthemes = xcursor-themes;
+   xorgcffiles = xorg-cf-files;
+   xorgdocs = xorg-docs;
+   xorgsgmldoctools = xorg-sgml-doctools;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index b47078df2711..0ca4e82299a9 100644
+index 0ca4e82299a9..f142fbbea786 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1026,7 +1026,6 @@ self: super:
-   xclock = addMainProgram super.xclock { };
+@@ -1027,12 +1027,6 @@ self: super:
    xcompmgr = addMainProgram super.xcompmgr { };
    xconsole = addMainProgram super.xconsole { };
--  xcursorgen = addMainProgram super.xcursorgen { };
  
-   xcursorthemes = super.xcursorthemes.overrideAttrs (attrs: {
-     nativeBuildInputs = attrs.nativeBuildInputs ++ [ xorg.xcursorgen ];
+-  xcursorthemes = super.xcursorthemes.overrideAttrs (attrs: {
+-    nativeBuildInputs = attrs.nativeBuildInputs ++ [ xorg.xcursorgen ];
+-    buildInputs = attrs.buildInputs ++ [ xorg.xorgproto ];
+-    configureFlags = [ "--with-cursordir=$(out)/share/icons" ];
+-  });
+-
+   xinit =
+     (super.xinit.override {
+       stdenv = if isDarwin then clangStdenv else stdenv;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 8333d91a4a82..80dd8385668b 100644
+index 80dd8385668b..a7d157c72e16 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -22,7 +22,6 @@ mirror://xorg/individual/app/xcalc-1.1.2.tar.xz
- mirror://xorg/individual/app/xclock-1.1.1.tar.xz
- mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
- mirror://xorg/individual/app/xconsole-1.1.0.tar.xz
--mirror://xorg/individual/app/xcursorgen-1.0.9.tar.xz
- mirror://xorg/individual/app/xdm-1.1.17.tar.xz
- mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
- mirror://xorg/individual/app/xev-1.2.6.tar.xz
+@@ -54,7 +54,6 @@ mirror://xorg/individual/app/xstdcmap-1.0.5.tar.xz
+ mirror://xorg/individual/app/xtrap-1.0.3.tar.bz2
+ mirror://xorg/individual/app/xvinfo-1.1.5.tar.xz
+ mirror://xorg/individual/app/xwd-1.0.9.tar.xz
+-mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
+ mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
+ mirror://xorg/individual/driver/xf86-input-joystick-1.6.4.tar.xz
+ mirror://xorg/individual/driver/xf86-input-keyboard-2.1.0.tar.xz
