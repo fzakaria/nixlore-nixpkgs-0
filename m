@@ -1,57 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_{24,25}: Fully bootstrap from source on supported platforms
-Date: Thu, 21 Aug 2025 09:41:28 +0000
-Message-ID: <435345.rc2290498369@nixpkgs.nixlore.dev>
-In-Reply-To: <435345.rc2289936178@nixpkgs.nixlore.dev>
-References: <435345@nixpkgs.nixlore.dev> <435345.rc2289936178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protoc-gen-grpc-java: 1.73.0 -> 1.75.0
+Date: Thu, 21 Aug 2025 09:47:32 +0000
+Message-ID: <435527.c3209805150@nixpkgs.nixlore.dev>
+In-Reply-To: <435527@nixpkgs.nixlore.dev>
+References: <435527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435345#discussion_r2290498369
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435527#issuecomment-3209805150
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-> @@ -0,0 +1,18 @@
-> +{
-> +  gccgo,
-> +  fetchurl,
-> +  buildPackages,
-> +}:
-> +
-> +let
-> +  version = "1.17.13";
+## `nixpkgs-review` result
 
-> Go <= 1.4: a C toolchain.
-> 1.5 <= Go <= 1.19: a Go 1.4 compiler.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://go.dev/doc/install/source#go14
-
-Yes, one route to build go 1.17 is to leverage a go 1.4 compiler, which being written in C can be built with most any C toolchain.
-But the other route is to use the gccgo frontend for GCC
-
->  The GCC 5 releases include a complete implementation of the Go 1.4 user libraries. The Go 1.4 runtime is not fully merged, but that should not be visible to Go programs.
-> ...
->  The GCC 8 releases include a complete implementation of the Go 1.10.1 release. The Go 1.10 runtime has now been fully merged into the GCC development sources, and concurrent garbage collection is fully supported.
-> ...
-> The GCC 12 and 13 releases include a complete implementation of the Go 1.18 standard library. However, GCC does not yet include support for generics.
-
-https://go.dev/doc/install/gccgo#Releases
-
-So here `gccgo` is currently referring to `GCC` 14.
-
-This does make the bootstrap graph:
-
-every prior step up to `gcc14` -> `go_1_17` -> `go_1_20` -> `go_1_22` -> `go_1_25`
-
-We could do:
-
-every prior step up to `gccN` (since we need a c toolchain for 1.4 and prior) -> `go_1_4` -> `go_1_17` -> `go_1_20` -> `go_1_22` -> `go_1_25`
-But if `gccN` is already capable of building `go_1_17` we might just skip `go_1_14`.
+Command: `nixpkgs-review pr 435527`
+Commit: `6dd0e744a0213801b6b2d1f5a9fab248e7e0831c`
 
 ---
+### `x86_64-linux`
 
-There was a message in the zulip about trying this bootstrap with `1.4` in the matrix so we'll see
+  :white_check_mark: 1 package built:
 
-Edit: actually I just saw the update to the PR that `1.4` won't work for modern darwin
+- protoc-gen-grpc-java
