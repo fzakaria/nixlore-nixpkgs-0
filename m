@@ -1,76 +1,79 @@
 From: "sdubey-ks" <sdubey@keepersecurity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.pylibsrtp: init at 0.7.0
-Date: Thu, 21 Aug 2025 08:07:58 +0000
-Message-ID: <435507.patch.b6870331fda8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.keeper-secrets-manager-core: init at 16.6.4
+Date: Thu, 21 Aug 2025 08:07:59 +0000
+Message-ID: <435507.patch.e87afc37e2be@nixpkgs.nixlore.dev>
 In-Reply-To: <435507@nixpkgs.nixlore.dev>
 References: <435507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435507/commits/b6870331fda89f728d0351723bea7586ed9233c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435507/commits/e87afc37e2be6b346e16da5ddc4ebd2a5e9e3d3f
 X-GitHub-Login: sdubey-ks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylibsrtp/default.nix      | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylibsrtp/default.nix
+ .../keeper-secrets-manager-core/default.nix   | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
 
-diff --git a/pkgs/development/python-modules/pylibsrtp/default.nix b/pkgs/development/python-modules/pylibsrtp/default.nix
+diff --git a/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
 new file mode 100644
-index 000000000000..f2df5ec7b07d
+index 000000000000..53ad95dbbceb
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylibsrtp/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
-+  cffi,
-+  srtp,
++  requests,
++  cryptography,
++  importlib-metadata,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pylibsrtp";
-+  version = "0.7.0";
-+
++  pname = "keeper-secrets-manager-core";
++  version = "16.6.4";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-4a5BXvH5Z7oICpVRvpoHJs4F2PTNksEJXauA7WkuxXc=";
++    pname = "keeper-secrets-manager-core";
++    inherit version;
++    hash = "sha256-msgx3wZmucvqYltfe7UfqWRFrEIFdQvEzSpeD8Lki+Y=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    cffi
++  build-system = [ setuptools ];
++
++  dependencies = [
++    requests
++    cryptography
++    importlib-metadata
 +  ];
-+  buildInputs = [ srtp ];
 +
-+  dependencies = [ cffi ];
-+
-+  pythonImportsCheck = [ "pylibsrtp" ];
++  pythonImportsCheck = [ "keeper_secrets_manager_core" ];
 +
 +  meta = {
-+    description = "Python bindings for libsrtp";
-+    homepage = "https://github.com/aiortc/pylibsrtp";
-+    license = lib.licenses.bsd3;
++    description = "Core library for Keeper Secrets Manager";
++    homepage = "https://github.com/Keeper-Security/secrets-manager";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ sdubey-ks ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 26e5004b18e0..047ead9dfb73 100644
+index 047ead9dfb73..fc1ab218006c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13258,6 +13258,8 @@ self: super: with self; {
+@@ -7725,6 +7725,10 @@ self: super: with self; {
  
-   pylibrespot-java = callPackage ../development/python-modules/pylibrespot-java { };
+   keepalive = callPackage ../development/python-modules/keepalive { };
  
-+  pylibsrtp = callPackage ../development/python-modules/pylibsrtp { };
++  keeper-secrets-manager-core =
++    callPackage ../development/python-modules/keeper-secrets-manager-core
++      { };
 +
-   pylink-square = callPackage ../development/python-modules/pylink-square { };
+   keepkey = callPackage ../development/python-modules/keepkey { };
  
-   pylint = callPackage ../development/python-modules/pylint { };
+   keepkey-agent = callPackage ../development/python-modules/keepkey-agent { };
