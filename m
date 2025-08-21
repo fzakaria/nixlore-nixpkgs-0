@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-08-06 -> 0-unstable-2025-08-14
-Date: Thu, 21 Aug 2025 06:05:05 +0000
-Message-ID: <434082.c3209119522@nixpkgs.nixlore.dev>
-In-Reply-To: <434082@nixpkgs.nixlore.dev>
-References: <434082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: add support for node24
+Date: Thu, 21 Aug 2025 06:47:38 +0000
+Message-ID: <434377.r3139240691@nixpkgs.nixlore.dev>
+In-Reply-To: <434377@nixpkgs.nixlore.dev>
+References: <434377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434082#issuecomment-3209119522
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434377#pullrequestreview-3139240691
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+I've been using this for a day now and the checkout action v5 works fine.
+
+Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
