@@ -1,62 +1,102 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cargo-tauri*: cleanup dependencies; cargo-tauri_1: 1.8.1 -> 1.6.6
-Date: Thu, 21 Aug 2025 23:59:16 +0000
-Message-ID: <435717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cargo-tauri: cleanup dependencies
+Date: Thu, 21 Aug 2025 23:59:17 +0000
+Message-ID: <435717.patch.57d00f085573@nixpkgs.nixlore.dev>
+In-Reply-To: <435717@nixpkgs.nixlore.dev>
+References: <435717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435717/commits/57d00f085573f1bf3efc6e39481686c5abe86f9c
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a few mistakes in the current Tauri packaging, mainly:
-
-- Unused webkitgtk and gtk3/4 dependencies
-  - This removes the insecure flag `cargo-tauri_1` had due to libsoup
-- Undeclared dependencies on bzip2, xz, and zstd
-- Following the wrong tag series for the v1 CLI
-
-Thanks to @transcaffeine for making https://github.com/NixOS/nixpkgs/pull/435516 and helpine me come across these!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This removes the {,webkit}gtk dependencies that aren't directly used by
+the CLI, while explicitly declaring the some dependencies that
+were previously being pulled in through {,webkit}gtk or just vendored by
+crates
 ---
+ pkgs/by-name/ca/cargo-tauri/package.nix   | 30 ++++++++++++++---------
+ pkgs/by-name/ca/cargo-tauri_1/package.nix |  3 +++
+ 2 files changed, 22 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435717
-base-commit: d8d49646132c8fed9c1dc02669339d6b1e32435c
+diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+index 317b40b2735a..f2acfc74c8e1 100644
+--- a/pkgs/by-name/ca/cargo-tauri/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -1,14 +1,14 @@
+ {
+   lib,
+   stdenv,
++  bzip2,
+   callPackage,
+   rustPlatform,
+   fetchFromGitHub,
+-  gtk4,
+   nix-update-script,
+-  openssl,
+   pkg-config,
+-  webkitgtk_4_1,
++  xz,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -24,19 +24,27 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-nkY1ydc2VewRwY+B5nR68mz8Ff3FK1KoHE4dLzNtPkY=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [
+-    openssl
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    gtk4
+-    webkitgtk_4_1
++  nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) [
++    pkg-config
+   ];
+ 
++  buildInputs =
++    # Required for tauri-macos-sign and RPM support in tauri-bundler
++    lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) [
++      bzip2
++      xz
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      zstd
++    ];
++
+   cargoBuildFlags = [ "--package tauri-cli" ];
+   cargoTestFlags = cargoBuildFlags;
+ 
++  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
++
+   passthru = {
+     # See ./doc/hooks/tauri.section.md
+     hook = callPackage ./hook.nix { };
+diff --git a/pkgs/by-name/ca/cargo-tauri_1/package.nix b/pkgs/by-name/ca/cargo-tauri_1/package.nix
+index 453295d5fa78..cc05adcca3cb 100644
+--- a/pkgs/by-name/ca/cargo-tauri_1/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri_1/package.nix
+@@ -8,6 +8,7 @@
+   gtk3,
+   libsoup_2_4,
+   openssl,
++  pkg-config,
+   webkitgtk_4_0,
+ }:
+ 
+@@ -36,6 +37,8 @@ cargo-tauri.overrideAttrs (
+       hash = "sha256-t5sR02qC06H7A2vukwyZYKA2XMVUzJrgIOYuNSf42mE=";
+     };
+ 
++    nativeBuildInputs = oldAttrs.nativeBuildInputs or [ ] ++ [ pkg-config ];
++
+     buildInputs = [
+       openssl
+     ]
