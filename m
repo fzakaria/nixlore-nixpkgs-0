@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.filesplit, python312Packages.pysidesix-frameless-window, python312Packages.pyside6-fluent-widgets: drop
-Date: Thu, 21 Aug 2025 07:26:29 +0000
-Message-ID: <435182.merged.1755761189@nixpkgs.nixlore.dev>
-In-Reply-To: <435182@nixpkgs.nixlore.dev>
-References: <435182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] geph: 0.2.72 -> 0.2.77
+Date: Thu, 21 Aug 2025 07:27:10 +0000
+Message-ID: <435475.r3139399104@nixpkgs.nixlore.dev>
+In-Reply-To: <435475@nixpkgs.nixlore.dev>
+References: <435475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435182
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435475#pullrequestreview-3139399104
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdb29e224363f25844d949036c5bce2551a50361.
+Approved.
+
+Reviewed-by: MCSeekeri <MCSeekeri@users.noreply.github.com>
