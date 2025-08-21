@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.oci: 7.13.0 -> 7.14.0
-Date: Thu, 21 Aug 2025 05:28:23 +0000
-Message-ID: <435484.patch.ff09468d9d75@nixpkgs.nixlore.dev>
-In-Reply-To: <435484@nixpkgs.nixlore.dev>
-References: <435484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 3.4.1 -> 3.5.1
+Date: Thu, 21 Aug 2025 05:30:20 +0000
+Message-ID: <435398.r3139076689@nixpkgs.nixlore.dev>
+In-Reply-To: <435398@nixpkgs.nixlore.dev>
+References: <435398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435484/commits/ff09468d9d7540261ed8a140f1f42771cff1c5c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435398#pullrequestreview-3139076689
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a2d9ff5f716b..f3ce511caeba 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -931,11 +931,11 @@
-     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
-   },
-   "oci": {
--    "hash": "sha256-Fh3GSSO+MBumdx5BxmINKhci8x0zHZ1jzMcGLyT0DIQ=",
-+    "hash": "sha256-LoaFc5Ro7l2DOzWIUtcx+ycKwoRORkbBJtF8fu6kMBA=",
-     "homepage": "https://registry.terraform.io/providers/oracle/oci",
-     "owner": "oracle",
-     "repo": "terraform-provider-oci",
--    "rev": "v7.13.0",
-+    "rev": "v7.14.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
