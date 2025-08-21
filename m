@@ -1,83 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.atopile: 0.11.6 -> 0.12.4
-Date: Thu, 21 Aug 2025 21:24:01 +0000
-Message-ID: <435668.patch.69696725ab64@nixpkgs.nixlore.dev>
-In-Reply-To: <435668@nixpkgs.nixlore.dev>
-References: <435668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ffmpy: 0.6.0 -> 0.6.1
+Date: Thu, 21 Aug 2025 21:26:22 +0000
+Message-ID: <435669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435668/commits/69696725ab64c96f52f9517172971edb63eaa4ca
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435669
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/atopile/atopile/compare/v0.11.6...v0.12.4
+https://github.com/Ch00k/ffmpy/commit/8bc9ffcd478a169171c240581e61ee47de333586 matches our internal patch precisely, which is the only change between these two versions, so we can easily remove it and bump the package
 
-Changelog: https://github.com/atopile/atopile/releases/tag/v0.12.4
+Diff: https://github.com/Ch00k/ffmpy/compare/0.6.0...0.6.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/atopile/default.nix           | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index 8d0f59bd66c6..cea6fdc97037 100644
---- a/pkgs/development/python-modules/atopile/default.nix
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -43,6 +43,7 @@
-   semver,
-   sexpdata,
-   shapely,
-+  truststore,
-   typer,
-   urllib3,
-   zstd,
-@@ -61,7 +62,7 @@
- 
- buildPythonPackage rec {
-   pname = "atopile";
--  version = "0.11.6";
-+  version = "0.12.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -70,7 +71,7 @@ buildPythonPackage rec {
-     owner = "atopile";
-     repo = "atopile";
-     tag = "v${version}";
--    hash = "sha256-UIS9ZyvsXOqgHBHIMLAfoVFGw59wZb7vgddUJ4yCf7k=";
-+    hash = "sha256-SB6D1738t3kQJI+V9ClVsByHm6BsLl078N/wDAHJE6E=";
-   };
- 
-   build-system = [
-@@ -120,6 +121,7 @@ buildPythonPackage rec {
-     semver
-     sexpdata
-     shapely
-+    truststore
-     typer
-     urllib3
-     zstd
-@@ -127,6 +129,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "posthog"
-+    "prompt-toolkit"
-     "zstd"
-   ];
- 
-@@ -194,6 +197,15 @@ buildPythonPackage rec {
-     "test_jlcpcb_pick_capacitor"
-     "test_regression_rp2040_usb_diffpair_full"
-     "test_model_translations"
-+
-+    # FileNotFoundError: [Errno 2] No such file or directory: '/build/source/build/logs/latest'
-+    "test_muster_diamond_dependencies"
-+    "test_muster_disconnected_components"
-+    "test_muster_register_decorator"
-+    "test_muster_select_skips_targets_with_failed_dependencies"
-+    "test_muster_select_skips_targets_with_partial_failed_dependencies"
-+    "test_muster_select_yields_targets_with_all_successful_dependencies"
-+    "test_muster_specific_targets_with_dependencies"
-   ];
- 
-   # in order to use pytest marker, we need to use ppytestFlagsArray
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435669
+base-commit: 1af8a3e3d8b499d48227c1b45d755f2130d63a50
