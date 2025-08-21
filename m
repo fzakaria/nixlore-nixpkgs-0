@@ -1,23 +1,19 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "l4b4r4b4b4" <l4b4r4b4b4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get julia working on aarch64-darwin (redux)
-Date: Thu, 21 Aug 2025 12:48:19 +0000
-Message-ID: <434986.r3140522313@nixpkgs.nixlore.dev>
-In-Reply-To: <434986@nixpkgs.nixlore.dev>
-References: <434986@nixpkgs.nixlore.dev>
+Subject: Re: gnome-console: crash when exiting kgx application + other gtk apps
+Date: Thu, 21 Aug 2025 12:50:02 +0000
+Message-ID: <434889.c3210470331@nixpkgs.nixlore.dev>
+In-Reply-To: <434889@nixpkgs.nixlore.dev>
+References: <434889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#pullrequestreview-3140522313
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434889#issuecomment-3210470331
+X-GitHub-Login: l4b4r4b4b4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ran into the same issue on nixOS (unstable). The suggested fix does work for normal applications. However zed editor which uses gpu for rendering still doesn't. 
 
-This does seem to work, thanks!
-
-> We could potentially send the `find -exec codesign` output to `/dev/null`, but I think it's harmless enough?
-
-Yeah could you just add a code comment saying to expect that output?
-
-Reviewed-by: samestep <samestep@users.noreply.github.com>
+EDIT:
+easiest workaround is currently unsetting wayland as follows:
+`env -u WAYLAND_DISPLAY zeditor .`
