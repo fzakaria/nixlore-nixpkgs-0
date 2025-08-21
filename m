@@ -1,19 +1,22 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivpn: 3.14.29 -> 3.14.34
-Date: Thu, 21 Aug 2025 03:01:50 +0000
-Message-ID: <427151.c3208833819@nixpkgs.nixlore.dev>
-In-Reply-To: <427151@nixpkgs.nixlore.dev>
-References: <427151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bambu-studio_01.10.02.76_=E2=86=92_02.01.01?= =?utf-8?q?.52?=
+Date: Thu, 21 Aug 2025 08:12:17 +0000
+Message-ID: <427237.c3209488630@nixpkgs.nixlore.dev>
+In-Reply-To: <427237@nixpkgs.nixlore.dev>
+References: <427237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427151#issuecomment-3208833819
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427237#issuecomment-3209488630
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ivpn-ui`: It looks like it mistook its own PRs as already updating ivpn-ui? No idea why though.
+> Upstream has released the 2.2 non-beta as [2.02.00.85](https://github.com/bambulab/BambuStudio/releases/tag/v02.02.00.85)
 
-https://r.ryantm.com/log/ivpn-ui/2025-08-18.log
+Hi,
 
-I think the way the current auto-update works, it'll always make PRs that need to be merged at the same time because they share the same source but have different `vendorHash`es. Is it allowed for an `updateScript` to update several packages at once / could it be joined into one update PR?
+Yes have also update my PR to this release.
+Please take time to test my PR.
+
+Best Regards
