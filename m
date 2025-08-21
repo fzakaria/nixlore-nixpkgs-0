@@ -1,27 +1,19 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-oracle_25-ea: 25-ea-33 -> 25-ea-34
-Date: Thu, 21 Aug 2025 18:54:39 +0000
-Message-ID: <435635.c3211732685@nixpkgs.nixlore.dev>
-In-Reply-To: <435635@nixpkgs.nixlore.dev>
-References: <435635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hyfetch: 1.99.0 -> 2.0.1, add versionCheckHook, add updateScript, adopt
+Date: Thu, 21 Aug 2025 18:56:30 +0000
+Message-ID: <435632.r3141926461@nixpkgs.nixlore.dev>
+In-Reply-To: <435632@nixpkgs.nixlore.dev>
+References: <435632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435635#issuecomment-3211732685
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435632#pullrequestreview-3141926461
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+this was very fast
 
-Command: `nixpkgs-review pr 435635`
-Commit: `792510f0c7ebb3a301c5bb138fde72341a3fa7ab`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- graalvmPackages.graalvm-oracle_25-ea
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
