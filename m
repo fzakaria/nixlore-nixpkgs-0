@@ -1,25 +1,21 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "JuxGD" <JuxGD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/github-runner: nodeRuntimes option has no effect
-Date: Thu, 21 Aug 2025 00:26:00 +0000
-Message-ID: <434830.c3208535157@nixpkgs.nixlore.dev>
-In-Reply-To: <434830@nixpkgs.nixlore.dev>
-References: <434830@nixpkgs.nixlore.dev>
+Subject: Re: tetrio: Insanely laggy after system rebuild, unstable branch (Wayland)
+Date: Thu, 21 Aug 2025 00:36:36 +0000
+Message-ID: <434903.c3208550817@nixpkgs.nixlore.dev>
+In-Reply-To: <434903@nixpkgs.nixlore.dev>
+References: <434903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434830#issuecomment-3208535157
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434903#issuecomment-3208550817
+X-GitHub-Login: JuxGD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The conditional override introduced in #286063 unfortunately doesn't work. `old` [doesn't contain any default arguments](https://github.com/NixOS/nixpkgs/issues/66546), so `hasAttr` returns false.
+Hi, sorry I took so long!
 
-https://github.com/NixOS/nixpkgs/blob/7dfc1fef7295f212aaee7c5c2663304661f53f0f/nixos/modules/services/continuous-integration/github-runner/service.nix#L45-L47
+I did an `echo $NIXOS_OZONE_WL` to see if it was set and it was, so I didn't explicitly try it, but now I did and it's the same :( I tried running it with `NIXOS_OZONE_WL=0` because it used to lag my game very badly (recall #309293, which btw the `--in-process-gpu` flag doesn't work anymore for me, in case that's relevant i can go more in depth)
 
-I usually work around this with `lib.functionArgs`.
+###### (edit: I just realized the issue I linked doesn't say much about that flag, other than a mention from [issue #1268 on tetrio/issues](https://github.com/tetrio/issues/issues/1268) which is the issue I was thinking of. Again idk how relevant this is but just in case)
 
-```nix
-lib.hasAttr "nodeRuntimes" (lib.functionArgs cfg.package.override)
-```
-
-Given that `nodeRuntimes` was added way back in August 2023, I think it's reasonable to remove this conditional entirely.
+`--disable-gpu-sandbox` also doesn't fix the problem, nor does using it together with explicit `NIXOS_OZONE_WL=1`. Disabling `NIXOS_OZONE_WL` and using the flag doesn't do anything either
