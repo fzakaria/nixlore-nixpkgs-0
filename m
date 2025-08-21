@@ -1,19 +1,17 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] p2pool: 4.9 -> 4.9.1, maintenance
-Date: Thu, 21 Aug 2025 12:17:32 +0000
-Message-ID: <435550.r3140398987@nixpkgs.nixlore.dev>
-In-Reply-To: <435550@nixpkgs.nixlore.dev>
-References: <435550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty_12: 12.0.23 -> 12.0.25
+Date: Thu, 21 Aug 2025 12:18:29 +0000
+Message-ID: <435536.r3140403368@nixpkgs.nixlore.dev>
+In-Reply-To: <435536@nixpkgs.nixlore.dev>
+References: <435536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435550#pullrequestreview-3140398987
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435536#pullrequestreview-3140403368
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good, thank you!
-
-Reviewed-by: JacoMalan1 <JacoMalan1@users.noreply.github.com>
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
