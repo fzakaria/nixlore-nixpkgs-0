@@ -1,17 +1,15 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rimsort: fix desktop items, 1.0.30 -> 1.0.39, add auto update script
-Date: Thu, 21 Aug 2025 21:53:02 +0000
-Message-ID: <435600.c3212186827@nixpkgs.nixlore.dev>
-In-Reply-To: <435600@nixpkgs.nixlore.dev>
-References: <435600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.207.3 -> 0.207.4
+Date: Thu, 21 Aug 2025 21:53:29 +0000
+Message-ID: <435673.merged.1755813209@nixpkgs.nixlore.dev>
+In-Reply-To: <435673@nixpkgs.nixlore.dev>
+References: <435673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435600#issuecomment-3212186827
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435673
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-update-script didn't work I assume?
-
-Yes, because the src is inside a `let` block
+Merged into master as 5d1461e499de1699f698623966bb6758df9ee5ac.
