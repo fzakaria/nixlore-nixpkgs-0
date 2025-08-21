@@ -1,15 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 11.2.1 -> 11.5.0
-Date: Thu, 21 Aug 2025 13:41:28 +0000
-Message-ID: <427006.c3210658620@nixpkgs.nixlore.dev>
-In-Reply-To: <427006@nixpkgs.nixlore.dev>
-References: <427006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk: 21.0.7+6 -> 21.0.8+9
+Date: Thu, 21 Aug 2025 19:40:08 +0000
+Message-ID: <426903.c3211852938@nixpkgs.nixlore.dev>
+In-Reply-To: <426903@nixpkgs.nixlore.dev>
+References: <426903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427006#issuecomment-3210658620
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426903#issuecomment-3211852938
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/harfbuzz/harfbuzz/releases/tag/11.4.2 released
+@NixOS/java can somebody rebase this so `nixpkgs-review` has less work to do?
