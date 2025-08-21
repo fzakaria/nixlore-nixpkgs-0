@@ -1,17 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mhabit: init at 1.21.0+118
-Date: Thu, 21 Aug 2025 20:23:37 +0000
-Message-ID: <426803.c3211970806@nixpkgs.nixlore.dev>
-In-Reply-To: <426803@nixpkgs.nixlore.dev>
-References: <426803@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 22:00:47 +0000
+Message-ID: <426803.rc2292227944@nixpkgs.nixlore.dev>
+In-Reply-To: <426803.patch.1fa644d711e1@nixpkgs.nixlore.dev>
+References: <426803@nixpkgs.nixlore.dev> <426803.patch.1fa644d711e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426803#issuecomment-3211970806
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426803#discussion_r2292227944
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please install the desktop and icon files
+> diff --git a/pkgs/by-name/mh/mhabit/package.nix b/pkgs/by-name/mh/mhabit/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      options coming soon).
+> +    '';
+> +    homepage = "https://github.com/FriesI23/mhabit";
+> +    changelog = "https://github.com/FriesI23/mhabit/blob/${src.tag}/CHANGELOG.md";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ yiyu ];
+> +    mainProgram = "mhabit";
+> +  };
 
-I've installed the desktop files, but I'm not sure if they are at the correct location and how to test it.
+```suggestion
+  platforms = lib.platforms.linux;
+  };
+```
