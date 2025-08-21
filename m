@@ -1,29 +1,38 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Thu, 21 Aug 2025 18:08:36 +0000
-Message-ID: <435547.rc2291794998@nixpkgs.nixlore.dev>
-In-Reply-To: <435547.patch.534d41ee9c97@nixpkgs.nixlore.dev>
-References: <435547@nixpkgs.nixlore.dev> <435547.patch.534d41ee9c97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 139.0.7258.127-1 -> 139.0.7258.138-1
+Date: Thu, 21 Aug 2025 18:09:45 +0000
+Message-ID: <435532.r3141793166@nixpkgs.nixlore.dev>
+In-Reply-To: <435532@nixpkgs.nixlore.dev>
+References: <435532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#discussion_r2291794998
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435532#pullrequestreview-3141793166
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-> @@ -0,0 +1,70 @@
-> [...]
-> +    permissions:
-> +      issues: write
-> +      pull-requests: write
-> +      statuses: write
-> +    secrets:
-> +      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-> +      NIXPKGS_CI_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
-> +      OWNER_RO_APP_PRIVATE_KEY: ${{ secrets.OWNER_RO_APP_PRIVATE_KEY }}
+Approved.
 
-`pull_request` event-triggered runs do not have access to the `secrets` scope if the PR is from a fork.
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/r1rv2f17wwnigkc34w2nlhsiwv11jcwc-vm-test-run-chromium-ungoogled
+~~~
 
-> Workflows triggered via `pull_request_target` have write permission to the target repository. They also have access to target repository secrets. The same is true for workflows triggered on `pull_request` from a branch in the same repository, but not from external forks.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435532`
+Commit: `457318865ad62249d959582e1cee336a89cec00f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
