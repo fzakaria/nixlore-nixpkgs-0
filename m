@@ -1,17 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.08.06.08.12.stable_02 -> 0.2025.08.13.08.12.stable_02
-Date: Thu, 21 Aug 2025 16:57:37 +0000
-Message-ID: <435613.c3211408489@nixpkgs.nixlore.dev>
-In-Reply-To: <435613@nixpkgs.nixlore.dev>
-References: <435613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: disable `allowAliases` in the pinned pkgs instance
+Date: Thu, 21 Aug 2025 16:57:51 +0000
+Message-ID: <435597.c3211409048@nixpkgs.nixlore.dev>
+In-Reply-To: <435597@nixpkgs.nixlore.dev>
+References: <435597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435613#issuecomment-3211408489
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435597#issuecomment-3211409048
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub CI/CD fault...
+I might say something like:
 
-https://github.com/NixOS/nixpkgs/actions/runs/17133232395/job/48602687224?pr=435613
+> Nixpkgs generally and CI specifically [do not use aliases](https://github.com/NixOS/nixpkgs/blob/ce9979ec1cdf56d0d5f159018c3f0cd829af684e/pkgs/top-level/release-outpaths.nix#L28), because we want to ensure that aliases do not become load-bearing parts of evaluation.
