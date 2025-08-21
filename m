@@ -1,15 +1,27 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] cudaPackages_{11,12_0,12_1,12_2,12_3,12_4,12_5}: drop
-Date: Thu, 21 Aug 2025 13:32:25 +0000
-Message-ID: <434827.c3210623742@nixpkgs.nixlore.dev>
-In-Reply-To: <434827@nixpkgs.nixlore.dev>
-References: <434827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
+Date: Thu, 21 Aug 2025 13:32:47 +0000
+Message-ID: <434890.rc2291080722@nixpkgs.nixlore.dev>
+In-Reply-To: <434890.rc2290675181@nixpkgs.nixlore.dev>
+References: <434890@nixpkgs.nixlore.dev> <434890.rc2290675181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434827#issuecomment-3210623742
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#discussion_r2291080722
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy Thank you! Both x86 and aarch64 build successfully for DCGM.
+> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+> @@ -99,6 +99,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # preBuild step uses the nix wrapped CC which doesn't support
+> +  # multiple targets including wasm32-unknown-unknown. These are taken
+> +  # from the following issue discussion in the rust ring crate:
+> +  # https://github.com/briansmith/ring/discussions/2581#discussioncomment-14096969
+> +  env =
+> +    let
+> +      inherit (llvmPackages) clang-unwrapped;
+> +      major-version = builtins.head (builtins.splitVersion clang-unwrapped.version);
+
+Opened #435577
