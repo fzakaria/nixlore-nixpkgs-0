@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [25.05] Backport of #413251
-Date: Thu, 21 Aug 2025 15:18:39 +0000
-Message-ID: <435588.closed.1755789519@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 15:18:40 +0000
+Message-ID: <435588.reopened.1755789520@nixpkgs.nixlore.dev>
 In-Reply-To: <435588@nixpkgs.nixlore.dev>
 References: <435588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
