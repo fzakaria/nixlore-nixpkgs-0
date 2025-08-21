@@ -1,30 +1,29 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.spx: adopt
-Date: Thu, 21 Aug 2025 17:08:21 +0000
-Message-ID: <435617.patch.a412eebf7ac0@nixpkgs.nixlore.dev>
-In-Reply-To: <435617@nixpkgs.nixlore.dev>
-References: <435617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: disable `allowAliases` in the pinned pkgs instance
+Date: Thu, 21 Aug 2025 17:09:01 +0000
+Message-ID: <435597.rc2291672645@nixpkgs.nixlore.dev>
+In-Reply-To: <435597.rc2291653433@nixpkgs.nixlore.dev>
+References: <435597@nixpkgs.nixlore.dev> <435597.rc2291653433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435617/commits/a412eebf7ac038cc96c16e6d8cd29533a1556db4
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435597#discussion_r2291672645
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/spx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/ci/default.nix b/ci/default.nix
+> @@ -17,7 +17,13 @@ let
+> [...]
+>        nixpkgs;
+>  
+> -  pkgs = import nixpkgs' { inherit system; };
+> +  pkgs = import nixpkgs' {
+> +    inherit system;
+> +    # We have a pinned nixpkgs revision, so we can safely disable aliases.
+> +    # This ensures we don't inadvertently break the shell for anyone who
+> +    # disables aliases globally.
 
-diff --git a/pkgs/development/php-packages/spx/default.nix b/pkgs/development/php-packages/spx/default.nix
-index bea2aad00759..bfea69412d59 100644
---- a/pkgs/development/php-packages/spx/default.nix
-+++ b/pkgs/development/php-packages/spx/default.nix
-@@ -29,6 +29,6 @@ buildPecl {
-     description = "Simple & straight-to-the-point PHP profiling extension with its built-in web UI";
-     homepage = "https://github.com/NoiseByNorthwest/php-spx";
-     license = lib.licenses.php301;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ piotrkwiecinski ];
-   };
- }
+The right place for all this documentation is, roughly speaking, everywhere -- in `release-outpaths.nix`, here, in `eval.yml`, and more. 
+
+Or the proliferation of documentation sites is telling us that we should be passing through configuration options everywhere and should load it from one official site.
