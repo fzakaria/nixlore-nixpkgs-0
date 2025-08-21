@@ -1,355 +1,141 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/31] newlib: move to by-name
-Date: Thu, 21 Aug 2025 08:34:01 +0000
-Message-ID: <435514.patch.065ae9b9d360@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/31] dnstracer: move to by-name
+Date: Thu, 21 Aug 2025 08:34:02 +0000
+Message-ID: <435514.patch.f5afdf552d73@nixpkgs.nixlore.dev>
 In-Reply-To: <435514@nixpkgs.nixlore.dev>
 References: <435514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/065ae9b9d36017900041af3d8ca72fde38a08e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/f5afdf552d733e386dd952e0c25f3206fdafdb08
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/newlib/package.nix       | 153 +++++++++++++++++++++++
- pkgs/development/misc/newlib/default.nix | 153 -----------------------
- pkgs/top-level/all-packages.nix          |   4 +-
- 3 files changed, 154 insertions(+), 156 deletions(-)
- create mode 100644 pkgs/by-name/ne/newlib/package.nix
- delete mode 100644 pkgs/development/misc/newlib/default.nix
+ pkgs/by-name/dn/dnstracer/package.nix       | 46 +++++++++++++++++++++
+ pkgs/tools/networking/dnstracer/default.nix | 46 ---------------------
+ pkgs/top-level/all-packages.nix             |  4 --
+ 3 files changed, 46 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/dn/dnstracer/package.nix
+ delete mode 100644 pkgs/tools/networking/dnstracer/default.nix
 
-diff --git a/pkgs/by-name/ne/newlib/package.nix b/pkgs/by-name/ne/newlib/package.nix
+diff --git a/pkgs/by-name/dn/dnstracer/package.nix b/pkgs/by-name/dn/dnstracer/package.nix
 new file mode 100644
-index 000000000000..6f37ed837531
+index 000000000000..dcff3ee47780
 --- /dev/null
-+++ b/pkgs/by-name/ne/newlib/package.nix
-@@ -0,0 +1,153 @@
++++ b/pkgs/by-name/dn/dnstracer/package.nix
+@@ -0,0 +1,46 @@
 +{
-+  stdenvNoLibc,
-+  fetchurl,
-+  buildPackages,
 +  lib,
-+  fetchpatch,
-+  texinfo,
-+  # "newlib-nano" is what the official ARM embedded toolchain calls this build
-+  # configuration that prioritizes low space usage. We include it as a preset
-+  # for embedded projects striving for a similar configuration.
-+  nanoizeNewlib ? false,
++  stdenv,
++  fetchurl,
++  darwin,
++  perl,
 +}:
 +
-+stdenvNoLibc.mkDerivation (finalAttrs: {
-+  pname = "newlib";
-+  version = "4.5.0.20241231";
++stdenv.mkDerivation rec {
++  version = "1.10";
++  pname = "dnstracer";
 +
 +  src = fetchurl {
-+    url = "ftp://sourceware.org/pub/newlib/newlib-${finalAttrs.version}.tar.gz";
-+    sha256 = "sha256-M/EmBeAFSWWZbCXBOCs+RjsK+ReZAB9buMBjDy7IyFI=";
++    url = "https://www.mavetju.org/download/${pname}-${version}.tar.bz2";
++    sha256 = "089bmrjnmsga2n0r4xgw4bwbf41xdqsnmabjxhw8lngg2pns1kb4";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "0001-newlib-Fix-mips-libgloss-support.patch";
-+      url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=8a8fb570d7c5310a03a34b3dd6f9f8bb35ee9f40";
-+      hash = "sha256-hWS/X0jf/ZFXIR39NvNDVhkR8F81k9UWpsqDhZFxO5o=";
-+    })
-+  ]
-+  ++ lib.optionals nanoizeNewlib [
-+    # https://bugs.gentoo.org/723756
-+    (fetchpatch {
-+      name = "newlib-3.3.0-no-nano-cxx.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/newlib/files/newlib-3.3.0-no-nano-cxx.patch?id=9ee5a1cd6f8da6d084b93b3dbd2e8022a147cfbf";
-+      sha256 = "sha256-S3mf7vwrzSMWZIGE+d61UDH+/SK/ao1hTPee1sElgco=";
-+    })
++  outputs = [
++    "out"
++    "man"
 +  ];
 +
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+    texinfo # for makeinfo
++  nativeBuildInputs = [
++    perl # for pod2man
 +  ];
 +
-+  # newlib expects CC to build for build platform, not host platform
-+  preConfigure = ''
-+    export CC=cc
-+  ''
-+  +
-+    # newlib tries to disable itself when building for Linux *except*
-+    # when native-compiling.  Unfortunately the check for "is cross
-+    # compiling" was written when newlib was part of GCC and newlib
-+    # was built along with GCC (therefore newlib was built to execute
-+    # on the targetPlatform, not the hostPlatform).  Unfortunately
-+    # when newlib was extracted from GCC, this "is cross compiling"
-+    # logic was not fixed.  So we must disable it.
-+    ''
-+      substituteInPlace configure --replace 'noconfigdirs target-newlib target-libgloss' 'noconfigdirs'
-+      substituteInPlace configure --replace 'cross_only="target-libgloss target-newlib' 'cross_only="'
-+    '';
++  setOutputFlags = false;
 +
-+  configurePlatforms = [
-+    "build"
-+    "target"
-+  ];
-+  # flags copied from https://community.arm.com/support-forums/f/compilers-and-libraries-forum/53310/gcc-arm-none-eabi-what-were-the-newlib-compilation-options
-+  # sort alphabetically
-+  configureFlags = [
-+    "--with-newlib"
++  installPhase = ''
++    install -Dm755 -t $out/bin dnstracer
++    install -Dm755 -t $man/share/man/man8 dnstracer.8
++  '';
 +
-+    # The newlib configury uses `host` to refer to the platform
-+    # which is being used to compile newlib.  Ugh.  It does this
-+    # because of its history: newlib used to be distributed with and
-+    # built as part of gcc.
-+    #
-+    # To prevent nixpkgs from going insane, this package presents the
-+    # "normal" view to the outside world: the binaries in $out will
-+    # execute on `stdenv.hostPlatform`.  We then fool newlib's build
-+    # process into doing the right thing.
-+    "--host=${stdenvNoLibc.targetPlatform.config}"
++  buildInputs = [ ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.libresolv ];
 +
-+  ]
-+  ++ (
-+    if !nanoizeNewlib then
-+      [
-+        "--disable-newlib-supplied-syscalls"
-+        "--disable-nls"
-+        "--enable-newlib-io-c99-formats"
-+        "--enable-newlib-io-long-long"
-+        "--enable-newlib-reent-check-verify"
-+        "--enable-newlib-register-fini"
-+        "--enable-newlib-retargetable-locking"
-+      ]
-+    else
-+      [
-+        "--disable-newlib-fseek-optimization"
-+        "--disable-newlib-fvwrite-in-streamio"
-+        "--disable-newlib-supplied-syscalls"
-+        "--disable-newlib-unbuf-stream-opt"
-+        "--disable-newlib-wide-orient"
-+        "--disable-nls"
-+        "--enable-lite-exit"
-+        "--enable-newlib-global-atexit"
-+        "--enable-newlib-nano-formatted-io"
-+        "--enable-newlib-nano-malloc"
-+        "--enable-newlib-reent-check-verify"
-+        "--enable-newlib-reent-small"
-+        "--enable-newlib-retargetable-locking"
-+      ]
-+  );
-+
-+  enableParallelBuilding = true;
-+  dontDisableStatic = true;
-+
-+  # apply necessary nano changes from https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/manifest/copy_nano_libraries.sh?rev=4c50be6ccb9c4205a5262a3925317073&hash=1375A7B0A1CD0DB9B9EB0D2B574ADF66
-+  postInstall =
-+    lib.optionalString nanoizeNewlib ''
-+      mkdir -p $out${finalAttrs.passthru.incdir}/newlib-nano
-+      cp $out${finalAttrs.passthru.incdir}/newlib.h $out${finalAttrs.passthru.incdir}/newlib-nano/
-+
-+      (
-+        cd $out${finalAttrs.passthru.libdir}
-+
-+        for f in librdimon.a libc.a libm.a libg.a libgloss.a; do
-+          # Some libraries are only available for specific architectures.
-+          # For example, librdimon.a is only available on ARM.
-+          if [ -f "$f" ]; then
-+            dst="''${f%%\.a}_nano.a"
-+            >&2 echo "$f -> $dst"
-+            cp "$f" "$dst"
-+          fi
-+        done
-+      )
-+    ''
-+    + ''[ "$(find $out -type f | wc -l)" -gt 0 ] || (echo '$out is empty' 1>&2 && exit 1)'';
-+
-+  passthru = {
-+    incdir = "/${stdenvNoLibc.targetPlatform.config}/include";
-+    libdir = "/${stdenvNoLibc.targetPlatform.config}/lib";
-+  };
++  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-lresolv";
 +
 +  meta = with lib; {
-+    description = "C library intended for use on embedded systems";
-+    homepage = "https://sourceware.org/newlib/";
-+    # arch has "bsd" while gentoo has "NEWLIB LIBGLOSS GPL-2" while COPYING has "gpl2"
-+    # there are 5 copying files in total
-+    # COPYING
-+    # COPYING.LIB
-+    # COPYING.LIBGLOSS
-+    # COPYING.NEWLIB
-+    # COPYING3
-+    license = licenses.gpl2Plus;
++    description = "Determines where a given Domain Name Server (DNS) gets its information from, and follows the chain of DNS servers back to the servers which know the data";
++    homepage = "http://www.mavetju.org/unix/general.php";
++    license = licenses.bsd2;
++    maintainers = [ ];
++    platforms = platforms.all;
++    mainProgram = "dnstracer";
 +  };
-+})
-diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
++}
+diff --git a/pkgs/tools/networking/dnstracer/default.nix b/pkgs/tools/networking/dnstracer/default.nix
 deleted file mode 100644
-index 6f37ed837531..000000000000
---- a/pkgs/development/misc/newlib/default.nix
+index e182a086771d..000000000000
+--- a/pkgs/tools/networking/dnstracer/default.nix
 +++ /dev/null
-@@ -1,153 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
--  stdenvNoLibc,
--  fetchurl,
--  buildPackages,
 -  lib,
--  fetchpatch,
--  texinfo,
--  # "newlib-nano" is what the official ARM embedded toolchain calls this build
--  # configuration that prioritizes low space usage. We include it as a preset
--  # for embedded projects striving for a similar configuration.
--  nanoizeNewlib ? false,
+-  stdenv,
+-  fetchurl,
+-  libresolv,
+-  perl,
 -}:
 -
--stdenvNoLibc.mkDerivation (finalAttrs: {
--  pname = "newlib";
--  version = "4.5.0.20241231";
+-stdenv.mkDerivation rec {
+-  version = "1.10";
+-  pname = "dnstracer";
 -
 -  src = fetchurl {
--    url = "ftp://sourceware.org/pub/newlib/newlib-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-M/EmBeAFSWWZbCXBOCs+RjsK+ReZAB9buMBjDy7IyFI=";
+-    url = "https://www.mavetju.org/download/${pname}-${version}.tar.bz2";
+-    sha256 = "089bmrjnmsga2n0r4xgw4bwbf41xdqsnmabjxhw8lngg2pns1kb4";
 -  };
 -
--  patches = [
--    (fetchpatch {
--      name = "0001-newlib-Fix-mips-libgloss-support.patch";
--      url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=8a8fb570d7c5310a03a34b3dd6f9f8bb35ee9f40";
--      hash = "sha256-hWS/X0jf/ZFXIR39NvNDVhkR8F81k9UWpsqDhZFxO5o=";
--    })
--  ]
--  ++ lib.optionals nanoizeNewlib [
--    # https://bugs.gentoo.org/723756
--    (fetchpatch {
--      name = "newlib-3.3.0-no-nano-cxx.patch";
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/newlib/files/newlib-3.3.0-no-nano-cxx.patch?id=9ee5a1cd6f8da6d084b93b3dbd2e8022a147cfbf";
--      sha256 = "sha256-S3mf7vwrzSMWZIGE+d61UDH+/SK/ao1hTPee1sElgco=";
--    })
+-  outputs = [
+-    "out"
+-    "man"
 -  ];
 -
--  depsBuildBuild = [
--    buildPackages.stdenv.cc
--    texinfo # for makeinfo
+-  nativeBuildInputs = [
+-    perl # for pod2man
 -  ];
 -
--  # newlib expects CC to build for build platform, not host platform
--  preConfigure = ''
--    export CC=cc
--  ''
--  +
--    # newlib tries to disable itself when building for Linux *except*
--    # when native-compiling.  Unfortunately the check for "is cross
--    # compiling" was written when newlib was part of GCC and newlib
--    # was built along with GCC (therefore newlib was built to execute
--    # on the targetPlatform, not the hostPlatform).  Unfortunately
--    # when newlib was extracted from GCC, this "is cross compiling"
--    # logic was not fixed.  So we must disable it.
--    ''
--      substituteInPlace configure --replace 'noconfigdirs target-newlib target-libgloss' 'noconfigdirs'
--      substituteInPlace configure --replace 'cross_only="target-libgloss target-newlib' 'cross_only="'
--    '';
+-  setOutputFlags = false;
 -
--  configurePlatforms = [
--    "build"
--    "target"
--  ];
--  # flags copied from https://community.arm.com/support-forums/f/compilers-and-libraries-forum/53310/gcc-arm-none-eabi-what-were-the-newlib-compilation-options
--  # sort alphabetically
--  configureFlags = [
--    "--with-newlib"
+-  installPhase = ''
+-    install -Dm755 -t $out/bin dnstracer
+-    install -Dm755 -t $man/share/man/man8 dnstracer.8
+-  '';
 -
--    # The newlib configury uses `host` to refer to the platform
--    # which is being used to compile newlib.  Ugh.  It does this
--    # because of its history: newlib used to be distributed with and
--    # built as part of gcc.
--    #
--    # To prevent nixpkgs from going insane, this package presents the
--    # "normal" view to the outside world: the binaries in $out will
--    # execute on `stdenv.hostPlatform`.  We then fool newlib's build
--    # process into doing the right thing.
--    "--host=${stdenvNoLibc.targetPlatform.config}"
+-  buildInputs = [ ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libresolv ];
 -
--  ]
--  ++ (
--    if !nanoizeNewlib then
--      [
--        "--disable-newlib-supplied-syscalls"
--        "--disable-nls"
--        "--enable-newlib-io-c99-formats"
--        "--enable-newlib-io-long-long"
--        "--enable-newlib-reent-check-verify"
--        "--enable-newlib-register-fini"
--        "--enable-newlib-retargetable-locking"
--      ]
--    else
--      [
--        "--disable-newlib-fseek-optimization"
--        "--disable-newlib-fvwrite-in-streamio"
--        "--disable-newlib-supplied-syscalls"
--        "--disable-newlib-unbuf-stream-opt"
--        "--disable-newlib-wide-orient"
--        "--disable-nls"
--        "--enable-lite-exit"
--        "--enable-newlib-global-atexit"
--        "--enable-newlib-nano-formatted-io"
--        "--enable-newlib-nano-malloc"
--        "--enable-newlib-reent-check-verify"
--        "--enable-newlib-reent-small"
--        "--enable-newlib-retargetable-locking"
--      ]
--  );
--
--  enableParallelBuilding = true;
--  dontDisableStatic = true;
--
--  # apply necessary nano changes from https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/manifest/copy_nano_libraries.sh?rev=4c50be6ccb9c4205a5262a3925317073&hash=1375A7B0A1CD0DB9B9EB0D2B574ADF66
--  postInstall =
--    lib.optionalString nanoizeNewlib ''
--      mkdir -p $out${finalAttrs.passthru.incdir}/newlib-nano
--      cp $out${finalAttrs.passthru.incdir}/newlib.h $out${finalAttrs.passthru.incdir}/newlib-nano/
--
--      (
--        cd $out${finalAttrs.passthru.libdir}
--
--        for f in librdimon.a libc.a libm.a libg.a libgloss.a; do
--          # Some libraries are only available for specific architectures.
--          # For example, librdimon.a is only available on ARM.
--          if [ -f "$f" ]; then
--            dst="''${f%%\.a}_nano.a"
--            >&2 echo "$f -> $dst"
--            cp "$f" "$dst"
--          fi
--        done
--      )
--    ''
--    + ''[ "$(find $out -type f | wc -l)" -gt 0 ] || (echo '$out is empty' 1>&2 && exit 1)'';
--
--  passthru = {
--    incdir = "/${stdenvNoLibc.targetPlatform.config}/include";
--    libdir = "/${stdenvNoLibc.targetPlatform.config}/lib";
--  };
+-  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-lresolv";
 -
 -  meta = with lib; {
--    description = "C library intended for use on embedded systems";
--    homepage = "https://sourceware.org/newlib/";
--    # arch has "bsd" while gentoo has "NEWLIB LIBGLOSS GPL-2" while COPYING has "gpl2"
--    # there are 5 copying files in total
--    # COPYING
--    # COPYING.LIB
--    # COPYING.LIBGLOSS
--    # COPYING.NEWLIB
--    # COPYING3
--    license = licenses.gpl2Plus;
+-    description = "Determines where a given Domain Name Server (DNS) gets its information from, and follows the chain of DNS servers back to the servers which know the data";
+-    homepage = "http://www.mavetju.org/unix/general.php";
+-    license = licenses.bsd2;
+-    maintainers = [ ];
+-    platforms = platforms.all;
+-    mainProgram = "dnstracer";
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 367831f79480..e768b65c83f3 100644
+index e768b65c83f3..a17d56e1c818 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16006,9 +16006,7 @@ with pkgs;
+@@ -15957,10 +15957,6 @@ with pkgs;
  
-   xp-pen-deco-01-v2-driver = libsForQt5.xp-pen-deco-01-v2-driver;
+   compressDrvWeb = callPackage ../build-support/compress-drv/web.nix { };
  
--  newlib = callPackage ../development/misc/newlib { };
+-  dnstracer = callPackage ../tools/networking/dnstracer {
+-    inherit (darwin) libresolv;
+-  };
 -
--  newlib-nano = callPackage ../development/misc/newlib {
-+  newlib-nano = newlib.override {
-     nanoizeNewlib = true;
-   };
+   diceware = with python3Packages; toPythonApplication diceware;
  
+   xml2rfc = with python3Packages; toPythonApplication xml2rfc;
