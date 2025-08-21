@@ -1,213 +1,152 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ci/github-script/commits: split review function into separate file
-Date: Thu, 21 Aug 2025 15:38:35 +0000
-Message-ID: <435596.patch.c96b0e6d3df6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ci/github-script/prepare: avoid running CI when targeting channel branches
+Date: Thu, 21 Aug 2025 15:38:36 +0000
+Message-ID: <435596.patch.0601cf6fd086@nixpkgs.nixlore.dev>
 In-Reply-To: <435596@nixpkgs.nixlore.dev>
 References: <435596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596/commits/c96b0e6d3df6c2cc5a156595ac2b3d4d00fd92e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596/commits/0601cf6fd0868b31429d3e1c90781fbba8b2b0c2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows re-using postReview in the next commit.
----
- ci/github-script/commits.js | 77 +++------------------------------
- ci/github-script/reviews.js | 85 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 91 insertions(+), 71 deletions(-)
- create mode 100644 ci/github-script/reviews.js
+This moves the no-channel-base check into the prepare script to exit
+early and prevent all of CI to run against those branches. We also
+provide better output by posting a "Changes Requested" review, using the
+existing infrastructure from the old cherry-picks check.
 
-diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
-index 92e1265c4747..241bc95ee1b5 100644
---- a/ci/github-script/commits.js
-+++ b/ci/github-script/commits.js
-@@ -2,6 +2,7 @@ module.exports = async ({ github, context, core, dry, cherryPicks }) => {
-   const { execFileSync } = require('node:child_process')
-   const { classify } = require('../supportedBranches.js')
-   const withRateLimit = require('./withRateLimit.js')
-+  const { dismissReviews, postReview } = require('./reviews.js')
+The review will be dismissed automatically once the branch has been
+corrected, because the commits check will run and do it.
+---
+ .github/workflows/check.yml | 14 -------------
+ .github/workflows/pr.yml    |  4 ++++
+ ci/github-script/prepare.js | 41 +++++++++++++++++++++++++------------
+ ci/supportedBranches.js     |  1 +
+ 4 files changed, 33 insertions(+), 27 deletions(-)
+
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index cace4dd2259c..c58d525121aa 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -28,20 +28,6 @@ defaults:
+     shell: bash
  
-   await withRateLimit({ github, core }, async (stats) => {
-     stats.prs = 1
-@@ -192,37 +193,7 @@ module.exports = async ({ github, context, core, dry, cherryPicks }) => {
-     // An empty results array will always trigger this condition, which is helpful
-     // to clean up reviews created by the prepare step when on the wrong branch.
-     if (results.every(({ severity }) => severity === 'info')) {
--      if (!dry) {
--        await Promise.all(
--          (
--            await github.paginate(github.rest.pulls.listReviews, {
--              ...context.repo,
--              pull_number,
--            })
--          )
--            .filter((review) => review.user.login === 'github-actions[bot]')
--            .map(async (review) => {
--              if (review.state === 'CHANGES_REQUESTED') {
--                await github.rest.pulls.dismissReview({
--                  ...context.repo,
--                  pull_number,
--                  review_id: review.id,
--                  message: 'All good now, thank you!',
--                })
--              }
--              await github.graphql(
--                `mutation($node_id:ID!) {
--                  minimizeComment(input: {
--                    classifier: RESOLVED,
--                    subjectId: $node_id
--                  })
--                  { clientMutationId }
--                }`,
--                { node_id: review.node_id },
--              )
--            }),
--        )
--      }
-+      await dismissReviews({ github, context, dry })
-       return
-     }
- 
-@@ -342,45 +313,9 @@ module.exports = async ({ github, context, core, dry, cherryPicks }) => {
-     const body = core.summary.stringify()
-     core.summary.write()
- 
--    const pendingReview = (
--      await github.paginate(github.rest.pulls.listReviews, {
--        ...context.repo,
--        pull_number,
--      })
--    ).find(
--      (review) =>
--        review.user.login === 'github-actions[bot]' &&
--        // If a review is still pending, we can just update this instead
--        // of posting a new one.
--        (review.state === 'CHANGES_REQUESTED' ||
--          // No need to post a new review, if an older one with the exact
--          // same content had already been dismissed.
--          review.body === body),
--    )
+ jobs:
+-  no-channel-base:
+-    name: no channel base
+-    if: contains(fromJSON(inputs.baseBranch).type, 'channel')
+-    runs-on: ubuntu-24.04-arm
+-    steps:
+-      - run: |
+-          cat <<EOF
+-          The nixos-* and nixpkgs-* branches are pushed to by the channel
+-          release script and should not be merged into directly.
 -
--    if (dry) {
--      if (pendingReview)
--        core.info(`pending review found: ${pendingReview.html_url}`)
--      else core.info('no pending review found')
--    } else {
--      // Either of those two requests could fail for very long comments. This can only happen
--      // with multiple commits all hitting the truncation limit for the diff. If you ever hit
--      // this case, consider just splitting up those commits into multiple PRs.
--      if (pendingReview) {
--        await github.rest.pulls.updateReview({
--          ...context.repo,
--          pull_number,
--          review_id: pendingReview.id,
--          body,
--        })
--      } else {
--        await github.rest.pulls.createReview({
--          ...context.repo,
--          pull_number,
--          event: 'REQUEST_CHANGES',
--          body,
--        })
--      }
--    }
-+    // Posting a review could fail for very long comments. This can only happen with
-+    // multiple commits all hitting the truncation limit for the diff. If you ever hit
-+    // this case, consider just splitting up those commits into multiple PRs.
-+    await postReview({ github, context, core, dry, body })
-   })
- }
-diff --git a/ci/github-script/reviews.js b/ci/github-script/reviews.js
-new file mode 100644
-index 000000000000..107ec3975c98
---- /dev/null
-+++ b/ci/github-script/reviews.js
-@@ -0,0 +1,85 @@
-+async function dismissReviews({ github, context, dry }) {
-+  const pull_number = context.payload.pull_request.number
+-          Please target the equivalent release-* branch or master instead.
+-          EOF
+-          exit 1
+-
+   commits:
+     permissions:
+       pull-requests: write
+diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+index a7720df7226a..518ba5d8b5c1 100644
+--- a/.github/workflows/pr.yml
++++ b/.github/workflows/pr.yml
+@@ -23,6 +23,9 @@ permissions: {}
+ jobs:
+   prepare:
+     runs-on: ubuntu-24.04-arm
++    permissions:
++      # wrong branch review comment
++      pull-requests: write
+     outputs:
+       baseBranch: ${{ steps.prepare.outputs.base }}
+       headBranch: ${{ steps.prepare.outputs.head }}
+@@ -44,6 +47,7 @@ jobs:
+               github,
+               context,
+               core,
++              dry: context.eventName == 'pull_request',
+             })
+ 
+   check:
+diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
+index fb000cb6820a..ec117fa466b9 100644
+--- a/ci/github-script/prepare.js
++++ b/ci/github-script/prepare.js
+@@ -1,6 +1,7 @@
+ const { classify } = require('../supportedBranches.js')
++const { postReview } = require('./reviews.js')
+ 
+-module.exports = async ({ github, context, core }) => {
++module.exports = async ({ github, context, core, dry }) => {
+   const pull_number = context.payload.pull_request.number
+ 
+   for (const retryInterval of [5, 10, 20, 40, 80]) {
+@@ -24,6 +25,32 @@ module.exports = async ({ github, context, core }) => {
+ 
+     const { base, head } = prInfo
+ 
++    const baseClassification = classify(base.ref)
++    core.setOutput('base', baseClassification)
++    console.log('base classification:', baseClassification)
 +
-+  if (dry) {
-+    return
-+  }
++    const headClassification =
++      base.repo.full_name === head.repo.full_name
++        ? classify(head.ref)
++        : // PRs from forks are always considered WIP.
++          { type: ['wip'] }
++    core.setOutput('head', headClassification)
++    console.log('head classification:', headClassification)
 +
-+  await Promise.all(
-+    (
-+      await github.paginate(github.rest.pulls.listReviews, {
-+        ...context.repo,
-+        pull_number,
-+      })
-+    )
-+      .filter((review) => review.user.login === 'github-actions[bot]')
-+      .map(async (review) => {
-+        if (review.state === 'CHANGES_REQUESTED') {
-+          await github.rest.pulls.dismissReview({
-+            ...context.repo,
-+            pull_number,
-+            review_id: review.id,
-+            message: 'All good now, thank you!',
-+          })
-+        }
-+        await github.graphql(
-+          `mutation($node_id:ID!) {
-+            minimizeComment(input: {
-+              classifier: RESOLVED,
-+              subjectId: $node_id
-+            })
-+            { clientMutationId }
-+          }`,
-+          { node_id: review.node_id },
-+        )
-+      }),
-+  )
-+}
++    if (baseClassification.type.includes('channel')) {
++      const { stable, version } = baseClassification
++      const correctBranch = stable ? `release-${version}` : 'master'
++      const body = [
++        'The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.',
++        '',
++        `Please target \`${correctBranch}\` instead.`,
++      ].join('\n')
 +
-+async function postReview({ github, context, core, dry, body }) {
-+  const pull_number = context.payload.pull_request.number
++      await postReview({ github, context, core, dry, body })
 +
-+  const pendingReview = (
-+    await github.paginate(github.rest.pulls.listReviews, {
-+      ...context.repo,
-+      pull_number,
-+    })
-+  ).find(
-+    (review) =>
-+      review.user.login === 'github-actions[bot]' &&
-+      // If a review is still pending, we can just update this instead
-+      // of posting a new one.
-+      (review.state === 'CHANGES_REQUESTED' ||
-+        // No need to post a new review, if an older one with the exact
-+        // same content had already been dismissed.
-+        review.body === body),
-+  )
-+
-+  if (dry) {
-+    if (pendingReview)
-+      core.info(`pending review found: ${pendingReview.html_url}`)
-+    else core.info('no pending review found')
-+    core.info(body)
-+  } else {
-+    if (pendingReview) {
-+      await github.rest.pulls.updateReview({
-+        ...context.repo,
-+        pull_number,
-+        review_id: pendingReview.id,
-+        body,
-+      })
-+    } else {
-+      await github.rest.pulls.createReview({
-+        ...context.repo,
-+        pull_number,
-+        event: 'REQUEST_CHANGES',
-+        body,
-+      })
++      throw new Error('The PR targets a channel branch.')
 +    }
-+  }
-+}
 +
-+module.exports = {
-+  dismissReviews,
-+  postReview,
-+}
+     let mergedSha, targetSha
+ 
+     if (prInfo.mergeable) {
+@@ -56,18 +83,6 @@ module.exports = async ({ github, context, core }) => {
+ 
+     core.setOutput('systems', require('../supportedSystems.json'))
+ 
+-    const baseClassification = classify(base.ref)
+-    core.setOutput('base', baseClassification)
+-    console.log('base classification:', baseClassification)
+-
+-    const headClassification =
+-      base.repo.full_name === head.repo.full_name
+-        ? classify(head.ref)
+-        : // PRs from forks are always considered WIP.
+-          { type: ['wip'] }
+-    core.setOutput('head', headClassification)
+-    console.log('head classification:', headClassification)
+-
+     const files = (
+       await github.paginate(github.rest.pulls.listFiles, {
+         ...context.repo,
+diff --git a/ci/supportedBranches.js b/ci/supportedBranches.js
+index fd7dcc9144f3..8cc630afce21 100755
+--- a/ci/supportedBranches.js
++++ b/ci/supportedBranches.js
+@@ -26,6 +26,7 @@ function classify(branch) {
+   return {
+     stable: (version ?? 'unstable') !== 'unstable',
+     type: typeConfig[prefix] ?? ['wip'],
++    version: version ?? 'unstable',
+   }
+ }
+ 
