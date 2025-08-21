@@ -1,21 +1,24 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "amusingimpala75" <amusingimpala75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/github-runner: nodeRuntimes option has no effect
-Date: Thu, 21 Aug 2025 00:52:24 +0000
-Message-ID: <434830.c3208572031@nixpkgs.nixlore.dev>
-In-Reply-To: <434830@nixpkgs.nixlore.dev>
-References: <434830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Thu, 21 Aug 2025 02:13:56 +0000
+Message-ID: <434941.c3208741347@nixpkgs.nixlore.dev>
+In-Reply-To: <434941@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434830#issuecomment-3208572031
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#issuecomment-3208741347
+X-GitHub-Login: amusingimpala75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm inclined to create a PR which restores nodeRuntimes to the intended behavior via functionArgs, simply because I don't feel that I have the authority to change the backwards compatibility story.
+You need to update the
+```nix
+assert withXwidgets -> !noGui && (withGTK3 || withPgtk);
+```
+on line 132 otherwise the assert still fails (I don't think I can inline review this as it isn't in the modified hunks?)
 
-Yeah, go for it!
-
-> simply because I don't feel that I have the authority to change the backwards compatibility story.
-
-Typically yes, but the runner is useless without the GitHub API and their policy is to deprecate all previous runner versions within 30 days of a new release. The likelihood of someone using a version of this package that _doesn't_ have `nodeRuntimes` support is effectively zero.
+Probably something like
+```nix
+assert withXwidgets -> !noGui && (withGTK3 || withPgtk || withNS);
+```
