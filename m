@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-api-core: add sarahec as maintainer
-Date: Thu, 21 Aug 2025 00:26:32 +0000
-Message-ID: <434505.merged.1755735992@nixpkgs.nixlore.dev>
-In-Reply-To: <434505@nixpkgs.nixlore.dev>
-References: <434505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: add support for node24
+Date: Thu, 21 Aug 2025 00:53:26 +0000
+Message-ID: <434377.r3138684383@nixpkgs.nixlore.dev>
+In-Reply-To: <434377@nixpkgs.nixlore.dev>
+References: <434377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434505
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434377#pullrequestreview-3138684383
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9ef597f289a88fc49b38f04d2cb2c059938472d7.
+Approved.
+
+Reviewed-by: sandydoo <sandydoo@users.noreply.github.com>
