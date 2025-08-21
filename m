@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renpy: pin to python 3.12; 8.3.7.25031702 -> 8.4.1.25072401; auto update version codename
-Date: Wed, 20 Aug 2025 22:23:10 +0000
-Message-ID: <428643.merged.1755728590@nixpkgs.nixlore.dev>
-In-Reply-To: <428643@nixpkgs.nixlore.dev>
-References: <428643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/display-managers: tty1 everywhere
+Date: Thu, 21 Aug 2025 00:57:52 +0000
+Message-ID: <428972.c3208579889@nixpkgs.nixlore.dev>
+In-Reply-To: <428972@nixpkgs.nixlore.dev>
+References: <428972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428643
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428972#issuecomment-3208579889
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4592aadd99099a15d0ce6f7603e68b724fe2cce.
+I understand that VT1 is the expectation for many WMs, but why was configurability removed?
