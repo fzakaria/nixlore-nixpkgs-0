@@ -1,25 +1,30 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: pass outpaths via cachix instead of artifacts
-Date: Thu, 21 Aug 2025 17:21:10 +0000
-Message-ID: <435535.rc2291704198@nixpkgs.nixlore.dev>
-In-Reply-To: <435535.patch.c18d1e4af8eb@nixpkgs.nixlore.dev>
-References: <435535@nixpkgs.nixlore.dev> <435535.patch.c18d1e4af8eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.add-trailing-comma: 3.1.0 -> 3.2.0
+Date: Thu, 21 Aug 2025 17:23:54 +0000
+Message-ID: <435387.c3211487915@nixpkgs.nixlore.dev>
+In-Reply-To: <435387@nixpkgs.nixlore.dev>
+References: <435387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435535#discussion_r2291704198
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435387#issuecomment-3211487915
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
-> @@ -5,8 +5,6 @@ description: 'Checkout into trusted / untrusted / pinned folders consistently.'
->  inputs:
->    merged-as-untrusted-at:
->      description: "Whether and which SHA to checkout for the merge commit in the ./untrusted folder."
-> -  pinned-from:
-> -    description: "Whether to checkout the pinned nixpkgs for CI and from where (trusted, untrusted)."
+## `nixpkgs-review` result
 
-I'm glad to see this complexity disappear. So we now always checkout both pinned-trusted and pinned-untrusted?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Are there any workflows(jobs) that'd benefit from a simple `checkout-pinned` boolean input, though? If so, that'd form a nice middle ground between simplicity and optimization.
+Command: `nixpkgs-review pr 435387`
+Commit: `e666f63738b5bae26206c7c58ee5020280303a96`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.add-trailing-comma
+- python312Packages.add-trailing-comma.dist
+- python313Packages.add-trailing-comma
+- python313Packages.add-trailing-comma.dist
