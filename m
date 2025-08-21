@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuzu: 0.11.1 -> 0.11.2
-Date: Thu, 21 Aug 2025 07:43:19 +0000
-Message-ID: <435501.patch.073438fd2169@nixpkgs.nixlore.dev>
-In-Reply-To: <435501@nixpkgs.nixlore.dev>
-References: <435501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.05] flightgear: use forked openscenegraph
+Date: Thu, 21 Aug 2025 07:44:06 +0000
+Message-ID: <435502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435501/commits/073438fd216979eb72d5833f5f975c0ac4622602
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435502
+X-GitHub-Login: guillaumematheron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kuzu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of https://github.com/NixOS/nixpkgs/pull/432102 since this fixed a major bug in flightgear.
 
-diff --git a/pkgs/by-name/ku/kuzu/package.nix b/pkgs/by-name/ku/kuzu/package.nix
-index a49c0b73884b..cf49ef4cc6e0 100644
---- a/pkgs/by-name/ku/kuzu/package.nix
-+++ b/pkgs/by-name/ku/kuzu/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kuzu";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "kuzudb";
-     repo = "kuzu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rRnzAEQhmqO8w+dN0liLGoHympgU5Q/qbsrJqzKpuTw=";
-+    hash = "sha256-tRDTDEK//Fy43x6JOTwBlpSwvw50nlY7qdJ30SHbgRM=";
-   };
- 
-   outputs = [
+As discussed on https://gitlab.com/flightgear/flightgear/-/issues/3106 , version 2024.1.1 of flightgear should be compiled against a version of openscenegraph that was forked from the main project.
+
+This fork includes several fixes such as
+https://gitlab.com/flightgear/openscenegraph/-/commit/724ff2ef687d84b266402724239f61a392d36f4c .
+
+(cherry picked from commit d03caf08fd5d86dac822c3916777a018cb1e65a1)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435502
+base-commit: 1b16f9d221957fb0171bbe7c02373f97ca4209a4
