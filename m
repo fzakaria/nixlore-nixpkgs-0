@@ -1,64 +1,44 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.atopile: 0.11.2 -> 0.11.6
-Date: Thu, 21 Aug 2025 21:23:58 +0000
-Message-ID: <435668.patch.b776125e4a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.questionary: skip failing test
+Date: Thu, 21 Aug 2025 21:23:59 +0000
+Message-ID: <435668.patch.7b209e7807e9@nixpkgs.nixlore.dev>
 In-Reply-To: <435668@nixpkgs.nixlore.dev>
 References: <435668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435668/commits/b776125e4a5cd1f95f5d8d5cc86aa73045cee143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435668/commits/7b209e7807e9f99f505d53e72b8d2dfe871960d2
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/atopile/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/questionary/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index bd56c72be50c..8d0f59bd66c6 100644
---- a/pkgs/development/python-modules/atopile/default.nix
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -61,7 +61,7 @@
- 
- buildPythonPackage rec {
-   pname = "atopile";
--  version = "0.11.2";
-+  version = "0.11.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -70,7 +70,7 @@ buildPythonPackage rec {
-     owner = "atopile";
-     repo = "atopile";
-     tag = "v${version}";
--    hash = "sha256-JczlQulHlViV9pg0uPXd9Boagp74VBdZ1UMDXh2c3DA=";
-+    hash = "sha256-UIS9ZyvsXOqgHBHIMLAfoVFGw59wZb7vgddUJ4yCf7k=";
-   };
- 
-   build-system = [
-@@ -185,6 +185,8 @@ buildPythonPackage rec {
-     "test_performance_mifs_bus_params"
-     "test_resistor"
-     "test_reserved_attrs"
-+    "test_examples_build"
-+    "test_net_names_deterministic"
-     # requires internet
-     "test_simple_pick"
-     "test_simple_negative_pick"
-@@ -192,14 +194,6 @@ buildPythonPackage rec {
-     "test_jlcpcb_pick_capacitor"
-     "test_regression_rp2040_usb_diffpair_full"
-     "test_model_translations"
--    # type error
--    "test_alternate_trait_constructor_with_params"
--    "test_parameterised_trait_with_params"
--    "test_trait_alternate_constructor_precedence"
--    "test_trait_template_enum"
--    "test_trait_template_enum_invalid"
--    # failure
--    "test_solve_voltage_divider_complex"
+diff --git a/pkgs/development/python-modules/questionary/default.nix b/pkgs/development/python-modules/questionary/default.nix
+index cf43a4234314..fb7e93ec493e 100644
+--- a/pkgs/development/python-modules/questionary/default.nix
++++ b/pkgs/development/python-modules/questionary/default.nix
+@@ -35,15 +35,18 @@ buildPythonPackage rec {
+   disabledTests = [
+     # RuntimeError: no running event loop
+     "test_blank_line_fix"
++
++    # TypeError: Attrs.__new__() missing 1 required positional argument: 'dim'
++    "test_print_with_style"
    ];
  
-   # in order to use pytest marker, we need to use ppytestFlagsArray
+   pythonImportsCheck = [ "questionary" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python library to build command line user prompts";
+     homepage = "https://github.com/tmbo/questionary";
+     changelog = "https://github.com/tmbo/questionary/blob/${src.rev}/docs/pages/changelog.rst";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }
