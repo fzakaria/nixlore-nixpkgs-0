@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mhabit: init at 1.21.0+118
-Date: Thu, 21 Aug 2025 02:35:55 +0000
-Message-ID: <426803.rc2289716777@nixpkgs.nixlore.dev>
-In-Reply-To: <426803.patch.1fa644d711e1@nixpkgs.nixlore.dev>
-References: <426803@nixpkgs.nixlore.dev> <426803.patch.1fa644d711e1@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 05:02:41 +0000
+Message-ID: <426803.rc2289860849@nixpkgs.nixlore.dev>
+In-Reply-To: <426803.rc2289716777@nixpkgs.nixlore.dev>
+References: <426803@nixpkgs.nixlore.dev> <426803.rc2289716777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426803#discussion_r2289716777
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426803#discussion_r2289860849
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "generate: false" "generate: true"
 > +  '';
 
-shoudle be fixed in master
+Doesn't seem like it's fixed.  I updated the Nixpkgs pin but it still fails.
