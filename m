@@ -1,53 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.55.2 -> 4.55.3
-Date: Thu, 21 Aug 2025 17:36:32 +0000
-Message-ID: <435598.c3211520284@nixpkgs.nixlore.dev>
-In-Reply-To: <435598@nixpkgs.nixlore.dev>
-References: <435598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] ci: disable `allowAliases` in the pinned pkgs instance
+Date: Thu, 21 Aug 2025 17:36:48 +0000
+Message-ID: <435622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435598#issuecomment-3211520284
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #435597.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 435598 -p python3Packages.transformers`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17132161379
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.transformers
-- python3Packages.transformers.dist (python3Packages.transformers.dist.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/435622
+base-commit: 605ef389555dc4b8d4e71bd6a6b87fae3d25c162
