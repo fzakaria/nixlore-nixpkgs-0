@@ -1,19 +1,15 @@
-From: "happyalu" <happyalu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.27.1 -> 2.27.2
-Date: Thu, 21 Aug 2025 04:53:20 +0000
-Message-ID: <435360.r3139016538@nixpkgs.nixlore.dev>
-In-Reply-To: <435360@nixpkgs.nixlore.dev>
-References: <435360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] ruby_3_3: 3.3.8 -> 3.3.9
+Date: Thu, 21 Aug 2025 04:53:44 +0000
+Message-ID: <435478.merged.1755752024@nixpkgs.nixlore.dev>
+In-Reply-To: <435478@nixpkgs.nixlore.dev>
+References: <435478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435360#pullrequestreview-3139016538
-X-GitHub-Login: happyalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435478
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: happyalu <happyalu@users.noreply.github.com>
+Merged into staging-25.05 as f04d50f34bd0a5c68b4c4a28cfc90b797956f8a9.
