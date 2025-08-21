@@ -1,27 +1,19 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Get julia working on aarch64-darwin (redux)
-Date: Thu, 21 Aug 2025 07:54:08 +0000
-Message-ID: <434986.rc2290200477@nixpkgs.nixlore.dev>
-In-Reply-To: <434986.rc2286344992@nixpkgs.nixlore.dev>
-References: <434986@nixpkgs.nixlore.dev> <434986.rc2286344992@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 07:55:25 +0000
+Message-ID: <434986.c3209420378@nixpkgs.nixlore.dev>
+In-Reply-To: <434986@nixpkgs.nixlore.dev>
+References: <434986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#discussion_r2290200477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#issuecomment-3209420378
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
-> @@ -72,17 +83,41 @@ stdenv.mkDerivation rec {
-> [...]
->      for file in libcurl.so libgmpxx.so libmpfr.so; do
->        patchelf --shrink-rpath --allowed-rpath-prefixes ${builtins.storeDir} "$out/lib/julia/$file"
->      done
->    '';
-> 
-> +  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    # Create entitlements for JIT compilation
-> +    cat > julia.entitlements << 'EOF'
+Okay, I've got version 1.9 working!
 
-Okay, I was able to use the in-tree entitlements file. I added a comment about why it's done this way.
+Also, 100% test success for the top 100 most popular Julia packages for 1.9, 1.10, and 1.11 on `aarch64-darwin`.
+
+I think this is looking pretty good now.
