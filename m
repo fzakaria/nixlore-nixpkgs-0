@@ -1,15 +1,17 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.24.0 -> 0.24.1
-Date: Thu, 21 Aug 2025 04:20:58 +0000
-Message-ID: <435373.c3208945472@nixpkgs.nixlore.dev>
-In-Reply-To: <435373@nixpkgs.nixlore.dev>
-References: <435373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licenses.bsd3ClauseTso: rename and add spdxId
+Date: Thu, 21 Aug 2025 04:28:10 +0000
+Message-ID: <435469.r3138982540@nixpkgs.nixlore.dev>
+In-Reply-To: <435469@nixpkgs.nixlore.dev>
+References: <435469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435373#issuecomment-3208945472
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435469#pullrequestreview-3138982540
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #431844
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
