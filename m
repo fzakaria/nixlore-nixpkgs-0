@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.baiducloud: 1.22.10 -> 1.22.11
-Date: Thu, 21 Aug 2025 20:36:28 +0000
-Message-ID: <435545.merged.1755808588@nixpkgs.nixlore.dev>
-In-Reply-To: <435545@nixpkgs.nixlore.dev>
-References: <435545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdf: 0.4.1 -> 0.4.2
+Date: Thu, 21 Aug 2025 20:38:49 +0000
+Message-ID: <435237.merged.1755808729@nixpkgs.nixlore.dev>
+In-Reply-To: <435237@nixpkgs.nixlore.dev>
+References: <435237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435545
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435237
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 613d5eff6fe911c77fde725f4db58253f7a32429.
+Merged into master as ac2e67574f27c6248ec04a02014f885e820a2b75.
