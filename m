@@ -1,121 +1,128 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] xcursor-themes: refactor, move to pkgs/by-name and rename from xorg.xcursorthemes
-Date: Thu, 21 Aug 2025 02:19:37 +0000
-Message-ID: <435457.patch.66ca0ad28cff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] xev: refactor and move to pkgs/by-name from xorg namespace
+Date: Thu, 21 Aug 2025 02:19:38 +0000
+Message-ID: <435457.patch.60176ccb0429@nixpkgs.nixlore.dev>
 In-Reply-To: <435457@nixpkgs.nixlore.dev>
 References: <435457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435457/commits/66ca0ad28cff983efd2dca71e9e4a7cd544508ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435457/commits/60176ccb0429f65d7a84ce0dbcb6b49476d7950b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xc/xcursor-themes/package.nix    | 49 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 34 +------------
+ pkgs/by-name/xe/xev/package.nix               | 54 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  6 ---
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 53 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/xc/xcursor-themes/package.nix
+ 5 files changed, 58 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/xe/xev/package.nix
 
-diff --git a/pkgs/by-name/xc/xcursor-themes/package.nix b/pkgs/by-name/xc/xcursor-themes/package.nix
+diff --git a/pkgs/by-name/xe/xev/package.nix b/pkgs/by-name/xe/xev/package.nix
 new file mode 100644
-index 000000000000..628d9b71baf6
+index 000000000000..06c7bd4b6d15
 --- /dev/null
-+++ b/pkgs/by-name/xc/xcursor-themes/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/xe/xev/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  xcursorgen,
 +  xorgproto,
-+  libxcursor,
++  libx11,
++  libxrandr,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xcursor-themes";
-+  version = "1.0.7";
++  pname = "xev";
++  version = "1.2.6";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/data/xcursor-themes-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-lbro9Igj2JSgW/Qt+/RTZ0q3296xHivAeehSWtRzeMg=";
++    url = "mirror://xorg/individual/app/xev-${finalAttrs.version}.tar.xz";
++    hash = "sha256-YeHF4AismXOsp83d826d90EOdwg7Aw6wT03HN8UYB9c=";
 +  };
 +
 +  strictDeps = true;
-+  nativeBuildInputs = [
-+    pkg-config
-+    xcursorgen
-+  ];
++  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [
 +    xorgproto
-+    libxcursor
++    libx11
++    libxrandr
 +  ];
 +
-+  configureFlags = [ "--with-cursordir=$(out)/share/icons" ];
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
 +      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/data/ \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
 +  };
 +
 +  meta = {
-+    description = "Default set of cursor themes for use with libXcursor.";
-+    homepage = "https://gitlab.freedesktop.org/xorg/data/cursors";
++    description = "X event monitor";
++    longDescription = ''
++      xev creates a window and then asks the X server to send it X11 events whenever anything
++      happens to the window (such as it being moved, resized, typed in, clicked in, etc.).
++      You can also attach it to an existing window. It is useful for seeing what causes events to
++      occur and to display the information that they contain; it is essentially a debugging and
++      development tool, and should not be needed in normal usage.
++    '';
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xev";
 +    license = lib.licenses.x11;
++    mainProgram = "xev";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 2327ddd5e3e3..55cbd6a08dae 100644
+index 55cbd6a08dae..3f91762aa46a 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -36,6 +36,7 @@
-   xcb-proto,
-   xcmsdb,
+@@ -38,6 +38,7 @@
    xcursorgen,
-+  xcursor-themes,
+   xcursor-themes,
    xdriinfo,
++  xev,
    xkeyboard-config,
    xlsatoms,
-@@ -104,6 +105,7 @@ self: with self; {
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
-   xkeyboardconfig = xkeyboard-config;
-+  xcursorthemes = xcursor-themes;
-   xorgcffiles = xorg-cf-files;
-   xorgdocs = xorg-docs;
-   xorgsgmldoctools = xorg-sgml-doctools;
-@@ -3648,38 +3650,6 @@ self: with self; {
+   xlsclients,
+@@ -77,6 +78,7 @@ self: with self; {
+     xcmsdb
+     xcursorgen
+     xdriinfo
++    xev
+     xlsatoms
+     xlsclients
+     xlsfonts
+@@ -3768,44 +3770,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xcursorthemes = callPackage (
+-  xev = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libXcursor,
+-      libX11,
+-      xorgproto,
+-      libXrandr,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xcursor-themes";
--      version = "1.0.7";
+-      pname = "xev";
+-      version = "1.2.6";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz";
--        sha256 = "1j3qfga5llp8g702n7mivvdvfjk7agsgnbglbfh99n13i3sfiflm";
+-        url = "mirror://xorg/individual/app/xev-1.2.6.tar.xz";
+-        sha256 = "1mq7332kgisd9yq0w0rv11vhwhgpkmpg7pfdlyn776dc13hcbqb1";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -123,7 +130,11 @@ index 2327ddd5e3e3..55cbd6a08dae 100644
 -      ];
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
--      buildInputs = [ libXcursor ];
+-      buildInputs = [
+-        libX11
+-        xorgproto
+-        libXrandr
+-      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
 -        pkgConfigModules = [ ];
@@ -133,54 +144,49 @@ index 2327ddd5e3e3..55cbd6a08dae 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xdm = callPackage (
+   xeyes = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 3c5f9bb7b812..dc886549e70f 100755
+index dc886549e70f..a7ecd2e2e362 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -329,6 +329,7 @@ print OUT <<EOF;
-   xcb-proto,
-   xcmsdb,
+@@ -331,6 +331,7 @@ print OUT <<EOF;
    xcursorgen,
-+  xcursor-themes,
+   xcursor-themes,
    xdriinfo,
++  xev,
    xkeyboard-config,
    xlsatoms,
-@@ -397,6 +398,7 @@ self: with self; {
-   utilmacros = util-macros;
-   xcbproto = xcb-proto;
-   xkeyboardconfig = xkeyboard-config;
-+  xcursorthemes = xcursor-themes;
-   xorgcffiles = xorg-cf-files;
-   xorgdocs = xorg-docs;
-   xorgsgmldoctools = xorg-sgml-doctools;
+   xlsclients,
+@@ -370,6 +371,7 @@ self: with self; {
+     xcmsdb
+     xcursorgen
+     xdriinfo
++    xev
+     xlsatoms
+     xlsclients
+     xlsfonts
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 0ca4e82299a9..f142fbbea786 100644
+index f142fbbea786..19917906c394 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1027,12 +1027,6 @@ self: super:
-   xcompmgr = addMainProgram super.xcompmgr { };
-   xconsole = addMainProgram super.xconsole { };
+@@ -683,7 +683,6 @@ self: super:
+     };
+   });
  
--  xcursorthemes = super.xcursorthemes.overrideAttrs (attrs: {
--    nativeBuildInputs = attrs.nativeBuildInputs ++ [ xorg.xcursorgen ];
--    buildInputs = attrs.buildInputs ++ [ xorg.xorgproto ];
--    configureFlags = [ "--with-cursordir=$(out)/share/icons" ];
--  });
--
-   xinit =
-     (super.xinit.override {
-       stdenv = if isDarwin then clangStdenv else stdenv;
+-  xev = addMainProgram super.xev { };
+   xeyes = addMainProgram super.xeyes { };
+ 
+   xvinfo = super.xvinfo.overrideAttrs (attrs: {
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 80dd8385668b..a7d157c72e16 100644
+index a7d157c72e16..952eda618e17 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -54,7 +54,6 @@ mirror://xorg/individual/app/xstdcmap-1.0.5.tar.xz
- mirror://xorg/individual/app/xtrap-1.0.3.tar.bz2
- mirror://xorg/individual/app/xvinfo-1.1.5.tar.xz
- mirror://xorg/individual/app/xwd-1.0.9.tar.xz
--mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
- mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
- mirror://xorg/individual/driver/xf86-input-joystick-1.6.4.tar.xz
- mirror://xorg/individual/driver/xf86-input-keyboard-2.1.0.tar.xz
+@@ -24,7 +24,6 @@ mirror://xorg/individual/app/xcompmgr-1.1.10.tar.xz
+ mirror://xorg/individual/app/xconsole-1.1.0.tar.xz
+ mirror://xorg/individual/app/xdm-1.1.17.tar.xz
+ mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
+-mirror://xorg/individual/app/xev-1.2.6.tar.xz
+ mirror://xorg/individual/app/xeyes-1.3.0.tar.xz
+ mirror://xorg/individual/app/xfd-1.1.4.tar.xz
+ mirror://xorg/individual/app/xfontsel-1.1.1.tar.xz
