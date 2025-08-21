@@ -1,18 +1,32 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2025-08-19
-Date: Thu, 21 Aug 2025 13:38:38 +0000
-Message-ID: <435156.c3210645361@nixpkgs.nixlore.dev>
-In-Reply-To: <435156@nixpkgs.nixlore.dev>
-References: <435156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.buildRustPackage: miscelaneous modernization to unify `unpackPhase` and `cargoDeps.unpackPhase`
+Date: Thu, 21 Aug 2025 13:38:56 +0000
+Message-ID: <435278.c3210646937@nixpkgs.nixlore.dev>
+In-Reply-To: <435278@nixpkgs.nixlore.dev>
+References: <435278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435156#issuecomment-3210645361
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435278#issuecomment-3210646937
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Read from remote host khanelimac.local: No route to host
-client_loop: send disconnect: Broken pipe
+## `nixpkgs-review` result
 
-Just lost connection to remote builder.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package cosmic-edit --package rqbit --package cargo`
+Commit: `8613150cc4e1987e70fae2c04efa922edb1df2c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cargo
+- cosmic-edit
+- rqbit
+
+> [!NOTE]
+> The above `nixpkgs-review` `--branch` is set to `nixos-unstable` (which is the before the merge base of `master` and `staging`) to reduce rebuilds.
