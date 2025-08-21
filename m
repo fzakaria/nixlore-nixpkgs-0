@@ -1,48 +1,25 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.5.6 -> 0.5.13
-Date: Thu, 21 Aug 2025 15:42:12 +0000
-Message-ID: <435530.c3211149912@nixpkgs.nixlore.dev>
-In-Reply-To: <435530@nixpkgs.nixlore.dev>
-References: <435530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] various: move to by-name
+Date: Thu, 21 Aug 2025 15:47:53 +0000
+Message-ID: <435514.rc2291470485@nixpkgs.nixlore.dev>
+In-Reply-To: <435514.patch.1535d4e5048a@nixpkgs.nixlore.dev>
+References: <435514@nixpkgs.nixlore.dev> <435514.patch.1535d4e5048a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435530#issuecomment-3211149912
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514#discussion_r2291470485
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15847,10 +15847,6 @@ with pkgs;
+>      }
+>    );
+>  
+> -  wraith = callPackage ../applications/networking/irc/wraith {
+> -    openssl = openssl_1_1;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I suspect that @emilazy would have dropped this package as a result. 
 
-Command: `nixpkgs-review pr 435530`
-Commit: `1f3cf074dc54549ff031aab5fdd318dc05b2a127`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- opencode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+Note that the new location is https://github.com/wraith/wraith and as of https://github.com/wraith/wraith/commit/cb07eea210794a3767942f62ba889691b7d28e47 OpenSSL 3 works.
