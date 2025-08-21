@@ -1,42 +1,28 @@
-From: "averyv" <avery@averyv.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pihole-ftl: Fix log deleter service creating an empty database
-Date: Thu, 21 Aug 2025 22:43:00 +0000
-Message-ID: <435694.patch.9b2783fae9b1@nixpkgs.nixlore.dev>
-In-Reply-To: <435694@nixpkgs.nixlore.dev>
-References: <435694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update-python-libraries: support GitHub repositories with tag releases only
+Date: Thu, 21 Aug 2025 22:46:15 +0000
+Message-ID: <435695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435694/commits/9b2783fae9b141717f670bd5c11d36823ceef2a9
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435695
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it runs before the main service itself, the sqlite command may create an
-empty database, causing the main service to not run the initial database setup.
----
- nixos/modules/services/networking/pihole-ftl.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Certain repositories such as https://github.com/django/asgiref do not contain any stable releases in the GitHub parlance but tags.
 
-diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
-index 5a8c361adfeb..a964f868ad81 100644
---- a/nixos/modules/services/networking/pihole-ftl.nix
-+++ b/nixos/modules/services/networking/pihole-ftl.nix
-@@ -415,11 +415,16 @@ in
-         script =
-           let
-             days = toString cfg.queryLogDeleter.age;
--            database = "${cfg.stateDirectory}/pihole-FTL.db";
-+            database = cfg.settings.files.database;
-           in
-           ''
-             set -euo pipefail
- 
-+            # Avoid creating an empty database file if it doesn't yet exist
-+            if [ ! -f "${database}" ]; then
-+              exit 0;
-+            fi
-+
-             echo "Deleting query logs older than ${days} days"
-             ${getExe cfg.package} sqlite3 "${database}" "DELETE FROM query_storage WHERE timestamp <= CAST(strftime('%s', date('now', '-${days} day')) AS INT); select changes() from query_storage limit 1"
-           '';
+Those tags are still releases.
+
+These repositories are important.
+
+Let's expand the capabilities of update-python-libraries to make the life of the hero making Python packages up-to-date.
+
+## Things done
+
+- Tested, as applicable:
+  - [x] Tested on asgiref.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435695
+base-commit: 5acdd7e27ae15ba3757ce2948bcc6c178693ca3c
