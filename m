@@ -1,8 +1,8 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-cloud-datacatalog: use gitUpdater due to monorepo
-Date: Thu, 21 Aug 2025 23:37:37 +0000
-Message-ID: <434581.closed.1755819457@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 23:45:46 +0000
+Message-ID: <434581.reopened.1755819946@nixpkgs.nixlore.dev>
 In-Reply-To: <434581@nixpkgs.nixlore.dev>
 References: <434581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
