@@ -1,86 +1,50 @@
-From: "Jono Chang" <j.g.chang@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doxx: init at unstable-2025-08-19
-Date: Thu, 21 Aug 2025 11:10:58 +0000
-Message-ID: <435546.patch.f67929f0b4f7@nixpkgs.nixlore.dev>
-In-Reply-To: <435546@nixpkgs.nixlore.dev>
-References: <435546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] workflows/test: init
+Date: Thu, 21 Aug 2025 11:14:56 +0000
+Message-ID: <435547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435546/commits/f67929f0b4f7d13773cbee41b5c595b7d372d321
-X-GitHub-Login: jonochang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream: bgreenwell/doxx@ccb40798
-- Rust/TUI .docx viewer with search and export
-- Enable checks; vendor Cargo deps
+(1st commit from #435526, 2nd and 3rd from #435535 - the latter is needed to avoid name conflicts of artifacts between the push and pr parts of this new workflow)
 
-Tested:
-- aarch64-darwin: builds, runs --help and export to markdown
+This workflow runs the PR and Push workflow files on a `pull_request` trigger. The intent is to test changes to the workflow files immediately. Previously, these were run directly from the respective workflow files.
+
+The new approach allows us to move the logic to run this only when workflow files changed from the pull_request trigger into a job. This has the advantage that older jobs are cleaned up, when the PR changes from a state of "workflow files changed" to "no workflow files changed". This can happen when changing a PR's base from staging to master, in which case changes from master would temporarily appear in the PR as changes. When these include changes to workflow files, this would trigger the PR workflow via `pull_request`. Once the base is changed, the PR is closed and re-opened, so CI runs again - but since it's on the same commit and the new run doesn't trigger `pull_request`, the results of the previous run are still kept and displayed. These results may include cancelled or failed jobs, which are impossible to recover from without another force-push.
+
+Checking this condition at run-time is only possible, because we move it into a separate workflow, turning the `pr.yml` workflow into a re-usable workflow. This will make sure to skip the whole workflow at once, when no change was detected, which will prevent the "no PR failures" job from appearing as skipped - which would imply "success" and make the PR mergeable immediately. Instead the "no PR failures" job is not shown at all for this trigger, which is generally what we want.
+
+Do the same for `push.yml` for consistency. Also adds the `merge_group.yml` file to the test workflow to confirm we don't break that.
+
+Note: This does not fully disable the "no PR failures" job for `pull_request` triggers, yet. It only affects the special case when switching branches in a PR. There will still be a second change required for the more general case, i.e. auto-merging a CI-related PR, which might trigger either of the two "no PR failures" jobs first and thus ignore the other.
+
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/tools/text/doxx/default.nix | 41 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/text/doxx/default.nix
 
-diff --git a/pkgs/tools/text/doxx/default.nix b/pkgs/tools/text/doxx/default.nix
-new file mode 100644
-index 000000000000..38e795642443
---- /dev/null
-+++ b/pkgs/tools/text/doxx/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, xorg
-+, wayland
-+, libxkbcommon
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "doxx";
-+  # Pin to a known-good commit until upstream publishes releases.
-+  # (Aug 19, 2025: fix multilevel lists and numbered headings; see upstream changelog)
-+  # https://github.com/bgreenwell/doxx/commit/ccb407983be5f7da44f8576955e3c115a6da0c9b
-+  version = "unstable-2025-08-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "bgreenwell";
-+    repo = "doxx";
-+    rev = "ccb407983be5f7da44f8576955e3c115a6da0c9b";
-+    sha256 = "sha256-RtB+CD7nd2AwMhZZAv7RWw0xOnJG1Twjm7HYM0cHQso=";
-+  };
-+
-+  cargoLock = {
-+    lockFile = "${src}/Cargo.lock";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "Terminal-native .docx viewer with TUI, search, table rendering, and export";
-+    homepage = "https://github.com/bgreenwell/doxx";
-+    license = licenses.mit;
-+    mainProgram = "doxx";
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ jonochang ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c07c270e111d..1caaf53a0684 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2732,6 +2732,8 @@ with pkgs;
- 
-   dotnetfx40 = callPackage ../development/libraries/dotnetfx40 { };
- 
-+  doxx = callPackage ../tools/text/doxx { };
-+
-   drone = callPackage ../development/tools/continuous-integration/drone { };
-   drone-oss = callPackage ../development/tools/continuous-integration/drone {
-     enableUnfree = false;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435547
+base-commit: 02732e90460813fec5614471819e298d0e732182
