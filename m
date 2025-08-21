@@ -1,43 +1,53 @@
-From: "K900" <me@0upti.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.kwin: backport patch recommended by upstream
+Subject: [PATCH 0/1] uutils-diffutils: adopt
 Date: Thu, 21 Aug 2025 12:37:16 +0000
-Message-ID: <435562.patch.c896cb75afa0@nixpkgs.nixlore.dev>
-In-Reply-To: <435562@nixpkgs.nixlore.dev>
-References: <435562@nixpkgs.nixlore.dev>
+Message-ID: <435563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435562/commits/c896cb75afa0c89c4c1f7f218d05c0db402584b7
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435563
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/plasma/kwin/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Things done
 
-diff --git a/pkgs/kde/plasma/kwin/default.nix b/pkgs/kde/plasma/kwin/default.nix
-index a7aef2545865..9bd9686130bb 100644
---- a/pkgs/kde/plasma/kwin/default.nix
-+++ b/pkgs/kde/plasma/kwin/default.nix
-@@ -1,4 +1,5 @@
- {
-+  fetchpatch,
-   mkKdeDerivation,
-   pkg-config,
-   qtquick3d,
-@@ -25,6 +26,14 @@ mkKdeDerivation {
-     ./0003-plugins-qpa-allow-using-nixos-wrapper.patch
-     ./0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
-     ./0001-Lower-CAP_SYS_NICE-from-the-ambient-set.patch
-+
-+    # Backport fix for very annoying flickering on AMD GPUs
-+    # when animating brightness changes.
-+    # FIXME: remove in 6.4.5
-+    (fetchpatch {
-+      url = "https://invent.kde.org/plasma/kwin/-/commit/7d36003cb073ed2ad48b2743883db993106c347a.patch";
-+      hash = "sha256-x+GVRU1CIne1TsGJsk2+JbWJi/wuDOFiABXuqgDD9bs=";
-+    })
-   ];
- 
-   postPatch = ''
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435563
+base-commit: 63500796d328d1e81f88017eccdb92516b9c3f05
