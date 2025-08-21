@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aaaaxy: 1.6.271 -> 1.6.283
-Date: Thu, 21 Aug 2025 06:39:22 +0000
-Message-ID: <435493.patch.0e91f6b37b17@nixpkgs.nixlore.dev>
-In-Reply-To: <435493@nixpkgs.nixlore.dev>
-References: <435493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2025.1.2.10 -> 2025.1.3.5
+Date: Thu, 21 Aug 2025 06:41:45 +0000
+Message-ID: <435480.merged.1755758505@nixpkgs.nixlore.dev>
+In-Reply-To: <435480@nixpkgs.nixlore.dev>
+References: <435480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435493/commits/0e91f6b37b17add7c21b4a8630dcc09bfec93778
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435480
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aa/aaaaxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
-index 331a6f1c98d6..524f79281fb7 100644
---- a/pkgs/by-name/aa/aaaaxy/package.nix
-+++ b/pkgs/by-name/aa/aaaaxy/package.nix
-@@ -22,17 +22,17 @@
- 
- buildGoModule rec {
-   pname = "aaaaxy";
--  version = "1.6.271";
-+  version = "1.6.283";
- 
-   src = fetchFromGitHub {
-     owner = "divVerent";
-     repo = "aaaaxy";
-     tag = "v${version}";
--    hash = "sha256-/nSJ1FT9FE856yrupbouRzqpRzZhKfYAq1fVBBvMVmY=";
-+    hash = "sha256-OBF5oPWoctosL1uR6/I/uNM3F39d14dmz8TKOxp5FIs=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-DJvlyfCynz+M5BQ4XDYcdzb3QP5ycDPcF4B+fQ4FRRA=";
-+  vendorHash = "sha256-g37+5IquBaRMGw48V/pCsJaeKlGR5a2Hj3NFcrolQ7g=";
- 
-   buildInputs = [
-     alsa-lib
+Merged into master as c76b5ccebd5377b7232e00f58cc0d9aeb299a4e3.
