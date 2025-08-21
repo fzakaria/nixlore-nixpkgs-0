@@ -1,25 +1,48 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] various: move to by-name
-Date: Thu, 21 Aug 2025 15:17:34 +0000
-Message-ID: <435514.rc2291393105@nixpkgs.nixlore.dev>
-In-Reply-To: <435514.rc2291068936@nixpkgs.nixlore.dev>
-References: <435514@nixpkgs.nixlore.dev> <435514.rc2291068936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] creduce: 2.10.0 -> 2.10.0-unstable-2024-06-01
+Date: Thu, 21 Aug 2025 15:19:07 +0000
+Message-ID: <435063.c3211074001@nixpkgs.nixlore.dev>
+In-Reply-To: <435063@nixpkgs.nixlore.dev>
+References: <435063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514#discussion_r2291393105
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435063#issuecomment-3211074001
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epkowa/package.nix b/pkgs/by-name/ep/epkowa/package.nix
-> @@ -474,7 +474,7 @@ in
->  let
->    fwdir = symlinkJoin {
->      name = "esci-firmware-dir";
-> -    paths = lib.mapAttrsToList (name: value: value + /share/esci) plugins;
-> +    paths = lib.mapAttrsToList (name: value: value + "/share/esci") plugins;
+## `nixpkgs-review` result
 
-> So we're not dealing with paths here to begin with.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Precisely. And `/share/esci` is the entire subtree under that absolute path! It's not what the code wanted in the first place! Nix's behavior here is really IMO unexpected.
+Command: `nixpkgs-review pr 435063`
+Commit: `5e000f2c8fa3de57c12ea4f1baa7379eec64e86b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- creduce
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- creduce
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- creduce
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- creduce
