@@ -1,17 +1,17 @@
-From: "223740" <223740@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: gcc
-Date: Thu, 21 Aug 2025 11:33:49 +0000
-Message-ID: <435070.c3210148493@nixpkgs.nixlore.dev>
-In-Reply-To: <435070@nixpkgs.nixlore.dev>
-References: <435070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.holo-layer: 0-unstable-2025-06-13 -> 0-unstable-2025-08-13
+Date: Thu, 21 Aug 2025 11:34:47 +0000
+Message-ID: <435522.r3140236220@nixpkgs.nixlore.dev>
+In-Reply-To: <435522@nixpkgs.nixlore.dev>
+References: <435522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435070#issuecomment-3210148493
-X-GitHub-Login: 223740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435522#pullrequestreview-3140236220
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started a WIP PR for a seperate gobjc-environemt here: https://github.com/NixOS/nixpkgs/pull/435551
+Approved.
 
-I am grateful for any input
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
