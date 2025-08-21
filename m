@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.27.1 -> 2.27.2
-Date: Thu, 21 Aug 2025 15:01:00 +0000
-Message-ID: <435360.merged.1755788460@nixpkgs.nixlore.dev>
-In-Reply-To: <435360@nixpkgs.nixlore.dev>
-References: <435360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
+Date: Thu, 21 Aug 2025 15:03:43 +0000
+Message-ID: <435382.rc2291354793@nixpkgs.nixlore.dev>
+In-Reply-To: <435382.rc2289691280@nixpkgs.nixlore.dev>
+References: <435382@nixpkgs.nixlore.dev> <435382.rc2289691280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435360
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435382#discussion_r2291354793
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8992ce315c384349b7a47cb3ca07ea9a261d63f.
+> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+> @@ -175,7 +192,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    ]
+>    ++ lib.optional (!(isNull qtPackages)) qtPackages.qttools
+>    ++ lib.optional mpiSupport mpi
+> -  ++ lib.optional pythonSupport tk;
+> +  ++ lib.optional pythonSupport tk
+> +  ++ lib.optional enableVtkDicom [ (gdcm.override { enableVTK = false; }) ];
+
+Done.
