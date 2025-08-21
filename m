@@ -1,440 +1,1338 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/31] utsushi: move to by-name
-Date: Thu, 21 Aug 2025 08:34:26 +0000
-Message-ID: <435514.patch.0606c8b1851d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/31] epkowa: move to by-name
+Date: Thu, 21 Aug 2025 08:34:27 +0000
+Message-ID: <435514.patch.1535d4e5048a@nixpkgs.nixlore.dev>
 In-Reply-To: <435514@nixpkgs.nixlore.dev>
 References: <435514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/0606c8b1851d5bb22cf4c015054deb83dc34d1ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/1535d4e5048a445ef3d8dc049125458ab37a0dbd
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ut/utsushi/package.nix   | 197 ++++++++++++++++++++++++++
- pkgs/misc/drivers/utsushi/default.nix | 197 --------------------------
- pkgs/top-level/all-packages.nix       |   2 -
- 3 files changed, 197 insertions(+), 199 deletions(-)
- create mode 100644 pkgs/by-name/ut/utsushi/package.nix
- delete mode 100644 pkgs/misc/drivers/utsushi/default.nix
+ .../by-name/ep/epkowa/firmware_location.patch |  21 +
+ pkgs/by-name/ep/epkowa/package.nix            | 580 ++++++++++++++++++
+ pkgs/by-name/ep/epkowa/sscanf.patch           |  29 +
+ pkgs/misc/drivers/epkowa/default.nix          | 580 ------------------
+ .../drivers/epkowa/firmware_location.patch    |  21 -
+ pkgs/misc/drivers/epkowa/sscanf.patch         |  29 -
+ pkgs/top-level/all-packages.nix               |   2 -
+ 7 files changed, 630 insertions(+), 632 deletions(-)
+ create mode 100644 pkgs/by-name/ep/epkowa/firmware_location.patch
+ create mode 100644 pkgs/by-name/ep/epkowa/package.nix
+ create mode 100644 pkgs/by-name/ep/epkowa/sscanf.patch
+ delete mode 100644 pkgs/misc/drivers/epkowa/default.nix
+ delete mode 100644 pkgs/misc/drivers/epkowa/firmware_location.patch
+ delete mode 100644 pkgs/misc/drivers/epkowa/sscanf.patch
 
-diff --git a/pkgs/by-name/ut/utsushi/package.nix b/pkgs/by-name/ut/utsushi/package.nix
+diff --git a/pkgs/by-name/ep/epkowa/firmware_location.patch b/pkgs/by-name/ep/epkowa/firmware_location.patch
 new file mode 100644
-index 000000000000..e826fa31fb7a
+index 000000000000..0f723a4ff9d7
 --- /dev/null
-+++ b/pkgs/by-name/ut/utsushi/package.nix
-@@ -0,0 +1,197 @@
++++ b/pkgs/by-name/ep/epkowa/firmware_location.patch
+@@ -0,0 +1,21 @@
++Explanation:
++in libesci-interpreter-gt-f720.so in
++libesci_interpreter_gt_f720_342::libesci_interpreter_gt_f720_348 at 0xdf74: the
++binary blob esfw8b.bin is searched either in /usr/share/esci/ or in
++$ESCI_FIRMWARE_DIR. But since this library is to be used wia libsane.so in
++every binary in the system, we can't wrapProgram the relevant executables to
++set this environment variable. Instead, we patch iscan to set this variable
++before loading libesci-interpreter-gt-f720.so.
++--- backend/channel-usb.c.orig	2017-08-14 11:24:27.669582456 +0200
+++++ backend/channel-usb.c	2017-08-14 11:31:40.509010897 +0200
++@@ -169,6 +169,10 @@
++ {
++   SANE_Status s;
++ 
+++  setenv("ESCI_FIRMWARE_DIR", NIX_ESCI_PREFIX, 1);
+++  setenv("ISCAN_FW_DIR", NIX_ESCI_PREFIX, 1);
+++  setenv("ISCAN_FIRMWARE_DIR", NIX_ESCI_PREFIX, 1);
+++
++   s = sanei_usb_open (self->name, &self->fd);
++ 
++   if (SANE_STATUS_GOOD == s)
+diff --git a/pkgs/by-name/ep/epkowa/package.nix b/pkgs/by-name/ep/epkowa/package.nix
+new file mode 100644
+index 000000000000..64fb690f8f86
+--- /dev/null
++++ b/pkgs/by-name/ep/epkowa/package.nix
+@@ -0,0 +1,580 @@
 +{
 +  lib,
 +  stdenv,
-+  writeScriptBin,
++  fetchurl,
 +  fetchpatch,
-+  fetchFromGitLab,
-+  autoreconfHook,
++  makeWrapper,
++  symlinkJoin,
 +  pkg-config,
-+  autoconf-archive,
++  libtool,
++  gtk2,
++  libxml2,
 +  libxslt,
-+  boost,
-+  gtkmm2,
-+  imagemagick,
++  libusb-compat-0_1,
 +  sane-backends,
-+  tesseract4,
-+  udev,
-+  libusb1,
-+  withNetworkScan ? false,
-+  utsushi-networkscan,
++  rpm,
++  cpio,
++  getopt,
++  autoPatchelfHook,
++  gcc,
 +}:
-+
 +let
-+  fakegit = writeScriptBin "git" ''
-+    #! ${stdenv.shell} -e
-+    if [ "$1" = "describe" ]; then
-+      [ -r .rev ] && cat .rev || true
-+    fi
-+  '';
++  common_meta = {
++    homepage = "http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = with lib.licenses; epson;
++    platforms = with lib.platforms; linux;
++  };
++in
++############################
++#
++#  PLUGINS
++#
++############################
 +
++# adding a plugin for another printer shouldn't be too difficult, but you need the firmware to test...
++let
++  plugins = {
++    v330 = stdenv.mkDerivation rec {
++      name = "iscan-v330-bundle";
++      version = "2.30.4";
++
++      src = fetchurl {
++        # To find new versions, visit
++        # http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX and search for
++        # some printer like for instance "WF-7210" to get to the most recent
++        # version.
++        # NOTE: Don't forget to update the webarchive link too!
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/perfection-v330/rpm/x64/iscan-perfection-v330-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/perfection-v330/rpm/x64/iscan-perfection-v330-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "056c04pfsf98nnknphg28l489isqb6y4l2c8g7wqhclwgj7m338i";
++      };
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++
++      installPhase = ''
++        ${rpm}/bin/rpm2cpio plugins/esci-interpreter-perfection-v330-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out{,/share,/lib}
++        cp -r ./usr/share/{iscan-data,esci}/ $out/share/
++        cp -r ./usr/lib64/esci $out/lib
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x0142 "$plugin/lib/esci/libesci-interpreter-perfection-v330 $plugin/share/esci/esfwad.bin"
++        '';
++        hw = "Perfection V330 Photo";
++      };
++      meta = common_meta // {
++        description = "Plugin to support " + passthru.hw + " scanner in sane";
++      };
++    };
++    v370 = stdenv.mkDerivation rec {
++      name = "iscan-v370-bundle";
++      version = "2.30.4";
++
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/perfection-v370/rpm/x64/iscan-perfection-v370-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/perfection-v370/rpm/x64/iscan-perfection-v370-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "1ff7adp9mha1i2ibllz540xkagpy8r757h4s3h60bgxbyzv2yggr";
++      };
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-perfection-v370-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++
++
++        mkdir -p $out/share $out/lib
++        cp -r usr/share/{iscan-data,iscan}/ $out/share
++        cp -r usr/lib64/iscan $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x014a "$plugin/lib/esci/libiscan-plugin-perfection-v370 $plugin/share/esci/esfwdd.bin"
++        '';
++        hw = "Perfection V37/V370";
++      };
++      meta = common_meta // {
++        description = "Plugin to support " + passthru.hw + " scanner in sane";
++      };
++    };
++    v550 = stdenv.mkDerivation rec {
++      pname = "iscan-perfection-v550-bundle";
++      version = "2.30.4";
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/perfection-v550/rpm/x64/iscan-perfection-v550-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/perfection-v550/rpm/x64/iscan-perfection-v550-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "f8b3abf21354fc5b9bc87753cef950b6c0f07bf322a94aaff2c163bafcf50cd9";
++      };
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-perfection-v550-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x013b "$plugin/lib/esci/libiscan-plugin-perfection-v550 $plugin/share/esci/esfweb.bin"
++        '';
++        hw = "Perfection V550 Photo";
++      };
++      meta = common_meta // {
++        description = "Plugin to support " + passthru.hw + " scanner in sane";
++      };
++    };
++    v600 = stdenv.mkDerivation rec {
++      pname = "iscan-gt-x820-bundle";
++      version = "2.30.4";
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-x820/rpm/x64/iscan-gt-x820-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-x820/rpm/x64/iscan-gt-x820-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "1vlba7dsgpk35nn3n7is8nwds3yzlk38q43mppjzwsz2d2n7sr33";
++      };
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-gt-x820-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x013a "$plugin/lib/esci/libesintA1 $plugin/share/esci/esfwA1.bin"
++        '';
++        hw = "Perfection V600 Photo";
++      };
++      meta = common_meta // {
++        description = "iscan esci x820 plugin for " + passthru.hw;
++      };
++    };
++    x770 = stdenv.mkDerivation rec {
++      pname = "iscan-gt-x770-bundle";
++      version = "2.30.4";
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-x770/rpm/x64/iscan-gt-x770-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-x770/rpm/x64/iscan-gt-x770-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "1chxdm6smv2d14pn2jl9xyd0vr42diy7vpskd3b9a61gf5h3gj03";
++      };
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-gt-x770-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x0130 "$plugin/lib/esci/libesint7C $plugin/share/esci/esfw7C.bin"
++        '';
++        hw = "Perfection V500 Photo";
++      };
++      meta = common_meta // {
++        description = "iscan esci x770 plugin for " + passthru.hw;
++      };
++    };
++    f720 = stdenv.mkDerivation rec {
++      pname = "iscan-gt-f720-bundle";
++      version = "2.30.4";
++
++      nativeBuildInputs = [ autoPatchelfHook ];
++      buildInputs = [ gcc.cc.lib ];
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-f720/rpm/x64/iscan-gt-f720-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-f720/rpm/x64/iscan-gt-f720-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "1xnbmb2rn610kqpg1x6k1cc13zlmx2f3l2xnj6809rnhg96qqn20";
++      };
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio esci-interpreter-gt-f720-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x0131 "$plugin/lib/esci/libesci-interpreter-gt-f720 $plugin/share/esci/esfw8b.bin"
++        '';
++        hw = "GT-F720, GT-S620, Perfection V30, Perfection V300 Photo";
++      };
++
++      meta = common_meta // {
++        description = "iscan esci f720 plugin for " + passthru.hw;
++      };
++    };
++    s80 = stdenv.mkDerivation rec {
++      pname = "iscan-gt-s80-bundle";
++      version = "2.30.4";
++
++      nativeBuildInputs = [ autoPatchelfHook ];
++      buildInputs = [
++        gcc.cc.lib
++        libtool
++      ];
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-s80/rpm/x64/iscan-gt-s80-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-s80/rpm/x64/iscan-gt-s80-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "00qfdgs03k7bbs67zjrk8hbxvlyinsmk890amp9cmpfjfzdxgg58";
++      };
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio esci-interpreter-gt-s80-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        ${rpm}/bin/rpm2cpio iscan-plugin-esdip-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mkdir $out/share/esci
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x0136 "$plugin/lib/esci/libesci-interpreter-gt-s80.so"
++          $registry --add interpreter usb 0x04b8 0x0137 "$plugin/lib/esci/libesci-interpreter-gt-s50.so"
++          $registry --add interpreter usb 0x04b8 0x0143 "$plugin/lib/esci/libesci-interpreter-gt-s50.so"
++          $registry --add interpreter usb 0x04b8 0x0144 "$plugin/lib/esci/libesci-interpreter-gt-s80.so"
++        '';
++        hw = "ES-D200, ED-D350, ES-D400, GT-S50, GT-S55, GT-S80, GT-S85";
++      };
++
++      meta = common_meta // {
++        description = "iscan esci s80 plugin for " + passthru.hw;
++      };
++    };
++    s600 = stdenv.mkDerivation rec {
++      name = "iscan-gt-s600-bundle";
++      version = "2.30.4";
++
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-s600/rpm/x64/iscan-gt-s600-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/20240614120113/https://download2.ebz.epson.net/iscan/plugin/gt-s600/rpm/x64/iscan-gt-s600-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "fe1356b1d5c40bc5ac985a5693166efb9e5049a78b412f49c385eb503eadf2c6";
++      };
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-gt-s600-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x012d "$plugin/lib/esci/libesint66 $plugin/share/esci/esfw66.bin"
++        '';
++        hw = "GT-F650, GT-S600, Perfection V10, Perfection V100 Photo";
++      };
++      meta = common_meta // {
++        description = "iscan gt-s600 plugin for " + passthru.hw;
++      };
++    };
++    s650 = stdenv.mkDerivation rec {
++      name = "iscan-gt-s650-bundle";
++      version = "2.30.4";
++
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-s650/rpm/x64/iscan-gt-s650-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-s650/rpm/x64/iscan-gt-s650-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "0fn4lz4g0a8l301v6yv7fwl37wgwhz5y90nf681f655xxc91hqh7";
++      };
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-gt-s650-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x013c "$plugin/lib/esci/libiscan-plugin-gt-s650 $plugin/share/esci/esfw010c.bin"
++          $registry --add interpreter usb 0x04b8 0x013d "$plugin/lib/esci/libiscan-plugin-gt-s650 $plugin/share/esci/esfw010c.bin"
++        '';
++        hw = "GT-S650, Perfection V19, Perfection V39";
++      };
++      meta = common_meta // {
++        description = "iscan GT-S650 for " + passthru.hw;
++      };
++    };
++    x750 = stdenv.mkDerivation rec {
++      name = "iscan-gt-x750-bundle";
++      version = "2.30.4";
++
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-x750/rpm/x64/iscan-gt-x750-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-x750/rpm/x64/iscan-gt-x750-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "sha256-9EeBHmh1nwSxnTnevPP8RZ4WBdyY+itR3VXo2I7f5N0=";
++      };
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-gt-x750-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x0119 "$plugin/lib/esci/libesint54 $plugin/share/esci/esfw54.bin"
++        '';
++        hw = "GT-X750, Perfection 4490";
++      };
++      meta = common_meta // {
++        description = "iscan GT-X750 for " + passthru.hw;
++      };
++    };
++    gt1500 = stdenv.mkDerivation rec {
++      name = "iscan-gt-1500-bundle";
++      version = "2.30.4";
++
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/plugin/gt-1500/rpm/x64/iscan-gt-1500-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-1500/rpm/x64/iscan-gt-1500-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "sha256-1rVsbBsb+QtCOT1FsyhgvCbZIN6IeQH7rZXNmsD7cl8=";
++      };
++
++      nativeBuildInputs = [
++        autoPatchelfHook
++        rpm
++      ];
++
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-plugin-gt-1500-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mv $out/share/iscan $out/share/esci
++        mv $out/lib/iscan $out/lib/esci
++      '';
++
++      passthru = {
++        registrationCommand = ''
++          $registry --add interpreter usb 0x04b8 0x0133 "$plugin/lib/esci/libesint86 $plugin/share/esci/esfw86.bin"
++        '';
++        hw = "GT-1500";
++      };
++      meta = common_meta // {
++        description = "iscan GT-1500 for " + passthru.hw;
++      };
++    };
++    network = stdenv.mkDerivation rec {
++      pname = "iscan-nt-bundle";
++      # for the version, look for the driver of XP-750 in the search page
++      version = "2.30.4";
++
++      buildInputs = [ (lib.getLib stdenv.cc.cc) ];
++      nativeBuildInputs = [ autoPatchelfHook ];
++
++      src = fetchurl {
++        urls = [
++          "https://download2.ebz.epson.net/iscan/general/rpm/x64/iscan-bundle-${version}.x64.rpm.tar.gz"
++          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/general/rpm/x64/iscan-bundle-${version}.x64.rpm.tar.gz"
++        ];
++        sha256 = "0jssigsgkxb9i7qa7db291a1gbvwl795i4ahvb7bnqp33czkj85k";
++      };
++      installPhase = ''
++        cd plugins
++        ${rpm}/bin/rpm2cpio iscan-network-nt-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
++
++        mkdir $out
++        cp -r usr/share $out
++        cp -r usr/lib64 $out/lib
++        mkdir $out/share/esci
++      '';
++      passthru = {
++        registrationCommand = "";
++        hw = "network";
++      };
++
++      meta = common_meta // {
++        description = "iscan network plugin";
++      };
++    };
++  };
++in
++let
++  fwdir = symlinkJoin {
++    name = "esci-firmware-dir";
++    paths = lib.mapAttrsToList (name: value: value + "/share/esci") plugins;
++  };
++in
++let
++  iscan-data = stdenv.mkDerivation rec {
++    pname = "iscan-data";
++    version = "1.39.2-1";
++
++    src = fetchurl {
++      urls = [
++        "http://support.epson.net/linux/src/scanner/iscan/iscan-data_${version}.tar.gz"
++        "https://web.archive.org/web/http://support.epson.net/linux/src/scanner/iscan/iscan-data_${version}.tar.gz"
++      ];
++      sha256 = "092qhlnjjgz11ifx6mng7mz20i44gc0nlccrbmw18xr5hipbqqka";
++    };
++
++    buildInputs = [
++      libxslt
++    ];
++
++    meta = common_meta;
++  };
 +in
 +stdenv.mkDerivation rec {
-+  pname = "imagescan";
-+  version = "3.65.0";
++  pname = "iscan";
++  version = "2.30.4-2";
 +
-+  src = fetchFromGitLab {
-+    owner = "utsushi";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-CrN9F/WJKmlDN7eozEHtKgGUQBWVwTqwjnrfiATk7lI=";
++  src = fetchurl {
++    urls = [
++      "http://support.epson.net/linux/src/scanner/iscan/iscan_${version}.tar.gz"
++      "https://web.archive.org/web/http://support.epson.net/linux/src/scanner/iscan/iscan_${version}.tar.gz"
++    ];
++    sha256 = "1ma76jj0k3bz0fy06fiyl4di4y77rcryb0mwjmzs5ms2vq9rjysr";
 +  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-3.63.0-autoconf-2.70.patch?id=4fe8a9e6c60f9163cadad830ba4935c069c67b10";
-+      sha256 = "sha256-2V4cextjcEQrywe4tvvD5KaVYdXnwdNhTiY/aSNx3mM=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-3.61.0-imagemagick-7.patch?id=985c92af4730d864e86fa87746185b0246e9db93";
-+      sha256 = "sha256-dfdVMp3ZfclYeRxYjMIvl+ZdlLn9S+IwQ+OmlHW8318=";
-+    })
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/b3046e0e78b95440f135fcadb19a9eb531729a58/trunk/boost-1.74.patch";
-+      sha256 = "sha256-W8R1l7ZPcsfiIy1QBJvh0M8du0w1cnTg3PyAz65v4rE=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-3.65.0-sane-backends-1.1.patch?id=dec60bb6900d6ebdaaa6aa1dcb845b30b739f9b5";
-+      sha256 = "sha256-AmMZ+/lrUMR7IU+S8MEn0Ji5pqOiD6izFJBsJ0tCCCw=";
-+    })
-+  ];
 +
 +  nativeBuildInputs = [
-+    autoreconfHook
 +    pkg-config
-+    autoconf-archive
-+    fakegit
-+    libxslt
++    libtool
++    makeWrapper
 +  ];
-+
 +  buildInputs = [
-+    boost.dev
-+    gtkmm2.dev
-+    imagemagick
++    gtk2
++    libxml2
++    libusb-compat-0_1
 +    sane-backends
-+    udev.dev
-+    libusb1.dev
 +  ];
 +
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=deprecated-declarations"
-+    "-Wno-error=parentheses"
-+    "-Wno-error=unused-variable"
++  patches = [
++    # Patch for compatibility with libpng versions greater than 10499
++    (fetchpatch {
++      urls = [
++        "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-2.28.1.3+libpng-1.5.patch?h=b6e4c805d53b49da79a0f64ef16bb82d6d800fcf"
++        "https://web.archive.org/web/https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-2.28.1.3+libpng-1.5.patch?h=b6e4c805d53b49da79a0f64ef16bb82d6d800fcf"
++      ];
++      sha256 = "04y70qjd220dpyh771fiq50lha16pms98mfigwjczdfmx6kpj1jd";
++    })
++    # Patch iscan to search appropriate folders for firmware files
++    ./firmware_location.patch
++    # Patch deprecated use of sscanf code to use a more modern C99 compatible version
++    ./sscanf.patch
 +  ];
-+
-+  postPatch = ''
-+    # create fake udev and sane config
-+    mkdir -p $out/etc/{sane.d,udev/rules.d}
-+    touch $out/etc/sane.d/dll.conf
-+
-+    # absolute paths to convert & tesseract
-+    sed -i '/\[AC_DEFINE(\[HAVE_IMAGE_MAGICK\], \[1\])/a \ MAGICK_CONVERT="${imagemagick}/bin/convert"' configure.ac
-+    substituteInPlace filters/magick.cpp \
-+      --replace 'convert ' '${imagemagick}/bin/convert '
-+    substituteInPlace filters/reorient.cpp \
-+      --replace '"tesseract' '"${tesseract4}/bin/tesseract'
-+    substituteInPlace filters/get-text-orientation \
-+      --replace '=tesseract' '=${tesseract4}/bin/tesseract'
-+  '';
++  patchFlags = [ "-p0" ];
 +
 +  configureFlags = [
-+    "--with-boost-libdir=${boost}/lib"
-+    "--with-sane-confdir=${placeholder "out"}/etc/sane.d"
-+    "--with-udev-confdir=${placeholder "out"}/etc/udev"
-+    "--with-gtkmm"
-+    "--with-jpeg"
-+    "--with-magick"
-+    "--with-magick-pp"
-+    "--with-sane"
-+    "--with-tiff"
++    "--enable-dependency-reduction"
++    "--disable-frontend"
 +  ];
 +
-+  installFlags = [ "SANE_BACKENDDIR=${placeholder "out"}/lib/sane" ];
-+
-+  enableParallelBuilding = true;
-+
-+  doInstallCheck = true;
-+
-+  postInstall = lib.optionalString withNetworkScan ''
-+    ln -s ${utsushi-networkscan}/libexec/utsushi/networkscan $out/libexec/utsushi
++  postConfigure = ''
++    echo '#define NIX_ESCI_PREFIX "'${fwdir}'"' >> config.h
 +  '';
 +
-+  meta = with lib; {
-+    description = "SANE utsushi backend for some Epson scanners";
-+    mainProgram = "utsushi";
++  postInstall = ''
++    mkdir -p $out/etc/sane.d
++    cp backend/epkowa.conf $out/etc/sane.d
++    echo "epkowa" > $out/etc/sane.d/dll.conf
++    ln -s ${iscan-data}/share/iscan-data $out/share/iscan-data
++    mkdir -p $out/lib/iscan
++    ln -s ${plugins.network}/lib/iscan/network $out/lib/iscan/network
++  '';
++  postFixup = ''
++    # iscan-registry is a shell script requiring getopt
++    wrapProgram $out/bin/iscan-registry --prefix PATH : ${getopt}/bin
++    registry=$out/bin/iscan-registry;
++  ''
++  + lib.concatStrings (
++    lib.mapAttrsToList (name: value: ''
++      plugin=${value};
++      ${value.passthru.registrationCommand}
++    '') plugins
++  );
++  meta = common_meta // {
++    description = "sane-epkowa backend for some epson scanners";
 +    longDescription = ''
-+      ImageScanV3 (aka utsushi) scanner driver. Non-free plugins are not
-+      included, so no network support. To use the SANE backend, in
-+      <literal>/etc/nixos/configuration.nix</literal>:
-+
-+      <literal>
-+      hardware.sane = {
-+        enable = true;
-+        extraBackends = [ pkgs.utsushi ];
-+      };
-+      services.udev.packages = [ pkgs.utsushi ];
-+      </literal>
-+
-+      Supported hardware:
-+      DS-1610, DS-1630, DS-1660W, DS-310, DS-320, DS-360W, DS-40, DS-410,
-+      DS-50000, DS-510, DS-520, DS-530, DS-535, DS-535H, DS-5500, DS-560,
-+      DS-570W, DS-575W, DS-60000, DS-6500, DS-70, DS-70000, DS-7500, DS-760,
-+      DS-770, DS-775, DS-780N, DS-80W, DS-860, EC-4020 Series, EC-4030 Series,
-+      EC-4040 Series, EP-10VA Series, EP-30VA Series, EP-708A Series, EP-709A
-+      Series, EP-710A Series, EP-711A Series, EP-712A Series, EP-808A Series,
-+      EP-810A Series, EP-811A Series, EP-812A Series, EP-879A Series, EP-880A
-+      Series, EP-881A Series, EP-882A Series, EP-978A3 Series, EP-979A3 Series,
-+      EP-982A3 Series, EP-M570T Series, ES-200, ES-300W, ES-300WR, ES-400,
-+      ES-50, ES-50, ES-500W, ES-500WR, ES-55R, ES-60W, ES-60WB, ES-60WW,
-+      ES-65WR, ET-16500 Series, ET-2500 Series, ET-2550 Series, ET-2600 Series,
-+      ET-2610 Series, ET-2650 Series, ET-2700 Series, ET-2710 Series, ET-2720
-+      Series, ET-2750 Series, ET-2760 Series, ET-3600 Series, ET-3700 Series,
-+      ET-3710 Series, ET-3750 Series, ET-3760 Series, ET-4500 Series, ET-4550
-+      Series, ET-4700 Series, ET-4750 Series, ET-4760 Series, ET-7700 Series,
-+      ET-7750 Series, ET-8700 Series, ET-M2140 Series, ET-M2170 Series,
-+      ET-M3140 Series, ET-M3170 Series, ET-M3180 Series, EW-052A Series,
-+      EW-452A Series, EW-M5071FT Series, EW-M571T Series, EW-M630T Series,
-+      EW-M660FT Series, EW-M670FT Series, EW-M770T Series, EW-M970A3T Series,
-+      FF-640, FF-680W, GT-S650, L1455 Series, L220 Series, L222 Series, L3050
-+      Series, L3060 Series, L3070 Series, L3100 Series, L3110 Series, L3150
-+      Series, L3160 Series, L360 Series, L362 Series, L364 Series, L365 Series,
-+      L366 Series, L375 Series, L380 Series, L382 Series, L385 Series, L386
-+      Series, L395 Series, L396 Series, L405 Series, L4150 Series, L4160
-+      Series, L455 Series, L475 Series, L485 Series, L486 Series, L495 Series,
-+      L5190 Series, L565 Series, L566 Series, L575 Series, L605 Series, L6160
-+      Series, L6170 Series, L6190 Series, L655 Series, L7160 Series, L7180
-+      Series, LX-10000F, LX-10000FK, LX-10010MF, LX-7000F, M2140 Series, M2170
-+      Series, M3140 Series, M3170 Series, M3180 Series, PX-048A Series, PX-049A
-+      Series, PX-M160T Series, PX-M270FT Series, PX-M270T Series, PX-M380F,
-+      PX-M381FL, PX-M5080F Series, PX-M5081F Series, PX-M680F Series, PX-M7050
-+      Series, PX-M7050FP, PX-M7050FX, PX-M7070FX, PX-M7110F, PX-M7110FP,
-+      PX-M780F Series, PX-M781F Series, PX-M840FX, PX-M860F, PX-M880FX,
-+      PX-M884F, PX-M885F, PX-M886FL, Perfection V19, Perfection V39, ST-2000
-+      Series, ST-3000 Series, ST-4000 Series, ST-M3000 Series, WF-2750 Series,
-+      WF-2760 Series, WF-2810 Series, WF-2830 Series, WF-2850 Series, WF-2860
-+      Series, WF-3720 Series, WF-3730 Series, WF-4720 Series, WF-4730 Series,
-+      WF-4740 Series, WF-6530 Series, WF-6590 Series, WF-7710 Series, WF-7720
-+      Series, WF-8510 Series, WF-8590 Series, WF-C17590 Series, WF-C20590
-+      Series, WF-C5710 Series, WF-C5790 Series, WF-C5790BA, WF-C579R Series,
-+      WF-C579RB, WF-C8610 Series, WF-C8690 Series, WF-C8690B, WF-C869R Series,
-+      WF-M20590 Series, WF-M5799 Series, WF-R8590 Series, XP-2100 Series,
-+      XP-220 Series, XP-230 Series, XP-235 Series, XP-240 Series, XP-243 245
-+      247 Series, XP-255 257 Series, XP-3100 Series, XP-332 335 Series, XP-340
-+      Series, XP-342 343 345 Series, XP-352 355 Series, XP-4100 Series, XP-430
-+      Series, XP-432 435 Series, XP-440 Series, XP-442 445 Series, XP-452 455
-+      Series, XP-5100 Series, XP-530 Series, XP-540 Series, XP-6000 Series,
-+      XP-6100 Series, XP-630 Series, XP-640 Series, XP-7100 Series, XP-830
-+      Series, XP-8500 Series, XP-8600 Series, XP-900 Series, XP-960 Series,
-+      XP-970 Series
-+    '';
-+    homepage = "https://gitlab.com/utsushi/imagescan";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [
-+      wucke13
-+      maxwilson
++      Includes gui-less iscan (aka. Image Scan! for Linux).
++      Supported hardware: at least :
++    ''
++    + lib.concatStringsSep ", " (lib.mapAttrsToList (name: value: value.passthru.hw) plugins);
++    maintainers = with lib.maintainers; [
++      symphorien
++      dominikh
 +    ];
-+    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/misc/drivers/utsushi/default.nix b/pkgs/misc/drivers/utsushi/default.nix
+diff --git a/pkgs/by-name/ep/epkowa/sscanf.patch b/pkgs/by-name/ep/epkowa/sscanf.patch
+new file mode 100644
+index 000000000000..7bee9cae5180
+--- /dev/null
++++ b/pkgs/by-name/ep/epkowa/sscanf.patch
+@@ -0,0 +1,29 @@
++The "%as" verb requests sscanf to allocate a buffer for us. However,
++this use of 'a' has been long deprecated, and gcc doesn't support it
++in this manner when using -std=c99. The modern replacement is "%ms".
++
++Without this change, iscan couldn't read the interpreter file, in turn
++breaking all scanners that require plugins.
++--- backend/cfg-obj.c.orig	2020-03-19 01:27:17.254762077 +0100
+++++ backend/cfg-obj.c	2020-03-19 02:01:52.293329873 +0100
++@@ -1026,7 +1026,7 @@
++       char *vendor = NULL;
++       char *model  = NULL;
++ 
++-      sscanf (string, "%*s %as %as", &vendor, &model);
+++      sscanf (string, "%*s %ms %ms", &vendor, &model);
++ 
++       if (list_append (_cfg->seen[CFG_KEY_SCSI], info))
++         {
++@@ -1108,10 +1112,10 @@
++       char *library  = NULL;
++       char *firmware = NULL;
++ 
++-      sscanf (string, "%*s %*s %x %x %as %as",
+++      sscanf (string, "%*s %*s %x %x %ms %ms",
++               &vendor, &product, &library, &firmware);
++ 
++       if (library && _cfg_have_interpreter (library, firmware)
++           && list_append (_cfg->seen[CFG_KEY_INTERPRETER], info))
++         {
++ 
+diff --git a/pkgs/misc/drivers/epkowa/default.nix b/pkgs/misc/drivers/epkowa/default.nix
 deleted file mode 100644
-index e826fa31fb7a..000000000000
---- a/pkgs/misc/drivers/utsushi/default.nix
+index d503490c6120..000000000000
+--- a/pkgs/misc/drivers/epkowa/default.nix
 +++ /dev/null
-@@ -1,197 +0,0 @@
+@@ -1,580 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  writeScriptBin,
+-  fetchurl,
 -  fetchpatch,
--  fetchFromGitLab,
--  autoreconfHook,
+-  makeWrapper,
+-  symlinkJoin,
 -  pkg-config,
--  autoconf-archive,
+-  libtool,
+-  gtk2,
+-  libxml2,
 -  libxslt,
--  boost,
--  gtkmm2,
--  imagemagick,
+-  libusb-compat-0_1,
 -  sane-backends,
--  tesseract4,
--  udev,
--  libusb1,
--  withNetworkScan ? false,
--  utsushi-networkscan,
+-  rpm,
+-  cpio,
+-  getopt,
+-  autoPatchelfHook,
+-  gcc,
 -}:
--
 -let
--  fakegit = writeScriptBin "git" ''
--    #! ${stdenv.shell} -e
--    if [ "$1" = "describe" ]; then
--      [ -r .rev ] && cat .rev || true
--    fi
--  '';
+-  common_meta = {
+-    homepage = "http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = with lib.licenses; epson;
+-    platforms = with lib.platforms; linux;
+-  };
+-in
+-############################
+-#
+-#  PLUGINS
+-#
+-############################
 -
+-# adding a plugin for another printer shouldn't be too difficult, but you need the firmware to test...
+-let
+-  plugins = {
+-    v330 = stdenv.mkDerivation rec {
+-      name = "iscan-v330-bundle";
+-      version = "2.30.4";
+-
+-      src = fetchurl {
+-        # To find new versions, visit
+-        # http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX and search for
+-        # some printer like for instance "WF-7210" to get to the most recent
+-        # version.
+-        # NOTE: Don't forget to update the webarchive link too!
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/perfection-v330/rpm/x64/iscan-perfection-v330-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/perfection-v330/rpm/x64/iscan-perfection-v330-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "056c04pfsf98nnknphg28l489isqb6y4l2c8g7wqhclwgj7m338i";
+-      };
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-
+-      installPhase = ''
+-        ${rpm}/bin/rpm2cpio plugins/esci-interpreter-perfection-v330-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out{,/share,/lib}
+-        cp -r ./usr/share/{iscan-data,esci}/ $out/share/
+-        cp -r ./usr/lib64/esci $out/lib
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x0142 "$plugin/lib/esci/libesci-interpreter-perfection-v330 $plugin/share/esci/esfwad.bin"
+-        '';
+-        hw = "Perfection V330 Photo";
+-      };
+-      meta = common_meta // {
+-        description = "Plugin to support " + passthru.hw + " scanner in sane";
+-      };
+-    };
+-    v370 = stdenv.mkDerivation rec {
+-      name = "iscan-v370-bundle";
+-      version = "2.30.4";
+-
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/perfection-v370/rpm/x64/iscan-perfection-v370-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/perfection-v370/rpm/x64/iscan-perfection-v370-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "1ff7adp9mha1i2ibllz540xkagpy8r757h4s3h60bgxbyzv2yggr";
+-      };
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-perfection-v370-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-
+-
+-        mkdir -p $out/share $out/lib
+-        cp -r usr/share/{iscan-data,iscan}/ $out/share
+-        cp -r usr/lib64/iscan $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x014a "$plugin/lib/esci/libiscan-plugin-perfection-v370 $plugin/share/esci/esfwdd.bin"
+-        '';
+-        hw = "Perfection V37/V370";
+-      };
+-      meta = common_meta // {
+-        description = "Plugin to support " + passthru.hw + " scanner in sane";
+-      };
+-    };
+-    v550 = stdenv.mkDerivation rec {
+-      pname = "iscan-perfection-v550-bundle";
+-      version = "2.30.4";
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/perfection-v550/rpm/x64/iscan-perfection-v550-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/perfection-v550/rpm/x64/iscan-perfection-v550-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "f8b3abf21354fc5b9bc87753cef950b6c0f07bf322a94aaff2c163bafcf50cd9";
+-      };
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-perfection-v550-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x013b "$plugin/lib/esci/libiscan-plugin-perfection-v550 $plugin/share/esci/esfweb.bin"
+-        '';
+-        hw = "Perfection V550 Photo";
+-      };
+-      meta = common_meta // {
+-        description = "Plugin to support " + passthru.hw + " scanner in sane";
+-      };
+-    };
+-    v600 = stdenv.mkDerivation rec {
+-      pname = "iscan-gt-x820-bundle";
+-      version = "2.30.4";
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-x820/rpm/x64/iscan-gt-x820-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-x820/rpm/x64/iscan-gt-x820-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "1vlba7dsgpk35nn3n7is8nwds3yzlk38q43mppjzwsz2d2n7sr33";
+-      };
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-gt-x820-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x013a "$plugin/lib/esci/libesintA1 $plugin/share/esci/esfwA1.bin"
+-        '';
+-        hw = "Perfection V600 Photo";
+-      };
+-      meta = common_meta // {
+-        description = "iscan esci x820 plugin for " + passthru.hw;
+-      };
+-    };
+-    x770 = stdenv.mkDerivation rec {
+-      pname = "iscan-gt-x770-bundle";
+-      version = "2.30.4";
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-x770/rpm/x64/iscan-gt-x770-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-x770/rpm/x64/iscan-gt-x770-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "1chxdm6smv2d14pn2jl9xyd0vr42diy7vpskd3b9a61gf5h3gj03";
+-      };
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-gt-x770-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x0130 "$plugin/lib/esci/libesint7C $plugin/share/esci/esfw7C.bin"
+-        '';
+-        hw = "Perfection V500 Photo";
+-      };
+-      meta = common_meta // {
+-        description = "iscan esci x770 plugin for " + passthru.hw;
+-      };
+-    };
+-    f720 = stdenv.mkDerivation rec {
+-      pname = "iscan-gt-f720-bundle";
+-      version = "2.30.4";
+-
+-      nativeBuildInputs = [ autoPatchelfHook ];
+-      buildInputs = [ gcc.cc.lib ];
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-f720/rpm/x64/iscan-gt-f720-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-f720/rpm/x64/iscan-gt-f720-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "1xnbmb2rn610kqpg1x6k1cc13zlmx2f3l2xnj6809rnhg96qqn20";
+-      };
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio esci-interpreter-gt-f720-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x0131 "$plugin/lib/esci/libesci-interpreter-gt-f720 $plugin/share/esci/esfw8b.bin"
+-        '';
+-        hw = "GT-F720, GT-S620, Perfection V30, Perfection V300 Photo";
+-      };
+-
+-      meta = common_meta // {
+-        description = "iscan esci f720 plugin for " + passthru.hw;
+-      };
+-    };
+-    s80 = stdenv.mkDerivation rec {
+-      pname = "iscan-gt-s80-bundle";
+-      version = "2.30.4";
+-
+-      nativeBuildInputs = [ autoPatchelfHook ];
+-      buildInputs = [
+-        gcc.cc.lib
+-        libtool
+-      ];
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-s80/rpm/x64/iscan-gt-s80-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-s80/rpm/x64/iscan-gt-s80-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "00qfdgs03k7bbs67zjrk8hbxvlyinsmk890amp9cmpfjfzdxgg58";
+-      };
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio esci-interpreter-gt-s80-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        ${rpm}/bin/rpm2cpio iscan-plugin-esdip-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mkdir $out/share/esci
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x0136 "$plugin/lib/esci/libesci-interpreter-gt-s80.so"
+-          $registry --add interpreter usb 0x04b8 0x0137 "$plugin/lib/esci/libesci-interpreter-gt-s50.so"
+-          $registry --add interpreter usb 0x04b8 0x0143 "$plugin/lib/esci/libesci-interpreter-gt-s50.so"
+-          $registry --add interpreter usb 0x04b8 0x0144 "$plugin/lib/esci/libesci-interpreter-gt-s80.so"
+-        '';
+-        hw = "ES-D200, ED-D350, ES-D400, GT-S50, GT-S55, GT-S80, GT-S85";
+-      };
+-
+-      meta = common_meta // {
+-        description = "iscan esci s80 plugin for " + passthru.hw;
+-      };
+-    };
+-    s600 = stdenv.mkDerivation rec {
+-      name = "iscan-gt-s600-bundle";
+-      version = "2.30.4";
+-
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-s600/rpm/x64/iscan-gt-s600-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/20240614120113/https://download2.ebz.epson.net/iscan/plugin/gt-s600/rpm/x64/iscan-gt-s600-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "fe1356b1d5c40bc5ac985a5693166efb9e5049a78b412f49c385eb503eadf2c6";
+-      };
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-gt-s600-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x012d "$plugin/lib/esci/libesint66 $plugin/share/esci/esfw66.bin"
+-        '';
+-        hw = "GT-F650, GT-S600, Perfection V10, Perfection V100 Photo";
+-      };
+-      meta = common_meta // {
+-        description = "iscan gt-s600 plugin for " + passthru.hw;
+-      };
+-    };
+-    s650 = stdenv.mkDerivation rec {
+-      name = "iscan-gt-s650-bundle";
+-      version = "2.30.4";
+-
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-s650/rpm/x64/iscan-gt-s650-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-s650/rpm/x64/iscan-gt-s650-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "0fn4lz4g0a8l301v6yv7fwl37wgwhz5y90nf681f655xxc91hqh7";
+-      };
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-gt-s650-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x013c "$plugin/lib/esci/libiscan-plugin-gt-s650 $plugin/share/esci/esfw010c.bin"
+-          $registry --add interpreter usb 0x04b8 0x013d "$plugin/lib/esci/libiscan-plugin-gt-s650 $plugin/share/esci/esfw010c.bin"
+-        '';
+-        hw = "GT-S650, Perfection V19, Perfection V39";
+-      };
+-      meta = common_meta // {
+-        description = "iscan GT-S650 for " + passthru.hw;
+-      };
+-    };
+-    x750 = stdenv.mkDerivation rec {
+-      name = "iscan-gt-x750-bundle";
+-      version = "2.30.4";
+-
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-x750/rpm/x64/iscan-gt-x750-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-x750/rpm/x64/iscan-gt-x750-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "sha256-9EeBHmh1nwSxnTnevPP8RZ4WBdyY+itR3VXo2I7f5N0=";
+-      };
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-gt-x750-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x0119 "$plugin/lib/esci/libesint54 $plugin/share/esci/esfw54.bin"
+-        '';
+-        hw = "GT-X750, Perfection 4490";
+-      };
+-      meta = common_meta // {
+-        description = "iscan GT-X750 for " + passthru.hw;
+-      };
+-    };
+-    gt1500 = stdenv.mkDerivation rec {
+-      name = "iscan-gt-1500-bundle";
+-      version = "2.30.4";
+-
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/plugin/gt-1500/rpm/x64/iscan-gt-1500-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/plugin/gt-1500/rpm/x64/iscan-gt-1500-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "sha256-1rVsbBsb+QtCOT1FsyhgvCbZIN6IeQH7rZXNmsD7cl8=";
+-      };
+-
+-      nativeBuildInputs = [
+-        autoPatchelfHook
+-        rpm
+-      ];
+-
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-plugin-gt-1500-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mv $out/share/iscan $out/share/esci
+-        mv $out/lib/iscan $out/lib/esci
+-      '';
+-
+-      passthru = {
+-        registrationCommand = ''
+-          $registry --add interpreter usb 0x04b8 0x0133 "$plugin/lib/esci/libesint86 $plugin/share/esci/esfw86.bin"
+-        '';
+-        hw = "GT-1500";
+-      };
+-      meta = common_meta // {
+-        description = "iscan GT-1500 for " + passthru.hw;
+-      };
+-    };
+-    network = stdenv.mkDerivation rec {
+-      pname = "iscan-nt-bundle";
+-      # for the version, look for the driver of XP-750 in the search page
+-      version = "2.30.4";
+-
+-      buildInputs = [ (lib.getLib stdenv.cc.cc) ];
+-      nativeBuildInputs = [ autoPatchelfHook ];
+-
+-      src = fetchurl {
+-        urls = [
+-          "https://download2.ebz.epson.net/iscan/general/rpm/x64/iscan-bundle-${version}.x64.rpm.tar.gz"
+-          "https://web.archive.org/web/https://download2.ebz.epson.net/iscan/general/rpm/x64/iscan-bundle-${version}.x64.rpm.tar.gz"
+-        ];
+-        sha256 = "0jssigsgkxb9i7qa7db291a1gbvwl795i4ahvb7bnqp33czkj85k";
+-      };
+-      installPhase = ''
+-        cd plugins
+-        ${rpm}/bin/rpm2cpio iscan-network-nt-*.x86_64.rpm | ${cpio}/bin/cpio -idmv
+-
+-        mkdir $out
+-        cp -r usr/share $out
+-        cp -r usr/lib64 $out/lib
+-        mkdir $out/share/esci
+-      '';
+-      passthru = {
+-        registrationCommand = "";
+-        hw = "network";
+-      };
+-
+-      meta = common_meta // {
+-        description = "iscan network plugin";
+-      };
+-    };
+-  };
+-in
+-let
+-  fwdir = symlinkJoin {
+-    name = "esci-firmware-dir";
+-    paths = lib.mapAttrsToList (name: value: value + /share/esci) plugins;
+-  };
+-in
+-let
+-  iscan-data = stdenv.mkDerivation rec {
+-    pname = "iscan-data";
+-    version = "1.39.2-1";
+-
+-    src = fetchurl {
+-      urls = [
+-        "http://support.epson.net/linux/src/scanner/iscan/iscan-data_${version}.tar.gz"
+-        "https://web.archive.org/web/http://support.epson.net/linux/src/scanner/iscan/iscan-data_${version}.tar.gz"
+-      ];
+-      sha256 = "092qhlnjjgz11ifx6mng7mz20i44gc0nlccrbmw18xr5hipbqqka";
+-    };
+-
+-    buildInputs = [
+-      libxslt
+-    ];
+-
+-    meta = common_meta;
+-  };
 -in
 -stdenv.mkDerivation rec {
--  pname = "imagescan";
--  version = "3.65.0";
+-  pname = "iscan";
+-  version = "2.30.4-2";
 -
--  src = fetchFromGitLab {
--    owner = "utsushi";
--    repo = pname;
--    rev = version;
--    hash = "sha256-CrN9F/WJKmlDN7eozEHtKgGUQBWVwTqwjnrfiATk7lI=";
+-  src = fetchurl {
+-    urls = [
+-      "http://support.epson.net/linux/src/scanner/iscan/iscan_${version}.tar.gz"
+-      "https://web.archive.org/web/http://support.epson.net/linux/src/scanner/iscan/iscan_${version}.tar.gz"
+-    ];
+-    sha256 = "1ma76jj0k3bz0fy06fiyl4di4y77rcryb0mwjmzs5ms2vq9rjysr";
 -  };
--
--  patches = [
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-3.63.0-autoconf-2.70.patch?id=4fe8a9e6c60f9163cadad830ba4935c069c67b10";
--      sha256 = "sha256-2V4cextjcEQrywe4tvvD5KaVYdXnwdNhTiY/aSNx3mM=";
--    })
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-3.61.0-imagemagick-7.patch?id=985c92af4730d864e86fa87746185b0246e9db93";
--      sha256 = "sha256-dfdVMp3ZfclYeRxYjMIvl+ZdlLn9S+IwQ+OmlHW8318=";
--    })
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/b3046e0e78b95440f135fcadb19a9eb531729a58/trunk/boost-1.74.patch";
--      sha256 = "sha256-W8R1l7ZPcsfiIy1QBJvh0M8du0w1cnTg3PyAz65v4rE=";
--    })
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-3.65.0-sane-backends-1.1.patch?id=dec60bb6900d6ebdaaa6aa1dcb845b30b739f9b5";
--      sha256 = "sha256-AmMZ+/lrUMR7IU+S8MEn0Ji5pqOiD6izFJBsJ0tCCCw=";
--    })
--  ];
 -
 -  nativeBuildInputs = [
--    autoreconfHook
 -    pkg-config
--    autoconf-archive
--    fakegit
--    libxslt
+-    libtool
+-    makeWrapper
 -  ];
--
 -  buildInputs = [
--    boost.dev
--    gtkmm2.dev
--    imagemagick
+-    gtk2
+-    libxml2
+-    libusb-compat-0_1
 -    sane-backends
--    udev.dev
--    libusb1.dev
 -  ];
 -
--  env.NIX_CFLAGS_COMPILE = toString [
--    "-Wno-error=deprecated-declarations"
--    "-Wno-error=parentheses"
--    "-Wno-error=unused-variable"
+-  patches = [
+-    # Patch for compatibility with libpng versions greater than 10499
+-    (fetchpatch {
+-      urls = [
+-        "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-2.28.1.3+libpng-1.5.patch?h=b6e4c805d53b49da79a0f64ef16bb82d6d800fcf"
+-        "https://web.archive.org/web/https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/iscan/files/iscan-2.28.1.3+libpng-1.5.patch?h=b6e4c805d53b49da79a0f64ef16bb82d6d800fcf"
+-      ];
+-      sha256 = "04y70qjd220dpyh771fiq50lha16pms98mfigwjczdfmx6kpj1jd";
+-    })
+-    # Patch iscan to search appropriate folders for firmware files
+-    ./firmware_location.patch
+-    # Patch deprecated use of sscanf code to use a more modern C99 compatible version
+-    ./sscanf.patch
 -  ];
--
--  postPatch = ''
--    # create fake udev and sane config
--    mkdir -p $out/etc/{sane.d,udev/rules.d}
--    touch $out/etc/sane.d/dll.conf
--
--    # absolute paths to convert & tesseract
--    sed -i '/\[AC_DEFINE(\[HAVE_IMAGE_MAGICK\], \[1\])/a \ MAGICK_CONVERT="${imagemagick}/bin/convert"' configure.ac
--    substituteInPlace filters/magick.cpp \
--      --replace 'convert ' '${imagemagick}/bin/convert '
--    substituteInPlace filters/reorient.cpp \
--      --replace '"tesseract' '"${tesseract4}/bin/tesseract'
--    substituteInPlace filters/get-text-orientation \
--      --replace '=tesseract' '=${tesseract4}/bin/tesseract'
--  '';
+-  patchFlags = [ "-p0" ];
 -
 -  configureFlags = [
--    "--with-boost-libdir=${boost}/lib"
--    "--with-sane-confdir=${placeholder "out"}/etc/sane.d"
--    "--with-udev-confdir=${placeholder "out"}/etc/udev"
--    "--with-gtkmm"
--    "--with-jpeg"
--    "--with-magick"
--    "--with-magick-pp"
--    "--with-sane"
--    "--with-tiff"
+-    "--enable-dependency-reduction"
+-    "--disable-frontend"
 -  ];
 -
--  installFlags = [ "SANE_BACKENDDIR=${placeholder "out"}/lib/sane" ];
--
--  enableParallelBuilding = true;
--
--  doInstallCheck = true;
--
--  postInstall = lib.optionalString withNetworkScan ''
--    ln -s ${utsushi-networkscan}/libexec/utsushi/networkscan $out/libexec/utsushi
+-  postConfigure = ''
+-    echo '#define NIX_ESCI_PREFIX "'${fwdir}'"' >> config.h
 -  '';
 -
--  meta = with lib; {
--    description = "SANE utsushi backend for some Epson scanners";
--    mainProgram = "utsushi";
+-  postInstall = ''
+-    mkdir -p $out/etc/sane.d
+-    cp backend/epkowa.conf $out/etc/sane.d
+-    echo "epkowa" > $out/etc/sane.d/dll.conf
+-    ln -s ${iscan-data}/share/iscan-data $out/share/iscan-data
+-    mkdir -p $out/lib/iscan
+-    ln -s ${plugins.network}/lib/iscan/network $out/lib/iscan/network
+-  '';
+-  postFixup = ''
+-    # iscan-registry is a shell script requiring getopt
+-    wrapProgram $out/bin/iscan-registry --prefix PATH : ${getopt}/bin
+-    registry=$out/bin/iscan-registry;
+-  ''
+-  + lib.concatStrings (
+-    lib.mapAttrsToList (name: value: ''
+-      plugin=${value};
+-      ${value.passthru.registrationCommand}
+-    '') plugins
+-  );
+-  meta = common_meta // {
+-    description = "sane-epkowa backend for some epson scanners";
 -    longDescription = ''
--      ImageScanV3 (aka utsushi) scanner driver. Non-free plugins are not
--      included, so no network support. To use the SANE backend, in
--      <literal>/etc/nixos/configuration.nix</literal>:
--
--      <literal>
--      hardware.sane = {
--        enable = true;
--        extraBackends = [ pkgs.utsushi ];
--      };
--      services.udev.packages = [ pkgs.utsushi ];
--      </literal>
--
--      Supported hardware:
--      DS-1610, DS-1630, DS-1660W, DS-310, DS-320, DS-360W, DS-40, DS-410,
--      DS-50000, DS-510, DS-520, DS-530, DS-535, DS-535H, DS-5500, DS-560,
--      DS-570W, DS-575W, DS-60000, DS-6500, DS-70, DS-70000, DS-7500, DS-760,
--      DS-770, DS-775, DS-780N, DS-80W, DS-860, EC-4020 Series, EC-4030 Series,
--      EC-4040 Series, EP-10VA Series, EP-30VA Series, EP-708A Series, EP-709A
--      Series, EP-710A Series, EP-711A Series, EP-712A Series, EP-808A Series,
--      EP-810A Series, EP-811A Series, EP-812A Series, EP-879A Series, EP-880A
--      Series, EP-881A Series, EP-882A Series, EP-978A3 Series, EP-979A3 Series,
--      EP-982A3 Series, EP-M570T Series, ES-200, ES-300W, ES-300WR, ES-400,
--      ES-50, ES-50, ES-500W, ES-500WR, ES-55R, ES-60W, ES-60WB, ES-60WW,
--      ES-65WR, ET-16500 Series, ET-2500 Series, ET-2550 Series, ET-2600 Series,
--      ET-2610 Series, ET-2650 Series, ET-2700 Series, ET-2710 Series, ET-2720
--      Series, ET-2750 Series, ET-2760 Series, ET-3600 Series, ET-3700 Series,
--      ET-3710 Series, ET-3750 Series, ET-3760 Series, ET-4500 Series, ET-4550
--      Series, ET-4700 Series, ET-4750 Series, ET-4760 Series, ET-7700 Series,
--      ET-7750 Series, ET-8700 Series, ET-M2140 Series, ET-M2170 Series,
--      ET-M3140 Series, ET-M3170 Series, ET-M3180 Series, EW-052A Series,
--      EW-452A Series, EW-M5071FT Series, EW-M571T Series, EW-M630T Series,
--      EW-M660FT Series, EW-M670FT Series, EW-M770T Series, EW-M970A3T Series,
--      FF-640, FF-680W, GT-S650, L1455 Series, L220 Series, L222 Series, L3050
--      Series, L3060 Series, L3070 Series, L3100 Series, L3110 Series, L3150
--      Series, L3160 Series, L360 Series, L362 Series, L364 Series, L365 Series,
--      L366 Series, L375 Series, L380 Series, L382 Series, L385 Series, L386
--      Series, L395 Series, L396 Series, L405 Series, L4150 Series, L4160
--      Series, L455 Series, L475 Series, L485 Series, L486 Series, L495 Series,
--      L5190 Series, L565 Series, L566 Series, L575 Series, L605 Series, L6160
--      Series, L6170 Series, L6190 Series, L655 Series, L7160 Series, L7180
--      Series, LX-10000F, LX-10000FK, LX-10010MF, LX-7000F, M2140 Series, M2170
--      Series, M3140 Series, M3170 Series, M3180 Series, PX-048A Series, PX-049A
--      Series, PX-M160T Series, PX-M270FT Series, PX-M270T Series, PX-M380F,
--      PX-M381FL, PX-M5080F Series, PX-M5081F Series, PX-M680F Series, PX-M7050
--      Series, PX-M7050FP, PX-M7050FX, PX-M7070FX, PX-M7110F, PX-M7110FP,
--      PX-M780F Series, PX-M781F Series, PX-M840FX, PX-M860F, PX-M880FX,
--      PX-M884F, PX-M885F, PX-M886FL, Perfection V19, Perfection V39, ST-2000
--      Series, ST-3000 Series, ST-4000 Series, ST-M3000 Series, WF-2750 Series,
--      WF-2760 Series, WF-2810 Series, WF-2830 Series, WF-2850 Series, WF-2860
--      Series, WF-3720 Series, WF-3730 Series, WF-4720 Series, WF-4730 Series,
--      WF-4740 Series, WF-6530 Series, WF-6590 Series, WF-7710 Series, WF-7720
--      Series, WF-8510 Series, WF-8590 Series, WF-C17590 Series, WF-C20590
--      Series, WF-C5710 Series, WF-C5790 Series, WF-C5790BA, WF-C579R Series,
--      WF-C579RB, WF-C8610 Series, WF-C8690 Series, WF-C8690B, WF-C869R Series,
--      WF-M20590 Series, WF-M5799 Series, WF-R8590 Series, XP-2100 Series,
--      XP-220 Series, XP-230 Series, XP-235 Series, XP-240 Series, XP-243 245
--      247 Series, XP-255 257 Series, XP-3100 Series, XP-332 335 Series, XP-340
--      Series, XP-342 343 345 Series, XP-352 355 Series, XP-4100 Series, XP-430
--      Series, XP-432 435 Series, XP-440 Series, XP-442 445 Series, XP-452 455
--      Series, XP-5100 Series, XP-530 Series, XP-540 Series, XP-6000 Series,
--      XP-6100 Series, XP-630 Series, XP-640 Series, XP-7100 Series, XP-830
--      Series, XP-8500 Series, XP-8600 Series, XP-900 Series, XP-960 Series,
--      XP-970 Series
--    '';
--    homepage = "https://gitlab.com/utsushi/imagescan";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [
--      wucke13
--      maxwilson
+-      Includes gui-less iscan (aka. Image Scan! for Linux).
+-      Supported hardware: at least :
+-    ''
+-    + lib.concatStringsSep ", " (lib.mapAttrsToList (name: value: value.passthru.hw) plugins);
+-    maintainers = with lib.maintainers; [
+-      symphorien
+-      dominikh
 -    ];
--    platforms = platforms.linux;
 -  };
 -}
+diff --git a/pkgs/misc/drivers/epkowa/firmware_location.patch b/pkgs/misc/drivers/epkowa/firmware_location.patch
+deleted file mode 100644
+index 0f723a4ff9d7..000000000000
+--- a/pkgs/misc/drivers/epkowa/firmware_location.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-Explanation:
+-in libesci-interpreter-gt-f720.so in
+-libesci_interpreter_gt_f720_342::libesci_interpreter_gt_f720_348 at 0xdf74: the
+-binary blob esfw8b.bin is searched either in /usr/share/esci/ or in
+-$ESCI_FIRMWARE_DIR. But since this library is to be used wia libsane.so in
+-every binary in the system, we can't wrapProgram the relevant executables to
+-set this environment variable. Instead, we patch iscan to set this variable
+-before loading libesci-interpreter-gt-f720.so.
+---- backend/channel-usb.c.orig	2017-08-14 11:24:27.669582456 +0200
+-+++ backend/channel-usb.c	2017-08-14 11:31:40.509010897 +0200
+-@@ -169,6 +169,10 @@
+- {
+-   SANE_Status s;
+- 
+-+  setenv("ESCI_FIRMWARE_DIR", NIX_ESCI_PREFIX, 1);
+-+  setenv("ISCAN_FW_DIR", NIX_ESCI_PREFIX, 1);
+-+  setenv("ISCAN_FIRMWARE_DIR", NIX_ESCI_PREFIX, 1);
+-+
+-   s = sanei_usb_open (self->name, &self->fd);
+- 
+-   if (SANE_STATUS_GOOD == s)
+diff --git a/pkgs/misc/drivers/epkowa/sscanf.patch b/pkgs/misc/drivers/epkowa/sscanf.patch
+deleted file mode 100644
+index 7bee9cae5180..000000000000
+--- a/pkgs/misc/drivers/epkowa/sscanf.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-The "%as" verb requests sscanf to allocate a buffer for us. However,
+-this use of 'a' has been long deprecated, and gcc doesn't support it
+-in this manner when using -std=c99. The modern replacement is "%ms".
+-
+-Without this change, iscan couldn't read the interpreter file, in turn
+-breaking all scanners that require plugins.
+---- backend/cfg-obj.c.orig	2020-03-19 01:27:17.254762077 +0100
+-+++ backend/cfg-obj.c	2020-03-19 02:01:52.293329873 +0100
+-@@ -1026,7 +1026,7 @@
+-       char *vendor = NULL;
+-       char *model  = NULL;
+- 
+--      sscanf (string, "%*s %as %as", &vendor, &model);
+-+      sscanf (string, "%*s %ms %ms", &vendor, &model);
+- 
+-       if (list_append (_cfg->seen[CFG_KEY_SCSI], info))
+-         {
+-@@ -1108,10 +1112,10 @@
+-       char *library  = NULL;
+-       char *firmware = NULL;
+- 
+--      sscanf (string, "%*s %*s %x %x %as %as",
+-+      sscanf (string, "%*s %*s %x %x %ms %ms",
+-               &vendor, &product, &library, &firmware);
+- 
+-       if (library && _cfg_have_interpreter (library, firmware)
+-           && list_append (_cfg->seen[CFG_KEY_INTERPRETER], info))
+-         {
+- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9826390c0387..30dd74ace2bb 100644
+index 30dd74ace2bb..333cd294738a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15385,8 +15385,6 @@ with pkgs;
+@@ -15383,8 +15383,6 @@ with pkgs;
  
-   epkowa = callPackage ../misc/drivers/epkowa { };
+   hjson = with python3Packages; toPythonApplication hjson;
  
--  utsushi = callPackage ../misc/drivers/utsushi { };
+-  epkowa = callPackage ../misc/drivers/epkowa { };
 -
    image_optim = callPackage ../applications/graphics/image_optim { inherit (nodePackages) svgo; };
  
