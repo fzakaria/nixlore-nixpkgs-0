@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Thu, 21 Aug 2025 18:13:56 +0000
-Message-ID: <435547.rc2291805361@nixpkgs.nixlore.dev>
-In-Reply-To: <435547.patch.534d41ee9c97@nixpkgs.nixlore.dev>
-References: <435547@nixpkgs.nixlore.dev> <435547.patch.534d41ee9c97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
+Date: Thu, 21 Aug 2025 18:16:51 +0000
+Message-ID: <435096.c3211627471@nixpkgs.nixlore.dev>
+In-Reply-To: <435096@nixpkgs.nixlore.dev>
+References: <435096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#discussion_r2291805361
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#issuecomment-3211627471
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-> @@ -43,6 +49,14 @@ jobs:
-> [...]
->  
-> +  merge-group:
-> +    if: needs.prepare.outputs.merge-group
-> +    name: Merge Group
-> +    needs: [prepare]
-> +    uses: ./.github/workflows/merge-group.yml
-> +    secrets:
-> +      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-
-Same
+Fair enough, I just wanted to bring in my perspective as developer (The last tagged bazel 6 release is https://github.com/bazelbuild/bazel/releases/tag/6.5.0 from January 2024, so it is not that there is a lot of churn.)
