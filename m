@@ -1,27 +1,20 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jocalsend: 1.6.1803 -> 1.6.18033
-Date: Thu, 21 Aug 2025 19:58:06 +0000
-Message-ID: <435645.c3211906656@nixpkgs.nixlore.dev>
-In-Reply-To: <435645@nixpkgs.nixlore.dev>
-References: <435645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] actions/checkout: parallelize checkout of multiple commits on tmpfs
+Date: Thu, 21 Aug 2025 19:58:15 +0000
+Message-ID: <435651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435645#issuecomment-3211906656
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435651
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #435526.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435645`
-Commit: `1edc24ddd3b1f889ddbf5f22add9d328fd9b1471`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jocalsend
+GitHub: https://github.com/NixOS/nixpkgs/pull/435651
+base-commit: c8906471bb81e0cf14af5f7f60ee2fd0880e5ae3
