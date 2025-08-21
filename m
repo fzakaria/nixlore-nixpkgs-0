@@ -1,126 +1,205 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/31] nixos-icons: move to by-name
-Date: Thu, 21 Aug 2025 08:34:17 +0000
-Message-ID: <435514.patch.047dd7b524da@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/31] nix-update-source: move to by-name
+Date: Thu, 21 Aug 2025 08:34:18 +0000
+Message-ID: <435514.patch.66beef4e3307@nixpkgs.nixlore.dev>
 In-Reply-To: <435514@nixpkgs.nixlore.dev>
 References: <435514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/047dd7b524da8dd2da3da887a4d6b50829a11cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/66beef4e3307ebfef972c7ff3740d45901f1a094
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-icons/package.nix | 40 +++++++++++++++++++++++++
- pkgs/data/misc/nixos-artwork/icons.nix  | 40 -------------------------
- pkgs/top-level/all-packages.nix         |  1 -
- 3 files changed, 40 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/ni/nixos-icons/package.nix
- delete mode 100644 pkgs/data/misc/nixos-artwork/icons.nix
+ pkgs/by-name/ni/nix-update-source/package.nix | 79 +++++++++++++++++++
+ .../nix-update-source/default.nix             | 79 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 79 insertions(+), 81 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nix-update-source/package.nix
+ delete mode 100644 pkgs/tools/package-management/nix-update-source/default.nix
 
-diff --git a/pkgs/by-name/ni/nixos-icons/package.nix b/pkgs/by-name/ni/nixos-icons/package.nix
+diff --git a/pkgs/by-name/ni/nix-update-source/package.nix b/pkgs/by-name/ni/nix-update-source/package.nix
 new file mode 100644
-index 000000000000..8a9ed3d40a84
+index 000000000000..2e57d68dd1a3
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixos-icons/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/ni/nix-update-source/package.nix
+@@ -0,0 +1,79 @@
 +{
-+  stdenv,
 +  lib,
++  pkgs,
 +  fetchFromGitHub,
-+  imagemagick,
++  python3Packages,
++  nix-prefetch-scripts,
++  runtimeShell,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nixos-icons";
-+  version = "0-unstable-2024-04-10";
++python3Packages.buildPythonApplication rec {
++  pname = "nix-update-source";
++  version = "0.7.0";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "NixOS";
-+    repo = "nixos-artwork";
-+    rev = "f84c13adae08e860a7c3f76ab3a9bef916d276cc";
-+    hash = "sha256-lO/2dLGK2f9pzLHudRIs4PUcGUliy7kfyt9r4CbhbVg=";
++    hash = "sha256-+49Yb+rZ3CzFnwEpwj5xrcMUVBiYOJtCk9YeZ15IM/U=";
++    owner = "timbertson";
++    repo = "nix-update-source";
++    rev = "version-${version}";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/icons";
++  propagatedBuildInputs = [ nix-prefetch-scripts ];
 +
-+  strictDeps = true;
++  doCheck = false;
 +
-+  nativeBuildInputs = [
-+    imagemagick
-+  ];
++  passthru = {
++    # NOTE: `fetch` should not be used within nixpkgs because it
++    # uses a non-idiomatic structure. It is provided for use by
++    # out-of-tree nix derivations.
++    fetch =
++      path:
++      let
++        fetchers = {
++          # whitelist of allowed fetchers
++          inherit (pkgs) fetchgit fetchurl fetchFromGitHub;
++        };
++        json = lib.importJSON path;
++        fetchFn = builtins.getAttr json.fetch.fn fetchers;
++        src = fetchFn json.fetch.args;
++      in
++      json
++      // json.fetch
++      // {
++        inherit src;
++        overrideSrc =
++          drv:
++          lib.overrideDerivation drv (orig: {
++            inherit src;
++          });
++      };
 +
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "Icons of the Nix logo, in Freedesktop Icon Directory Layout";
-+    homepage = "https://github.com/NixOS/nixos-artwork";
-+    license = licenses.cc-by-40;
-+    maintainers = [ ];
-+    platforms = platforms.all;
++    updateScript = [
++      runtimeShell
++      "-c"
++      ''
++        set -e
++        echo
++        cd ${toString ./.}
++        ${pkgs.nix-update-source}/bin/nix-update-source \
++          --prompt version \
++          --replace-attr version \
++          --set owner timbertson \
++          --set repo nix-update-source \
++          --set type fetchFromGitHub \
++          --set rev 'version-{version}' \
++          --nix-literal rev 'version-''${version}'\
++          --modify-nix default.nix
++      ''
++    ];
 +  };
-+})
-diff --git a/pkgs/data/misc/nixos-artwork/icons.nix b/pkgs/data/misc/nixos-artwork/icons.nix
++
++  meta = {
++    homepage = "https://github.com/timbertson/nix-update-source";
++    description = "Utility to automate updating of nix derivation sources";
++    maintainers = with lib.maintainers; [ timbertson ];
++    license = lib.licenses.mit;
++    mainProgram = "nix-update-source";
++  };
++}
+diff --git a/pkgs/tools/package-management/nix-update-source/default.nix b/pkgs/tools/package-management/nix-update-source/default.nix
 deleted file mode 100644
-index 8a9ed3d40a84..000000000000
---- a/pkgs/data/misc/nixos-artwork/icons.nix
+index 2e57d68dd1a3..000000000000
+--- a/pkgs/tools/package-management/nix-update-source/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,79 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  pkgs,
 -  fetchFromGitHub,
--  imagemagick,
+-  python3Packages,
+-  nix-prefetch-scripts,
+-  runtimeShell,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "nixos-icons";
--  version = "0-unstable-2024-04-10";
+-python3Packages.buildPythonApplication rec {
+-  pname = "nix-update-source";
+-  version = "0.7.0";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "NixOS";
--    repo = "nixos-artwork";
--    rev = "f84c13adae08e860a7c3f76ab3a9bef916d276cc";
--    hash = "sha256-lO/2dLGK2f9pzLHudRIs4PUcGUliy7kfyt9r4CbhbVg=";
+-    hash = "sha256-+49Yb+rZ3CzFnwEpwj5xrcMUVBiYOJtCk9YeZ15IM/U=";
+-    owner = "timbertson";
+-    repo = "nix-update-source";
+-    rev = "version-${version}";
 -  };
 -
--  sourceRoot = "${finalAttrs.src.name}/icons";
+-  propagatedBuildInputs = [ nix-prefetch-scripts ];
 -
--  strictDeps = true;
+-  doCheck = false;
 -
--  nativeBuildInputs = [
--    imagemagick
--  ];
+-  passthru = {
+-    # NOTE: `fetch` should not be used within nixpkgs because it
+-    # uses a non-idiomatic structure. It is provided for use by
+-    # out-of-tree nix derivations.
+-    fetch =
+-      path:
+-      let
+-        fetchers = {
+-          # whitelist of allowed fetchers
+-          inherit (pkgs) fetchgit fetchurl fetchFromGitHub;
+-        };
+-        json = lib.importJSON path;
+-        fetchFn = builtins.getAttr json.fetch.fn fetchers;
+-        src = fetchFn json.fetch.args;
+-      in
+-      json
+-      // json.fetch
+-      // {
+-        inherit src;
+-        overrideSrc =
+-          drv:
+-          lib.overrideDerivation drv (orig: {
+-            inherit src;
+-          });
+-      };
 -
--  makeFlags = [
--    "prefix=${placeholder "out"}"
--  ];
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "Icons of the Nix logo, in Freedesktop Icon Directory Layout";
--    homepage = "https://github.com/NixOS/nixos-artwork";
--    license = licenses.cc-by-40;
--    maintainers = [ ];
--    platforms = platforms.all;
+-    updateScript = [
+-      runtimeShell
+-      "-c"
+-      ''
+-        set -e
+-        echo
+-        cd ${toString ./.}
+-        ${pkgs.nix-update-source}/bin/nix-update-source \
+-          --prompt version \
+-          --replace-attr version \
+-          --set owner timbertson \
+-          --set repo nix-update-source \
+-          --set type fetchFromGitHub \
+-          --set rev 'version-{version}' \
+-          --nix-literal rev 'version-''${version}'\
+-          --modify-nix default.nix
+-      ''
+-    ];
 -  };
--})
+-
+-  meta = {
+-    homepage = "https://github.com/timbertson/nix-update-source";
+-    description = "Utility to automate updating of nix derivation sources";
+-    maintainers = with lib.maintainers; [ timbertson ];
+-    license = lib.licenses.mit;
+-    mainProgram = "nix-update-source";
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e4df9fee27b..9c446bee8cce 100644
+index 9c446bee8cce..79dd5ea3f44f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15633,7 +15633,6 @@ with pkgs;
-   nixpkgs-manual = callPackage ../../doc/doc-support/package.nix { };
+@@ -15614,8 +15614,6 @@ with pkgs;
+     nix-prefetch-scripts
+     ;
  
-   nixos-artwork = callPackage ../data/misc/nixos-artwork { };
--  nixos-icons = callPackage ../data/misc/nixos-artwork/icons.nix { };
+-  nix-update-source = callPackage ../tools/package-management/nix-update-source { };
+-
+   nix-tree = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-tree);
  
-   nixos-rebuild = callPackage ../os-specific/linux/nixos-rebuild { };
- 
+   nix-serve-ng =
