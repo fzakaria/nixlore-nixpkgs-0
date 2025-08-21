@@ -1,31 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.buildRustPackage: miscelaneous modernization to unify `unpackPhase` and `cargoDeps.unpackPhase`
-Date: Thu, 21 Aug 2025 13:43:54 +0000
-Message-ID: <435278.rc2291119051@nixpkgs.nixlore.dev>
-In-Reply-To: <435278.patch.cdb722fa01b2@nixpkgs.nixlore.dev>
-References: <435278@nixpkgs.nixlore.dev> <435278.patch.cdb722fa01b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_{24,25}: Fully bootstrap from source on supported platforms
+Date: Thu, 21 Aug 2025 13:46:44 +0000
+Message-ID: <435345.rc2291127592@nixpkgs.nixlore.dev>
+In-Reply-To: <435345.rc2290531807@nixpkgs.nixlore.dev>
+References: <435345@nixpkgs.nixlore.dev> <435345.rc2290531807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435278#discussion_r2291119051
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435345#discussion_r2291127592
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -77,11 +84,19 @@ lib.extendMkDerivation {
+> diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+> @@ -0,0 +1,192 @@
 > [...]
-> +        PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
-> +        RUST_LOG = logLevel;
-> +        RUSTFLAGS =
-> +          lib.optionalString (
-> +            stdenv.hostPlatform.isDarwin && buildType == "debug"
-> +          ) "-C split-debuginfo=packed "
-> +          # Workaround the existing RUSTFLAGS specified as a list.
-> +          + interpolateString (args.RUSTFLAGS or "");
+> +
+> +  # We need a target compiler which is still runnable at build time,
+> +  # to handle the cross-building case where build != host == target
+> +  targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
+> +
+> +  isCross = stdenv.buildPlatform != stdenv.targetPlatform;
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
 
-Is this specification as a list already happening or an extension? The previous code didn't do that, so I suspect that this would be a bug fix, if there were already cases for it?
-
-With this upper-case spelling, I'd argue that this should be treated as an environment variable and thus lists should not be supported anywhere.
-
-If we want a structured way to specify them, this should be come `rustFlags`?
+Probably not, if you look down at like 37 you'll notice that it needs specific variables from the `cc` so I don't think this will work. While `gccgo` has the `libc` output that could fix this, regular go builds do not. Therefore, it's easier to just use a stdenv with CC. Good idea though!
