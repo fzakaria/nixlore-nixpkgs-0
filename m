@@ -1,24 +1,24 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: Add option to auto vacuum the Nix DB
-Date: Thu, 21 Aug 2025 12:40:00 +0000
-Message-ID: <435438.rc2290939310@nixpkgs.nixlore.dev>
-In-Reply-To: <435438.rc2289720221@nixpkgs.nixlore.dev>
-References: <435438@nixpkgs.nixlore.dev> <435438.rc2289720221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tutanota-desktop: 299.250725.1 -> 301.250806.1, adopt
+Date: Thu, 21 Aug 2025 12:40:13 +0000
+Message-ID: <435402.c3210438011@nixpkgs.nixlore.dev>
+In-Reply-To: <435402@nixpkgs.nixlore.dev>
+References: <435402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435438#discussion_r2290939310
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435402#issuecomment-3210438011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-> @@ -233,6 +242,9 @@ in
->          LimitNOFILE = 1048576;
->          Delegate = "yes";
->          DelegateSubgroup = "supervisor";
-> +      }
-> +      // lib.optionalAttrs cfg.vacuumDB {
-> +        ExecStartPre = "-${lib.getBin pkgs.sqlite}/bin/sqlite3 /nix/var/nix/db/db.sqlite VACUUM";
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-I vaguely remember that paths have to be in `ExecSearchPath` for `ExecStartPre` to find the executable. But that option might conflict with nixos's `.path` option.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-435402-to-release-25.05 origin/release-25.05
+cd .worktree/backport-435402-to-release-25.05
+git switch --create backport-435402-to-release-25.05
+git cherry-pick -x 61accd1d09b6269bed42aaf792466152d60e4859 feb7fb167804cb9378a1ac67d674c806e3636437 f1bd6cc5832761dc9cf93ff5ffb1aaf5331b9324
+```
