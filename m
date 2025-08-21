@@ -1,114 +1,136 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/40] gowitness: move to by-name
-Date: Thu, 21 Aug 2025 16:51:15 +0000
-Message-ID: <435614.patch.af5e7a53c98d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/40] gotrue-supabase: move to by-name
+Date: Thu, 21 Aug 2025 16:51:16 +0000
+Message-ID: <435614.patch.58aa71747c70@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/af5e7a53c98d8c8d0f7ceb296c05458255c8dee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/58aa71747c70e63ba53c81dd949d6e2e1853297c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gowitness/package.nix     | 33 +++++++++++++++++++++++
- pkgs/tools/security/gowitness/default.nix | 33 -----------------------
- pkgs/top-level/all-packages.nix           |  4 ---
- 3 files changed, 33 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/go/gowitness/package.nix
- delete mode 100644 pkgs/tools/security/gowitness/default.nix
+ pkgs/by-name/go/gotrue-supabase/package.nix | 45 +++++++++++++++++++++
+ pkgs/tools/security/gotrue/supabase.nix     | 45 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/go/gotrue-supabase/package.nix
+ delete mode 100644 pkgs/tools/security/gotrue/supabase.nix
 
-diff --git a/pkgs/by-name/go/gowitness/package.nix b/pkgs/by-name/go/gowitness/package.nix
+diff --git a/pkgs/by-name/go/gotrue-supabase/package.nix b/pkgs/by-name/go/gotrue-supabase/package.nix
 new file mode 100644
-index 000000000000..98283599f457
+index 000000000000..4c21985ec1a6
 --- /dev/null
-+++ b/pkgs/by-name/go/gowitness/package.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/by-name/go/gotrue-supabase/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  buildGo123Module,
++  buildGoModule,
 +  fetchFromGitHub,
++  testers,
++  gotrue-supabase,
 +}:
 +
-+buildGo123Module rec {
-+  pname = "gowitness";
-+  version = "3.0.5";
++buildGoModule rec {
++  pname = "auth";
++  version = "2.178.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "sensepost";
-+    repo = "gowitness";
-+    tag = version;
-+    hash = "sha256-oEEq4f5G0kOpaj4KORbVhZqW4RPkBXC33PXYUHhoMxo=";
++    owner = "supabase";
++    repo = "auth";
++    rev = "v${version}";
++    hash = "sha256-slWPSlyiAxaxT0zXQrMCCfpVFeU3bWqflDu3n5WBGsk=";
 +  };
 +
-+  vendorHash = "sha256-2hG+93LzJ+kUVCOXFGk83Asvn7zLWq2BSqrq+eOJhQ0=";
++  vendorHash = "sha256-1SUih8uhHvxVf+gp5S4MJZctoxyUct3e/rRK/cZEfEI=";
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
++    "-X github.com/supabase/auth/internal/utilities.Version=${version}"
 +  ];
 +
++  # integration tests require network to connect to postgres database
++  doCheck = false;
++
++  passthru.tests.version = testers.testVersion {
++    package = gotrue-supabase;
++    command = "auth version";
++    inherit version;
++  };
++
 +  meta = with lib; {
-+    description = "Web screenshot utility";
-+    homepage = "https://github.com/sensepost/gowitness";
-+    changelog = "https://github.com/sensepost/gowitness/releases/tag/${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "gowitness";
++    homepage = "https://github.com/supabase/auth";
++    description = "JWT based API for managing users and issuing JWT tokens";
++    mainProgram = "auth";
++    changelog = "https://github.com/supabase/auth/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ urandom ];
 +  };
 +}
-diff --git a/pkgs/tools/security/gowitness/default.nix b/pkgs/tools/security/gowitness/default.nix
+diff --git a/pkgs/tools/security/gotrue/supabase.nix b/pkgs/tools/security/gotrue/supabase.nix
 deleted file mode 100644
-index 58e369c78a25..000000000000
---- a/pkgs/tools/security/gowitness/default.nix
+index 4c21985ec1a6..000000000000
+--- a/pkgs/tools/security/gotrue/supabase.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
 -  fetchFromGitHub,
+-  testers,
+-  gotrue-supabase,
 -}:
 -
 -buildGoModule rec {
--  pname = "gowitness";
--  version = "3.0.5";
+-  pname = "auth";
+-  version = "2.178.0";
 -
 -  src = fetchFromGitHub {
--    owner = "sensepost";
--    repo = "gowitness";
--    tag = version;
--    hash = "sha256-oEEq4f5G0kOpaj4KORbVhZqW4RPkBXC33PXYUHhoMxo=";
+-    owner = "supabase";
+-    repo = "auth";
+-    rev = "v${version}";
+-    hash = "sha256-slWPSlyiAxaxT0zXQrMCCfpVFeU3bWqflDu3n5WBGsk=";
 -  };
 -
--  vendorHash = "sha256-2hG+93LzJ+kUVCOXFGk83Asvn7zLWq2BSqrq+eOJhQ0=";
+-  vendorHash = "sha256-1SUih8uhHvxVf+gp5S4MJZctoxyUct3e/rRK/cZEfEI=";
 -
 -  ldflags = [
 -    "-s"
 -    "-w"
+-    "-X github.com/supabase/auth/internal/utilities.Version=${version}"
 -  ];
 -
+-  # integration tests require network to connect to postgres database
+-  doCheck = false;
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = gotrue-supabase;
+-    command = "auth version";
+-    inherit version;
+-  };
+-
 -  meta = with lib; {
--    description = "Web screenshot utility";
--    homepage = "https://github.com/sensepost/gowitness";
--    changelog = "https://github.com/sensepost/gowitness/releases/tag/${version}";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ fab ];
--    mainProgram = "gowitness";
+-    homepage = "https://github.com/supabase/auth";
+-    description = "JWT based API for managing users and issuing JWT tokens";
+-    mainProgram = "auth";
+-    changelog = "https://github.com/supabase/auth/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ urandom ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26999dd5ecb3..a5d53065ffd2 100644
+index a5d53065ffd2..1c2b27c1dea4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15367,10 +15367,6 @@ with pkgs;
+@@ -15365,8 +15365,6 @@ with pkgs;
  
-   gotrue-supabase = callPackage ../tools/security/gotrue/supabase.nix { };
+   gotrue = callPackage ../tools/security/gotrue { };
  
--  gowitness = callPackage ../tools/security/gowitness {
--    buildGoModule = buildGo123Module;
--  };
+-  gotrue-supabase = callPackage ../tools/security/gotrue/supabase.nix { };
 -
    helmfile-wrapped = helmfile.override {
      inherit (kubernetes-helm-wrapped.passthru) pluginsDir;
