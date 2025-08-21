@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] various: move to by-name
-Date: Thu, 21 Aug 2025 20:29:21 +0000
-Message-ID: <435614.merged.1755808161@nixpkgs.nixlore.dev>
-In-Reply-To: <435614@nixpkgs.nixlore.dev>
-References: <435614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipes-rs: 1.6.3 -> 1.6.4
+Date: Thu, 21 Aug 2025 20:32:52 +0000
+Message-ID: <435573.r3142193433@nixpkgs.nixlore.dev>
+In-Reply-To: <435573@nixpkgs.nixlore.dev>
+References: <435573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435573#pullrequestreview-3142193433
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 255d59e7132c88c3de70cacd63930adb9dad7f76.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
