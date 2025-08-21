@@ -1,205 +1,206 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] nix-update-source: move to by-name
-Date: Thu, 21 Aug 2025 08:34:18 +0000
-Message-ID: <435514.patch.66beef4e3307@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] nix-index: move to by-name
+Date: Thu, 21 Aug 2025 08:34:19 +0000
+Message-ID: <435514.patch.6b1428a02c31@nixpkgs.nixlore.dev>
 In-Reply-To: <435514@nixpkgs.nixlore.dev>
 References: <435514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/66beef4e3307ebfef972c7ff3740d45901f1a094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/6b1428a02c31b5437454e7496fcf287cacc9c051
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-update-source/package.nix | 79 +++++++++++++++++++
- .../nix-update-source/default.nix             | 79 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 79 insertions(+), 81 deletions(-)
- create mode 100644 pkgs/by-name/ni/nix-update-source/package.nix
- delete mode 100644 pkgs/tools/package-management/nix-update-source/default.nix
+ .../ni/nix-index-unwrapped/package.nix        | 51 +++++++++++++++++++
+ pkgs/by-name/ni/nix-index/package.nix         | 20 ++++++++
+ .../package-management/nix-index/default.nix  | 51 -------------------
+ .../package-management/nix-index/wrapper.nix  | 20 --------
+ pkgs/top-level/all-packages.nix               |  3 --
+ 5 files changed, 71 insertions(+), 74 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nix-index-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/ni/nix-index/package.nix
+ delete mode 100644 pkgs/tools/package-management/nix-index/default.nix
+ delete mode 100644 pkgs/tools/package-management/nix-index/wrapper.nix
 
-diff --git a/pkgs/by-name/ni/nix-update-source/package.nix b/pkgs/by-name/ni/nix-update-source/package.nix
+diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
 new file mode 100644
-index 000000000000..2e57d68dd1a3
+index 000000000000..36aba06ad9e3
 --- /dev/null
-+++ b/pkgs/by-name/ni/nix-update-source/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
-+  pkgs,
++  rustPlatform,
 +  fetchFromGitHub,
-+  python3Packages,
-+  nix-prefetch-scripts,
-+  runtimeShell,
++  pkg-config,
++  openssl,
++  curl,
++  sqlite,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "nix-update-source";
-+  version = "0.7.0";
-+  format = "setuptools";
++rustPlatform.buildRustPackage rec {
++  pname = "nix-index";
++  version = "0.1.9";
 +
 +  src = fetchFromGitHub {
-+    hash = "sha256-+49Yb+rZ3CzFnwEpwj5xrcMUVBiYOJtCk9YeZ15IM/U=";
-+    owner = "timbertson";
-+    repo = "nix-update-source";
-+    rev = "version-${version}";
++    owner = "nix-community";
++    repo = "nix-index";
++    rev = "v${version}";
++    hash = "sha256-kOVmgST/D3zNOcGVu1ReuPuVrUx41iRK4rs59lqYX74=";
 +  };
 +
-+  propagatedBuildInputs = [ nix-prefetch-scripts ];
++  cargoHash = "sha256-0yrTPrxN/4TOALqpQ5GW7LXKisc8msx3DvEpg8uO+IQ=";
 +
-+  doCheck = false;
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    openssl
++    curl
++    sqlite
++  ];
 +
-+  passthru = {
-+    # NOTE: `fetch` should not be used within nixpkgs because it
-+    # uses a non-idiomatic structure. It is provided for use by
-+    # out-of-tree nix derivations.
-+    fetch =
-+      path:
-+      let
-+        fetchers = {
-+          # whitelist of allowed fetchers
-+          inherit (pkgs) fetchgit fetchurl fetchFromGitHub;
-+        };
-+        json = lib.importJSON path;
-+        fetchFn = builtins.getAttr json.fetch.fn fetchers;
-+        src = fetchFn json.fetch.args;
-+      in
-+      json
-+      // json.fetch
-+      // {
-+        inherit src;
-+        overrideSrc =
-+          drv:
-+          lib.overrideDerivation drv (orig: {
-+            inherit src;
-+          });
-+      };
++  postInstall = ''
++    substituteInPlace command-not-found.sh \
++      --subst-var out
++    install -Dm555 command-not-found.sh -t $out/etc/profile.d
++    substituteInPlace command-not-found.nu \
++      --subst-var out
++    install -Dm555 command-not-found.nu -t $out/etc/profile.d
++  '';
 +
-+    updateScript = [
-+      runtimeShell
-+      "-c"
-+      ''
-+        set -e
-+        echo
-+        cd ${toString ./.}
-+        ${pkgs.nix-update-source}/bin/nix-update-source \
-+          --prompt version \
-+          --replace-attr version \
-+          --set owner timbertson \
-+          --set repo nix-update-source \
-+          --set type fetchFromGitHub \
-+          --set rev 'version-{version}' \
-+          --nix-literal rev 'version-''${version}'\
-+          --modify-nix default.nix
-+      ''
++  meta = with lib; {
++    description = "Files database for nixpkgs";
++    homepage = "https://github.com/nix-community/nix-index";
++    changelog = "https://github.com/nix-community/nix-index/blob/${src.rev}/CHANGELOG.md";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [
++      bennofs
++      figsoda
++      ncfavier
 +    ];
 +  };
-+
-+  meta = {
-+    homepage = "https://github.com/timbertson/nix-update-source";
-+    description = "Utility to automate updating of nix derivation sources";
-+    maintainers = with lib.maintainers; [ timbertson ];
-+    license = lib.licenses.mit;
-+    mainProgram = "nix-update-source";
-+  };
 +}
-diff --git a/pkgs/tools/package-management/nix-update-source/default.nix b/pkgs/tools/package-management/nix-update-source/default.nix
+diff --git a/pkgs/by-name/ni/nix-index/package.nix b/pkgs/by-name/ni/nix-index/package.nix
+new file mode 100644
+index 000000000000..075d3fb8fb3b
+--- /dev/null
++++ b/pkgs/by-name/ni/nix-index/package.nix
+@@ -0,0 +1,20 @@
++{
++  lib,
++  symlinkJoin,
++  nix-index-unwrapped,
++  makeWrapper,
++  nix,
++}:
++
++symlinkJoin {
++  inherit (nix-index-unwrapped) name meta;
++
++  paths = [ nix-index-unwrapped ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postBuild = ''
++    wrapProgram $out/bin/nix-index \
++      --prefix PATH : ${lib.makeBinPath [ nix ]}
++  '';
++}
+diff --git a/pkgs/tools/package-management/nix-index/default.nix b/pkgs/tools/package-management/nix-index/default.nix
 deleted file mode 100644
-index 2e57d68dd1a3..000000000000
---- a/pkgs/tools/package-management/nix-update-source/default.nix
+index 36aba06ad9e3..000000000000
+--- a/pkgs/tools/package-management/nix-index/default.nix
 +++ /dev/null
-@@ -1,79 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
 -  lib,
--  pkgs,
+-  rustPlatform,
 -  fetchFromGitHub,
--  python3Packages,
--  nix-prefetch-scripts,
--  runtimeShell,
+-  pkg-config,
+-  openssl,
+-  curl,
+-  sqlite,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "nix-update-source";
--  version = "0.7.0";
--  format = "setuptools";
+-rustPlatform.buildRustPackage rec {
+-  pname = "nix-index";
+-  version = "0.1.9";
 -
 -  src = fetchFromGitHub {
--    hash = "sha256-+49Yb+rZ3CzFnwEpwj5xrcMUVBiYOJtCk9YeZ15IM/U=";
--    owner = "timbertson";
--    repo = "nix-update-source";
--    rev = "version-${version}";
+-    owner = "nix-community";
+-    repo = "nix-index";
+-    rev = "v${version}";
+-    hash = "sha256-kOVmgST/D3zNOcGVu1ReuPuVrUx41iRK4rs59lqYX74=";
 -  };
 -
--  propagatedBuildInputs = [ nix-prefetch-scripts ];
+-  cargoHash = "sha256-0yrTPrxN/4TOALqpQ5GW7LXKisc8msx3DvEpg8uO+IQ=";
 -
--  doCheck = false;
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    openssl
+-    curl
+-    sqlite
+-  ];
 -
--  passthru = {
--    # NOTE: `fetch` should not be used within nixpkgs because it
--    # uses a non-idiomatic structure. It is provided for use by
--    # out-of-tree nix derivations.
--    fetch =
--      path:
--      let
--        fetchers = {
--          # whitelist of allowed fetchers
--          inherit (pkgs) fetchgit fetchurl fetchFromGitHub;
--        };
--        json = lib.importJSON path;
--        fetchFn = builtins.getAttr json.fetch.fn fetchers;
--        src = fetchFn json.fetch.args;
--      in
--      json
--      // json.fetch
--      // {
--        inherit src;
--        overrideSrc =
--          drv:
--          lib.overrideDerivation drv (orig: {
--            inherit src;
--          });
--      };
+-  postInstall = ''
+-    substituteInPlace command-not-found.sh \
+-      --subst-var out
+-    install -Dm555 command-not-found.sh -t $out/etc/profile.d
+-    substituteInPlace command-not-found.nu \
+-      --subst-var out
+-    install -Dm555 command-not-found.nu -t $out/etc/profile.d
+-  '';
 -
--    updateScript = [
--      runtimeShell
--      "-c"
--      ''
--        set -e
--        echo
--        cd ${toString ./.}
--        ${pkgs.nix-update-source}/bin/nix-update-source \
--          --prompt version \
--          --replace-attr version \
--          --set owner timbertson \
--          --set repo nix-update-source \
--          --set type fetchFromGitHub \
--          --set rev 'version-{version}' \
--          --nix-literal rev 'version-''${version}'\
--          --modify-nix default.nix
--      ''
+-  meta = with lib; {
+-    description = "Files database for nixpkgs";
+-    homepage = "https://github.com/nix-community/nix-index";
+-    changelog = "https://github.com/nix-community/nix-index/blob/${src.rev}/CHANGELOG.md";
+-    license = with licenses; [ bsd3 ];
+-    maintainers = with maintainers; [
+-      bennofs
+-      figsoda
+-      ncfavier
 -    ];
 -  };
+-}
+diff --git a/pkgs/tools/package-management/nix-index/wrapper.nix b/pkgs/tools/package-management/nix-index/wrapper.nix
+deleted file mode 100644
+index 075d3fb8fb3b..000000000000
+--- a/pkgs/tools/package-management/nix-index/wrapper.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{
+-  lib,
+-  symlinkJoin,
+-  nix-index-unwrapped,
+-  makeWrapper,
+-  nix,
+-}:
 -
--  meta = {
--    homepage = "https://github.com/timbertson/nix-update-source";
--    description = "Utility to automate updating of nix derivation sources";
--    maintainers = with lib.maintainers; [ timbertson ];
--    license = lib.licenses.mit;
--    mainProgram = "nix-update-source";
--  };
+-symlinkJoin {
+-  inherit (nix-index-unwrapped) name meta;
+-
+-  paths = [ nix-index-unwrapped ];
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postBuild = ''
+-    wrapProgram $out/bin/nix-index \
+-      --prefix PATH : ${lib.makeBinPath [ nix ]}
+-  '';
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c446bee8cce..79dd5ea3f44f 100644
+index 79dd5ea3f44f..52acd4dfae46 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15614,8 +15614,6 @@ with pkgs;
-     nix-prefetch-scripts
-     ;
+@@ -15598,9 +15598,6 @@ with pkgs;
+   nix-info = callPackage ../tools/nix/info { };
+   nix-info-tested = nix-info.override { doCheck = true; };
  
--  nix-update-source = callPackage ../tools/package-management/nix-update-source { };
+-  nix-index-unwrapped = callPackage ../tools/package-management/nix-index { };
+-  nix-index = callPackage ../tools/package-management/nix-index/wrapper.nix { };
 -
-   nix-tree = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-tree);
+   nix-linter = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-linter);
  
-   nix-serve-ng =
+   nix-prefetch-github = with python3Packages; toPythonApplication nix-prefetch-github;
