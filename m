@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] creduce: 2.10.0 -> 2.10.0-unstable-2024-06-01
-Date: Thu, 21 Aug 2025 15:19:41 +0000
-Message-ID: <435063.merged.1755789581@nixpkgs.nixlore.dev>
-In-Reply-To: <435063@nixpkgs.nixlore.dev>
-References: <435063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: add mainProgram
+Date: Thu, 21 Aug 2025 15:21:34 +0000
+Message-ID: <435465.r3141196757@nixpkgs.nixlore.dev>
+In-Reply-To: <435465@nixpkgs.nixlore.dev>
+References: <435465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435063
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435465#pullrequestreview-3141196757
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ba09b58b45ca9e81e43e0ccdcf2368aa4b85000.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
