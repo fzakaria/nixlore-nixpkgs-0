@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gstreamer: 1.26.3 -> 1.26.5
-Date: Thu, 21 Aug 2025 05:12:35 +0000
-Message-ID: <435046.closed.1755753155@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 05:12:37 +0000
+Message-ID: <435046.reopened.1755753157@nixpkgs.nixlore.dev>
 In-Reply-To: <435046@nixpkgs.nixlore.dev>
 References: <435046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
