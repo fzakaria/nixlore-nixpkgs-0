@@ -1,34 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/nixpkgs-vet: use Nix 2.30+ inside sandbox
-Date: Thu, 21 Aug 2025 07:24:19 +0000
-Message-ID: <435499.patch.067ca97d1de3@nixpkgs.nixlore.dev>
-In-Reply-To: <435499@nixpkgs.nixlore.dev>
-References: <435499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.24.0 -> 0.24.1
+Date: Thu, 21 Aug 2025 07:24:56 +0000
+Message-ID: <435373.closed.1755761096@nixpkgs.nixlore.dev>
+In-Reply-To: <435373@nixpkgs.nixlore.dev>
+References: <435373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435499/commits/067ca97d1de354ad6079892e90fc597cbfcc5614
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435373
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the random symlink creation errors.
----
- ci/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/ci/default.nix b/ci/default.nix
-index 0aeb2356e9ae..9be9aa93aea7 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -134,7 +134,9 @@ rec {
-   manual-nixos = (import ../nixos/release.nix { }).manual.${system} or null;
-   manual-nixpkgs = (import ../doc { inherit pkgs; });
-   manual-nixpkgs-tests = (import ../doc { inherit pkgs; }).tests;
--  nixpkgs-vet = pkgs.callPackage ./nixpkgs-vet.nix { };
-+  nixpkgs-vet = pkgs.callPackage ./nixpkgs-vet.nix {
-+    nix = pkgs.nixVersions.latest;
-+  };
-   parse = pkgs.lib.recurseIntoAttrs {
-     latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
-     lix = pkgs.callPackage ./parse.nix { nix = pkgs.lix; };
+Closed without merging.
