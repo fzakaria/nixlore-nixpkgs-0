@@ -1,46 +1,22 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tika: apply patch for CVE-2025-54988
-Date: Thu, 21 Aug 2025 10:45:44 +0000
-Message-ID: <435541.patch.f707d8b65e70@nixpkgs.nixlore.dev>
-In-Reply-To: <435541@nixpkgs.nixlore.dev>
-References: <435541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
+Date: Thu, 21 Aug 2025 10:47:55 +0000
+Message-ID: <435382.rc2290654539@nixpkgs.nixlore.dev>
+In-Reply-To: <435382.rc2289691112@nixpkgs.nixlore.dev>
+References: <435382@nixpkgs.nixlore.dev> <435382.rc2289691112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435541/commits/f707d8b65e702f55d2821df47d89355a860f2d5d
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435382#discussion_r2290654539
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2025/08/20/3
----
- pkgs/by-name/ti/tika/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+> @@ -91,6 +93,7 @@
+>    # we set mpiSupport to false by default.
+>    mpiSupport ? false,
+>    pythonSupport ? false,
+> +  enableVtkDicom ? !stdenv.hostPlatform.isDarwin,
 
-diff --git a/pkgs/by-name/ti/tika/package.nix b/pkgs/by-name/ti/tika/package.nix
-index cbd1309bfbba..7de896b7f477 100644
---- a/pkgs/by-name/ti/tika/package.nix
-+++ b/pkgs/by-name/ti/tika/package.nix
-@@ -5,6 +5,7 @@
-   jdk17,
-   jre17_minimal,
-   fetchFromGitHub,
-+  fetchpatch,
-   makeWrapper,
-   mvnDepsHash ? null,
-   enableGui ? true,
-@@ -49,6 +50,14 @@ maven.buildMavenPackage rec {
-     hash = "sha256-nuiE+MWJNA4PLprAC0vDBadk34TFsVEDBcCZct1XRxo=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2025-54988.patch";
-+      url = "https://github.com/apache/tika/commit/bfee6d5569fe9197c4ea947a96e212825184ca33.patch";
-+      hash = "sha256-LHM2SafZ85f53mWWSbA4ZQ/QSiDeiwNnzAbLGqGQqPM=";
-+    })
-+  ];
-+
-   buildOffline = true;
- 
-   manualMvnArtifacts = [
+I have Tested the darwin build, it's okay
