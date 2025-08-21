@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetchFromRadicle: init
-Date: Thu, 21 Aug 2025 23:17:39 +0000
-Message-ID: <434360.r3142529014@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 23:20:14 +0000
+Message-ID: <434360.merged.1755818414@nixpkgs.nixlore.dev>
 In-Reply-To: <434360@nixpkgs.nixlore.dev>
 References: <434360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360#pullrequestreview-3142529014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434360
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 39f09b02b8e20d96fbd86c94ede7bbe5ae7b7015.
