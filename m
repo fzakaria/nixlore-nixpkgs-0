@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chickenPackages.chickenEggs: Adapt update script to infrastructure changes
-Date: Thu, 21 Aug 2025 08:23:30 +0000
-Message-ID: <433457.c3209522761@nixpkgs.nixlore.dev>
-In-Reply-To: <433457@nixpkgs.nixlore.dev>
-References: <433457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.Appcpanminus: shorten shebangs
+Date: Thu, 21 Aug 2025 09:18:53 +0000
+Message-ID: <433515.c3209701084@nixpkgs.nixlore.dev>
+In-Reply-To: <433515@nixpkgs.nixlore.dev>
+References: <433515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433457#issuecomment-3209522761
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433515#issuecomment-3209701084
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> doesn't allow us to (conveniently) access old egg versions 
-
-I think with the `eggs-5-all` repo that should also be possible. But lets try to use as many latest versions as possible. If one egg needs an older version, maybe we can use a manual override for that.
+`lanraragi` has nixos tests in passthru.tests, so OfBorg fails on darwin
