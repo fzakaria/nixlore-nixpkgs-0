@@ -1,10 +1,10 @@
 From: "thefeiter" <thefeiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdfsam-basic: has files at the root of its $out directory
-Date: Thu, 21 Aug 2025 01:46:34 +0000
-Message-ID: <435448@nixpkgs.nixlore.dev>
+Subject: orca-silicer: has files at the root of its $out directory
+Date: Thu, 21 Aug 2025 01:50:30 +0000
+Message-ID: <435449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435449
 X-GitHub-Login: thefeiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +22,7 @@ The package includes files at the root of its $out directory, increasing the cha
 
 Steps to reproduce the behavior:
 
-1. nix build github:NixOS/nixpkgs#pdfsam-basic
+1. nix build github:NixOS/nixpkgs#orca-slicer
 2. ls -l ./result
 
 
@@ -59,7 +59,7 @@ _No response_
 
 ### Notify maintainers
 
-@1000101 
+@zhaofengli @ovlach @pinpox @liberodark
 
 ---
 
@@ -80,4 +80,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/435448
+GitHub: https://github.com/NixOS/nixpkgs/issues/435449
