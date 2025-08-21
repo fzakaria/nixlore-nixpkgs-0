@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logind: migrate to settings option
-Date: Thu, 21 Aug 2025 22:04:06 +0000
-Message-ID: <435407.c3212206896@nixpkgs.nixlore.dev>
-In-Reply-To: <435407@nixpkgs.nixlore.dev>
-References: <435407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: pass kernel build flags correctly
+Date: Thu, 21 Aug 2025 22:05:57 +0000
+Message-ID: <435553.merged.1755813957@nixpkgs.nixlore.dev>
+In-Reply-To: <435553@nixpkgs.nixlore.dev>
+References: <435553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435407#issuecomment-3212206896
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435553
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco i adjusted the code. But the type `lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;` might be off? Appart from that. Is the new version in the way you like?
+Merged into staging-next as bbcae3946288e9d959a9e427adb37e06ca27d3b1.
