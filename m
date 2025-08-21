@@ -1,22 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java game not finding dependencies
-Date: Thu, 21 Aug 2025 17:07:56 +0000
-Message-ID: <435154.c3211437985@nixpkgs.nixlore.dev>
-In-Reply-To: <435154@nixpkgs.nixlore.dev>
-References: <435154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: pass outpaths via cachix instead of artifacts
+Date: Thu, 21 Aug 2025 17:21:10 +0000
+Message-ID: <435535.rc2291704198@nixpkgs.nixlore.dev>
+In-Reply-To: <435535.patch.c18d1e4af8eb@nixpkgs.nixlore.dev>
+References: <435535@nixpkgs.nixlore.dev> <435535.patch.c18d1e4af8eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435154#issuecomment-3211437985
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435535#discussion_r2291704198
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a package that provides a shared library to your shell basically just amounts forcing the C/C++ compiler to provide `-L${mypackage}/lib` to the linker and `-I${mypackage}/include` to the compiler.
-(Check out the value of `NIX_LDFLAGS` and `NIX_CFLAGS_COMPILE` while in your shell)
+> diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
+> @@ -5,8 +5,6 @@ description: 'Checkout into trusted / untrusted / pinned folders consistently.'
+>  inputs:
+>    merged-as-untrusted-at:
+>      description: "Whether and which SHA to checkout for the merge commit in the ./untrusted folder."
+> -  pinned-from:
+> -    description: "Whether to checkout the pinned nixpkgs for CI and from where (trusted, untrusted)."
 
-However, Java doesn't (and shouldn't) respect these flags.
+I'm glad to see this complexity disappear. So we now always checkout both pinned-trusted and pinned-untrusted?
 
-If you want java (or `dlopen` in general) to find your libraries, you could append your `${mypackage}/lib` to the `LD_LIBRARY_PATH` env var (it's a `:`-separated list)
-
-e.g. you could add `env.LD_LIBRARY_PATH = lib.makeLibraryPath [ mypackage1 mypackage2 ];` to your shell definition.
+Are there any workflows(jobs) that'd benefit from a simple `checkout-pinned` boolean input, though? If so, that'd form a nice middle ground between simplicity and optimization.
