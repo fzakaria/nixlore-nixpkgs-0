@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid-helper: add missing pywayland dependency, wrap adb
-Date: Thu, 21 Aug 2025 13:03:59 +0000
-Message-ID: <431035.merged.1755781439@nixpkgs.nixlore.dev>
-In-Reply-To: <431035@nixpkgs.nixlore.dev>
-References: <431035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source-meta-json-schema: 10.0.0 -> 11.1.1
+Date: Thu, 21 Aug 2025 15:58:59 +0000
+Message-ID: <431003.merged.1755791939@nixpkgs.nixlore.dev>
+In-Reply-To: <431003@nixpkgs.nixlore.dev>
+References: <431003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431003
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d4432063c38265def8cc22394e46020f6857acc.
+Merged into master as 3744254fe21e2489261166ae3b93de3f8b7be155.
