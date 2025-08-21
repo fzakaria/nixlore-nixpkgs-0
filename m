@@ -1,27 +1,24 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
-Date: Thu, 21 Aug 2025 15:03:55 +0000
-Message-ID: <435382.rc2291355342@nixpkgs.nixlore.dev>
-In-Reply-To: <435382.rc2289691202@nixpkgs.nixlore.dev>
-References: <435382@nixpkgs.nixlore.dev> <435382.rc2289691202@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 15:04:25 +0000
+Message-ID: <435382.rc2291356661@nixpkgs.nixlore.dev>
+In-Reply-To: <435382.rc2289691326@nixpkgs.nixlore.dev>
+References: <435382@nixpkgs.nixlore.dev> <435382.rc2289691326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435382#discussion_r2291355342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435382#discussion_r2291356661
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -136,6 +139,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        tag = "v0.8.17";
-> +        hash = "sha256-1lI2qsV4gymWqjeouEHZ5FRlmlh9vimH7J5rzA+eOds=";
-> +      };
-> +    in
-> +    lib.optionalString enableVtkDicom ''
-> +      cp -r ${vtk-dicom} ./Remote/vtkDICOM
-> +      chmod -R +w ./Remote/vtkDICOM
-> +    '';
+> @@ -289,6 +307,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      # mpiSupport
+>      (lib.cmakeBool "VTK_USE_MPI" mpiSupport)
+>      (vtkBool "VTK_GROUP_ENABLE_MPI" mpiSupport)
+> +
+> +    # vtkDicom support
+> +    (lib.cmakeBool "USE_GDCM" enableVtkDicom)
 
-Done.
+Done (although I made the comment "for vtkDicom" instead, hopefully OK).
