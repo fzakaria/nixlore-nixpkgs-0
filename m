@@ -1,37 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: 8.5 -> 8.6
-Date: Thu, 21 Aug 2025 20:06:35 +0000
-Message-ID: <435653.patch.33bdbd0579ac@nixpkgs.nixlore.dev>
-In-Reply-To: <435653@nixpkgs.nixlore.dev>
-References: <435653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jocalsend: 1.6.1803 -> 1.6.18033
+Date: Thu, 21 Aug 2025 20:07:22 +0000
+Message-ID: <435645.r3142132389@nixpkgs.nixlore.dev>
+In-Reply-To: <435645@nixpkgs.nixlore.dev>
+References: <435645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435653/commits/33bdbd0579ac551ffa18d763e3993bc190336ca8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435645#pullrequestreview-3142132389
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.gnu.org/archive/html/info-gnu/2025-08/msg00008.html
----
- pkgs/by-name/na/nano/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index 692053ab7f5d..3d9c8e9c4bee 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -31,11 +31,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "8.5";
-+  version = "8.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
--    hash = "sha256-AAsBHTOcFBr5ZG1DKI9UMl/1xujTnW5IK3h7vGZUwmo=";
-+    hash = "sha256-96v78O7V9XOrUb13pFjzLYL5hZxV6WifgZ2W/hQ3phk=";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
+looks good
+
+Reviewed-by: Cameo007 <Cameo007@users.noreply.github.com>
