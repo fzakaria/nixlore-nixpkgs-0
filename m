@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: patchelf may break libraries when used with separateDebugInfo
-Date: Thu, 21 Aug 2025 18:12:38 +0000
-Message-ID: <434101.c3211615334@nixpkgs.nixlore.dev>
-In-Reply-To: <434101@nixpkgs.nixlore.dev>
-References: <434101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdbg: 3.1.0 -> 3.2.0
+Date: Thu, 21 Aug 2025 21:06:15 +0000
+Message-ID: <434474.c3212069637@nixpkgs.nixlore.dev>
+In-Reply-To: <434474@nixpkgs.nixlore.dev>
+References: <434474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434101#issuecomment-3211615334
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434474#issuecomment-3212069637
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 I was hoping that #433210 would resolve this issue, but it didn't seem to include whatever changed between `patchelf` and `patchelfUnstable` that did fix this.
-
-What's necessary to do an upgrade to the latest release of `patchelf`?
+FWIW I've basically never used kdb, I probably shouldn't be maintainer of this
