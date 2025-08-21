@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] mautrix-slack: 0.2.1 -> 0.2.3
-Date: Thu, 21 Aug 2025 14:58:07 +0000
-Message-ID: <435409.merged.1755788287@nixpkgs.nixlore.dev>
-In-Reply-To: <435409@nixpkgs.nixlore.dev>
-References: <435409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lanraragi: 0.9.41 -> 0.9.50
+Date: Thu, 21 Aug 2025 15:00:24 +0000
+Message-ID: <435119.c3210981356@nixpkgs.nixlore.dev>
+In-Reply-To: <435119@nixpkgs.nixlore.dev>
+References: <435119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435409
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435119#issuecomment-3210981356
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5184076089a660a32890abda33b8334b51821a81.
+> Should we wait for the other PRs to get merged or should it be done here
+
+I merged the other PR :)
