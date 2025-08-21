@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mccurdyc" <mccurdyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-gyp: 11.3.0 -> 11.4.1
-Date: Thu, 21 Aug 2025 21:44:11 +0000
-Message-ID: <435654.merged.1755812651@nixpkgs.nixlore.dev>
-In-Reply-To: <435654@nixpkgs.nixlore.dev>
-References: <435654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] envoy: switch default WASM runtime to wasmtime
+Date: Thu, 21 Aug 2025 21:45:28 +0000
+Message-ID: <435633.c3212170929@nixpkgs.nixlore.dev>
+In-Reply-To: <435633@nixpkgs.nixlore.dev>
+References: <435633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435654
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435633#issuecomment-3212170929
+X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e987fe735e63dde3034208e6441dbd5b7b0c681e.
+@RossSmyth I don't disagree about which is "better" ❤️ . I don't have experience with either, but I am more aware of V8 and wasmtime and therefore, those were what I initially reached for and was confused by the original default of WAMR.
+
+When discussing which should be the default, we should probably prefer the priority list that Envoy follows:
+
+https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/wasm/v3/wasm.proto#envoy-v3-api-field-extensions-wasm-v3-vmconfig-runtime
+
+> The priority to search for the available engine is: v8 -> wasmtime -> wamr.
+
+https://github.com/user-attachments/assets/a5bca16d-17da-4343-8a83-9dae7b6cd1d6
