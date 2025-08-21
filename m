@@ -1,23 +1,18 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] various: move to by-name
-Date: Thu, 21 Aug 2025 14:15:11 +0000
-Message-ID: <435514.rc2291211546@nixpkgs.nixlore.dev>
-In-Reply-To: <435514.rc2291068936@nixpkgs.nixlore.dev>
-References: <435514@nixpkgs.nixlore.dev> <435514.rc2291068936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lanraragi: 0.9.41 -> 0.9.50
+Date: Thu, 21 Aug 2025 14:18:45 +0000
+Message-ID: <435119.c3210809914@nixpkgs.nixlore.dev>
+In-Reply-To: <435119@nixpkgs.nixlore.dev>
+References: <435119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514#discussion_r2291211546
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435119#issuecomment-3210809914
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epkowa/package.nix b/pkgs/by-name/ep/epkowa/package.nix
-> @@ -474,7 +474,7 @@ in
->  let
->    fwdir = symlinkJoin {
->      name = "esci-firmware-dir";
-> -    paths = lib.mapAttrsToList (name: value: value + /share/esci) plugins;
-> +    paths = lib.mapAttrsToList (name: value: value + "/share/esci") plugins;
+Cherry-picked the commits from https://github.com/NixOS/nixpkgs/pull/433515
+This way we can simplify the patch to `install.pm` because we can actually run the `cpanm` executable from the PATH now instead of the hack I was doing.
 
-Sorry, how does it trigger? The absolute path to string conversion LGTM.
+Also, I opened some upstream PRs that I vendored here.
