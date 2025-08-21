@@ -1,40 +1,70 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gradia: add `passthru.updateScript`
-Date: Thu, 21 Aug 2025 13:56:44 +0000
-Message-ID: <435580.patch.2c8fe097951f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gradia: 1.6.1 -> 1.9.0
+Date: Thu, 21 Aug 2025 13:56:45 +0000
+Message-ID: <435580.patch.7503f5a22b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <435580@nixpkgs.nixlore.dev>
 References: <435580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435580/commits/2c8fe097951f419b0d7e54e2192efa90c00e543e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435580/commits/7503f5a22b3eaa57e21481f8b57fb88b04dbf6d6
 X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e90eacdc5ce4ca3a3fa43201ee24f0602919176)
+Changelog: https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.9.0
+Diff: https://github.com/AlexanderVanhee/Gradia/compare/v1.6.1...v1.9.0
+(cherry picked from commit e63f7497a74126ebc055076c91f024dd9a971166)
+
+gradia: fix gtksourceview dependency
+
+(cherry picked from commit 092da1b7294a914be397ae89126dc195abe088ba)
 ---
- pkgs/by-name/gr/gradia/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/gr/gradia/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gr/gradia/package.nix b/pkgs/by-name/gr/gradia/package.nix
-index a47395725163..e4dfd6d62209 100644
+index e4dfd6d62209..06e265dd873e 100644
 --- a/pkgs/by-name/gr/gradia/package.nix
 +++ b/pkgs/by-name/gr/gradia/package.nix
-@@ -17,6 +17,7 @@
-   webp-pixbuf-loader,
-   libsoup_3,
-   bash,
-+  nix-update-script,
+@@ -5,6 +5,7 @@
+   meson,
+   ninja,
+   appstream,
++  gtksourceview5,
+   desktop-file-utils,
+   gobject-introspection,
+   wrapGAppsHook4,
+@@ -21,14 +22,14 @@
  }:
  python3Packages.buildPythonApplication rec {
    pname = "gradia";
-@@ -69,6 +70,8 @@ python3Packages.buildPythonApplication rec {
+-  version = "1.6.1";
++  version = "1.9.0";
+   pyproject = false;
  
-   makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+   src = fetchFromGitHub {
+     owner = "AlexanderVanhee";
+     repo = "Gradia";
+     tag = "v${version}";
+-    hash = "sha256-OfSqjxNfIk3dQZp4T6W1aL24FGEQKlFLGT+mV1+GR5o=";
++    hash = "sha256-iDldzS7LLJ/+CfKBpD50LW/YrZ2xb8aqZI9Bs1AOcCM=";
+   };
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Make your screenshots ready for the world";
-     homepage = "https://github.com/AlexanderVanhee/Gradia";
+   nativeBuildInputs = [
+@@ -43,6 +44,7 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   buildInputs = [
++    gtksourceview5
+     libadwaita
+     libportal-gtk4
+     libsoup_3
+@@ -55,7 +57,6 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   postInstall = ''
+-    substituteInPlace $out/share/gradia/gradia/ui/image_exporters.py --replace-fail "/bin/bash" "${lib.getExe bash}"
+     export GDK_PIXBUF_MODULE_FILE="${
+       gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+         extraLoaders = [
