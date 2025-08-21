@@ -1,41 +1,66 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/46] claude-code: fix issue with DEV=true
-Date: Thu, 21 Aug 2025 06:24:58 +0000
-Message-ID: <435492.patch.24a7f0eb8956@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/46] claude-code: 1.0.44 -> 1.0.48
+Date: Thu, 21 Aug 2025 06:24:59 +0000
+Message-ID: <435492.patch.967981326d09@nixpkgs.nixlore.dev>
 In-Reply-To: <435492@nixpkgs.nixlore.dev>
 References: <435492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435492/commits/24a7f0eb89567d663025b53afb863602a85a658e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435492/commits/967981326d0995efedde3e5ae1f3a2aacf60b246
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running in environments where DEV=true is set, claude would fail
-with:
-
-   TypeError: window.WebSocket is not a constructor
-
-(cherry picked from commit 6ec4d5f023c3c000cda569255a3486e8710c39bf)
+(cherry picked from commit 3d13f8e03c1e76dadbb14d1aac01b68c15b7a545)
 ---
- pkgs/by-name/cl/claude-code/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
+ pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
+diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+index 028cc53b3dac..0ef129331cb8 100644
+--- a/pkgs/by-name/cl/claude-code/package-lock.json
++++ b/pkgs/by-name/cl/claude-code/package-lock.json
+@@ -6,13 +6,13 @@
+   "packages": {
+     "": {
+       "dependencies": {
+-        "@anthropic-ai/claude-code": "^1.0.44"
++        "@anthropic-ai/claude-code": "^1.0.48"
+       }
+     },
+     "node_modules/@anthropic-ai/claude-code": {
+-      "version": "1.0.44",
+-      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.44.tgz",
+-      "integrity": "sha512-GCX0KeMcyhLlfs/dLWlMiHShAMmjt8d7xcVUS53z7VnV6s3cIIrRPsKQ/xX/Q9rFm5dSVmRnzU88Ku28fb3QKQ==",
++      "version": "1.0.48",
++      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.48.tgz",
++      "integrity": "sha512-h63VBAZZ6Pl/DlYW2PjbfUeicZ4r9VSl8dymD3d+1lZEHwCPgfMpu3g+30+FDMs79Xqc7qSDm6CRnMApxhbjqw==",
+       "hasInstallScript": true,
+       "license": "SEE LICENSE IN README.md",
+       "bin": {
 diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 24dfdbe5623e..f4865fa4ab91 100644
+index f4865fa4ab91..6b5aa33d9b1c 100644
 --- a/pkgs/by-name/cl/claude-code/package.nix
 +++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -28,9 +28,11 @@ buildNpmPackage rec {
+@@ -7,16 +7,16 @@
  
-   # `claude-code` tries to auto-update by default, this disables that functionality.
-   # https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#environment-variables
-+  # The DEV=true env var causes claude to crash with `TypeError: window.WebSocket is not a constructor`
-   postInstall = ''
-     wrapProgram $out/bin/claude \
--      --set DISABLE_AUTOUPDATER 1
-+      --set DISABLE_AUTOUPDATER 1 \
-+      --unset DEV
-   '';
+ buildNpmPackage rec {
+   pname = "claude-code";
+-  version = "1.0.44";
++  version = "1.0.48";
  
-   passthru.updateScript = ./update.sh;
+   nodejs = nodejs_20; # required for sandboxed Nix builds on Darwin
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
+-    hash = "sha256-Dnooy0KNfhirTu7hv6DfwL7SHwf++CKtG8VHptNhcxU=";
++    hash = "sha256-nl7NGiREuFpbr0if273FfbSpjD/BG8a/uMXfYtiZgbE=";
+   };
+ 
+-  npmDepsHash = "sha256-Q3m4q0g/H5ZWmnMXSipRt3FUFu+SgDAJutVelQsv9ls=";
++  npmDepsHash = "sha256-ppsyT+VXXaIP1ncuJx1I8M6eLTk7zP1KStf5nnWSwSo=";
+ 
+   postPatch = ''
+     cp ${./package-lock.json} package-lock.json
