@@ -1,29 +1,36 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Thu, 21 Aug 2025 19:36:01 +0000
-Message-ID: <435547.c3211842655@nixpkgs.nixlore.dev>
-In-Reply-To: <435547@nixpkgs.nixlore.dev>
-References: <435547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roslyn-ls: pin net8/9 versions
+Date: Thu, 21 Aug 2025 19:36:20 +0000
+Message-ID: <435341.c3211843478@nixpkgs.nixlore.dev>
+In-Reply-To: <435341@nixpkgs.nixlore.dev>
+References: <435341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3211842655
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435341#issuecomment-3211843478
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A fundamental issue here may be the security limitations applied to the `pull_request` trigger when the PR is from a fork.
-> 
-> This would imply that to run the `test.yml` workflow, you _must_ push your PR branch to the non-fork nixpkgs repo rather than to your fork.
-> 
-> This would be especially inconvenient for non-committers.
-> 
-> Is it possible to configure these workflows so that they run as much as possible when the secrets are not available?
+> Although, i dont strictly understand why what you changed would have changed it
 
-Note that this is already the case - this PR doesn't change anything in that regard. We already have the case that:
-- PRs in `pull_request` events try to do as much as they can.
-- PRs in `pull_request` have different privileges between "not from fork" and "from fork" scenarios.
+Well I think the difference is that it was building for 9.0.6 before, and now it's building for 9.0.8.
 
-There's not much we can do different here without *tripping* up `actionlint`. That's why the secrets and permissions are all passed down from the `test.yml` workflow, even if they are most often dysfunctional.
+However, I don't understand why that makes it incompatible.
 
-To clarify: The `test.yml` workflow should already work both from forks and from within the same repo.
+Your logs show 9.0.5 installed in ~ and 9.0.7 installed in /usr/lib.
+
+```
+❯ ./result/bin/Microsoft.CodeAnalysis.LanguageServer --stdio --logLevel=Information --extensionLogDirectory=/tmp
+Failed to load /usr/lib/dotnet/shared/Microsoft.NETCore.App/9.0.7/libcoreclr.so, error: libunwind-x86_64.so.8: cannot open shared object file: No such file or directory
+Failed to bind to CoreCLR at '/usr/lib/dotnet/shared/Microsoft.NETCore.App/9.0.7/'
+Failed to create CoreCLR, HRESULT: 0x80008088
+```
+
+This is also strange.  The wrapper should be forcing it to run on dotnet 10.  Could you try:
+
+```
+bash -x ./result/bin/Microsoft.CodeAnalysis.LanguageServer --stdio --logLevel=Information --extensionLogDirectory=/tmp
+```
+
+?
