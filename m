@@ -1,38 +1,64 @@
-From: "Jack Wilsdon" <jack@wilsdon.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.yesoreyeram-infinity-datasource: 2.11.0 -> 3.6.0
-Date: Thu, 21 Aug 2025 10:00:27 +0000
-Message-ID: <435531.patch.ba0af8a7910f@nixpkgs.nixlore.dev>
-In-Reply-To: <435531@nixpkgs.nixlore.dev>
-References: <435531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 139.0.7258.127 -> 139.0.7258.138
+Date: Thu, 21 Aug 2025 10:01:06 +0000
+Message-ID: <435367.r3139959333@nixpkgs.nixlore.dev>
+In-Reply-To: <435367@nixpkgs.nixlore.dev>
+References: <435367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435531/commits/ba0af8a7910f6ad29f76703e50fc901f4c0f9791
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435367#pullrequestreview-3139959333
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/yesoreyeram-infinity-datasource/default.nix  | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
-index dbef03383e42..ef8b96ea7e74 100644
---- a/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
-@@ -2,13 +2,8 @@
- 
- grafanaPlugin {
-   pname = "yesoreyeram-infinity-datasource";
--  version = "2.11.0";
--  zipHash = {
--    x86_64-linux = "sha256-p5qLRImAuV8pqbwn+egbGMiPW6xdy8yQoRWdoiE4+B8=";
--    aarch64-linux = "sha256-gmmFe2TrhPqTQz4aExx/kAgzqCcEvu2Az7SHmpJaMv8=";
--    x86_64-darwin = "sha256-BuOMpZK+NoJx32f3pqcDI5szIW4bQl3+yFZI9zjzYE8=";
--    aarch64-darwin = "sha256-ss/HxouKDZYZvF42KWJgMbOh9kSviH5oz6f/mrlcXk8=";
--  };
-+  version = "3.6.0";
-+  zipHash = "sha256-9skliIZ/Ezb6GOMNRhO4DUEvS+b89qlYCZDyAL/FXUE=";
-   meta = {
-     description = "Visualize data from JSON, CSV, XML, GraphQL and HTML endpoints in Grafana";
-     license = lib.licenses.asl20;
+~~~bash
+# nix-build -A nixosTests.chromium
+/nix/store/i2jhwyk2svyb7p431qmsp9dysppw7l2n-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435367`
+Commit: `ac552186464c77a9783556bfc4229a0c7b5e7616`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 24 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
