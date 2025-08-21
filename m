@@ -1,15 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irust: 1.76.0 -> 1.76.1
-Date: Thu, 21 Aug 2025 20:49:56 +0000
-Message-ID: <435656.c3212032063@nixpkgs.nixlore.dev>
-In-Reply-To: <435656@nixpkgs.nixlore.dev>
-References: <435656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.08.06.08.12.stable_02 -> 0.2025.08.13.08.12.stable_02
+Date: Thu, 21 Aug 2025 20:49:58 +0000
+Message-ID: <435613.merged.1755809398@nixpkgs.nixlore.dev>
+In-Reply-To: <435613@nixpkgs.nixlore.dev>
+References: <435613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435656#issuecomment-3212032063
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435613
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9db25b08a28b517a6cc3ea0eeb5c668b27daed30.
