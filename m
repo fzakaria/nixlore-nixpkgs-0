@@ -1,55 +1,252 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miru: drop
-Date: Thu, 21 Aug 2025 23:01:26 +0000
-Message-ID: <435699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miru: drop
+Date: Thu, 21 Aug 2025 23:01:27 +0000
+Message-ID: <435699.patch.110fc438fdae@nixpkgs.nixlore.dev>
+In-Reply-To: <435699@nixpkgs.nixlore.dev>
+References: <435699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435699/commits/110fc438fdae42a9b3621c625a282221c6bcc463
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The binaries released upstream are not trustworthy. Packaging from source is discouraged by upstream. The new version provides a poor user experience for nixpkgs users.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mi/miru/darwin.nix  | 39 ----------------------
+ pkgs/by-name/mi/miru/linux.nix   | 43 -------------------------
+ pkgs/by-name/mi/miru/package.nix | 55 --------------------------------
+ pkgs/by-name/mi/miru/update.sh   | 52 ------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 5 files changed, 1 insertion(+), 189 deletions(-)
+ delete mode 100644 pkgs/by-name/mi/miru/darwin.nix
+ delete mode 100644 pkgs/by-name/mi/miru/linux.nix
+ delete mode 100644 pkgs/by-name/mi/miru/package.nix
+ delete mode 100755 pkgs/by-name/mi/miru/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435699
-base-commit: c9220c9ee0795aaf686f5d77f3055f9651b06620
+diff --git a/pkgs/by-name/mi/miru/darwin.nix b/pkgs/by-name/mi/miru/darwin.nix
+deleted file mode 100644
+index 42aabead4c49..000000000000
+--- a/pkgs/by-name/mi/miru/darwin.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  stdenvNoCC,
+-  fetchurl,
+-  unzip,
+-  makeWrapper,
+-
+-  pname,
+-  version,
+-  meta,
+-  passthru,
+-}:
+-stdenvNoCC.mkDerivation rec {
+-  inherit
+-    pname
+-    version
+-    meta
+-    passthru
+-    ;
+-
+-  src = fetchurl {
+-    url = "https://github.com/ThaUnknown/miru/releases/download/v${version}/mac-Miru-${version}-mac.zip";
+-    hash = "sha256-V4Vo9fuQ0X7Q6CBM7Akh3+MrgQOBgCuC41khFatYWi4=";
+-  };
+-
+-  sourceRoot = ".";
+-
+-  nativeBuildInputs = [
+-    unzip
+-    makeWrapper
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/{bin,Applications}
+-    cp -r Miru.app $out/Applications/
+-    makeWrapper $out/Applications/Miru.app/Contents/MacOS/Miru $out/bin/miru
+-    runHook postInstall
+-  '';
+-}
+diff --git a/pkgs/by-name/mi/miru/linux.nix b/pkgs/by-name/mi/miru/linux.nix
+deleted file mode 100644
+index b04d2df6b219..000000000000
+--- a/pkgs/by-name/mi/miru/linux.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  fetchurl,
+-  makeWrapper,
+-  appimageTools,
+-
+-  pname,
+-  version,
+-  meta,
+-  passthru,
+-}:
+-
+-appimageTools.wrapType2 rec {
+-  inherit
+-    pname
+-    version
+-    meta
+-    passthru
+-    ;
+-
+-  src = fetchurl {
+-    url = "https://github.com/ThaUnknown/miru/releases/download/v${version}/linux-Miru-${version}.AppImage";
+-    name = "${pname}-${version}.AppImage";
+-    hash = "sha256-nLPqEI6u5NNQ/kPbXRWPG0pIwutKNK2J8JeTPN6wHlg=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  extraInstallCommands =
+-    let
+-      contents = appimageTools.extractType2 { inherit pname version src; };
+-    in
+-    ''
+-      mkdir -p "$out/share/applications"
+-      mkdir -p "$out/share/lib/miru"
+-      cp -r ${contents}/{locales,resources} "$out/share/lib/miru"
+-      cp -r ${contents}/usr/* "$out"
+-      cp "${contents}/${pname}.desktop" "$out/share/applications/"
+-      # https://github.com/ThaUnknown/miru/issues/562
+-      # Miru does not work under wayland currently, so force it to use X11
+-      wrapProgram $out/bin/miru --set ELECTRON_OZONE_PLATFORM_HINT x11
+-      substituteInPlace $out/share/applications/${pname}.desktop --replace 'Exec=AppRun' 'Exec=${pname}'
+-    '';
+-}
+diff --git a/pkgs/by-name/mi/miru/package.nix b/pkgs/by-name/mi/miru/package.nix
+deleted file mode 100644
+index f4ad906c56d8..000000000000
+--- a/pkgs/by-name/mi/miru/package.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  callPackage,
+-}:
+-let
+-  pname = "miru";
+-  version = "5.5.10";
+-  meta = {
+-    description = "Stream anime torrents, real-time with no waiting for downloads";
+-    homepage = "https://miru.watch";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      d4ilyrun
+-    ];
+-    mainProgram = "miru";
+-
+-    platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
+-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+-
+-    longDescription = ''
+-      A pure JS BitTorrent streaming environment, with a built-in list manager.
+-      Imagine qBit + Taiga + MPV, all in a single package, but streamed real-time.
+-      Completely ad free with no tracking/data collection.
+-
+-      This app is meant to feel look, work and perform like a streaming website/app,
+-      while providing all the advantages of torrenting, like file downloads,
+-      higher download speeds, better video quality and quicker releases.
+-
+-      Unlike qBit's sequential, seeking into undownloaded data will prioritise downloading that data,
+-      instead of flat out closing MPV.
+-    '';
+-  };
+-  passthru = {
+-    updateScript = ./update.sh;
+-  };
+-in
+-if stdenv.hostPlatform.isDarwin then
+-  callPackage ./darwin.nix {
+-    inherit
+-      pname
+-      version
+-      meta
+-      passthru
+-      ;
+-  }
+-else
+-  callPackage ./linux.nix {
+-    inherit
+-      pname
+-      version
+-      meta
+-      passthru
+-      ;
+-  }
+diff --git a/pkgs/by-name/mi/miru/update.sh b/pkgs/by-name/mi/miru/update.sh
+deleted file mode 100755
+index e2d2cba736a6..000000000000
+--- a/pkgs/by-name/mi/miru/update.sh
++++ /dev/null
+@@ -1,52 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq gnused
+-
+-set -euo pipefail
+-
+-ROOT="$(dirname "$(readlink -f "$0")")"
+-if [[ ! "$(basename $ROOT)" == "miru" || ! -f "$ROOT/package.nix" ]]; then
+-    echo "error: Not in the miru folder" >&2
+-    exit 1
+-fi
+-
+-PACKAGE_NIX="$ROOT/package.nix"
+-LINUX_NIX="$ROOT/linux.nix"
+-DARWIN_NIX="$ROOT/darwin.nix"
+-
+-MIRU_LATEST_VER="$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/ThaUnknown/miru/releases/latest" | jq -r .tag_name | sed 's/^v//')"
+-MIRU_CURRENT_VER="$(grep -oP 'version = "\K[^"]+' "$PACKAGE_NIX")"
+-
+-if [[ "$MIRU_LATEST_VER" == "null" ]]; then
+-    echo "error: could not fetch miru latest version from GitHub API" >&2
+-    exit 1
+-fi
+-
+-if [[ "$MIRU_LATEST_VER" == "$MIRU_CURRENT_VER" ]]; then
+-    echo "miru is up-to-date"
+-    exit 0
+-fi
+-
+-get_hash() {
+-    # $1: URL
+-    nix-hash --to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$1")"
+-}
+-
+-replace_hash_in_file() {
+-    # $1: file
+-    # $2: new hash
+-    sed -i "s#hash = \".*\"#hash = \"$2\"#g" "$1"
+-}
+-
+-replace_version_in_file() {
+-    # $1: file
+-    # $2: new version
+-    sed -i "s#version = \".*\";#version = \"$2\";#g" "$1"
+-}
+-
+-MIRU_LINUX_HASH="$(get_hash "https://github.com/ThaUnknown/miru/releases/download/v${MIRU_LATEST_VER}/linux-Miru-${MIRU_LATEST_VER}.AppImage")"
+-MIRU_DARWIN_HASH="$(get_hash "https://github.com/ThaUnknown/miru/releases/download/v${MIRU_LATEST_VER}/mac-Miru-${MIRU_LATEST_VER}-mac.zip")"
+-
+-replace_hash_in_file "$LINUX_NIX" "$MIRU_LINUX_HASH"
+-replace_hash_in_file "$DARWIN_NIX" "$MIRU_DARWIN_HASH"
+-
+-replace_version_in_file "$PACKAGE_NIX" "$MIRU_LATEST_VER"
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index eb9c5f9ddad4..ff8fc17424dc 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1323,6 +1323,7 @@ mapAliases {
+   minetestserver = luanti-server; # Added 2024-11-11
+   minetest-touch = luanti-client; # Added 2024-08-12
+   minizip2 = pkgs.minizip-ng; # Added 2022-12-28
++  miru = throw "'miru' has been removed due to lack maintenance"; # Added 2025-08-21
+   mmsd = throw "'mmsd' has been removed due to being unmaintained upstream. Consider using 'mmsd-tng' instead"; # Added 2025-06-07
+   mod_dnssd = throw "'mod_dnssd' has been renamed to/replaced by 'apacheHttpdPackages.mod_dnssd'"; # Converted to throw 2024-10-17
+   mod_fastcgi = throw "'mod_fastcgi' has been renamed to/replaced by 'apacheHttpdPackages.mod_fastcgi'"; # Converted to throw 2024-10-17
