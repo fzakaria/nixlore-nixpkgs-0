@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
-Date: Thu, 21 Aug 2025 13:32:47 +0000
-Message-ID: <434890.rc2291080722@nixpkgs.nixlore.dev>
-In-Reply-To: <434890.rc2290675181@nixpkgs.nixlore.dev>
-References: <434890@nixpkgs.nixlore.dev> <434890.rc2290675181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {bash-completion,util-linux}: fix `mount -t` tab completion
+Date: Thu, 21 Aug 2025 14:14:13 +0000
+Message-ID: <434773.r3140894531@nixpkgs.nixlore.dev>
+In-Reply-To: <434773@nixpkgs.nixlore.dev>
+References: <434773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#discussion_r2291080722
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434773#pullrequestreview-3140894531
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-> @@ -99,6 +99,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  # preBuild step uses the nix wrapped CC which doesn't support
-> +  # multiple targets including wasm32-unknown-unknown. These are taken
-> +  # from the following issue discussion in the rust ring crate:
-> +  # https://github.com/briansmith/ring/discussions/2581#discussioncomment-14096969
-> +  env =
-> +    let
-> +      inherit (llvmPackages) clang-unwrapped;
-> +      major-version = builtins.head (builtins.splitVersion clang-unwrapped.version);
+Approved.
 
-Opened #435577
+Diff LGTM, have not attempted a build or tested it. Will merge if someone reports that they have done so.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
