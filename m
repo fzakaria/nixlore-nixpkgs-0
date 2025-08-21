@@ -1,40 +1,39 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "Jakub Szturomski" <szturomski@jakub.app>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libirecovery: 1.2.1 -> 1.3.1
-Date: Thu, 21 Aug 2025 13:29:28 +0000
-Message-ID: <435575.patch.ee35058ef8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] idevicerestore: 1.0.0+date=2023-05-23 -> 1.0.0-unstable-2025-10-02
+Date: Thu, 21 Aug 2025 13:29:29 +0000
+Message-ID: <435575.patch.f026e98decc7@nixpkgs.nixlore.dev>
 In-Reply-To: <435575@nixpkgs.nixlore.dev>
 References: <435575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435575/commits/ee35058ef8a58c4ca6807d944b171215b1672475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435575/commits/f026e98decc7c27923b9edffa92ce5743f8144c3
 X-GitHub-Login: nxm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libirecovery/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/id/idevicerestore/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libirecovery/package.nix b/pkgs/by-name/li/libirecovery/package.nix
-index 72bb2d167b7b..ebece12070f9 100644
---- a/pkgs/by-name/li/libirecovery/package.nix
-+++ b/pkgs/by-name/li/libirecovery/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/id/idevicerestore/package.nix b/pkgs/by-name/id/idevicerestore/package.nix
+index 4dba23da49d1..0326144ebabc 100644
+--- a/pkgs/by-name/id/idevicerestore/package.nix
++++ b/pkgs/by-name/id/idevicerestore/package.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libirecovery";
--  version = "1.2.1";
-+  version = "1.3.1";
+   pname = "idevicerestore";
+-  version = "1.0.0+date=2023-05-23";
++  version = "1.0.0-unstable-2025-10-02";
  
-   outputs = [
-     "out"
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "libimobiledevice";
-     repo = "libirecovery";
-     rev = version;
--    hash = "sha256-R+oBC7F4op0qoIk3d/WqS4MwzZY3WMAMIqlJfJb188Q=";
-+    hash = "sha256-CSDG8mOLvKAIpxmZnNLMKY1HvQIqk66/rkjmzq7F8vY=";
+     repo = "idevicerestore";
+-    rev = "609f7f058487596597e8e742088119fdd46729df";
+-    hash = "sha256-VXtXAitPC1+pxZlkGBg+u6yYhyM/jVpSgDO/6dXh5V4=";
++    rev = "f4d0f7e83105cc362527566315abee07b0840848";
++    hash = "sha256-fqTVAHTxamk2lIllr7ZNHOJ1YTJHM4JpVQylMV33CJI=";
    };
  
    nativeBuildInputs = [
