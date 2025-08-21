@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 7.5.3735.58 -> 7.5.3735.64
-Date: Thu, 21 Aug 2025 12:39:36 +0000
-Message-ID: <435564.patch.5fd390d2ffc7@nixpkgs.nixlore.dev>
-In-Reply-To: <435564@nixpkgs.nixlore.dev>
-References: <435564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kwin: backport patch recommended by upstream
+Date: Thu, 21 Aug 2025 12:42:09 +0000
+Message-ID: <435562.merged.1755780129@nixpkgs.nixlore.dev>
+In-Reply-To: <435562@nixpkgs.nixlore.dev>
+References: <435562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435564/commits/5fd390d2ffc779ca3e22b316234986a06ef474a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435562
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index 7574a27ce328..a1c942d6bda0 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -66,7 +66,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "7.5.3735.58";
-+  version = "7.5.3735.64";
- 
-   suffix =
-     {
-@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-/S1vN8JakjRuB8s9SrDfA8wTwKu1tSs/+g7IoYglSmg=";
--        x86_64-linux = "sha256-5dNdJuApccRQDiZOF2+a8sTqJJLIGLpUPevPVx7Fyfw=";
-+        aarch64-linux = "sha256-qcgbzxJiyIWVTFbhJYd4SrlK6ybjXuTG09LowoDP0LE=";
-+        x86_64-linux = "sha256-cIVQiow/m2EMok1COeyo9v/1HCKStTnDt/StldXk/oo=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+Merged into master as bbe943aa2c665db55eaf9cb1514d4b993aab7f67.
