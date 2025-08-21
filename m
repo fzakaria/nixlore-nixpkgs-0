@@ -1,35 +1,27 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/orca: Be careful about setting the display-manager path
-Date: Thu, 21 Aug 2025 19:48:18 +0000
-Message-ID: <435649.patch.fbecc923cc5c@nixpkgs.nixlore.dev>
-In-Reply-To: <435649@nixpkgs.nixlore.dev>
-References: <435649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 2.9 -> 2.9.1
+Date: Thu, 21 Aug 2025 19:50:11 +0000
+Message-ID: <435646.c3211882886@nixpkgs.nixlore.dev>
+In-Reply-To: <435646@nixpkgs.nixlore.dev>
+References: <435646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435649/commits/fbecc923cc5c93278cbb2dbd1b8761a55b153118
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435646#issuecomment-3211882886
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this `mkIf`, it was accidentally disabling
-`getty@tty1.service` on non-display-manager systems.
----
- nixos/modules/services/accessibility/orca.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/accessibility/orca.nix b/nixos/modules/services/accessibility/orca.nix
-index e624ffa23a33..3fe205498bfe 100644
---- a/nixos/modules/services/accessibility/orca.nix
-+++ b/nixos/modules/services/accessibility/orca.nix
-@@ -20,7 +20,9 @@ in
- 
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
--    systemd.services.display-manager.path = [ cfg.package ];
-+    systemd.services.display-manager = lib.mkIf config.services.displayManager.enable {
-+      path = [ cfg.package ];
-+    };
-     services.speechd.enable = true;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435646`
+Commit: `6cec4af21a4117c46776476b2ae74b49f01c5dbd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ncdu
