@@ -1,17 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2025-08-19
-Date: Thu, 21 Aug 2025 21:14:10 +0000
-Message-ID: <435156.r3142294493@nixpkgs.nixlore.dev>
-In-Reply-To: <435156@nixpkgs.nixlore.dev>
-References: <435156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: pass outpaths via cachix instead of artifacts
+Date: Thu, 21 Aug 2025 21:14:16 +0000
+Message-ID: <435535.rc2292149320@nixpkgs.nixlore.dev>
+In-Reply-To: <435535.patch.c1b06db57b31@nixpkgs.nixlore.dev>
+References: <435535@nixpkgs.nixlore.dev> <435535.patch.c1b06db57b31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435156#pullrequestreview-3142294493
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435535#discussion_r2292149320
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -106,98 +104,64 @@ jobs:
+> [...]
+> +      # will check cachix again for whether Eval has finished. If no Eval result from the
+> +      # target branch can be found the second time, we proceed to run it in here. Attrpaths
+> +      # generation takes roughly 30 seconds, so for every normal use-case this should be more
+> +      # than enough of a head start for Eval on the target branch to finish.
+> +      # This edge-case, that Eval on the target branch is delayed is unlikely to happen anyway:
+> +      # For a commit to become the target commit of a PR, it must *already* be on the branch.
+> +      # Normally, CI should always start running on that push event *before* it starts running
+> +      # on the PR.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Presumably merge queues will also help to eliminate this, because commits will have been evaluated _before_ being merged into the target branch. Therefore any commit that can be a base commit must already have a cached eval?
+
+I guess maybe the final merge commit itself may not have an eval associated with it; I'm not sure if the "merge group" in the queue contains the _actual_ merge commit, or just the commits to be merged?
