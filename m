@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop abbradar
-Date: Thu, 21 Aug 2025 10:02:20 +0000
-Message-ID: <429059.r3139956040@nixpkgs.nixlore.dev>
-In-Reply-To: <429059@nixpkgs.nixlore.dev>
-References: <429059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] open-vm-tools: fix dlopen path to libguestStoreClient.so.0, fix vm-support script
+Date: Thu, 21 Aug 2025 13:02:38 +0000
+Message-ID: <429110.merged.1755781358@nixpkgs.nixlore.dev>
+In-Reply-To: <429110@nixpkgs.nixlore.dev>
+References: <429110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429059#pullrequestreview-3139956040
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429110
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as a3a81228c5e399d2aeb96c17f049d381a2bec40c.
