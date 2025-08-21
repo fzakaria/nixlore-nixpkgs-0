@@ -1,15 +1,16 @@
-From: "223740" <223740@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/41] Merge branch 'NixOS:master' into master
-Date: Thu, 21 Aug 2025 11:31:51 +0000
-Message-ID: <435551.patch.1e3472d66491@nixpkgs.nixlore.dev>
-In-Reply-To: <435551@nixpkgs.nixlore.dev>
-References: <435551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lanraragi: 0.9.41 -> 0.9.50
+Date: Thu, 21 Aug 2025 11:32:09 +0000
+Message-ID: <435119.c3210144023@nixpkgs.nixlore.dev>
+In-Reply-To: <435119@nixpkgs.nixlore.dev>
+References: <435119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435551/commits/1e3472d664918712815a991b6d1a5c84b1298059
-X-GitHub-Login: 223740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435119#issuecomment-3210144023
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1e3472d664918712815a991b6d1a5c84b1298059 is a merge and has no patch of its own.]
+I have made a lot of changes locally (unrelated to the plugin/theme system).
+Can I force-push them, or are you also working on some improvements?
