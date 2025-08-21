@@ -1,68 +1,41 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/46] claude-code: 1.0.43 -> 1.0.44
-Date: Thu, 21 Aug 2025 06:24:57 +0000
-Message-ID: <435492.patch.c4257ec9e59c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/46] claude-code: fix issue with DEV=true
+Date: Thu, 21 Aug 2025 06:24:58 +0000
+Message-ID: <435492.patch.24a7f0eb8956@nixpkgs.nixlore.dev>
 In-Reply-To: <435492@nixpkgs.nixlore.dev>
 References: <435492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435492/commits/c4257ec9e59ca8e804253d1e929d25711969261b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435492/commits/24a7f0eb89567d663025b53afb863602a85a658e
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-(cherry picked from commit 5324092a43414e68950936b460b83060100f4336)
----
- pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+When running in environments where DEV=true is set, claude would fail
+with:
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 2514fcaf8e94..028cc53b3dac 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -6,13 +6,13 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "@anthropic-ai/claude-code": "^1.0.43"
-+        "@anthropic-ai/claude-code": "^1.0.44"
-       }
-     },
-     "node_modules/@anthropic-ai/claude-code": {
--      "version": "1.0.43",
--      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.43.tgz",
--      "integrity": "sha512-VnuRK4s/R9ZRTkwH4gUjsp4SiBQXq7Y0B47OtgeXIZYVQYkhTW8m+E0IisFzXXFIyTQrE0SodGCpvgLhAYzGCg==",
-+      "version": "1.0.44",
-+      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.44.tgz",
-+      "integrity": "sha512-GCX0KeMcyhLlfs/dLWlMiHShAMmjt8d7xcVUS53z7VnV6s3cIIrRPsKQ/xX/Q9rFm5dSVmRnzU88Ku28fb3QKQ==",
-       "hasInstallScript": true,
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
+   TypeError: window.WebSocket is not a constructor
+
+(cherry picked from commit 6ec4d5f023c3c000cda569255a3486e8710c39bf)
+---
+ pkgs/by-name/cl/claude-code/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
 diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 8b53245b6541..24dfdbe5623e 100644
+index 24dfdbe5623e..f4865fa4ab91 100644
 --- a/pkgs/by-name/cl/claude-code/package.nix
 +++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -7,16 +7,16 @@
+@@ -28,9 +28,11 @@ buildNpmPackage rec {
  
- buildNpmPackage rec {
-   pname = "claude-code";
--  version = "1.0.43";
-+  version = "1.0.44";
+   # `claude-code` tries to auto-update by default, this disables that functionality.
+   # https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#environment-variables
++  # The DEV=true env var causes claude to crash with `TypeError: window.WebSocket is not a constructor`
+   postInstall = ''
+     wrapProgram $out/bin/claude \
+-      --set DISABLE_AUTOUPDATER 1
++      --set DISABLE_AUTOUPDATER 1 \
++      --unset DEV
+   '';
  
-   nodejs = nodejs_20; # required for sandboxed Nix builds on Darwin
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
--    hash = "sha256-MPnctLow88Muzd9h5c6w/u0tO4Umrl6YJcp/1/BTFD4=";
-+    hash = "sha256-Dnooy0KNfhirTu7hv6DfwL7SHwf++CKtG8VHptNhcxU=";
-   };
- 
--  npmDepsHash = "sha256-jwT+W/oithQ0AHpFmmD3E6XIBZ5VdCHz61RstOhVFHQ=";
-+  npmDepsHash = "sha256-Q3m4q0g/H5ZWmnMXSipRt3FUFu+SgDAJutVelQsv9ls=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+   passthru.updateScript = ./update.sh;
