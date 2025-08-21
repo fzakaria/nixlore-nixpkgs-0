@@ -1,231 +1,209 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/40] nest: move to by-name
-Date: Thu, 21 Aug 2025 16:51:49 +0000
-Message-ID: <435614.patch.47a1c7e207eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/40] blast-bin: move to by-name
+Date: Thu, 21 Aug 2025 16:51:50 +0000
+Message-ID: <435614.patch.cbc026c36ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <435614@nixpkgs.nixlore.dev>
 References: <435614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/47a1c7e207ebb73c1928f330b60286ad925becf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435614/commits/cbc026c36ed4c8c1bfca29209b04cab8414260bc
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/nest/default.nix          | 91 -------------------
- pkgs/by-name/ne/nest/package.nix              | 91 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 92 insertions(+), 94 deletions(-)
- delete mode 100644 pkgs/applications/science/biology/nest/default.nix
- create mode 100644 pkgs/by-name/ne/nest/package.nix
+ .../science/biology/blast/bin.nix             | 81 -------------------
+ pkgs/by-name/bl/blast-bin/package.nix         | 81 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 81 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/blast/bin.nix
+ create mode 100644 pkgs/by-name/bl/blast-bin/package.nix
 
-diff --git a/pkgs/applications/science/biology/nest/default.nix b/pkgs/applications/science/biology/nest/default.nix
+diff --git a/pkgs/applications/science/biology/blast/bin.nix b/pkgs/applications/science/biology/blast/bin.nix
 deleted file mode 100644
-index 827e0a2f417a..000000000000
---- a/pkgs/applications/science/biology/nest/default.nix
+index 3f317d999fbc..000000000000
+--- a/pkgs/applications/science/biology/blast/bin.nix
 +++ /dev/null
-@@ -1,91 +0,0 @@
+@@ -1,81 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  testers,
--  cmake,
--  gsl,
--  libtool,
--  findutils,
--  llvmPackages,
--  mpi,
--  nest,
--  pkg-config,
--  boost,
+-  fetchurl,
 -  python3,
--  readline,
--  withPython ? false,
--  withMpi ? false,
+-  perl,
+-  blast,
+-  autoPatchelfHook,
+-  zlib,
+-  bzip2,
+-  glib,
+-  libxml2,
+-  coreutils,
+-  sqlite,
 -}:
+-let
+-  pname = "blast-bin";
+-  version = "2.16.0";
 -
--stdenv.mkDerivation rec {
--  pname = "nest";
--  version = "3.8";
--
--  src = fetchFromGitHub {
--    owner = "nest";
--    repo = "nest-simulator";
--    rev = "v${version}";
--    hash = "sha256-hysOe1ZZpCClVOGo0+UeCP7imAakXrZlnJ4V95zfiyA=";
+-  srcs = {
+-    x86_64-linux = fetchurl {
+-      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-x64-linux.tar.gz";
+-      hash = "sha256-sLEwmMkB0jsyStFwDnRxu3QIp/f1F9dNX6rXEb526PQ=";
+-    };
+-    aarch64-linux = fetchurl {
+-      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-aarch64-linux.tar.gz";
+-      hash = "sha256-1EeiMu08R9Glq8qRky4OTT5lQPLJcM7iaqUrmUOS4MI=";
+-    };
+-    x86_64-darwin = fetchurl {
+-      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-x64-macosx.tar.gz";
+-      hash = "sha256-fu4edyD12q8G452ckrEl2Qct5+uB9JnABd7bCLkyMkw=";
+-    };
+-    aarch64-darwin = fetchurl {
+-      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-aarch64-macosx.tar.gz";
+-      hash = "sha256-6NpPNLBCHaBRscLZ5fjh5Dv3bjjPk2Gh2+L7xEtiJNs=";
+-    };
 -  };
+-  src = srcs.${stdenv.hostPlatform.system};
+-in
+-stdenv.mkDerivation {
+-  inherit pname version src;
 -
--  postPatch = ''
--    patchShebangs cmake/CheckFiles/check_return_val.sh
--    # fix PyNEST installation path
--    # it expects CMAKE_INSTALL_LIBDIR to be relative
--    substituteInPlace cmake/ProcessOptions.cmake \
--      --replace "\''${CMAKE_INSTALL_LIBDIR}/python" "lib/python"
--  '';
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    findutils
--  ];
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 -
 -  buildInputs = [
--    gsl
--    readline
--    libtool # libltdl
--    boost
--  ]
--  ++ lib.optionals withPython [
 -    python3
--    python3.pkgs.cython
+-    perl
 -  ]
--  ++ lib.optional withMpi mpi
--  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
--
--  propagatedBuildInputs = with python3.pkgs; [
--    numpy
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    zlib
+-    bzip2
+-    glib
+-    libxml2
+-    sqlite
 -  ];
 -
--  cmakeFlags = [
--    "-Dwith-python=${if withPython then "ON" else "OFF"}"
--    "-Dwith-mpi=${if withMpi then "ON" else "OFF"}"
--    "-Dwith-openmp=ON"
--  ];
+-  installPhase = ''
+-    runHook preInstall
 -
--  postInstall = ''
--    # Alternative to autoPatchElf, moves libraries where
--    # Nest expects them to be
--    find $out/lib/nest -exec ln -s {} $out/lib \;
+-    install -Dm755 bin/* -t $out/bin
+-
+-    runHook postInstall
 -  '';
 -
--  passthru.tests.version = testers.testVersion {
--    package = nest;
--    command = "nest --version";
--  };
+-  preFixup = ''
+-    substituteInPlace $out/bin/get_species_taxids.sh \
+-      --replace /bin/rm ${coreutils}/bin/rm
+-  '';
 -
--  meta = {
--    description = "Command line tool for simulating neural networks";
--    homepage = "https://www.nest-simulator.org/";
--    changelog = "https://github.com/nest/nest-simulator/releases/tag/v${version}";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [
--      jiegec
--      davidcromp
+-  meta = with lib; {
+-    inherit (blast.meta) description homepage license;
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "x86_64-darwin"
+-      "aarch64-darwin"
 -    ];
--    platforms = lib.platforms.unix;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [ natsukium ];
 -  };
 -}
-diff --git a/pkgs/by-name/ne/nest/package.nix b/pkgs/by-name/ne/nest/package.nix
+diff --git a/pkgs/by-name/bl/blast-bin/package.nix b/pkgs/by-name/bl/blast-bin/package.nix
 new file mode 100644
-index 000000000000..827e0a2f417a
+index 000000000000..3f317d999fbc
 --- /dev/null
-+++ b/pkgs/by-name/ne/nest/package.nix
-@@ -0,0 +1,91 @@
++++ b/pkgs/by-name/bl/blast-bin/package.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  testers,
-+  cmake,
-+  gsl,
-+  libtool,
-+  findutils,
-+  llvmPackages,
-+  mpi,
-+  nest,
-+  pkg-config,
-+  boost,
++  fetchurl,
 +  python3,
-+  readline,
-+  withPython ? false,
-+  withMpi ? false,
++  perl,
++  blast,
++  autoPatchelfHook,
++  zlib,
++  bzip2,
++  glib,
++  libxml2,
++  coreutils,
++  sqlite,
 +}:
++let
++  pname = "blast-bin";
++  version = "2.16.0";
 +
-+stdenv.mkDerivation rec {
-+  pname = "nest";
-+  version = "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "nest";
-+    repo = "nest-simulator";
-+    rev = "v${version}";
-+    hash = "sha256-hysOe1ZZpCClVOGo0+UeCP7imAakXrZlnJ4V95zfiyA=";
++  srcs = {
++    x86_64-linux = fetchurl {
++      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-x64-linux.tar.gz";
++      hash = "sha256-sLEwmMkB0jsyStFwDnRxu3QIp/f1F9dNX6rXEb526PQ=";
++    };
++    aarch64-linux = fetchurl {
++      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-aarch64-linux.tar.gz";
++      hash = "sha256-1EeiMu08R9Glq8qRky4OTT5lQPLJcM7iaqUrmUOS4MI=";
++    };
++    x86_64-darwin = fetchurl {
++      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-x64-macosx.tar.gz";
++      hash = "sha256-fu4edyD12q8G452ckrEl2Qct5+uB9JnABd7bCLkyMkw=";
++    };
++    aarch64-darwin = fetchurl {
++      url = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${version}/ncbi-blast-${version}+-aarch64-macosx.tar.gz";
++      hash = "sha256-6NpPNLBCHaBRscLZ5fjh5Dv3bjjPk2Gh2+L7xEtiJNs=";
++    };
 +  };
++  src = srcs.${stdenv.hostPlatform.system};
++in
++stdenv.mkDerivation {
++  inherit pname version src;
 +
-+  postPatch = ''
-+    patchShebangs cmake/CheckFiles/check_return_val.sh
-+    # fix PyNEST installation path
-+    # it expects CMAKE_INSTALL_LIBDIR to be relative
-+    substituteInPlace cmake/ProcessOptions.cmake \
-+      --replace "\''${CMAKE_INSTALL_LIBDIR}/python" "lib/python"
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    findutils
-+  ];
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 +
 +  buildInputs = [
-+    gsl
-+    readline
-+    libtool # libltdl
-+    boost
-+  ]
-+  ++ lib.optionals withPython [
 +    python3
-+    python3.pkgs.cython
++    perl
 +  ]
-+  ++ lib.optional withMpi mpi
-+  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    numpy
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    zlib
++    bzip2
++    glib
++    libxml2
++    sqlite
 +  ];
 +
-+  cmakeFlags = [
-+    "-Dwith-python=${if withPython then "ON" else "OFF"}"
-+    "-Dwith-mpi=${if withMpi then "ON" else "OFF"}"
-+    "-Dwith-openmp=ON"
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  postInstall = ''
-+    # Alternative to autoPatchElf, moves libraries where
-+    # Nest expects them to be
-+    find $out/lib/nest -exec ln -s {} $out/lib \;
++    install -Dm755 bin/* -t $out/bin
++
++    runHook postInstall
 +  '';
 +
-+  passthru.tests.version = testers.testVersion {
-+    package = nest;
-+    command = "nest --version";
-+  };
++  preFixup = ''
++    substituteInPlace $out/bin/get_species_taxids.sh \
++      --replace /bin/rm ${coreutils}/bin/rm
++  '';
 +
-+  meta = {
-+    description = "Command line tool for simulating neural networks";
-+    homepage = "https://www.nest-simulator.org/";
-+    changelog = "https://github.com/nest/nest-simulator/releases/tag/v${version}";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [
-+      jiegec
-+      davidcromp
++  meta = with lib; {
++    inherit (blast.meta) description homepage license;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
 +    ];
-+    platforms = lib.platforms.unix;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d50c4a123674..b64cc9b1c3b9 100644
+index b64cc9b1c3b9..1ceb6ef03937 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14780,9 +14780,7 @@ with pkgs;
+@@ -14766,8 +14766,6 @@ with pkgs;
+ 
+   blast = callPackage ../applications/science/biology/blast { };
+ 
+-  blast-bin = callPackage ../applications/science/biology/blast/bin.nix { };
+-
+   cd-hit = callPackage ../applications/science/biology/cd-hit {
      inherit (llvmPackages) openmp;
    };
- 
--  nest = callPackage ../applications/science/biology/nest { };
--
--  nest-mpi = callPackage ../applications/science/biology/nest { withMpi = true; };
-+  nest-mpi = nest.override { withMpi = true; };
- 
-   neuron-mpi = neuron.override { useMpi = true; };
- 
