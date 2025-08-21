@@ -1,87 +1,57 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ffmpy: 0.6.0 -> 0.6.1
-Date: Thu, 21 Aug 2025 21:57:26 +0000
-Message-ID: <435669.c3212194824@nixpkgs.nixlore.dev>
-In-Reply-To: <435669@nixpkgs.nixlore.dev>
-References: <435669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lixPackageSets.{lix_2_93,git}.perl-bindings: init
+Date: Thu, 21 Aug 2025 21:57:38 +0000
+Message-ID: <435681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435669#issuecomment-3212194824
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435681
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Used by Lix Hydra (and pretty much just Lix Hydra). Sorta useful to getting rid of Lix's in-tree packaging of perl bindings.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes: https://git.lix.systems/lix-project/lix/issues/976
 
-Command: `nixpkgs-review pr 435669 --package python313Packages.ffmpy --package python312Packages.ffmpy`
-Commit: `37a5e92faebe15db08c6b9e6b340aa43aaa793b4`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :x: 2 packages failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- python313Packages.ffmpy
-- python313Packages.ffmpy.dist (python313Packages.ffmpy.dist.dist)
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.ffmpy
-- python312Packages.ffmpy.dist (python312Packages.ffmpy.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ffmpy
-- python312Packages.ffmpy.dist (python312Packages.ffmpy.dist.dist)
-- python313Packages.ffmpy
-- python313Packages.ffmpy.dist (python313Packages.ffmpy.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ffmpy
-- python312Packages.ffmpy.dist (python312Packages.ffmpy.dist.dist)
-- python313Packages.ffmpy
-- python313Packages.ffmpy.dist (python313Packages.ffmpy.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ffmpy
-- python312Packages.ffmpy.dist (python312Packages.ffmpy.dist.dist)
-- python313Packages.ffmpy
-- python313Packages.ffmpy.dist (python313Packages.ffmpy.dist.dist)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-python313Packages.ffmpy
-<pre>    File "/nix/store/9yh9ak97gn659bk4d3n411fx6c0ng7s2-python3-3.13.5/lib/python3.13/threading.py", line 994, in run
-      self._target(*self._args, **self._kwargs)
-      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    File "/build/source/ffmpy/ffmpy.py", line 123, in run
-      raise FFRuntimeError(self.cmd, self.process.returncode, o_stdout, o_stderr)
-  ffmpy.ffmpy.FFRuntimeError: `ffmpeg --long-run` exited with status -15
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  STDOUT:
-
-  STDERR:
-
-    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_cmd_execution.py::test_invalid_executable_path - ffmpy.ffmpy.FFRuntimeError: `/tmp/foo/bar/ffmpeg` exited with status 127
-FAILED tests/test_cmd_execution.py::test_other_oserror - ffmpy.ffmpy.FFRuntimeError: `/build/source/tests/ffmpeg/ffmpeg.go` exited w...
-=================== 2 failed, 31 passed, 1 warning in 0.40s ====================</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435681
+base-commit: 8452e9a2d5116ce243f085386a15204024a72eab
