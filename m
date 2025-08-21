@@ -1,29 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/github-script/prepare: identify real base branch
-Date: Thu, 21 Aug 2025 19:59:45 +0000
-Message-ID: <435596.rc2292016217@nixpkgs.nixlore.dev>
-In-Reply-To: <435596.rc2291577734@nixpkgs.nixlore.dev>
-References: <435596@nixpkgs.nixlore.dev> <435596.rc2291577734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] jdk: 21.0.7+6 -> 21.0.8+9
+Date: Thu, 21 Aug 2025 20:00:23 +0000
+Message-ID: <435652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2292016217
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435652
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -24,6 +25,32 @@ module.exports = async ({ github, context, core }) => {
-> [...]
-> +        : // PRs from forks are always considered WIP.
-> +          { type: ['wip'] }
-> +    core.setOutput('head', headClassification)
-> +    console.log('head classification:', headClassification)
-> +
-> +    if (baseClassification.type.includes('channel')) {
-> +      const { stable, version } = baseClassification
-> +      const correctBranch = stable ? `release-${version}` : 'master'
+Bot-based backport to `staging-25.05`, triggered by a label in #426903.
 
-Correct - at this stage we assume it's a "clean" PR targeting a channel, i.e. one that was branched off of a channel branch as well. This means it should merge into master/release just fine. It's unlikely that somebody explicitly branched off of a staging branch, but then targets the channel branches, I think. Once they know about staging, they probably know about channel branches, too.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-In any case, it won't hurt. There might be another step, but that's all. They'd change to master - and then the next review will tell them: Hey, looks like you got staging commits, here's what you can do now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435652
+base-commit: f04d50f34bd0a5c68b4c4a28cfc90b797956f8a9
