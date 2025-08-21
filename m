@@ -1,17 +1,27 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.4.3 -> 2.4.8
-Date: Thu, 21 Aug 2025 07:30:36 +0000
-Message-ID: <434750.c3209351512@nixpkgs.nixlore.dev>
-In-Reply-To: <434750@nixpkgs.nixlore.dev>
-References: <434750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Get julia working on aarch64-darwin (redux)
+Date: Thu, 21 Aug 2025 07:54:08 +0000
+Message-ID: <434986.rc2290200477@nixpkgs.nixlore.dev>
+In-Reply-To: <434986.rc2286344992@nixpkgs.nixlore.dev>
+References: <434986@nixpkgs.nixlore.dev> <434986.rc2286344992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434750#issuecomment-3209351512
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#discussion_r2290200477
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tylerjl the warnings are present here as well but I didn't find those to be direct dependencies so no attempt to fix it in this PR.
+> diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
+> @@ -72,17 +83,41 @@ stdenv.mkDerivation rec {
+> [...]
+>      for file in libcurl.so libgmpxx.so libmpfr.so; do
+>        patchelf --shrink-rpath --allowed-rpath-prefixes ${builtins.storeDir} "$out/lib/julia/$file"
+>      done
+>    '';
+> 
+> +  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    # Create entitlements for JIT compilation
+> +    cat > julia.entitlements << 'EOF'
 
-They seem to be harmless. Noisy user experience though.
+Okay, I was able to use the in-tree entitlements file. I added a comment about why it's done this way.
