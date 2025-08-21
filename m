@@ -1,404 +1,355 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] kodelife: move to by-name
-Date: Thu, 21 Aug 2025 08:34:00 +0000
-Message-ID: <435514.patch.8af8eba291ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] newlib: move to by-name
+Date: Thu, 21 Aug 2025 08:34:01 +0000
+Message-ID: <435514.patch.065ae9b9d360@nixpkgs.nixlore.dev>
 In-Reply-To: <435514@nixpkgs.nixlore.dev>
 References: <435514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/8af8eba291ab1cc0742f0588905d13b737f87c2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514/commits/065ae9b9d36017900041af3d8ca72fde38a08e9e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/kodelife/default.nix             | 116 ------------------
- pkgs/applications/graphics/kodelife/update.sh |  54 --------
- pkgs/by-name/ko/kodelife/package.nix          | 115 +++++++++++++++++
- pkgs/by-name/ko/kodelife/update.sh            |  54 ++++++++
- pkgs/top-level/all-packages.nix               |   4 -
- 5 files changed, 169 insertions(+), 174 deletions(-)
- delete mode 100644 pkgs/applications/graphics/kodelife/default.nix
- delete mode 100755 pkgs/applications/graphics/kodelife/update.sh
- create mode 100644 pkgs/by-name/ko/kodelife/package.nix
- create mode 100755 pkgs/by-name/ko/kodelife/update.sh
+ pkgs/by-name/ne/newlib/package.nix       | 153 +++++++++++++++++++++++
+ pkgs/development/misc/newlib/default.nix | 153 -----------------------
+ pkgs/top-level/all-packages.nix          |   4 +-
+ 3 files changed, 154 insertions(+), 156 deletions(-)
+ create mode 100644 pkgs/by-name/ne/newlib/package.nix
+ delete mode 100644 pkgs/development/misc/newlib/default.nix
 
-diff --git a/pkgs/applications/graphics/kodelife/default.nix b/pkgs/applications/graphics/kodelife/default.nix
-deleted file mode 100644
-index 10acce631f6d..000000000000
---- a/pkgs/applications/graphics/kodelife/default.nix
-+++ /dev/null
-@@ -1,116 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  makeWrapper,
--  autoPatchelfHook,
--  dpkg,
--  alsa-lib,
--  curl,
--  avahi,
--  gstreamer,
--  gst-plugins-base,
--  libxcb,
--  libX11,
--  libXcursor,
--  libXext,
--  libXi,
--  libXinerama,
--  libXrandr,
--  libXrender,
--  libXxf86vm,
--  libglvnd,
--  zenity,
--}:
--
--let
--  runLibDeps = [
--    curl
--    avahi
--    libxcb
--    libX11
--    libXcursor
--    libXext
--    libXi
--    libXinerama
--    libXrandr
--    libXrender
--    libXxf86vm
--    libglvnd
--  ];
--
--  runBinDeps = [
--    zenity
--  ];
--in
--
--stdenv.mkDerivation rec {
--  pname = "kodelife";
--  version = "1.1.0.173";
--
--  suffix =
--    {
--      aarch64-linux = "linux-arm64";
--      armv7l-linux = "linux-armhf";
--      x86_64-linux = "linux-x64";
--    }
--    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--
--  src = fetchurl {
--    url = "https://hexler.net/pub/${pname}/${pname}-${version}-${suffix}.deb";
--    hash =
--      {
--        aarch64-linux = "sha256-WPUWvgVZR+2Dg4zpk+iUemMBGlGBDtaGkUGrWuF5LBs=";
--        armv7l-linux = "sha256-tOPqP40e0JrXg92OluMZrurWHXZavGwTkJiNN1IFVEE=";
--        x86_64-linux = "sha256-ZA8BlUtKaiSnXGncYwb2BbhBlULuGz7SWuXL0RAgQLI=";
--      }
--      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    makeWrapper
--    autoPatchelfHook
--    dpkg
--  ];
--
--  buildInputs = [
--    (lib.getLib stdenv.cc.cc)
--    alsa-lib
--    gstreamer
--    gst-plugins-base
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp -r usr/share $out/share
--
--    mkdir -p $out/bin
--    cp opt/kodelife/KodeLife $out/bin/KodeLife
--
--    wrapProgram $out/bin/KodeLife \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runLibDeps} \
--      --prefix PATH : ${lib.makeBinPath runBinDeps}
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = ./update.sh;
--
--  meta = with lib; {
--    homepage = "https://hexler.net/kodelife";
--    description = "Real-time GPU shader editor";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [ prusnak ];
--    platforms = [
--      "aarch64-linux"
--      "armv7l-linux"
--      "x86_64-linux"
--    ];
--    mainProgram = "KodeLife";
--  };
--}
-diff --git a/pkgs/applications/graphics/kodelife/update.sh b/pkgs/applications/graphics/kodelife/update.sh
-deleted file mode 100755
-index 992f7c2bf434..000000000000
---- a/pkgs/applications/graphics/kodelife/update.sh
-+++ /dev/null
-@@ -1,54 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p nix curl libxml2 jq
--
--set -euo pipefail
--
--nixpkgs="$(git rev-parse --show-toplevel || (printf 'Could not find root of nixpkgs repo\nAre we running from within the nixpkgs git repo?\n' >&2; exit 1))"
--
--attr="${UPDATE_NIX_ATTR_PATH:-kodelife}"
--version="$(curl -sSL https://hexler.net/kodelife/appcast/linux | xmllint --xpath '/rss/channel/item/enclosure/@*[local-name()="version"]' - | cut -d= -f2- | tr -d '"' | head -n1)"
--
--narhash() {
--    nix --extra-experimental-features nix-command store prefetch-file --json "$url" | jq -r .hash
--}
--
--nixeval() {
--    if [ "$#" -ge 2 ]; then
--        systemargs=(--argstr system "$2")
--    else
--        systemargs=()
--    fi
--
--    nix --extra-experimental-features nix-command eval --json --impure "${systemargs[@]}" -f "$nixpkgs" "$1" | jq -r .
--}
--
--findpath() {
--    path="$(nix --extra-experimental-features nix-command eval --json --impure -f "$nixpkgs" "$1.meta.position" | jq -r . | cut -d: -f1)"
--    outpath="$(nix --extra-experimental-features nix-command eval --json --impure --expr "builtins.fetchGit \"$nixpkgs\"")"
--
--    if [ -n "$outpath" ]; then
--        path="${path/$(echo "$outpath" | jq -r .)/$nixpkgs}"
--    fi
--
--    echo "$path"
--}
--
--oldversion="${UPDATE_NIX_OLD_VERSION:-$(nixeval "$attr".version)}"
--
--pkgpath="$(findpath "$attr")"
--
--if [ "$version" = "$oldversion" ]; then
--    echo 'update.sh: New version same as old version, nothing to do.'
--    exit 0
--fi
--
--sed -i -e "/version\s*=/ s|\"$oldversion\"|\"$version\"|" "$pkgpath"
--
--for system in aarch64-linux armv7l-linux x86_64-linux; do
--    url="$(nixeval "$attr".src.url "$system")"
--
--    curhash="$(nixeval "$attr".src.outputHash "$system")"
--    newhash="$(narhash "$url")"
--
--    sed -i -e "s|\"$curhash\"|\"$newhash\"|" "$pkgpath"
--done
-diff --git a/pkgs/by-name/ko/kodelife/package.nix b/pkgs/by-name/ko/kodelife/package.nix
+diff --git a/pkgs/by-name/ne/newlib/package.nix b/pkgs/by-name/ne/newlib/package.nix
 new file mode 100644
-index 000000000000..029f64b67365
+index 000000000000..6f37ed837531
 --- /dev/null
-+++ b/pkgs/by-name/ko/kodelife/package.nix
-@@ -0,0 +1,115 @@
++++ b/pkgs/by-name/ne/newlib/package.nix
+@@ -0,0 +1,153 @@
 +{
-+  lib,
-+  stdenv,
++  stdenvNoLibc,
 +  fetchurl,
-+  makeWrapper,
-+  autoPatchelfHook,
-+  dpkg,
-+  alsa-lib,
-+  curl,
-+  avahi,
-+  gst_all_1,
-+  libxcb,
-+  libX11,
-+  libXcursor,
-+  libXext,
-+  libXi,
-+  libXinerama,
-+  libXrandr,
-+  libXrender,
-+  libXxf86vm,
-+  libglvnd,
-+  zenity,
++  buildPackages,
++  lib,
++  fetchpatch,
++  texinfo,
++  # "newlib-nano" is what the official ARM embedded toolchain calls this build
++  # configuration that prioritizes low space usage. We include it as a preset
++  # for embedded projects striving for a similar configuration.
++  nanoizeNewlib ? false,
 +}:
 +
-+let
-+  runLibDeps = [
-+    curl
-+    avahi
-+    libxcb
-+    libX11
-+    libXcursor
-+    libXext
-+    libXi
-+    libXinerama
-+    libXrandr
-+    libXrender
-+    libXxf86vm
-+    libglvnd
-+  ];
-+
-+  runBinDeps = [
-+    zenity
-+  ];
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "kodelife";
-+  version = "1.1.0.173";
-+
-+  suffix =
-+    {
-+      aarch64-linux = "linux-arm64";
-+      armv7l-linux = "linux-armhf";
-+      x86_64-linux = "linux-x64";
-+    }
-+    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++stdenvNoLibc.mkDerivation (finalAttrs: {
++  pname = "newlib";
++  version = "4.5.0.20241231";
 +
 +  src = fetchurl {
-+    url = "https://hexler.net/pub/${pname}/${pname}-${version}-${suffix}.deb";
-+    hash =
-+      {
-+        aarch64-linux = "sha256-WPUWvgVZR+2Dg4zpk+iUemMBGlGBDtaGkUGrWuF5LBs=";
-+        armv7l-linux = "sha256-tOPqP40e0JrXg92OluMZrurWHXZavGwTkJiNN1IFVEE=";
-+        x86_64-linux = "sha256-ZA8BlUtKaiSnXGncYwb2BbhBlULuGz7SWuXL0RAgQLI=";
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++    url = "ftp://sourceware.org/pub/newlib/newlib-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-M/EmBeAFSWWZbCXBOCs+RjsK+ReZAB9buMBjDy7IyFI=";
 +  };
 +
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    autoPatchelfHook
-+    dpkg
++  patches = [
++    (fetchpatch {
++      name = "0001-newlib-Fix-mips-libgloss-support.patch";
++      url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=8a8fb570d7c5310a03a34b3dd6f9f8bb35ee9f40";
++      hash = "sha256-hWS/X0jf/ZFXIR39NvNDVhkR8F81k9UWpsqDhZFxO5o=";
++    })
++  ]
++  ++ lib.optionals nanoizeNewlib [
++    # https://bugs.gentoo.org/723756
++    (fetchpatch {
++      name = "newlib-3.3.0-no-nano-cxx.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/newlib/files/newlib-3.3.0-no-nano-cxx.patch?id=9ee5a1cd6f8da6d084b93b3dbd2e8022a147cfbf";
++      sha256 = "sha256-S3mf7vwrzSMWZIGE+d61UDH+/SK/ao1hTPee1sElgco=";
++    })
 +  ];
 +
-+  buildInputs = [
-+    (lib.getLib stdenv.cc.cc)
-+    alsa-lib
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++    texinfo # for makeinfo
 +  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  # newlib expects CC to build for build platform, not host platform
++  preConfigure = ''
++    export CC=cc
++  ''
++  +
++    # newlib tries to disable itself when building for Linux *except*
++    # when native-compiling.  Unfortunately the check for "is cross
++    # compiling" was written when newlib was part of GCC and newlib
++    # was built along with GCC (therefore newlib was built to execute
++    # on the targetPlatform, not the hostPlatform).  Unfortunately
++    # when newlib was extracted from GCC, this "is cross compiling"
++    # logic was not fixed.  So we must disable it.
++    ''
++      substituteInPlace configure --replace 'noconfigdirs target-newlib target-libgloss' 'noconfigdirs'
++      substituteInPlace configure --replace 'cross_only="target-libgloss target-newlib' 'cross_only="'
++    '';
 +
-+    mkdir -p $out
-+    cp -r usr/share $out/share
++  configurePlatforms = [
++    "build"
++    "target"
++  ];
++  # flags copied from https://community.arm.com/support-forums/f/compilers-and-libraries-forum/53310/gcc-arm-none-eabi-what-were-the-newlib-compilation-options
++  # sort alphabetically
++  configureFlags = [
++    "--with-newlib"
 +
-+    mkdir -p $out/bin
-+    cp opt/kodelife/KodeLife $out/bin/KodeLife
++    # The newlib configury uses `host` to refer to the platform
++    # which is being used to compile newlib.  Ugh.  It does this
++    # because of its history: newlib used to be distributed with and
++    # built as part of gcc.
++    #
++    # To prevent nixpkgs from going insane, this package presents the
++    # "normal" view to the outside world: the binaries in $out will
++    # execute on `stdenv.hostPlatform`.  We then fool newlib's build
++    # process into doing the right thing.
++    "--host=${stdenvNoLibc.targetPlatform.config}"
 +
-+    wrapProgram $out/bin/KodeLife \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runLibDeps} \
-+      --prefix PATH : ${lib.makeBinPath runBinDeps}
++  ]
++  ++ (
++    if !nanoizeNewlib then
++      [
++        "--disable-newlib-supplied-syscalls"
++        "--disable-nls"
++        "--enable-newlib-io-c99-formats"
++        "--enable-newlib-io-long-long"
++        "--enable-newlib-reent-check-verify"
++        "--enable-newlib-register-fini"
++        "--enable-newlib-retargetable-locking"
++      ]
++    else
++      [
++        "--disable-newlib-fseek-optimization"
++        "--disable-newlib-fvwrite-in-streamio"
++        "--disable-newlib-supplied-syscalls"
++        "--disable-newlib-unbuf-stream-opt"
++        "--disable-newlib-wide-orient"
++        "--disable-nls"
++        "--enable-lite-exit"
++        "--enable-newlib-global-atexit"
++        "--enable-newlib-nano-formatted-io"
++        "--enable-newlib-nano-malloc"
++        "--enable-newlib-reent-check-verify"
++        "--enable-newlib-reent-small"
++        "--enable-newlib-retargetable-locking"
++      ]
++  );
 +
-+    runHook postInstall
-+  '';
++  enableParallelBuilding = true;
++  dontDisableStatic = true;
 +
-+  passthru.updateScript = ./update.sh;
++  # apply necessary nano changes from https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/manifest/copy_nano_libraries.sh?rev=4c50be6ccb9c4205a5262a3925317073&hash=1375A7B0A1CD0DB9B9EB0D2B574ADF66
++  postInstall =
++    lib.optionalString nanoizeNewlib ''
++      mkdir -p $out${finalAttrs.passthru.incdir}/newlib-nano
++      cp $out${finalAttrs.passthru.incdir}/newlib.h $out${finalAttrs.passthru.incdir}/newlib-nano/
++
++      (
++        cd $out${finalAttrs.passthru.libdir}
++
++        for f in librdimon.a libc.a libm.a libg.a libgloss.a; do
++          # Some libraries are only available for specific architectures.
++          # For example, librdimon.a is only available on ARM.
++          if [ -f "$f" ]; then
++            dst="''${f%%\.a}_nano.a"
++            >&2 echo "$f -> $dst"
++            cp "$f" "$dst"
++          fi
++        done
++      )
++    ''
++    + ''[ "$(find $out -type f | wc -l)" -gt 0 ] || (echo '$out is empty' 1>&2 && exit 1)'';
++
++  passthru = {
++    incdir = "/${stdenvNoLibc.targetPlatform.config}/include";
++    libdir = "/${stdenvNoLibc.targetPlatform.config}/lib";
++  };
 +
 +  meta = with lib; {
-+    homepage = "https://hexler.net/kodelife";
-+    description = "Real-time GPU shader editor";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ prusnak ];
-+    platforms = [
-+      "aarch64-linux"
-+      "armv7l-linux"
-+      "x86_64-linux"
-+    ];
-+    mainProgram = "KodeLife";
++    description = "C library intended for use on embedded systems";
++    homepage = "https://sourceware.org/newlib/";
++    # arch has "bsd" while gentoo has "NEWLIB LIBGLOSS GPL-2" while COPYING has "gpl2"
++    # there are 5 copying files in total
++    # COPYING
++    # COPYING.LIB
++    # COPYING.LIBGLOSS
++    # COPYING.NEWLIB
++    # COPYING3
++    license = licenses.gpl2Plus;
 +  };
-+}
-diff --git a/pkgs/by-name/ko/kodelife/update.sh b/pkgs/by-name/ko/kodelife/update.sh
-new file mode 100755
-index 000000000000..992f7c2bf434
---- /dev/null
-+++ b/pkgs/by-name/ko/kodelife/update.sh
-@@ -0,0 +1,54 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix curl libxml2 jq
-+
-+set -euo pipefail
-+
-+nixpkgs="$(git rev-parse --show-toplevel || (printf 'Could not find root of nixpkgs repo\nAre we running from within the nixpkgs git repo?\n' >&2; exit 1))"
-+
-+attr="${UPDATE_NIX_ATTR_PATH:-kodelife}"
-+version="$(curl -sSL https://hexler.net/kodelife/appcast/linux | xmllint --xpath '/rss/channel/item/enclosure/@*[local-name()="version"]' - | cut -d= -f2- | tr -d '"' | head -n1)"
-+
-+narhash() {
-+    nix --extra-experimental-features nix-command store prefetch-file --json "$url" | jq -r .hash
-+}
-+
-+nixeval() {
-+    if [ "$#" -ge 2 ]; then
-+        systemargs=(--argstr system "$2")
-+    else
-+        systemargs=()
-+    fi
-+
-+    nix --extra-experimental-features nix-command eval --json --impure "${systemargs[@]}" -f "$nixpkgs" "$1" | jq -r .
-+}
-+
-+findpath() {
-+    path="$(nix --extra-experimental-features nix-command eval --json --impure -f "$nixpkgs" "$1.meta.position" | jq -r . | cut -d: -f1)"
-+    outpath="$(nix --extra-experimental-features nix-command eval --json --impure --expr "builtins.fetchGit \"$nixpkgs\"")"
-+
-+    if [ -n "$outpath" ]; then
-+        path="${path/$(echo "$outpath" | jq -r .)/$nixpkgs}"
-+    fi
-+
-+    echo "$path"
-+}
-+
-+oldversion="${UPDATE_NIX_OLD_VERSION:-$(nixeval "$attr".version)}"
-+
-+pkgpath="$(findpath "$attr")"
-+
-+if [ "$version" = "$oldversion" ]; then
-+    echo 'update.sh: New version same as old version, nothing to do.'
-+    exit 0
-+fi
-+
-+sed -i -e "/version\s*=/ s|\"$oldversion\"|\"$version\"|" "$pkgpath"
-+
-+for system in aarch64-linux armv7l-linux x86_64-linux; do
-+    url="$(nixeval "$attr".src.url "$system")"
-+
-+    curhash="$(nixeval "$attr".src.outputHash "$system")"
-+    newhash="$(narhash "$url")"
-+
-+    sed -i -e "s|\"$curhash\"|\"$newhash\"|" "$pkgpath"
-+done
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 787d49ac5feb..367831f79480 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16014,10 +16014,6 @@ with pkgs;
- 
-   wfuzz = with python3Packages; toPythonApplication wfuzz;
- 
--  kodelife = callPackage ../applications/graphics/kodelife {
--    inherit (gst_all_1) gstreamer gst-plugins-base;
++})
+diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
+deleted file mode 100644
+index 6f37ed837531..000000000000
+--- a/pkgs/development/misc/newlib/default.nix
++++ /dev/null
+@@ -1,153 +0,0 @@
+-{
+-  stdenvNoLibc,
+-  fetchurl,
+-  buildPackages,
+-  lib,
+-  fetchpatch,
+-  texinfo,
+-  # "newlib-nano" is what the official ARM embedded toolchain calls this build
+-  # configuration that prioritizes low space usage. We include it as a preset
+-  # for embedded projects striving for a similar configuration.
+-  nanoizeNewlib ? false,
+-}:
+-
+-stdenvNoLibc.mkDerivation (finalAttrs: {
+-  pname = "newlib";
+-  version = "4.5.0.20241231";
+-
+-  src = fetchurl {
+-    url = "ftp://sourceware.org/pub/newlib/newlib-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-M/EmBeAFSWWZbCXBOCs+RjsK+ReZAB9buMBjDy7IyFI=";
 -  };
 -
-   sieveshell = with python3.pkgs; toPythonApplication managesieve;
+-  patches = [
+-    (fetchpatch {
+-      name = "0001-newlib-Fix-mips-libgloss-support.patch";
+-      url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=8a8fb570d7c5310a03a34b3dd6f9f8bb35ee9f40";
+-      hash = "sha256-hWS/X0jf/ZFXIR39NvNDVhkR8F81k9UWpsqDhZFxO5o=";
+-    })
+-  ]
+-  ++ lib.optionals nanoizeNewlib [
+-    # https://bugs.gentoo.org/723756
+-    (fetchpatch {
+-      name = "newlib-3.3.0-no-nano-cxx.patch";
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-libs/newlib/files/newlib-3.3.0-no-nano-cxx.patch?id=9ee5a1cd6f8da6d084b93b3dbd2e8022a147cfbf";
+-      sha256 = "sha256-S3mf7vwrzSMWZIGE+d61UDH+/SK/ao1hTPee1sElgco=";
+-    })
+-  ];
+-
+-  depsBuildBuild = [
+-    buildPackages.stdenv.cc
+-    texinfo # for makeinfo
+-  ];
+-
+-  # newlib expects CC to build for build platform, not host platform
+-  preConfigure = ''
+-    export CC=cc
+-  ''
+-  +
+-    # newlib tries to disable itself when building for Linux *except*
+-    # when native-compiling.  Unfortunately the check for "is cross
+-    # compiling" was written when newlib was part of GCC and newlib
+-    # was built along with GCC (therefore newlib was built to execute
+-    # on the targetPlatform, not the hostPlatform).  Unfortunately
+-    # when newlib was extracted from GCC, this "is cross compiling"
+-    # logic was not fixed.  So we must disable it.
+-    ''
+-      substituteInPlace configure --replace 'noconfigdirs target-newlib target-libgloss' 'noconfigdirs'
+-      substituteInPlace configure --replace 'cross_only="target-libgloss target-newlib' 'cross_only="'
+-    '';
+-
+-  configurePlatforms = [
+-    "build"
+-    "target"
+-  ];
+-  # flags copied from https://community.arm.com/support-forums/f/compilers-and-libraries-forum/53310/gcc-arm-none-eabi-what-were-the-newlib-compilation-options
+-  # sort alphabetically
+-  configureFlags = [
+-    "--with-newlib"
+-
+-    # The newlib configury uses `host` to refer to the platform
+-    # which is being used to compile newlib.  Ugh.  It does this
+-    # because of its history: newlib used to be distributed with and
+-    # built as part of gcc.
+-    #
+-    # To prevent nixpkgs from going insane, this package presents the
+-    # "normal" view to the outside world: the binaries in $out will
+-    # execute on `stdenv.hostPlatform`.  We then fool newlib's build
+-    # process into doing the right thing.
+-    "--host=${stdenvNoLibc.targetPlatform.config}"
+-
+-  ]
+-  ++ (
+-    if !nanoizeNewlib then
+-      [
+-        "--disable-newlib-supplied-syscalls"
+-        "--disable-nls"
+-        "--enable-newlib-io-c99-formats"
+-        "--enable-newlib-io-long-long"
+-        "--enable-newlib-reent-check-verify"
+-        "--enable-newlib-register-fini"
+-        "--enable-newlib-retargetable-locking"
+-      ]
+-    else
+-      [
+-        "--disable-newlib-fseek-optimization"
+-        "--disable-newlib-fvwrite-in-streamio"
+-        "--disable-newlib-supplied-syscalls"
+-        "--disable-newlib-unbuf-stream-opt"
+-        "--disable-newlib-wide-orient"
+-        "--disable-nls"
+-        "--enable-lite-exit"
+-        "--enable-newlib-global-atexit"
+-        "--enable-newlib-nano-formatted-io"
+-        "--enable-newlib-nano-malloc"
+-        "--enable-newlib-reent-check-verify"
+-        "--enable-newlib-reent-small"
+-        "--enable-newlib-retargetable-locking"
+-      ]
+-  );
+-
+-  enableParallelBuilding = true;
+-  dontDisableStatic = true;
+-
+-  # apply necessary nano changes from https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/manifest/copy_nano_libraries.sh?rev=4c50be6ccb9c4205a5262a3925317073&hash=1375A7B0A1CD0DB9B9EB0D2B574ADF66
+-  postInstall =
+-    lib.optionalString nanoizeNewlib ''
+-      mkdir -p $out${finalAttrs.passthru.incdir}/newlib-nano
+-      cp $out${finalAttrs.passthru.incdir}/newlib.h $out${finalAttrs.passthru.incdir}/newlib-nano/
+-
+-      (
+-        cd $out${finalAttrs.passthru.libdir}
+-
+-        for f in librdimon.a libc.a libm.a libg.a libgloss.a; do
+-          # Some libraries are only available for specific architectures.
+-          # For example, librdimon.a is only available on ARM.
+-          if [ -f "$f" ]; then
+-            dst="''${f%%\.a}_nano.a"
+-            >&2 echo "$f -> $dst"
+-            cp "$f" "$dst"
+-          fi
+-        done
+-      )
+-    ''
+-    + ''[ "$(find $out -type f | wc -l)" -gt 0 ] || (echo '$out is empty' 1>&2 && exit 1)'';
+-
+-  passthru = {
+-    incdir = "/${stdenvNoLibc.targetPlatform.config}/include";
+-    libdir = "/${stdenvNoLibc.targetPlatform.config}/lib";
+-  };
+-
+-  meta = with lib; {
+-    description = "C library intended for use on embedded systems";
+-    homepage = "https://sourceware.org/newlib/";
+-    # arch has "bsd" while gentoo has "NEWLIB LIBGLOSS GPL-2" while COPYING has "gpl2"
+-    # there are 5 copying files in total
+-    # COPYING
+-    # COPYING.LIB
+-    # COPYING.LIBGLOSS
+-    # COPYING.NEWLIB
+-    # COPYING3
+-    license = licenses.gpl2Plus;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 367831f79480..e768b65c83f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16006,9 +16006,7 @@ with pkgs;
  
-   swift-corelibs-libdispatch = swiftPackages.Dispatch;
+   xp-pen-deco-01-v2-driver = libsForQt5.xp-pen-deco-01-v2-driver;
+ 
+-  newlib = callPackage ../development/misc/newlib { };
+-
+-  newlib-nano = callPackage ../development/misc/newlib {
++  newlib-nano = newlib.override {
+     nanoizeNewlib = true;
+   };
+ 
