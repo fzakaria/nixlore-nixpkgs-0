@@ -1,22 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briar-desktop: 0.6.3-beta -> 0.6.4-beta
-Date: Thu, 21 Aug 2025 10:02:50 +0000
-Message-ID: <434719.rc2290552893@nixpkgs.nixlore.dev>
-In-Reply-To: <434719.patch.08f4cdc305e4@nixpkgs.nixlore.dev>
-References: <434719@nixpkgs.nixlore.dev> <434719.patch.08f4cdc305e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: fix wasm --no-modules build failure
+Date: Thu, 21 Aug 2025 10:57:32 +0000
+Message-ID: <434890.rc2290675181@nixpkgs.nixlore.dev>
+In-Reply-To: <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
+References: <434890@nixpkgs.nixlore.dev> <434890.patch.a0c17836f0b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434719#discussion_r2290552893
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434890#discussion_r2290675181
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/briar-desktop/package.nix b/pkgs/by-name/br/briar-desktop/package.nix
-> @@ -58,6 +59,8 @@ stdenv.mkDerivation rec {
->      done
->    '';
->  
-> +  passthru.updateScript = nix-update-script { };
+> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+> @@ -99,6 +99,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # preBuild step uses the nix wrapped CC which doesn't support
+> +  # multiple targets including wasm32-unknown-unknown. These are taken
+> +  # from the following issue discussion in the rust ring crate:
+> +  # https://github.com/briansmith/ring/discussions/2581#discussioncomment-14096969
+> +  env =
+> +    let
+> +      inherit (llvmPackages) clang-unwrapped;
+> +      major-version = builtins.head (builtins.splitVersion clang-unwrapped.version);
 
-This needs a custom update script, because `nix-update` can't check the briar page.
+```
+nix-repl> lib.versions.major "12.3.4"
+"12"
+```
