@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] music-assistant: 2.5.5 -> 2.5.8
-Date: Wed, 20 Aug 2025 23:38:49 +0000
-Message-ID: <434752.merged.1755733129@nixpkgs.nixlore.dev>
-In-Reply-To: <434752@nixpkgs.nixlore.dev>
-References: <434752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimevr: 0.16.0 -> 0.16.2
+Date: Thu, 21 Aug 2025 00:01:57 +0000
+Message-ID: <434907.c3208495874@nixpkgs.nixlore.dev>
+In-Reply-To: <434907@nixpkgs.nixlore.dev>
+References: <434907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434752
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434907#issuecomment-3208495874
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d163505ec18a97fee6f2753c253f4de25eff1d9f.
+I am sorry. I merged without any week+ wait due to the `11.by: package-maintainer` label, and there not being any indication of any issues in the thread. In the future if you are aware of any possible merge blockers i encourage you to mention so in a comment while investigating.
