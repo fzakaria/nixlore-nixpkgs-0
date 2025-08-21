@@ -1,17 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.commasemi-nvim: init at 2025-03-06
-Date: Thu, 21 Aug 2025 18:49:43 +0000
-Message-ID: <435518.c3211721102@nixpkgs.nixlore.dev>
-In-Reply-To: <435518@nixpkgs.nixlore.dev>
-References: <435518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] keepercommander: init at 17.1.3
+Date: Thu, 21 Aug 2025 18:49:49 +0000
+Message-ID: <435507.rc2291876182@nixpkgs.nixlore.dev>
+In-Reply-To: <435507.patch.848968fff1bc@nixpkgs.nixlore.dev>
+References: <435507@nixpkgs.nixlore.dev> <435507.patch.848968fff1bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435518#issuecomment-3211721102
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435507#discussion_r2291876182
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I understand it, the way that this first-time contributor stuff works is that it's looking for commits you authored in the main repository (NixOS/nixpkgs). After any merged commit, it should slough off and not get added again.
+> diff --git a/pkgs/development/python-modules/aioice/default.nix b/pkgs/development/python-modules/aioice/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  version = "0.9.0";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-/CQBscS24ZNy6q6qKP0b2cv2sOQS5IYlKXxTtJXuvR4=";
+> +  };
+> +
 
-It's all lazy, cached, distributed systems, though -- so your experience will have some skid factor as the systems form whatever eventual consistency they desire.
+```suggestion
+nativeBuildInputs = [ unittestCheckHook ];
+```
