@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] garnet: 1.0.80 -> 1.0.82
-Date: Thu, 21 Aug 2025 07:25:46 +0000
-Message-ID: <435420.merged.1755761146@nixpkgs.nixlore.dev>
-In-Reply-To: <435420@nixpkgs.nixlore.dev>
-References: <435420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.filesplit, python312Packages.pysidesix-frameless-window, python312Packages.pyside6-fluent-widgets: drop
+Date: Thu, 21 Aug 2025 07:26:29 +0000
+Message-ID: <435182.merged.1755761189@nixpkgs.nixlore.dev>
+In-Reply-To: <435182@nixpkgs.nixlore.dev>
+References: <435182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435420
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435182
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1b16f9d221957fb0171bbe7c02373f97ca4209a4.
+Merged into master as cdb29e224363f25844d949036c5bce2551a50361.
