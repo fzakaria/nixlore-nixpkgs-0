@@ -1,15 +1,19 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
-Date: Thu, 21 Aug 2025 02:13:08 +0000
-Message-ID: <435382.r3138806848@nixpkgs.nixlore.dev>
-In-Reply-To: <435382@nixpkgs.nixlore.dev>
-References: <435382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zed-editor: 0.199.10 -> 0.201.4
+Date: Thu, 21 Aug 2025 02:17:33 +0000
+Message-ID: <435447.c3208752342@nixpkgs.nixlore.dev>
+In-Reply-To: <435447@nixpkgs.nixlore.dev>
+References: <435447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435382#pullrequestreview-3138806848
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435447#issuecomment-3208752342
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+
+nix-build failed. Push commits to this branch and mark as "ready for review"
+once the build issues have been resolved.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/17114695710)
