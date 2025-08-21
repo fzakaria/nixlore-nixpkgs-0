@@ -1,15 +1,23 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
-Date: Thu, 21 Aug 2025 18:16:51 +0000
-Message-ID: <435096.c3211627471@nixpkgs.nixlore.dev>
-In-Reply-To: <435096@nixpkgs.nixlore.dev>
-References: <435096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/test: init
+Date: Thu, 21 Aug 2025 18:18:57 +0000
+Message-ID: <435547.r3141777967@nixpkgs.nixlore.dev>
+In-Reply-To: <435547@nixpkgs.nixlore.dev>
+References: <435547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#issuecomment-3211627471
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#pullrequestreview-3141777967
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, I just wanted to bring in my perspective as developer (The last tagged bazel 6 release is https://github.com/bazelbuild/bazel/releases/tag/6.5.0 from January 2024, so it is not that there is a lot of churn.)
+A fundamental issue here may be the security limitations applied to the `pull_request` trigger when the PR is from a fork.
+
+This would imply that to run the `test.yml` workflow, you _must_ push your PR branch to the non-fork nixpkgs repo rather than to your fork.
+
+This would be especially inconvenient for non-committers.
+
+Is it possible to configure these workflows so that they run as much as possible when the secrets are not available?
+
+One complication is that you also cannot use `secrets` in `if` conditions, although you _can_ have a step check whether a secret is non-empty and write to `GITHUB_OUTPUT`. I guess you could do something similar with permissions, maybe using the permissions REST API endpoint?
