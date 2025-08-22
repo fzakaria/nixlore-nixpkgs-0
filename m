@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdbg: 3.1.0 -> 3.2.0
-Date: Fri, 22 Aug 2025 17:55:00 +0000
-Message-ID: <435674.c3215165380@nixpkgs.nixlore.dev>
-In-Reply-To: <435674@nixpkgs.nixlore.dev>
-References: <435674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.customisation.callPackageWith: fix line number interpolation
+Date: Fri, 22 Aug 2025 17:57:22 +0000
+Message-ID: <435941.r3145355830@nixpkgs.nixlore.dev>
+In-Reply-To: <435941@nixpkgs.nixlore.dev>
+References: <435941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435674#issuecomment-3215165380
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435941#pullrequestreview-3145355830
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks, LGTM.
 
-Command: `nixpkgs-review pr 435674`
-Commit: `717d217d451611e3bf42fae12b19917d2012caab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kdbg
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
