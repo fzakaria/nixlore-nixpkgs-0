@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.boschshcpy: 0.2.105 -> 0.2.107
-Date: Fri, 22 Aug 2025 00:47:51 +0000
-Message-ID: <435726.patch.7ecfb2b81d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python3Packages.imgw-pib: 1.5.3 -> 1.5.4
+Date: Fri, 22 Aug 2025 00:47:52 +0000
+Message-ID: <435726.patch.d02c0d75c24a@nixpkgs.nixlore.dev>
 In-Reply-To: <435726@nixpkgs.nixlore.dev>
 References: <435726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435726/commits/7ecfb2b81d69f622cbc61a1dd16685c7f2e899cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435726/commits/d02c0d75c24ae57c916066490231f8c5e85aba4a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tschamm/boschshcpy/compare/0.2.105...0.2.107
+https://github.com/bieniu/imgw-pib/releases/tag/1.5.4
 ---
- pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
+ pkgs/development/python-modules/imgw-pib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
-index 5334e90c3c4d..93b76a8b7dcd 100644
---- a/pkgs/development/python-modules/boschshcpy/default.nix
-+++ b/pkgs/development/python-modules/boschshcpy/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
+index 8aee6a1bbbe0..74d65d88f72f 100644
+--- a/pkgs/development/python-modules/imgw-pib/default.nix
++++ b/pkgs/development/python-modules/imgw-pib/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "boschshcpy";
--  version = "0.2.105";
-+  version = "0.2.107";
+   pname = "imgw-pib";
+-  version = "1.5.3";
++  version = "1.5.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "tschamm";
-     repo = "boschshcpy";
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = "imgw-pib";
      tag = version;
--    hash = "sha256-aouZryqn2qMdfqTFXP49UUY0X1HzQCldLQUBfnlUfHI=";
-+    hash = "sha256-JHOaviN8pjG/VcYCZUk7vRTLKCfj5TMCQYo+dNDdX5I=";
+-    hash = "sha256-rsR1ZlbNCAlJmiTefgJ4gurGaC17z/kKgDHpuMkyxz8=";
++    hash = "sha256-IRT0tEVKQ1ebvRtBsdf30DII1U6vjV2/MTk7PoC9zd4=";
    };
  
    build-system = [ setuptools ];
