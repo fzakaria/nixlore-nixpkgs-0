@@ -1,58 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python313Packages.cwlformat: modernize
-Date: Fri, 22 Aug 2025 22:44:33 +0000
-Message-ID: <436007.patch.ecfbc827492d@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python313Packages.cymruwhois: disable failing test
+Date: Fri, 22 Aug 2025 22:44:34 +0000
+Message-ID: <436007.patch.9de8eb2c3d64@nixpkgs.nixlore.dev>
 In-Reply-To: <436007@nixpkgs.nixlore.dev>
 References: <436007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/ecfbc827492d79192fad200f736d5d32988acdf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/9de8eb2c3d64a002771ab4d17efd55b765febd23
 X-GitHub-Login: LegusX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/cwlformat/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cymruwhois/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cwlformat/default.nix b/pkgs/development/python-modules/cwlformat/default.nix
-index f9a56ad49870..1144d815b03b 100644
---- a/pkgs/development/python-modules/cwlformat/default.nix
-+++ b/pkgs/development/python-modules/cwlformat/default.nix
-@@ -6,12 +6,13 @@
-   pytestCheckHook,
-   pythonOlder,
-   ruamel-yaml,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/cymruwhois/default.nix b/pkgs/development/python-modules/cymruwhois/default.nix
+index 070dc04cb0d4..5bca7d20f923 100644
+--- a/pkgs/development/python-modules/cymruwhois/default.nix
++++ b/pkgs/development/python-modules/cymruwhois/default.nix
+@@ -33,12 +33,15 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "cymruwhois" ];
  
- buildPythonPackage rec {
-   pname = "cwlformat";
-   version = "2022.02.18";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -31,12 +32,19 @@ buildPythonPackage rec {
-     })
+   disabledTests = [
+-    # Tests require network access
+-    "test_asn"
+     # AssertionError
+     "test_doctest"
    ];
  
--  propagatedBuildInputs = [ ruamel-yaml ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ ruamel-yaml ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "cwlformat" ];
- 
-+  disabledTests = [
-+    # Test compares output
-+    "test_formatting_battery"
++  disabledTestPaths = [
++    # £Failed: 'yield' keyword is allowed in fixtures, but not in tests (test_common)
++    "tests/test_common_lookups.py"
 +  ];
 +
-   meta = with lib; {
-     description = "Code formatter for CWL";
-     homepage = "https://github.com/rabix/cwl-format";
+   meta = {
+     description = "Python client for the whois.cymru.com service";
+     homepage = "https://github.com/JustinAzoff/python-cymruwhois";
