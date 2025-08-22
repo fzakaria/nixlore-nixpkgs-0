@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 9.32.0 -> 9.33.0
-Date: Fri, 22 Aug 2025 21:26:56 +0000
-Message-ID: <432885.merged.1755898016@nixpkgs.nixlore.dev>
-In-Reply-To: <432885@nixpkgs.nixlore.dev>
-References: <432885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lla: 0.3.11 -> 0.4.0
+Date: Fri, 22 Aug 2025 21:31:53 +0000
+Message-ID: <432906.merged.1755898313@nixpkgs.nixlore.dev>
+In-Reply-To: <432906@nixpkgs.nixlore.dev>
+References: <432906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432906
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aab4bb35fcfddab63c95f3d7ec6e7deb0c41748c.
+Merged into master as f7ea0a75875b52eef7e94c67d025351295821cbb.
