@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop abbradar
-Date: Fri, 22 Aug 2025 07:54:17 +0000
-Message-ID: <429059.merged.1755849257@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 08:18:58 +0000
+Message-ID: <429059.c3213509911@nixpkgs.nixlore.dev>
 In-Reply-To: <429059@nixpkgs.nixlore.dev>
 References: <429059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429059
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429059#issuecomment-3213509911
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a48b4173cc6f7ec86de8c253f97f6e8803a39ef.
+Thanks for catching my botched rebase @wolfgangwalther & thanks for fixing @wegank !
