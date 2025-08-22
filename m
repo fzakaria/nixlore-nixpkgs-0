@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.eaf: 0-unstable-2025-08-01 -> 0-unstable-2025-08-22
-Date: Fri, 22 Aug 2025 20:13:39 +0000
-Message-ID: <435910.merged.1755893619@nixpkgs.nixlore.dev>
-In-Reply-To: <435910@nixpkgs.nixlore.dev>
-References: <435910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: 0.14.1 -> 0.15.1
+Date: Fri, 22 Aug 2025 20:13:55 +0000
+Message-ID: <435835.c3215504311@nixpkgs.nixlore.dev>
+In-Reply-To: <435835@nixpkgs.nixlore.dev>
+References: <435835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435910
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435835#issuecomment-3215504311
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74735e8a9d5329467d9f1f4f460d540fbc75cd30.
+Zig update is more important than my little utility, so it's not critical... but if there's time: [findup: 1.1.2 -> 1.1.3](https://github.com/NixOS/nixpkgs/pull/435970)
