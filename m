@@ -1,19 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "neil-lobo" <neil-lobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: list-generations showing wrong "Build-date" after nix store optimise
-Date: Fri, 22 Aug 2025 02:46:06 +0000
-Message-ID: <435555.c3212848326@nixpkgs.nixlore.dev>
-In-Reply-To: <435555@nixpkgs.nixlore.dev>
-References: <435555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino: fix git commit display
+Date: Fri, 22 Aug 2025 03:20:16 +0000
+Message-ID: <435434.c3212895557@nixpkgs.nixlore.dev>
+In-Reply-To: <435434@nixpkgs.nixlore.dev>
+References: <435434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435555#issuecomment-3212848326
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435434#issuecomment-3212895557
+X-GitHub-Login: neil-lobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the same as the old code. `list-generations` never used `nix-env` for the dates.
+> and maybe display a distribution provided text instead. (e.g. "nixpkgs build")
 
-https://github.com/NixOS/nixpkgs/blob/f937f8ecd1c70efd7e9f90ba13dfb400cf559de4/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L741
+I don't really like this solution. It wouldn't make sense for custom derivations that use `buildChatterino` that don't live in nixpkgs, I'd rather make it agnostic.
 
-https://github.com/NixOS/nixpkgs/blob/f937f8ecd1c70efd7e9f90ba13dfb400cf559de4/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py#L422-L424
+Before doing some research, I figured that the only path forward was to modify `fetchFromGitHub` (or `fetchgit`, or make a new fetcher) to populate `rev` with the commit hash when `tag` is present, before the `.git/` folder is deleted. However, I came across [this comment](https://github.com/NixOS/nixpkgs/issues/8567#issuecomment-1846499599) that uses `postFetch`, something I didn't know was available. With this, we can do what we need while `.git/` is still present, then delete it entirely. I'm still pretty new to nix in general but I believe this addresses your concern.
+
+I've updated this PR with those changes, let me know what you think!
