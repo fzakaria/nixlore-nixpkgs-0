@@ -1,21 +1,17 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk: 21.0.7+6 -> jdk-21.0.8+9
-Date: Thu, 21 Aug 2025 19:40:42 +0000
-Message-ID: <432442.c3211854366@nixpkgs.nixlore.dev>
-In-Reply-To: <432442@nixpkgs.nixlore.dev>
-References: <432442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_18: disable NUMA test-case
+Date: Fri, 22 Aug 2025 09:01:39 +0000
+Message-ID: <432495.c3213635807@nixpkgs.nixlore.dev>
+In-Reply-To: <432495@nixpkgs.nixlore.dev>
+References: <432495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432442#issuecomment-3211854366
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432495#issuecomment-3213635807
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So probably doesn't affect too many Nixpkgs components if any at all.
+Damn it, that's on me, sorry!
 
-There were 3 highs (CVE-2025-30749, CVE-2025-50106, CVE-2025-50059) and a medium CVE (CVE-2025-30754) relating to 21.0.7, I just picked the first one on the list. 
-
-The company I work for has a policy of addressing "high" vulnerabilities within a week of when a fixed version is available, I personally recognize the risks are often theoretical, but I have to make an attempt.  
-
-Anyway thanks for taking the time to review the new PR. 🍻
+Thanks for fixing while I was away! <3
