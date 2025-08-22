@@ -1,59 +1,54 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] embellish: 0.4.7 -> 0.5.1
-Date: Fri, 22 Aug 2025 00:06:55 +0000
-Message-ID: <435719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] embellish: 0.4.7 -> 0.5.1
+Date: Fri, 22 Aug 2025 00:06:56 +0000
+Message-ID: <435719.patch.8fafe8114162@nixpkgs.nixlore.dev>
+In-Reply-To: <435719@nixpkgs.nixlore.dev>
+References: <435719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435719/commits/8fafe8114162120349f30b0ac351aa9e2694f5ff
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New release brings a dependency on blueprint compiler. There is now a icon browser (very useful!) and downloading and removing fonts still works as expected.
-
-changelog: https://github.com/getnf/embellish/compare/v0.4.7...v0.5.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/em/embellish/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-embellish: 0.4.7 -> 0.5.1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435719
-base-commit: d8d49646132c8fed9c1dc02669339d6b1e32435c
+diff --git a/pkgs/by-name/em/embellish/package.nix b/pkgs/by-name/em/embellish/package.nix
+index 0c7256568c0e..6911f0fb0595 100644
+--- a/pkgs/by-name/em/embellish/package.nix
++++ b/pkgs/by-name/em/embellish/package.nix
+@@ -6,6 +6,7 @@
+   ninja,
+   pkg-config,
+   glib,
++  blueprint-compiler,
+   gobject-introspection,
+   gtk4,
+   desktop-file-utils,
+@@ -19,13 +20,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "embellish";
+-  version = "0.4.7";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "getnf";
+     repo = "embellish";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+tTuQNok2rqTcQR4CRMc4qRqw0Ah2rovIut618z9GhU=";
++    hash = "sha256-Db7/vo9LVE7IeFFHx/BKs+qxzsvuB+6ZLRb7A1NHrxQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     glib
++    blueprint-compiler
+     gobject-introspection
+     gtk4
+     gettext
