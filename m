@@ -1,15 +1,17 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] treewide: drop Qt5 versions of Plasma, Gear, Deepin, Maui, friends
-Date: Thu, 21 Aug 2025 20:52:09 +0000
-Message-ID: <430298.c3212036888@nixpkgs.nixlore.dev>
-In-Reply-To: <430298@nixpkgs.nixlore.dev>
-References: <430298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oath-toolkit: 2.6.12 -> 2.6.13
+Date: Fri, 22 Aug 2025 08:57:13 +0000
+Message-ID: <430405.r3143696436@nixpkgs.nixlore.dev>
+In-Reply-To: <430405@nixpkgs.nixlore.dev>
+References: <430405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298#issuecomment-3212036888
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430405#pullrequestreview-3143696436
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it is not hurd for me )
+Approved.
+
+Reviewed-by: schnusch <schnusch@users.noreply.github.com>
