@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.jax[lib]: 0.6.2 -> 0.7.1
-Date: Thu, 21 Aug 2025 18:49:12 +0000
-Message-ID: <427588.c3211719918@nixpkgs.nixlore.dev>
-In-Reply-To: <427588@nixpkgs.nixlore.dev>
-References: <427588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] shader-slang: 2025.12.1 -> 2025.14.3
+Date: Fri, 22 Aug 2025 19:57:48 +0000
+Message-ID: <427622.c3215466158@nixpkgs.nixlore.dev>
+In-Reply-To: <427622@nixpkgs.nixlore.dev>
+References: <427622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427588#issuecomment-3211719918
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427622#issuecomment-3215466158
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I also find that peculiar. Not your fault at least
+Superseded by #435962
