@@ -1,37 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] treewide: drop Qt5 versions of Plasma, Gear, Deepin, Maui, friends
-Date: Fri, 22 Aug 2025 21:44:14 +0000
-Message-ID: <430298.c3215751873@nixpkgs.nixlore.dev>
-In-Reply-To: <430298@nixpkgs.nixlore.dev>
-References: <430298@nixpkgs.nixlore.dev>
+Subject: Re: qbittorrent-enhanced & qbittorrent: cannot launch
+Date: Fri, 22 Aug 2025 21:54:59 +0000
+Message-ID: <430307.c3215781808@nixpkgs.nixlore.dev>
+In-Reply-To: <430307@nixpkgs.nixlore.dev>
+References: <430307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430298#issuecomment-3215751873
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430307#issuecomment-3215781808
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removal of `nixos/tests/plasma-bigscreen.nix` broke a few references in` master`:
+No no, I didn't mean 21c8cd5 as in parent commit, but the one that shows in github as prior, 4261815f5c6861dbe196e7ac6ba5f43610b8b7c3.
 
-```
-$ nix build --no-link -f. nixosTests.plasma-bigscreen
-error:
-       … while evaluating a branch condition
-         at nixos/tests/all-tests.nix:115:9:
-          114|         tree:
-          115|         if tree ? recurseForDerivations && tree.recurseForDerivations then
-             |         ^
-          116|           mapAttrs (k: findTests) (builtins.removeAttrs tree [ "recurseForDerivations" ])
+https://github.com/user-attachments/assets/a6477cac-294c-4632-838c-438da808ca5f
 
-       … in the left operand of the AND (&&) operator
-         at nixos/tests/all-tests.nix:115:41:
-          114|         tree:
-          115|         if tree ? recurseForDerivations && tree.recurseForDerivations then
-             |                                         ^
-          116|           mapAttrs (k: findTests) (builtins.removeAttrs tree [ "recurseForDerivations" ])
+What's right now at [page 335](https://github.com/NixOS/nixpkgs/commits/master/?page=335).
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: path 'nixos/tests/plasma-bigscreen.nix' does not exist
-```
+Which in this case would mean something happened in the [staging-next merge into master](https://github.com/NixOS/nixpkgs/pull/425387) that added a commit that broke qbittorrent, right?
