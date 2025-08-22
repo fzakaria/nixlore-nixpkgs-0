@@ -1,17 +1,15 @@
-From: "Soveu" <Soveu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nsncd: /var/run/nscd/socket cannot be created
-Date: Fri, 22 Aug 2025 21:15:01 +0000
-Message-ID: <432251.c3215679058@nixpkgs.nixlore.dev>
-In-Reply-To: <432251@nixpkgs.nixlore.dev>
-References: <432251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-go: 6.12.1 -> 6.12.2
+Date: Fri, 22 Aug 2025 21:16:24 +0000
+Message-ID: <432494.merged.1755897384@nixpkgs.nixlore.dev>
+In-Reply-To: <432494@nixpkgs.nixlore.dev>
+References: <432494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432251#issuecomment-3215679058
-X-GitHub-Login: Soveu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432494
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, I see `nsncd` failing way before NetworkManager or gdm even starts. Also, before `nsncd` I see ["System is tainted: var-run-bad"](https://github.com/systemd/systemd/blob/88fb7776198eeacacb699a301155d3f557aba443/src/core/taint.c#L53).
-
-Here are the logs from the last reboot without any `/var/run` set up, I have cut down the kernel init part, as it was half of the logs: [nsncd_issue2.txt](https://github.com/user-attachments/files/21945148/nsncd_issue2.txt) (collected with `journalctl --boot=0`)
+Merged into master as b4fef50be637f7b3db590986dde6ae0d742cb068.
