@@ -1,55 +1,34 @@
-From: "julian-hoch" <julian-hoch@users.noreply.github.com>
+From: "Julian Hoch" <julian.hoch@hoch-software.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xscreenruler: init at 1.0.2
-Date: Fri, 22 Aug 2025 12:53:15 +0000
-Message-ID: <435874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add julian-hoch
+Date: Fri, 22 Aug 2025 12:53:16 +0000
+Message-ID: <435874.patch.18c700b28a00@nixpkgs.nixlore.dev>
+In-Reply-To: <435874@nixpkgs.nixlore.dev>
+References: <435874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435874/commits/18c700b28a00cb713b9e1266906e6abbaad21f92
 X-GitHub-Login: julian-hoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added new package xscreenruler (forked & fixed).  See: https://github.com/julian-hoch/xscreenruler
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435874
-base-commit: aa3c8494029054319a304ff028d0c3c86739154c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c3da2a5e38a4..7c486fd57a97 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12846,6 +12846,11 @@
+     githubId = 70963316;
+     keys = [ { fingerprint = "C61D 7747 43DE EF05 4E4A  3AC1 6FE2 79EB 5C9F 3466"; } ];
+   };
++  julian-hoch = {
++    name = "Julian Hoch";
++    github = "julian-hoch";
++    githubId = 95583314;
++  };
+   juliendehos = {
+     email = "dehos@lisic.univ-littoral.fr";
+     github = "juliendehos";
