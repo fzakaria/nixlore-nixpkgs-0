@@ -1,57 +1,70 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.yeelightsunflower: init at 0.0.10
-Date: Fri, 22 Aug 2025 06:52:38 +0000
-Message-ID: <435796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.yeelightsunflower: init at 0.0.10
+Date: Fri, 22 Aug 2025 06:52:39 +0000
+Message-ID: <435796.patch.99fc3f4e4c04@nixpkgs.nixlore.dev>
+In-Reply-To: <435796@nixpkgs.nixlore.dev>
+References: <435796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435796/commits/99fc3f4e4c04c5999c2d1308c8a8780e26d800d1
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/yeelightsunflower/0.0.2/
-- https://github.com/lindsaymarkward/python-yeelight-sunflower
-- https://www.home-assistant.io/integrations/yeelightsunflower/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../yeelightsunflower/default.nix             | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yeelightsunflower/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435796
-base-commit: f72ad7a1ff3773bd992e5396c7e6cb7ccb1804fb
+diff --git a/pkgs/development/python-modules/yeelightsunflower/default.nix b/pkgs/development/python-modules/yeelightsunflower/default.nix
+new file mode 100644
+index 000000000000..b061674e2446
+--- /dev/null
++++ b/pkgs/development/python-modules/yeelightsunflower/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "yeelightsunflower";
++  version = "0.0.10";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-l4Rl6WSCK68/XBwCndonNu3kePDXfSs/uIXaCkrIT7g==";
++  };
++
++  build-system = [ setuptools ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "yeelightsunflower" ];
++
++  meta = {
++    description = "Python package for interacting with Yeelight Sunflower bulbs";
++    homepage = "https://github.com/lindsaymarkward/python-yeelight-sunflower";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aafdab065454..92c2a9bbdf73 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20160,6 +20160,8 @@ self: super: with self; {
+ 
+   yeelight = callPackage ../development/python-modules/yeelight { };
+ 
++  yeelightsunflower = callPackage ../development/python-modules/yeelightsunflower { };
++
+   yfinance = callPackage ../development/python-modules/yfinance { };
+ 
+   yoda = toPythonModule (pkgs.yoda.override { python3 = python; });
