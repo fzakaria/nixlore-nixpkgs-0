@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.tls-eio: 2.0.1 -> 2.0.2
-Date: Fri, 22 Aug 2025 14:08:29 +0000
-Message-ID: <435892.patch.abb5c4631098@nixpkgs.nixlore.dev>
-In-Reply-To: <435892@nixpkgs.nixlore.dev>
-References: <435892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/byedpi: init
+Date: Fri, 22 Aug 2025 14:12:04 +0000
+Message-ID: <435882.r3144668289@nixpkgs.nixlore.dev>
+In-Reply-To: <435882@nixpkgs.nixlore.dev>
+References: <435882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435892/commits/abb5c4631098eca5c9ac01f7a2ddb573348d35b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435882#pullrequestreview-3144668289
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/tls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
-index 7b6b4bfabb36..c2f857960119 100644
---- a/pkgs/development/ocaml-modules/tls/default.nix
-+++ b/pkgs/development/ocaml-modules/tls/default.nix
-@@ -18,11 +18,11 @@
- 
- buildDunePackage rec {
-   pname = "tls";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchurl {
-     url = "https://github.com/mirleft/ocaml-tls/releases/download/v${version}/tls-${version}.tbz";
--    hash = "sha256-a6uNo61SjT8xLXtO4h2kxZw0qRrj5c9CNHFauaGCDq0=";
-+    hash = "sha256-m6UP0M0gyb4bbJmA8NcTQ8wxdEbbVSF+s5k3rEqMsho=";
-   };
- 
-   minimalOCamlVersion = "4.08";
+Welcome to Nixpkgs. It's extremely rare that we see a new contributor with a flawless module as their first PR! Props for reading our contribution guidelines.
+
+The only thing I can think of that would improve this are NixOS tests for the module. This isn't really blocking, but it's all the better if you can implement them before merge.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
