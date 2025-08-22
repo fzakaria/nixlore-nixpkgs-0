@@ -1,22 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pybind11: catch -> catch2
-Date: Fri, 22 Aug 2025 08:38:35 +0000
-Message-ID: <431558.rc2293096048@nixpkgs.nixlore.dev>
-In-Reply-To: <431558.rc2292346257@nixpkgs.nixlore.dev>
-References: <431558@nixpkgs.nixlore.dev> <431558.rc2292346257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Move all stdenv lookups out of mkDerivation
+Date: Fri, 22 Aug 2025 13:03:25 +0000
+Message-ID: <431756.rc2293678851@nixpkgs.nixlore.dev>
+In-Reply-To: <431756.rc2270301743@nixpkgs.nixlore.dev>
+References: <431756@nixpkgs.nixlore.dev> <431756.rc2270301743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431558#discussion_r2293096048
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431756#discussion_r2293678851
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-> @@ -99,6 +100,10 @@ buildPythonPackage rec {
->      "test_cross_module_exception_translator"
->    ];
->  
-> +  postInstallCheck = ''
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -173,6 +173,83 @@ let
+> [...]
+> +  inherit (stdenv)
+> +    hostPlatform
+> +    buildPlatform
+> +    targetPlatform
+> +    extraNativeBuildInputs
+> +    extraBuildInputs
+> +    extraSandboxProfile
+> +    __extraImpureHostDeps
 
-Since `doCheck` is forced to `false`, I thought this would not work, but it does, thanks !
+All these `extra*` fields are only used in darwin derivations, I've extracted them from under `isDarwin` check.
