@@ -1,49 +1,60 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ace-h121" <Ace-h121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-08-14 -> 0-nightly-2025-08-22
-Date: Fri, 22 Aug 2025 20:01:03 +0000
-Message-ID: <435846.c3215473350@nixpkgs.nixlore.dev>
-In-Reply-To: <435846@nixpkgs.nixlore.dev>
-References: <435846@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Zig_0.14.1_=E2=86=92_0.15.1?=
+Date: Fri, 22 Aug 2025 20:01:05 +0000
+Message-ID: <435963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435846#issuecomment-3215473350
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435963
+X-GitHub-Login: Ace-h121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 435846`
+### Package name
 
-Logs: https://github.com/normalcea/nixpkgs-review-gha/actions/runs/17164366884
+Zig
+
+### Upstream version
+
+0.15.1
+
+### Nixpkgs version
+
+0.14.1
+
+### Changelog
+
+https://ziglang.org/download/0.15.1/release-notes.html
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- ruffle
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- ruffle
+### Is this issue important to you?
 
----
-### `x86_64-darwin` (sandbox = true)
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 1 package built:
-
-- ruffle
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ruffle
+GitHub: https://github.com/NixOS/nixpkgs/issues/435963
