@@ -1,54 +1,55 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrtag: 0.15.0 -> 0.17.0
-Date: Fri, 22 Aug 2025 01:04:21 +0000
-Message-ID: <435731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrtag: 0.15.0 -> 0.17.0
+Date: Fri, 22 Aug 2025 01:04:22 +0000
+Message-ID: <435731.patch.cd319b092163@nixpkgs.nixlore.dev>
+In-Reply-To: <435731@nixpkgs.nixlore.dev>
+References: <435731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435731/commits/cd319b09216319a812031329cae1c5a97ce1e7c8
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wr/wrtag/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435731
-base-commit: 2e6aeede9cb4896693434684bb0002ab2c0cfc09
+diff --git a/pkgs/by-name/wr/wrtag/package.nix b/pkgs/by-name/wr/wrtag/package.nix
+index f28d5d7584b5..3d18966d52f2 100644
+--- a/pkgs/by-name/wr/wrtag/package.nix
++++ b/pkgs/by-name/wr/wrtag/package.nix
+@@ -2,21 +2,29 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  installShellFiles,
+   nix-update-script,
+   testers,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "wrtag";
+-  version = "0.15.0";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sentriz";
+     repo = "wrtag";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ev/dfj6WpBZzOaN1RXHcEmkd2pVLX92J/VhoMXYGPPw=";
++    hash = "sha256-fYxtZnOO4+uU6p8p7uNPDnIinUT+TYXfO3G17PtcqQA=";
+   };
+ 
+-  vendorHash = "sha256-es6pfWw3NqKKV9jfsgQhEU6IbWeptqbP0yvum/BxOuI=";
++  vendorHash = "sha256-Baz5oCKh26+t30ZyjfdYt3YobWAxSRwk12wdFEVPLRY=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion contrib/completions/wrtag.{fish,bash}
++    installShellCompletion contrib/completions/metadata.fish
++  '';
+ 
+   passthru = {
+     updateScript = nix-update-script { };
