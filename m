@@ -1,31 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.edlib: 1.3.9 -> 1.3.9post1
-Date: Fri, 22 Aug 2025 22:09:04 +0000
-Message-ID: <435906.c3215807351@nixpkgs.nixlore.dev>
-In-Reply-To: <435906@nixpkgs.nixlore.dev>
-References: <435906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apkit: unstable-2022-08-23 -> release_0.2
+Date: Fri, 22 Aug 2025 22:10:01 +0000
+Message-ID: <435868.c3215809062@nixpkgs.nixlore.dev>
+In-Reply-To: <435868@nixpkgs.nixlore.dev>
+References: <435868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435906#issuecomment-3215807351
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435868#issuecomment-3215809062
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The tag `release_0.2` is from 2019, so this PR appears to be a downgrade.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435906`
-Commit: `d261f16536d3288cb21c3ab9f951de0a679111e8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- edlib
-- python312Packages.edlib
-- python312Packages.edlib.dist
-- python313Packages.edlib
-- python313Packages.edlib.dist
+Ah right. But they have created the tag earlier today...
