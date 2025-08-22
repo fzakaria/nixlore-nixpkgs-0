@@ -1,15 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "wrrrzr" <wrrrzr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.multicore-magic-dscheck:_init;_oc?= =?utf-8?q?amlPackages.saturn:_0.5.0_=E2=86=92_1.0.0?=
-Date: Fri, 22 Aug 2025 14:26:27 +0000
-Message-ID: <435860.c3214569591@nixpkgs.nixlore.dev>
-In-Reply-To: <435860@nixpkgs.nixlore.dev>
-References: <435860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/byedpi: init
+Date: Fri, 22 Aug 2025 14:28:07 +0000
+Message-ID: <435882.c3214574607@nixpkgs.nixlore.dev>
+In-Reply-To: <435882@nixpkgs.nixlore.dev>
+References: <435882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435860#issuecomment-3214569591
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435882#issuecomment-3214574607
+X-GitHub-Login: wrrrzr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vgbl do I need this `multicore-magic-dscheck`? Build didn’t seem happy without it, but…
+> Welcome to Nixpkgs. It's extremely rare that we see a new contributor with a flawless module as their first PR! Props for reading our contribution guidelines.
+> 
+> The only thing I can think of that would improve this are NixOS tests for the module. This isn't really blocking, but it's all the better if you can implement them before merge.
+
+I think tests are not needed for such a simple module
