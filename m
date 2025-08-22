@@ -1,59 +1,1085 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/iso-image: Implement the "Ventoy Compatible" protocol
-Date: Fri, 22 Aug 2025 03:25:32 +0000
-Message-ID: <435753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ventoy-compat-protocol: init
+Date: Fri, 22 Aug 2025 03:25:33 +0000
+Message-ID: <435753.patch.3f75f322e1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <435753@nixpkgs.nixlore.dev>
+References: <435753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753/commits/3f75f322e1c26e2095f8fec5044d580a55b6bb12
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With plans to make systemd initrd the default in the near future, we need to acknowledge Ventoy. Ventoy is an extremely popular tool to boot ISOs without imaging them directly to a drive. We've seen countless users struggle with NixOS because our ISOs are a little unreliable with Ventoy. With systemd initrd, that problem is going to get even worse. Without going into too much detail, Ventoy gets confused by the `/nix/store` structure, and the systemd initrd nix store is even more confusing to it.
-
-However, Ventoy does offer a compatibility protocol, which is surprisingly good. By opting into the protocol, we opt out of Ventoy mangling our initrd in broken and unreliable ways. Instead, it passes a table to us and gives us complete control over the boot logic; no outside interference. The one quirk with the protocol is that, on legacy BIOS systems, the default configuration most users will have on their Ventoy drive does not use ACPI as the mechanism to pass the table in; instead we have to scan a small portion of `/dev/mem`. This is pretty janky, but at least it's still in our control.
-
-Ventoy has its own scripts to implement this protocol, but I found it unacceptably low quality, and difficult to use anyway. With our own Rust program we can have high quality, reliable support for Ventoy out of the box.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../ve/ventoy-compat-protocol/package.nix     |  41 ++
+ .../ve/ventoy-compat-protocol/src/.gitignore  |   1 +
+ .../src/70-ventoy.rules.in                    |  10 +
+ .../ve/ventoy-compat-protocol/src/Cargo.lock  | 488 ++++++++++++++++++
+ .../ve/ventoy-compat-protocol/src/Cargo.toml  |  14 +
+ .../ve/ventoy-compat-protocol/src/Makefile    |  23 +
+ .../src/run-ventoy.mount                      |   3 +
+ .../ve/ventoy-compat-protocol/src/src/main.rs | 382 ++++++++++++++
+ .../src/ventoy-detect-hook.service.in         |  12 +
+ .../src/ventoy-losetup@.service.in            |  14 +
+ 10 files changed, 988 insertions(+)
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/package.nix
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/.gitignore
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/70-ventoy.rules.in
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.lock
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.toml
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/Makefile
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/run-ventoy.mount
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-detect-hook.service.in
+ create mode 100644 pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-losetup@.service.in
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435753
-base-commit: 636d8f84870a72791b550396f4679807a46bad11
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/package.nix b/pkgs/by-name/ve/ventoy-compat-protocol/package.nix
+new file mode 100644
+index 000000000000..c6a746b3c993
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  udevCheckHook,
++  pkg-config,
++  systemd,
++}:
++
++let
++  cargo = lib.importTOML ./src/Cargo.toml;
++in
++rustPlatform.buildRustPackage {
++  pname = cargo.package.name;
++  version = cargo.package.version;
++
++  src = ./src;
++
++  cargoLock.lockFile = ./src/Cargo.lock;
++
++  nativeBuildInputs = [
++    udevCheckHook
++    pkg-config
++  ];
++  buildInputs = [ systemd ];
++  doInstallCheck = true;
++  dontCargoInstall = true;
++
++  RUSTC_BOOTSTRAP = true;
++
++  installFlags = [
++    "DESTDIR=$(out)"
++    "CARGO_RELEASE_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}/$(cargoBuildType)"
++    "LOSETUP_BIN=${lib.getExe' systemd.util-linux "losetup"}"
++  ];
++
++  meta = {
++    description = "Userspace implementation of the Ventoy Compatible protocol.";
++    maintainers = [ lib.maintainers.elvishjerricco ];
++  };
++}
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/.gitignore b/pkgs/by-name/ve/ventoy-compat-protocol/src/.gitignore
+new file mode 100644
+index 000000000000..eb5a316cbd19
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/.gitignore
+@@ -0,0 +1 @@
++target
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/70-ventoy.rules.in b/pkgs/by-name/ve/ventoy-compat-protocol/src/70-ventoy.rules.in
+new file mode 100644
+index 000000000000..9e8142460bc9
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/70-ventoy.rules.in
+@@ -0,0 +1,10 @@
++ACTION=="remove", GOTO="ventoy_end"
++SUBSYSTEM!="block", GOTO="ventoy_end"
++
++ENV{DEVTYPE}=="disk", IMPORT{program}+="@ventoy-compat-protocol@ udev $devnode"
++
++# You can't match a property against another property, so we have to pass them to a program that can do it.
++ENV{DEVTYPE}=="partition", ENV{ID_VENTOY}=="1", IMPORT{program}+="@ventoy-compat-protocol@ udev-part-match $env{ID_VENTOY_PARTNUM} $env{PARTN}"
++ENV{ID_VENTOY_PART}=="1", SYMLINK+="ventoy"
++
++LABEL="ventoy_end"
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.lock b/pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.lock
+new file mode 100644
+index 000000000000..1d4a5a87fde9
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.lock
+@@ -0,0 +1,488 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "aho-corasick"
++version = "1.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
++dependencies = [
++ "memchr",
++]
++
++[[package]]
++name = "anstream"
++version = "0.6.19"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "301af1932e46185686725e0fad2f8f2aa7da69dd70bf6ecc44d6b703844a3933"
++dependencies = [
++ "anstyle",
++ "anstyle-parse",
++ "anstyle-query",
++ "anstyle-wincon",
++ "colorchoice",
++ "is_terminal_polyfill",
++ "utf8parse",
++]
++
++[[package]]
++name = "anstyle"
++version = "1.0.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "862ed96ca487e809f1c8e5a8447f6ee2cf102f846893800b20cebdf541fc6bbd"
++
++[[package]]
++name = "anstyle-parse"
++version = "0.2.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4e7644824f0aa2c7b9384579234ef10eb7efb6a0deb83f9630a49594dd9c15c2"
++dependencies = [
++ "utf8parse",
++]
++
++[[package]]
++name = "anstyle-query"
++version = "1.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6c8bdeb6047d8983be085bab0ba1472e6dc604e7041dbf6fcd5e71523014fae9"
++dependencies = [
++ "windows-sys",
++]
++
++[[package]]
++name = "anstyle-wincon"
++version = "3.0.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "403f75924867bb1033c59fbf0797484329750cfbe3c4325cd33127941fabc882"
++dependencies = [
++ "anstyle",
++ "once_cell_polyfill",
++ "windows-sys",
++]
++
++[[package]]
++name = "anyhow"
++version = "1.0.98"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e16d2d3311acee920a9eb8d33b8cbc1787ce4a264e85f964c2404b969bdcd487"
++
++[[package]]
++name = "bumpalo"
++version = "3.18.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "793db76d6187cd04dff33004d8e6c9cc4e05cd330500379d2394209271b4aeee"
++
++[[package]]
++name = "cfg-if"
++version = "1.0.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9555578bc9e57714c812a1f84e4fc5b4d21fcb063490c624de019f7464c91268"
++
++[[package]]
++name = "clap"
++version = "4.5.40"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "40b6887a1d8685cebccf115538db5c0efe625ccac9696ad45c409d96566e910f"
++dependencies = [
++ "clap_builder",
++ "clap_derive",
++]
++
++[[package]]
++name = "clap_builder"
++version = "4.5.40"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e0c66c08ce9f0c698cbce5c0279d0bb6ac936d8674174fe48f736533b964f59e"
++dependencies = [
++ "anstream",
++ "anstyle",
++ "clap_lex",
++ "strsim",
++]
++
++[[package]]
++name = "clap_derive"
++version = "4.5.40"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d2c7947ae4cc3d851207c1adb5b5e260ff0cca11446b1d6d1423788e442257ce"
++dependencies = [
++ "heck",
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "clap_lex"
++version = "0.7.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b94f61472cee1439c0b966b47e3aca9ae07e45d070759512cd390ea2bebc6675"
++
++[[package]]
++name = "colorchoice"
++version = "1.0.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b05b61dc5112cbb17e4b6cd61790d9845d13888356391624cbe7e41efeac1e75"
++
++[[package]]
++name = "env_filter"
++version = "0.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "186e05a59d4c50738528153b83b0b0194d3a29507dfec16eccd4b342903397d0"
++dependencies = [
++ "log",
++ "regex",
++]
++
++[[package]]
++name = "env_logger"
++version = "0.11.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "13c863f0904021b108aa8b2f55046443e6b1ebde8fd4a15c399893aae4fa069f"
++dependencies = [
++ "anstream",
++ "anstyle",
++ "env_filter",
++ "jiff",
++ "log",
++]
++
++[[package]]
++name = "heck"
++version = "0.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
++
++[[package]]
++name = "is_terminal_polyfill"
++version = "1.70.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7943c866cc5cd64cbc25b2e01621d07fa8eb2a1a23160ee81ce38704e97b8ecf"
++
++[[package]]
++name = "jiff"
++version = "0.2.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "be1f93b8b1eb69c77f24bbb0afdf66f54b632ee39af40ca21c4365a1d7347e49"
++dependencies = [
++ "jiff-static",
++ "log",
++ "portable-atomic",
++ "portable-atomic-util",
++ "serde",
++]
++
++[[package]]
++name = "jiff-static"
++version = "0.2.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "03343451ff899767262ec32146f6d559dd759fdadf42ff0e227c7c48f72594b4"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "js-sys"
++version = "0.3.77"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1cfaf33c695fc6e08064efbc1f72ec937429614f25eef83af942d0e227c3a28f"
++dependencies = [
++ "once_cell",
++ "wasm-bindgen",
++]
++
++[[package]]
++name = "log"
++version = "0.4.27"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94"
++
++[[package]]
++name = "memchr"
++version = "2.7.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "32a282da65faaf38286cf3be983213fcf1d2e2a58700e808f83f4ea9a4804bc0"
++
++[[package]]
++name = "once_cell"
++version = "1.21.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
++
++[[package]]
++name = "once_cell_polyfill"
++version = "1.70.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a4895175b425cb1f87721b59f0f286c2092bd4af812243672510e1ac53e2e0ad"
++
++[[package]]
++name = "portable-atomic"
++version = "1.11.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f84267b20a16ea918e43c6a88433c2d54fa145c92a811b5b047ccbe153674483"
++
++[[package]]
++name = "portable-atomic-util"
++version = "0.2.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d8a2f0d8d040d7848a709caf78912debcc3f33ee4b3cac47d73d1e1069e83507"
++dependencies = [
++ "portable-atomic",
++]
++
++[[package]]
++name = "proc-macro2"
++version = "1.0.95"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "02b3e5e68a3a1a02aad3ec490a98007cbc13c37cbe84a3cd7b8e406d76e7f778"
++dependencies = [
++ "unicode-ident",
++]
++
++[[package]]
++name = "quote"
++version = "1.0.40"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1885c039570dc00dcb4ff087a89e185fd56bae234ddc7f056a945bf36467248d"
++dependencies = [
++ "proc-macro2",
++]
++
++[[package]]
++name = "regex"
++version = "1.11.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b544ef1b4eac5dc2db33ea63606ae9ffcfac26c1416a2806ae0bf5f56b201191"
++dependencies = [
++ "aho-corasick",
++ "memchr",
++ "regex-automata",
++ "regex-syntax",
++]
++
++[[package]]
++name = "regex-automata"
++version = "0.4.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "809e8dc61f6de73b46c85f4c96486310fe304c434cfa43669d7b40f711150908"
++dependencies = [
++ "aho-corasick",
++ "memchr",
++ "regex-syntax",
++]
++
++[[package]]
++name = "regex-syntax"
++version = "0.8.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2b15c43186be67a4fd63bee50d0303afffcef381492ebe2c5d87f324e1b8815c"
++
++[[package]]
++name = "rustversion"
++version = "1.0.21"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8a0d197bd2c9dc6e53b84da9556a69ba4cdfab8619eb41a8bd1cc2027a0f6b1d"
++
++[[package]]
++name = "serde"
++version = "1.0.219"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5f0e2c6ed6606019b4e29e69dbaba95b11854410e5347d525002456dbbb786b6"
++dependencies = [
++ "serde_derive",
++]
++
++[[package]]
++name = "serde_derive"
++version = "1.0.219"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5b0276cf7f2c73365f7157c8123c21cd9a50fbbd844757af28ca1f5925fc2a00"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "strsim"
++version = "0.11.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
++
++[[package]]
++name = "syn"
++version = "2.0.103"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e4307e30089d6fd6aff212f2da3a1f9e32f3223b1f010fb09b7c95f90f3ca1e8"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
++]
++
++[[package]]
++name = "unicode-ident"
++version = "1.0.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5a5f39404a5da50712a4c1eecf25e90dd62b613502b7e925fd4e4d19b5c96512"
++
++[[package]]
++name = "utf8parse"
++version = "0.2.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
++
++[[package]]
++name = "uuid"
++version = "1.17.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3cf4199d1e5d15ddd86a694e4d0dffa9c323ce759fea589f00fef9d81cc1931d"
++dependencies = [
++ "js-sys",
++ "wasm-bindgen",
++]
++
++[[package]]
++name = "ventoy-compat-protocol"
++version = "0.1.0"
++dependencies = [
++ "anyhow",
++ "clap",
++ "env_logger",
++ "log",
++ "uuid",
++]
++
++[[package]]
++name = "wasm-bindgen"
++version = "0.2.100"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1edc8929d7499fc4e8f0be2262a241556cfc54a0bea223790e71446f2aab1ef5"
++dependencies = [
++ "cfg-if",
++ "once_cell",
++ "rustversion",
++ "wasm-bindgen-macro",
++]
++
++[[package]]
++name = "wasm-bindgen-backend"
++version = "0.2.100"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2f0a0651a5c2bc21487bde11ee802ccaf4c51935d0d3d42a6101f98161700bc6"
++dependencies = [
++ "bumpalo",
++ "log",
++ "proc-macro2",
++ "quote",
++ "syn",
++ "wasm-bindgen-shared",
++]
++
++[[package]]
++name = "wasm-bindgen-macro"
++version = "0.2.100"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7fe63fc6d09ed3792bd0897b314f53de8e16568c2b3f7982f468c0bf9bd0b407"
++dependencies = [
++ "quote",
++ "wasm-bindgen-macro-support",
++]
++
++[[package]]
++name = "wasm-bindgen-macro-support"
++version = "0.2.100"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8ae87ea40c9f689fc23f209965b6fb8a99ad69aeeb0231408be24920604395de"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++ "wasm-bindgen-backend",
++ "wasm-bindgen-shared",
++]
++
++[[package]]
++name = "wasm-bindgen-shared"
++version = "0.2.100"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1a05d73b933a847d6cccdda8f838a22ff101ad9bf93e33684f39c1f5f0eece3d"
++dependencies = [
++ "unicode-ident",
++]
++
++[[package]]
++name = "windows-sys"
++version = "0.59.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
++dependencies = [
++ "windows-targets",
++]
++
++[[package]]
++name = "windows-targets"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
++dependencies = [
++ "windows_aarch64_gnullvm",
++ "windows_aarch64_msvc",
++ "windows_i686_gnu",
++ "windows_i686_gnullvm",
++ "windows_i686_msvc",
++ "windows_x86_64_gnu",
++ "windows_x86_64_gnullvm",
++ "windows_x86_64_msvc",
++]
++
++[[package]]
++name = "windows_aarch64_gnullvm"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
++
++[[package]]
++name = "windows_aarch64_msvc"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
++
++[[package]]
++name = "windows_i686_gnu"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
++
++[[package]]
++name = "windows_i686_gnullvm"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
++
++[[package]]
++name = "windows_i686_msvc"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
++
++[[package]]
++name = "windows_x86_64_gnu"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
++
++[[package]]
++name = "windows_x86_64_gnullvm"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
++
++[[package]]
++name = "windows_x86_64_msvc"
++version = "0.52.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.toml b/pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.toml
+new file mode 100644
+index 000000000000..1e6ba9e9a40d
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/Cargo.toml
+@@ -0,0 +1,14 @@
++[package]
++name = "ventoy-compat-protocol"
++version = "0.1.0"
++edition = "2024"
++
++[dependencies]
++anyhow = "1.0.98"
++clap = { version = "4.5.40", features = ["derive"] }
++env_logger = "0.11.8"
++log = "0.4.27"
++uuid = "1.17.0"
++
++[build-dependencies]
++anyhow = "1.0.98"
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/Makefile b/pkgs/by-name/ve/ventoy-compat-protocol/src/Makefile
+new file mode 100644
+index 000000000000..17484bb6cdb6
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/Makefile
+@@ -0,0 +1,23 @@
++DESTDIR ?= /usr
++BINDIR ?= $(DESTDIR)/bin
++UDEVDIR ?= $(DESTDIR)/lib/udev/rules.d
++UNITDIR ?= $(DESTDIR)/lib/systemd/system
++CARGO_RELEASE_DIR ?= target/release
++LOSETUP_BIN ?= $(BINDIR)/losetup
++
++all:
++	cargo build --release
++
++install:
++	install -dDm0755 $(BINDIR)
++	install -pm0755 $(CARGO_RELEASE_DIR)/ventoy-compat-protocol $(BINDIR)/ventoy-compat-protocol
++	ln -s ventoy-compat-protocol $(BINDIR)/ventoy-compat-protocol-generator
++	install -dDm0755 $(UDEVDIR)
++	install -pm0644 70-ventoy.rules.in $(UDEVDIR)/70-ventoy.rules
++	sed -i "s|@ventoy-compat-protocol@|$(BINDIR)/ventoy-compat-protocol|" $(UDEVDIR)/70-ventoy.rules
++	install -dDm0755 $(UNITDIR)
++	install -pm0644 ventoy-losetup@.service.in $(UNITDIR)/ventoy-losetup@.service
++	sed -i "s|@LOSETUP_BIN@|$(LOSETUP_BIN)|" $(UNITDIR)/ventoy-losetup@.service
++	install -pm0644 ventoy-detect-hook.service.in $(UNITDIR)/ventoy-detect-hook.service
++	sed -i "s|@ventoy-compat-protocol@|$(BINDIR)/ventoy-compat-protocol|" $(UNITDIR)/ventoy-detect-hook.service
++	install -pm0644 run-ventoy.mount $(UNITDIR)/run-ventoy.mount
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/run-ventoy.mount b/pkgs/by-name/ve/ventoy-compat-protocol/src/run-ventoy.mount
+new file mode 100644
+index 000000000000..5401a1a0c0b9
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/run-ventoy.mount
+@@ -0,0 +1,3 @@
++[Mount]
++What=/dev/ventoy
++Where=/run/ventoy
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs b/pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs
+new file mode 100644
+index 000000000000..f4c3759b9e7b
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs
+@@ -0,0 +1,382 @@
++#![feature(ascii_char, ascii_char_variants)]
++
++use anyhow::{bail, Context, Result};
++use clap::{Args, Parser, Subcommand};
++use env_logger;
++use log::debug;
++use std::ascii::Char;
++use std::env;
++use std::fmt;
++use std::fs;
++use std::fs::File;
++use std::io::prelude::*;
++use std::io::SeekFrom;
++use std::io::{stdout, Write};
++use std::os::unix::ffi::OsStrExt;
++use std::os::unix::fs::symlink;
++use std::path::{Component, Path, PathBuf};
++use uuid::{uuid, Uuid};
++
++const VENTOY_UUID: Uuid = uuid!("20207777772e76656e746f792e6e6574");
++
++#[derive(Debug)]
++enum FileSystem {
++    ExFat,
++    NTFS,
++    Ext,
++    XFS,
++    UDF,
++    FAT,
++    Other,
++}
++
++impl fmt::Display for FileSystem {
++    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
++        let fstype = match self {
++            FileSystem::ExFat => "exfat",
++            FileSystem::NTFS => "ntfs",
++            FileSystem::Ext => "ext4",
++            FileSystem::XFS => "xfs",
++            FileSystem::UDF => "udf",
++            FileSystem::FAT => "vfat",
++            FileSystem::Other => "not-a-file-system",
++        };
++        write!(f, "{}", fstype)
++    }
++}
++
++#[derive(Debug)]
++struct VentoyOSParam {
++    disk_guid: Uuid,
++    _disk_size: u64,
++    partition_num: u16,
++    partition_fs: FileSystem,
++    iso_file_path: PathBuf,
++    _iso_file_size: u64,
++    disk_sig: [u8; 4],
++}
++
++fn search_for_sig(bytes: &[u8]) -> Result<[u8; 512]> {
++    if bytes.len() < 512 {
++        bail!("Slice too small");
++    }
++    for i in 0..=bytes.len() - 512 {
++        let sig_candidate = uuid::Builder::from_slice(&bytes[i..i + 16])?.into_uuid();
++        if sig_candidate == VENTOY_UUID {
++            return Ok(bytes[i..i + 512].try_into()?);
++        }
++    }
++    bail!("Could not find signature")
++}
++
++fn parse(bytes: &[u8; 512]) -> Result<VentoyOSParam> {
++    {
++        let ventoy_sig: Uuid = uuid::Builder::from_slice(&bytes[0..16])?.into_uuid();
++        if ventoy_sig != VENTOY_UUID {
++            bail!("Signature does not match");
++        }
++    }
++    {
++        let mut cksum: u8 = 0;
++        for i in bytes {
++            cksum = cksum.wrapping_add(*i);
++        }
++        if cksum != 0 {
++            bail!("Checksum was no good");
++        }
++    }
++
++    Ok(VentoyOSParam {
++        disk_guid: uuid::Builder::from_slice(&bytes[17..33])?.into_uuid(),
++        _disk_size: u64::from_le_bytes(bytes[33..41].try_into()?),
++        partition_num: u16::from_le_bytes(bytes[41..43].try_into()?),
++        partition_fs: match u16::from_le_bytes(bytes[43..45].try_into()?) {
++            0 => FileSystem::ExFat,
++            1 => FileSystem::NTFS,
++            2 => FileSystem::Ext,
++            3 => FileSystem::XFS,
++            4 => FileSystem::UDF,
++            5 => FileSystem::FAT,
++            _ => FileSystem::Other,
++        },
++        iso_file_path: {
++            let str_buf = &bytes[45..429];
++            let nul_pos = str_buf
++                .iter()
++                .position(|&b| b == 0)
++                .context("ISO file path was not null terminated")?;
++            PathBuf::from(
++                String::from_utf8(str_buf[..nul_pos].to_vec())
++                    .context("ISO file path was not valid UTF-8")?,
++            )
++        },
++        _iso_file_size: u64::from_le_bytes(bytes[429..437].try_into()?),
++        disk_sig: bytes[481..485].try_into()?,
++    })
++}
++
++fn read_table_from_file<P: AsRef<Path>>(path: P) -> Result<VentoyOSParam> {
++    debug!("Using raw file: {:?}", path.as_ref());
++    let mut buf = [0; 512];
++    File::open(path)?.read_exact(&mut buf)?;
++    let table = parse(&buf)?;
++    debug!("Table: {table:?}");
++    Ok(table)
++}
++
++fn read_table() -> Result<VentoyOSParam> {
++    let acpi_path = PathBuf::from("/sys/firmware/acpi/tables/VTOY");
++    let efi_path = PathBuf::from(
++        "/sys/firmware/efi/efivars/VentoyOsParam-77772020-2e77-6576-6e74-6f792e6e6574",
++    );
++
++    if let Ok(raw_path) = env::var("VENTOY_TABLE_FILE") {
++        return read_table_from_file(Path::new(&raw_path));
++    }
++
++    let contents = if acpi_path.is_file() {
++        debug!("Searching {acpi_path:?}");
++        fs::read(acpi_path)?
++    } else if efi_path.is_file() {
++        debug!("Searching {efi_path:?}");
++        fs::read(efi_path)?
++    } else {
++        debug!("Searching /dev/mem");
++        let mut f = File::open("/dev/mem")?;
++        f.seek(SeekFrom::Start(0x80000))?;
++        let mut buf = [0; 0x20000];
++        f.read_exact(&mut buf)?;
++        buf.to_vec()
++    };
++    let table = parse(&search_for_sig(&contents)?)?;
++    debug!("Table: {table:?}");
++    Ok(table)
++}
++
++#[derive(Parser, Debug)]
++#[command(about, multicall = true)]
++enum VentoyCompatProtocolMulticall {
++    VentoyCompatProtocol {
++        /// File with raw dump of the Ventoy table
++        #[arg(long, value_name = "FILE")]
++        raw: Option<PathBuf>,
++
++        #[command(subcommand)]
++        command: VentoyCompatProtocolCommands,
++    },
++    VentoyCompatProtocolGenerator {
++        normal_dir: PathBuf,
++        early_dir: Option<PathBuf>,
++        late_dir: Option<PathBuf>,
++    },
++}
++
++#[derive(Args, Debug)]
++struct VentoyCompatProtocol {
++    /// File with raw dump of the Ventoy table
++    #[arg(long, value_name = "FILE")]
++    raw: Option<PathBuf>,
++
++    #[command(subcommand)]
++    command: VentoyCompatProtocolCommands,
++}
++
++#[derive(Subcommand, Debug)]
++enum VentoyCompatProtocolCommands {
++    PrintISOPath,
++    PrintFileSystem,
++    Udev { device: PathBuf },
++    UdevPartMatch { partnum1: u64, partnum2: u64 },
++    DetectHook,
++}
++
++fn print_iso_path(table: VentoyOSParam) -> Result<()> {
++    stdout()
++        .write_all(table.iso_file_path.into_os_string().as_bytes())
++        .context("Failed to write output")?;
++    Ok(())
++}
++
++fn print_file_system(table: VentoyOSParam) -> Result<()> {
++    match table.partition_fs {
++        FileSystem::Other => bail!("File system type not recognized"),
++        _ => print!("{}", table.partition_fs),
++    }
++    Ok(())
++}
++
++fn print_udev_props(table: VentoyOSParam, device: PathBuf) -> Result<()> {
++    let mut f = File::open(device)?;
++    f.seek(SeekFrom::Start(0x180))?;
++    let mut guid_bytes = [0; 16];
++    f.read_exact(&mut guid_bytes)?;
++    f.seek(SeekFrom::Start(0x1b8))?;
++    let mut sig_bytes = [0; 4];
++    f.read_exact(&mut sig_bytes)?;
++
++    let guid = uuid::Builder::from_slice(&guid_bytes)?.into_uuid();
++
++    debug!("{guid} x {sig_bytes:?}");
++    if guid == table.disk_guid && sig_bytes == table.disk_sig {
++        println!("ID_VENTOY=1");
++        println!("ID_VENTOY_PARTNUM={}", table.partition_num);
++    }
++
++    Ok(())
++}
++
++fn detect_hook() -> bool {
++    Path::new("/etc/initrd-release").exists() && Path::new("/ventoy").is_dir()
++}
++
++fn bail_on_hook() -> Result<()> {
++    if detect_hook() {
++        bail!(
++            "Detected Ventoy hook.
++
++This ISO implements the \"Ventoy Compatible\" protocol. However,
++Ventoy appears to have installed its initramfs hook. These boot
++methods are incompatible.
++
++Please fix your Ventoy configuration.
++
++See also: https://www.ventoy.net/en/compatible.html
++"
++        );
++    }
++    Ok(())
++}
++
++fn ventoy_compat_protocol(
++    raw: Option<PathBuf>,
++    command: VentoyCompatProtocolCommands,
++) -> Result<()> {
++    let table = || {
++        raw.map(read_table_from_file)
++            .unwrap_or_else(|| read_table())
++    };
++    match command {
++        VentoyCompatProtocolCommands::PrintISOPath => print_iso_path(table()?),
++        VentoyCompatProtocolCommands::PrintFileSystem => print_file_system(table()?),
++        VentoyCompatProtocolCommands::Udev { device } => print_udev_props(table()?, device),
++        VentoyCompatProtocolCommands::UdevPartMatch { partnum1, partnum2 } => {
++            if partnum1 == partnum2 {
++                println!("ID_VENTOY_PART=1");
++            }
++            Ok(())
++        }
++        VentoyCompatProtocolCommands::DetectHook => bail_on_hook(),
++    }
++}
++
++fn sd_escape_path<P: AsRef<Path>>(path: &P) -> Result<String> {
++    if path.as_ref() == Path::new("/") {
++        return Ok("-".to_string());
++    }
++
++    let mut all_escaped: Vec<String> = vec![];
++    for comp in path.as_ref().components() {
++        match comp {
++            Component::Prefix(_) => bail!("No windows"),
++            Component::RootDir => {} // Leading slashes are ignored for paths
++            Component::CurDir => {}  // Redundant
++            Component::ParentDir => bail!("Can't handle '..'"),
++            Component::Normal(comp_str) => {
++                let mut comp_escaped = "".to_string();
++                for b in comp_str.as_bytes() {
++                    if let Some(x) = Char::from_u8(*b)
++                        && ((Char::CapitalA..Char::CapitalZ).contains(&x)
++                            || (Char::SmallA..Char::SmallZ).contains(&x)
++                            || (Char::Digit0..Char::Digit9).contains(&x)
++                            || x == Char::LowLine
++                            || x == Char::FullStop
++                            || x == Char::Colon)
++                    {
++                        comp_escaped.push(x.to_char())
++                    } else {
++                        comp_escaped.push_str(&format!("\\x{:02x}", b));
++                    }
++                }
++                all_escaped.push(comp_escaped);
++            }
++        }
++    }
++    Ok(all_escaped.join("-"))
++}
++
++fn generate_mount(table: &VentoyOSParam, mut dir: PathBuf, mut wants_dir: PathBuf) -> Result<()> {
++    let unit_name = "run-ventoy.mount";
++    match table.partition_fs {
++        FileSystem::Other => {}
++        _ => {
++            dir.push(&format!("{unit_name}.d"));
++            fs::create_dir_all(&dir)?;
++            dir.push("ventoy-fs-type.conf");
++            fs::write(
++                dir,
++                format!(
++                    "\
++[Mount]
++Type={}
++",
++                    table.partition_fs
++                ),
++            )?;
++        }
++    }
++    wants_dir.push(&unit_name);
++    symlink(&PathBuf::from(format!("../{}", unit_name)), &wants_dir)
++        .context(format!("Failed to create dependency on {}", unit_name))
++}
++
++fn generate_losetup(table: &VentoyOSParam, mut wants_dir: PathBuf) -> Result<()> {
++    let unit_name = format!(
++        "ventoy-losetup@{}.service",
++        sd_escape_path(&table.iso_file_path)?
++    );
++    wants_dir.push(&unit_name);
++    symlink(&PathBuf::from(format!("../{}", unit_name)), &wants_dir)
++        .context(format!("Failed to create dependency on {}", unit_name))
++}
++
++fn ventoy_compat_protocol_generator(dir: PathBuf) -> Result<()> {
++    if detect_hook() {
++        let mut detect_path = dir.clone();
++        detect_path.push("sysroot.mount.requires");
++        fs::create_dir_all(&detect_path).context("Failed to create sysroot.mount.requires")?;
++        detect_path.push("ventoy-detect-hook.service");
++        return symlink(
++            &PathBuf::from("../ventoy-detect-hook.service"),
++            &detect_path,
++        )
++        .context("Failed to create dependency on ventoy-detect-hook.service");
++    }
++
++    let table = read_table();
++    match table {
++        Err(_) => Ok(()),
++        Ok(table) => {
++            let mut wants_dir = dir.clone();
++            wants_dir.push("initrd.target.wants");
++            fs::create_dir_all(&wants_dir).context("Failed to create initrd.target.wants")?;
++            generate_mount(&table, dir, wants_dir.clone())?;
++            generate_losetup(&table, wants_dir)
++        }
++    }
++}
++
++fn main() -> Result<()> {
++    env_logger::init();
++    let myargs = VentoyCompatProtocolMulticall::parse();
++
++    match myargs {
++        VentoyCompatProtocolMulticall::VentoyCompatProtocol { raw, command } => {
++            ventoy_compat_protocol(raw, command)
++        }
++        VentoyCompatProtocolMulticall::VentoyCompatProtocolGenerator {
++            normal_dir,
++            early_dir: _,
++            late_dir: _,
++        } => ventoy_compat_protocol_generator(normal_dir),
++    }
++}
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-detect-hook.service.in b/pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-detect-hook.service.in
+new file mode 100644
+index 000000000000..e2356c807876
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-detect-hook.service.in
+@@ -0,0 +1,12 @@
++[Unit]
++Description=Detect Invalid Ventoy Hook
++DefaultDependencies=no
++ConditionPathExists=/etc/initrd-release
++ConditionPathIsDirectory=/ventoy
++Before=sysroot.mount
++OnFailure=emergency.target
++
++[Service]
++Type=oneshot
++RemainAfterExit=yes
++ExecStart=@ventoy-compat-protocol@ detect-hook
+diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-losetup@.service.in b/pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-losetup@.service.in
+new file mode 100644
+index 000000000000..8d0685462963
+--- /dev/null
++++ b/pkgs/by-name/ve/ventoy-compat-protocol/src/ventoy-losetup@.service.in
+@@ -0,0 +1,14 @@
++[Unit]
++Description=Hooking up Ventoy File %f
++DefaultDependencies=no
++RequiresMountsFor=/run/ventoy/%f
++Requires=modprobe@loop.service
++After=modprobe@loop.service
++# Same reason the systemd-cryptsetup sets IgnoreOnIsolate
++IgnoreOnIsolate=yes
++
++[Service]
++Type=oneshot
++RemainAfterExit=yes
++ExecStart=@LOSETUP_BIN@ --loop-ref %i -P -f /run/ventoy/%f
++ExecStop=@LOSETUP_BIN@ -d /dev/disk/by-loop-ref/%i
