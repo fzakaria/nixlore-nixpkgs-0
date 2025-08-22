@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.7.0 -> 0.7.1, modernize
-Date: Fri, 22 Aug 2025 08:04:17 +0000
-Message-ID: <435226.merged.1755849857@nixpkgs.nixlore.dev>
-In-Reply-To: <435226@nixpkgs.nixlore.dev>
-References: <435226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phase-cli: 1.19.2 -> 1.19.3
+Date: Fri, 22 Aug 2025 08:25:02 +0000
+Message-ID: <435423.c3213525286@nixpkgs.nixlore.dev>
+In-Reply-To: <435423@nixpkgs.nixlore.dev>
+References: <435423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435226
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435423#issuecomment-3213525286
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61d642e475ad2e07d878e5d8e1d05d9657b033b6.
+@NixOS/nixpkgs-merge-bot merge
