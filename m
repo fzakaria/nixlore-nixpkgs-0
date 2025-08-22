@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ace-h121" <Ace-h121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest: don't wrap binaries
-Date: Fri, 22 Aug 2025 20:36:46 +0000
-Message-ID: <435749.c3215570239@nixpkgs.nixlore.dev>
-In-Reply-To: <435749@nixpkgs.nixlore.dev>
-References: <435749@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Zig_0.14.1_=E2=86=92_0.15.1?=
+Date: Fri, 22 Aug 2025 20:37:13 +0000
+Message-ID: <435963.c3215571232@nixpkgs.nixlore.dev>
+In-Reply-To: <435963@nixpkgs.nixlore.dev>
+References: <435963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435749#issuecomment-3215570239
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435963#issuecomment-3215571232
+X-GitHub-Login: Ace-h121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you base your change on a merge base of staging and master you are less likely to run into unrelated breakages and probably have more of the cache you don't invalidate pre-populated.
+@kilianar My bad I must have missed this, Ill close the issue thank you.
