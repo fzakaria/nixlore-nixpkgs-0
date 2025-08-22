@@ -1,60 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite-cli: 1.6.7 -> 1.6.8
-Date: Fri, 22 Aug 2025 19:15:21 +0000
-Message-ID: <435956.patch.2ae44784c95d@nixpkgs.nixlore.dev>
-In-Reply-To: <435956@nixpkgs.nixlore.dev>
-References: <435956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.8.5 -> 2.8.11, add completion, adopt
+Date: Fri, 22 Aug 2025 19:21:35 +0000
+Message-ID: <435943.rc2294492026@nixpkgs.nixlore.dev>
+In-Reply-To: <435943.patch.bd8420d9c5ab@nixpkgs.nixlore.dev>
+References: <435943@nixpkgs.nixlore.dev> <435943.patch.bd8420d9c5ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435956/commits/2ae44784c95dcfdb63b833af5b4353c714026747
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435943#discussion_r2294492026
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphite-cli/package-lock.json | 4 ++--
- pkgs/by-name/gr/graphite-cli/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/build-support/php/pkgs/composer-phar.nix b/pkgs/build-support/php/pkgs/composer-phar.nix
+> @@ -46,13 +50,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>      changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
+>      description = "Dependency Manager for PHP, shipped from the PHAR file";
+>      homepage = "https://getcomposer.org/";
+>      license = lib.licenses.mit;
+>      mainProgram = "composer";
+> -    maintainers = with lib.maintainers; [ ];
+> +    maintainers = with lib.maintainers; [ patka ];
+>      platforms = lib.platforms.all;
 
-diff --git a/pkgs/by-name/gr/graphite-cli/package-lock.json b/pkgs/by-name/gr/graphite-cli/package-lock.json
-index dbc4f5b68b93..aaf0d83d72e5 100644
---- a/pkgs/by-name/gr/graphite-cli/package-lock.json
-+++ b/pkgs/by-name/gr/graphite-cli/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@withgraphite/graphite-cli",
--  "version": "1.6.7",
-+  "version": "1.6.8",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@withgraphite/graphite-cli",
--      "version": "1.6.7",
-+      "version": "1.6.8",
-       "hasInstallScript": true,
-       "license": "None",
-       "dependencies": {
-diff --git a/pkgs/by-name/gr/graphite-cli/package.nix b/pkgs/by-name/gr/graphite-cli/package.nix
-index c0ba3df9a73d..634425053fdf 100644
---- a/pkgs/by-name/gr/graphite-cli/package.nix
-+++ b/pkgs/by-name/gr/graphite-cli/package.nix
-@@ -8,14 +8,14 @@
- 
- buildNpmPackage rec {
-   pname = "graphite-cli";
--  version = "1.6.7";
-+  version = "1.6.8";
- 
-   src = fetchurl {
-     url = "https://registry.npmjs.org/@withgraphite/graphite-cli/-/graphite-cli-${version}.tgz";
--    hash = "sha256-OwfnCqxXp7qfDmMaWiuK1bBqPWIunV/26zNsp9zJrLc=";
-+    hash = "sha256-HkxhPx38FjwrwPGhXSWw21mizjuWblcPxWFLYUU7Oys=";
-   };
- 
--  npmDepsHash = "sha256-DCtyA5hseXwvW9lRt60rENusEffOQ7RdLfW7okU7uos=";
-+  npmDepsHash = "sha256-28jOlUaVo8HN5HF1EvcPAu9qYJOsby5gt9rCGbIOMRU=";
- 
-   postPatch = ''
-     ln -s ${./package-lock.json} package-lock.json
+I think this is something where adding teams.php would actually make sense.
