@@ -1,103 +1,126 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/iso-image: Implement the "Ventoy Compatible" protocol
-Date: Fri, 22 Aug 2025 03:25:34 +0000
-Message-ID: <435753.patch.2b601fc98934@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/boot: Test ISO with Ventoy
+Date: Fri, 22 Aug 2025 03:25:35 +0000
+Message-ID: <435753.patch.c4658100cc53@nixpkgs.nixlore.dev>
 In-Reply-To: <435753@nixpkgs.nixlore.dev>
 References: <435753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753/commits/2b601fc989342999bcfeda6132f5bca7e6909722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753/commits/c4658100cc5323fac1c68822d85a356196f25e86
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.ventoy.net/en/compatible.html
+Note: Since Ventoy is unfree and insecure, Hydra will not build this.
 ---
- .../cd-dvd/iso-image-ventoy-compat.nix        | 64 +++++++++++++++++++
- nixos/modules/installer/cd-dvd/iso-image.nix  |  1 +
- 2 files changed, 65 insertions(+)
- create mode 100644 nixos/modules/installer/cd-dvd/iso-image-ventoy-compat.nix
+ nixos/tests/boot.nix | 82 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image-ventoy-compat.nix b/nixos/modules/installer/cd-dvd/iso-image-ventoy-compat.nix
-new file mode 100644
-index 000000000000..2614b07e8c7f
---- /dev/null
-+++ b/nixos/modules/installer/cd-dvd/iso-image-ventoy-compat.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  config,
-+  pkgs,
-+  ...
-+}:
+diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+index 863d80e41dac..967ae71897cf 100644
+--- a/nixos/tests/boot.nix
++++ b/nixos/tests/boot.nix
+@@ -107,6 +107,79 @@ let
+       '';
+     };
+ 
++  makeVentoyTest =
++    name: config:
++    let
++      startCommand = mkStartCommand (
++        builtins.removeAttrs config [ "ventoyFile" ]
++        // {
++          usb = "$NIX_BUILD_TOP/ventoy.qcow2";
++        }
++      );
 +
-+{
-+  options.isoImage.ventoyCompatProtocol = lib.mkEnableOption "the Ventoy Compatible protocol" // {
-+    default = true;
-+    example = false;
-+  };
++      ventoyJSON = pkgs.writeText "ventoy.json" (
++        builtins.toJSON {
++          control = [
++            { VTOY_DEFAULT_IMAGE = baseNameOf config.ventoyFile; }
++            { VTOY_MENU_TIMEOUT = "0"; }
++            { VTOY_SECONDARY_BOOT_MENU = "0"; }
++          ];
++        }
++      );
++    in
++    makeTest {
++      name = "boot-ventoy-${name}";
++      nodes.setup = {
++        environment.systemPackages = [ pkgs.ventoy ];
++        virtualisation.qemu.drives = [
++          {
++            file = "$NIX_BUILD_TOP/ventoy.qcow2";
++            deviceExtraOpts.serial = "ventoy";
++          }
++        ];
++      };
 +
-+  config = lib.mkIf config.isoImage.ventoyCompatProtocol {
-+    isoImage.contents = [
-+      {
-+        source = pkgs.writeText "ventoy.dat" "";
-+        target = "/ventoy.dat";
-+      }
-+    ];
++      testScript =
++        { nodes, ... }:
++        ''
++          import os, math, subprocess
++          from pathlib import Path
 +
-+    boot.initrd.availableKernelModules = [
-+      "efivarfs"
-+      "exfat"
-+    ];
++          iso_size = os.path.getsize("${config.ventoyFile}")
++          mebibyte = 1024 * 1024
++          # 256MiB larger than the ISO size rounded up to the nearest MiB
++          drive_size = (256 * mebibyte) + (math.ceil(iso_size / mebibyte) * mebibyte)
++          drive_path = Path(os.environ["NIX_BUILD_TOP"]) / "ventoy.qcow2"
 +
-+    boot.initrd.systemd = {
-+      packages = [ pkgs.ventoy-compat-protocol ];
-+      extraBin.ventoy-compat-protocol = "${pkgs.ventoy-compat-protocol}/bin/ventoy-compat-protocol";
-+      contents."/etc/systemd/system-generators/ventoy-compat-protocol-generator".source =
-+        "${pkgs.ventoy-compat-protocol}/bin/ventoy-compat-protocol-generator";
++          subprocess.run([
++            "${nodes.setup.virtualisation.qemu.package}/bin/qemu-img",
++            "create",
++            "-f",
++            "qcow2",
++            drive_path,
++            f"{drive_size}",
++          ])
++
++          setup.succeed(
++            # Not sure why ventoy exits 1
++            "yes | ventoy -i -g /dev/disk/by-id/virtio-ventoy || true",
++            "mkdir /mnt",
++            "mount /dev/disk/by-id/virtio-ventoy-part1 /mnt",
++            "cp -v ${config.ventoyFile} /mnt/",
++            "mkdir /mnt/ventoy",
++            "cp -v ${ventoyJSON} /mnt/ventoy/ventoy.json",
++            "umount /mnt",
++          )
++          setup.shutdown()
++
++          machine = create_machine("${startCommand}")
++          machine.start()
++          machine.wait_for_unit("multi-user.target")
++          machine.succeed("stat /run/ventoy/${baseNameOf config.ventoyFile}")
++          machine.shutdown()
++        '';
 +    };
 +
-+    boot.initrd.services.udev.packages = lib.mkIf config.boot.initrd.systemd.enable [
-+      pkgs.ventoy-compat-protocol
-+    ];
-+
-+    boot.initrd.extraUdevRulesCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
-+      cp ${pkgs.ventoy-compat-protocol}/lib/udev/rules.d/70-ventoy.rules $out/
-+      substituteInPlace "$out/70-ventoy.rules" \
-+        --replace ${pkgs.ventoy-compat-protocol}/bin/ventoy-compat-protocol \
-+        ${config.system.build.extraUtils}/bin/ventoy-compat-protocol
-+    '';
-+    boot.initrd.extraUtilsCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
-+      copy_bin_and_libs ${pkgs.ventoy-compat-protocol}/bin/ventoy-compat-protocol
-+      copy_bin_and_libs ${pkgs.util-linux}/bin/losetup
-+    '';
-+    boot.initrd.postDeviceCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
-+      ventoy-compat-protocol detect-hook || fail
-+
-+      if [ -e /sys/firmware/efi ]; then
-+        mkdir -p /sys/firmware/efi/efivars
-+        mount -t efivarfs efivarfs /sys/firmware/efi/efivars
-+      fi
-+
-+      if iso_path="$(ventoy-compat-protocol print-iso-path)"; then
-+        waitDevice /dev/ventoy
-+        mkdir /run/ventoy
-+        mount -t "$(ventoy-compat-protocol print-file-system)" /dev/ventoy /run/ventoy || fail
-+        losetup -P -f /run/ventoy"$iso_path" || fail
-+      fi
-+    '';
-+  };
-+}
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index ad8dc763570d..5962e3050e06 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -548,6 +548,7 @@ in
-       ];
-     })
-     ../../image/file-options.nix
-+    ./iso-image-ventoy-compat.nix
-   ];
+   makeNetbootTest =
+     name: extraConfig:
+     let
+@@ -169,6 +242,11 @@ in
+     usb = "${iso}/iso/${iso.isoName}";
+   };
  
-   options = {
++  uefiVentoy = makeVentoyTest "uefi-ventoy" {
++    uefi = true;
++    ventoyFile = "${iso}/iso/${iso.isoName}";
++  };
++
+   uefiNetboot = makeNetbootTest "uefi" {
+     uefi = true;
+   };
+@@ -182,6 +260,10 @@ in
+     usb = "${iso}/iso/${iso.isoName}";
+   };
+ 
++  biosVentoy = makeVentoyTest "uefi-ventoy" {
++    ventoyFile = "${iso}/iso/${iso.isoName}";
++  };
++
+   biosNetboot = makeNetbootTest "bios" { };
+ 
+   ubootExtlinux =
