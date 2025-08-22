@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdbg: 3.1.0 -> 3.2.0
-Date: Fri, 22 Aug 2025 18:54:14 +0000
-Message-ID: <435674.merged.1755888854@nixpkgs.nixlore.dev>
-In-Reply-To: <435674@nixpkgs.nixlore.dev>
-References: <435674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xscreenruler: init at 1.0.2
+Date: Fri, 22 Aug 2025 18:54:42 +0000
+Message-ID: <435874.r3145511929@nixpkgs.nixlore.dev>
+In-Reply-To: <435874@nixpkgs.nixlore.dev>
+References: <435874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435674
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435874#pullrequestreview-3145511929
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3e6e6abcaf8b86c1c8b485f1c3181ea29d71cff.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
