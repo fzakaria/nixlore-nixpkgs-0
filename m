@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: drop
-Date: Fri, 22 Aug 2025 08:20:07 +0000
-Message-ID: <435699.merged.1755850807@nixpkgs.nixlore.dev>
-In-Reply-To: <435699@nixpkgs.nixlore.dev>
-References: <435699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: fix static build
+Date: Fri, 22 Aug 2025 08:27:05 +0000
+Message-ID: <435567.merged.1755851225@nixpkgs.nixlore.dev>
+In-Reply-To: <435567@nixpkgs.nixlore.dev>
+References: <435567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435699
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435567
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7974741bee8e344e8c536be11f19639f4c46d177.
+Merged into staging as 33ba74884ead8c31457d4127ba7a445594a9f15f.
