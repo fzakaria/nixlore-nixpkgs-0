@@ -1,54 +1,57 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] caddy: 2.10.1 -> 2.10.2
-Date: Fri, 22 Aug 2025 17:16:24 +0000
-Message-ID: <435931.patch.a113e802ce02@nixpkgs.nixlore.dev>
-In-Reply-To: <435931@nixpkgs.nixlore.dev>
-References: <435931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.verilogae: switch to maintained fork
+Date: Fri, 22 Aug 2025 17:17:15 +0000
+Message-ID: <435932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435931/commits/a113e802ce02ffd0b12b468da8a0ed86f649bca5
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435932
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/caddy.nix             | 2 +-
- pkgs/by-name/ca/caddy/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+This brings support for newer versions of LLVM.
 
-diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
-index 7f55fffee6f0..0b216c439bda 100644
---- a/nixos/tests/caddy.nix
-+++ b/nixos/tests/caddy.nix
-@@ -74,7 +74,7 @@
-           services.caddy = {
-             package = pkgs.caddy.withPlugins {
-               plugins = [ "github.com/caddyserver/replace-response@v0.0.0-20241211194404-3865845790a7" ];
--              hash = "sha256-Da1XSih/yRehXZhvrv3wGp1OEouE7W8WQrdohz9rehQ=";
-+              hash = "sha256-RrB0/qXL0mCvkxKaz8zhj5GWKEtOqItXP2ASYz7VdMU=";
-             };
-             configFile = pkgs.writeText "Caddyfile" ''
-               {
-diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-index a8cb59e37b8b..24e2ee0d798b 100644
---- a/pkgs/by-name/ca/caddy/package.nix
-+++ b/pkgs/by-name/ca/caddy/package.nix
-@@ -10,7 +10,7 @@
-   stdenv,
- }:
- let
--  version = "2.10.1";
-+  version = "2.10.2";
-   dist = fetchFromGitHub {
-     owner = "caddyserver";
-     repo = "dist";
-@@ -26,7 +26,7 @@ buildGo125Module {
-     owner = "caddyserver";
-     repo = "caddy";
-     tag = "v${version}";
--    hash = "sha256-6E4l84UKLz3OxAj5M5CGj1elp9A7jyaoin5Gi/O0y0A=";
-+    hash = "sha256-KvikafRYPFZ0xCXqDdji1rxlkThEDEOHycK8GP5e8vk=";
-   };
- 
-   vendorHash = "sha256-wjcmWKVmLBAybILUi8tKEDnFbhtybf042ODH7jEq6r8=";
+The only user is `python3Packages.dmt-core`, which has been failing for a couple months due to `python3Packages.scikit-rf` failing tests (on Linux only, since that test was already broken on Darwin). I disabled the test on Linux too and reported it upstream; `python3Packages.dmt-core` builds on `aarch64-linux` and `aarch64-darwin` now that it’s enabled in this PR. I haven’t done any testing beyond that.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435932
+base-commit: a1ef2a8f93c73d0ba2462a987a344f85eea0e8ac
