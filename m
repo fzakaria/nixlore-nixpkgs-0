@@ -1,55 +1,55 @@
-From: "pizzapim" <pizzapim@users.noreply.github.com>
+From: "Pim Kunis" <pim@kunis.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin_exporter: init at 1.3.8
-Date: Fri, 22 Aug 2025 06:29:39 +0000
-Message-ID: <435791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin_exporter: init at 1.3.8
+Date: Fri, 22 Aug 2025 06:29:40 +0000
+Message-ID: <435791.patch.2d4839bf0d80@nixpkgs.nixlore.dev>
+In-Reply-To: <435791@nixpkgs.nixlore.dev>
+References: <435791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435791/commits/2d4839bf0d800cacfdd96c2023e2ca736599e876
 X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Packaging `jellyfin_exporter`, a Prometheus exporter for Jellyfin metrics.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/je/jellyfin_exporter/package.nix | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin_exporter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435791
-base-commit: 30f409ed23dcdb80bec19340627343d8411af078
+diff --git a/pkgs/by-name/je/jellyfin_exporter/package.nix b/pkgs/by-name/je/jellyfin_exporter/package.nix
+new file mode 100644
+index 000000000000..65ffd9c17b6b
+--- /dev/null
++++ b/pkgs/by-name/je/jellyfin_exporter/package.nix
+@@ -0,0 +1,30 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++}:
++buildGoModule (finalAttrs: {
++  pname = "jellyfin_exporter";
++  version = "1.3.8";
++
++  src = fetchFromGitHub {
++    owner = "rebelcore";
++    repo = "jellyfin_exporter";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7fIrjcy6y/Ayj43WeuPNCx3uVJyl5Wf6bWs5ta2PpWc=";
++  };
++
++  vendorHash = "sha256-JSOKDbefQyDLNy2y1oW7HUplQw8uhhOGZ+ueWyUYYQ0=";
++
++  preCheck = ''
++    GOPATH=$out
++  '';
++
++  meta = {
++    description = "Jellyfin Media System metrics exporter for prometheus";
++    homepage = "https://github.com/rebelcore/jellyfin_exporter";
++    license = lib.licenses.asl20;
++    mainProgram = "jellyfin_exporter";
++    maintainers = with lib.maintainers; [ pizzapim ];
++  };
++})
