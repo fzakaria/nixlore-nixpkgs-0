@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: disable timestamp test for now
-Date: Fri, 22 Aug 2025 14:17:27 +0000
-Message-ID: <435883.merged.1755872247@nixpkgs.nixlore.dev>
-In-Reply-To: <435883@nixpkgs.nixlore.dev>
-References: <435883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation: Add support for passing credentials
+Date: Fri, 22 Aug 2025 14:19:20 +0000
+Message-ID: <435886.c3214543752@nixpkgs.nixlore.dev>
+In-Reply-To: <435886@nixpkgs.nixlore.dev>
+References: <435886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435883
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886#issuecomment-3214543752
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 6bd88bdd62f28f2770748f821a50dec31522b2f5.
+Doesn't this create a store path which will hold the private credentials? Those would be world-readable by all users of the system.
