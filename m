@@ -1,15 +1,27 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amazon-q-cli: 1.13.1 -> 1.14.1
-Date: Fri, 22 Aug 2025 17:24:36 +0000
-Message-ID: <433502.c3215082653@nixpkgs.nixlore.dev>
-In-Reply-To: <433502@nixpkgs.nixlore.dev>
-References: <433502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: cleanup after bump of minver
+Date: Fri, 22 Aug 2025 17:27:30 +0000
+Message-ID: <433101.rc2294274515@nixpkgs.nixlore.dev>
+In-Reply-To: <433101.rc2294244606@nixpkgs.nixlore.dev>
+References: <433101@nixpkgs.nixlore.dev> <433101.rc2294244606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433502#issuecomment-3215082653
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433101#discussion_r2294274515
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM 😄
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -285,18 +285,9 @@ rec {
+> [...]
+> -            else if !isFunction fn then
+> -              toString (lib.filesystem.resolveDefaultNix fn)
+> -            else
+> -              "<unknown location>";
+>          in
+>          "Function called without required argument \"${arg}\" at "
+> -        + "${loc'}${prettySuggestions (getSuggestions arg)}";
+> +        + "${loc.file}:${loc.line}${prettySuggestions (getSuggestions arg)}";
+
+Looks like we just missed that it still needs `toString`. I'll open a PR
