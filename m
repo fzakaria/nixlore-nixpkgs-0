@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_8{,-headless,-full}: init at 8.0
-Date: Fri, 22 Aug 2025 22:24:30 +0000
-Message-ID: <435958.r3146350581@nixpkgs.nixlore.dev>
-In-Reply-To: <435958@nixpkgs.nixlore.dev>
-References: <435958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add myself as a reviewer on anything in maintainers that's otherwise not maintained
+Date: Fri, 22 Aug 2025 22:25:12 +0000
+Message-ID: <436001.c3215836974@nixpkgs.nixlore.dev>
+In-Reply-To: <436001@nixpkgs.nixlore.dev>
+References: <436001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435958#pullrequestreview-3146350581
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436001#issuecomment-3215836974
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Will do another look over after I get some sleep, but these are a few things I found while half asleep.
+Thanks. I'll be on revert duty if this is too much.
