@@ -1,39 +1,23 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbpf: 1.6.1 -> 1.6.2
-Date: Fri, 22 Aug 2025 16:09:47 +0000
-Message-ID: <435918.patch.149d6ce858f3@nixpkgs.nixlore.dev>
-In-Reply-To: <435918@nixpkgs.nixlore.dev>
-References: <435918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/github-script/prepare: identify real base branch
+Date: Fri, 22 Aug 2025 16:10:50 +0000
+Message-ID: <435596.rc2294139466@nixpkgs.nixlore.dev>
+In-Reply-To: <435596.patch.c96b0e6d3df6@nixpkgs.nixlore.dev>
+References: <435596@nixpkgs.nixlore.dev> <435596.patch.c96b0e6d3df6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435918/commits/149d6ce858f3a20c30651e1f4fb3eb47c1a8e64f
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2294139466
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libbpf/libbpf/compare/v1.6.1...v1.6.2
----
- pkgs/os-specific/linux/libbpf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
+> @@ -16,7 +17,7 @@ module.exports = async ({ github, context, core, dry }) => {
+>            run_id: context.runId,
+>            per_page: 100,
+>          })
+> -      ).find(({ name }) => name === 'Check / cherry-pick').html_url +
+> +      ).find(({ name }) => name.includes('commits')).html_url +
 
-diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-index 37b6bb5578fa..01806675843e 100644
---- a/pkgs/os-specific/linux/libbpf/default.nix
-+++ b/pkgs/os-specific/linux/libbpf/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libbpf";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "libbpf";
-     repo = "libbpf";
-     rev = "v${version}";
--    hash = "sha256-2AtUwCN17bSM0mJrERTklVluUduMMAX25pOGEwNPjAU=";
-+    hash = "sha256-igjjwirg3O5mC3DzGCAO9OgrH2drnE/gV6NH7ZLNnFE=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+The name matters! If the provenance suggestion is taken, this would need to change as well.
