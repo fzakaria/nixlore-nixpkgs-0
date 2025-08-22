@@ -1,23 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix build of packages maintained by me
-Date: Fri, 22 Aug 2025 19:25:15 +0000
-Message-ID: <432634.c3215383150@nixpkgs.nixlore.dev>
-In-Reply-To: <432634@nixpkgs.nixlore.dev>
-References: <432634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasuite-docs: fix mail notifications
+Date: Fri, 22 Aug 2025 19:50:57 +0000
+Message-ID: <432753.merged.1755892257@nixpkgs.nixlore.dev>
+In-Reply-To: <432753@nixpkgs.nixlore.dev>
+References: <432753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432634#issuecomment-3215383150
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432753
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay. Been doing lots of travelling.
-
-> Even the automated script can't tell you which patch should be removed, right?
-
-Huh good point. It sounds easy enough to build a srcOnly for each patch by removing it, but reporting multiple successes/failures per attribute looks like it's pretty incompatible with the way the script currently works. 
-I'll need to simmer on that for a bit.
-
-In the meantime, I added name attributes to each patch, basically taken from the PR titles. 
-I wonder if it would make sense to use the issue/PR link as the name by default, which could push us a bit away from orphaned overrides.
+Merged into master as 1233891a18307d4243443066e5a289e9d1110ae0.
