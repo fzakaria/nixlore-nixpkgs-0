@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubstaff: 1.7.3-6c31e21a -> 1.7.4-d4458b13
-Date: Fri, 22 Aug 2025 22:23:05 +0000
-Message-ID: <433276.merged.1755901385@nixpkgs.nixlore.dev>
-In-Reply-To: <433276@nixpkgs.nixlore.dev>
-References: <433276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amazon-q-cli: 1.13.1 -> 1.14.1
+Date: Fri, 22 Aug 2025 22:31:36 +0000
+Message-ID: <433502.r3146411691@nixpkgs.nixlore.dev>
+In-Reply-To: <433502@nixpkgs.nixlore.dev>
+References: <433502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433276
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433502#pullrequestreview-3146411691
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a4c8cd9c6764173713d22c695cc40f19e1e1091.
+Approved.
+
+Reviewed-by: archer-65 <archer-65@users.noreply.github.com>
