@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spring-boot-cli: 3.5.4 -> 3.5.5
-Date: Fri, 22 Aug 2025 06:57:56 +0000
-Message-ID: <435798.patch.58c0e21380d8@nixpkgs.nixlore.dev>
-In-Reply-To: <435798@nixpkgs.nixlore.dev>
-References: <435798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: drop
+Date: Fri, 22 Aug 2025 06:58:05 +0000
+Message-ID: <435699.r3143319946@nixpkgs.nixlore.dev>
+In-Reply-To: <435699@nixpkgs.nixlore.dev>
+References: <435699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435798/commits/58c0e21380d8536564bfb597ddcf614124dcee62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435699#pullrequestreview-3143319946
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spring-boot-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sp/spring-boot-cli/package.nix b/pkgs/by-name/sp/spring-boot-cli/package.nix
-index e4f53271ba4c..94d7de3c4d0d 100644
---- a/pkgs/by-name/sp/spring-boot-cli/package.nix
-+++ b/pkgs/by-name/sp/spring-boot-cli/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spring-boot-cli";
--  version = "3.5.4";
-+  version = "3.5.5";
- 
-   src = fetchzip {
-     url = "mirror://maven/org/springframework/boot/spring-boot-cli/${finalAttrs.version}/spring-boot-cli-${finalAttrs.version}-bin.zip";
--    hash = "sha256-8/jp1TTLROs4f+tdBDF0NBP851lXqyxB4sDozi+YExs=";
-+    hash = "sha256-yjPVSd/xRvgyT9iZSWzZL2ecTuxiKpZZ0z0Ti8SvAmw=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
