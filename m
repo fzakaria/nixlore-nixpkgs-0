@@ -1,12 +1,12 @@
 From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/seafile: drop
-Date: Fri, 22 Aug 2025 15:37:09 +0000
-Message-ID: <435059.rc2294069504@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 15:37:43 +0000
+Message-ID: <435059.rc2294070792@nixpkgs.nixlore.dev>
 In-Reply-To: <435059.rc2293903635@nixpkgs.nixlore.dev>
 References: <435059@nixpkgs.nixlore.dev> <435059.rc2293903635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435059#discussion_r2294069504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435059#discussion_r2294070792
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `services.seafile` has been removed, as non-docker installations are no longer supported as of major version 13.
 
-It is also unmaintained and more painful each version to keep working, even before 13. 12 already is broken for binary installations and requires patching the source to allow configuring the port used.
+see https://github.com/NixOS/nixpkgs/pull/369550
