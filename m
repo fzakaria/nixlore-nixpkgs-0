@@ -1,17 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.nvim-treesitter: switch to main branch
-Date: Fri, 22 Aug 2025 12:44:37 +0000
-Message-ID: <435851.r3144368663@nixpkgs.nixlore.dev>
-In-Reply-To: <435851@nixpkgs.nixlore.dev>
-References: <435851@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mastodon: mastodon-tootctl broken when using sudo-rs
+Date: Fri, 22 Aug 2025 12:45:07 +0000
+Message-ID: <435839.c3214260441@nixpkgs.nixlore.dev>
+In-Reply-To: <435839@nixpkgs.nixlore.dev>
+References: <435839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435851#pullrequestreview-3144368663
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435839#issuecomment-3214260441
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yeah this entire wrapper shouldn't exist or at least give an error message when being called from the wrong user…
 
-I am sure there is much much more work to do than just changing the branch
+Care to file a PR?
