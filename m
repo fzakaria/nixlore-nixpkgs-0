@@ -1,31 +1,46 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] electron: fix update script (#434548)
-Date: Fri, 22 Aug 2025 22:44:13 +0000
-Message-ID: <436007.patch.a04bd81e706a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] util-macros: don't propegate tools
+Date: Fri, 22 Aug 2025 22:44:14 +0000
+Message-ID: <436007.patch.260eef77c307@nixpkgs.nixlore.dev>
 In-Reply-To: <436007@nixpkgs.nixlore.dev>
 References: <436007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/a04bd81e706addca7ed3711f5910922852203291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/260eef77c3075eb3fc02e8475147d6940ec837d2
 X-GitHub-Login: LegusX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/update.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ut/util-macros/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
-index 6baf1135a796..94ba8eca4fa7 100755
---- a/pkgs/development/tools/electron/update.py
-+++ b/pkgs/development/tools/electron/update.py
-@@ -100,7 +100,7 @@ def get_chromium_gn_source(chromium_tag: str) -> dict:
-         .split(")]}'\n")[1]
-     )
+diff --git a/pkgs/by-name/ut/util-macros/package.nix b/pkgs/by-name/ut/util-macros/package.nix
+index a6ff12c619b1..08b724b23c5d 100644
+--- a/pkgs/by-name/ut/util-macros/package.nix
++++ b/pkgs/by-name/ut/util-macros/package.nix
+@@ -3,9 +3,6 @@
+   stdenv,
+   fetchurl,
+   pkg-config,
+-  automake,
+-  autoconf,
+-  libtool,
+   testers,
+   writeScript,
+ }:
+@@ -22,13 +19,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--    gn_commit_date = datetime.strptime(gn_commit_info["commiter"]["time"], "%a %b %d %H:%M:%S %Y %z")
-+    gn_commit_date = datetime.strptime(gn_commit_info["committer"]["time"], "%a %b %d %H:%M:%S %Y %z")
-     gn_date = gn_commit_date.astimezone(UTC).date().isoformat()
-     gn_version = f"0-unstable-{gn_date}"
+   nativeBuildInputs = [ pkg-config ];
  
+-  # not needed for releases, we propagate the needed tools
+-  propagatedNativeBuildInputs = [
+-    automake
+-    autoconf
+-    libtool
+-  ];
+-
+   passthru = {
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     updateScript = writeScript "update-${finalAttrs.pname}" ''
