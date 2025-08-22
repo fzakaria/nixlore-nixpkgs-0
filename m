@@ -1,19 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phase-cli: 1.19.2 -> 1.19.3
-Date: Fri, 22 Aug 2025 08:25:11 +0000
-Message-ID: <435423.c3213525660@nixpkgs.nixlore.dev>
-In-Reply-To: <435423@nixpkgs.nixlore.dev>
-References: <435423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] animeko: drop
+Date: Fri, 22 Aug 2025 08:26:45 +0000
+Message-ID: <435204.merged.1755851205@nixpkgs.nixlore.dev>
+In-Reply-To: <435204@nixpkgs.nixlore.dev>
+References: <435204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435423#issuecomment-3213525660
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435204
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@genga898 merge failed:
-```
-405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-```
+Merged into master as 1e205e35b4f5f82abd0ee64bb232c5cf3dd4a307.
