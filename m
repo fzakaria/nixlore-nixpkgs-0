@@ -1,19 +1,15 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] radicle-node: use canonical release reference, add updateScript, modernize, adopt
-Date: Fri, 22 Aug 2025 17:53:19 +0000
-Message-ID: <435071.r3145333670@nixpkgs.nixlore.dev>
-In-Reply-To: <435071@nixpkgs.nixlore.dev>
-References: <435071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcd_3_4: remove
+Date: Fri, 22 Aug 2025 17:55:13 +0000
+Message-ID: <435349.closed.1755885313@nixpkgs.nixlore.dev>
+In-Reply-To: <435349@nixpkgs.nixlore.dev>
+References: <435349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435071#pullrequestreview-3145333670
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435349
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks great!
-
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+Closed without merging.
