@@ -1,51 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "karaolidis" <karaolidis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb-tools: 100.10.0 -> 100.13.0
-Date: Fri, 22 Aug 2025 06:34:58 +0000
-Message-ID: <435790.c3213214574@nixpkgs.nixlore.dev>
-In-Reply-To: <435790@nixpkgs.nixlore.dev>
-References: <435790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence: remove
+Date: Fri, 22 Aug 2025 06:35:35 +0000
+Message-ID: <435787.c3213215840@nixpkgs.nixlore.dev>
+In-Reply-To: <435787@nixpkgs.nixlore.dev>
+References: <435787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435790#issuecomment-3213214574
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435787#issuecomment-3213215840
+X-GitHub-Login: karaolidis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+V1 is indeed deprecated, but as far as I know, some people - including myself - still use it because of licensing changes in V2.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+However, you are probably correct that it should not be maintained by nixpkgs, and it should probably be the responsibility of whoever still wants to use it to make a custom derivation?
 
-Command: `nixpkgs-review pr 435790`
-Commit: [`7359141cd860244129111e22c6d31c4e99549661`](https://github.com/NixOS/nixpkgs/commit/7359141cd860244129111e22c6d31c4e99549661) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7359141cd860244129111e22c6d31c4e99549661..pull/435790/head))
-Merge: [`9b693c66fb6b4d804562fd690b4914fe65307dac`](https://github.com/NixOS/nixpkgs/commit/9b693c66fb6b4d804562fd690b4914fe65307dac)
-
-Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/17147822084
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mongodb-tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mongodb-tools
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mongodb-tools
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mongodb-tools
+In any case, would it be a good idea to also rename telepresence2 to telepresence after a grace period?
