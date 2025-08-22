@@ -1,71 +1,50 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] or-tools: enable SCIP support
-Date: Fri, 22 Aug 2025 14:47:38 +0000
-Message-ID: <435899.patch.633c317b1305@nixpkgs.nixlore.dev>
-In-Reply-To: <435899@nixpkgs.nixlore.dev>
-References: <435899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spidermonkey_140: init at 140.2.0
+Date: Fri, 22 Aug 2025 14:51:08 +0000
+Message-ID: <435900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435899/commits/633c317b1305150f40ae046e3bdd53dcfc092f6e
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435900
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a new argument, withScip, defaulting to true, which will
-configure or-tools with SCIP support.
+This should not trigger mass rebuilds.
 
-or-tools usually is built with SCIP support, and only tested like this,
-see https://github.com/google/or-tools/pull/4745.
+With 6067f89d09cd25856dea868d53f55fd2ce4838fc and 65255c5db59501bddc1f5f3187726208f382c2ba (both changes unreviewed), gjs 1.85.2 builds and passes the tests.
 
-However, SCIP only was introduced to nixpkgs March 2025, that's probably
-why or-tools in nixpkgs came without it so far.
+## Things done
 
-If built with SCIP support, we need to propagate scip itself, otherwise
-downstream cmake consumers need to set SCIP_ROOT explicitly.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/or/or-tools/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-index 638b77782166..3d13cdf0b797 100644
---- a/pkgs/by-name/or/or-tools/package.nix
-+++ b/pkgs/by-name/or/or-tools/package.nix
-@@ -20,6 +20,9 @@
-   swig,
-   unzip,
-   zlib,
-+
-+  scipopt-scip,
-+  withScip ? true,
- }:
- 
- let
-@@ -87,9 +90,13 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-     (lib.cmakeBool "FETCH_PYTHON_DEPS" false)
-     (lib.cmakeBool "USE_GLPK" true)
--    (lib.cmakeBool "USE_SCIP" false)
-+    (lib.cmakeBool "USE_SCIP" withScip)
-     (lib.cmakeFeature "Python3_EXECUTABLE" "${python3.pythonOnBuildForHost.interpreter}")
-   ]
-+  ++ lib.optionals withScip [
-+    # scip code parts require setting this unfortunately…
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=format-security")
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     (lib.cmakeBool "CMAKE_MACOSX_RPATH" false)
-   ];
-@@ -137,7 +144,12 @@ stdenv.mkDerivation (finalAttrs: {
-     python3.pkgs.immutabledict
-     python3.pkgs.numpy
-     python3.pkgs.pandas
-+  ]
-+  ++ lib.optionals withScip [
-+    # Needed for downstream cmake consumers to not need to set SCIP_ROOT explicitly
-+    scipopt-scip
-   ];
-+
-   nativeCheckInputs = [
-     python3.pkgs.matplotlib
-     python3.pkgs.pandas
+GitHub: https://github.com/NixOS/nixpkgs/pull/435900
+base-commit: 0c5755b895ca1eb08b85f24539c483b9ed14bd7c
