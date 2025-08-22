@@ -1,48 +1,39 @@
 From: "kivuno" <kivuno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] youtube-music: set --wayland-text-input-version=3, move out of $out/share/lib directory
-Date: Fri, 22 Aug 2025 13:09:06 +0000
-Message-ID: <435879.patch.23c2bda6fda8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] youtube-music: add updateScript
+Date: Fri, 22 Aug 2025 13:09:07 +0000
+Message-ID: <435879.patch.f102c789cc82@nixpkgs.nixlore.dev>
 In-Reply-To: <435879@nixpkgs.nixlore.dev>
 References: <435879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435879/commits/23c2bda6fda8119834d25c1d726b2a0e45a26b16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435879/commits/f102c789cc8274030013261660da7b74f72d59ca
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/youtube-music/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/youtube-music/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-index 2db52d565c68..b11d3d6a11fd 100644
+index b11d3d6a11fd..cde0d6cd26ad 100644
 --- a/pkgs/applications/audio/youtube-music/default.nix
 +++ b/pkgs/applications/audio/youtube-music/default.nix
-@@ -74,11 +74,11 @@ stdenv.mkDerivation (finalAttrs: {
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir -p $out/{Applications,bin}
-     mv pack/mac*/YouTube\ Music.app $out/Applications
--    makeWrapper $out/Applications/YouTube\ Music.app/Contents/MacOS/YouTube\ Music $out/bin/youtube-music
-+    ln -s "$out/Applications/YouTube Music.app/Contents/MacOS/YouTube Music" $out/bin/youtube-music
-   ''
-   + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--    mkdir -p "$out/share/lib/youtube-music"
--    cp -r pack/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/youtube-music"
-+    mkdir -p "$out/share/youtube-music"
-+    cp -r pack/*-unpacked/{locales,resources{,.pak}} "$out/share/youtube-music"
+@@ -9,6 +9,7 @@
+   nodejs,
+   pnpm,
+   makeDesktopItem,
++  nix-update-script,
+ }:
  
-     pushd assets/generated/icons/png
-     for file in *.png; do
-@@ -93,8 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     makeWrapper ${electron}/bin/electron $out/bin/youtube-music \
--      --add-flags $out/share/lib/youtube-music/resources/app.asar \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --add-flags $out/share/youtube-music/resources/app.asar \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
-       --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-       --set-default ELECTRON_IS_DEV 0 \
+ stdenv.mkDerivation (finalAttrs: {
+@@ -100,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
        --inherit-argv0
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Electron wrapper around YouTube Music";
+     homepage = "https://th-ch.github.io/youtube-music/";
