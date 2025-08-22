@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc2538-bsl: 2.1-unstable-2025-03-28 -> 2.1
-Date: Fri, 22 Aug 2025 10:13:03 +0000
-Message-ID: <435842.patch.8117be240c88@nixpkgs.nixlore.dev>
-In-Reply-To: <435842@nixpkgs.nixlore.dev>
-References: <435842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] actions/checkout: use single tmpfs with subfolders
+Date: Fri, 22 Aug 2025 10:13:13 +0000
+Message-ID: <435843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435842/commits/8117be240c888cba89f46ce2413044004d18189e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cc/cc2538-bsl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #435806.
 
-diff --git a/pkgs/by-name/cc/cc2538-bsl/package.nix b/pkgs/by-name/cc/cc2538-bsl/package.nix
-index 31a6adab489a..38a079e841d6 100644
---- a/pkgs/by-name/cc/cc2538-bsl/package.nix
-+++ b/pkgs/by-name/cc/cc2538-bsl/package.nix
-@@ -7,7 +7,7 @@
- let
-   pypkgs = python3Packages;
- 
--  version = "2.1-unstable-2025-03-28";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "JelmerT";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435843
+base-commit: a79df77a92d382151bf906888d04d73d399fb592
