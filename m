@@ -1,15 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update lix stable: 2.91 -> 2.93
-Date: Fri, 22 Aug 2025 01:45:41 +0000
-Message-ID: <435185.merged.1755827141@nixpkgs.nixlore.dev>
-In-Reply-To: <435185@nixpkgs.nixlore.dev>
-References: <435185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
+Date: Fri, 22 Aug 2025 01:50:08 +0000
+Message-ID: <435142.rc2292512922@nixpkgs.nixlore.dev>
+In-Reply-To: <435142.rc2286829230@nixpkgs.nixlore.dev>
+References: <435142@nixpkgs.nixlore.dev> <435142.rc2286829230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435185
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142#discussion_r2292512922
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8b0eeaa507f742343f735202469e3ae188b35a1.
+> diff --git a/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix b/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    hash = "sha256-1z92wbadcnljj019b1r89l38zyd0nnpm22m269502drbj65grlkz";
+> +  };
+> +
+> +  meta = {
+> +    description = "A Recycle Bin for Yazi with browse, restore, and cleanup capabilities";
+> +    homepage = "https://github.com/uhs-robert/recycle-bin.yazi";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ ];
+
+Also, if anyone is able to add the `backport release-25.05` label, that would be a big help. Thank you!
