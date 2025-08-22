@@ -1,78 +1,27 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: remove python-updates from development branches
-Date: Fri, 22 Aug 2025 15:20:54 +0000
-Message-ID: <435911.patch.55b046451c11@nixpkgs.nixlore.dev>
-In-Reply-To: <435911@nixpkgs.nixlore.dev>
-References: <435911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/iso-image: Implement the "Ventoy Compatible" protocol
+Date: Fri, 22 Aug 2025 15:21:03 +0000
+Message-ID: <435753.rc2294032890@nixpkgs.nixlore.dev>
+In-Reply-To: <435753.rc2293744592@nixpkgs.nixlore.dev>
+References: <435753@nixpkgs.nixlore.dev> <435753.rc2293744592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435911/commits/55b046451c118c858e8ae3aa6dd9b198bf0f6704
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753#discussion_r2294032890
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The python-updates branch is not a "development" branch in the sense of
-ci/README.md's classification. That's because it allows force pushes.
-When rewrites are possible, cherry-picking from this branch should not
-be allowed, because the commit references will potentially end up out of
-sync.
+> diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs b/pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs
+> @@ -0,0 +1,382 @@
+> [...]
+> +        debug!("Searching {acpi_path:?}");
+> +        fs::read(acpi_path)?
+> +    } else if efi_path.is_file() {
+> +        debug!("Searching {efi_path:?}");
+> +        fs::read(efi_path)?
+> +    } else {
+> +        debug!("Searching /dev/mem");
+> +        let mut f = File::open("/dev/mem")?;
 
-These kind of branches are now termed "Work-in-Progress" branches. Up
-until recently these branches didn't work well for Pull Requests
-targeting them, because Eval wouldn't run on them with a push event and
-thus, Eval in the PR couldn't succeed either. That's now fixed, PRs
-towards *any* WIP branch should work correctly.
----
- .github/workflows/push.yml          | 1 -
- ci/README.md                        | 2 +-
- ci/request-reviews/dev-branches.txt | 1 -
- ci/supportedBranches.js             | 1 -
- 4 files changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/.github/workflows/push.yml b/.github/workflows/push.yml
-index 265f0fba8927..4031c3a9cc6f 100644
---- a/.github/workflows/push.yml
-+++ b/.github/workflows/push.yml
-@@ -13,7 +13,6 @@ on:
-       - release-*
-       - staging-*
-       - haskell-updates
--      - python-updates
- 
- permissions: {}
- 
-diff --git a/ci/README.md b/ci/README.md
-index c55d0ca62d07..797f231aea62 100644
---- a/ci/README.md
-+++ b/ci/README.md
-@@ -36,7 +36,7 @@ For the purposes of CI, branches in the NixOS/nixpkgs repository are classified
-   - Pull Requests required.
-   - Long-lived, no deletion, no force push.
- - **Secondary development** branches
--  - `staging-` prefix, `haskell-updates` and `python-updates`
-+  - `staging-` prefix and `haskell-updates`
-   - Pull Requests normally required, except when merging development branches into each other.
-   - Long-lived, no deletion, no force push.
- - **Work-In-Progress** branches
-diff --git a/ci/request-reviews/dev-branches.txt b/ci/request-reviews/dev-branches.txt
-index 9e0609e325ec..b34092546f18 100644
---- a/ci/request-reviews/dev-branches.txt
-+++ b/ci/request-reviews/dev-branches.txt
-@@ -6,4 +6,3 @@ staging
- release-*
- staging-*
- haskell-updates
--python-updates
-diff --git a/ci/supportedBranches.js b/ci/supportedBranches.js
-index d1a826e89147..fd7dcc9144f3 100755
---- a/ci/supportedBranches.js
-+++ b/ci/supportedBranches.js
-@@ -9,7 +9,6 @@ const typeConfig = {
-   staging: ['development', 'secondary'],
-   'staging-next': ['development', 'secondary'],
-   'haskell-updates': ['development', 'secondary'],
--  'python-updates': ['development', 'secondary'],
-   nixos: ['channel'],
-   nixpkgs: ['channel'],
- }
+Since we maintain our BIOS support basically for the sake of cloud providers and old dedicated servers, I think mixing Ventoy with it is certainly out of scope even if we decide to support the boot protocol, and we’d be best off avoiding the complexity and just erroring out instead.
