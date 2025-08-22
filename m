@@ -1,26 +1,58 @@
-From: "Janrupf" <Janrupf@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Move wasi32 system to wasm32-wasip1 target
-Date: Fri, 22 Aug 2025 19:13:32 +0000
-Message-ID: <435954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fyne: 1.26.1 -> 1.6.2
+Date: Fri, 22 Aug 2025 19:14:50 +0000
+Message-ID: <435955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435954
-X-GitHub-Login: Janrupf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435955
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, nixpkgs defines the wasm32-wasip1 target to have the triple `wasm32-unknown-wasi`:
-https://github.com/NixOS/nixpkgs/blob/c3e6e6abcaf8b86c1c8b485f1c3181ea29d71cff/lib/systems/examples.nix#L417-L420
+* This hot fix release resolves only the compile issue with Go v1.25.0 caused by golang.org/x/tools conflict
 
-This seems to already have caused some confusion:
-https://github.com/NixOS/nixpkgs/blob/c40257077b8bea03eb2af986ff504ec04e51fd7b/lib/systems/default.nix#L494-L499
+I don't know why this is the upgrade version path, but it IS the correct
+versioning: https://github.com/fyne-io/tools/tags
 
-A new Rust compiler doesn't accept `wasm32-unknown-wasi` as a target triple anymore, and clang seems to alias `wasm32-unknown-wasi` to `wasm32-wasip1`, which is the now preferred target name.
+## Things done
 
-I'm unsure whether this will cause any breakage, but as far as I understand these targets behave equivalently.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-It might make sense to define a new system `wasi32_1p` and `wasi32_2p` altogether to disambiguate between these 2.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/435954
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435955
+base-commit: 776c94a900e4a278ae057c1ed71bb6387869d75c
