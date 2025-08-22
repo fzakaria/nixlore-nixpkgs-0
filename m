@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdigidoc: 4.8.0 -> 4.8.2
-Date: Fri, 22 Aug 2025 08:44:52 +0000
-Message-ID: <435826.patch.4f6f5acdc5ad@nixpkgs.nixlore.dev>
-In-Reply-To: <435826@nixpkgs.nixlore.dev>
-References: <435826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ament-cmake-core-jazzy: init at 2.5.4-1
+Date: Fri, 22 Aug 2025 08:45:07 +0000
+Message-ID: <435794.rc2293110096@nixpkgs.nixlore.dev>
+In-Reply-To: <435794.rc2293105329@nixpkgs.nixlore.dev>
+References: <435794@nixpkgs.nixlore.dev> <435794.rc2293105329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435826/commits/4f6f5acdc5ad3f84795898f8ce087a4cf0f6bff9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435794#discussion_r2293110096
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1ad3a2c43224cf78f55cea6a826917a4f796b82)
----
- pkgs/tools/security/qdigidoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/am/ament-cmake-core-jazzy/package.nix b/pkgs/by-name/am/ament-cmake-core-jazzy/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    python3Packages.ament-package
+> +    cmake
+> +    python3Packages.catkin-pkg
+> +  ];
+> +
+> +  meta = {
+> +    description = "Core of the ament buildsystem in CMake.";
 
-diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
-index 67d1f21b5dce..1bcfd43c85eb 100644
---- a/pkgs/tools/security/qdigidoc/default.nix
-+++ b/pkgs/tools/security/qdigidoc/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qdigidoc";
--  version = "4.8.0";
-+  version = "4.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "open-eid";
-     repo = "DigiDoc4-Client";
-     tag = "v${version}";
--    hash = "sha256-3irEJnVzbmJbznyTIkDMw5t0SfegpCi51rQ0UxFXzBY=";
-+    hash = "sha256-HxFH1vpXXPVSYnaMrPOJwYCt8Z0pnOLrpixQlDkTN5w=";
-     fetchSubmodules = true;
-   };
- 
+done
