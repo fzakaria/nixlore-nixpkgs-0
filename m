@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchlog: 1.246.0 -> 1.248.0
-Date: Fri, 22 Aug 2025 12:59:44 +0000
-Message-ID: <435873.merged.1755867584@nixpkgs.nixlore.dev>
-In-Reply-To: <435873@nixpkgs.nixlore.dev>
-References: <435873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: Add "nlsSupport" option
+Date: Fri, 22 Aug 2025 12:59:45 +0000
+Message-ID: <435712.c3214300088@nixpkgs.nixlore.dev>
+In-Reply-To: <435712@nixpkgs.nixlore.dev>
+References: <435712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435873
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435712#issuecomment-3214300088
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f10a6529c12f19d3ee3e3712262f8db82dd4360.
+@SuperSandro2000 Can you please take a look?
