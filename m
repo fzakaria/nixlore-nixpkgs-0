@@ -1,21 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows.sdk: 17.14.10+36327.8 -> 17.14.13+36414.22
-Date: Fri, 22 Aug 2025 15:35:04 +0000
-Message-ID: <434017.rc2294065187@nixpkgs.nixlore.dev>
-In-Reply-To: <434017.rc2294053235@nixpkgs.nixlore.dev>
-References: <434017@nixpkgs.nixlore.dev> <434017.rc2294053235@nixpkgs.nixlore.dev>
+Subject: Re: postgresql: CVE-2025-8715 + CVE-2025-8714
+Date: Fri, 22 Aug 2025 17:53:25 +0000
+Message-ID: <433753.c3215160323@nixpkgs.nixlore.dev>
+In-Reply-To: <433753@nixpkgs.nixlore.dev>
+References: <433753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434017#discussion_r2294065187
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433753#issuecomment-3215160323
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/windows/msvcSdk/update.nu b/pkgs/os-specific/windows/msvcSdk/update.nu
-> @@ -1,5 +1,6 @@
->  #!/usr/bin/env nix-shell
->  #!nix-shell -i nu -p nushell xwin
-> +#!nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/f2edb71fbfb1dae0546873c9798551a71bc3e78b.tar.gz
+Just found this. When you open an issue about `postgresql`, please ping the postgresql maintainers, too!
 
-But yeah, probably just relative path.
+Anyway, closing, because this is already merged.
