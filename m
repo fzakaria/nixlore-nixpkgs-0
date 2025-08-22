@@ -1,64 +1,42 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] opensnitch-ui: migrate to python-slugify to fix build
+Subject: [PATCH 1/1] files-cli: 2.15.77 -> 2.15.85
 Date: Fri, 22 Aug 2025 22:44:21 +0000
-Message-ID: <436007.patch.1f685465b7a0@nixpkgs.nixlore.dev>
-In-Reply-To: <436007@nixpkgs.nixlore.dev>
-References: <436007@nixpkgs.nixlore.dev>
+Message-ID: <436008.patch.7502a33ed32e@nixpkgs.nixlore.dev>
+In-Reply-To: <436008@nixpkgs.nixlore.dev>
+References: <436008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/1f685465b7a0f78e1f61832d4fd74c173961abfd
-X-GitHub-Login: LegusX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436008/commits/7502a33ed32e15963dad9bf9dcdab03c56d6e7ca
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opensnitch-ui/package.nix             |  9 ++++++++-
- .../by-name/op/opensnitch-ui/use_python_slugify.patch | 11 +++++++++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/op/opensnitch-ui/use_python_slugify.patch
+ pkgs/by-name/fi/files-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/opensnitch-ui/package.nix b/pkgs/by-name/op/opensnitch-ui/package.nix
-index 0c9bdbdb1ca8..2c7a17b2266f 100644
---- a/pkgs/by-name/op/opensnitch-ui/package.nix
-+++ b/pkgs/by-name/op/opensnitch-ui/package.nix
-@@ -12,6 +12,13 @@ python3Packages.buildPythonApplication {
-   inherit (opensnitch) src version;
-   sourceRoot = "${opensnitch.src.name}/ui";
+diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
+index dbd0110fe16f..853046abd548 100644
+--- a/pkgs/by-name/fi/files-cli/package.nix
++++ b/pkgs/by-name/fi/files-cli/package.nix
+@@ -8,16 +8,16 @@
  
-+  patches = [
-+    # https://github.com/evilsocket/opensnitch/pull/1413
-+    # unicode-slugify has failing tests and is overall unmaintained and broken.
-+    # python-slugify is a preferrable replacement
-+    ./use_python_slugify.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace opensnitch/utils/__init__.py \
-       --replace-fail /usr/lib/python3/dist-packages/data ${python3Packages.pyasn}/${python3Packages.python.sitePackages}/pyasn/data
-@@ -38,7 +45,7 @@ python3Packages.buildPythonApplication {
-     pyinotify
-     pyqt5
-     qt-material
--    unicode-slugify
-+    python-slugify
-     unidecode
-   ];
+ buildGoModule rec {
+   pname = "files-cli";
+-  version = "2.15.77";
++  version = "2.15.85";
  
-diff --git a/pkgs/by-name/op/opensnitch-ui/use_python_slugify.patch b/pkgs/by-name/op/opensnitch-ui/use_python_slugify.patch
-new file mode 100644
-index 000000000000..877b5006251a
---- /dev/null
-+++ b/pkgs/by-name/op/opensnitch-ui/use_python_slugify.patch
-@@ -0,0 +1,11 @@
-+diff --git a/requirements.txt b/requirements.txt
-+index 66e0de13..68d651b1 100644
-+--- a/requirements.txt
-++++ b/requirements.txt
-+@@ -1,5 +1,5 @@
-+ grpcio-tools>=1.10.1
-+ pyinotify==0.9.6
-+-unicode_slugify==0.1.5
-++python-slugify>=7.0.0
-+ pyqt5>=5.6
-+ protobuf
+   src = fetchFromGitHub {
+     repo = "files-cli";
+     owner = "files-com";
+     rev = "v${version}";
+-    hash = "sha256-anDChFR4vax0fFdT1+WVdzuzNUhsfgwGljQmQj6jD4E=";
++    hash = "sha256-nARnc4oh0Pfpo8yxh6oXlS/CQK2oMmN2imCajFMbrFI=";
+   };
+ 
+-  vendorHash = "sha256-p4ZMukOuU93Cwt19gOxXTqgdTMML4yppSI7WHIwCPag=";
++  vendorHash = "sha256-xU2X+ElbV+iQxJwPIR0ficMCgn2QwMWeZ3wNtcLgLeg=";
+ 
+   ldflags = [
+     "-s"
