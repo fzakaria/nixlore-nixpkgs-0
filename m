@@ -1,26 +1,38 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromSavannah: deprecate
-Date: Fri, 22 Aug 2025 21:52:17 +0000
-Message-ID: <435964.rc2294816439@nixpkgs.nixlore.dev>
-In-Reply-To: <435964.r3146198709@nixpkgs.nixlore.dev>
-References: <435964@nixpkgs.nixlore.dev> <435964.r3146198709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findup: 1.1.2 -> 1.1.3
+Date: Fri, 22 Aug 2025 21:52:57 +0000
+Message-ID: <435970.r3146291962@nixpkgs.nixlore.dev>
+In-Reply-To: <435970@nixpkgs.nixlore.dev>
+References: <435970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#discussion_r2294816439
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435970#pullrequestreview-3146291962
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -687,7 +687,10 @@ with pkgs;
->  
->    fetchFromBitbucket = callPackage ../build-support/fetchbitbucket { };
->  
-> -  fetchFromSavannah = callPackage ../build-support/fetchsavannah { };
-> +  fetchFromSavannah =
-> +    lib.warn "`fetchFromSavannah` is deprecated and will be removed in a future release." callPackage
-> +      ../build-support/fetchsavannah
-> +      { };
+Approved.
 
-We shouldn't do it this way; instead, use `lib.warnOnInstantiate` on the derivation that `fetchFromSavannah` produces.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435970`
+Commit: `081c0f35c213ad443c8b7ae7fdfc1e9656cf7f79`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- findup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- findup
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
