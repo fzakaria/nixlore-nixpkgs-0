@@ -1,164 +1,172 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] kbibtex: drop
-Date: Fri, 22 Aug 2025 08:03:16 +0000
-Message-ID: <435812.patch.50021ed95d54@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] kmplayer: drop
+Date: Fri, 22 Aug 2025 08:03:17 +0000
+Message-ID: <435812.patch.fd434e8dfc1c@nixpkgs.nixlore.dev>
 In-Reply-To: <435812@nixpkgs.nixlore.dev>
 References: <435812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435812/commits/50021ed95d54a83ceb77649e5f955cb54af7e819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435812/commits/fd434e8dfc1c590ccfce77667716b63a8be00e0c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../office/kbibtex/cpp-17-for-icu.patch       | 13 ---
- pkgs/applications/office/kbibtex/default.nix  | 91 -------------------
+ pkgs/applications/video/kmplayer/default.nix  | 81 -------------------
+ .../kmplayer_part-plugin_metadata.patch       | 11 ---
+ .../applications/video/kmplayer/no-docs.patch | 12 ---
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 1 insertion(+), 106 deletions(-)
- delete mode 100644 pkgs/applications/office/kbibtex/cpp-17-for-icu.patch
- delete mode 100644 pkgs/applications/office/kbibtex/default.nix
+ 5 files changed, 1 insertion(+), 106 deletions(-)
+ delete mode 100644 pkgs/applications/video/kmplayer/default.nix
+ delete mode 100644 pkgs/applications/video/kmplayer/kmplayer_part-plugin_metadata.patch
+ delete mode 100644 pkgs/applications/video/kmplayer/no-docs.patch
 
-diff --git a/pkgs/applications/office/kbibtex/cpp-17-for-icu.patch b/pkgs/applications/office/kbibtex/cpp-17-for-icu.patch
+diff --git a/pkgs/applications/video/kmplayer/default.nix b/pkgs/applications/video/kmplayer/default.nix
 deleted file mode 100644
-index 0bb72f184b6a..000000000000
---- a/pkgs/applications/office/kbibtex/cpp-17-for-icu.patch
+index 0c3d3d74e8df..000000000000
+--- a/pkgs/applications/video/kmplayer/default.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 901e6979..d4fd549e 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -10,7 +10,7 @@ project(
--     LANGUAGES CXX
-- )
-- 
---set(CMAKE_CXX_STANDARD 11)
--+set(CMAKE_CXX_STANDARD 17)
-- set(QT_MIN_VERSION 5.9.0)
-- # Somewhat arbitrary chosen version number ...
-- set(KF5_MIN_VERSION 5.51)
-diff --git a/pkgs/applications/office/kbibtex/default.nix b/pkgs/applications/office/kbibtex/default.nix
-deleted file mode 100644
-index 8465279a6063..000000000000
---- a/pkgs/applications/office/kbibtex/default.nix
-+++ /dev/null
-@@ -1,91 +0,0 @@
+@@ -1,81 +0,0 @@
 -{
--  lib,
 -  mkDerivation,
+-  lib,
 -  fetchurl,
--  # build-time
 -  extra-cmake-modules,
--  shared-mime-info,
--  # Qt
--  qtxmlpatterns,
--  qtwebengine,
--  qca-qt5,
--  qtnetworkauth,
--  # KDE
+-  makeWrapper,
+-  libpthreadstubs,
+-  libXdmcp,
+-  qtsvg,
+-  qtx11extras,
 -  ki18n,
--  kxmlgui,
+-  kdelibs4support,
 -  kio,
--  kiconthemes,
--  kitemviews,
--  kparts,
--  kcoreaddons,
--  kservice,
--  ktexteditor,
--  kdoctools,
--  kwallet,
--  kcrash,
--  # other
--  poppler,
--  bibutils,
+-  kmediaplayer,
+-  kwidgetsaddons,
+-  phonon,
+-  cairo,
+-  mplayer,
 -}:
 -
 -mkDerivation rec {
--  pname = "kbibtex";
--  version = "0.10.0";
+-  majorMinorVersion = "0.12";
+-  patchVersion = "0b";
+-  version = "${majorMinorVersion}.${patchVersion}";
+-  pname = "kmplayer";
 -
--  src =
--    let
--      majorMinorPatch = lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
--    in
--    fetchurl {
--      url = "mirror://kde/stable/KBibTeX/${majorMinorPatch}/kbibtex-${version}.tar.xz";
--      hash = "sha256-sSeyQKfNd8U4YZ3IgqOZs8bM13oEQopJevkG8U0JuMQ=";
--    };
+-  src = fetchurl {
+-    url = "mirror://kde/stable/kmplayer/${majorMinorVersion}/kmplayer-${version}.tar.bz2";
+-    sha256 = "0wzdxym4fc83wvqyhcwid65yv59a2wvp1lq303cn124mpnlwx62y";
+-  };
 -
 -  patches = [
--    # TODO remove when kbibtex updates past 0.10.0
--    ./cpp-17-for-icu.patch
+-    ./kmplayer_part-plugin_metadata.patch # Qt 5.9 doesn't like an empty string for the optional "FILE" argument of "Q_PLUGIN_METADATA"
+-    ./no-docs.patch # Don't build docs due to errors (kdelibs4support propagates kdoctools)
 -  ];
+-
+-  postPatch = ''
+-    sed -i src/kmplayer.desktop \
+-      -e "s,^Exec.*,Exec=$out/bin/kmplayer -qwindowtitle %c %i %U,"
+-  '';
+-
+-  # required for kf5auth to work correctly
+-  cmakeFlags = [ "-DCMAKE_POLICY_DEFAULT_CMP0012=NEW" ];
 -
 -  nativeBuildInputs = [
 -    extra-cmake-modules
--    shared-mime-info
+-    makeWrapper
 -  ];
 -
 -  buildInputs = [
--    qtxmlpatterns
--    qtwebengine
--    qca-qt5
--    qtnetworkauth
--    # TODO qtoauth
+-    libpthreadstubs
+-    libXdmcp
+-    qtsvg
+-    qtx11extras
 -    ki18n
--    kxmlgui
+-    kdelibs4support
 -    kio
--    kiconthemes
--    kitemviews
--    kparts
--    kcoreaddons
--    kservice
--    ktexteditor
--    kdoctools
--    kwallet
--    kcrash
--    poppler
+-    kmediaplayer
+-    kwidgetsaddons
+-    phonon
+-    cairo
 -  ];
 -
--  qtWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    "${lib.makeBinPath [ bibutils ]}"
--  ];
+-  postInstall = ''
+-    wrapProgram $out/bin/kmplayer --suffix PATH : ${mplayer}/bin
+-  '';
 -
--  meta = {
--    description = "Bibliography editor for KDE";
--    mainProgram = "kbibtex";
--    homepage = "https://userbase.kde.org/KBibTeX";
--    changelog = "https://invent.kde.org/office/kbibtex/-/raw/v${version}/ChangeLog";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ dotlambda ];
--    platforms = lib.platforms.linux;
+-  meta = with lib; {
+-    description = "MPlayer front-end for KDE";
+-    license = with licenses; [
+-      gpl2Plus
+-      lgpl2Plus
+-      fdl12Plus
+-    ];
+-    homepage = "https://kmplayer.kde.org/";
+-    maintainers = with maintainers; [
+-      sander
+-      zraexy
+-    ];
 -  };
 -}
+diff --git a/pkgs/applications/video/kmplayer/kmplayer_part-plugin_metadata.patch b/pkgs/applications/video/kmplayer/kmplayer_part-plugin_metadata.patch
+deleted file mode 100644
+index 9b6652b0be58..000000000000
+--- a/pkgs/applications/video/kmplayer/kmplayer_part-plugin_metadata.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/src/kmplayer_part.h
+-+++ b/src/kmplayer_part.h
+-@@ -36,7 +36,7 @@
+- 
+- class KMPlayerFactory : public KPluginFactory {
+-     Q_OBJECT
+--    Q_PLUGIN_METADATA(IID "org.kde.KPluginFactory" FILE "")
+-+    Q_PLUGIN_METADATA(IID "org.kde.KPluginFactory")
+-     Q_INTERFACES(KPluginFactory)
+- public:
+-     KMPlayerFactory();
+diff --git a/pkgs/applications/video/kmplayer/no-docs.patch b/pkgs/applications/video/kmplayer/no-docs.patch
+deleted file mode 100644
+index c93453f908c9..000000000000
+--- a/pkgs/applications/video/kmplayer/no-docs.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -79,9 +79,6 @@
+- 
+- add_subdirectory(src)
+- add_subdirectory(icons)
+--if (IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/doc" AND KF5DocTools_VERSION)
+--  add_subdirectory(doc)
+--endif(KF5DocTools_VERSION)
+- add_subdirectory(data)
+- 
+- if (IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/po")
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 06decd7bd8db..c5c80f817179 100644
+index c5c80f817179..97672f03762d 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1226,6 +1226,7 @@ mapAliases {
-   kanidm_1_3 = throw "'kanidm_1_3' has been removed as it has reached end of life"; # Added 2025-03-10
-   kanidm_1_4 = throw "'kanidm_1_4' has been removed as it has reached end of life"; # Added 2025-06-18
-   kanidmWithSecretProvisioning_1_4 = throw "'kanidmWithSecretProvisioning_1_4' has been removed as it has reached end of life"; # Added 2025-06-18
-+  kbibtex = throw "'kbibtex' has been removed, as it is unmaintained upstream"; # Added 2025-08-30
-   kdbplus = throw "'kdbplus' has been removed from nixpkgs"; # Added 2024-05-06
-   kdeconnect = throw "'kdeconnect' has been renamed to/replaced by 'plasma5Packages.kdeconnect-kde'"; # Converted to throw 2024-10-17
-   keepkey_agent = keepkey-agent; # added 2024-01-06
+@@ -1240,6 +1240,7 @@ mapAliases {
+   kibana = kibana7;
+   kio-admin = makePlasma5Throw "kio-admin"; # Added 2023-03-18
+   kiwitalk = throw "KiwiTalk has been removed because the upstream has been deprecated at the request of Kakao and it's now obsolete."; # Added 2024-10-10
++  kmplayer = throw "'kmplayer' has been removed, as it is unmaintained upstream"; # Added 2025-08-30
+   kodiGBM = kodi-gbm;
+   kodiPlain = kodi;
+   kodiPlainWayland = kodi-wayland;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7dd36b61c0dd..dc54e40067f5 100644
+index dc54e40067f5..6ef438ef7f4a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12159,8 +12159,6 @@ with pkgs;
+@@ -12169,8 +12169,6 @@ with pkgs;
+     llvmPackages = llvmPackages_13;
+   };
  
-   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
- 
--  kbibtex = libsForQt5.callPackage ../applications/office/kbibtex { };
+-  kmplayer = libsForQt5.callPackage ../applications/video/kmplayer { };
 -
-   kiwix = libsForQt5.callPackage ../applications/misc/kiwix { };
+   alkimia = kdePackages.callPackage ../development/libraries/alkimia { };
+   kmymoney = kdePackages.callPackage ../applications/office/kmymoney { };
  
-   kiwix-tools = callPackage ../applications/misc/kiwix/tools.nix { };
