@@ -1,34 +1,46 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] bubblewrap: add dev output to reduce closure size of static build (#433640)
-Date: Fri, 22 Aug 2025 22:43:38 +0000
-Message-ID: <436007.patch.f2b5d603728f@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] plex-desktop: switch to libxml2_13 that has patches for 5 CVEs
+Date: Fri, 22 Aug 2025 22:43:39 +0000
+Message-ID: <436007.patch.114abf2c40ae@nixpkgs.nixlore.dev>
 In-Reply-To: <436007@nixpkgs.nixlore.dev>
 References: <436007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/f2b5d603728f84f5f8f4dceda13f5116c898907b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/114abf2c40aef6835af604309d60489db12afd43
 X-GitHub-Login: LegusX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/bubblewrap/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pl/plex-desktop/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
-index eba4f666e176..2aaf1399a90b 100644
---- a/pkgs/by-name/bu/bubblewrap/package.nix
-+++ b/pkgs/by-name/bu/bubblewrap/package.nix
-@@ -23,6 +23,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-8IDMLQPeO576N1lizVudXUmTV6hNOiowjzRpEWBsZ+U=";
-   };
+diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
+index 13b35878c96d..25b8c50fbe13 100644
+--- a/pkgs/by-name/pl/plex-desktop/package.nix
++++ b/pkgs/by-name/pl/plex-desktop/package.nix
+@@ -12,6 +12,7 @@
+   libpulseaudio,
+   libva,
+   libxkbcommon,
++  libxml2_13,
+   makeShellWrapper,
+   minizip,
+   nss,
+@@ -59,6 +60,7 @@ let
+       libpulseaudio
+       libva
+       libxkbcommon
++      libxml2_13
+       minizip
+       nss
+       stdenv.cc.cc
+@@ -116,7 +118,6 @@ let
+       cp usr/lib/x86_64-linux-gnu/libtiff.so.5 $out/lib/libtiff.so.5
+       cp usr/lib/x86_64-linux-gnu/libwebp.so.6 $out/lib/libwebp.so.6
+       cp usr/lib/x86_64-linux-gnu/libxkbfile.so.1.0.2 $out/lib/libxkbfile.so.1
+-      cp usr/lib/x86_64-linux-gnu/libxml2.so.2 $out/lib/libxml2.so.2
+       cp usr/lib/x86_64-linux-gnu/libxslt.so.1.1.34 $out/lib/libxslt.so.1
  
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   postPatch = ''
-     substituteInPlace tests/libtest.sh \
-       --replace "/var/tmp" "$TMPDIR"
+       runHook postInstall
