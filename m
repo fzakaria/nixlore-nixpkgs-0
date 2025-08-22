@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: add all meta-test
-Date: Fri, 22 Aug 2025 17:54:50 +0000
-Message-ID: <431498.closed.1755885290@nixpkgs.nixlore.dev>
-In-Reply-To: <431498@nixpkgs.nixlore.dev>
-References: <431498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.6.20 -> 2.7.0
+Date: Fri, 22 Aug 2025 19:47:33 +0000
+Message-ID: <431106.merged.1755892053@nixpkgs.nixlore.dev>
+In-Reply-To: <431106@nixpkgs.nixlore.dev>
+References: <431106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431498
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 43b07bb8e0c046b2de214bb2e3800af1a256d82f.
