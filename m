@@ -1,17 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.4.9 -> 2.5.19
-Date: Fri, 22 Aug 2025 11:17:53 +0000
-Message-ID: <435641.c3214013649@nixpkgs.nixlore.dev>
-In-Reply-To: <435641@nixpkgs.nixlore.dev>
-References: <435641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Fri, 22 Aug 2025 11:20:02 +0000
+Message-ID: <435854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435641#issuecomment-3214013649
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435854
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like 2.4 will reach EOL after 25.11, so as long as we sort this for the 26.05 release it’s okay to handle this after branch‐off. That seems like the conservative choice given the attendant LibrePGP shenanigans.
+Bot-based backport to `release-25.05`, triggered by a label in #434708.
 
-FWIW, for new installations I recommend Sequoia…
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435854
+base-commit: 88c238e6b224c41ed83a9fe558a4879b38c314f3
