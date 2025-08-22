@@ -1,55 +1,90 @@
-From: "afermg" <afermg@users.noreply.github.com>
+From: =?utf-8?b?QWzDoW4gRi4gTXXDsW96?= <afer.mg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.fill-voids: init at v2.1.0
-Date: Fri, 22 Aug 2025 17:17:35 +0000
-Message-ID: <435933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.fill-voids: init at v2.1.0
+Date: Fri, 22 Aug 2025 17:17:36 +0000
+Message-ID: <435933.patch.4336c62c6031@nixpkgs.nixlore.dev>
+In-Reply-To: <435933@nixpkgs.nixlore.dev>
+References: <435933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435933/commits/4336c62c6031e9b861b145d20fa4b1472503fbcf
 X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the Python Package [fill-voids](https://github.com/seung-lab/fill_voids), which fills holes in binary 2D & 3D images fast. I tested that it build in linux x86_64, and tested its functionality in Linux and MacOS computers. One of the tests fails due to the test itself being wrong, but the package runs fine and works, LMK if I should somehow prevent that bugged test from running.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/fill-voids/default.nix     | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fill-voids/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435933
-base-commit: 8c68eb97112b0636fd9a58010852378edb68bde0
+diff --git a/pkgs/development/python-modules/fill-voids/default.nix b/pkgs/development/python-modules/fill-voids/default.nix
+new file mode 100644
+index 000000000000..6ae08b2a981f
+--- /dev/null
++++ b/pkgs/development/python-modules/fill-voids/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  cython,
++  numpy,
++  pbr,
++  setuptools,
++  fastremap,
++}:
++
++let
++  version = "2.1.0";
++in
++buildPythonPackage {
++  name = "fill-voids";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "fill_voids";
++    hash = "sha256-Y/dvfb3Yy18w6ihBoxYk66RhLZEhHW/3TSMX9E1EmGA=";
++  };
++
++  build-system = [
++    cython
++    numpy
++    pbr
++    setuptools
++  ];
++
++  dependencies = [
++    numpy
++    fastremap
++  ];
++
++  pythonImportsCheck = [
++    "fill_voids"
++  ];
++
++  meta = {
++    description = "Remap, mask, renumber, unique, and in-place transposition of 3D labeled images and point clouds";
++    homepage = "https://github.com/seung-lab/fill_voids";
++    license = with lib.licenses; [
++      gpl3
++      lgpl3
++    ];
++    maintainers = with lib.maintainers; [ afermg ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbe2f42bad91..f817b60ddc23 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5133,6 +5133,8 @@ self: super: with self; {
+ 
+   filetype = callPackage ../development/python-modules/filetype { };
+ 
++  fill-voids = callPackage ../development/python-modules/fill-voids { };
++
+   filterpy = callPackage ../development/python-modules/filterpy { };
+ 
+   finalfusion = callPackage ../development/python-modules/finalfusion { };
