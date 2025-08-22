@@ -1,25 +1,49 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_8{,-headless,-full}: init at 8.0
-Date: Fri, 22 Aug 2025 20:00:48 +0000
-Message-ID: <435958.rc2294606491@nixpkgs.nixlore.dev>
-In-Reply-To: <435958.patch.ded0cc94eefe@nixpkgs.nixlore.dev>
-References: <435958@nixpkgs.nixlore.dev> <435958.patch.ded0cc94eefe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-08-14 -> 0-nightly-2025-08-22
+Date: Fri, 22 Aug 2025 20:01:03 +0000
+Message-ID: <435846.c3215473350@nixpkgs.nixlore.dev>
+In-Reply-To: <435846@nixpkgs.nixlore.dev>
+References: <435846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435958#discussion_r2294606491
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435846#issuecomment-3215473350
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -568,9 +575,12 @@ stdenv.mkDerivation (
->        # Ffmpeg > 4 doesn't know about the flag anymore
->        (enableFeature buildAvresample "avresample")
->      ]
-> +    ++ optionals (lib.versionOlder version "8.0") [
-> +      # FFMpeg > 8 doesn't know about the flag anymore
+## `nixpkgs-review` result
 
-```suggestion
-      # FFMpeg >= 8 doesn't know about the flag anymore
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 435846`
+
+Logs: https://github.com/normalcea/nixpkgs-review-gha/actions/runs/17164366884
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ruffle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ruffle
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ruffle
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ruffle
