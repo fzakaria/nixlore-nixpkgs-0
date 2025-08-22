@@ -1,42 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicale: 3.5.4 -> 3.5.5
-Date: Fri, 22 Aug 2025 22:12:13 +0000
-Message-ID: <436003.patch.265b19bf89cf@nixpkgs.nixlore.dev>
-In-Reply-To: <436003@nixpkgs.nixlore.dev>
-References: <436003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg_8{,-headless,-full}: init at 8.0
+Date: Fri, 22 Aug 2025 22:12:37 +0000
+Message-ID: <435958.rc2294838096@nixpkgs.nixlore.dev>
+In-Reply-To: <435958.patch.ded0cc94eefe@nixpkgs.nixlore.dev>
+References: <435958@nixpkgs.nixlore.dev> <435958.patch.ded0cc94eefe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436003/commits/265b19bf89cf33e40beb9e5fa62530ad3652c8e5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435958#discussion_r2294838096
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kozea/Radicale/compare/v3.5.4...v3.5.5
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -568,9 +575,12 @@ stdenv.mkDerivation (
+>        # Ffmpeg > 4 doesn't know about the flag anymore
+>        (enableFeature buildAvresample "avresample")
+>      ]
+> +    ++ optionals (lib.versionOlder version "8.0") [
+> +      # FFMpeg > 8 doesn't know about the flag anymore
+> +      (enableFeature (buildPostproc && withGPL) "postproc")
 
-Changelog: https://github.com/Kozea/Radicale/blob/v3.5.5/CHANGELOG.md
----
- pkgs/by-name/ra/radicale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
-index 5d3b72dd129a..15c5309b71c3 100644
---- a/pkgs/by-name/ra/radicale/package.nix
-+++ b/pkgs/by-name/ra/radicale/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
--  version = "3.5.4";
-+  version = "3.5.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     tag = "v${version}";
--    hash = "sha256-45YLZyjQabv92izrMS1euyPhn6AATY0p+p5/GXuQxnM=";
-+    hash = "sha256-Hrjqf0wm2Et6PMT94a0H/iJQQSEz4pfL7E4Ic0tstaY=";
-   };
- 
-   build-system = with python3.pkgs; [
+Swapping the order of this list makes it so that all ffmpeg versions need to rebuild.
