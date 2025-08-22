@@ -1,10 +1,12 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shader-slang: 2025.12.1 -> 2025.14.3
-Date: Fri, 22 Aug 2025 19:57:22 +0000
-Message-ID: <435962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shader-slang: 2025.12.1 -> 2025.14.3
+Date: Fri, 22 Aug 2025 19:57:23 +0000
+Message-ID: <435962.patch.f0d61f002420@nixpkgs.nixlore.dev>
+In-Reply-To: <435962@nixpkgs.nixlore.dev>
+References: <435962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435962/commits/f0d61f002420e9a92c1d28127617f14027fb7b0b
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,47 +21,46 @@ Changelogs:
 - https://github.com/shader-slang/slang/releases/tag/v2025.14.1
 - https://github.com/shader-slang/slang/releases/tag/v2025.14.2
 - https://github.com/shader-slang/slang/releases/tag/v2025.14.3
-
-I was originally waiting for https://github.com/shader-slang/slang/pull/8237 to land but eventually figured out that we can enable slang-rhi (which is now required for building the tests) by disabling all backends that require fetching external headers or binaries. Ideally we figure out how to pass them directly to slang-rhi instead of disabling these backends, but for now this at least gets us slang-rhi with the CPU backend.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sh/shader-slang/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435962
-base-commit: 8be681224a540ede3527efbe499d236009353491
+diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
+index 78edfe7f43ac..b45b51197a47 100644
+--- a/pkgs/by-name/sh/shader-slang/package.nix
++++ b/pkgs/by-name/sh/shader-slang/package.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shader-slang";
+-  version = "2025.12.1";
++  version = "2025.14.3";
+ 
+   src = fetchFromGitHub {
+     owner = "shader-slang";
+     repo = "slang";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5M/sKoCFVGW4VcOPzL8dVhTuo+esjINPXw76fnO7OEw=";
++    hash = "sha256-tHLm0XmS5vV+o3VmFHWG8wZnrb0p63Nz1zVyvc/e5+s=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -114,13 +114,14 @@ stdenv.mkDerivation (finalAttrs: {
+     # Handled by separateDebugInfo so we don't need special installation handling
+     "-DSLANG_ENABLE_SPLIT_DEBUG_INFO=OFF"
+     "-DSLANG_VERSION_FULL=v${finalAttrs.version}-nixpkgs"
+-    # slang-rhi tries to download WebGPU dawn binaries, and as stated on
+-    # https://github.com/shader-slang/slang-rhi is "under active refactoring
+-    # and development, and is not yet ready for general use."
+-    "-DSLANG_ENABLE_SLANG_RHI=OFF"
+     "-DSLANG_USE_SYSTEM_MINIZ=ON"
+     "-DSLANG_USE_SYSTEM_LZ4=ON"
+     "-DSLANG_SLANG_LLVM_FLAVOR=${if withLLVM then "USE_SYSTEM_LLVM" else "DISABLE"}"
++    # slang-rhi tries to download headers and precompiled binaries for these backends
++    "-DSLANG_RHI_ENABLE_OPTIX=OFF"
++    "-DSLANG_RHI_ENABLE_VULKAN=OFF"
++    "-DSLANG_RHI_ENABLE_METAL=OFF"
++    "-DSLANG_RHI_ENABLE_WGPU=OFF"
+   ]
+   ++ lib.optionals withGlslang [
+     "-DSLANG_USE_SYSTEM_SPIRV_TOOLS=ON"
