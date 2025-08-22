@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spifory" <spifory@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lychee: 0.19.1 -> 0.20.0
-Date: Fri, 22 Aug 2025 07:54:38 +0000
-Message-ID: <435810.patch.352dc09a50b5@nixpkgs.nixlore.dev>
-In-Reply-To: <435810@nixpkgs.nixlore.dev>
-References: <435810@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_waydroid_1.5.1_=E2=86=92_1.5.4?=
+Date: Fri, 22 Aug 2025 07:57:11 +0000
+Message-ID: <435811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435810/commits/352dc09a50b5c38e867ab45dfe9f3cad2265f49d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435811
+X-GitHub-Login: spifory
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ly/lychee/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
-index f87a6b128baa..fa4fdbfc4e13 100644
---- a/pkgs/by-name/ly/lychee/package.nix
-+++ b/pkgs/by-name/ly/lychee/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lychee";
--  version = "0.19.1";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "lycheeverse";
-     repo = "lychee";
-     rev = "lychee-v${version}";
--    hash = "sha256-OyJ3K6ZLAUCvvrsuhN3FMh31sAYe1bWPmOSibdBL9+4=";
-+    hash = "sha256-HbawSQ6ZUDhXSIjRN7SfHMpEPKRb8UD/MXfhxwehK6c=";
-   };
- 
--  cargoHash = "sha256-hruCTnj6rZak5JbZjtdSpajg+Y+GVTZqvS0Z09S7cfE=";
-+  cargoHash = "sha256-T1mfknbxw9Vvl2VGVH++CeKlLuqsIem/i/ifM1yrZGw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+waydroid
+
+### Version in unstable
+
+1.5.4
+
+### Version in stable
+
+1.5.1
+
+### Reasoning for backport
+
+_No response_
+
+### Notify maintainers
+
+@Bot-wxt1221
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/435811
