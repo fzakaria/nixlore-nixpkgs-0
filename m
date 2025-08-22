@@ -1,38 +1,92 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python313Packages.pytubefix: add missing input
-Date: Fri, 22 Aug 2025 22:44:36 +0000
-Message-ID: <436007.patch.a6c125f516dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python313Packages.ueberzug: refactor
+Date: Fri, 22 Aug 2025 22:44:37 +0000
+Message-ID: <436007.patch.0a4986f35e35@nixpkgs.nixlore.dev>
 In-Reply-To: <436007@nixpkgs.nixlore.dev>
 References: <436007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/a6c125f516dd0da0463f19daf0e003ec53663ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/0a4986f35e35292d5a2351e4748eff8368fa6f0f
 X-GitHub-Login: LegusX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- update build-system
+- update meta
+- add missing input
 ---
- pkgs/development/python-modules/pytubefix/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/ueberzug/default.nix       | 30 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytubefix/default.nix b/pkgs/development/python-modules/pytubefix/default.nix
-index 45a8742b4e0b..0051f7669298 100644
---- a/pkgs/development/python-modules/pytubefix/default.nix
-+++ b/pkgs/development/python-modules/pytubefix/default.nix
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/development/python-modules/ueberzug/default.nix b/pkgs/development/python-modules/ueberzug/default.nix
+index d0169e0f6e39..e10e0b578597 100644
+--- a/pkgs/development/python-modules/ueberzug/default.nix
++++ b/pkgs/development/python-modules/ueberzug/default.nix
+@@ -1,13 +1,16 @@
  {
    lib,
-+  aiohttp,
++  attrs,
    buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-@@ -20,6 +21,8 @@ buildPythonPackage rec {
++  docopt,
+   fetchPypi,
+-  isPy27,
+   libX11,
+   libXext,
+-  attrs,
+-  docopt,
++  libXres,
++  meson-python,
++  meson,
+   pillow,
++  pkg-config,
+   psutil,
+   xlib,
+ }:
+@@ -15,21 +18,27 @@
+ buildPythonPackage rec {
+   pname = "ueberzug";
+   version = "18.3.1";
+-  format = "setuptools";
+-
+-  disabled = isPy27;
++  pyproject = true;
  
-   build-system = [ setuptools ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-1Lk4E5YwEq2mUnYbIWDhzz9/CCwfXMJ11/TtJ44ugOk=";
++    hash = "sha256-1Lk4E5YwEq2mUnYbIWDhzz9/CCwfXMJ11/TtJ44ugOk=";
+   };
  
-+  dependencies = [ aiohttp ];
++  build-system = [
++    meson
++    meson-python
++  ];
 +
-   nativeCheckInputs = [ pytestCheckHook ];
++  nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     libX11
++    libXres
+     libXext
+   ];
  
-   disabledTestPaths = [
+-  propagatedBuildInputs = [
++  dependencies = [
+     attrs
+     docopt
+     pillow
+@@ -42,10 +51,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "ueberzug" ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/seebye/ueberzug";
+     description = "Alternative for w3mimgdisplay";
++    homepage = "https://github.com/ueber-devel/ueberzug";
++    changelog = "https://github.com/ueber-devel/ueberzug/releases/tag/${version}";
++    license = licenses.gpl3Only;
+     mainProgram = "ueberzug";
+-    license = licenses.gpl3;
+     maintainers = with maintainers; [ Br1ght0ne ];
+   };
+ }
