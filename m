@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] {tango-idl, tango-cpp, tango-database, jive}: init
-Date: Fri, 22 Aug 2025 17:59:01 +0000
-Message-ID: <435928.closed.1755885541@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 17:59:05 +0000
+Message-ID: <435928.reopened.1755885545@nixpkgs.nixlore.dev>
 In-Reply-To: <435928@nixpkgs.nixlore.dev>
 References: <435928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
