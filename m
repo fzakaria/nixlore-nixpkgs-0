@@ -1,21 +1,23 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "EBADBEEF" <EBADBEEF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tree-sitter: 0.25.0 -> 0.25.1
-Date: Fri, 22 Aug 2025 16:38:22 +0000
-Message-ID: <431280.r3145140251@nixpkgs.nixlore.dev>
-In-Reply-To: <431280@nixpkgs.nixlore.dev>
-References: <431280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix structuredExtraConfig
+Date: Fri, 22 Aug 2025 16:54:27 +0000
+Message-ID: <431115.c3215008784@nixpkgs.nixlore.dev>
+In-Reply-To: <431115@nixpkgs.nixlore.dev>
+References: <431115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431280#pullrequestreview-3145140251
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431115#issuecomment-3215008784
+X-GitHub-Login: EBADBEEF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I got bit by this too!
 
-Needed for https://github.com/NixOS/nixpkgs/pull/435923
+There were two ways to change the config:
+- set boot.kernelPatches (with extraStructuredConfig) or pass kernelPatches to the buildLinux function.
+- provide the structuredExtraConfig parameter to the buildLinux function
 
-The number of rev dep failures is a little concerning, but i suppose this update needs to happen eventually so there is little we can do to avoid this. And some might have been broken before, though admittedly i did not check which.
+The two parameters don't conflict. The kernelPatches arguments are documented correctly as mentioned by @dnr. I don't see any documentation about the structuredExtraConfig parameter except on wikis[1]. I am guessing the reporter just got confused because it's confusing. This change was rushed and there was no reason to merge it into 25.05. At the least #432497 needs to go into 25.05 too.
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+[1] https://nixos.wiki/wiki/Linux_kernel#Custom_configuration where it shows correct use of structuredExtraConfig but not an example for kernelPatches with extraStructuredConfig.
