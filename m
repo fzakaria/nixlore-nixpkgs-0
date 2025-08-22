@@ -1,74 +1,55 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cargo-tauri_1: 1.8.1 -> 1.6.6
-Date: Thu, 21 Aug 2025 23:59:21 +0000
-Message-ID: <435717.patch.e3a9a74a5e3e@nixpkgs.nixlore.dev>
-In-Reply-To: <435717@nixpkgs.nixlore.dev>
-References: <435717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm_10: 10.14.0 -> 10.15.0
+Date: Fri, 22 Aug 2025 00:00:32 +0000
+Message-ID: <435718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435717/commits/e3a9a74a5e3e7fdcdf71a2b79dd7a74dddc7a229
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435718
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be a downgrade, but is actually a upgrade!
+Release: https://github.com/pnpm/pnpm/releases/tag/v10.15.0
 
-Previously this package tracked the main `tauri` crate, and not the
-actual CLI. Oops.
+## Things done
 
-Diff: https://github.com/tauri-apps/tauri/compare/tauri-v1.8.1...tauri-cli-v1.6.6
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v1.6.6
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ca/cargo-tauri_1/package.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-tauri_1/package.nix b/pkgs/by-name/ca/cargo-tauri_1/package.nix
-index 0facf494764b..fd19b708fdcd 100644
---- a/pkgs/by-name/ca/cargo-tauri_1/package.nix
-+++ b/pkgs/by-name/ca/cargo-tauri_1/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   bzip2,
--  fetchFromGitHub,
-   pkg-config,
-   rustPlatform,
-   xz,
-@@ -11,28 +10,25 @@
- }:
- 
- cargo-tauri.overrideAttrs (
--  newAttrs: oldAttrs: {
--    version = "1.8.1";
-+  finalAttrs: oldAttrs: {
-+    version = "1.6.6";
- 
--    src = fetchFromGitHub {
--      owner = "tauri-apps";
--      repo = "tauri";
--      rev = "tauri-v${newAttrs.version}";
--      hash = "sha256-z8dfiLghN6m95PLCMDgpBMNo+YEvvsGN9F101fAcVF4=";
-+    src = oldAttrs.src.override {
-+      hash = "sha256-UE/mJ0WdbVT4E1YuUCtu80UB+1WR+KRWs+4Emy3Nclc=";
-     };
- 
-     # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
-     # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
--    sourceRoot = "${newAttrs.src.name}/tooling/cli";
-+    sourceRoot = "${finalAttrs.src.name}/tooling/cli";
- 
-     cargoDeps = rustPlatform.fetchCargoVendor {
--      inherit (newAttrs)
-+      inherit (finalAttrs)
-         pname
-         version
-         src
-         sourceRoot
-         ;
--      hash = "sha256-t5sR02qC06H7A2vukwyZYKA2XMVUzJrgIOYuNSf42mE=";
-+      hash = "sha256-kAaq6Kam3e5n8569Y4zdFEiClI8q97XFX1hBD7NkUqw=";
-     };
- 
-     nativeBuildInputs = oldAttrs.nativeBuildInputs or [ ] ++ [ pkg-config ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435718
+base-commit: d8d49646132c8fed9c1dc02669339d6b1e32435c
