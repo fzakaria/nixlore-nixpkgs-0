@@ -1,130 +1,100 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] radicle-node: use canonical release reference, add updateScript, modernize, adopt
-Date: Fri, 22 Aug 2025 23:47:08 +0000
-Message-ID: <435999.c3215959168@nixpkgs.nixlore.dev>
-In-Reply-To: <435999@nixpkgs.nixlore.dev>
-References: <435999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: 3.11.2 -> 3.11.3
+Date: Fri, 22 Aug 2025 23:48:29 +0000
+Message-ID: <435991.c3215960438@nixpkgs.nixlore.dev>
+In-Reply-To: <435991@nixpkgs.nixlore.dev>
+References: <435991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435999#issuecomment-3215959168
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435991#issuecomment-3215960438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 435999 -a radicle-node.tests`
-Commit: [`8081987e90f57d3a0af55c44393842353f9b7115`](https://github.com/NixOS/nixpkgs/commit/8081987e90f57d3a0af55c44393842353f9b7115) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8081987e90f57d3a0af55c44393842353f9b7115..pull/435999/head))
-Merge: [`10d97d423d72eae7c5e3222411059cebfaa0dca6`](https://github.com/NixOS/nixpkgs/commit/10d97d423d72eae7c5e3222411059cebfaa0dca6)
+Command: `nixpkgs-review pr 435991`
+Commit: `b5f826cfa838132c3756e4b915a5f42512dc5eba`
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17167904294
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-435999-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/89ri7db8lh8i757aj2xk8caa46miv7h9-radicle-node-1.3.0 \
-  /nix/store/jimyrv2djy7hsr9kwplir55nxi113rnd-radicle-node-1.3.0-basic-test \
-  /nix/store/8q1yjv2wll65xfy8slw5wybwhzxzx01r-config.json \
-  /nix/store/zd6q2h9zj1gc40ci1ksdd21k6w2zqw3z-config.json \
-  /nix/store/w7skvdwziy2vji8y8bxrwf5w6vzmr9xx-vm-test-run-radicle \
-  /nix/store/frzma8allg94i9pdv17767fd28ck5i9a-radicle-tui-0.6.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-435999-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ns42pc6bmxvd404ip6yasq5mrmcmzw0y-radicle-node-1.3.0 \
-  /nix/store/ylh92f4srkg818dvg0fbps8zq5fhcd8g-radicle-node-1.3.0-basic-test \
-  /nix/store/cvxhv3p82qxmnzgf1y2h5i5rxxsprp7v-config.json \
-  /nix/store/95hc776z2a73aj8j940n0d0vnjyg0x5y-config.json \
-  /nix/store/2qrqjaw094r4r9zz5zbbdg37bvp2zapr-radicle-tui-0.6.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-435999-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/qpylwnqz4905wvn66v1lmkvv0ws2ffky-radicle-node-1.3.0 \
-  /nix/store/wz5y2g1722yjpkps0xqz8181bvbcn9g4-radicle-node-1.3.0-basic-test \
-  /nix/store/wmr2d7s48282cjs6jnyi02anvk27v57k-config.json \
-  /nix/store/vr5qy175gmnm2ibv7740waarq72knbd7-radicle-tui-0.6.0
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 74 packages built:
 
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-node.tests.nixos-build.checkConfig-success
-- radicle-node.tests.nixos-run
-- radicle-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-node.tests.nixos-build.checkConfig-success
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package still failing to build (also failed on release-25.05):
-
-- radicle-node.tests.nixos-build.checkConfig-success
-
-  :white_check_mark: 4 packages built:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package still failing to build (also failed on release-25.05):
-
-- radicle-node.tests.nixos-build.checkConfig-success
-
-  :white_check_mark: 4 packages built:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.viser
+- python312Packages.viser.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
