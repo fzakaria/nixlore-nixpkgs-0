@@ -1,22 +1,15 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "jakub-pravda" <jakub-pravda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrfutil: fix dynamically linked executable issue and drop darwin support
-Date: Fri, 22 Aug 2025 04:08:13 +0000
-Message-ID: <433952.rc2292640609@nixpkgs.nixlore.dev>
-In-Reply-To: <433952.rc2278781017@nixpkgs.nixlore.dev>
-References: <433952@nixpkgs.nixlore.dev> <433952.rc2278781017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] questdb: 9.0.1 -> 9.0.2
+Date: Fri, 22 Aug 2025 07:46:26 +0000
+Message-ID: <434043.c3213414418@nixpkgs.nixlore.dev>
+In-Reply-To: <434043@nixpkgs.nixlore.dev>
+References: <434043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433952#discussion_r2292640609
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434043#issuecomment-3213414418
+X-GitHub-Login: jakub-pravda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nr/nrfutil/package.nix b/pkgs/by-name/nr/nrfutil/package.nix
-> @@ -38,6 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->        --prefix LD_LIBRARY_PATH : "${
->          lib.makeLibraryPath [
->            segger-jlink-headless
-> +          zlib
-
-turns out no! removed
+@NixOS/nixpkgs-merge-bot merge
