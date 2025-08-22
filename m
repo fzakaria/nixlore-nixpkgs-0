@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/38] python312Packages.mypy-boto3-ssm-contacts: 1.40.0 -> 1.40.15
-Date: Fri, 22 Aug 2025 18:34:14 +0000
-Message-ID: <435947.patch.c2a2a354d50e@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/38] python313Packages.boto3-stubs: 1.40.13 -> 1.40.15
+Date: Fri, 22 Aug 2025 18:34:15 +0000
+Message-ID: <435947.patch.2ee118cb2c10@nixpkgs.nixlore.dev>
 In-Reply-To: <435947@nixpkgs.nixlore.dev>
 References: <435947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435947/commits/c2a2a354d50e4b536910202d8ccfa57df7ea57c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435947/commits/2ee118cb2c10e5850f6c54fc8ff13a10119469be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 24ec74af8d4b..0d73893e2c38 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1298,8 +1298,8 @@ rec {
-       "sha256-SmViQOrSn/z7KOlc58erbJu61xu+fOgfMo/5shT/EUs=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index 49b881e377d1..50c5f2efc015 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -359,7 +359,7 @@
  
-   mypy-boto3-ssm-contacts =
--    buildMypyBoto3Package "ssm-contacts" "1.40.0"
--      "sha256-QUWxj3Yz4+Vi9t3J2f0DCHL/RG/VbJnIqC4BUT9AmOk=";
-+    buildMypyBoto3Package "ssm-contacts" "1.40.15"
-+      "sha256-4My0GYzzmWFuuIgKWPxxUaCipvSYj7nsb44b7a1krbU=";
+ buildPythonPackage rec {
+   pname = "boto3-stubs";
+-  version = "1.40.13";
++  version = "1.40.15";
+   pyproject = true;
  
-   mypy-boto3-ssm-incidents =
-     buildMypyBoto3Package "ssm-incidents" "1.40.0"
+   disabled = pythonOlder "3.7";
+@@ -367,7 +367,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit version;
+-    hash = "sha256-SmZVienkvt+PShB7pvlkxv7zyrPMY6PEaiG4vsNpACo=";
++    hash = "sha256-RzcP/f2fGJmQC7pVT0rhhGQjxFm+rM8R4urkaJavURk=";
+   };
+ 
+   build-system = [ setuptools ];
