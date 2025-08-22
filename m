@@ -1,19 +1,15 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence: remove
-Date: Fri, 22 Aug 2025 06:35:35 +0000
-Message-ID: <435787.c3213215840@nixpkgs.nixlore.dev>
-In-Reply-To: <435787@nixpkgs.nixlore.dev>
-References: <435787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] python3Packages.aiohttp: patch CVE-2025-53643
+Date: Fri, 22 Aug 2025 06:36:27 +0000
+Message-ID: <435682.merged.1755844587@nixpkgs.nixlore.dev>
+In-Reply-To: <435682@nixpkgs.nixlore.dev>
+References: <435682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435787#issuecomment-3213215840
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435682
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-V1 is indeed deprecated, but as far as I know, some people - including myself - still use it because of licensing changes in V2.
-
-However, you are probably correct that it should not be maintained by nixpkgs, and it should probably be the responsibility of whoever still wants to use it to make a custom derivation?
-
-In any case, would it be a good idea to also rename telepresence2 to telepresence after a grace period?
+Merged into staging-25.05 as 6a055792996e520f63e32b8edff7498e2ef1081c.
