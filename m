@@ -1,46 +1,41 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python313Packages.arrayqueues: switch to Github for the source
-Date: Fri, 22 Aug 2025 21:55:18 +0000
-Message-ID: <435997.patch.b8373ee9e185@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.arrayqueues: enable tests and add pythonImportsCheck
+Date: Fri, 22 Aug 2025 21:55:19 +0000
+Message-ID: <435997.patch.257a9da3736e@nixpkgs.nixlore.dev>
 In-Reply-To: <435997@nixpkgs.nixlore.dev>
 References: <435997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435997/commits/b8373ee9e185afda971af03f8983428604fc887f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435997/commits/257a9da3736e03e3421ffefb5d125d2047dfaca9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/arrayqueues/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/arrayqueues/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/arrayqueues/default.nix b/pkgs/development/python-modules/arrayqueues/default.nix
-index 3313a0edaecf..d9fb2c9bdc93 100644
+index d9fb2c9bdc93..4d7e03fd6913 100644
 --- a/pkgs/development/python-modules/arrayqueues/default.nix
 +++ b/pkgs/development/python-modules/arrayqueues/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
+@@ -3,6 +3,7 @@
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+   fetchFromGitHub,
    numpy,
++  pytestCheckHook,
    setuptools,
  }:
-@@ -11,9 +11,11 @@ buildPythonPackage rec {
-   version = "1.4.1";
-   pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-7I+5BQO/gsvTREDkBfxrMblw3JPfY48S4KI4PCGPtFY=";
-+  src = fetchFromGitHub {
-+    owner = "portugueslab";
-+    repo = "arrayqueues";
-+    tag = "v${version}";
-+    hash = "sha256-tqIfpkwbJNd9jMe0YvAWz9Z8rOO80qxVM2ZcJFeAmwo=";
-   };
+@@ -22,6 +23,10 @@ buildPythonPackage rec {
  
-   build-system = [ setuptools ];
+   dependencies = [ numpy ];
+ 
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "arrayqueues" ];
++
+   meta = {
+     homepage = "https://github.com/portugueslab/arrayqueues";
+     description = "Multiprocessing queues for numpy arrays using shared memory";
