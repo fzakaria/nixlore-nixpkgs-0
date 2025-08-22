@@ -1,27 +1,27 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go_1_{24,25}: Fully bootstrap from source on supported platforms
-Date: Fri, 22 Aug 2025 00:37:26 +0000
-Message-ID: <435345.rc2292422645@nixpkgs.nixlore.dev>
-In-Reply-To: <435345.rc2292407657@nixpkgs.nixlore.dev>
-References: <435345@nixpkgs.nixlore.dev> <435345.rc2292407657@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 00:38:57 +0000
+Message-ID: <435345.rc2292424014@nixpkgs.nixlore.dev>
+In-Reply-To: <435345.rc2292418753@nixpkgs.nixlore.dev>
+References: <435345@nixpkgs.nixlore.dev> <435345.rc2292418753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435345#discussion_r2292422645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435345#discussion_r2292424014
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-> @@ -1,174 +1,28 @@
+> diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+> @@ -0,0 +1,192 @@
 > [...]
-> -  depsTargetTarget = lib.optional stdenv.targetPlatform.isMinGW targetPackages.threads.package;
-> -
-> -  postPatch = ''
-> -    patchShebangs .
-> -  '';
-> -
-> -  patches = [
-> -    (replaceVars ./iana-etc-1.17.patch {
+> +  strictDeps = true;
+> +  buildInputs =
+> +    [ ]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.libc.out ]
+> +    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
+> +
+> +  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [
+> +    apple-sdk_12
 
 Fixed.
