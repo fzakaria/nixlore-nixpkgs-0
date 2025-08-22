@@ -1,26 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/seafile: drop
-Date: Fri, 22 Aug 2025 14:32:52 +0000
-Message-ID: <435059.rc2293903635@nixpkgs.nixlore.dev>
-In-Reply-To: <435059.patch.fb9709ef29ec@nixpkgs.nixlore.dev>
-References: <435059@nixpkgs.nixlore.dev> <435059.patch.fb9709ef29ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roslyn-ls: pin net8/9 versions
+Date: Fri, 22 Aug 2025 14:52:35 +0000
+Message-ID: <435341.c3214660048@nixpkgs.nixlore.dev>
+In-Reply-To: <435341@nixpkgs.nixlore.dev>
+References: <435341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435059#discussion_r2293903635
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435341#issuecomment-3214660048
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -109,6 +109,10 @@
->  
->  - The Pocket ID module ([`services.pocket-id`][#opt-services.pocket-id.enable]) and package (`pocket-id`) has been updated to 1.0.0. Some environment variables have been changed or removed, see the [migration guide](https://pocket-id.org/docs/setup/migrate-to-v1/).
->  
-> +- `services.seafile` has been removed, as non-docker installations are no longer supported as of major version 13.
+I actually can't reproduce the problem the way I was expecting to.  I tried downloading the dotnet runtime (both 9.0.5 and 9.0.8) binaries from microsoft, and running a FHS shell:
 
-I really don't think this should be a valid reason to drop modules. There are probably hundreds of modules in NixOS that aren't supported by upstream simply because they're running on NixOS and not on whatever Docker container they want you to use.
+```
+nix run --impure --expr 'with import ./. {}; buildFHSEnv { name = "env"; targetPkgs = pkgs: with pkgs; [ icu openssl ]; }'
+```
 
-The point of a distribution is to distribute software. Docker is just another distribution. Fedora wouldn't remove software from their repos just because upstream uses Ubuntu containers for their CI.
+and in that shell I tried running `roslyn-ls` with `DOTNET_ROOT` set to the binary runtime.  It works fine, and it finds openssl in /lib:
 
-I am okay with this being removed by the virtue of being unmaintained, but if it's still working... is it actually necessary?
+```
+2346717 openat(AT_FDCWD, "/lib/libssl.so.3", O_RDONLY|O_CLOEXEC) = 115
+```
+
+Could you maybe try running it under `strace -f` and sharing the output?
