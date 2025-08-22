@@ -1,33 +1,55 @@
-From: =?utf-8?q?S=C3=A9bastien_Guimmara?= <sebastien.guimmara@oslandia.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-color-output: fix binary name
-Date: Fri, 22 Aug 2025 13:49:28 +0000
-Message-ID: <435885.patch.bd8730182360@nixpkgs.nixlore.dev>
-In-Reply-To: <435885@nixpkgs.nixlore.dev>
-References: <435885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualisation: Add support for passing credentials
+Date: Fri, 22 Aug 2025 13:50:02 +0000
+Message-ID: <435886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435885/commits/bd8730182360577a13948e818dff60c24e10652b
-X-GitHub-Login: sguimmara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-color-output/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Allows you to declaratively set systemd credentials passed into the VM
 
-diff --git a/pkgs/by-name/do/docker-color-output/package.nix b/pkgs/by-name/do/docker-color-output/package.nix
-index 9008d9ac70f1..a5a29249beb4 100644
---- a/pkgs/by-name/do/docker-color-output/package.nix
-+++ b/pkgs/by-name/do/docker-color-output/package.nix
-@@ -16,6 +16,10 @@ buildGoModule rec {
-     hash = "sha256-r11HNRXnmTC1CJR871sX7xW9ts9KAu1+azwIwXH09qg=";
-   };
- 
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/docker-color-output
-+  '';
-+
-   vendorHash = null;
- 
-   passthru = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435886
+base-commit: 11db3639cd40e0481a2c553ccddcec4dee5baf9c
