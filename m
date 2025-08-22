@@ -1,44 +1,27 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci/github-script/commits: fix logging no-cherry-pick message
-Date: Fri, 22 Aug 2025 07:33:51 +0000
-Message-ID: <435804.patch.b0e0a560da1c@nixpkgs.nixlore.dev>
-In-Reply-To: <435804@nixpkgs.nixlore.dev>
-References: <435804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ament-cmake-core-jazzy: init at 2.5.4-1
+Date: Fri, 22 Aug 2025 07:37:34 +0000
+Message-ID: <435794.rc2292969891@nixpkgs.nixlore.dev>
+In-Reply-To: <435794.patch.78b3de68a94e@nixpkgs.nixlore.dev>
+References: <435794@nixpkgs.nixlore.dev> <435794.patch.78b3de68a94e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435804/commits/b0e0a560da1cb3b945e8c0fd36715b88cbb95e37
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435794#discussion_r2292969891
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has severity "important", which is not a `core` function. Falling
-back to `core.info` for all unknown values now.
+> diff --git a/pkgs/by-name/am/ament-cmake-core-jazzy/package.nix b/pkgs/by-name/am/ament-cmake-core-jazzy/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    description = "The core of the ament buildsystem in CMake.
+> +
+> +    Several subcomponents provide specific funtionalities:
+> +    * environment: provide prefix-level setup files
+> +    * environment_hooks: provide package-level setup files and environment hooks
+> +    * index: store information in an index and retrieve them without crawling
+> +    * package_templates: templates from the ament_package Python package
+> +    * symlink_install: use symlinks for CMake install commands";
 
-(cherry picked from commit 2257beb1d0a13f14b8965122b20eb933617a5fa3)
----
- ci/github-script/commits.js | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
-index 2e44de487b55..1391779e79ff 100644
---- a/ci/github-script/commits.js
-+++ b/ci/github-script/commits.js
-@@ -169,7 +169,16 @@ module.exports = async ({ github, context, core, dry }) => {
-       core.startGroup(`Commit ${sha}`)
-       core.info(`Author: ${commit.author.name} ${commit.author.email}`)
-       core.info(`Date: ${new Date(commit.author.date)}`)
--      core[severity](message)
-+      switch (severity) {
-+        case 'error':
-+          core.error(message)
-+          break
-+        case 'warning':
-+          core.warning(message)
-+          break
-+        default:
-+          core.info(message)
-+      }
-       core.endGroup()
-       if (colored_diff) core.info(colored_diff)
-     })
+Please respect https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
