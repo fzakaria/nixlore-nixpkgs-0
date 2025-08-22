@@ -1,29 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Fri, 22 Aug 2025 07:50:52 +0000
-Message-ID: <435547.rc2292998429@nixpkgs.nixlore.dev>
-In-Reply-To: <435547.rc2291794666@nixpkgs.nixlore.dev>
-References: <435547@nixpkgs.nixlore.dev> <435547.rc2291794666@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages.zfs_2_3 (staging-next)
+Date: Fri, 22 Aug 2025 07:53:02 +0000
+Message-ID: <435293.c3213435447@nixpkgs.nixlore.dev>
+In-Reply-To: <435293@nixpkgs.nixlore.dev>
+References: <435293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#discussion_r2292998429
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435293#issuecomment-3213435447
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-> @@ -0,0 +1,70 @@
-> [...]
-> +    name: PR
-> +    needs: [prepare]
-> +    uses: ./.github/workflows/pr.yml
-> +    # Those are not actually used on pull_request, but will throw an error if not set.
-> +    permissions:
-> +      issues: write
-> +      pull-requests: write
-> +      statuses: write
-
-> I assume the token will just get read access to the things it asked for write access on?
-
-Yes, exactly.
+Closed by #435553.
