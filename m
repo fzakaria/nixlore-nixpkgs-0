@@ -1,27 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ci/github-script/prepare: identify real base branch
-Date: Fri, 22 Aug 2025 16:18:31 +0000
-Message-ID: <435596.rc2294153638@nixpkgs.nixlore.dev>
-In-Reply-To: <435596.patch.87d9b08ffbb7@nixpkgs.nixlore.dev>
-References: <435596@nixpkgs.nixlore.dev> <435596.patch.87d9b08ffbb7@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 16:18:38 +0000
+Message-ID: <435596.c3214925337@nixpkgs.nixlore.dev>
+In-Reply-To: <435596@nixpkgs.nixlore.dev>
+References: <435596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2294153638
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#issuecomment-3214925337
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -24,6 +25,139 @@ module.exports = async ({ github, context, core }) => {
-> [...]
-> +      const nextCandidate = await mergeBase(branch)
-> +      if (candidates[0].commits === nextCandidate.commits)
-> +        candidates.push(nextCandidate)
-> +      if (candidates[0].commits > nextCandidate.commits)
-> +        candidates = [nextCandidate]
-> +    }
-> +
-> +    const best = candidates.sort((a, b) => a.order - b.order).at(0)
+> It'd also be great to get @infinisil's ack. Especially w.r.t. [#435596 (comment)](https://github.com/NixOS/nixpkgs/pull/435596#discussion_r2291470813).
 
-I really like this `best` selection. Kudos.
+Well, specifically for the comment, I only proposed the change, so far, but didn't implement it, yet. So that shouldn't block merging this. But I agree, it would be good if you, @infinisil, could have a quick look at the general approach for "is this the right branch?" verification here, having spent time on that topic more than enough yourself.
