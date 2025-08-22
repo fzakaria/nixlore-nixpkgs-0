@@ -1,20 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
-Date: Fri, 22 Aug 2025 11:20:02 +0000
-Message-ID: <435854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] electron-source.electron_35: 35.7.4 -> 35.7.5
+Date: Fri, 22 Aug 2025 11:20:03 +0000
+Message-ID: <435854.patch.9505994d290a@nixpkgs.nixlore.dev>
+In-Reply-To: <435854@nixpkgs.nixlore.dev>
+References: <435854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435854/commits/9505994d290a3cca345ca121b7da13f54d15d826
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #434708.
+- Changelog: https://github.com/electron/electron/releases/tag/v35.7.5
+- Diff: https://github.com/electron/electron/compare/refs/tags/v35.7.4...v35.7.5
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 05d3593150b8f6d550d596470c3b4debfdfca45b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/435854
-base-commit: 88c238e6b224c41ed83a9fe558a4879b38c314f3
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 13aa8d2762f8..739bfddfa752 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -57,10 +57,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-+YuOe+2em9eZA8uKAuVUl9YkLk7Axo2bSMdwZK9BCM0=",
++                    "hash": "sha256-uwPynVLl+BVB2eO479YLg1Gbo8lv5h5iHSxNz+M5Wyg=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v35.7.4"
++                    "tag": "v35.7.5"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1306,7 +1306,7 @@
+         "electron_yarn_hash": "0kiknh04rr87yzd5k13ghvk36kb7a4pcfwwinpqcsdvgka62kf1c",
+         "modules": "133",
+         "node": "22.16.0",
+-        "version": "35.7.4"
++        "version": "35.7.5"
+     },
+     "36": {
+         "chrome": "136.0.7103.177",
