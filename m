@@ -1,52 +1,26 @@
-From: "spifory" <spifory@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_waydroid_1.5.1_=E2=86=92_1.5.4?=
-Date: Fri, 22 Aug 2025 07:57:11 +0000
-Message-ID: <435811@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_h2o:_2.3.0-untagged-2025-08-14_=E2=86=92_2.3.0-?= =?utf-8?q?rolling-2025-08-22?=
+Date: Fri, 22 Aug 2025 08:00:10 +0000
+Message-ID: <435772.c3213456748@nixpkgs.nixlore.dev>
+In-Reply-To: <435772@nixpkgs.nixlore.dev>
+References: <435772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435811
-X-GitHub-Login: spifory
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435772#issuecomment-3213456748
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
-
-waydroid
-
-### Version in unstable
-
-1.5.4
-
-### Version in stable
-
-1.5.1
-
-### Reasoning for backport
-
-_No response_
-
-### Notify maintainers
-
-@Bot-wxt1221
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/435811
+```sh-session
+$ uname -srvm
+Linux 6.12.42 #1-NixOS SMP PREEMPT_DYNAMIC Fri Aug 15 10:14:14 UTC 2025 x86_64
+$ git branch --show-current
+h2o-c61611c
+$ git rev-parse HEAD
+37cb69ecdcceacd8588f5085622521c90e5c9386
+$ nix-build -A nixosTests.h2o
+/nix/store/0jm36hnza4jld7d8nrh0sjy0pz280sv5-vm-test-run-h2o-basic
+/nix/store/8dmmq5q42ff0xzyr4irg5x40jz4pks5y-vm-test-run-h2o-mruby
+/nix/store/al5w6qll2lp2rjimrd1acdjj6a0cf2ry-vm-test-run-h2o-tls-recommendations
+```
