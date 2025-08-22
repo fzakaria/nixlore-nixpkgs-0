@@ -1,40 +1,35 @@
-From: "wrrrzr" <wrrrzr@users.noreply.github.com>
+From: "wrrrzr" <wozrer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/byedpi: init
-Date: Fri, 22 Aug 2025 13:35:14 +0000
-Message-ID: <435882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add wozrer
+Date: Fri, 22 Aug 2025 13:35:15 +0000
+Message-ID: <435882.patch.c602abd9b9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <435882@nixpkgs.nixlore.dev>
+References: <435882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435882/commits/c602abd9b9c4509e6c10776dfc0279c7d1ca3a2a
 X-GitHub-Login: wrrrzr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create byedpi service
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435882
-base-commit: aa3c8494029054319a304ff028d0c3c86739154c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c3da2a5e38a4..019b2d8c7f21 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27618,6 +27618,12 @@
+     githubId = 25372613;
+     name = "Woze Parrot";
+   };
++  wozrer = {
++    name = "wozrer";
++    email = "wozrer@proton.me";
++    github = "wrrrzr";
++    githubId = 161970349;
++  };
+   wr0belj = {
+     name = "Jakub Wróbel";
+     email = "wrobel.jakub@protonmail.com";
