@@ -1,184 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] python312Packages.mypy-boto3-*: updates
-Date: Fri, 22 Aug 2025 20:47:09 +0000
-Message-ID: <435947.c3215611011@nixpkgs.nixlore.dev>
-In-Reply-To: <435947@nixpkgs.nixlore.dev>
-References: <435947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromSavannah: deprecate
+Date: Fri, 22 Aug 2025 20:50:26 +0000
+Message-ID: <435964.rc2294723167@nixpkgs.nixlore.dev>
+In-Reply-To: <435964.rc2294682124@nixpkgs.nixlore.dev>
+References: <435964@nixpkgs.nixlore.dev> <435964.rc2294682124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435947#issuecomment-3215611011
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#discussion_r2294723167
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think the Emacs team then can have their own internal `fetchFromSavannah` equivalent that they use for elisp package generation as you've said here.
 
-Command: `nixpkgs-review pr 435947`
-Commit: `2ee118cb2c10e5850f6c54fc8ff13a10119469be`
+I'm not entirely against using Savannah's cgit snapshot feature in this way at all (outside of general savannah stability concerns). I think removing `fetchFromSavannah` usage tree-wide and then re-implementing for this purpose would make the Emacs team's work easier since they don't have to worry about breaking the interface for other package consumers (both in nixpkgs and out of it) anymore and can focus on Emacs' needs.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 158 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.mypy-boto3-apigatewaymanagementapi
-- python312Packages.mypy-boto3-apigatewaymanagementapi.dist
-- python312Packages.mypy-boto3-appfabric
-- python312Packages.mypy-boto3-appfabric.dist
-- python312Packages.mypy-boto3-backup-gateway
-- python312Packages.mypy-boto3-backup-gateway.dist
-- python312Packages.mypy-boto3-cloudhsm
-- python312Packages.mypy-boto3-cloudhsm.dist
-- python312Packages.mypy-boto3-cognito-identity
-- python312Packages.mypy-boto3-cognito-identity.dist
-- python312Packages.mypy-boto3-cognito-idp
-- python312Packages.mypy-boto3-cognito-idp.dist
-- python312Packages.mypy-boto3-comprehend
-- python312Packages.mypy-boto3-comprehend.dist
-- python312Packages.mypy-boto3-detective
-- python312Packages.mypy-boto3-detective.dist
-- python312Packages.mypy-boto3-dynamodb
-- python312Packages.mypy-boto3-dynamodb.dist
-- python312Packages.mypy-boto3-ebs
-- python312Packages.mypy-boto3-ebs.dist
-- python312Packages.mypy-boto3-ecr-public
-- python312Packages.mypy-boto3-ecr-public.dist
-- python312Packages.mypy-boto3-ecs
-- python312Packages.mypy-boto3-ecs.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-elasticbeanstalk
-- python312Packages.mypy-boto3-elasticbeanstalk.dist
-- python312Packages.mypy-boto3-es
-- python312Packages.mypy-boto3-es.dist
-- python312Packages.mypy-boto3-forecastquery
-- python312Packages.mypy-boto3-forecastquery.dist
-- python312Packages.mypy-boto3-glue
-- python312Packages.mypy-boto3-glue.dist
-- python312Packages.mypy-boto3-greengrassv2
-- python312Packages.mypy-boto3-greengrassv2.dist
-- python312Packages.mypy-boto3-guardduty
-- python312Packages.mypy-boto3-guardduty.dist
-- python312Packages.mypy-boto3-iotdeviceadvisor
-- python312Packages.mypy-boto3-iotdeviceadvisor.dist
-- python312Packages.mypy-boto3-iotevents
-- python312Packages.mypy-boto3-iotevents-data
-- python312Packages.mypy-boto3-iotevents-data.dist
-- python312Packages.mypy-boto3-iotevents.dist
-- python312Packages.mypy-boto3-iotthingsgraph
-- python312Packages.mypy-boto3-iotthingsgraph.dist
-- python312Packages.mypy-boto3-kinesis-video-signaling
-- python312Packages.mypy-boto3-kinesis-video-signaling.dist
-- python312Packages.mypy-boto3-kinesisanalyticsv2
-- python312Packages.mypy-boto3-kinesisanalyticsv2.dist
-- python312Packages.mypy-boto3-lexv2-runtime
-- python312Packages.mypy-boto3-lexv2-runtime.dist
-- python312Packages.mypy-boto3-lookoutmetrics
-- python312Packages.mypy-boto3-lookoutmetrics.dist
-- python312Packages.mypy-boto3-managedblockchain
-- python312Packages.mypy-boto3-managedblockchain.dist
-- python312Packages.mypy-boto3-mediapackage
-- python312Packages.mypy-boto3-mediapackage.dist
-- python312Packages.mypy-boto3-panorama
-- python312Packages.mypy-boto3-panorama.dist
-- python312Packages.mypy-boto3-pinpoint-email
-- python312Packages.mypy-boto3-pinpoint-email.dist
-- python312Packages.mypy-boto3-pinpoint-sms-voice-v2
-- python312Packages.mypy-boto3-pinpoint-sms-voice-v2.dist
-- python312Packages.mypy-boto3-resource-groups
-- python312Packages.mypy-boto3-resource-groups.dist
-- python312Packages.mypy-boto3-route53-recovery-control-config
-- python312Packages.mypy-boto3-route53-recovery-control-config.dist
-- python312Packages.mypy-boto3-s3outposts
-- python312Packages.mypy-boto3-s3outposts.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.mypy-boto3-ssm-contacts
-- python312Packages.mypy-boto3-ssm-contacts.dist
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-apigatewaymanagementapi
-- python313Packages.mypy-boto3-apigatewaymanagementapi.dist
-- python313Packages.mypy-boto3-appfabric
-- python313Packages.mypy-boto3-appfabric.dist
-- python313Packages.mypy-boto3-backup-gateway
-- python313Packages.mypy-boto3-backup-gateway.dist
-- python313Packages.mypy-boto3-cloudhsm
-- python313Packages.mypy-boto3-cloudhsm.dist
-- python313Packages.mypy-boto3-cognito-identity
-- python313Packages.mypy-boto3-cognito-identity.dist
-- python313Packages.mypy-boto3-cognito-idp
-- python313Packages.mypy-boto3-cognito-idp.dist
-- python313Packages.mypy-boto3-comprehend
-- python313Packages.mypy-boto3-comprehend.dist
-- python313Packages.mypy-boto3-detective
-- python313Packages.mypy-boto3-detective.dist
-- python313Packages.mypy-boto3-dynamodb
-- python313Packages.mypy-boto3-dynamodb.dist
-- python313Packages.mypy-boto3-ebs
-- python313Packages.mypy-boto3-ebs.dist
-- python313Packages.mypy-boto3-ecr-public
-- python313Packages.mypy-boto3-ecr-public.dist
-- python313Packages.mypy-boto3-ecs
-- python313Packages.mypy-boto3-ecs.dist
-- python313Packages.mypy-boto3-eks
-- python313Packages.mypy-boto3-eks.dist
-- python313Packages.mypy-boto3-elasticbeanstalk
-- python313Packages.mypy-boto3-elasticbeanstalk.dist
-- python313Packages.mypy-boto3-es
-- python313Packages.mypy-boto3-es.dist
-- python313Packages.mypy-boto3-forecastquery
-- python313Packages.mypy-boto3-forecastquery.dist
-- python313Packages.mypy-boto3-glue
-- python313Packages.mypy-boto3-glue.dist
-- python313Packages.mypy-boto3-greengrassv2
-- python313Packages.mypy-boto3-greengrassv2.dist
-- python313Packages.mypy-boto3-guardduty
-- python313Packages.mypy-boto3-guardduty.dist
-- python313Packages.mypy-boto3-iotdeviceadvisor
-- python313Packages.mypy-boto3-iotdeviceadvisor.dist
-- python313Packages.mypy-boto3-iotevents
-- python313Packages.mypy-boto3-iotevents-data
-- python313Packages.mypy-boto3-iotevents-data.dist
-- python313Packages.mypy-boto3-iotevents.dist
-- python313Packages.mypy-boto3-iotthingsgraph
-- python313Packages.mypy-boto3-iotthingsgraph.dist
-- python313Packages.mypy-boto3-kinesis-video-signaling
-- python313Packages.mypy-boto3-kinesis-video-signaling.dist
-- python313Packages.mypy-boto3-kinesisanalyticsv2
-- python313Packages.mypy-boto3-kinesisanalyticsv2.dist
-- python313Packages.mypy-boto3-lexv2-runtime
-- python313Packages.mypy-boto3-lexv2-runtime.dist
-- python313Packages.mypy-boto3-lookoutmetrics
-- python313Packages.mypy-boto3-lookoutmetrics.dist
-- python313Packages.mypy-boto3-managedblockchain
-- python313Packages.mypy-boto3-managedblockchain.dist
-- python313Packages.mypy-boto3-mediapackage
-- python313Packages.mypy-boto3-mediapackage.dist
-- python313Packages.mypy-boto3-panorama
-- python313Packages.mypy-boto3-panorama.dist
-- python313Packages.mypy-boto3-pinpoint-email
-- python313Packages.mypy-boto3-pinpoint-email.dist
-- python313Packages.mypy-boto3-pinpoint-sms-voice-v2
-- python313Packages.mypy-boto3-pinpoint-sms-voice-v2.dist
-- python313Packages.mypy-boto3-resource-groups
-- python313Packages.mypy-boto3-resource-groups.dist
-- python313Packages.mypy-boto3-route53-recovery-control-config
-- python313Packages.mypy-boto3-route53-recovery-control-config.dist
-- python313Packages.mypy-boto3-s3outposts
-- python313Packages.mypy-boto3-s3outposts.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.mypy-boto3-ssm-contacts
-- python313Packages.mypy-boto3-ssm-contacts.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
+In short, I think this PR would actually aid in this endeavor since its not a nixpkgs wide fetcher anymore that has to stay backwards compatible.
