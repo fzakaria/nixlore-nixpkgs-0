@@ -1,44 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci/github-script/commits: fix not-cherry-picked-because regex
-Date: Fri, 22 Aug 2025 07:19:36 +0000
-Message-ID: <435801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/github-script/commits: fix not-cherry-picked-because regex
+Date: Fri, 22 Aug 2025 07:19:37 +0000
+Message-ID: <435801.patch.8ec348d6441a@nixpkgs.nixlore.dev>
+In-Reply-To: <435801@nixpkgs.nixlore.dev>
+References: <435801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435801/commits/8ec348d6441a19add90ba2e98d34e6510e40703e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs the multiline flags, which enables `^` and `$` to match line start and line end, not start and end of the whole string.
+This needs the multiline flags, which enables `^` and `$` to match line
+start and line end, not start and end of the whole string.
 
 Not sure how this got past testing when initially merged.
-
-Fixes https://github.com/NixOS/nixpkgs/pull/435682#issuecomment-3212355320
-
-## Things done
-
-- [x] Tested locally with `./run commits NixOS nixpkgs 435682` in `ci/github-script`'s nix-shell.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ ci/github-script/commits.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435801
-base-commit: 64d8d846f157ac4d64067c35cd52d00b013d446f
+diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
+index 41922c810a69..2e44de487b55 100644
+--- a/ci/github-script/commits.js
++++ b/ci/github-script/commits.js
+@@ -22,7 +22,7 @@ module.exports = async ({ github, context, core, dry }) => {
+ 
+     async function extract({ sha, commit }) {
+       const noCherryPick = Array.from(
+-        commit.message.matchAll(/^Not-cherry-picked-because: (.*)$/g),
++        commit.message.matchAll(/^Not-cherry-picked-because: (.*)$/gm),
+       ).at(0)
+ 
+       if (noCherryPick)
