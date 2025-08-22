@@ -1,30 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yeelightsunflower: init at 0.0.10
-Date: Fri, 22 Aug 2025 07:19:32 +0000
-Message-ID: <435796.c3213340410@nixpkgs.nixlore.dev>
-In-Reply-To: <435796@nixpkgs.nixlore.dev>
-References: <435796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-07-23 -> 0.1-unstable-2025-08-20
+Date: Fri, 22 Aug 2025 07:19:35 +0000
+Message-ID: <435722.merged.1755847175@nixpkgs.nixlore.dev>
+In-Reply-To: <435722@nixpkgs.nixlore.dev>
+References: <435722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435796#issuecomment-3213340410
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435722
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435796`
-Commit: `1648af8a59fada6beff862fafb8e7995e0293158`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.yeelightsunflower
-- python312Packages.yeelightsunflower.dist
-- python313Packages.yeelightsunflower
-- python313Packages.yeelightsunflower.dist
+Merged into master as 64d8d846f157ac4d64067c35cd52d00b013d446f.
