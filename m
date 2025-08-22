@@ -1,31 +1,48 @@
 From: "Ravi Peters" <r.y.peters@tudelft.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] remove cgal_5 alias since it is a real package now
-Date: Fri, 22 Aug 2025 10:23:49 +0000
-Message-ID: <435845.patch.f976d52c0131@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] maintainers: add ylannl
+Date: Fri, 22 Aug 2025 10:23:50 +0000
+Message-ID: <435845.patch.c663bae26f72@nixpkgs.nixlore.dev>
 In-Reply-To: <435845@nixpkgs.nixlore.dev>
 References: <435845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435845/commits/f976d52c0131ac66c04d879c0c17a0fd8940f883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435845/commits/c663bae26f7217fd9e95880f376b785b68d14908
 X-GitHub-Login: Ylannl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix  | 6 ++++++
+ pkgs/by-name/cg/cgal/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c98e3bcd08be..19f5a0cdd10d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -583,7 +583,7 @@ mapAliases {
-   centerim = throw "centerim has been removed due to upstream disappearing"; # Added 2025-04-18
-   certmgr-selfsigned = certmgr; # Added 2023-11-30
-   cgal_4 = throw "cgal_4 has been removed as it is obsolete use cgal instead"; # Added 2024-12-30
--  cgal_5 = cgal; # Added 2024-12-30
-+
-   challenger = taler-challenger; # Added 2024-09-04
-   check_smartmon = nagiosPlugins.check_smartmon; # Added 2024-05-03
-   check_systemd = nagiosPlugins.check_systemd; # Added 2024-05-03
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b145d74a83f9..c3da2a5e38a4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28110,6 +28110,12 @@
+     githubId = 1311192;
+     name = "Alexander Kiselyov";
+   };
++  ylannl = {
++    email = "ravi@ylan.nl";
++    github = "ylannl";
++    githubId = 1742643;
++    name = "Ravi Peters";
++  };
+   ylecornec = {
+     email = "yves.stan.lecornec@tweag.io";
+     github = "ylecornec";
+diff --git a/pkgs/by-name/cg/cgal/package.nix b/pkgs/by-name/cg/cgal/package.nix
+index f87d29f4f5eb..8a4af395fa99 100644
+--- a/pkgs/by-name/cg/cgal/package.nix
++++ b/pkgs/by-name/cg/cgal/package.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [
+       raskin
+       drew-dirac
++      ylannl
+     ];
+   };
+ }
