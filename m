@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordo: 0-unstable-2025-07-28 -> 0-unstable-2025-08-06
-Date: Fri, 22 Aug 2025 21:53:40 +0000
-Message-ID: <431720.merged.1755899620@nixpkgs.nixlore.dev>
-In-Reply-To: <431720@nixpkgs.nixlore.dev>
-References: <431720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sesh: fixes version command
+Date: Fri, 22 Aug 2025 23:56:59 +0000
+Message-ID: <431945.c3215968511@nixpkgs.nixlore.dev>
+In-Reply-To: <431945@nixpkgs.nixlore.dev>
+References: <431945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431720
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431945#issuecomment-3215968511
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f500a4eb8b900c7ae9e479146fd896477d8c403.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431945`
+Commit: `78beb4bbeab0f9016da36056e110a0769bff3398`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sesh
