@@ -1,19 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_{24,25}: Fully bootstrap from source on supported platforms
-Date: Fri, 22 Aug 2025 01:40:54 +0000
-Message-ID: <435345.c3212713864@nixpkgs.nixlore.dev>
-In-Reply-To: <435345@nixpkgs.nixlore.dev>
-References: <435345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
+Date: Fri, 22 Aug 2025 01:44:25 +0000
+Message-ID: <435142.rc2292507710@nixpkgs.nixlore.dev>
+In-Reply-To: <435142.rc2286829230@nixpkgs.nixlore.dev>
+References: <435142@nixpkgs.nixlore.dev> <435142.rc2286829230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435345#issuecomment-3212713864
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142#discussion_r2292507710
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm also not a fan of this only being useful to bootstrap on linux, however I feel that being able to bootstrap from source on as many platforms as possible is a good thing, and there is not much complexity added by this PR(heck, complexity was removed as we now just have a single `generic.nix` base file instead of every release having its own copy of the same file.
-> 
-> Disagree.
+> diff --git a/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix b/pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    hash = "sha256-1z92wbadcnljj019b1r89l38zyd0nnpm22m269502drbj65grlkz";
+> +  };
+> +
+> +  meta = {
+> +    description = "A Recycle Bin for Yazi with browse, restore, and cleanup capabilities";
+> +    homepage = "https://github.com/uhs-robert/recycle-bin.yazi";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ ];
 
-On which statement? I made several. Also, elaborating on why you disagree would be helpful for a discussion.
+Thank you for the feedback, and I appreciate your time. I've read through all the docs and made all of the requested changes. I've also added myself to the maintainers list. Please let me know if I missed anything.
