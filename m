@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
-Date: Fri, 22 Aug 2025 14:55:01 +0000
-Message-ID: <429810.c3214667012@nixpkgs.nixlore.dev>
-In-Reply-To: <429810@nixpkgs.nixlore.dev>
-References: <429810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kumactl: 2.11.1 -> 2.11.4
+Date: Fri, 22 Aug 2025 19:33:33 +0000
+Message-ID: <429892.merged.1755891213@nixpkgs.nixlore.dev>
+In-Reply-To: <429892@nixpkgs.nixlore.dev>
+References: <429892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3214667012
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429892
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @utdemir [sw17ch/data-clist#28](https://github.com/sw17ch/data-clist/pull/28)
-
-Also proposed a fix for https://github.com/ekmett/unique/pull/6 today. Both of these packages can just be jailbroken.
+Merged into master as 37cf8e356031b5fad24b91ea523f7a230ae2eb63.
