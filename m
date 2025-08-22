@@ -1,26 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Fri, 22 Aug 2025 13:12:49 +0000
-Message-ID: <435547.c3214338521@nixpkgs.nixlore.dev>
-In-Reply-To: <435547@nixpkgs.nixlore.dev>
-References: <435547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.certmgr.{command,systemd}: fix tests
+Date: Fri, 22 Aug 2025 13:54:48 +0000
+Message-ID: <435141.c3214464420@nixpkgs.nixlore.dev>
+In-Reply-To: <435141@nixpkgs.nixlore.dev>
+References: <435141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3214338521
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435141#issuecomment-3214464420
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thus my idea was to go with `no Test failures` and `no PR failures`
-> 
-> Added a commit to do just that.
+I don't actually use any of this + don't really understand how things work either, I was just looking for a fun challenge to dig into; motivated by monkey brain "make ci green"
 
-That doesn't look right:
+I briefly considered only defining the auth_key stuff and merging it with the defaults (2x `runCommand` + the jq banger `jq -s '.[0] * .[1]' a b` but that didn't seem worth it in the end when the default cfssl config looks like this:
 
 ```
-Test / Merge Group / inputs.summaryJobName || 'no PR failures' (pull_request)
-Test / PR / inputs.summaryJobName || 'no PR failures' (pull_request)
+❯ nix run nixpkgs#cfssl print-defaults config
+{
+    "signing": {
+        "default": {
+            "expiry": "168h"
+        },
+        "profiles": {
+            "www": {
+                "expiry": "8760h",
+                "usages": [
+                    "signing",
+                    "key encipherment",
+                    "server auth"
+                ]
+            },
+            "client": {
+                "expiry": "8760h",
+                "usages": [
+                    "signing",
+                    "key encipherment",
+                    "client auth"
+                ]
+            }
+        }
+    }
+}
 ```
-
-Can't see my mistake. Do job names not support dynamic expressions? We use them for matrix jobs all the time... maybe this only works for these, so I need to turn this into a matrix job? Ugh...
