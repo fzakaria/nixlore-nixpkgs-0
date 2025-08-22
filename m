@@ -1,55 +1,53 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] moar: 1.33.0 -> 2.6.1, rename to moor, modernize
-Date: Fri, 22 Aug 2025 05:36:59 +0000
-Message-ID: <435670.c3213098799@nixpkgs.nixlore.dev>
-In-Reply-To: <435670@nixpkgs.nixlore.dev>
-References: <435670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mongodb-compass: 1.46.0 -> 1.46.11
+Date: Fri, 22 Aug 2025 05:40:54 +0000
+Message-ID: <435779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435670#issuecomment-3213098799
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435779
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I do not know what the issue is, and I also agree that I do not know how else to ensure cross builds are tested, and I am also aware that the Wine tests use it internally.
+## Things done
 
-Aug 22, 2025 00:16:35 Seth Flynn ***@***.***>:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-> 
-> ***@***.**** commented on this pull request.
-> 
-> ----------------------------------------
-> 
-> In pkgs/by-name/mo/moor/package.nix[https://github.com/NixOS/nixpkgs/pull/435670#discussion_r2292647974]:
-> 
->> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X"
-> +    "main.versionString=v${finalAttrs.version}"
-> +  ];
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +
-> +  postInstall = ''
-> +    installManPage ./moor.1
-> +  '';
-> +
-> +  passthru = {
-> +    tests.cross-aarch64 = pkgsCross.aarch64-multiplatform.moor;
-> 
-> This is the first time I'm really hearing of that
-> 
-> I'm not exactly sure /why/ we shouldn't either. There's the evaluation performance penalty obviously, but this is only being run in OfBorg for one package. I believe that should be fine?
-> 
-> I'd also question how else we're supposed to ensure cross builds for packages still work without *pkgsCross*. Even in the code that was finally merged with that PR for example, *nixosTests.wine* still uses it[https://github.com/NixOS/nixpkgs/blob/185acc48e87bc64c59926668f13c3ba62e48c564/nixos/tests/wine.nix#L18-L19]. Cross build regressions are /super/ common in PRs, so this would definitely be a hole that needs to be filled
-> 
-> If there's something I'm missing here and this is a bigger issue, I'd really recommend documenting it @Ericson2314[https://github.com/Ericson2314]
-> 
-> —
-> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/435670#discussion_r2292647974], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AELSM7OU2CZMFGRHFTOKRRD3O2KSHAVCNFSM6AAAAACEP6FJJKVHI2DSMVQWIX3LMV43YUDVNRWFEZLROVSXG5CSMV3GSZLXHMZTCNBTGAYTSNBXGA].
-> You are receiving this because you commented.
-> [Tracking image][https://github.com/notifications/beacon/AELSM7IYBPWJX7HQAFUBSTL3O2KSHA5CNFSM6AAAAACEP6FJJKWGG33NNVSW45C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32UY3PNVWWK3TUL5UWJTV3K2V44.gif]
->
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435779
+base-commit: c640709968cd9c002403dcc3a1300ca07f7b5877
