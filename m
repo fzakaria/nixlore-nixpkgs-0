@@ -1,21 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Fri, 22 Aug 2025 17:07:06 +0000
-Message-ID: <435547.c3215038732@nixpkgs.nixlore.dev>
-In-Reply-To: <435547@nixpkgs.nixlore.dev>
-References: <435547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.8.1 -> 6.9.0
+Date: Fri, 22 Aug 2025 17:20:10 +0000
+Message-ID: <435068.r3145245990@nixpkgs.nixlore.dev>
+In-Reply-To: <435068@nixpkgs.nixlore.dev>
+References: <435068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3215038732
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435068#pullrequestreview-3145245990
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can't see my mistake. Do job names not support dynamic expressions? We use them for matrix jobs all the time... maybe this only works for these, so I need to turn this into a matrix job? Ugh...
-> 
-> Bizarre. I wonder if this is an oversight in some GHA internal optimisation? It's strange that it removes the `${{ }}` syntax but then just treats the expression as a literal string!
-> 
-> If it is fixed by the job being a matrix, I wonder if `strategy: matrix` is enough, with a singleton list matrix whose values are not used?
+Approved.
 
-Came up with a different, imho much better, because less hacky, approach in #435929.
+Reviewed-by: frederictobiasc <frederictobiasc@users.noreply.github.com>
