@@ -1,30 +1,53 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
-Date: Fri, 22 Aug 2025 21:23:45 +0000
-Message-ID: <435929.rc2294772723@nixpkgs.nixlore.dev>
-In-Reply-To: <435929.rc2294422434@nixpkgs.nixlore.dev>
-References: <435929@nixpkgs.nixlore.dev> <435929.rc2294422434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.chromadb: 1.0.12 -> 1.0.20
+Date: Fri, 22 Aug 2025 21:27:03 +0000
+Message-ID: <435763.c3215705528@nixpkgs.nixlore.dev>
+In-Reply-To: <435763@nixpkgs.nixlore.dev>
+References: <435763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929#discussion_r2294772723
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435763#issuecomment-3215705528
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-> @@ -15,19 +15,29 @@ jobs:
->        mergedSha: ${{ github.event.merge_group.head_sha }}
->        targetSha: ${{ github.event.merge_group.base_sha }}
->  
-> -  # This job's only purpose is to serve as a target for the "Required Status Checks" branch ruleset.
-> +  # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
+## `nixpkgs-review` result
 
-> Each status check is part of the same "check suite" as the workflow it originates from.
-> when the workflow is run again, the old one goes away.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Ah, for some reason I was imagining that the old status check stuck around until it was _replaced_ by a new status check with a conflicting name. It being associated with a workflow run "check suite" makes more sense.
+Command: `nixpkgs-review pr 435763`
+Commit: `932f0963b6cf27ece82d186a301b61e256acddf1`
 
-> No, "skip" is meant exactly in the GHA way of skipping. In the second commit here we add an `if` condition for that job, which skips it for pull_request triggers. We couldn't do it before, because that would count as success. Now we can. Properly skip. I think that makes sense. Am I missing anything?
+---
+### `x86_64-linux`
 
-Got it. I guess I mis-interpreted your commit message as _we are kinda "skipping" the `no PR failures` status check_, but what you're actually saying is that we're skipping the `no-pr-failures` job that posts that status check.
+  :white_check_mark: 27 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python313Packages.chromadb
+- python313Packages.chromadb.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index.dist
+- seagoat
+- seagoat.dist
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
