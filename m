@@ -1,27 +1,20 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/logind: migrate to settings option
-Date: Fri, 22 Aug 2025 07:10:32 +0000
-Message-ID: <435407.rc2292911641@nixpkgs.nixlore.dev>
-In-Reply-To: <435407.patch.89526e117150@nixpkgs.nixlore.dev>
-References: <435407@nixpkgs.nixlore.dev> <435407.patch.89526e117150@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 07:15:35 +0000
+Message-ID: <435407.r3143310743@nixpkgs.nixlore.dev>
+In-Reply-To: <435407@nixpkgs.nixlore.dev>
+References: <435407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435407#discussion_r2292911641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435407#pullrequestreview-3143310743
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
-> @@ -6,166 +6,58 @@
-> [...]
-> +          [ "services" "logind" "settings" "Login" new ];
-> +    in
-> +    [
-> +      (lib.mkRemovedOptionModule [
-> +        "services"
-> +        "logind"
-> +        "extraConfig"
-> +      ] "Use services.logind.settings.Login instead.")
+Changes requested.
 
-this *will* need an entry in the nixos changelog (`nixos/doc/manual/release-notes/rl-2511`)
+With the renames, backwards-compatibility should be okay.
+However, there is a couple issues here, most importantly the subtle difference between ini writer and `attrsToSection`.
+
+That said: You started with a simple option addition, then went to rfc-42-ize this. rfc42 is the way, and i commend your dedication.
