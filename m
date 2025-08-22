@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python3Packages.bleak-retry-connector: 4.0.1 -> 4.3.0
-Date: Fri, 22 Aug 2025 00:47:50 +0000
-Message-ID: <435726.patch.5249452c32c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python3Packages.boschshcpy: 0.2.105 -> 0.2.107
+Date: Fri, 22 Aug 2025 00:47:51 +0000
+Message-ID: <435726.patch.7ecfb2b81d69@nixpkgs.nixlore.dev>
 In-Reply-To: <435726@nixpkgs.nixlore.dev>
 References: <435726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435726/commits/5249452c32c3a0db4b1b69eea09bef1ae210a695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435726/commits/7ecfb2b81d69f622cbc61a1dd16685c7f2e899cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bleak-retry-connector/blob/v4.3.0/CHANGELOG.md
+https://github.com/tschamm/boschshcpy/compare/0.2.105...0.2.107
 ---
- .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
+ pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-index 33f3bddbf267..2a6ebf9bcd95 100644
---- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
-+++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
+index 5334e90c3c4d..93b76a8b7dcd 100644
+--- a/pkgs/development/python-modules/boschshcpy/default.nix
++++ b/pkgs/development/python-modules/boschshcpy/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak-retry-connector";
--  version = "4.0.1";
-+  version = "4.3.0";
+   pname = "boschshcpy";
+-  version = "0.2.105";
++  version = "0.2.107";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "bleak-retry-connector";
-     tag = "v${version}";
--    hash = "sha256-6x9n8DG7nyGLFCcPAEyIy3sWZ4sthgFT24/Owv0KTsQ=";
-+    hash = "sha256-NqJBxWuFr+vMOt3Yjwaey7SPII/KNc22NKAb2DLXtKM=";
+   disabled = pythonOlder "3.10";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "tschamm";
+     repo = "boschshcpy";
+     tag = version;
+-    hash = "sha256-aouZryqn2qMdfqTFXP49UUY0X1HzQCldLQUBfnlUfHI=";
++    hash = "sha256-JHOaviN8pjG/VcYCZUk7vRTLKCfj5TMCQYo+dNDdX5I=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [ setuptools ];
