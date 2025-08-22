@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Thfvdb" <Thfvdb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.277.1 -> 0.279.0
-Date: Fri, 22 Aug 2025 20:45:48 +0000
-Message-ID: <431647.merged.1755895548@nixpkgs.nixlore.dev>
-In-Reply-To: <431647@nixpkgs.nixlore.dev>
-References: <431647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_340: Add latest AUR patches
+Date: Fri, 22 Aug 2025 20:53:56 +0000
+Message-ID: <431576.c3215632297@nixpkgs.nixlore.dev>
+In-Reply-To: <431576@nixpkgs.nixlore.dev>
+References: <431576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431647
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431576#issuecomment-3215632297
+X-GitHub-Login: Thfvdb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52c5f757e10f7360eb4e9bc3ec77e9ac43907fd6.
+I'll close this for now. Turns out newer kernel versions take issue with the shared object files Nvidia supplies for its `libglx`. Maybe it's worthwhile to try to get X server to load Nvidia's `libglx` on Linux 6.6 as a start, so applications that depend on it don't crash, but that's a different issue.
