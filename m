@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.opower: 0.15.1 -> 0.15.2
-Date: Fri, 22 Aug 2025 00:47:54 +0000
-Message-ID: <435726.patch.e6cbfd03eb45@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.pyatmo: 9.2.1 -> 9.2.3
+Date: Fri, 22 Aug 2025 00:47:55 +0000
+Message-ID: <435726.patch.3584d5b358a8@nixpkgs.nixlore.dev>
 In-Reply-To: <435726@nixpkgs.nixlore.dev>
 References: <435726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435726/commits/e6cbfd03eb4586d04c587c256b9f7ff86b8f3db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435726/commits/3584d5b358a83cdbd249b0727e2b40edda3174c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tronikos/opower/releases/tag/v0.15.2
+https://github.com/jabesq/pyatmo/blob/v9.2.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
+ pkgs/development/python-modules/pyatmo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index c980deaaba50..7b75db2db8f9 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
+index ac91832f43f2..770f9c2444c3 100644
+--- a/pkgs/development/python-modules/pyatmo/default.nix
++++ b/pkgs/development/python-modules/pyatmo/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "opower";
--  version = "0.15.1";
-+  version = "0.15.2";
+   pname = "pyatmo";
+-  version = "9.2.1";
++  version = "9.2.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tronikos";
-     repo = "opower";
+   disabled = pythonOlder "3.11";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "jabesq";
+     repo = "pyatmo";
      tag = "v${version}";
--    hash = "sha256-FB9m1aFEqbqLYfg5cMhZMLvp9ENsudQqf5dXKnGtZkA=";
-+    hash = "sha256-2Zt0mzsAEF+h2gE1mBkRqa5u+EFPRXtdF3WOUHjbnCk=";
+-    hash = "sha256-vSyZsWhqyQqKFukD6GbtkAJd3QBmRwdmRIYD19DXQW0=";
++    hash = "sha256-czHn5pgiyQwn+78NQnJDo49knstL9m2Gp3neZeb75js=";
    };
  
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [
