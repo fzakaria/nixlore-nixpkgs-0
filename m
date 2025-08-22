@@ -1,31 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
-Date: Fri, 22 Aug 2025 21:37:31 +0000
-Message-ID: <435929.rc2294794782@nixpkgs.nixlore.dev>
-In-Reply-To: <435929.patch.5ff32763b233@nixpkgs.nixlore.dev>
-References: <435929@nixpkgs.nixlore.dev> <435929.patch.5ff32763b233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromSavannah: deprecate
+Date: Fri, 22 Aug 2025 21:38:38 +0000
+Message-ID: <435964.rc2294796286@nixpkgs.nixlore.dev>
+In-Reply-To: <435964.r3146198709@nixpkgs.nixlore.dev>
+References: <435964@nixpkgs.nixlore.dev> <435964.r3146198709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929#discussion_r2294794782
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435964#discussion_r2294796286
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-> @@ -15,19 +15,30 @@ jobs:
-> [...]
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -231,8 +228,7 @@ let
 >  
-> -  # This job's only purpose is to serve as a target for the "Required Status Checks" branch ruleset.
-> +  # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
->    # It "needs" all the jobs that should block the Merge Queue.
-> -  # If they pass, it is skipped — which counts as "success" for purposes of the branch ruleset.
-> -  # However, if any of them fail, this job will also fail — thus blocking the branch ruleset.
->    no-pr-failures:
-> +    if: github.event_name != 'pull_request'
+>            postPatch = ''
+>              sed -i configure.ac -e '/config.guess/d'
+> -            cp --remove-destination ${config}/config.guess tool/
+> -            cp --remove-destination ${config}/config.sub tool/
+> +            cp --remove-destination ${autoconf}/share/autoconf/build-aux/config.{guess,sub} tool/
 
-Q: github state the default `if` is `success()`
-
-Does this imply that we should do `github.event_name != 'pull_request' && success()`?
-
-EDIT: I'm not sure why I assumed this. I thought I read it somewhere, but I can't see it mentioned at https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idif
+```suggestion
+            # Ruby >= 2.1.0 tries to download config.{guess,sub}; copy it from autoconf instead.
+            cp --remove-destination ${autoconf}/share/autoconf/build-aux/config.{guess,sub} tool/
+```
