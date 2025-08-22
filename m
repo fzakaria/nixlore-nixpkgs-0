@@ -1,54 +1,27 @@
-From: "Justin Hill" <justin@so.dang.cool>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] findup: 1.1.2 -> 1.1.3
-Date: Fri, 22 Aug 2025 21:53:58 +0000
-Message-ID: <435996.patch.336086ca1b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <435996@nixpkgs.nixlore.dev>
-References: <435996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azurehound: 2.7.0 -> 2.7.1
+Date: Fri, 22 Aug 2025 21:54:01 +0000
+Message-ID: <435989.c3215779339@nixpkgs.nixlore.dev>
+In-Reply-To: <435989@nixpkgs.nixlore.dev>
+References: <435989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435996/commits/336086ca1b1b33dbee6a0d17bb7627504c0615c3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435989#issuecomment-3215779339
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 081c0f35c213ad443c8b7ae7fdfc1e9656cf7f79)
----
- pkgs/by-name/fi/findup/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/findup/package.nix b/pkgs/by-name/fi/findup/package.nix
-index 1be7ec2b1a05..41e60f6df5ad 100644
---- a/pkgs/by-name/fi/findup/package.nix
-+++ b/pkgs/by-name/fi/findup/package.nix
-@@ -3,26 +3,24 @@
-   stdenv,
-   fetchFromGitHub,
-   testers,
--  zig,
-+  zig_0_14,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "findup";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "booniepepper";
-     repo = "findup";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EjfKNIYJBXjlKFNV4dJpOaXCfB5PUdeMjl4k1jFRfG0=";
-+    hash = "sha256-ZrwEOWoXo1RnujroQDGAv4vqRD0ZSyzo8MEnIbHFrY4=";
-   };
- 
--  nativeBuildInputs = [ zig.hook ];
-+  nativeBuildInputs = [ zig_0_14.hook ];
- 
-   passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
- 
-   meta = {
--    # Doesn't support zig 0.12 or newer, last commit was 2 years ago.
--    broken = lib.versionAtLeast zig.version "0.12";
-     homepage = "https://github.com/booniepepper/findup";
-     description = "Search parent directories for sentinel files";
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435989`
+Commit: `87f6fc43f10d268c71b10a1f60ded2bbc5e9421f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azurehound
