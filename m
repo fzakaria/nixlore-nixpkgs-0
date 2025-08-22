@@ -1,18 +1,19 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Not possible to fetchNextcloudApp with sha512
-Date: Fri, 22 Aug 2025 15:38:17 +0000
-Message-ID: <435915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejabberd: 25.07 -> 25.08
+Date: Fri, 22 Aug 2025 15:43:51 +0000
+Message-ID: <435898.r3144994745@nixpkgs.nixlore.dev>
+In-Reply-To: <435898@nixpkgs.nixlore.dev>
+References: <435898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435915
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435898#pullrequestreview-3144994745
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `services.nextcloud`, for all extra apps for Nextcloud it is necessary to use `fetchNextcloudApp`. The problem is that it only accepts sha256 and by default the website of Nextcloud offers sha512. This even is an integrity and security risk to use a different sha hash since we need to download the release and generate a new one, and also check the sha512 matches to see if the app has not be tampered with.
+Approved.
 
-Solution: implement direct `sha512` parameter on `fetchNextcloudApp`.
+Looks like a basic version bump… ran seemingly fine on my server
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/435915
+Reviewed-by: toastal <toastal@users.noreply.github.com>
