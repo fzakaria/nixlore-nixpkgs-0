@@ -1,17 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xearth: drop
-Date: Fri, 22 Aug 2025 09:44:42 +0000
-Message-ID: <435813.c3213762073@nixpkgs.nixlore.dev>
-In-Reply-To: <435813@nixpkgs.nixlore.dev>
-References: <435813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgeneral: 84 -> 85
+Date: Fri, 22 Aug 2025 09:48:57 +0000
+Message-ID: <435606.c3213773471@nixpkgs.nixlore.dev>
+In-Reply-To: <435606@nixpkgs.nixlore.dev>
+References: <435606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435813#issuecomment-3213762073
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435606#issuecomment-3213773471
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you mean «no longer functions properly»?
+## `nixpkgs-review` result
 
-Works as documented with `-noroot`, and also with `-root` in non-DE WMs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435606`
+Commit: `c37faf49ce32a60ac21a4b10ba8536176aed9394`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- img4tool
+- libgeneral
+- usbmuxd2
