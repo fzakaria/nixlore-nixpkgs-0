@@ -1,89 +1,31 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] radicle-node: use canonical release reference, add updateScript, modernize, adopt
+Subject: [PATCH 060/100] electron: fix update script (#434548)
 Date: Fri, 22 Aug 2025 22:44:13 +0000
-Message-ID: <435999.c3215866951@nixpkgs.nixlore.dev>
-In-Reply-To: <435999@nixpkgs.nixlore.dev>
-References: <435999@nixpkgs.nixlore.dev>
+Message-ID: <436007.patch.a04bd81e706a@nixpkgs.nixlore.dev>
+In-Reply-To: <436007@nixpkgs.nixlore.dev>
+References: <436007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435999#issuecomment-3215866951
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436007/commits/a04bd81e706addca7ed3711f5910922852203291
+X-GitHub-Login: LegusX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 435999 -a radicle-node.tests`
-Commit: [`39a8c2c00347f8c853bf1d0a73ac4f2606fa6036`](https://github.com/NixOS/nixpkgs/commit/39a8c2c00347f8c853bf1d0a73ac4f2606fa6036) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39a8c2c00347f8c853bf1d0a73ac4f2606fa6036..pull/435999/head))
-Merge: [`1c3b101a016b27026fbba112320834825bafe18a`](https://github.com/NixOS/nixpkgs/commit/1c3b101a016b27026fbba112320834825bafe18a)
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17166964973
-
 ---
-### `x86_64-linux`
+ pkgs/development/tools/electron/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  :x: 5 packages failed to build:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-node.tests.nixos-build.checkConfig-success
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
-
----
-### `aarch64-linux`
-
-  :x: 5 packages failed to build:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-node.tests.nixos-build.checkConfig-success
-- radicle-tui
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-tui
-
-  :x: 1 package still failing to build (also failed on release-25.05):
-
-- radicle-node.tests.nixos-build.checkConfig-success
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- radicle-node
-- radicle-node.tests.basic
-- radicle-node.tests.nixos-build.checkConfig-failure
-- radicle-tui
-
-  :x: 1 package still failing to build (also failed on release-25.05):
-
-- radicle-node.tests.nixos-build.checkConfig-success
-
-  :grey_question: 1 package not supported by the current system:
-
-- radicle-node.tests.nixos-run
+diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
+index 6baf1135a796..94ba8eca4fa7 100755
+--- a/pkgs/development/tools/electron/update.py
++++ b/pkgs/development/tools/electron/update.py
+@@ -100,7 +100,7 @@ def get_chromium_gn_source(chromium_tag: str) -> dict:
+         .split(")]}'\n")[1]
+     )
+ 
+-    gn_commit_date = datetime.strptime(gn_commit_info["commiter"]["time"], "%a %b %d %H:%M:%S %Y %z")
++    gn_commit_date = datetime.strptime(gn_commit_info["committer"]["time"], "%a %b %d %H:%M:%S %Y %z")
+     gn_date = gn_commit_date.astimezone(UTC).date().isoformat()
+     gn_version = f"0-unstable-{gn_date}"
+ 
