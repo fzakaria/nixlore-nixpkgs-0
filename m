@@ -1,31 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cffconvert: 2.0.0-unstable-2024-02-12 -> 2.0.0
-Date: Fri, 22 Aug 2025 17:33:54 +0000
-Message-ID: <435940.patch.3ba80bd55515@nixpkgs.nixlore.dev>
-In-Reply-To: <435940@nixpkgs.nixlore.dev>
-References: <435940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-08-13 -> 0.4.0-unstable-2025-08-19
+Date: Fri, 22 Aug 2025 17:35:49 +0000
+Message-ID: <435934.r3145286898@nixpkgs.nixlore.dev>
+In-Reply-To: <435934@nixpkgs.nixlore.dev>
+References: <435934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435940/commits/3ba80bd55515ee5dfa657f6150f4e6973851db7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435934#pullrequestreview-3145286898
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cffconvert/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/cffconvert/default.nix b/pkgs/development/python-modules/cffconvert/default.nix
-index f7538f6827c4..4c64ac2121da 100644
---- a/pkgs/development/python-modules/cffconvert/default.nix
-+++ b/pkgs/development/python-modules/cffconvert/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "cffconvert";
--  version = "2.0.0-unstable-2024-02-12";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+LGTM, basic app load and navigation worked.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435934`
+Commit: `b711f8b6398740141b8c1af43b4e48e9cb57f0eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- chirp
+- chirp.dist
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
