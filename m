@@ -1,23 +1,19 @@
 From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Move all stdenv lookups out of mkDerivation
-Date: Fri, 22 Aug 2025 13:18:16 +0000
-Message-ID: <431756.rc2293715301@nixpkgs.nixlore.dev>
-In-Reply-To: <431756.rc2270572721@nixpkgs.nixlore.dev>
-References: <431756@nixpkgs.nixlore.dev> <431756.rc2270572721@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 13:19:26 +0000
+Message-ID: <431756.rc2293718272@nixpkgs.nixlore.dev>
+In-Reply-To: <431756.rc2270577382@nixpkgs.nixlore.dev>
+References: <431756@nixpkgs.nixlore.dev> <431756.rc2270577382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431756#discussion_r2293715301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431756#discussion_r2293718272
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -521,9 +577,9 @@ let
->              # indeed more finely than Nix knows or cares about. The `system`
->              # attribute of `buildPlatform` matches Nix's degree of specificity.
->              # exactly.
-> -            inherit (stdenv.buildPlatform) system;
-> +            inherit system;
+> @@ -544,9 +600,14 @@ let
+>              # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
 
-Renamed the variable.
+Yeah, I don't know where it came from. Maybe this was the case in the days of yore.
