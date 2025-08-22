@@ -1,32 +1,30 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Fri, 22 Aug 2025 07:18:43 +0000
-Message-ID: <435800.patch.9c37d976531e@nixpkgs.nixlore.dev>
-In-Reply-To: <435800@nixpkgs.nixlore.dev>
-References: <435800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yeelightsunflower: init at 0.0.10
+Date: Fri, 22 Aug 2025 07:19:32 +0000
+Message-ID: <435796.c3213340410@nixpkgs.nixlore.dev>
+In-Reply-To: <435796@nixpkgs.nixlore.dev>
+References: <435796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435800/commits/9c37d976531e153a9079ead126600b3dae8c0429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435796#issuecomment-3213340410
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 913c646f41f0..69410ea8b00a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2583,7 +2583,8 @@
-       ];
-     "idteck_prox" =
-       ps: with ps; [
--      ]; # missing inputs: rfk101py
-+        rfk101py
-+      ];
-     "ifttt" =
-       ps: with ps; [
-         pyfttt
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435796`
+Commit: `1648af8a59fada6beff862fafb8e7995e0293158`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.yeelightsunflower
+- python312Packages.yeelightsunflower.dist
+- python313Packages.yeelightsunflower
+- python313Packages.yeelightsunflower.dist
