@@ -1,16 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.8.1 -> 1.8.2
+Subject: [PATCH 1/1] devenv: 1.8.1 -> 1.8.2
 Date: Fri, 22 Aug 2025 16:36:41 +0000
-Message-ID: <435713.c3214967780@nixpkgs.nixlore.dev>
-In-Reply-To: <435713@nixpkgs.nixlore.dev>
-References: <435713@nixpkgs.nixlore.dev>
+Message-ID: <435924.patch.8fe975d50f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <435924@nixpkgs.nixlore.dev>
+References: <435924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435713#issuecomment-3214967780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435924/commits/8fe975d50f4c91ac0e476f1dbc9dcb4d96c247c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #435924
+(cherry picked from commit 0167f996fd9a87a82e3fcf0ae732889e3676fee5)
+---
+ pkgs/by-name/de/devenv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index 03b67dee3e2b..b50a71452fe2 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -30,7 +30,7 @@ let
+         __intentionallyOverridingVersion = true;
+       });
+ 
+-  version = "1.8.1";
++  version = "1.8.2";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "devenv";
+@@ -40,10 +40,10 @@ rustPlatform.buildRustPackage {
+     owner = "cachix";
+     repo = "devenv";
+     tag = "v${version}";
+-    hash = "sha256-YsSFlVWUu4RSYnObqcBJ4Mr3bJVVhuFhaQAktHytBAI=";
++    hash = "sha256-j1IujIUZFdKKv33ldsptrcbe0avAX725SYhGtNrGJcI=";
+   };
+ 
+-  cargoHash = "sha256-zJorGAsp5k5oBuXogYqEPVexcNsYCeiTmrQqySd1AGs=";
++  cargoHash = "sha256-NNfqmdnDIKmp1upkBwJMp+VirSYsUXJNgGbAzcHs8LY=";
+ 
+   buildAndTestSubdir = "devenv";
+ 
