@@ -1,40 +1,19 @@
-From: "Henri Rosten" <henri.rosten@unikie.com>
+From: "mikedlr" <mikedlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulnix: 1.11.0 -> 1.12.0
-Date: Fri, 22 Aug 2025 08:28:33 +0000
-Message-ID: <435821.patch.9de2b9fddb16@nixpkgs.nixlore.dev>
-In-Reply-To: <435821@nixpkgs.nixlore.dev>
-References: <435821@nixpkgs.nixlore.dev>
+Subject: Re: systemd/firefox: NixOS is bad at handling various memory overload situations; should be fixed in firefox, systemd and maybe other browsers; upstream bugs apply.
+Date: Fri, 22 Aug 2025 08:33:51 +0000
+Message-ID: <435587.c3213551455@nixpkgs.nixlore.dev>
+In-Reply-To: <435587@nixpkgs.nixlore.dev>
+References: <435587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435821/commits/9de2b9fddb16f73411bba341324eaa33d738d17e
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435587#issuecomment-3213551455
+X-GitHub-Login: mikedlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
----
- pkgs/by-name/vu/vulnix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Frontear there are similar issues on other distributions but each of them is slightly different because it's in the detail of how the systemd package is configured and the Firefox package is installed. On some firefox crashes itself, on others it locks up the system and on yet others, if you configure the earlyoom daemon then things more or less work although you have to be careful to avoid that killing other important processes. Right now I'd believe Gentoo would be an example of a distribution where, with the default configuration, earlyoomd turned on, this problem will be avoided by default. 
 
-diff --git a/pkgs/by-name/vu/vulnix/package.nix b/pkgs/by-name/vu/vulnix/package.nix
-index 43a317d2d95d..e676c525b2fc 100644
---- a/pkgs/by-name/vu/vulnix/package.nix
-+++ b/pkgs/by-name/vu/vulnix/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "vulnix";
--  version = "1.11.0";
-+  version = "1.12.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "vulnix";
-     tag = version;
--    hash = "sha256-bQjmAmTRP/ce25hSP1nTtuDmUtk46DxkKWtylJRoj3s=";
-+    hash = "sha256-Z13YbGpXnOZByweGhsdmNwpYelcd96/jlWyvnsmn7tM=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Definitely I think the lack of an overall solution that's clearly correct for all distributions to base on is a problem for systemd, which is why I already opened this bug https://github.com/systemd/systemd/issues/38670 with systemd. 
+
+A good approach to this bug might be giving comments and support to the systemd team so that they can help us fix this. I also think, but I'm not yet totally sure, that if we had systemd cgroups configured correctly so that browser tabs were automatically separated into their own cgroups, separate from the main browser process and were given more memory pressure so that they get killed before other processes on the system, this could be solved with the current version of systemd and some configuration files.
