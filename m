@@ -1,66 +1,50 @@
-From: "algorithmiker" <104317939+algorithmiker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] jive: init at 7.45
-Date: Fri, 22 Aug 2025 17:00:36 +0000
-Message-ID: <435928.patch.54b5cfa97873@nixpkgs.nixlore.dev>
-In-Reply-To: <435928@nixpkgs.nixlore.dev>
-References: <435928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
+Date: Fri, 22 Aug 2025 17:06:26 +0000
+Message-ID: <435929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928/commits/54b5cfa978739e77b0cbb870f77dfe80bc19ed47
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/ji/jive/package.nix | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ji/jive/package.nix
+The first two commits follow up on https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3211825861 and https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3214689915.
 
-diff --git a/pkgs/by-name/ji/jive/package.nix b/pkgs/by-name/ji/jive/package.nix
-new file mode 100644
-index 000000000000..fa5fa418a6d3
---- /dev/null
-+++ b/pkgs/by-name/ji/jive/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  makeWrapper,
-+  jre,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "jive";
-+  version = "7.45";
-+
-+  src = fetchurl {
-+    url = "https://repo.maven.apache.org/maven2/org/tango-controls/Jive/${version}/Jive-${version}-jar-with-dependencies.jar";
-+    hash = "sha256-a/I4jMlTVYWN9zNBQnWbvT2MBHItexnwPly1XyOeR8U=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/java
-+    cp $src $out/share/java/jive.jar
-+    makeWrapper ${jre}/bin/java $out/bin/jive \
-+      --add-flags "-classpath $out/share/java/jive.jar jive3.MainPanel"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Standalone JAVA application designed to browse and edit the static TANGO database";
-+    homepage = "https://gitlab.com/tango-controls/jive";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.gilice ];
-+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+  };
-+}
+The last commit improves the "requiredness" of the owners check. The commit message:
+
+> The owners check is not reproducible, because it depends on the state of the NixOS org on GitHub. [Owners can rename their accounts](https://github.com/NixOS/nixpkgs/pull/435327) or they can leave the organisation and [access to Nixpkgs can be removed from teams](https://github.com/NixOS/org/issues/152). All of this breaks the owners check for reasons unrelated to the PR at hand.
+>
+> This PR makes the check for the owners file conditionally required: Only when the ci/OWNERS file is actually modified a failed check will block merging the PR. When that's not the case, the check will still fail visibily in the checklist, but the failure can be ignored.
+>
+>This is especially relevant for the Merge Queue, which should not be entirely blocked whenever any of these events happen.
+>
+> Also, it allows passing the checks in a fork when testing, where the owners check will *always* fail, because the respective teams and members are never part of the "user org" that a fork is.
+
+## Things done
+
+- [x] Tested the PR workflow in my fork, did *not* test the Merge Group workflow again.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435929
+base-commit: 053accab73732272e3a2f6736b064fd9e150e7e6
