@@ -1,50 +1,152 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
-Date: Fri, 22 Aug 2025 17:06:26 +0000
-Message-ID: <435929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] workflows/{merge-group,pr}: post "no PR failures" status manually
+Date: Fri, 22 Aug 2025 17:06:27 +0000
+Message-ID: <435929.patch.2c25cb0891d2@nixpkgs.nixlore.dev>
+In-Reply-To: <435929@nixpkgs.nixlore.dev>
+References: <435929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929/commits/2c25cb0891d23f052baac7db22004ec39e683921
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first two commits follow up on https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3211825861 and https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3214689915.
+Posting the status manually allows us to avoid the strange "skipped ==
+success" logic and properly skip the `unlock` job for pull_request
+events in the next commit.
 
-The last commit improves the "requiredness" of the owners check. The commit message:
-
-> The owners check is not reproducible, because it depends on the state of the NixOS org on GitHub. [Owners can rename their accounts](https://github.com/NixOS/nixpkgs/pull/435327) or they can leave the organisation and [access to Nixpkgs can be removed from teams](https://github.com/NixOS/org/issues/152). All of this breaks the owners check for reasons unrelated to the PR at hand.
->
-> This PR makes the check for the owners file conditionally required: Only when the ci/OWNERS file is actually modified a failed check will block merging the PR. When that's not the case, the check will still fail visibily in the checklist, but the failure can be ignored.
->
->This is especially relevant for the Merge Queue, which should not be entirely blocked whenever any of these events happen.
->
-> Also, it allows passing the checks in a fork when testing, where the owners check will *always* fail, because the respective teams and members are never part of the "user org" that a fork is.
-
-## Things done
-
-- [x] Tested the PR workflow in my fork, did *not* test the Merge Group workflow again.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This should be much easier to understand than the previous logic.
 ---
+ .github/workflows/merge-group.yml | 30 ++++++++++++++++++---------
+ .github/workflows/pr.yml          | 34 ++++++++++++++++++-------------
+ .github/workflows/test.yml        |  7 +++++--
+ 3 files changed, 45 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435929
-base-commit: 053accab73732272e3a2f6736b064fd9e150e7e6
+diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+index dac02065debf..e7404d5a6975 100644
+--- a/.github/workflows/merge-group.yml
++++ b/.github/workflows/merge-group.yml
+@@ -26,19 +26,29 @@ jobs:
+       mergedSha: ${{ inputs.mergedSha || github.event.merge_group.head_sha }}
+       targetSha: ${{ inputs.targetSha || github.event.merge_group.base_sha }}
+ 
+-  # This job's only purpose is to serve as a target for the "Required Status Checks" branch ruleset.
++  # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
+   # It "needs" all the jobs that should block the Merge Queue.
+-  # If they pass, it is skipped — which counts as "success" for purposes of the branch ruleset.
+-  # However, if any of them fail, this job will also fail — thus blocking the branch ruleset.
+-  no-pr-failures:
++  unlock:
+     # Modify this list to add or remove jobs from required status checks.
+     needs:
+       - lint
+-    # WARNING:
+-    # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
+-    # This would prevent all PRs from passing the merge queue.
+-    name: no PR failures
+-    if: ${{ failure() }}
+     runs-on: ubuntu-24.04-arm
++    permissions:
++      statuses: write
+     steps:
+-      - run: exit 1
++      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
++        with:
++          script: |
++            const { serverUrl, repo, runId, payload } = context
++            const target_url =
++              `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${runId}`
++            await github.rest.repos.createCommitStatus({
++              ...repo,
++              sha: payload.merge_group.head_sha,
++              // WARNING:
++              // Do NOT change the name of this, otherwise the rule will not catch it anymore.
++              // This would prevent all PRs from merging.
++              context: 'no PR failures',
++              state: 'success',
++              target_url,
++            })
+diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
+index a7720df7226a..b280e7c4dd35 100644
+--- a/.github/workflows/pr.yml
++++ b/.github/workflows/pr.yml
+@@ -119,26 +119,32 @@ jobs:
+       baseBranch: ${{ needs.prepare.outputs.baseBranch }}
+       mergedSha: ${{ needs.prepare.outputs.mergedSha }}
+ 
+-  # This job's only purpose is to serve as a target for the "Required Status Checks" branch ruleset.
++  # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
+   # It "needs" all the jobs that should block merging a PR.
+-  # If they pass, it is skipped — which counts as "success" for purposes of the branch ruleset.
+-  # However, if any of them fail, this job will also fail — thus blocking the branch ruleset.
+-  no-pr-failures:
++  unlock:
+     # Modify this list to add or remove jobs from required status checks.
+     needs:
+       - check
+       - lint
+       - eval
+       - build
+-    # WARNING:
+-    # Do NOT change the name of this job, otherwise the rule will not catch it anymore.
+-    # This would prevent all PRs from merging.
+-    name: no PR failures
+-    # A single job is "cancelled" when it hits its timeout. This is not the same
+-    # as "skipped", which happens when the `if` condition doesn't apply.
+-    # The "cancelled()" function only checks the whole workflow, but not individual
+-    # jobs.
+-    if: ${{ failure() || contains(needs.*.result, 'cancelled') }}
+     runs-on: ubuntu-24.04-arm
++    permissions:
++      statuses: write
+     steps:
+-      - run: exit 1
++      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
++        with:
++          script: |
++            const { serverUrl, repo, runId, payload } = context
++            const target_url =
++              `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${runId}?pr=${payload.pull_request.number}`
++            await github.rest.repos.createCommitStatus({
++              ...repo,
++              sha: payload.pull_request.head.sha,
++              // WARNING:
++              // Do NOT change the name of this, otherwise the rule will not catch it anymore.
++              // This would prevent all PRs from merging.
++              context: 'no PR failures',
++              state: 'success',
++              target_url,
++            })
+diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+index f26c371a5563..b3c2c6c59863 100644
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -76,6 +76,9 @@ jobs:
+     name: Merge Group
+     needs: [prepare]
+     uses: ./.github/workflows/merge-group.yml
++    # Those are actually only used on the merge_group event, but will throw an error if not set.
++    permissions:
++      statuses: write
+     secrets:
+       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+     with:
+@@ -87,7 +90,7 @@ jobs:
+     name: PR
+     needs: [prepare]
+     uses: ./.github/workflows/pr.yml
+-    # Those are not actually used on pull_request, but will throw an error if not set.
++    # Those are actually only used on the pull_request_target event, but will throw an error if not set.
+     permissions:
+       issues: write
+       pull-requests: write
+@@ -102,7 +105,7 @@ jobs:
+     name: Push
+     needs: [prepare]
+     uses: ./.github/workflows/push.yml
+-    # Those are not actually used on push, but will throw an error if not set.
++    # Those are not actually used on the push or pull_request events, but will throw an error if not set.
+     permissions:
+       statuses: write
+     secrets:
