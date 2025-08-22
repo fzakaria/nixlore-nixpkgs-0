@@ -1,60 +1,75 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] smproxy: refactor and move to pkgs/by-name from xorg namespace
-Date: Fri, 22 Aug 2025 21:06:59 +0000
-Message-ID: <435981.patch.ec5f820b38b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] tab-window-manager: refactor, move to pkgs/by-name & rename from xorg.twm
+Date: Fri, 22 Aug 2025 21:07:00 +0000
+Message-ID: <435981.patch.9a2fb1ec7e28@nixpkgs.nixlore.dev>
 In-Reply-To: <435981@nixpkgs.nixlore.dev>
 References: <435981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435981/commits/ec5f820b38b3cda32c393d4ba8c35268782b9f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435981/commits/9a2fb1ec7e28fcc9a5771ceebcdda7e5851c1b02
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+there was a name collision with another twm so i had to rename it to tab-window-manager
 ---
- pkgs/by-name/sm/smproxy/package.nix           | 51 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 42 +--------------
+ .../by-name/ta/tab-window-manager/package.nix | 75 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 50 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  1 -
+ pkgs/servers/x11/xorg/overrides.nix           | 10 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 55 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/sm/smproxy/package.nix
+ 5 files changed, 79 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/ta/tab-window-manager/package.nix
 
-diff --git a/pkgs/by-name/sm/smproxy/package.nix b/pkgs/by-name/sm/smproxy/package.nix
+diff --git a/pkgs/by-name/ta/tab-window-manager/package.nix b/pkgs/by-name/ta/tab-window-manager/package.nix
 new file mode 100644
-index 000000000000..e12acfa46078
+index 000000000000..a512b7f6b70f
 --- /dev/null
-+++ b/pkgs/by-name/sm/smproxy/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/ta/tab-window-manager/package.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
++  bison,
++  flex,
 +  libice,
 +  libsm,
++  libx11,
++  libxext,
 +  libxmu,
++  xorgproto,
++  libxrandr,
 +  libxt,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "smproxy";
-+  version = "1.0.8";
++  pname = "tab-window-manager";
++  version = "1.0.13.1";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/app/smproxy-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-/uWE6uLsHOLReNctO0hJICcbpoonk1dpzvuvvDov9sg=";
++    url = "mirror://xorg/individual/app/twm-${finalAttrs.version}.tar.xz";
++    hash = "sha256-pSU0dVqotJLIhOUvqYi6yEq01UZBlUZ5uarwjjI98sU=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    bison
++    flex
++  ];
 +
 +  buildInputs = [
++    xorgproto
 +    libice
 +    libsm
++    libx11
++    libxext
 +    libxmu
++    libxrandr
 +    libxt
 +  ];
 +
@@ -62,7 +77,7 @@ index 000000000000..e12acfa46078
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++      version="$(list-directory-versions --pname twm \
 +        --url https://xorg.freedesktop.org/releases/individual/app/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -70,57 +85,71 @@ index 000000000000..e12acfa46078
 +  };
 +
 +  meta = {
-+    description = "allows X applications that do not support X11R6 session management to participate in an X11R6 session";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/smproxy";
-+    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "smproxy";
++    description = "Default Window Manager for the X Window System";
++    longDescription = ''
++      The Tab Window Manager (twm) is a window manager for the X Window System.
++      It provides titlebars, shaped windows, several forms of icon management, user-defined macro
++      functions, click-to-type and pointer-driven keyboard focus, and user-specified key and pointer
++      button bindings.
++    '';
++    homepage = "https://gitlab.freedesktop.org/xorg/app/twm";
++    license = with lib.licenses; [
++      mitOpenGroup
++      hpnd
++      x11
++    ];
++    mainProgram = "twm";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 71b13b24dedf..481d069d3f0e 100644
+index 481d069d3f0e..71f27f12b50e 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -51,6 +51,7 @@
-   mkfontscale,
+@@ -52,6 +52,7 @@
    pixman,
    sessreg,
-+  smproxy,
+   smproxy,
++  tab-window-manager,
    transset,
    util-macros,
    viewres,
-@@ -99,6 +100,7 @@ self: with self; {
-     mkfontscale
-     pixman
-     sessreg
-+    smproxy
-     transset
-     viewres
-     xbitmaps
-@@ -2354,46 +2356,6 @@ self: with self; {
+@@ -150,6 +151,7 @@ self: with self; {
+   libXxf86dga = libxxf86dga;
+   libXxf86misc = libxxf86misc;
+   libXxf86vm = libxxf86vm;
++  twm = tab-window-manager;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xcbutilerrors = libxcb-errors;
+@@ -2356,54 +2358,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  smproxy = callPackage (
+-  twm = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      libICE,
 -      libSM,
+-      libX11,
+-      libXext,
 -      libXmu,
+-      xorgproto,
+-      libXrandr,
 -      libXt,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "smproxy";
--      version = "1.0.8";
+-      pname = "twm";
+-      version = "1.0.13.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/smproxy-1.0.8.tar.xz";
--        sha256 = "1j7n5wxbrbzvrrlmg4r7iak1n9r09543nbfpg38y477cwbm89rgy";
+-        url = "mirror://xorg/individual/app/twm-1.0.13.1.tar.xz";
+-        sha256 = "1igj7lr8xw5ap5wld5a18vav8jn8pa4ajbz5hk495d58b9sk89d5";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -131,7 +160,11 @@ index 71b13b24dedf..481d069d3f0e 100644
 -      buildInputs = [
 -        libICE
 -        libSM
+-        libX11
+-        libXext
 -        libXmu
+-        xorgproto
+-        libXrandr
 -        libXt
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
@@ -143,49 +176,58 @@ index 71b13b24dedf..481d069d3f0e 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   twm = callPackage (
+   x11perf = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index f54a9d52782e..3369d189cbc8 100755
+index 3369d189cbc8..030b3492cf0a 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -367,6 +367,7 @@ print OUT <<EOF;
-   mkfontscale,
+@@ -368,6 +368,7 @@ print OUT <<EOF;
    pixman,
    sessreg,
-+  smproxy,
+   smproxy,
++  tab-window-manager,
    transset,
    util-macros,
    viewres,
-@@ -415,6 +416,7 @@ self: with self; {
-     mkfontscale
-     pixman
-     sessreg
-+    smproxy
-     transset
-     viewres
-     xbitmaps
+@@ -466,6 +467,7 @@ self: with self; {
+   libXxf86dga = libxxf86dga;
+   libXxf86misc = libxxf86misc;
+   libXxf86vm = libxxf86vm;
++  twm = tab-window-manager;
+   utilmacros = util-macros;
+   xcbproto = xcb-proto;
+   xcbutilerrors = libxcb-errors;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index cc886202eb2f..1546a1e8b710 100644
+index 1546a1e8b710..7252c5487ba6 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -321,7 +321,6 @@ self: super:
+@@ -846,16 +846,6 @@ self: super:
+     ];
    });
  
-   oclock = addMainProgram super.oclock { };
--  smproxy = addMainProgram super.smproxy { };
- 
-   x11perf = super.x11perf.overrideAttrs (attrs: {
-     buildInputs = attrs.buildInputs ++ [
+-  twm = super.twm.overrideAttrs (attrs: {
+-    nativeBuildInputs = attrs.nativeBuildInputs ++ [
+-      bison
+-      flex
+-    ];
+-    meta = attrs.meta // {
+-      mainProgram = "twm";
+-    };
+-  });
+-
+   xauth = super.xauth.overrideAttrs (attrs: {
+     doCheck = false; # fails
+     preConfigure =
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 18646b296b87..e224654b8d11 100644
+index e224654b8d11..694a5d47546e 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -5,7 +5,6 @@ mirror://xorg/individual/app/fonttosfnt-1.2.4.tar.xz
  mirror://xorg/individual/app/iceauth-1.0.10.tar.xz
  mirror://xorg/individual/app/oclock-1.0.6.tar.xz
  mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
--mirror://xorg/individual/app/smproxy-1.0.8.tar.xz
- mirror://xorg/individual/app/twm-1.0.13.1.tar.xz
+-mirror://xorg/individual/app/twm-1.0.13.1.tar.xz
  mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
  mirror://xorg/individual/app/xauth-1.1.4.tar.xz
+ mirror://xorg/individual/app/xbacklight-1.2.4.tar.xz
