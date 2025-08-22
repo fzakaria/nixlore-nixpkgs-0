@@ -1,31 +1,27 @@
-From: "Defelo" <mail@defelo.de>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] radicle-node: add defelo as maintainer
-Date: Fri, 22 Aug 2025 22:01:30 +0000
-Message-ID: <435999.patch.8081987e90f5@nixpkgs.nixlore.dev>
-In-Reply-To: <435999@nixpkgs.nixlore.dev>
-References: <435999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] findup: 1.1.2 -> 1.1.3
+Date: Fri, 22 Aug 2025 22:02:52 +0000
+Message-ID: <435996.c3215796697@nixpkgs.nixlore.dev>
+In-Reply-To: <435996@nixpkgs.nixlore.dev>
+References: <435996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435999/commits/8081987e90f57d3a0af55c44393842353f9b7115
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435996#issuecomment-3215796697
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6203ba7f0b9addbfe687f241b0cae233a703298f)
----
- pkgs/by-name/ra/radicle-node/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 26ec78f79c5d..526396400d2c 100644
---- a/pkgs/by-name/ra/radicle-node/package.nix
-+++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -170,6 +170,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       amesgen
-       lorenzleutgeb
-+      defelo
-     ];
-     mainProgram = "rad";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435996`
+Commit: `336086ca1b1b33dbee6a0d17bb7627504c0615c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- findup
