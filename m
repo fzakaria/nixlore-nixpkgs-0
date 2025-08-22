@@ -1,17 +1,15 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpu-x: 5.3.1 -> 5.4.0
-Date: Fri, 22 Aug 2025 21:10:19 +0000
-Message-ID: <435976.r3146064845@nixpkgs.nixlore.dev>
-In-Reply-To: <435976@nixpkgs.nixlore.dev>
-References: <435976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] favirecon: 1.0.0 -> 1.0.1
+Date: Fri, 22 Aug 2025 21:11:45 +0000
+Message-ID: <435977.c3215672277@nixpkgs.nixlore.dev>
+In-Reply-To: <435977@nixpkgs.nixlore.dev>
+References: <435977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435976#pullrequestreview-3146064845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435977#issuecomment-3215672277
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+This time, the bot was faster: #435894
