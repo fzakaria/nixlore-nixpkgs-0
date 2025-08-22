@@ -1,94 +1,20 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nipype: fix dependencies, minor refactor
-Date: Fri, 22 Aug 2025 17:18:43 +0000
-Message-ID: <435935.patch.12c327723174@nixpkgs.nixlore.dev>
-In-Reply-To: <435935@nixpkgs.nixlore.dev>
-References: <435935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kwayland-integration: fix build, use in Plasma 6
+Date: Fri, 22 Aug 2025 17:19:21 +0000
+Message-ID: <435663.c3215071048@nixpkgs.nixlore.dev>
+In-Reply-To: <435663@nixpkgs.nixlore.dev>
+References: <435663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435935/commits/12c3277231748ed805db724ec3f46d14eea303eb
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435663#issuecomment-3215071048
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing `future` allows building with Python 3.13.
----
- .../python-modules/nipype/default.nix         | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+@philiptaron Thank you so much for the invitation! I really appreciate it. =)
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 80d0a894a9c8..8a656cf0c78d 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -9,8 +9,6 @@
-   python-dateutil,
-   etelemetry,
-   filelock,
--  funcsigs,
--  future,
-   looseversion,
-   mock,
-   networkx,
-@@ -19,6 +17,7 @@
-   packaging,
-   prov,
-   psutil,
-+  puremagic,
-   pybids,
-   pydot,
-   pytest,
-@@ -42,7 +41,6 @@
- buildPythonPackage rec {
-   pname = "nipype";
-   version = "1.10.0";
--  disabled = pythonOlder "3.7";
-   format = "setuptools";
- 
-   src = fetchPypi {
-@@ -52,18 +50,16 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace nipype/interfaces/base/tests/test_core.py \
--      --replace "/usr/bin/env bash" "${bash}/bin/bash"
-+      --replace-fail "/usr/bin/env bash" "${bash}/bin/bash"
-   '';
- 
-   pythonRelaxDeps = [ "traits" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
-     python-dateutil
-     etelemetry
-     filelock
--    funcsigs
--    future
-     looseversion
-     networkx
-     nibabel
-@@ -71,6 +67,7 @@ buildPythonPackage rec {
-     packaging
-     prov
-     psutil
-+    puremagic
-     pydot
-     rdflib
-     scipy
-@@ -97,11 +94,12 @@ buildPythonPackage rec {
-   '';
-   pythonImportsCheck = [ "nipype" ];
- 
--  meta = with lib; {
--    homepage = "https://nipy.org/nipype/";
-+  meta = {
-+    homepage = "https://nipy.org/nipype";
-     description = "Neuroimaging in Python: Pipelines and Interfaces";
-+    changelog = "https://github.com/nipy/nipype/releases/tag/${version}";
-     mainProgram = "nipypecli";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ ashgillman ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ ashgillman ];
-   };
- }
+Unfortunately, I won't be able to make it to NixCon this year (
+I didn't plan the trip in advance, and I'm afraid I wouldn't have enough time to get a visa for Switzerland in time...
+
+I hope you all have a fantastic time! Maybe we can meet at a future event
