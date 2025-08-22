@@ -1,31 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual-slider: 0.1.2 -> 0.2.0
-Date: Fri, 22 Aug 2025 23:52:14 +0000
-Message-ID: <436018.patch.105872591ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <436018@nixpkgs.nixlore.dev>
-References: <436018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-contextmenus: init at 1.4.8
+Date: Fri, 22 Aug 2025 23:52:25 +0000
+Message-ID: <435921.c3215964819@nixpkgs.nixlore.dev>
+In-Reply-To: <435921@nixpkgs.nixlore.dev>
+References: <435921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436018/commits/105872591ac990331e8f58ec2feaba0db1583a13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435921#issuecomment-3215964819
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/textual-slider/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/textual-slider/default.nix b/pkgs/development/python-modules/textual-slider/default.nix
-index 669d80637e84..86f071f3191f 100644
---- a/pkgs/development/python-modules/textual-slider/default.nix
-+++ b/pkgs/development/python-modules/textual-slider/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "textual-slider";
--  version = "0.1.2";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "TomJGooding";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 435921`
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/17168330826
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.netbox-contextmenus
+- python312Packages.netbox-contextmenus.dist
+- python313Packages.netbox-contextmenus
+- python313Packages.netbox-contextmenus.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.netbox-contextmenus
+- python312Packages.netbox-contextmenus.dist
+- python313Packages.netbox-contextmenus
+- python313Packages.netbox-contextmenus.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.netbox-contextmenus
+- python312Packages.netbox-contextmenus.dist
+- python313Packages.netbox-contextmenus
+- python313Packages.netbox-contextmenus.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.netbox-contextmenus
+- python312Packages.netbox-contextmenus.dist
+- python313Packages.netbox-contextmenus
+- python313Packages.netbox-contextmenus.dist
