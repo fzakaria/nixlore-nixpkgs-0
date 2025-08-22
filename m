@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-datacatalog: use gitUpdater due to monorepo
-Date: Thu, 21 Aug 2025 23:45:46 +0000
-Message-ID: <434581.reopened.1755819946@nixpkgs.nixlore.dev>
-In-Reply-To: <434581@nixpkgs.nixlore.dev>
-References: <434581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Get julia working on aarch64-darwin (redux)
+Date: Fri, 22 Aug 2025 00:01:41 +0000
+Message-ID: <434986.c3212503494@nixpkgs.nixlore.dev>
+In-Reply-To: <434986@nixpkgs.nixlore.dev>
+References: <434986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434581
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#issuecomment-3212503494
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Okay, done!
