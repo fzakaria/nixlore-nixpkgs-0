@@ -1,33 +1,27 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_10: 10.14.0 -> 10.15.0
-Date: Fri, 22 Aug 2025 00:00:33 +0000
-Message-ID: <435718.patch.601a1d80f192@nixpkgs.nixlore.dev>
-In-Reply-To: <435718@nixpkgs.nixlore.dev>
-References: <435718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu21: 21.0.4 -> 21.0.8
+Date: Fri, 22 Aug 2025 00:02:51 +0000
+Message-ID: <435705.c3212505146@nixpkgs.nixlore.dev>
+In-Reply-To: <435705@nixpkgs.nixlore.dev>
+References: <435705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435718/commits/601a1d80f1921210569ef3cdf96309ddac8539ed
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435705#issuecomment-3212505146
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 189f18727da5..abe35197b783 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.14.0";
--      hash = "sha256-KXU05l1YQkUFOcHoAiyIMateH+LrdGZHh6gVUZVC1iA=";
-+      version = "10.15.0";
-+      hash = "sha256-hMGeeI19fuJI5Ka3FS+Ou6D0/nOApfRDyhfXbAMAUtI=";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435705`
+Commit: `e811dbf9027d8c9c93443ff0c6ffa3cd99e87c16`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zulu (zulu21)
