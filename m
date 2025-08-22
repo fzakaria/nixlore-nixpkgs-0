@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grimblast: 0.1-unstable-2025-07-23 -> 0.1-unstable-2025-08-20
-Date: Fri, 22 Aug 2025 00:23:07 +0000
-Message-ID: <435722.patch.796cf793212a@nixpkgs.nixlore.dev>
-In-Reply-To: <435722@nixpkgs.nixlore.dev>
-References: <435722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graalvm-oracle_23: drop
+Date: Fri, 22 Aug 2025 00:28:01 +0000
+Message-ID: <435723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435722/commits/796cf793212a075acd9af7ad98aca3229bedf086
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435723
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grimblast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+GraalVM 23 is EOL and has been replaced by GraalVM 24.
 
-diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 4151a243a625..6ba590401fd2 100644
---- a/pkgs/by-name/gr/grimblast/package.nix
-+++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grimblast";
--  version = "0.1-unstable-2025-07-23";
-+  version = "0.1-unstable-2025-08-20";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "contrib";
--    rev = "6839b23345b71db17cd408373de4f5605bf589b8";
--    hash = "sha256-PFAJoEqQWMlo1J+yZb+4HixmhbRVmmNl58e/AkLYDDI=";
-+    rev = "04721247f417256ca96acf28cdfe946cf1006263";
-+    hash = "sha256-g7/g5o0spemkZCzPa8I21RgCmN0Kv41B5z9Z5HQWraY=";
-   };
- 
-   strictDeps = true;
+~~This is a child of PR #423224 which adds GraalVM Oracle 24. (and is marked _DRAFT_ since that one should be merged first)~~
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/435723
+base-commit: 3f078e495f172be43ae7379f006bbe300cca4158
