@@ -1,41 +1,55 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
-Date: Fri, 22 Aug 2025 18:41:50 +0000
-Message-ID: <435929.rc2294422434@nixpkgs.nixlore.dev>
-In-Reply-To: <435929.patch.5ff32763b233@nixpkgs.nixlore.dev>
-References: <435929@nixpkgs.nixlore.dev> <435929.patch.5ff32763b233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readest: 0.9.72 -> 0.9.75
+Date: Fri, 22 Aug 2025 18:43:45 +0000
+Message-ID: <435950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929#discussion_r2294422434
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435950
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-> @@ -15,19 +15,29 @@ jobs:
->        mergedSha: ${{ github.event.merge_group.head_sha }}
->        targetSha: ${{ github.event.merge_group.base_sha }}
->  
-> -  # This job's only purpose is to serve as a target for the "Required Status Checks" branch ruleset.
-> +  # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
+Changelog: https://github.com/readest/readest/releases/tag/v0.9.75
+Diff: https://github.com/readest/readest/compare/v0.9.72...v0.9.75
 
-> Posting the status manually allows us to avoid the strange "skipped == success" logic and properly skip the job for pull_request events in the next commit.
-> 
-> This should be much easier to understand than the previous logic.
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Amazing!! I'll be stealing this approach 😁 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The lack of a weird skipped job also means we could've chosen a better job name in hindsight. IDK how difficult transitioning would be now, though. Certainly not something to rush into in this PR, even if it is something we want to do _at all_.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-One question: how does this work when a successful status check was already posted, but we now have a (subsequent) cancelled or failing run? Can we "delete" the old status check or post a "failure" instead? Will it be automatically invalidated somehow?
+Add a :+1: [reaction] to [pull requests you find important].
 
-IDK how this will work with cancelled workflows. Ideally we'd want a subsequent cancelled run to remove or fail a prior "successful" status check. But I don't think that's possible to implement _reliably_?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-One nit with the commit message: "properly skip" is confusing, when "skip" "cancel" (etc) have their own connotations in GHA. Not sure the best phrasing, maybe we could say that we avoid running it at all?
-
-Although I'm skeptical that "not running" it will work as we intend. See above.
+GitHub: https://github.com/NixOS/nixpkgs/pull/435950
+base-commit: 8c68eb97112b0636fd9a58010852378edb68bde0
