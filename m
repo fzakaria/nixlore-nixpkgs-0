@@ -1,27 +1,19 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: 2.8.5 -> 2.8.11, add completion, adopt
-Date: Fri, 22 Aug 2025 19:31:42 +0000
-Message-ID: <435943.rc2294516813@nixpkgs.nixlore.dev>
-In-Reply-To: <435943.rc2294492026@nixpkgs.nixlore.dev>
-References: <435943@nixpkgs.nixlore.dev> <435943.rc2294492026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-08-14 -> 0-nightly-2025-08-22
+Date: Fri, 22 Aug 2025 19:41:19 +0000
+Message-ID: <435846.c3215425841@nixpkgs.nixlore.dev>
+In-Reply-To: <435846@nixpkgs.nixlore.dev>
+References: <435846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435943#discussion_r2294516813
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435846#issuecomment-3215425841
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/pkgs/composer-phar.nix b/pkgs/build-support/php/pkgs/composer-phar.nix
-> @@ -46,13 +50,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->      changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
->      description = "Dependency Manager for PHP, shipped from the PHAR file";
->      homepage = "https://getcomposer.org/";
->      license = lib.licenses.mit;
->      mainProgram = "composer";
-> -    maintainers = with lib.maintainers; [ ];
-> +    maintainers = with lib.maintainers; [ patka ];
->      platforms = lib.platforms.all;
+changelog: https://github.com/ruffle-rs/ruffle/compare/nightly-2025-08-14...nightly-2025-08-22
 
-Done
+- Release tag is added to `metainfo.xml`
+- version "0.1.0" -> "0.2.0-nightly.2025.8.22" in root Cargo.toml, should have follow-up PR to change `version`
+- More tests added :)
