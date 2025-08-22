@@ -1,39 +1,28 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: 2.6.2 -> 2.6.3
-Date: Fri, 22 Aug 2025 22:14:29 +0000
-Message-ID: <436005.patch.bafc202175ab@nixpkgs.nixlore.dev>
-In-Reply-To: <436005@nixpkgs.nixlore.dev>
-References: <436005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg_8{,-headless,-full}: init at 8.0
+Date: Fri, 22 Aug 2025 22:14:56 +0000
+Message-ID: <435958.rc2294840768@nixpkgs.nixlore.dev>
+In-Reply-To: <435958.patch.ded0cc94eefe@nixpkgs.nixlore.dev>
+References: <435958@nixpkgs.nixlore.dev> <435958.patch.ded0cc94eefe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436005/commits/bafc202175ab4d9917c1178c0a0117ecb1e5d080
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435958#discussion_r2294840768
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -803,10 +823,11 @@ stdenv.mkDerivation (
+> [...]
+>        perl
+>        pkg-config
+> -      yasm
+>      ]
+>      # Texinfo version 7.1 introduced breaking changes, which older versions of ffmpeg do not handle.
+>      ++ (if versionOlder version "5" then [ texinfo6 ] else [ texinfo ])
+> +    # 8.0 is only compatible with nasm, and we don't want to rebuild all older ffmpeg builds at this moment.
+> +    ++ (if versionOlder version "8.0" then [ yasm ] else [ nasm ])
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index de20003b7ca2..4a91d9b281ca 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -58,14 +58,14 @@
-   withSystemdUnits ? stdenv.hostPlatform.isLinux,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.6.2";
-+  version = "2.6.3";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XtU+oGynAnpwWTinwXVjtRYsTwIyAhkiRqY9CaOo7B0=";
-+    hash = "sha256-J6QHeukhtHHLx92NGtoOmPwq6gvL9eyVYBQiDD1cEDk=";
-     fetchSubmodules = true;
-   };
- 
+Same here. 
+Also nasm should only be needed on x86 and would do nothing on other architectures.
