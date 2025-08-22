@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig_0_15: init at 0.15.0
-Date: Fri, 22 Aug 2025 08:52:17 +0000
-Message-ID: <434988.c3213603902@nixpkgs.nixlore.dev>
-In-Reply-To: <434988@nixpkgs.nixlore.dev>
-References: <434988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot-builder: use pathlib.Path where possible
+Date: Fri, 22 Aug 2025 09:27:09 +0000
+Message-ID: <434767.merged.1755854829@nixpkgs.nixlore.dev>
+In-Reply-To: <434767@nixpkgs.nixlore.dev>
+References: <434767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434988#issuecomment-3213603902
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434767
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ddogfoodd sure why not, we'll probably need to pin everything to keep using zig_0_14, but making zig_0_15 default should be fine
+Merged into master as 30f409ed23dcdb80bec19340627343d8411af078.
