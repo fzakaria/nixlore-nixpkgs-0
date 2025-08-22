@@ -1,126 +1,202 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] {{view,list}res,smproxy,tab-window-manager,xauth,xbacklight}: refactor and move to pkgs/by-name from xorg namespace
-Date: Fri, 22 Aug 2025 21:06:56 +0000
-Message-ID: <435981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] viewres: refactor and move to pkgs/by-name from xorg namespace
+Date: Fri, 22 Aug 2025 21:06:57 +0000
+Message-ID: <435981.patch.5684229ccf75@nixpkgs.nixlore.dev>
+In-Reply-To: <435981@nixpkgs.nixlore.dev>
+References: <435981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435981/commits/5684229ccf75fbd05a219c51ccba781027c4d7ae
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-twm is unfortunately already used for a tmux workspace manager so i had to rename it
-some repos call it xorg-twm on repology so that is what i chose initially
-other ideas: x11-twm, twm-xorg, twm-x11, tab-window-manager, toms-window-manager (this hasn't been the name since 1989 but it seems to have stuck around since this is the name i knew it as lol)
-
-this is the script i use to get the packages that don't depend on other xorg packages:
-```nix
-let
-  inherit (import <nixpkgs> { }) lib;
-
-  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
-
-  pkgs =
-    (import ./default.nix { }).xorg
-    |> lib.filterAttrs (
-      n: v:
-      lib.isAttrs v
-      && v ? pname
-      && !lib.elem n done
-      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem v.pname done
-      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-      && !lib.elem (lib.toLower n) done
-      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
-    );
-
-  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
-
-  filteredPkgs =
-    pkgs
-    |> lib.filterAttrs (
-      n: v:
-      true
-      # && !v.meta.unfree
-      # && !v.meta.broken
-      # && !v.meta.unsupported
-      # && !lib.hasPrefix "font" n
-      && !lib.hasPrefix "xf86" n
-    );
-in
-filteredPkgs
-# get deps
-|> lib.mapAttrs (
-  _: v:
-  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
-)
-# filter deps for xorg packages
-|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
-# map deps to list and count
-|> lib.mapAttrsToList (
-  name: value: {
-    inherit name;
-    deps = map (x: x.pname or "error") value |> lib.unique;
-    count = lib.length value;
-  }
-)
-# sort
-|> lib.sort (
-  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
-)
-|> lib.reverseList
-# represent as string
-|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
-```
-you can call it like this to get a nice output:
-```sh
-nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] x86_64-linux static
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - as far as  they are testable inside a wayland compositor
-  - mostly only the help output or something
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] ran passthru.updateScript
-- [x] ran nixpkgs-hammer
-- [x] ran nix-check-deps
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/viewres/package.nix           | 57 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 46 +--------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  2 -
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 61 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/vi/viewres/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435981
-base-commit: 7c7e9fb2b0f64eaad8f99c20ea6662840ecfc776
+diff --git a/pkgs/by-name/vi/viewres/package.nix b/pkgs/by-name/vi/viewres/package.nix
+new file mode 100644
+index 000000000000..5875c008db9a
+--- /dev/null
++++ b/pkgs/by-name/vi/viewres/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  xorgproto,
++  libxaw,
++  libxmu,
++  libxt,
++  wrapWithXFileSearchPathHook,
++  writeScript,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "viewres";
++  version = "1.0.8";
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/app/viewres-${finalAttrs.version}.tar.xz";
++    hash = "sha256-SyIcKxAzkLFmYzYSuav4A2y76QYF29ijfPKjd/orbNI=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapWithXFileSearchPathHook
++  ];
++
++  buildInputs = [
++    xorgproto
++    libxaw
++    libxmu
++    libxt
++  ];
++
++  installFlags = [ "appdefaultdir=$(out)/share/X11/app-defaults" ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++  };
++
++  meta = {
++    description = "Displays a tree showing the widget class hierarchy of the Athena Widget Set (libxaw)";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/viewres";
++    license = lib.licenses.x11;
++    mainProgram = "viewres";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 15acd52e9e48..f3922400d8d6 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -52,6 +52,7 @@
+   sessreg,
+   transset,
+   util-macros,
++  viewres,
+   xbitmaps,
+   xcb-proto,
+   xcmsdb,
+@@ -97,6 +98,7 @@ self: with self; {
+     pixman
+     sessreg
+     transset
++    viewres
+     xbitmaps
+     xcmsdb
+     xcursorgen
+@@ -2478,50 +2480,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  viewres = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      libXaw,
+-      libXmu,
+-      xorgproto,
+-      libXt,
+-      wrapWithXFileSearchPathHook,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "viewres";
+-      version = "1.0.8";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/app/viewres-1.0.8.tar.xz";
+-        sha256 = "1lkc5gx7g8zjgjixinq50vlvnv03z2mvj4incdkb341k20miq8jb";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [
+-        pkg-config
+-        wrapWithXFileSearchPathHook
+-      ];
+-      buildInputs = [
+-        libXaw
+-        libXmu
+-        xorgproto
+-        libXt
+-      ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ ];
+-        platforms = lib.platforms.unix;
+-      };
+-    })
+-  ) { };
+-
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   x11perf = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 0abd26780af1..ecd50325215d 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -368,6 +368,7 @@ print OUT <<EOF;
+   sessreg,
+   transset,
+   util-macros,
++  viewres,
+   xbitmaps,
+   xcb-proto,
+   xcmsdb,
+@@ -413,6 +414,7 @@ self: with self; {
+     pixman
+     sessreg
+     transset
++    viewres
+     xbitmaps
+     xcmsdb
+     xcursorgen
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index df416c019038..101df4d4dd7e 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -325,8 +325,6 @@ self: super:
+   oclock = addMainProgram super.oclock { };
+   smproxy = addMainProgram super.smproxy { };
+ 
+-  viewres = addMainProgram super.viewres { };
+-
+   x11perf = super.x11perf.overrideAttrs (attrs: {
+     buildInputs = attrs.buildInputs ++ [
+       freetype
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index c9e2c7583076..1d069a172a06 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -8,7 +8,6 @@ mirror://xorg/individual/app/oclock-1.0.6.tar.xz
+ mirror://xorg/individual/app/setxkbmap-1.3.4.tar.xz
+ mirror://xorg/individual/app/smproxy-1.0.8.tar.xz
+ mirror://xorg/individual/app/twm-1.0.13.1.tar.xz
+-mirror://xorg/individual/app/viewres-1.0.8.tar.xz
+ mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
+ mirror://xorg/individual/app/xauth-1.1.4.tar.xz
+ mirror://xorg/individual/app/xbacklight-1.2.4.tar.xz
