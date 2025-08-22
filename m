@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci/github-script/commits: fix not-cherry-picked-because regex
-Date: Fri, 22 Aug 2025 07:29:06 +0000
-Message-ID: <435801.r3143438747@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 07:33:04 +0000
+Message-ID: <435801.merged.1755847984@nixpkgs.nixlore.dev>
 In-Reply-To: <435801@nixpkgs.nixlore.dev>
 References: <435801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435801#pullrequestreview-3143438747
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435801
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Merged into master as 66f721c9d2de1dc54d1bd925892e3c89b37f534d.
