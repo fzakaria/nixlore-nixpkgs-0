@@ -1,55 +1,76 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caddy: 2.10.0 -> 2.10.2
-Date: Fri, 22 Aug 2025 17:16:22 +0000
-Message-ID: <435931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] caddy: 2.10.0 -> 2.10.1
+Date: Fri, 22 Aug 2025 17:16:23 +0000
+Message-ID: <435931.patch.5500e4adb93d@nixpkgs.nixlore.dev>
+In-Reply-To: <435931@nixpkgs.nixlore.dev>
+References: <435931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435931/commits/5500e4adb93d838455a12e990148ca9432600eed
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/caddyserver/caddy/releases/tag/v2.10.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/caddy.nix             |  2 +-
+ pkgs/by-name/ca/caddy/package.nix | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435931
-base-commit: a1ef2a8f93c73d0ba2462a987a344f85eea0e8ac
+diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
+index 357ebe77f060..7f55fffee6f0 100644
+--- a/nixos/tests/caddy.nix
++++ b/nixos/tests/caddy.nix
+@@ -74,7 +74,7 @@
+           services.caddy = {
+             package = pkgs.caddy.withPlugins {
+               plugins = [ "github.com/caddyserver/replace-response@v0.0.0-20241211194404-3865845790a7" ];
+-              hash = "sha256-BJ+//h/bkj6y2Zhxas8oJyrryiTDR2Qpz7+VloqrbwQ=";
++              hash = "sha256-Da1XSih/yRehXZhvrv3wGp1OEouE7W8WQrdohz9rehQ=";
+             };
+             configFile = pkgs.writeText "Caddyfile" ''
+               {
+diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+index 7e01ddc7a67c..a8cb59e37b8b 100644
+--- a/pkgs/by-name/ca/caddy/package.nix
++++ b/pkgs/by-name/ca/caddy/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   callPackage,
+   fetchFromGitHub,
+   nixosTests,
+@@ -10,15 +10,15 @@
+   stdenv,
+ }:
+ let
+-  version = "2.10.0";
++  version = "2.10.1";
+   dist = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "dist";
+     tag = "v${version}";
+-    hash = "sha256-us1TnszA/10OMVSDsNvzRb6mcM4eMR3pQ5EF4ggA958=";
++    hash = "sha256-D1qI7TDJpSvtgpo1FsPZk6mpqRvRharFZ8soI7Mn3RE=";
+   };
+ in
+-buildGoModule {
++buildGo125Module {
+   pname = "caddy";
+   inherit version;
+ 
+@@ -26,10 +26,10 @@ buildGoModule {
+     owner = "caddyserver";
+     repo = "caddy";
+     tag = "v${version}";
+-    hash = "sha256-hzDd2BNTZzjwqhc/STbSAHnNlP7g1cFuMehqU1LumQE=";
++    hash = "sha256-6E4l84UKLz3OxAj5M5CGj1elp9A7jyaoin5Gi/O0y0A=";
+   };
+ 
+-  vendorHash = "sha256-9Iu4qmBVkGeSAywLgQuDR7y+TwCBqwhVxhfaXhCDnUc=";
++  vendorHash = "sha256-wjcmWKVmLBAybILUi8tKEDnFbhtybf042ODH7jEq6r8=";
+ 
+   subPackages = [ "cmd/caddy" ];
+ 
