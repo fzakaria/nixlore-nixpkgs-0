@@ -1,43 +1,78 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci: remove python-updates from development branches
-Date: Fri, 22 Aug 2025 15:20:53 +0000
-Message-ID: <435911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci: remove python-updates from development branches
+Date: Fri, 22 Aug 2025 15:20:54 +0000
+Message-ID: <435911.patch.55b046451c11@nixpkgs.nixlore.dev>
+In-Reply-To: <435911@nixpkgs.nixlore.dev>
+References: <435911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435911/commits/55b046451c118c858e8ae3aa6dd9b198bf0f6704
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The python-updates branch is not a "development" branch in the sense of ci/README.md's classification. That's because it allows force pushes. When rewrites are possible, cherry-picking from this branch should not be allowed, because the commit references will potentially end up out of sync.
+The python-updates branch is not a "development" branch in the sense of
+ci/README.md's classification. That's because it allows force pushes.
+When rewrites are possible, cherry-picking from this branch should not
+be allowed, because the commit references will potentially end up out of
+sync.
 
-These kind of branches are now termed "Work-in-Progress" branches. Up until recently these branches didn't work well for Pull Requests targeting them, because Eval wouldn't run on them with a push event and thus, Eval in the PR couldn't succeed either. That's now [fixed](https://github.com/NixOS/nixpkgs/pull/435535), PRs towards *any* WIP branch should work correctly.
-
-Related discussion in https://github.com/NixOS/org/issues/118.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These kind of branches are now termed "Work-in-Progress" branches. Up
+until recently these branches didn't work well for Pull Requests
+targeting them, because Eval wouldn't run on them with a push event and
+thus, Eval in the PR couldn't succeed either. That's now fixed, PRs
+towards *any* WIP branch should work correctly.
 ---
+ .github/workflows/push.yml          | 1 -
+ ci/README.md                        | 2 +-
+ ci/request-reviews/dev-branches.txt | 1 -
+ ci/supportedBranches.js             | 1 -
+ 4 files changed, 1 insertion(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/435911
-base-commit: 17ef695a1ebfd1e51d1782651b1578cdabbc2f4d
+diff --git a/.github/workflows/push.yml b/.github/workflows/push.yml
+index 265f0fba8927..4031c3a9cc6f 100644
+--- a/.github/workflows/push.yml
++++ b/.github/workflows/push.yml
+@@ -13,7 +13,6 @@ on:
+       - release-*
+       - staging-*
+       - haskell-updates
+-      - python-updates
+ 
+ permissions: {}
+ 
+diff --git a/ci/README.md b/ci/README.md
+index c55d0ca62d07..797f231aea62 100644
+--- a/ci/README.md
++++ b/ci/README.md
+@@ -36,7 +36,7 @@ For the purposes of CI, branches in the NixOS/nixpkgs repository are classified
+   - Pull Requests required.
+   - Long-lived, no deletion, no force push.
+ - **Secondary development** branches
+-  - `staging-` prefix, `haskell-updates` and `python-updates`
++  - `staging-` prefix and `haskell-updates`
+   - Pull Requests normally required, except when merging development branches into each other.
+   - Long-lived, no deletion, no force push.
+ - **Work-In-Progress** branches
+diff --git a/ci/request-reviews/dev-branches.txt b/ci/request-reviews/dev-branches.txt
+index 9e0609e325ec..b34092546f18 100644
+--- a/ci/request-reviews/dev-branches.txt
++++ b/ci/request-reviews/dev-branches.txt
+@@ -6,4 +6,3 @@ staging
+ release-*
+ staging-*
+ haskell-updates
+-python-updates
+diff --git a/ci/supportedBranches.js b/ci/supportedBranches.js
+index d1a826e89147..fd7dcc9144f3 100755
+--- a/ci/supportedBranches.js
++++ b/ci/supportedBranches.js
+@@ -9,7 +9,6 @@ const typeConfig = {
+   staging: ['development', 'secondary'],
+   'staging-next': ['development', 'secondary'],
+   'haskell-updates': ['development', 'secondary'],
+-  'python-updates': ['development', 'secondary'],
+   nixos: ['channel'],
+   nixpkgs: ['channel'],
+ }
