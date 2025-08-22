@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydsdl: 1.22.0 -> 1.22.2
-Date: Fri, 22 Aug 2025 07:26:35 +0000
-Message-ID: <435802.patch.15d19163c39b@nixpkgs.nixlore.dev>
-In-Reply-To: <435802@nixpkgs.nixlore.dev>
-References: <435802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libg15render: add standard headers to fix build with GCC 14
+Date: Fri, 22 Aug 2025 07:27:14 +0000
+Message-ID: <435706.c3213363547@nixpkgs.nixlore.dev>
+In-Reply-To: <435706@nixpkgs.nixlore.dev>
+References: <435706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435802/commits/15d19163c39beee42598edc07b9dc55ec6a40382
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435706#issuecomment-3213363547
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydsdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pydsdl/default.nix b/pkgs/development/python-modules/pydsdl/default.nix
-index 6e12ee548ea1..3c44802e1cf8 100644
---- a/pkgs/development/python-modules/pydsdl/default.nix
-+++ b/pkgs/development/python-modules/pydsdl/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydsdl";
--  version = "1.22.0";
-+  version = "1.22.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OpenCyphal";
-     repo = "pydsdl";
-     tag = version;
--    hash = "sha256-Q6Zt7qiFZvTK2pF4nWfHbjwQHZffzKOad6X/HQ94EUo=";
-+    hash = "sha256-JQE7e735arclu7avLu0Nf/ecULd0wuPmxyO3DtDsxLs=";
-   };
- 
-   build-system = [ setuptools ];
+Very nice, thank you so much for this. I don't have the required hardware for this, but I'm guessing you do. Feel like taking on a more active maintainer role? `g15daemon` badly needs some cleaning up.
