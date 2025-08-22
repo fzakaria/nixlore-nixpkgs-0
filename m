@@ -1,99 +1,92 @@
 From: "algorithmiker" <104317939+algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tango-cpp: init at 10.1.1
-Date: Fri, 22 Aug 2025 17:00:34 +0000
-Message-ID: <435928.patch.a8232d04bb65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tango-database: init at 5.25
+Date: Fri, 22 Aug 2025 17:00:35 +0000
+Message-ID: <435928.patch.1b23d3eddfb4@nixpkgs.nixlore.dev>
 In-Reply-To: <435928@nixpkgs.nixlore.dev>
 References: <435928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928/commits/a8232d04bb65be8da7a1f599877d14adabbd9b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928/commits/1b23d3eddfb44a2bb9f9221531cf2fea68923b0e
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the repo name for this is cppTango, but it is convenient to call
-it tango-cpp for easier discoverability (tango-* will list all
-tango-related packages).
-The AUR [1] calls it tango-cpp likewise,
-Debian [2] calls it libtango10.
-
-[1]: https://aur.archlinux.org/packages/tango-database
-[2]: https://packages.debian.org/sid/libtango10
-
-Of course, the package entry can always be renamed in the future.
-
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/ta/tango-cpp/package.nix | 63 +++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ta/tango-cpp/package.nix
+ pkgs/by-name/ta/tango-database/package.nix | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tango-database/package.nix
 
-diff --git a/pkgs/by-name/ta/tango-cpp/package.nix b/pkgs/by-name/ta/tango-cpp/package.nix
+diff --git a/pkgs/by-name/ta/tango-database/package.nix b/pkgs/by-name/ta/tango-database/package.nix
 new file mode 100644
-index 000000000000..4940bf661168
+index 000000000000..b23b5e96cd01
 --- /dev/null
-+++ b/pkgs/by-name/ta/tango-cpp/package.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/ta/tango-database/package.nix
+@@ -0,0 +1,67 @@
 +{
 +  stdenv,
 +  lib,
 +  cmake,
 +  cppzmq,
-+  curl,
 +  fetchFromGitLab,
-+  fetchpatch,
 +  libjpeg,
++  mariadb,
++  mariadb-connector-c,
 +  omniorb,
-+  openssl,
 +  opentelemetry-cpp,
 +  protobuf,
-+  tango-idl,
-+  zeromq,
++  tango-cpp,
 +}:
++
++# NOTE: You need to manually set up the database structure to run Tango successfully.
++# See $out/share/tango/db/create_db.sh
 +stdenv.mkDerivation rec {
-+  pname = "tango-cpp";
-+  version = "10.1.1";
++  pname = "tango-database";
++  version = "5.25";
 +
 +  src = fetchFromGitLab {
 +    owner = "tango-controls";
-+    repo = "cppTango";
-+    tag = version;
++    repo = "TangoDatabase";
++    tag = "Database-Release-${version}";
 +    fetchSubmodules = true;
-+    hash = "sha256-Edv7ZGnESjpuwt0Hentl0qgV2PfBgXWED7v9pUvTW0o=";
++    hash = "sha256-hu2TIPxXyUtLK3bHFHuBYho23TGLkmsHfxEabsjsvmE=";
 +  };
-+
-+  patches = [
-+    # corresponds to PR https://gitlab.com/tango-controls/cppTango/-/merge_requests/1525
-+    (fetchpatch {
-+      url = "https://gitlab.com/tango-controls/cppTango/-/commit/66bd2d9deb79fb557eb2314376f9559e7476d3a1.patch";
-+      hash = "sha256-ZUcBS4apVfXmXKnpGOQJ9DF8t79qJ2yqKXwaseiOC6U=";
-+    })
-+  ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    cppzmq
-+    tango-idl
 +  ];
 +
 +  buildInputs = [
-+    curl
++    cppzmq
 +    libjpeg
++    mariadb.client
++    mariadb-connector-c.dev
 +    omniorb
-+    openssl
 +    (opentelemetry-cpp.override {
 +      enableGrpc = true;
 +      enableHttp = true;
 +    })
 +    protobuf
-+    zeromq
++    tango-cpp
 +  ];
 +
++  # their FindMySQL.cmake fails to find these libraries,
++  # maybe because mariadb-connector-c puts its libraries into $out/lib/mariadb, not $out/lib?
++  cmakeFlags = [
++    "-DMySQL_INCLUDE_DIR=${mariadb-connector-c.dev}/include/mysql"
++    "-DMySQL_LIBRARY_DEBUG=${mariadb-connector-c}/lib/mariadb/libmariadb.so"
++    "-DMySQL_LIBRARY_RELEASE=${mariadb-connector-c}/lib/mariadb/libmariadb.so"
++  ];
++
++  postFixup = ''
++    patchelf --add-rpath ${mariadb-connector-c}/lib/mariadb $out/bin/Databaseds
++  '';
++
 +  meta = {
-+    description = "Tango Distributed Control System - C++ library";
-+    homepage = "https://gitlab.com/tango-controls/cppTango";
-+    license = lib.licenses.lgpl3;
++    description = "Tango distributed control system - database server";
++    homepage = "https://gitlab.com/tango-controls/TangoDatabase";
++    license = lib.licenses.gpl3Plus;
 +    platforms = lib.platforms.linux;
 +    maintainers = [ lib.maintainers.gilice ];
 +  };
