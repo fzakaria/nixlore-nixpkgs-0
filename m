@@ -1,17 +1,26 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ciderpress2: init at 1.1.0
-Date: Sat, 23 Aug 2025 18:03:03 +0000
-Message-ID: <436246.c3217229532@nixpkgs.nixlore.dev>
-In-Reply-To: <436246@nixpkgs.nixlore.dev>
-References: <436246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: fix sysinfo redefinition with musl
+Date: Sat, 23 Aug 2025 18:05:14 +0000
+Message-ID: <436237.rc2296246559@nixpkgs.nixlore.dev>
+In-Reply-To: <436237.rc2296244267@nixpkgs.nixlore.dev>
+References: <436237@nixpkgs.nixlore.dev> <436237.rc2296244267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436246#issuecomment-3217229532
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436237#discussion_r2296246559
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update commit message and PR title
+> diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+> @@ -24,6 +25,15 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-igjjwirg3O5mC3DzGCAO9OgrH2drnE/gV6NH7ZLNnFE=";
+>    };
+>  
+> +  patches = [
+> +    # Fix redefinition when using linux/netlink.h from libbpf with musl
+> +    # https://github.com/libbpf/libbpf/pull/919
+> +    (fetchpatch {
+> +      url = "https://github.com/yuyuyureka/libbpf/commit/448f3f2e2065a5ef20010133dae58c5311ecc538.patch";
 
-`CiderPress2: 1.1.0` to `ciderpress2: init at 1.1.0`
+I believe the pkgs/README.md calls out using a url like https://github.com/libbpf/libbpf/pull/919.patch, as this can indeed change over time, but not when I have referenced one specific commit.
