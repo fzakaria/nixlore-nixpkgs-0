@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngtcp2-gnutls: 1.14.0 -> 1.15.0
-Date: Sat, 23 Aug 2025 07:54:47 +0000
-Message-ID: <436112.patch.21dda58bd7d9@nixpkgs.nixlore.dev>
-In-Reply-To: <436112@nixpkgs.nixlore.dev>
-References: <436112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
+Date: Sat, 23 Aug 2025 07:58:26 +0000
+Message-ID: <436106.c3216549827@nixpkgs.nixlore.dev>
+In-Reply-To: <436106@nixpkgs.nixlore.dev>
+References: <436106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436112/commits/21dda58bd7d947ba1ee05bcca222d49eacc109d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#issuecomment-3216549827
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> `sphinx-reredirects` is broken in a similar way
 
-diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index 66d343bac07d..2576638a9b9f 100644
---- a/pkgs/development/libraries/ngtcp2/gnutls.nix
-+++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
-     rev = "v${version}";
--    hash = "sha256-TpfCfVhguFbTqQiY+zl6Kn7fsIQHR1tvNC4YLkxmBis=";
-+    hash = "sha256-/4nnKkc50Dye3fTRPDr3YnjpwBOM9WpgS123y72O/Qo=";
-   };
- 
-   outputs = [
+@LordGrimmauld Unfortunately, there are no packages in my configuration that would depend on `sphinx-reredirects`
