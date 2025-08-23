@@ -1,19 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbake: 1.3.1 -> 1.4.1.pre
-Date: Sat, 23 Aug 2025 12:44:24 +0000
-Message-ID: <436022.r3148042095@nixpkgs.nixlore.dev>
-In-Reply-To: <436022@nixpkgs.nixlore.dev>
-References: <436022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda-client: 25.2.1 -> 25.2.2
+Date: Sat, 23 Aug 2025 13:01:38 +0000
+Message-ID: <436055.merged.1755954098@nixpkgs.nixlore.dev>
+In-Reply-To: <436055@nixpkgs.nixlore.dev>
+References: <436055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436022#pullrequestreview-3148042095
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436055
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+Merged into master as 08467c301e5834362e74851c1a641694819ba78d.
