@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ibus: Fix cross `No package 'wayland-scanner' found`
-Date: Sat, 23 Aug 2025 15:59:15 +0000
-Message-ID: <434998.closed.1755964755@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 15:59:16 +0000
+Message-ID: <434998.reopened.1755964756@nixpkgs.nixlore.dev>
 In-Reply-To: <434998@nixpkgs.nixlore.dev>
 References: <434998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
