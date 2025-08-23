@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "Merge remote-tracking branch 'origin/master' into staging-next"
-Date: Sat, 23 Aug 2025 15:44:47 +0000
-Message-ID: <436200.merged.1755963887@nixpkgs.nixlore.dev>
-In-Reply-To: <436200@nixpkgs.nixlore.dev>
-References: <436200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linux_6_16: 6.16.2 -> 6.16.3
+Date: Sat, 23 Aug 2025 15:45:17 +0000
+Message-ID: <436223.merged.1755963917@nixpkgs.nixlore.dev>
+In-Reply-To: <436223@nixpkgs.nixlore.dev>
+References: <436223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436200
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436223
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3827cdfe2a33ed148949c17092d059996b80e2c8.
+Merged into release-25.05 as e51271eb201567cc0152d3f173e1bb3c12e58eb7.
