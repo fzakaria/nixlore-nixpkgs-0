@@ -1,55 +1,58 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "Tom Jankauski" <tomjankauski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cupy: update to work with python 3.13
-Date: Sat, 23 Aug 2025 03:11:05 +0000
-Message-ID: <436062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cupy: update to work with python 3.13
+Date: Sat, 23 Aug 2025 03:11:06 +0000
+Message-ID: <436062.patch.dfb48d6246fb@nixpkgs.nixlore.dev>
+In-Reply-To: <436062@nixpkgs.nixlore.dev>
+References: <436062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436062/commits/dfb48d6246fb171c78f115b3b7a2f3baa25031e4
 X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates cupy package to work with python 3.13. This required switching to the newer cython and updating cupy.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/cupy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436062
-base-commit: bf76412ead0fbe388672c37c1cf9cbc61c6a6318
+diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+index a8f0cde1f0ca..a3212a7618de 100644
+--- a/pkgs/development/python-modules/cupy/default.nix
++++ b/pkgs/development/python-modules/cupy/default.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  cython_0,
++  cython,
+   fastrlock,
+   numpy,
+   wheel,
+@@ -58,7 +58,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "cupy";
+-  version = "13.3.0";
++  version = "13.6.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -69,7 +69,7 @@ buildPythonPackage rec {
+     owner = "cupy";
+     repo = "cupy";
+     tag = "v${version}";
+-    hash = "sha256-eQZwOGCaWZ4b0JCHZlrPHVQVXQwSkibHb02j0czAMt8=";
++    hash = "sha256-nU3VL0MSCN+mI5m7C5sKAjBSL6ybM6YAk5lJiIDY0ck=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -87,7 +87,7 @@ buildPythonPackage rec {
+     setuptools
+     wheel
+     addDriverRunpath
+-    cython_0
++    cython
+     cudaPackages.cuda_nvcc
+   ];
+ 
