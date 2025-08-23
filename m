@@ -1,15 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.packages.linux_6_12.system76-io: missing system76-thelio-io.ko module
-Date: Sat, 23 Aug 2025 21:14:17 +0000
-Message-ID: <436053.c3217418075@nixpkgs.nixlore.dev>
-In-Reply-To: <436053@nixpkgs.nixlore.dev>
-References: <436053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchNextcloudApp: add sha512
+Date: Sat, 23 Aug 2025 21:46:59 +0000
+Message-ID: <435930.c3217431731@nixpkgs.nixlore.dev>
+In-Reply-To: <435930@nixpkgs.nixlore.dev>
+References: <435930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436053#issuecomment-3217418075
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435930#issuecomment-3217431731
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think that is correct.
+> Commit message should say `fetchNextcloudApp`.
+
+Done @dotlambda, could you please check again?
