@@ -1,25 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: replace `fetchFromSavannah` with mirror; adjust build
-Date: Sat, 23 Aug 2025 19:28:09 +0000
-Message-ID: <436020.rc2296276313@nixpkgs.nixlore.dev>
-In-Reply-To: <436020.rc2296231463@nixpkgs.nixlore.dev>
-References: <436020@nixpkgs.nixlore.dev> <436020.rc2296231463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cupy: 13.5.1 -> 13.6.0
+Date: Sat, 23 Aug 2025 19:31:06 +0000
+Message-ID: <436048.merged.1755977466@nixpkgs.nixlore.dev>
+In-Reply-To: <436048@nixpkgs.nixlore.dev>
+References: <436048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436020#discussion_r2296276313
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436048
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -247,11 +249,6 @@ mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->      makeWrapper
->      pkg-config
-> -  ]
-> -  ++ lib.optionals (variant == "macport") [
-> -    texinfo
-> -  ]
-
-Understood.
+Merged into master as a3d36c87615581203615de892b46b55a3045c336.
