@@ -1,34 +1,55 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "mimvoid" <mimvoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tqdm-multiprocess: disable updateScript
-Date: Sat, 23 Aug 2025 01:39:43 +0000
-Message-ID: <436040.patch.f31fad47e812@nixpkgs.nixlore.dev>
-In-Reply-To: <436040@nixpkgs.nixlore.dev>
-References: <436040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arttime: init at 2.5.0
+Date: Sat, 23 Aug 2025 01:42:44 +0000
+Message-ID: <436041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436040/commits/f31fad47e8127344f99bafdb6f5be92362bfad9f
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436041
+X-GitHub-Login: mimvoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default updater fails, and it's hard or impossible to implement an
-updater. Not worth the effort.
----
- pkgs/development/python-modules/tqdm-multiprocess/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+[Arttime](https://github.com/poetaman/arttime) is a feature-rich clock/timer/pattern-based time manager in the terminal with curated text-art.
 
-diff --git a/pkgs/development/python-modules/tqdm-multiprocess/default.nix b/pkgs/development/python-modules/tqdm-multiprocess/default.nix
-index 812a694078d0..e01b5cc0fa0f 100644
---- a/pkgs/development/python-modules/tqdm-multiprocess/default.nix
-+++ b/pkgs/development/python-modules/tqdm-multiprocess/default.nix
-@@ -32,6 +32,9 @@ buildPythonPackage {
-     "tqdm_multiprocess"
-   ];
- 
-+  # pypi is broken; github has no tags; the package haven't seen updates for years
-+  passthru.updateScript = null;
-+
-   meta = {
-     description = "Support multiple worker processes, each with multiple tqdm progress bars, displaying them cleanly through the main process";
-     homepage = "https://github.com/EleutherAI/tqdm-multiprocess";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436041
+base-commit: 3d4b61b07786480f01be030632f9935ece068d8b
