@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: 2025-08-05 -> 2025-08-12
-Date: Sat, 23 Aug 2025 12:35:57 +0000
-Message-ID: <433758.merged.1755952557@nixpkgs.nixlore.dev>
-In-Reply-To: <433758@nixpkgs.nixlore.dev>
-References: <433758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.guestfs: 1.56.1 -> 1.56.2
+Date: Sat, 23 Aug 2025 12:42:33 +0000
+Message-ID: <433860.merged.1755952953@nixpkgs.nixlore.dev>
+In-Reply-To: <433860@nixpkgs.nixlore.dev>
+References: <433860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433758
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433860
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a01bb5d5549623acd7749cdead644b746eafeda8.
+Merged into master as 6e422b2736e7cc42c134321e627413f992c7ef31.
