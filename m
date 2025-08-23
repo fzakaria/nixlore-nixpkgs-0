@@ -1,17 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: per arch derivation
-Date: Sat, 23 Aug 2025 10:57:25 +0000
-Message-ID: <434672.r3147702952@nixpkgs.nixlore.dev>
-In-Reply-To: <434672@nixpkgs.nixlore.dev>
-References: <434672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.12.3 -> 0.12.4
+Date: Sat, 23 Aug 2025 11:41:13 +0000
+Message-ID: <434568.c3216768527@nixpkgs.nixlore.dev>
+In-Reply-To: <434568@nixpkgs.nixlore.dev>
+References: <434568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434672#pullrequestreview-3147702952
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434568#issuecomment-3216768527
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Why can't I merge?
+I'm one of the maintainers, the pr author and committer?
