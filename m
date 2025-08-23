@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] favirecon: 1.0.0 -> 1.0.1
-Date: Sat, 23 Aug 2025 07:31:20 +0000
-Message-ID: <435894.closed.1755934280@nixpkgs.nixlore.dev>
-In-Reply-To: <435894@nixpkgs.nixlore.dev>
-References: <435894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autotrash: refactor
+Date: Sat, 23 Aug 2025 07:32:26 +0000
+Message-ID: <436002.c3216534745@nixpkgs.nixlore.dev>
+In-Reply-To: <436002@nixpkgs.nixlore.dev>
+References: <436002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435894
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436002#issuecomment-3216534745
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oh well not even had time to look at it :sweat_smile:
