@@ -1,15 +1,32 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.packages.linux_6_12.system76-io: missing system76-thelio-io.ko module
-Date: Sat, 23 Aug 2025 15:56:46 +0000
-Message-ID: <436053.c3217136126@nixpkgs.nixlore.dev>
-In-Reply-To: <436053@nixpkgs.nixlore.dev>
-References: <436053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lsp-tree-sitter: 0.0.17 -> 0.0.18, unbreak
+Date: Sat, 23 Aug 2025 16:08:02 +0000
+Message-ID: <435923.c3217142792@nixpkgs.nixlore.dev>
+In-Reply-To: <435923@nixpkgs.nixlore.dev>
+References: <435923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436053#issuecomment-3217136126
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435923#issuecomment-3217142792
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report! It looks like the difference is system76-io.ko vs system76-thelio-io.ko.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435923`
+Commit: `9003d59c058abc7183ef39f5a171cbbf9ae5dacb`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- autotools-language-server
+- autotools-language-server.dist
+- python312Packages.lsp-tree-sitter
+- python312Packages.lsp-tree-sitter.dist
+- python313Packages.lsp-tree-sitter
+- python313Packages.lsp-tree-sitter.dist
