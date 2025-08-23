@@ -1,22 +1,92 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.05] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
-Date: Sat, 23 Aug 2025 14:07:04 +0000
-Message-ID: <436204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] jre: fix missing `meta`, simplify the expression
+Date: Sat, 23 Aug 2025 14:07:05 +0000
+Message-ID: <436204.patch.c49861a97976@nixpkgs.nixlore.dev>
+In-Reply-To: <436204@nixpkgs.nixlore.dev>
+References: <436204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436204/commits/c49861a97976b8807b12b9a690557274b95a254e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #422077.
-
-Note: This is needed to unblock #434304.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 73661d9fb41c06ea7399eeb08972bf9792997b0b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436204
-base-commit: 8812200d3791ca9fb661e18f9a2eb6d603666016
+ pkgs/development/compilers/openjdk/jre.nix | 55 ++++++++++++----------
+ 1 file changed, 30 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
+index 2370774cef29..9e9498f4d6dc 100644
+--- a/pkgs/development/compilers/openjdk/jre.nix
++++ b/pkgs/development/compilers/openjdk/jre.nix
+@@ -7,38 +7,43 @@
+   modules ? [ "java.base" ],
+ }:
+ 
+-let
+-  jre = stdenv.mkDerivation {
+-    pname = "${jdk.pname}-minimal-jre";
+-    version = jdk.version;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "${jdk.pname}-minimal-jre";
++  version = jdk.version;
+ 
+-    nativeBuildInputs = [ jdkOnBuild ];
+-    buildInputs = [ jdk ];
+-    strictDeps = true;
++  nativeBuildInputs = [ jdkOnBuild ];
++  buildInputs = [ jdk ];
++  strictDeps = true;
+ 
+-    dontUnpack = true;
++  dontUnpack = true;
+ 
+-    # Strip more heavily than the default '-S', since if you're
+-    # using this derivation you probably care about this.
+-    stripDebugFlags = [ "--strip-unneeded" ];
++  # Strip more heavily than the default '-S', since if you're
++  # using this derivation you probably care about this.
++  stripDebugFlags = [ "--strip-unneeded" ];
+ 
+-    buildPhase = ''
+-      runHook preBuild
++  buildPhase = ''
++    runHook preBuild
+ 
+-      jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
++    jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
+ 
+-      runHook postBuild
+-    '';
++    runHook postBuild
++  '';
+ 
+-    dontInstall = true;
++  dontInstall = true;
+ 
+-    passthru = {
+-      home = "${jre}";
+-      tests = {
+-        jre_minimal-hello = callPackage ./tests/test_jre_minimal.nix { };
+-        jre_minimal-hello-logging = callPackage ./tests/test_jre_minimal_with_logging.nix { };
+-      };
++  passthru = {
++    home = "${finalAttrs.finalPackage}";
++    tests = {
++      jre_minimal-hello = callPackage ./tests/test_jre_minimal.nix { };
++      jre_minimal-hello-logging = callPackage ./tests/test_jre_minimal_with_logging.nix { };
+     };
+   };
+-in
+-jre
++
++  meta = jdk.meta // {
++    description = "Minimal JRE for OpenJDK ${jdk.version}";
++    longDescription = ''
++      This is a minimal JRE built from OpenJDK, containing only the specified modules.
++      It is suitable for running Java applications that do not require the full JDK.
++    '';
++  };
++})
