@@ -1,49 +1,58 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metadata: 0.1.9 -> 0.1.10
-Date: Sat, 23 Aug 2025 20:13:00 +0000
-Message-ID: <436274.c3217325668@nixpkgs.nixlore.dev>
-In-Reply-To: <436274@nixpkgs.nixlore.dev>
-References: <436274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.llama-cpp-python: restore fix for zero MTL devices
+Date: Sat, 23 Aug 2025 20:20:49 +0000
+Message-ID: <436282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436274#issuecomment-3217325668
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436282
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#436274](https://github.com/NixOS/nixpkgs/pull/436274)
+It was dropped in:
+https://github.com/NixOS/nixpkgs/pull/391734
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+But upstream regressed so we have to patch it again.
 
-Command: `nixpkgs-review pr 436274`
+## Things done
 
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/17179492892
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- metadata
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- metadata
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- metadata
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- metadata
+GitHub: https://github.com/NixOS/nixpkgs/pull/436282
+base-commit: 99484b0aa93f17c4fda0f23da6a15d809742e9f4
