@@ -1,17 +1,28 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_floorp_11.29.0_=E2=86=92_12.1.4?=
-Date: Sat, 23 Aug 2025 18:48:40 +0000
-Message-ID: <431292.c3217254392@nixpkgs.nixlore.dev>
-In-Reply-To: <431292@nixpkgs.nixlore.dev>
-References: <431292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qmplay2: 25.01.19 -> 25.06.27
+Date: Sat, 23 Aug 2025 19:45:02 +0000
+Message-ID: <431405.c3217293475@nixpkgs.nixlore.dev>
+In-Reply-To: <431405@nixpkgs.nixlore.dev>
+References: <431405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431292#issuecomment-3217254392
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431405#issuecomment-3217293475
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Floorp just hit 12.1.2, and it's now outside of the RC stage. Can this be reopened and renamed to "-> 12.1.2", or are you just required to create a new issue?
+## `nixpkgs-review` result
 
-I updated the post title and details to account for the latest version.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431405`
+Commit: `f3b7f6ac2085fba26f9bdf5a594808cb2750432b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
