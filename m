@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-azure: 1.4.0 -> 1.6.0
-Date: Fri, 22 Aug 2025 20:39:29 +0000
-Message-ID: <430899.merged.1755895169@nixpkgs.nixlore.dev>
-In-Reply-To: <430899@nixpkgs.nixlore.dev>
-References: <430899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyogrio: 0.11.0 -> 0.11.1
+Date: Sat, 23 Aug 2025 08:24:24 +0000
+Message-ID: <430605.r3147379299@nixpkgs.nixlore.dev>
+In-Reply-To: <430605@nixpkgs.nixlore.dev>
+References: <430605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430899
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430605#pullrequestreview-3147379299
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5480c8af6c414b77ce2a108a57a26b26385d0979.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
