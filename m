@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm-gemini: 0.24 -> 0.25
-Date: Sat, 23 Aug 2025 11:17:31 +0000
-Message-ID: <436170.patch.ac425436629f@nixpkgs.nixlore.dev>
-In-Reply-To: <436170@nixpkgs.nixlore.dev>
-References: <436170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.08.13.08.12.stable_02 -> 0.2025.08.20.08.11.stable_03
+Date: Sat, 23 Aug 2025 11:18:13 +0000
+Message-ID: <436154.c3216721752@nixpkgs.nixlore.dev>
+In-Reply-To: <436154@nixpkgs.nixlore.dev>
+References: <436154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436170/commits/ac425436629fab2ba05a12bc9cfc1d1c6c1c26a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436154#issuecomment-3216721752
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-gemini/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llm-gemini/default.nix b/pkgs/development/python-modules/llm-gemini/default.nix
-index 3b89a6066a38..83d575836174 100644
---- a/pkgs/development/python-modules/llm-gemini/default.nix
-+++ b/pkgs/development/python-modules/llm-gemini/default.nix
-@@ -15,14 +15,14 @@
- }:
- buildPythonPackage rec {
-   pname = "llm-gemini";
--  version = "0.24";
-+  version = "0.25";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "simonw";
-     repo = "llm-gemini";
-     tag = version;
--    hash = "sha256-pMPAfRhcvKoxvtbkmtT3L7EvBg9WsNVOP6wFjbyqncw=";
-+    hash = "sha256-jnPFlLUQ+NSTDUStocUldqT7Z+bjrtzGSOJHfMFCScU=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436154`
+Commit: `d17c8dc9f37955f7b83a7651b7c53e94459d51f0`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal
