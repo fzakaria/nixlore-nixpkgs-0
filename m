@@ -1,29 +1,21 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-08-10
-Date: Sat, 23 Aug 2025 21:34:37 +0000
-Message-ID: <432489.c3217426830@nixpkgs.nixlore.dev>
-In-Reply-To: <432489@nixpkgs.nixlore.dev>
-References: <432489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycayennelpp: init at 2.4.0
+Date: Sat, 23 Aug 2025 23:46:35 +0000
+Message-ID: <432342.rc2296377989@nixpkgs.nixlore.dev>
+In-Reply-To: <432342.rc2296288582@nixpkgs.nixlore.dev>
+References: <432342@nixpkgs.nixlore.dev> <432342.rc2296288582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3217426830
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432342#discussion_r2296377989
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-legacyPackages.aarch64-darwin.adios2 failed with a cmake fortran flag test
-```
--- Performing Test ADIOS2_USE_Fortran_flag_argument_mismatch
--- Performing Test ADIOS2_USE_Fortran_flag_argument_mismatch - Failed
-```
-See https://hydra.nixos.org/build/304577995/nixlog/1
+> diff --git a/pkgs/development/python-modules/pycayennelpp/default.nix b/pkgs/development/python-modules/pycayennelpp/default.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
+> +  python3Packages,
 
-The related cmake source writes
-```
-  include(CheckFortranCompilerFlag)
-  check_fortran_compiler_flag("-fallow-argument-mismatch" ADIOS2_USE_Fortran_flag_argument_mismatch)
-```
-No idea why the test failed on darwin with this staging cycle.
-
-BTW, force use of -DADIOS2_USE_Fortran_flag_argument_mismatch=ON do fix build of adios2 on darwin.
+Fixed in #436313.
