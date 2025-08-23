@@ -1,47 +1,25 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pywebview: 5.4 -> 6.0
-Date: Sat, 23 Aug 2025 14:59:39 +0000
-Message-ID: <436212.patch.eb8e2a6b4be5@nixpkgs.nixlore.dev>
-In-Reply-To: <436212@nixpkgs.nixlore.dev>
-References: <436212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nmgui: init at 1.0.0
+Date: Sat, 23 Aug 2025 15:00:50 +0000
+Message-ID: <436160.rc2296126625@nixpkgs.nixlore.dev>
+In-Reply-To: <436160.patch.b65a6037444f@nixpkgs.nixlore.dev>
+References: <436160@nixpkgs.nixlore.dev> <436160.patch.b65a6037444f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436212/commits/eb8e2a6b4be51ee1c70dcc61b20c9690ef4b3814
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436160#discussion_r2296126625
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The older version crashes during testing:
+> diff --git a/pkgs/by-name/nm/nmgui/package.nix b/pkgs/by-name/nm/nmgui/package.nix
+> @@ -0,0 +1,112 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  python313,
 
-```
-  tests/test_frameless.py Fatal Python error: Aborted
-```
+`python313` as a dependency would not be accepted as a python module. If you need to restrict Python versions, see:
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/development/python-modules/pywebview/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pywebview/default.nix b/pkgs/development/python-modules/pywebview/default.nix
-index b7b2096f27a9..935d20a765bf 100644
---- a/pkgs/development/python-modules/pywebview/default.nix
-+++ b/pkgs/development/python-modules/pywebview/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pywebview";
--  version = "5.4";
-+  version = "6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.5";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "r0x0r";
-     repo = "pywebview";
-     tag = version;
--    hash = "sha256-HQ95tg1BuOr+SyOEDCbIc6Xm2dzzWS0mMcnV4bHMNBs=";
-+    hash = "sha256-EuDm3Ixw1z5xwpl4U15Xwg5mE3dXslTvv0N0XyjxrAg=";
-   };
- 
-   nativeBuildInputs = [
+> Make sure libraries build for all Python interpreters. If it fails to build on some Python versions, consider disabling them by setting `disable = pythonAtLeast "3.x"` along with a comment.
