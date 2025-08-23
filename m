@@ -1,55 +1,73 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] lxde.lxappearance: 0.6.3 -> 0.6.4
-Date: Sat, 23 Aug 2025 07:38:31 +0000
-Message-ID: <436105.patch.3c2a77a54aa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] libfm: change upstream source
+Date: Sat, 23 Aug 2025 07:38:32 +0000
+Message-ID: <436105.patch.12683a1aebd9@nixpkgs.nixlore.dev>
 In-Reply-To: <436105@nixpkgs.nixlore.dev>
 References: <436105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/3c2a77a54aa84534e7197be456869c51a8c3498c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/12683a1aebd93c6f356e572403af8e8dc1090cfe
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxde/core/lxappearance/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/li/libfm/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/lxde/core/lxappearance/default.nix b/pkgs/desktops/lxde/core/lxappearance/default.nix
-index e0c3f44d67a4..4897e6613d8a 100644
---- a/pkgs/desktops/lxde/core/lxappearance/default.nix
-+++ b/pkgs/desktops/lxde/core/lxappearance/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/li/libfm/package.nix b/pkgs/by-name/li/libfm/package.nix
+index f536195d36e5..b7ea50a6e8c7 100644
+--- a/pkgs/by-name/li/libfm/package.nix
++++ b/pkgs/by-name/li/libfm/package.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   fetchpatch,
++  autoreconfHook,
++  gtk-doc,
+   glib,
+   intltool,
+   menu-cache,
+@@ -23,9 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = if extraOnly then "libfm-extra" else "libfm";
+   version = "1.3.2";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lxappearance";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "lxde";
-     repo = "lxappearance";
-     tag = finalAttrs.version;
--    hash = "sha256-YxU6jikCRmV2b+080nyMFU9FCMlz77KIqJqoCHVjp8M=";
-+    hash = "sha256-t5P3JYGZzhTaJ3s23r6yrAQoFcCV5uteHh67sWY1KrI=";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/pcmanfm/libfm-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-pQQmMDBM+OXYz/nVZca9VG8ii0jJYBU+02ajTofK0eU=";
++  src = fetchFromGitHub {
++    owner = "lxde";
++    repo = "libfm";
++    tag = finalAttrs.version;
++    hash = "sha256-SQHV4kv8Fz24x7g2G8qc+uJR9qeN1Ez1KHnKK9YULY0=";
    };
  
-   enableParallelBuilding = true;
-@@ -49,12 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+@@ -37,9 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   configureFlags = lib.optional withGtk3 "--enable-gtk3";
+   nativeBuildInputs = [
++    autoreconfHook
+     vala
+     pkg-config
+     intltool
++    gtk-doc
+   ];
+   buildInputs = [
+     glib
+@@ -56,11 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--  meta = with lib; {
-+  meta = {
-     description = "Lightweight program for configuring the theme and fonts of gtk applications";
-     mainProgram = "lxappearance";
-     homepage = "https://lxde.org/";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ romildo ];
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ romildo ];
-   };
- })
+   installFlags = [ "sysconfdir=${placeholder "out"}/etc" ];
+ 
+-  postPatch = ''
+-    # Ensure the files are re-generated from Vala sources.
+-    rm src/actions/*.c
+-  '';
+-
+   # libfm-extra is pulled in by menu-cache and thus leads to a collision for libfm
+   postInstall = optionalString (!extraOnly) ''
+     rm $out/lib/libfm-extra.so $out/lib/libfm-extra.so.* $out/lib/libfm-extra.la $out/lib/pkgconfig/libfm-extra.pc
