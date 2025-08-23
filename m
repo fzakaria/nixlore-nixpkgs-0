@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.12.3 -> 0.12.4
-Date: Sat, 23 Aug 2025 11:43:28 +0000
-Message-ID: <434568.c3216773975@nixpkgs.nixlore.dev>
-In-Reply-To: <434568@nixpkgs.nixlore.dev>
-References: <434568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
+Date: Sat, 23 Aug 2025 11:55:03 +0000
+Message-ID: <434791.c3216795936@nixpkgs.nixlore.dev>
+In-Reply-To: <434791@nixpkgs.nixlore.dev>
+References: <434791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434568#issuecomment-3216773975
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#issuecomment-3216795936
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SchweGELBin merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+Bump
