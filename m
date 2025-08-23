@@ -1,39 +1,120 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: 0-unstable-2025-08-01 -> 0-unstable-2025-08-20
-Date: Sat, 23 Aug 2025 12:00:25 +0000
-Message-ID: <436178.patch.e3a8b1083db6@nixpkgs.nixlore.dev>
-In-Reply-To: <436178@nixpkgs.nixlore.dev>
-References: <436178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] libx{composite,font_{1,2},damage,ft,i}: refactor, move to pkgs/by-name and rename from xorg namespace
+Date: Sat, 23 Aug 2025 12:00:35 +0000
+Message-ID: <436179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436178/commits/e3a8b1083db63c1425ec365702b26f3f984bf4a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436179
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+this is the script i use to get the packages that don't depend on other xorg packages:
+```nix
+let
+  inherit (import <nixpkgs> { }) lib;
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index 2fbae3a49af2..5190b6e64404 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2025-08-01";
-+  version = "0-unstable-2025-08-20";
- 
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "40e400ab084175d3bd0f9e10cf8d6ac78c8b9544";
--    hash = "sha256-k/w1tmuGuRD98bR/kmc/9pLFGeobHMhKQapJOv8qVJo=";
-+    rev = "9c5408a6d3fff939ae06a319c2fce3aa6f2a4d69";
-+    hash = "sha256-AH/XVN7Ah2DzN8/jlagOEAsNSciQMf8WBhfdC7YIMHw=";
-     fetchSubmodules = true;
-   };
- 
+  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
+
+  pkgs =
+    (import ./default.nix { }).xorg
+    |> lib.filterAttrs (
+      n: v:
+      lib.isAttrs v
+      && v ? pname
+      && !lib.elem n done
+      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem v.pname done
+      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem (lib.toLower n) done
+      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+    );
+
+  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
+
+  filteredPkgs =
+    pkgs
+    |> lib.filterAttrs (
+      n: v:
+      true
+      # && !v.meta.unfree
+      # && !v.meta.broken
+      # && !v.meta.unsupported
+      # && !lib.hasPrefix "font" n
+      && !lib.hasPrefix "xf86" n
+    );
+in
+filteredPkgs
+# get deps
+|> lib.mapAttrs (
+  _: v:
+  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
+)
+# filter deps for xorg packages
+|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
+# map deps to list and count
+|> lib.mapAttrsToList (
+  name: value: {
+    inherit name;
+    deps = map (x: x.pname or "error") value |> lib.unique;
+    count = lib.length value;
+  }
+)
+# sort
+|> lib.sort (
+  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
+)
+|> lib.reverseList
+# represent as string
+|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
+```
+you can call it like this to get a nice output:
+```sh
+nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] x86_64-linux static
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] ran passthru.updateScript
+- [x] ran nixpkgs-hammer
+- [x] ran nix-check-deps
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436179
+base-commit: 8e04e5ddf4eabc69b58f70674a834649aed4dfce
