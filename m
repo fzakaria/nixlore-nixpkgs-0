@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] thunderbird: 141.0 -> 142.0, drop firefox 128
-Date: Sat, 23 Aug 2025 11:38:26 +0000
-Message-ID: <435442.c3216756170@nixpkgs.nixlore.dev>
-In-Reply-To: <435442@nixpkgs.nixlore.dev>
-References: <435442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.7.5 -> 1.7.6
+Date: Sat, 23 Aug 2025 12:06:10 +0000
+Message-ID: <435481.merged.1755950770@nixpkgs.nixlore.dev>
+In-Reply-To: <435481@nixpkgs.nixlore.dev>
+References: <435481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435442#issuecomment-3216756170
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435481
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped the nss version change.
+Merged into staging as ef91cea2852dd19ac0dfe58618173a386184caa1.
