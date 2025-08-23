@@ -1,36 +1,47 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.106.0-66192 -> 1.109.0-67185
-Date: Sat, 23 Aug 2025 20:42:40 +0000
-Message-ID: <436287.patch.d06b6e8bda2f@nixpkgs.nixlore.dev>
-In-Reply-To: <436287@nixpkgs.nixlore.dev>
-References: <436287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebview: 5.4 -> 6.0
+Date: Sat, 23 Aug 2025 20:46:27 +0000
+Message-ID: <436212.c3217397205@nixpkgs.nixlore.dev>
+In-Reply-To: <436212@nixpkgs.nixlore.dev>
+References: <436212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436287/commits/d06b6e8bda2f3fb5251fa2d7c399081932e1c76f
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436212#issuecomment-3217397205
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 35d609920f94..8dcedf453eb2 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.106.0-66192";
-+  version = "1.109.0-67185";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-AlM0wJ/2okrxw2ZpMPodlSVQaMMkBPf5iIN4bnMTaME=";
-+    hash = "sha256-zVErRSKMd5xhIB5fyawBNEatenHnm+q7VLAE78PLkmY=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436212`
+Commit: [`eb8e2a6b4be51ee1c70dcc61b20c9690ef4b3814`](https://github.com/NixOS/nixpkgs/commit/eb8e2a6b4be51ee1c70dcc61b20c9690ef4b3814) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb8e2a6b4be51ee1c70dcc61b20c9690ef4b3814..pull/436212/head))
+Merge: [`901eb793e4b34faaa42f8910bcfc4a516286a568`](https://github.com/NixOS/nixpkgs/commit/901eb793e4b34faaa42f8910bcfc4a516286a568)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/17179937214
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- python312Packages.pywebview
+- python312Packages.pywebview.dist
+- python313Packages.pywebview
+- python313Packages.pywebview.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- python312Packages.pywebview
+- python312Packages.pywebview.dist
+- python313Packages.pywebview
+- python313Packages.pywebview.dist
