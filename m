@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.midea-local: 6.3.0 -> 6.4.0
-Date: Sat, 23 Aug 2025 10:22:31 +0000
-Message-ID: <431773.closed.1755944551@nixpkgs.nixlore.dev>
-In-Reply-To: <431773@nixpkgs.nixlore.dev>
-References: <431773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
+Date: Sat, 23 Aug 2025 11:03:51 +0000
+Message-ID: <431871.c3216711494@nixpkgs.nixlore.dev>
+In-Reply-To: <431871@nixpkgs.nixlore.dev>
+References: <431871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431773
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871#issuecomment-3216711494
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems to be working for me, maybe should merge? Update to latest and merge?
