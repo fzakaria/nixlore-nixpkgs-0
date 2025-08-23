@@ -1,61 +1,41 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
-Date: Sat, 23 Aug 2025 14:07:07 +0000
-Message-ID: <436204.patch.835aabc30f60@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_rundeck-cli:_makeWrapper_=E2=86=92_makeBinaryWrappe?= =?utf-8?q?r?=
+Date: Sat, 23 Aug 2025 14:07:08 +0000
+Message-ID: <436204.patch.c7d481eed937@nixpkgs.nixlore.dev>
 In-Reply-To: <436204@nixpkgs.nixlore.dev>
 References: <436204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436204/commits/835aabc30f6016f4c2ed99e719fe8c0ce2846382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436204/commits/c7d481eed93762fae20fb6805635187b0b99c494
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed3f7f140a7f71043986402dad8f8ef8fbb09f53)
+(partially cherry picked from commit 7c0d6e3759bdbcd7bc6c1370604b28a8497d5960)
 ---
- pkgs/by-name/ru/rundeck-cli/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/by-name/ru/rundeck-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ru/rundeck-cli/package.nix b/pkgs/by-name/ru/rundeck-cli/package.nix
-index d8eddf44295b..cbef2684ae51 100644
+index cbef2684ae51..77b5ef6deb5d 100644
 --- a/pkgs/by-name/ru/rundeck-cli/package.nix
 +++ b/pkgs/by-name/ru/rundeck-cli/package.nix
-@@ -3,12 +3,16 @@
+@@ -2,7 +2,7 @@
+   lib,
    stdenv,
    fetchurl,
-   makeWrapper,
--  jdk11,
--  unzip,
-+  jre11_minimal,
-+  jdk11_headless,
+-  makeWrapper,
++  makeBinaryWrapper,
+   jre11_minimal,
+   jdk11_headless,
    versionCheckHook,
-   nix-update-script,
- }:
--
-+let
-+  jre11_minimal_headless = jre11_minimal.override {
-+    jdk = jdk11_headless;
-+  };
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rundeck-cli";
-   version = "2.0.9";
-@@ -19,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-c6QAgwyRCtoOlS7DEmjyK3BwHV122bilL6H+Hzrv2dQ=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ jdk11 ];
-+  buildInputs = [ jre11_minimal_headless ];
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeBinaryWrapper ];
+   buildInputs = [ jre11_minimal_headless ];
  
    dontUnpack = true;
- 
-@@ -30,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp $src $out/share/rundeck-cli/rundeck-cli.jar
- 
-     mkdir -p $out/bin
--    makeWrapper ${lib.getExe jdk11} $out/bin/rd \
-+    makeWrapper ${lib.getExe jre11_minimal_headless} $out/bin/rd \
-       --add-flags "-jar $out/share/rundeck-cli/rundeck-cli.jar"
- 
-     runHook postInstall
