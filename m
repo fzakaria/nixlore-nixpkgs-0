@@ -1,63 +1,58 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libxft: refactor, move to pkgs/by-name and rename from xorg.libXft
-Date: Sat, 23 Aug 2025 12:00:39 +0000
-Message-ID: <436179.patch.0b402f072535@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] libxi: refactor, move to pkgs/by-name and rename from xorg.libXi
+Date: Sat, 23 Aug 2025 12:00:40 +0000
+Message-ID: <436179.patch.203364c3a786@nixpkgs.nixlore.dev>
 In-Reply-To: <436179@nixpkgs.nixlore.dev>
 References: <436179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436179/commits/0b402f072535c1ecd9e96ac279bf2d2c466cb33d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436179/commits/203364c3a78622c67f9caca6aa98e80da92d3109
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relevant changes:
-- remove the patched in 'Requires: freetype2' as it does not matter
-  since the dependency is propagated anyway
-- remove 'inherit freetype fontconfig' from passthru because that was
-  probably there through an error anyways. It was added here
-  https://github.com/NixOS/nixpkgs/commit/9454f71fefcbe413fdfcb61b510256f1301c5f5c
 ---
- pkgs/by-name/li/libxft/package.nix            | 76 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 44 +----------
+ pkgs/by-name/li/libxi/package.nix             | 76 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 42 +---------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           | 21 -----
+ pkgs/servers/x11/xorg/overrides.nix           | 18 -----
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 81 insertions(+), 64 deletions(-)
- create mode 100644 pkgs/by-name/li/libxft/package.nix
+ 5 files changed, 81 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxi/package.nix
 
-diff --git a/pkgs/by-name/li/libxft/package.nix b/pkgs/by-name/li/libxft/package.nix
+diff --git a/pkgs/by-name/li/libxi/package.nix b/pkgs/by-name/li/libxi/package.nix
 new file mode 100644
-index 000000000000..3f5955be00ac
+index 000000000000..3cbac22c36f3
 --- /dev/null
-+++ b/pkgs/by-name/li/libxft/package.nix
++++ b/pkgs/by-name/li/libxi/package.nix
 @@ -0,0 +1,76 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  fontconfig,
-+  freetype,
-+  libx11,
-+  libxrender,
 +  xorgproto,
++  libx11,
++  libxext,
++  libxfixes,
 +  writeScript,
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxft";
-+  version = "2.3.9";
++  pname = "libxi";
++  version = "1.8.2";
 +
 +  outputs = [
 +    "out"
 +    "dev"
++    "man"
++    "doc"
 +  ];
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libXft-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-YKJbeJRe1pMmNbO7GJmlF9Md90VuaYZ/+6J/if85dvU=";
++    url = "mirror://xorg/individual/lib/libXi-${finalAttrs.version}.tar.xz";
++    hash = "sha256-0OBVXlPW4hFOq/pEImuhYtJwhQGiXhjZnPs1wJTGwQQ=";
 +  };
 +
 +  strictDeps = true;
@@ -65,30 +60,29 @@ index 000000000000..3f5955be00ac
 +  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
-+    fontconfig
-+    freetype
-+    libx11
-+    libxrender
 +    xorgproto
++    libx11
++    libxext
++    libxfixes
 +  ];
 +
 +  propagatedBuildInputs = [
 +    xorgproto
 +    # header file dependencies
-+    freetype
-+    fontconfig
-+    libxrender
++    libx11
++    libxext
++    libxfixes
 +  ];
 +
-+  configureFlags = lib.optional (
-+    stdenv.hostPlatform != stdenv.buildPlatform
-+  ) "--enable-malloc0returnsnull";
++  configureFlags =
++    lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "xorg_cv_malloc0_returns_null=no"
++    ++ lib.optional stdenv.hostPlatform.isStatic "--disable-shared";
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libXft \
++      version="$(list-directory-versions --pname libXi \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -97,62 +91,61 @@ index 000000000000..3f5955be00ac
 +  };
 +
 +  meta = {
-+    description = "X FreeType library";
-+    longDescription = ''
-+      libXft is the client side font rendering library, using libfreetype, libX11, and the
-+      X Render extension to display anti-aliased text.
-+    '';
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxft";
-+    license = lib.licenses.hpndSellVariant;
++    description = "library for the X Input Extension";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxi";
++    license = with lib.licenses; [
++      mitOpenGroup
++      hpnd
++      mit
++    ];
 +    maintainers = [ ];
-+    pkgConfigModules = [ "xft" ];
++    pkgConfigModules = [ "xi" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index b41b8d631691..470a7319989b 100644
+index 470a7319989b..f9014e1b707b 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -38,6 +38,7 @@
-   libxfixes,
+@@ -39,6 +39,7 @@
    libxfont_1,
    libxfont_2,
-+  libxft,
+   libxft,
++  libxi,
    libxmu,
    libxpm,
    libxrandr,
-@@ -142,6 +143,7 @@ self: with self; {
-   libXfixes = libxfixes;
+@@ -144,6 +145,7 @@ self: with self; {
    libXfont2 = libxfont_2;
    libXfont = libxfont_1;
-+  libXft = libxft;
+   libXft = libxft;
++  libXi = libxi;
    libXmu = libxmu;
    libXpm = libxpm;
    libXrandr = libxrandr;
-@@ -1766,48 +1768,6 @@ self: with self; {
+@@ -1768,46 +1770,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libXft = callPackage (
+-  libXi = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      fontconfig,
--      freetype,
--      libX11,
 -      xorgproto,
--      libXrender,
+-      libX11,
+-      libXext,
+-      libXfixes,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libXft";
--      version = "2.3.9";
+-      pname = "libXi";
+-      version = "1.8.2";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libXft-2.3.9.tar.xz";
--        sha256 = "1xbn77zqjzx2zdzqcsbf8pvivlqplnciifxk6lk97mjyjiw5p8k0";
+-        url = "mirror://xorg/individual/lib/libXi-1.8.2.tar.xz";
+-        sha256 = "0161qsac0dgvkkcihpm2062p1lk2l5mj4i7smd713qnnadg5bq6h";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -161,92 +154,88 @@ index b41b8d631691..470a7319989b 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        fontconfig
--        freetype
--        libX11
 -        xorgproto
--        libXrender
+-        libX11
+-        libXext
+-        libXfixes
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "xft" ];
+-        pkgConfigModules = [ "xi" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libXi = callPackage (
+   libXinerama = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index a163122e191f..974d338324b7 100755
+index 974d338324b7..7707038ca648 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -69,6 +69,7 @@ $pcMap{"xext"} = "libXext";
- $pcMap{"xfixes"} = "libXfixes";
+@@ -70,6 +70,7 @@ $pcMap{"xfixes"} = "libXfixes";
  $pcMap{"xfont"} = "libXfont";
  $pcMap{"xfont2"} = "libXfont2";
-+$pcMap{"xft"} = "libXft";
+ $pcMap{"xft"} = "libXft";
++$pcMap{"xi"} = "libXi";
  $pcMap{"xmu"} = "libXmu";
  $pcMap{"xmuu"} = "libXmu";
  $pcMap{"xpm"} = "libXpm";
-@@ -358,6 +359,7 @@ print OUT <<EOF;
-   libxfixes,
+@@ -360,6 +361,7 @@ print OUT <<EOF;
    libxfont_1,
    libxfont_2,
-+  libxft,
+   libxft,
++  libxi,
    libxmu,
    libxpm,
    libxrandr,
-@@ -462,6 +464,7 @@ self: with self; {
-   libXfixes = libxfixes;
+@@ -465,6 +467,7 @@ self: with self; {
    libXfont2 = libxfont_2;
    libXfont = libxfont_1;
-+  libXft = libxft;
+   libXft = libxft;
++  libXi = libxi;
    libXmu = libxmu;
    libXpm = libxpm;
    libXrandr = libxrandr;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 7cadc9ef5624..ace5bb4d7b29 100644
+index ace5bb4d7b29..7b280c7be4b9 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -194,27 +194,6 @@ self: super:
+@@ -194,24 +194,6 @@ self: super:
      };
    });
  
--  libXft = super.libXft.overrideAttrs (attrs: {
+-  libXi = super.libXi.overrideAttrs (attrs: {
 -    outputs = [
 -      "out"
 -      "dev"
+-      "man"
+-      "doc"
 -    ];
 -    propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [
--      xorg.libXrender
--      freetype
--      fontconfig
+-      xorg.libXfixes
+-      xorg.libXext
 -    ];
--    configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
--
--    # the include files need ft2build.h, and Requires.private isn't enough for us
--    postInstall = ''
--      sed "/^Requires:/s/$/, freetype2/" -i "$dev/lib/pkgconfig/xft.pc"
--    '';
--    passthru = attrs.passthru // {
--      inherit freetype fontconfig;
--    };
+-    configureFlags =
+-      lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-        "xorg_cv_malloc0_returns_null=no"
+-      ]
+-      ++ lib.optional stdenv.hostPlatform.isStatic "--disable-shared";
 -  });
 -
-   libXi = super.libXi.overrideAttrs (attrs: {
+   libXinerama = super.libXinerama.overrideAttrs (attrs: {
      outputs = [
        "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 3d7f0c978193..cae367655a1c 100644
+index cae367655a1c..03b23d238da8 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -126,7 +126,6 @@ mirror://xorg/individual/font/font-sun-misc-1.0.4.tar.xz
  mirror://xorg/individual/font/font-winitzki-cyrillic-1.0.4.tar.xz
  mirror://xorg/individual/font/font-xfree86-type1-1.0.5.tar.xz
  mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
--mirror://xorg/individual/lib/libXft-2.3.9.tar.xz
- mirror://xorg/individual/lib/libXi-1.8.2.tar.xz
+-mirror://xorg/individual/lib/libXi-1.8.2.tar.xz
  mirror://xorg/individual/lib/libXinerama-1.1.5.tar.xz
  mirror://xorg/individual/lib/libxkbfile-1.1.3.tar.xz
+ mirror://xorg/individual/lib/libXp-1.0.4.tar.xz
