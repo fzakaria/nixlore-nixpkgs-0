@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "Merge remote-tracking branch 'origin/master' into staging-next"
-Date: Sat, 23 Aug 2025 14:49:06 +0000
-Message-ID: <436200.c3217077363@nixpkgs.nixlore.dev>
-In-Reply-To: <436200@nixpkgs.nixlore.dev>
-References: <436200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_w3m:_0.5.4_=E2=86=92_0.5.5?=
+Date: Sat, 23 Aug 2025 14:54:02 +0000
+Message-ID: <436145.c3217081631@nixpkgs.nixlore.dev>
+In-Reply-To: <436145@nixpkgs.nixlore.dev>
+References: <436145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436200#issuecomment-3217077363
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436145#issuecomment-3217081631
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am now validating this PR by doing the `git revert 106b1418bc30cbae35addcb643a883e22de9573b` on top of the revert here. I should be getting conflicts where @mweinelt had resolved them. Some regular package files look all OK - the changes I get would be a downgrade, so that's fine.
-
-For `python-packages` I am not sure, yet. I am getting a lot more changes than expected.
+Can you provide a link in the PR headmaster to a listing of changes or a release file, so I can see the changes inside?
