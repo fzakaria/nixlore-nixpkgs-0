@@ -1,31 +1,32 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ciderpress2: init at 1.1.0
-Date: Sat, 23 Aug 2025 18:27:00 +0000
-Message-ID: <436246.rc2296254240@nixpkgs.nixlore.dev>
-In-Reply-To: <436246.rc2296249179@nixpkgs.nixlore.dev>
-References: <436246@nixpkgs.nixlore.dev> <436246.rc2296249179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djangocms-alias: 2.0.4 -> 2.0.5
+Date: Sat, 23 Aug 2025 18:27:21 +0000
+Message-ID: <436113.c3217243022@nixpkgs.nixlore.dev>
+In-Reply-To: <436113@nixpkgs.nixlore.dev>
+References: <436113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436246#discussion_r2296254240
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436113#issuecomment-3217243022
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/ciderpress2/package.nix b/pkgs/by-name/ci/ciderpress2/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    export DOTNET_NOLOGO=1
-> +  '';
-> +
-> +  meta = {
-> +    description = "File archive utility for Apple II disk images and file archives";
-> +    longDescription = ''
-> +      CiderPress 2 is a file archive utility for Apple II disk images and file 
-> +      archives. It can extract files from disk images and file archives, and
+## `nixpkgs-review` result
 
-> Some files are not properly formatted
-> Please format them by going to the Nixpkgs root directory and running one of:
->   nix-shell --run treefmt
->   nix develop --command treefmt
->   nix fmt
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436113`
+Commit: `7b81b01833df10ca60340793a67f4b205ec2f7a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- froide-govplan
+- froide-govplan.dist
+- python312Packages.djangocms-alias
+- python312Packages.djangocms-alias.dist
+- python313Packages.djangocms-alias
+- python313Packages.djangocms-alias.dist
