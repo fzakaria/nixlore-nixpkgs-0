@@ -1,15 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.15 -> 0.3.16
-Date: Sat, 23 Aug 2025 20:25:14 +0000
-Message-ID: <435856.merged.1755980714@nixpkgs.nixlore.dev>
-In-Reply-To: <435856@nixpkgs.nixlore.dev>
-References: <435856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cynthion: make udev rules accessible
+Date: Sat, 23 Aug 2025 20:46:22 +0000
+Message-ID: <436000.rc2296315657@nixpkgs.nixlore.dev>
+In-Reply-To: <436000.rc2295378694@nixpkgs.nixlore.dev>
+References: <436000@nixpkgs.nixlore.dev> <436000.rc2295378694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435856
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436000#discussion_r2296315657
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d76a9a5287ef47fa52e9b86e9d2c9260b4686f56.
+> diff --git a/pkgs/development/python-modules/cynthion/default.nix b/pkgs/development/python-modules/cynthion/default.nix
+> @@ -72,6 +72,12 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "cynthion" ];
+>  
+> +  # Make udev rules available for NixOS option services.udev.packages
+> +  postInstall = ''
+> +    mkdir -p $out/lib/udev/rules.d
+> +    cp $out/lib/python3.13/site-packages/cynthion/assets/54-cynthion.rules $out/lib/udev/rules.d/
+
+I actually missed that part of the diff.
