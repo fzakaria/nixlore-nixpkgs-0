@@ -1,81 +1,58 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] menu-cache: change upstream url
-Date: Sat, 23 Aug 2025 07:38:34 +0000
-Message-ID: <436105.patch.a017e7294e63@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] menu-cache: 1.1.0 -> 1.1.1
+Date: Sat, 23 Aug 2025 07:38:35 +0000
+Message-ID: <436105.patch.b9ba33feba13@nixpkgs.nixlore.dev>
 In-Reply-To: <436105@nixpkgs.nixlore.dev>
 References: <436105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/a017e7294e63c35a000a7495dd41492dddcacfb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/b9ba33feba13c14c20821e1c4166545dd81bcd54
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/menu-cache/package.nix | 30 ++++++++++++++++----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ pkgs/by-name/me/menu-cache/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/me/menu-cache/package.nix b/pkgs/by-name/me/menu-cache/package.nix
-index 0994473826e1..80c3a52db9ae 100644
+index 80c3a52db9ae..34e522e6f797 100644
 --- a/pkgs/by-name/me/menu-cache/package.nix
 +++ b/pkgs/by-name/me/menu-cache/package.nix
-@@ -1,20 +1,24 @@
- {
+@@ -2,7 +2,6 @@
    lib,
    stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   fetchpatch,
+   fetchFromGitHub,
+-  fetchpatch,
    glib,
    pkg-config,
    libfm-extra,
-+  autoreconfHook,
-+  gtk-doc,
- }:
+@@ -12,25 +11,15 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "menu-cache";
-   version = "1.1.0";
+-  version = "1.1.0";
++  version = "1.1.1";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/lxde/menu-cache-${version}.tar.xz";
--    sha256 = "1iry4zlpppww8qai2cw4zid4081hh7fz8nzsp5lqyffbkm2yn0pd";
-+  src = fetchFromGitHub {
-+    owner = "lxde";
-+    repo = "menu-cache";
-+    tag = finalAttrs.version;
-+    hash = "sha256-UPSBAoDjI4nwyDsGK5yIrAR03WhGMSxv1IePSQ3SzxE=";
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = "menu-cache";
+     tag = finalAttrs.version;
+-    hash = "sha256-UPSBAoDjI4nwyDsGK5yIrAR03WhGMSxv1IePSQ3SzxE=";
++    hash = "sha256-5Vp2btrflimy+Hq+3MLpic/quZMJ3uwsMq12G7s4DGI=";
    };
  
-   patches = [
-@@ -27,18 +31,22 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    gtk-doc
-+  ];
- 
-   buildInputs = [
-     glib
-     libfm-extra
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Library to read freedesktop.org menu files";
-     homepage = "https://blog.lxde.org/tag/menu-cache/";
--    license = licenses.gpl2Plus;
--    maintainers = [ maintainers.ttuegel ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.ttuegel ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
--}
-+})
+-  patches = [
+-    # Pull patch pending upstream inclusion for -fno-common toolchain support:
+-    #   https://github.com/lxde/menu-cache/pull/19
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/lxde/menu-cache/commit/1ce739649b4d66339a03fc0ec9ee7a2f7c141780.patch";
+-      sha256 = "08x3h0w2pl8ifj83v9jkf4j3zxcwsyzh251divlhhnwx0rw1pyn7";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
