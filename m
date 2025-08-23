@@ -1,15 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/95] [Backport staging-25.05] jdk: 21.0.7+6 -> 21.0.8+9 (#435652)
-Date: Sat, 23 Aug 2025 07:46:25 +0000
-Message-ID: <436107.patch.37880f3ad32b@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/95] python3Packages.aiohttp: patch CVE-2025-53643
+Date: Sat, 23 Aug 2025 07:46:26 +0000
+Message-ID: <436107.patch.ead41c37a84c@nixpkgs.nixlore.dev>
 In-Reply-To: <436107@nixpkgs.nixlore.dev>
 References: <436107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/37880f3ad32b7c9190c731f38b23a64a0c8bdc34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/ead41c37a84cc365a98c910118e6f11609da642e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 37880f3ad32b7c9190c731f38b23a64a0c8bdc34 is a merge and has no patch of its own.]
+Not-cherry-picked-because: aiohttp 3.12 cannot be backported
+---
+ pkgs/development/python-modules/aiohttp/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 695016ac4ac1..c725f39995e8 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   replaceVars,
+   isPy310,
+   isPyPy,
+@@ -56,6 +57,11 @@ buildPythonPackage rec {
+   };
+ 
+   patches = [
++    (fetchpatch {
++      name = "CVE-2025-53643.patch";
++      url = "https://github.com/aio-libs/aiohttp/commit/e8d774f635dc6d1cd3174d0e38891da5de0e2b6a.patch";
++      hash = "sha256-fhts9FYWPOOQn71rbK8KX1cEtit65i0Nr3mIPr6/Btg=";
++    })
+     (replaceVars ./unvendor-llhttp.patch {
+       llhttpDev = lib.getDev llhttp;
+       llhttpLib = lib.getLib llhttp;
