@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.17.1 -> 1.17.2
-Date: Sat, 23 Aug 2025 09:34:06 +0000
-Message-ID: <436050.merged.1755941646@nixpkgs.nixlore.dev>
-In-Reply-To: <436050@nixpkgs.nixlore.dev>
-References: <436050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geos: 3.13.1 -> 3.14.0
+Date: Sat, 23 Aug 2025 09:34:48 +0000
+Message-ID: <435608.c3216605063@nixpkgs.nixlore.dev>
+In-Reply-To: <435608@nixpkgs.nixlore.dev>
+References: <435608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436050
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435608#issuecomment-3216605063
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0a2ea56bebb3519a9001e783e9bc74985517b1e.
+* postgresqlPackages.postgis is failing
+* python3Packages.shapely is failing (18 tests failed) - fixed with https://github.com/NixOS/nixpkgs/pull/435608/commits/0b5ecf294ce560dc6d6b73ea42e47b655431566a
