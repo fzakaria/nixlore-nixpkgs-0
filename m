@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pypy3: why do we not include `python` and `python3` binaries?
-Date: Sat, 23 Aug 2025 03:23:21 +0000
-Message-ID: <435752.c3216191977@nixpkgs.nixlore.dev>
-In-Reply-To: <435752@nixpkgs.nixlore.dev>
-References: <435752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucap: replace `fetchFromSavannah` with `fetchgit`; update links
+Date: Sat, 23 Aug 2025 03:49:23 +0000
+Message-ID: <436021.r3146816615@nixpkgs.nixlore.dev>
+In-Reply-To: <436021@nixpkgs.nixlore.dev>
+References: <436021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435752#issuecomment-3216191977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436021#pullrequestreview-3146816615
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The lack of these binaries forces any packages wishing to support PyPy to use `${python.interpreter}`
+Approved.
 
-Packages should do that anyway and I always leave a review when I notice it not being done.
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
