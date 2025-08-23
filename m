@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cflow: 1.7 -> 1.8
-Date: Fri, 22 Aug 2025 20:42:59 +0000
-Message-ID: <429722.merged.1755895379@nixpkgs.nixlore.dev>
-In-Reply-To: <429722@nixpkgs.nixlore.dev>
-References: <429722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
+Date: Sat, 23 Aug 2025 08:03:33 +0000
+Message-ID: <429810.c3216554001@nixpkgs.nixlore.dev>
+In-Reply-To: <429810@nixpkgs.nixlore.dev>
+References: <429810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429722
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3216554001
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 248db6828a25b9cbaff2beaa63e07d659f7a3d83.
+I canceled the Hydra builds, as I assume you want to merge/rebase past the staging-next iteration that got merged today: https://github.com/NixOS/nixpkgs/pull/432489
