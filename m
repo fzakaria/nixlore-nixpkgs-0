@@ -1,27 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitwatch: init at 1.5.0
-Date: Sat, 23 Aug 2025 13:56:05 +0000
-Message-ID: <436201.c3217010590@nixpkgs.nixlore.dev>
-In-Reply-To: <436201@nixpkgs.nixlore.dev>
-References: <436201@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client: error loading library zvbi; fails to start
+Date: Sat, 23 Aug 2025 13:56:08 +0000
+Message-ID: <436153.closed.1755957368@nixpkgs.nixlore.dev>
+In-Reply-To: <436153@nixpkgs.nixlore.dev>
+References: <436153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436201#issuecomment-3217010590
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `daf883ce528ed4e7364fff031d1b50ee212865e9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jitwatch
+Closed.
