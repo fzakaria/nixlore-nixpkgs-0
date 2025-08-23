@@ -1,15 +1,15 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: widevine-cdm: x86 Google CDN returns 404
-Date: Sat, 23 Aug 2025 06:14:42 +0000
-Message-ID: <435671.c3216379291@nixpkgs.nixlore.dev>
-In-Reply-To: <435671@nixpkgs.nixlore.dev>
-References: <435671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.58.0 -> 0.59.0
+Date: Sat, 23 Aug 2025 06:43:39 +0000
+Message-ID: <435785.merged.1755931419@nixpkgs.nixlore.dev>
+In-Reply-To: <435785@nixpkgs.nixlore.dev>
+References: <435785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435671#issuecomment-3216379291
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435785
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so google just... removed widevine from their CDN?
+Merged into master as 2fe13e42e66b72be8c928d7b0b5c37c392198f55.
