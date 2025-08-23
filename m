@@ -1,86 +1,79 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.btlewrap: init at 0.1.1
-Date: Sat, 23 Aug 2025 06:44:51 +0000
-Message-ID: <436094.patch.700035a4fc46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.beewi-smartclim: init at 0.0.10
+Date: Sat, 23 Aug 2025 06:44:52 +0000
+Message-ID: <436094.patch.8f4f6cbc7d45@nixpkgs.nixlore.dev>
 In-Reply-To: <436094@nixpkgs.nixlore.dev>
 References: <436094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436094/commits/700035a4fc4629947895aea7ef39628ee4b8bf80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436094/commits/8f4f6cbc7d45a305f7cb6f5d44573773fd2ff05d
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/btlewrap/default.nix       | 47 +++++++++++++++++++
+ .../beewi-smartclim/default.nix               | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/btlewrap/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beewi-smartclim/default.nix
 
-diff --git a/pkgs/development/python-modules/btlewrap/default.nix b/pkgs/development/python-modules/btlewrap/default.nix
+diff --git a/pkgs/development/python-modules/beewi-smartclim/default.nix b/pkgs/development/python-modules/beewi-smartclim/default.nix
 new file mode 100644
-index 000000000000..b0d91e996dfe
+index 000000000000..083894116408
 --- /dev/null
-+++ b/pkgs/development/python-modules/btlewrap/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/beewi-smartclim/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  btlewrap,
 +  bluepy,
-+  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "btlewrap";
-+  version = "0.1.1";
++  pname = "beewi-smartclim";
++  version = "0.0.10";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ChristianKuehnel";
-+    repo = "btlewrap";
-+    tag = "v${version}";
-+    hash = "sha256-cjPj+Uw/L9kq/BbxlnOCJtaBcnf9VOJKN2NJ3cmKe6U=";
++    owner = "alemuro";
++    repo = "beewi_smartclim";
++    tag = version;
++    hash = "sha256-xdr545Q4DFhup2BCMZZ1WYWgt97qT6oipIHWcsp90+A=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  optional-dependencies = {
-+    bluepy = [ bluepy ];
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTestPaths = [
-+    # Require optional dependencies or hardware
-+    "test/unit_tests/test_bluepy.py"
-+    "test/unit_tests/test_pygatt.py"
-+    "test/integration_tests/"
-+    "test/unit_tests/test_available_backends.py"
++  dependencies = [
++    btlewrap
++    bluepy
 +  ];
 +
-+  pythonImportsCheck = [ "btlewrap" ];
++  # No tests available
++  doCheck = false;
++
++  pythonImportsCheck = [ "beewi_smartclim" ];
 +
 +  meta = {
-+    description = "Wrapper around different bluetooth low energy backends";
-+    homepage = "https://github.com/ChristianKuehnel/btlewrap";
-+    changelog = "https://github.com/ChristianKuehnel/btlewrap/releases/tag/v${version}";
++    description = "Library to read data from BeeWi SmartClim sensor using Bluetooth LE";
++    homepage = "https://github.com/alemuro/beewi_smartclim";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.jamiemagee ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b9e90dcfdcb..188a8e13cfbc 100644
+index 188a8e13cfbc..fcae6d76cb26 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2168,6 +2168,8 @@ self: super: with self; {
+@@ -1803,6 +1803,8 @@ self: super: with self; {
  
-   bthomehub5-devicelist = callPackage ../development/python-modules/bthomehub5-devicelist { };
+   beetcamp = callPackage ../development/python-modules/beetcamp { };
  
-+  btlewrap = callPackage ../development/python-modules/btlewrap { };
++  beewi-smartclim = callPackage ../development/python-modules/beewi-smartclim { };
 +
-   btrees = callPackage ../development/python-modules/btrees { };
+   before-after = callPackage ../development/python-modules/before-after { };
  
-   btrfs = callPackage ../development/python-modules/btrfs { };
+   behave = callPackage ../development/python-modules/behave { };
