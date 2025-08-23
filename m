@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
-Date: Sat, 23 Aug 2025 08:59:03 +0000
-Message-ID: <436106.rc2295511812@nixpkgs.nixlore.dev>
-In-Reply-To: <436106.patch.d7dc3d029269@nixpkgs.nixlore.dev>
-References: <436106@nixpkgs.nixlore.dev> <436106.patch.d7dc3d029269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-08-20
+Date: Sat, 23 Aug 2025 09:03:22 +0000
+Message-ID: <436120.merged.1755939802@nixpkgs.nixlore.dev>
+In-Reply-To: <436120@nixpkgs.nixlore.dev>
+References: <436120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#discussion_r2295511812
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436120
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-> @@ -7,13 +7,13 @@
-> [...]
-> +  flit-core,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "sphinxext-opengraph";
->    version = "0.12.0";
-> -  format = "setuptools";
-> +  format = "pyproject";
-
-This is equivalent to `pyproject = true` I believe
+Merged into release-25.05 as e723c103469ecd91b1dc5b975121750711137f71.
