@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows.sdk: 17.14.10+36327.8 -> 17.14.13+36414.22
-Date: Sat, 23 Aug 2025 01:16:34 +0000
-Message-ID: <434017.merged.1755911794@nixpkgs.nixlore.dev>
-In-Reply-To: <434017@nixpkgs.nixlore.dev>
-References: <434017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm_1_7: 1.7.1 -> 1.7.3
+Date: Sat, 23 Aug 2025 02:44:25 +0000
+Message-ID: <434044.c3216151971@nixpkgs.nixlore.dev>
+In-Reply-To: <434044@nixpkgs.nixlore.dev>
+References: <434044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434017
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434044#issuecomment-3216151971
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60de30e8ad6d0fa41ac57d983f81dea02920a33d.
+We're passing again with the cherry-picked patch. 
+
+/nix/store/bjjndihnr301ln89wximh9lnry3cww70-vm-test-run-kanidm-1.7.3
+/nix/store/qp93l6bdvrfzxg1yz87ggdvqs37m7m1z-vm-test-run-kanidm-provisioning-1.7.3
