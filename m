@@ -1,18 +1,16 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cynthion: make udev rules accessible
-Date: Sat, 23 Aug 2025 20:58:23 +0000
-Message-ID: <436000.r3148926086@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 21:01:58 +0000
+Message-ID: <436000.c3217412651@nixpkgs.nixlore.dev>
 In-Reply-To: <436000@nixpkgs.nixlore.dev>
 References: <436000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436000#pullrequestreview-3148926086
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436000#issuecomment-3217412651
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
@@ -30,35 +28,3 @@ Commit: `1df0ced67d397927921987e163c3fbcd58c2c191`
 - cynthion.dist (python313Packages.cynthion.dist)
 - python312Packages.cynthion
 - python312Packages.cynthion.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-
-Reviewed-by: karstx <karstx@users.noreply.github.com>
