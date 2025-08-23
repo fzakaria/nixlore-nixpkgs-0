@@ -1,28 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] miller: 6.14.0 -> 6.15.0
-Date: Sat, 23 Aug 2025 16:33:02 +0000
-Message-ID: <433815.c3217157564@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 16:35:45 +0000
+Message-ID: <433815.merged.1755966945@nixpkgs.nixlore.dev>
 In-Reply-To: <433815@nixpkgs.nixlore.dev>
 References: <433815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433815#issuecomment-3217157564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433815
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433815`
-Commit: `30943e4ecbc26e72ef62962f6e1355e3f327381e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- miller
-- miller.man
+Merged into master as 03916b8c1db93ef0aaaa4b4bb39a453a92ef09ba.
