@@ -1,56 +1,51 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] virt-top: fix build for gettext 0.25
-Date: Sat, 23 Aug 2025 05:50:15 +0000
-Message-ID: <436086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] virt-top: fix build for gettext 0.25
+Date: Sat, 23 Aug 2025 05:50:16 +0000
+Message-ID: <436086.patch.81b728b3eb6c@nixpkgs.nixlore.dev>
+In-Reply-To: <436086@nixpkgs.nixlore.dev>
+References: <436086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436086/commits/81b728b3eb6c9a03663ac98d0dee6df9a86cd6e5
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **virt-top: fix build for gettext 0.25**
-- **virt-top: modernize**
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/virtualization/virt-top/default.nix  |  4 ++++
+ .../virtualization/virt-top/gettext-0.25.patch         | 10 ++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/virt-top/gettext-0.25.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436086
-base-commit: a426d3262ac643f6972601cf403c08fd554d158c
+diff --git a/pkgs/applications/virtualization/virt-top/default.nix b/pkgs/applications/virtualization/virt-top/default.nix
+index 732aa7d11b08..2a29b0db8b2a 100644
+--- a/pkgs/applications/virtualization/virt-top/default.nix
++++ b/pkgs/applications/virtualization/virt-top/default.nix
+@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-C1a47pWtjb38bnwmZ2Zq7/LlW3+BF5BGNMRFi97/ngU=";
+   };
+ 
++  patches = [
++    ./gettext-0.25.patch
++  ];
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/applications/virtualization/virt-top/gettext-0.25.patch b/pkgs/applications/virtualization/virt-top/gettext-0.25.patch
+new file mode 100644
+index 000000000000..476dbf7d722c
+--- /dev/null
++++ b/pkgs/applications/virtualization/virt-top/gettext-0.25.patch
+@@ -0,0 +1,10 @@
++--- a/configure.ac.orig	2025-08-23 01:41:53
+++++ b/configure.ac	2025-08-23 01:42:14
++@@ -123,6 +123,7 @@
++ 
++ dnl Check for gettext.
++ AM_GNU_GETTEXT([external])
+++AM_GNU_GETTEXT_VERSION([0.25])
++ 
++ dnl Write gettext modules for the programs.
++ dnl http://www.le-gall.net/sylvain+violaine/documentation/ocaml-gettext/html/reference-manual/ch03s04.html
