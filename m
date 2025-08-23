@@ -1,17 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-metric-learning: 2.8.1 -> 2.9.0
-Date: Sat, 23 Aug 2025 21:49:23 +0000
-Message-ID: <435625.r3148946777@nixpkgs.nixlore.dev>
-In-Reply-To: <435625@nixpkgs.nixlore.dev>
-References: <435625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbyak: 7.28 -> 7.29.2
+Date: Sat, 23 Aug 2025 21:59:09 +0000
+Message-ID: <436049.r3148952463@nixpkgs.nixlore.dev>
+In-Reply-To: <436049@nixpkgs.nixlore.dev>
+References: <436049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435625#pullrequestreview-3148946777
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436049#pullrequestreview-3148952463
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Tested that `azahar` builds and runs on `x86_64-linux`.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
