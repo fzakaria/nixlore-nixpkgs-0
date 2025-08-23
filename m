@@ -1,31 +1,17 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/podman: fix sleep binary path in quadlet test
-Date: Sat, 23 Aug 2025 22:14:34 +0000
-Message-ID: <436299.patch.804e7d469eae@nixpkgs.nixlore.dev>
-In-Reply-To: <436299@nixpkgs.nixlore.dev>
-References: <436299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudatoolkit-legacy-runfile: drop
+Date: Sat, 23 Aug 2025 22:18:26 +0000
+Message-ID: <436150.r3148961522@nixpkgs.nixlore.dev>
+In-Reply-To: <436150@nixpkgs.nixlore.dev>
+References: <436150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436299/commits/804e7d469eae94f9205df383374e9673c4d45718
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436150#pullrequestreview-3148961522
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/podman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
-index 164f769b1fb0..a7b36336d19a 100644
---- a/nixos/tests/podman/default.nix
-+++ b/nixos/tests/podman/default.nix
-@@ -7,7 +7,7 @@ import ../make-test-python.nix (
- 
-       [Container]
-       Image=localhost/scratchimg:latest
--      Exec=bash -c 'trap exit SIGTERM SIGINT; while true; do sleep 1; done'
-+      Exec=bash -c 'trap exit SIGTERM SIGINT; while true; do /bin/sleep 1; done'
-       ContainerName=quadlet
-       Volume=/nix/store:/nix/store
-       Volume=/run/current-system/sw/bin:/bin
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
