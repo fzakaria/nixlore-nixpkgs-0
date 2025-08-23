@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thunderbird-unwrapped: 141.0 -> 142.0
-Date: Sat, 23 Aug 2025 09:15:19 +0000
-Message-ID: <435439.rc2295517204@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 09:18:32 +0000
+Message-ID: <435439.rc2295518266@nixpkgs.nixlore.dev>
 In-Reply-To: <435439.rc2295299515@nixpkgs.nixlore.dev>
 References: <435439@nixpkgs.nixlore.dev> <435439.rc2295299515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435439#discussion_r2295517204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435439#discussion_r2295518266
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -        if (lib.versionAtLeast version "129") then nss_latest else nss_esr # 3.90
 > +        if (lib.versionAtLeast version "141") then nss_latest else nss_esr # 3.90
 
-https://github.com/NixOS/nixpkgs/pull/436130
+And revert for now:
+https://github.com/NixOS/nixpkgs/pull/436135
