@@ -1,19 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: remove `fetchFromSavannah` fetcher with files from autoconf
-Date: Sat, 23 Aug 2025 16:38:13 +0000
-Message-ID: <436023.r3148387664@nixpkgs.nixlore.dev>
-In-Reply-To: <436023@nixpkgs.nixlore.dev>
-References: <436023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.12.1 -> 2025.14.3
+Date: Sat, 23 Aug 2025 16:39:32 +0000
+Message-ID: <435962.r3148389485@nixpkgs.nixlore.dev>
+In-Reply-To: <435962@nixpkgs.nixlore.dev>
+References: <435962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436023#pullrequestreview-3148387664
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435962#pullrequestreview-3148389485
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM; doing a build.
+Awesome, works great. Sorry for the wild goose chase with shader-slang/slang#8237; didn't even think to try just configuring slang-rhi itself here.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: samestep <samestep@users.noreply.github.com>
