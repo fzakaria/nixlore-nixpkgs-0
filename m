@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] weechat-unwrapped: 4.7.0 -> 4.7.1
-Date: Sat, 23 Aug 2025 00:29:51 +0000
-Message-ID: <436028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-unwrapped: 4.7.0 -> 4.7.1
+Date: Sat, 23 Aug 2025 00:29:52 +0000
+Message-ID: <436028.patch.005d02e8209b@nixpkgs.nixlore.dev>
+In-Reply-To: <436028@nixpkgs.nixlore.dev>
+References: <436028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436028/commits/005d02e8209b803612e624cbc1d845c95b9e5be8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #434328.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changes: https://github.com/weechat/weechat/releases/tag/v4.7.1
+(cherry picked from commit a9c27790539be4b1aff95b41c2036856c4d8cdff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436028
-base-commit: 51b0a4b13e076354e17c85df49699c8b77219345
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index d87c8b6b7f4d..d4fb001d7887 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -104,11 +104,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
+ 
+ stdenv.mkDerivation rec {
+   pname = "weechat";
+-  version = "4.7.0";
++  version = "4.7.1";
+ 
+   src = fetchurl {
+     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
+-    hash = "sha256-RdwDlgYMhjFphoNJ7CgK8cb0rFJKpJJYDhoGXhQsLNg=";
++    hash = "sha256-6D+3HKJRxd10vZxaa9P4XcLrjs7AlV9DwH8+CRHtt9M=";
+   };
+ 
+   # Why is this needed? https://github.com/weechat/weechat/issues/2031
