@@ -1,31 +1,51 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ciderpress2: init at 1.1.0
-Date: Sat, 23 Aug 2025 18:14:49 +0000
-Message-ID: <436246.rc2296249179@nixpkgs.nixlore.dev>
-In-Reply-To: <436246.patch.c9882aa83bb0@nixpkgs.nixlore.dev>
-References: <436246@nixpkgs.nixlore.dev> <436246.patch.c9882aa83bb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acorns: init at 1.2.2
+Date: Sat, 23 Aug 2025 18:18:17 +0000
+Message-ID: <436248.c3217238750@nixpkgs.nixlore.dev>
+In-Reply-To: <436248@nixpkgs.nixlore.dev>
+References: <436248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436246#discussion_r2296249179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436248#issuecomment-3217238750
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/ciderpress2/package.nix b/pkgs/by-name/ci/ciderpress2/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    export DOTNET_NOLOGO=1
-> +  '';
-> +
-> +  meta = {
-> +    description = "File archive utility for Apple II disk images and file archives";
-> +    longDescription = ''
-> +      CiderPress 2 is a file archive utility for Apple II disk images and file 
-> +      archives. It can extract files from disk images and file archives, and
+## `nixpkgs-review` result
 
-fix formatting complains
-```suggestion
-      CiderPress 2 is a file archive utility for Apple II disk images and file
-      archives. It can extract files from disk images and file archives, and
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436248`
+Commit: [`f136e24b4b01d475cfa84172ace87d4bfe33ef55`](https://github.com/NixOS/nixpkgs/commit/f136e24b4b01d475cfa84172ace87d4bfe33ef55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f136e24b4b01d475cfa84172ace87d4bfe33ef55..pull/436248/head))
+Merge: [`c0a90c4135a593ed8111127896d07a3cb02aa7e4`](https://github.com/NixOS/nixpkgs/commit/c0a90c4135a593ed8111127896d07a3cb02aa7e4)
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/17178534321
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- acorns
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- acorns
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- acorns
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- acorns
