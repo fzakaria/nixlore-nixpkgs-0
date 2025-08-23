@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc: use of `sanitiseHeaderPathsHook` hook causes rebuilds in `installPhase` for some derivations
-Date: Sat, 23 Aug 2025 07:06:30 +0000
-Message-ID: <428546.closed.1755932790@nixpkgs.nixlore.dev>
-In-Reply-To: <428546@nixpkgs.nixlore.dev>
-References: <428546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wagtail: 6.4.1 -> 7.0.2
+Date: Sat, 23 Aug 2025 10:17:50 +0000
+Message-ID: <428366.closed.1755944270@nixpkgs.nixlore.dev>
+In-Reply-To: <428366@nixpkgs.nixlore.dev>
+References: <428366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428546
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428366
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
