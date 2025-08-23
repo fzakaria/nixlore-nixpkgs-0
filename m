@@ -1,29 +1,29 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cynthion: make udev rules accessible
-Date: Sat, 23 Aug 2025 07:08:38 +0000
-Message-ID: <436000.rc2295378694@nixpkgs.nixlore.dev>
-In-Reply-To: <436000.patch.1df0ced67d39@nixpkgs.nixlore.dev>
-References: <436000@nixpkgs.nixlore.dev> <436000.patch.1df0ced67d39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cargo-tauri*: cleanup dependencies; cargo-tauri_1: 1.8.1 -> 1.6.6
+Date: Sat, 23 Aug 2025 07:08:53 +0000
+Message-ID: <435717.c3216502835@nixpkgs.nixlore.dev>
+In-Reply-To: <435717@nixpkgs.nixlore.dev>
+References: <435717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436000#discussion_r2295378694
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435717#issuecomment-3216502835
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cynthion/default.nix b/pkgs/development/python-modules/cynthion/default.nix
-> @@ -72,6 +72,12 @@ buildPythonPackage rec {
->  
->    pythonImportsCheck = [ "cynthion" ];
->  
-> +  # Make udev rules available for NixOS option services.udev.packages
-> +  postInstall = ''
-> +    mkdir -p $out/lib/udev/rules.d
-> +    cp $out/lib/python3.13/site-packages/cynthion/assets/54-cynthion.rules $out/lib/udev/rules.d/
+## `nixpkgs-review` result
 
-You should add an argument for `python` at the top of this expression, and:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    install -Dm444 $out/${python.sitePackages}/cynthion/assets/54-cynthion.rules $out/lib/udev/rules.d/54-cynthion.rules
-```
+Command: `nixpkgs-review pr 435717 --package cargo-tauri --package gg-jj --package cargo-tauri_1`
+Commit: `e3a9a74a5e3e7fdcdf71a2b79dd7a74dddc7a229`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cargo-tauri
+- cargo-tauri_1
+- gg-jj
