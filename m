@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.buildRustPackage: miscelaneous modernization to unify `unpackPhase` and `cargoDeps.unpackPhase`
-Date: Sat, 23 Aug 2025 09:13:15 +0000
-Message-ID: <435278.r3147427950@nixpkgs.nixlore.dev>
-In-Reply-To: <435278@nixpkgs.nixlore.dev>
-References: <435278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird-unwrapped: 141.0 -> 142.0
+Date: Sat, 23 Aug 2025 09:15:19 +0000
+Message-ID: <435439.rc2295517204@nixpkgs.nixlore.dev>
+In-Reply-To: <435439.rc2295299515@nixpkgs.nixlore.dev>
+References: <435439@nixpkgs.nixlore.dev> <435439.rc2295299515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435278#pullrequestreview-3147427950
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435439#discussion_r2295517204
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM, didn't test. I don't know enough about the Rust / Cargo ecosystem in Nixpkgs to say too much beyond simply reading the code.
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -577,7 +577,7 @@ buildStdenv.mkDerivation {
+>        xorg.xorgproto
+>        zlib
+>        (
+> -        if (lib.versionAtLeast version "129") then nss_latest else nss_esr # 3.90
+> +        if (lib.versionAtLeast version "141") then nss_latest else nss_esr # 3.90
+
+https://github.com/NixOS/nixpkgs/pull/436130
