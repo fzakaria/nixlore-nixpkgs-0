@@ -1,47 +1,26 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebview: 5.4 -> 6.0
-Date: Sat, 23 Aug 2025 20:46:27 +0000
-Message-ID: <436212.c3217397205@nixpkgs.nixlore.dev>
-In-Reply-To: <436212@nixpkgs.nixlore.dev>
-References: <436212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: fix sysinfo redefinition with musl
+Date: Sat, 23 Aug 2025 20:53:20 +0000
+Message-ID: <436237.rc2296317856@nixpkgs.nixlore.dev>
+In-Reply-To: <436237.rc2296244267@nixpkgs.nixlore.dev>
+References: <436237@nixpkgs.nixlore.dev> <436237.rc2296244267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436212#issuecomment-3217397205
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436237#discussion_r2296317856
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+> @@ -24,6 +25,15 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-igjjwirg3O5mC3DzGCAO9OgrH2drnE/gV6NH7ZLNnFE=";
+>    };
+>  
+> +  patches = [
+> +    # Fix redefinition when using linux/netlink.h from libbpf with musl
+> +    # https://github.com/libbpf/libbpf/pull/919
+> +    (fetchpatch {
+> +      url = "https://github.com/yuyuyureka/libbpf/commit/448f3f2e2065a5ef20010133dae58c5311ecc538.patch";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 436212`
-Commit: [`eb8e2a6b4be51ee1c70dcc61b20c9690ef4b3814`](https://github.com/NixOS/nixpkgs/commit/eb8e2a6b4be51ee1c70dcc61b20c9690ef4b3814) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb8e2a6b4be51ee1c70dcc61b20c9690ef4b3814..pull/436212/head))
-Merge: [`901eb793e4b34faaa42f8910bcfc4a516286a568`](https://github.com/NixOS/nixpkgs/commit/901eb793e4b34faaa42f8910bcfc4a516286a568)
-
-Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/17179937214
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- python312Packages.pywebview
-- python312Packages.pywebview.dist
-- python313Packages.pywebview
-- python313Packages.pywebview.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- python312Packages.pywebview
-- python312Packages.pywebview.dist
-- python313Packages.pywebview
-- python313Packages.pywebview.dist
+No, it would get garbage collected if the PR was rebased.
