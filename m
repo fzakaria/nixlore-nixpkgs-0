@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wagtail: 6.4.1 -> 7.0.2
+Subject: Re: [PATCH 0/1] python3Packages.langchain-chroma: 0.2.4 -> 0.2.5
 Date: Sat, 23 Aug 2025 10:17:50 +0000
-Message-ID: <428366.closed.1755944270@nixpkgs.nixlore.dev>
-In-Reply-To: <428366@nixpkgs.nixlore.dev>
-References: <428366@nixpkgs.nixlore.dev>
+Message-ID: <428398.closed.1755944270@nixpkgs.nixlore.dev>
+In-Reply-To: <428398@nixpkgs.nixlore.dev>
+References: <428398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428398
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
