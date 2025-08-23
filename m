@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngtcp2: 1.14.0 -> 1.15.1
-Date: Sat, 23 Aug 2025 07:51:54 +0000
-Message-ID: <436110.patch.d530903922e1@nixpkgs.nixlore.dev>
-In-Reply-To: <436110@nixpkgs.nixlore.dev>
-References: <436110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
+Date: Sat, 23 Aug 2025 07:52:27 +0000
+Message-ID: <436106.c3216547256@nixpkgs.nixlore.dev>
+In-Reply-To: <436106@nixpkgs.nixlore.dev>
+References: <436106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436110/commits/d530903922e1ff195908032435a9673b2673c64e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#issuecomment-3216547256
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ngtcp2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
-index db366ad7e0a7..8a51f05bc59f 100644
---- a/pkgs/development/libraries/ngtcp2/default.nix
-+++ b/pkgs/development/libraries/ngtcp2/default.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ngtcp2";
--  version = "1.14.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
-     # must match version usage in meta.changelog
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5Pmk752i/lgO/os2SegevGN+MKaVuQii2HrVWaR15Gg=";
-+    hash = "sha256-336khLt6LGxdctX7u3u8TVqN1EQjl+Gyz/44+bpatms=";
-     fetchSubmodules = true;
-   };
- 
+`sphinx-reredirects` is broken in a similar way
