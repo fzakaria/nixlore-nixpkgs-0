@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djangocms-alias: 2.0.4 -> 2.0.5
-Date: Sat, 23 Aug 2025 18:29:02 +0000
-Message-ID: <436113.merged.1755973742@nixpkgs.nixlore.dev>
-In-Reply-To: <436113@nixpkgs.nixlore.dev>
-References: <436113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ciderpress2: init at 1.1.0
+Date: Sat, 23 Aug 2025 18:29:18 +0000
+Message-ID: <436246.rc2296254836@nixpkgs.nixlore.dev>
+In-Reply-To: <436246.rc2296249179@nixpkgs.nixlore.dev>
+References: <436246@nixpkgs.nixlore.dev> <436246.rc2296249179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436113
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436246#discussion_r2296254836
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbe12563ae684d7d660a18bd9d5d056e2c8a70d5.
+> diff --git a/pkgs/by-name/ci/ciderpress2/package.nix b/pkgs/by-name/ci/ciderpress2/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    export DOTNET_NOLOGO=1
+> +  '';
+> +
+> +  meta = {
+> +    description = "File archive utility for Apple II disk images and file archives";
+> +    longDescription = ''
+> +      CiderPress 2 is a file archive utility for Apple II disk images and file 
+> +      archives. It can extract files from disk images and file archives, and
+
+I guess `nix develop --command treefmt` - maybe should be added to the PR checklist.
