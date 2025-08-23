@@ -1,31 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gladtex: unstable-2023-01-22 -> 4.0
-Date: Sat, 23 Aug 2025 18:06:26 +0000
-Message-ID: <436254.patch.7bd3a48f6ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <436254@nixpkgs.nixlore.dev>
-References: <436254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxManualConfig: reinstate Rust
+Date: Sat, 23 Aug 2025 18:09:08 +0000
+Message-ID: <436245.r3148622928@nixpkgs.nixlore.dev>
+In-Reply-To: <436245@nixpkgs.nixlore.dev>
+References: <436245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436254/commits/7bd3a48f6ed81e901777ee8dd6efc1c8406168f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436245#pullrequestreview-3148622928
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/gladtex/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/gl/gladtex/package.nix b/pkgs/by-name/gl/gladtex/package.nix
-index 757bb8998074..f41fcfb9a821 100644
---- a/pkgs/by-name/gl/gladtex/package.nix
-+++ b/pkgs/by-name/gl/gladtex/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonPackage {
-   pname = "gladtex";
--  version = "unstable-2023-01-22";
-+  version = "4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Yay, my Rust modules are back!
+
+And a guide might have helped me find the problem faster. I had narrowed it down to being related to structuredAttrs but didn't know this difference until now. The nixpkgs manual talks a lot about spaces and not spaces, but nothing about environment variables.
+
+At least I learned something, thanks all.
+
+Also for history, the breakage was merged in https://github.com/NixOS/nixpkgs/pull/423933 .
+
+Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
