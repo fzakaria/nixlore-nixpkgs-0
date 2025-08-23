@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: 16.23.0 -> 16.23.1
-Date: Sat, 23 Aug 2025 15:15:17 +0000
-Message-ID: <434183.merged.1755962117@nixpkgs.nixlore.dev>
-In-Reply-To: <434183@nixpkgs.nixlore.dev>
-References: <434183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncstorage-rs: 0.19.1 -> 0.20.0
+Date: Sat, 23 Aug 2025 15:19:54 +0000
+Message-ID: <434394.c3217105283@nixpkgs.nixlore.dev>
+In-Reply-To: <434394@nixpkgs.nixlore.dev>
+References: <434394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434394#issuecomment-3217105283
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5927128453197ab05949abc0055f90023037b278.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434394`
+Commit: `bb15f0f06fb60b0d0cddab32e6d1793d4398a665`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- syncstorage-rs
