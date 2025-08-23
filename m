@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2025-08-08 -> 0-unstable-2025-08-21
-Date: Sat, 23 Aug 2025 15:34:17 +0000
-Message-ID: <436205.c3217117030@nixpkgs.nixlore.dev>
-In-Reply-To: <436205@nixpkgs.nixlore.dev>
-References: <436205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shishi: 1.0.2 -> 1.0.3
+Date: Sat, 23 Aug 2025 15:35:33 +0000
+Message-ID: <436187.c3217118125@nixpkgs.nixlore.dev>
+In-Reply-To: <436187@nixpkgs.nixlore.dev>
+References: <436187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436205#issuecomment-3217117030
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436187#issuecomment-3217118125
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@OfBorg build pkgsCross.x86_64-freebsd.shishi
