@@ -1,53 +1,61 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "iamanaws" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acorns: init at 1.2.2
-Date: Sat, 23 Aug 2025 17:34:38 +0000
-Message-ID: <436248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acorns: init at 1.2.2
+Date: Sat, 23 Aug 2025 17:34:39 +0000
+Message-ID: <436248.patch.9963ac552186@nixpkgs.nixlore.dev>
+In-Reply-To: <436248@nixpkgs.nixlore.dev>
+References: <436248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436248/commits/9963ac5521861c31cbac3bcd7975b891530bde6d
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ac/acorns/package.nix | 36 ++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ac/acorns/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436248
-base-commit: f8ac8a1eb4fb81052d463576b59616f97b9341e4
+diff --git a/pkgs/by-name/ac/acorns/package.nix b/pkgs/by-name/ac/acorns/package.nix
+new file mode 100644
+index 000000000000..5fdc747c3f4c
+--- /dev/null
++++ b/pkgs/by-name/ac/acorns/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "acorns";
++  version = "1.2.2";
++
++  src = fetchFromGitHub {
++    owner = "redhat-documentation";
++    repo = "acorns";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TqLfEiq4FYrc88aJK047n+pjMNkz7/H9AQZ6wxb1dI0=";
++  };
++
++  cargoHash = "sha256-q+XDKVNH1FLggfHlThck3yGDyFL9N7vHlj5cxPCnkdU=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  meta = {
++    description = "Generate an AsciiDoc release notes document from tracking tickets";
++    homepage = "https://redhat-documentation.github.io/acorns/";
++    downloadPage = "https://github.com/redhat-documentation/acorns";
++    changelog = "https://github.com/redhat-documentation/acorns/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ iamanaws ];
++    mainProgram = "acorns";
++  };
++})
