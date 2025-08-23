@@ -1,15 +1,20 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.graper: revert outdated fix
-Date: Sat, 23 Aug 2025 22:01:46 +0000
-Message-ID: <434681.merged.1755986506@nixpkgs.nixlore.dev>
-In-Reply-To: <434681@nixpkgs.nixlore.dev>
-References: <434681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2025.3.0 -> 2025.6.0
+Date: Sat, 23 Aug 2025 22:12:19 +0000
+Message-ID: <434721.c3217444751@nixpkgs.nixlore.dev>
+In-Reply-To: <434721@nixpkgs.nixlore.dev>
+References: <434721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434681
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434721#issuecomment-3217444751
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as c0ab93711eb70e78ca1d8bac51a027814ce84c1f.
+Hi. @martinetd 
+Please review my WIP. 
+- I've disabled the check until we patch the script
+- Package builds but does not execute. See below
+
+There's something confusing about how the linking in the makeWrapper happens. It links lib to the current directory, which causes a conflict with the repo's lib dir. How was that even working before? :)
