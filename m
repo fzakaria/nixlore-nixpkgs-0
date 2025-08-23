@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tree-sitter: 0.25.0 -> 0.25.1
-Date: Sat, 23 Aug 2025 14:54:19 +0000
-Message-ID: <431280.c3217081836@nixpkgs.nixlore.dev>
-In-Reply-To: <431280@nixpkgs.nixlore.dev>
-References: <431280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: 1.9.1 -> 1.9.3
+Date: Sat, 23 Aug 2025 17:45:59 +0000
+Message-ID: <431504.c3217219951@nixpkgs.nixlore.dev>
+In-Reply-To: <431504@nixpkgs.nixlore.dev>
+References: <431504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431280#issuecomment-3217081836
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431504#issuecomment-3217219951
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-next was merged, though it seems there is now a merge conflict
+Done in https://github.com/NixOS/nixpkgs/commit/827be3a0738affcae3f8b00120dc4ec84fc21313.
