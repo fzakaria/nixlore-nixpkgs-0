@@ -1,27 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
-Date: Sat, 23 Aug 2025 09:23:50 +0000
-Message-ID: <436106.rc2295522052@nixpkgs.nixlore.dev>
-In-Reply-To: <436106.rc2295511812@nixpkgs.nixlore.dev>
-References: <436106@nixpkgs.nixlore.dev> <436106.rc2295511812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach: use nss-esr (3.112.x) for 140esr (and older)
+Date: Sat, 23 Aug 2025 09:24:24 +0000
+Message-ID: <436130.c3216599488@nixpkgs.nixlore.dev>
+In-Reply-To: <436130@nixpkgs.nixlore.dev>
+References: <436130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#discussion_r2295522052
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436130#issuecomment-3216599488
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-> @@ -7,13 +7,13 @@
-> [...]
-> +  flit-core,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "sphinxext-opengraph";
->    version = "0.12.0";
-> -  format = "setuptools";
-> +  format = "pyproject";
-
-This is in the `25.11` manual, but yes here you want `flit-core` of course
+TODO:
+ - [x] include a revert of https://github.com/NixOS/nixpkgs/pull/436135
