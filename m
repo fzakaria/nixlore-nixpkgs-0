@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cirq-pasqal: 1.5.0 -> 1.6.0
-Date: Sat, 23 Aug 2025 10:15:14 +0000
-Message-ID: <427747.closed.1755944114@nixpkgs.nixlore.dev>
-In-Reply-To: <427747@nixpkgs.nixlore.dev>
-References: <427747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cirq-aqt: 1.5.0 -> 1.6.0
+Date: Sat, 23 Aug 2025 10:15:15 +0000
+Message-ID: <427750.closed.1755944115@nixpkgs.nixlore.dev>
+In-Reply-To: <427750@nixpkgs.nixlore.dev>
+References: <427750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427750
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
