@@ -1,47 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.15.0 -> 1.15.1
-Date: Sat, 23 Aug 2025 22:04:18 +0000
-Message-ID: <436297.patch.bf6ec1f889df@nixpkgs.nixlore.dev>
-In-Reply-To: <436297@nixpkgs.nixlore.dev>
-References: <436297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
+Date: Sat, 23 Aug 2025 22:08:27 +0000
+Message-ID: <436204.c3217441245@nixpkgs.nixlore.dev>
+In-Reply-To: <436204@nixpkgs.nixlore.dev>
+References: <436204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436297/commits/bf6ec1f889dfde74e8d88128563f6c5daa5ab341
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436204#issuecomment-3217441245
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ky/kyverno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Difference between [95dd1eb](https://github.com/NixOS/nixpkgs/commit/95dd1eb82d637bfc357120f4b5244e87f4c4ef03) and original [7c0d6e3](https://github.com/NixOS/nixpkgs/commit/7c0d6e3759bdbcd7bc6c1370604b28a8497d5960) may warrant inspection.
 
-diff --git a/pkgs/by-name/ky/kyverno/package.nix b/pkgs/by-name/ky/kyverno/package.nix
-index 767f103488d5..a40a14e11885 100644
---- a/pkgs/by-name/ky/kyverno/package.nix
-+++ b/pkgs/by-name/ky/kyverno/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    hash = "sha256-NGyNB+N80oXxgL3bg/E1DmeRYYNxKsDLIjfUwtVGk7A=";
-+    hash = "sha256-tP+klX3FuVBci4SEr4IV0JnyMBnGUTXMsy1xjZ6eHSo=";
-   };
- 
-   ldflags = [
-@@ -26,7 +26,7 @@ buildGoModule rec {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-AaQ4/yrLNqLFBVRuDVjRHiNE4Bxb0kTUG7WeNw+gpZo=";
-+  vendorHash = "sha256-2qpZEHbBqGZsIizswJYmdJCjgIBhQsnYyHHIS4ZqZYQ=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+There's a `rundeck-cli: 2.0.8 -> 2.0.9` in #422077, which is being backported here. However there's another `rundeck-cli: 2.0.8 -> 2.0.9` from #422040 that is already backported.
+
+The diff in both PRs shows the version and hash being bumped. Looking at the merge dates they were both merged within a day of each other, so I guess they were developed in parallel and git resolved the conflict automatically when merging.
+
+In this case, when cherry-picking 95dd1eb we only apply the changes that aren't already present from 3d3647c56b74b8d9c057ddd47335caa0072b1291. I'll reword the commit to `rundeck-cli: makeWrapper → makeBinaryWrapper` and call it a "partial" cherry-pick.
