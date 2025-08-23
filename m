@@ -1,23 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: fix update.sh
-Date: Sat, 23 Aug 2025 16:39:31 +0000
-Message-ID: <436230.rc2296193116@nixpkgs.nixlore.dev>
-In-Reply-To: <436230.rc2296187480@nixpkgs.nixlore.dev>
-References: <436230@nixpkgs.nixlore.dev> <436230.rc2296187480@nixpkgs.nixlore.dev>
+Subject: Re: nixos/k3s: Expose systemd service settings in module
+Date: Sat, 23 Aug 2025 16:40:57 +0000
+Message-ID: <436224.c3217163855@nixpkgs.nixlore.dev>
+In-Reply-To: <436224@nixpkgs.nixlore.dev>
+References: <436224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436230#discussion_r2296193116
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436224#issuecomment-3217163855
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qq/qq/update.sh b/pkgs/by-name/qq/qq/update.sh
-> @@ -15,7 +15,7 @@ darwin_url=$(jq -r .downloadUrl <<< "$darwin_payload")
->  darwin_hash=$(nix-prefetch-url $darwin_url)
-> 
->  # use friendlier hashes
-> -darwin_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$darwin_hash")
-> +darwin_hash="sha256-$(nix hash to-base64 "sha256:$darwin_hash")"
+I wanted to change `LimitNOFILE` because I was seeing some "fsnotify too many files" errors and this was suggested as a fix (unsure if it has worked yet). I just did this:
 
-Agreed. Also out of curiosity why aren't we using `nix-hash --type sha256 --to-sri <hash>` instead of the nix3 CLI? I know it's not really a big difference but tacking on the experimental features feels excessive when a simpler command will do.
+` systemd.services.k3s.serviceConfig."LimitNOFILE" = pkgs.lib.mkForce "infinity";`
+
+I could see a use case for other options like ExecCondition or ExecPre or sandboxing/etc systemd options but I am unsure at what point it is beyond the scope of the module.
