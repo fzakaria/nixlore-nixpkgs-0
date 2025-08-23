@@ -1,17 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-desktop: init at 0.8.0
-Date: Sat, 23 Aug 2025 19:39:46 +0000
-Message-ID: <436255.r3148809738@nixpkgs.nixlore.dev>
-In-Reply-To: <436255@nixpkgs.nixlore.dev>
-References: <436255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.17.1 -> 1.18.0
+Date: Sat, 23 Aug 2025 19:39:58 +0000
+Message-ID: <436266.r3148810058@nixpkgs.nixlore.dev>
+In-Reply-To: <436266@nixpkgs.nixlore.dev>
+References: <436266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436255#pullrequestreview-3148809738
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436266#pullrequestreview-3148810058
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Reviewed-by: bbenno <bbenno@users.noreply.github.com>
