@@ -1,13 +1,13 @@
-From: "sdubey-ks" <sdubey-ks@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] keepercommander: init at 17.1.3
-Date: Thu, 21 Aug 2025 08:06:46 +0000
-Message-ID: <429556.closed.1755763606@nixpkgs.nixlore.dev>
-In-Reply-To: <429556@nixpkgs.nixlore.dev>
-References: <429556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.magic-wormhole: 0.19.2 -> 0.20.0
+Date: Sat, 23 Aug 2025 12:29:31 +0000
+Message-ID: <429602.closed.1755952171@nixpkgs.nixlore.dev>
+In-Reply-To: <429602@nixpkgs.nixlore.dev>
+References: <429602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429556
-X-GitHub-Login: sdubey-ks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429602
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
