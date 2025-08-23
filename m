@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.flask-babel: 4.0.0 -> 4.1.0
-Date: Sat, 23 Aug 2025 22:48:54 +0000
-Message-ID: <436306.patch.7070b885a64e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] searxng: relax flask-babel
+Date: Sat, 23 Aug 2025 22:48:55 +0000
+Message-ID: <436306.patch.28ca9a1587ad@nixpkgs.nixlore.dev>
 In-Reply-To: <436306@nixpkgs.nixlore.dev>
 References: <436306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436306/commits/7070b885a64eb3f357e8076022d2d28999b57975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436306/commits/28ca9a1587ad56a2987e31682647541edd6ff5b4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-babel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/searxng/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/flask-babel/default.nix b/pkgs/development/python-modules/flask-babel/default.nix
-index bac80640b1ac..168a179fe70f 100644
---- a/pkgs/development/python-modules/flask-babel/default.nix
-+++ b/pkgs/development/python-modules/flask-babel/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "flask-babel";
--  version = "4.0.0";
-+  version = "4.1.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "python-babel";
-     repo = "flask-babel";
-     tag = "v${version}";
--    hash = "sha256-BAT+oupy4MCSjeZ4hFtSKMkGU9xZtc7Phnz1mIsb2Kc=";
-+    hash = "sha256-NcwcMLGabWrjbFZhDU1MVWpqAm0prBlqHfTdLV7EqoI=";
-   };
- 
-   outputs = [
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index 21f265ff3721..9f7506665a40 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -32,6 +32,7 @@ python.pkgs.toPythonModule (
+     pythonRelaxDeps = [
+       "certifi"
+       "flask"
++      "flask-babel"
+       "httpx-socks"
+       "lxml"
+     ];
