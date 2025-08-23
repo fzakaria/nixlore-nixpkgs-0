@@ -1,48 +1,81 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] libfm: 1.3.2 -> 1.4.0
-Date: Sat, 23 Aug 2025 07:38:33 +0000
-Message-ID: <436105.patch.2e1742e6dadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] menu-cache: change upstream url
+Date: Sat, 23 Aug 2025 07:38:34 +0000
+Message-ID: <436105.patch.a017e7294e63@nixpkgs.nixlore.dev>
 In-Reply-To: <436105@nixpkgs.nixlore.dev>
 References: <436105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/2e1742e6dadb9702dac4684af8667260cb3f1ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/a017e7294e63c35a000a7495dd41492dddcacfb3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libfm/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/by-name/me/menu-cache/package.nix | 30 ++++++++++++++++----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/li/libfm/package.nix b/pkgs/by-name/li/libfm/package.nix
-index b7ea50a6e8c7..6b2eacdc2b2c 100644
---- a/pkgs/by-name/li/libfm/package.nix
-+++ b/pkgs/by-name/li/libfm/package.nix
-@@ -23,23 +23,15 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = if extraOnly then "libfm-extra" else "libfm";
--  version = "1.3.2";
-+  version = "1.4.0";
+diff --git a/pkgs/by-name/me/menu-cache/package.nix b/pkgs/by-name/me/menu-cache/package.nix
+index 0994473826e1..80c3a52db9ae 100644
+--- a/pkgs/by-name/me/menu-cache/package.nix
++++ b/pkgs/by-name/me/menu-cache/package.nix
+@@ -1,20 +1,24 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   fetchpatch,
+   glib,
+   pkg-config,
+   libfm-extra,
++  autoreconfHook,
++  gtk-doc,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "lxde";
-     repo = "libfm";
-     tag = finalAttrs.version;
--    hash = "sha256-SQHV4kv8Fz24x7g2G8qc+uJR9qeN1Ez1KHnKK9YULY0=";
-+    hash = "sha256-dmu5ygPuZe2YWAzIVPx5zskQeB51hXcLbMczxWgCr78=";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "menu-cache";
+   version = "1.1.0";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/lxde/menu-cache-${version}.tar.xz";
+-    sha256 = "1iry4zlpppww8qai2cw4zid4081hh7fz8nzsp5lqyffbkm2yn0pd";
++  src = fetchFromGitHub {
++    owner = "lxde";
++    repo = "menu-cache";
++    tag = finalAttrs.version;
++    hash = "sha256-UPSBAoDjI4nwyDsGK5yIrAR03WhGMSxv1IePSQ3SzxE=";
    };
  
--  patches = [
--    # Add casts to fix -Werror=incompatible-pointer-types
--    (fetchpatch {
--      url = "https://github.com/lxde/libfm/commit/fbcd183335729fa3e8dd6a837c13a23ff3271000.patch";
--      hash = "sha256-RbX8jkP/5ao6NWEnv8Pgy4zwZaiDsslGlRRWdoV3enA=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoreconfHook
-     vala
+   patches = [
+@@ -27,18 +31,22 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    gtk-doc
++  ];
+ 
+   buildInputs = [
+     glib
+     libfm-extra
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library to read freedesktop.org menu files";
+     homepage = "https://blog.lxde.org/tag/menu-cache/";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.ttuegel ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.ttuegel ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+-}
++})
