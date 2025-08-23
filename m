@@ -1,62 +1,43 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/95] nodejs_22: 22.17.1 -> 22.18.0
-Date: Sat, 23 Aug 2025 07:45:32 +0000
-Message-ID: <436107.patch.fe6cb717e302@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/95] sdl3: 3.2.14 -> 3.2.20
+Date: Sat, 23 Aug 2025 07:45:33 +0000
+Message-ID: <436107.patch.205462f6f0e7@nixpkgs.nixlore.dev>
 In-Reply-To: <436107@nixpkgs.nixlore.dev>
 References: <436107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/fe6cb717e302cec1a96f1942ddb4c44b89f7d2eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/205462f6f0e7f85a9e1963f2ab23c241827a8b5f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 629f720b67025148a4e08ea15ea94327cf661a56)
+Changelog: https://github.com/libsdl-org/SDL/releases/tag/release-3.2.20
+(cherry picked from commit d9e041f0e9b794413d392c8d4c704a0fae49b344)
+Signed-off-by: Grimmauld <Grimmauld@grimmauld.de>
 ---
- pkgs/development/web/nodejs/v22.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ pkgs/by-name/sd/sdl3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index ff3655c4db56..4300e2963713 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -14,15 +14,11 @@ let
-     inherit openssl;
-     python = python3;
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index edb4a3821e2f..c7934243d6a6 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -56,7 +56,7 @@ assert lib.assertMsg (
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+-  version = "3.2.14";
++  version = "3.2.20";
+ 
+   outputs = [
+     "lib"
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-+CcbvF1nxxsVwuO5g50sBVGth0sr5WTFojSfT6B6bok=";
++    hash = "sha256-ESYjTN2prkAeHcTYurZaWeM3RgEKtwCZrt9gSMcOAe0=";
    };
--
--  gypPatches = callPackage ./gyp-patches.nix {
--    patch_tools = false;
--  };
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.17.1";
--  sha256 = "327415fd76fcebb98133bf56e2d90e3ac048b038fac2676f03b6db91074575b9";
-+  version = "22.18.0";
-+  sha256 = "120e0f74419097a9fafae1fd80b9de7791a587e6f1c48c22b193239ccd0f7084";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
-@@ -48,7 +44,6 @@ buildNodejs {
-         hash = "sha256-hSTLljmVzYmc3WAVeRq9EPYluXGXFeWVXkykufGQPVw=";
-       })
-     ]
--    ++ gypPatches
-     ++ [
-       ./configure-armv6-vfpv2.patch
-       ./disable-darwin-v8-system-instrumentation-node19.patch
-@@ -56,12 +51,5 @@ buildNodejs {
-       ./node-npm-build-npm-package-logic.patch
-       ./use-correct-env-in-tests.patch
-       ./bin-sh-node-run-v22.patch
--
--      # Fix for flaky test
--      # TODO: remove when included in a release
--      (fetchpatch2 {
--        url = "https://github.com/nodejs/node/commit/cd685fe3b6b18d2a1433f2635470513896faebe6.patch?full_index=1";
--        hash = "sha256-KA7WBFnLXCKx+QVDGxFixsbj3Y7uJkAKEUTeLShI1Xo=";
--      })
-     ];
- }
+ 
+   postPatch =
