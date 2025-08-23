@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse3: 3.17.2 -> 3.17.4
-Date: Sat, 23 Aug 2025 09:05:07 +0000
-Message-ID: <435783.c3216590073@nixpkgs.nixlore.dev>
-In-Reply-To: <435783@nixpkgs.nixlore.dev>
-References: <435783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liboprf: 0.7.1 -> 0.8.0
+Date: Sat, 23 Aug 2025 09:20:58 +0000
+Message-ID: <435952.merged.1755940858@nixpkgs.nixlore.dev>
+In-Reply-To: <435952@nixpkgs.nixlore.dev>
+References: <435952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435783#issuecomment-3216590073
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435952
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2526
+Merged into master as 98f80a796e639ff0b02216c3b3aa22b35ca97481.
