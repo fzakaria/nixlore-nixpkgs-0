@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.laspy: 2.5.4 -> 2.6.1
+Subject: Re: [PATCH 0/1] python3Packages.dazl: 8.3.0 -> 8.4.2
 Date: Sat, 23 Aug 2025 10:13:25 +0000
-Message-ID: <425628.closed.1755944005@nixpkgs.nixlore.dev>
-In-Reply-To: <425628@nixpkgs.nixlore.dev>
-References: <425628@nixpkgs.nixlore.dev>
+Message-ID: <425834.closed.1755944005@nixpkgs.nixlore.dev>
+In-Reply-To: <425834@nixpkgs.nixlore.dev>
+References: <425834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425834
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
