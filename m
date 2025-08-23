@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] shaarli: 0.14.0 -> 0.15.0
-Date: Sat, 23 Aug 2025 12:26:24 +0000
-Message-ID: <436182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaarli: 0.14.0 -> 0.15.0
+Date: Sat, 23 Aug 2025 12:26:25 +0000
+Message-ID: <436182.patch.32e5e0cea252@nixpkgs.nixlore.dev>
+In-Reply-To: <436182@nixpkgs.nixlore.dev>
+References: <436182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436182/commits/32e5e0cea252b782f607f36d735d68686b0d29a6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #434232.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 586baa3d3b0ab2c3cc0dd8f4aac58c76726b6799)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436182
-base-commit: e723c103469ecd91b1dc5b975121750711137f71
+ pkgs/by-name/sh/shaarli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shaarli/package.nix b/pkgs/by-name/sh/shaarli/package.nix
+index 034e048e77e1..5c07339d2761 100644
+--- a/pkgs/by-name/sh/shaarli/package.nix
++++ b/pkgs/by-name/sh/shaarli/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shaarli";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
+-    sha256 = "sha256-vTSjYrde6ODQnIh77Um4McR9M8KKWnuIGRGE7SCMZC0=";
++    sha256 = "sha256-+UEtbEYHQrLtClk6VemMhSNx0OPh/JDVlDIfeIzdmRI=";
+   };
+ 
+   outputs = [
