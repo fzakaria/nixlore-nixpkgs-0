@@ -1,15 +1,15 @@
-From: "randomdude16671" <randomdude16671@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sesh: 2.16.0 -> 2.17.1, add randomdude to maintainers list
-Date: Sat, 23 Aug 2025 10:09:19 +0000
-Message-ID: <430134.c3216663322@nixpkgs.nixlore.dev>
-In-Reply-To: <430134@nixpkgs.nixlore.dev>
-References: <430134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy: 0.80.1 -> 0.82.1
+Date: Sat, 23 Aug 2025 10:21:30 +0000
+Message-ID: <430442.closed.1755944490@nixpkgs.nixlore.dev>
+In-Reply-To: <430442@nixpkgs.nixlore.dev>
+References: <430442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430134#issuecomment-3216663322
-X-GitHub-Login: randomdude16671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430442
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the inconvenience, My machine is up and running how, how should I approach resolving the conflicts?  (Specifically naming the commits)
+Closed without merging.
