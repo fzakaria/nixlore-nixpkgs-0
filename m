@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tobz619" <tobz619@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pretix: 2025.6.0 -> 2025.7.0
-Date: Sat, 23 Aug 2025 10:43:49 +0000
-Message-ID: <435384.c3216697594@nixpkgs.nixlore.dev>
-In-Reply-To: <435384@nixpkgs.nixlore.dev>
-References: <435384@nixpkgs.nixlore.dev>
+Subject: Re: mediasynclite: fails to launch on x86_64-linux
+Date: Sat, 23 Aug 2025 10:44:08 +0000
+Message-ID: <435251.c3216697839@nixpkgs.nixlore.dev>
+In-Reply-To: <435251@nixpkgs.nixlore.dev>
+References: <435251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435384#issuecomment-3216697594
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435251#issuecomment-3216697839
+X-GitHub-Login: tobz619
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, aware and working on the update.
+Ah I thought I had fixed this before and I have:  #368448 
+
+These changes, if merged should solve the issue :)
