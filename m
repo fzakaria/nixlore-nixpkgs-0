@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.session-info2: 0.2 -> 0.2.1
-Date: Sat, 23 Aug 2025 13:07:23 +0000
-Message-ID: <436190.patch.56ac715da5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <436190@nixpkgs.nixlore.dev>
-References: <436190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Attempt to fix staging revert
+Date: Sat, 23 Aug 2025 13:08:45 +0000
+Message-ID: <436191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436190/commits/56ac715da5eb201bb0fb893490f2d704deacac28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436191
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/session-info2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Partially reapply "Merge remote-tracking branch 'origin/master' into staging-next"
 
-diff --git a/pkgs/development/python-modules/session-info2/default.nix b/pkgs/development/python-modules/session-info2/default.nix
-index 25aaea957785..d73200fdea16 100644
---- a/pkgs/development/python-modules/session-info2/default.nix
-+++ b/pkgs/development/python-modules/session-info2/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "session-info2";
--  version = "0.2";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scverse";
-     repo = "session-info2";
-     tag = "v${version}";
--    hash = "sha256-DsI2mFM7xZgSm24yVzF6B+2aruKsjkTKZAmJPg7mWgg=";
-+    hash = "sha256-d56aIKKBiktOepN/SXwuSaFjSelJ9QiTcbO0OvbkNW4=";
-   };
- 
-   build-system = [
+This reverts commit 106b1418bc30cbae35addcb643a883e22de9573b. This partially re-applys commit 28cafe5795ca21bd902bba7ce83cd4909a26c7b7
+
+---
+
+It seems that a chunk of work got lost, during an attempted staging fix.
+
+This PR is probably not the correct way to fix it, because it just reverts and loses commit information. It may serve as a starting point and for validation. Putting it in draft for now.
+
+Process:
+
+- Reverted commit 106b1418bc30cbae35addcb643a883e22de9573b
+- Discarded everything with merge conflicts
+
+---
+
+This was discovered during https://github.com/NixOS/nixpkgs/pull/435690
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436191
+base-commit: 364698930f0a1aab184de5f50e753816af0296fb
