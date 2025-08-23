@@ -1,28 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucap: replace `fetchFromSavannah` with `fetchgit`; update links
-Date: Sat, 23 Aug 2025 03:14:59 +0000
-Message-ID: <436021.c3216186807@nixpkgs.nixlore.dev>
-In-Reply-To: <436021@nixpkgs.nixlore.dev>
-References: <436021@nixpkgs.nixlore.dev>
+Subject: Re: pypy3: why do we not include `python` and `python3` binaries?
+Date: Sat, 23 Aug 2025 03:23:21 +0000
+Message-ID: <435752.c3216191977@nixpkgs.nixlore.dev>
+In-Reply-To: <435752@nixpkgs.nixlore.dev>
+References: <435752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436021#issuecomment-3216186807
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435752#issuecomment-3216191977
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The lack of these binaries forces any packages wishing to support PyPy to use `${python.interpreter}`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436021`
-Commit: `f9a2a2c48f0f7b71a28e57ecbcf97ff0f4c0a5db`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gnucap
-- gnucap-full
+Packages should do that anyway and I always leave a review when I notice it not being done.
