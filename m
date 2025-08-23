@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autotrash: refactor
-Date: Sat, 23 Aug 2025 07:32:26 +0000
-Message-ID: <436002.c3216534745@nixpkgs.nixlore.dev>
-In-Reply-To: <436002@nixpkgs.nixlore.dev>
-References: <436002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.omemo: 1.2.0 -> 2.0.0
+Date: Sat, 23 Aug 2025 07:33:12 +0000
+Message-ID: <435865.r3147324559@nixpkgs.nixlore.dev>
+In-Reply-To: <435865@nixpkgs.nixlore.dev>
+References: <435865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436002#issuecomment-3216534745
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435865#pullrequestreview-3147324559
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh well not even had time to look at it :sweat_smile:
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
