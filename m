@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
-Date: Sat, 23 Aug 2025 10:15:28 +0000
-Message-ID: <429810.c3216672921@nixpkgs.nixlore.dev>
-In-Reply-To: <429810@nixpkgs.nixlore.dev>
-References: <429810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.open-clip-torch: 2.32.0 -> 3.0.0
+Date: Sat, 23 Aug 2025 10:18:45 +0000
+Message-ID: <429926.closed.1755944325@nixpkgs.nixlore.dev>
+In-Reply-To: <429926@nixpkgs.nixlore.dev>
+References: <429926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3216672921
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429926
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat We'll want to, thank you. Missed that it got merged.
+Closed without merging.
