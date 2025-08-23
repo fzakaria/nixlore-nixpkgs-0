@@ -1,57 +1,79 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.scsgate: init at 0.1.0
-Date: Sat, 23 Aug 2025 06:27:37 +0000
-Message-ID: <436091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.scsgate: init at 0.1.0
+Date: Sat, 23 Aug 2025 06:27:38 +0000
+Message-ID: <436091.patch.729428cb73f2@nixpkgs.nixlore.dev>
+In-Reply-To: <436091@nixpkgs.nixlore.dev>
+References: <436091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436091/commits/729428cb73f221293a0c728692d9bbee9498eba7
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/scsgate/
-- https://github.com/flavio/scsgate
-- https://www.home-assistant.io/integrations/scsgate/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/scsgate/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scsgate/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436091
-base-commit: e098b1d03a0f7718f412948e9c44ed641400f6f1
+diff --git a/pkgs/development/python-modules/scsgate/default.nix b/pkgs/development/python-modules/scsgate/default.nix
+new file mode 100644
+index 000000000000..f61d14a5d418
+--- /dev/null
++++ b/pkgs/development/python-modules/scsgate/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pyserial,
++  pyyaml,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "scsgate";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "flavio";
++    repo = "scsgate";
++    tag = version;
++    hash = "sha256-wVzXKOKljENAKppod+guqm+0XMPenLgOsZzMQVTBo+k=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    pyserial
++    pyyaml
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "scsgate" ];
++
++  meta = {
++    description = "Python module to interact with SCSGate";
++    homepage = "https://github.com/flavio/scsgate";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4b9e90dcfdcb..e32c66fec9ca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16301,6 +16301,8 @@ self: super: with self; {
+ 
+   scs = callPackage ../development/python-modules/scs { };
+ 
++  scsgate = callPackage ../development/python-modules/scsgate { };
++
+   scspell = callPackage ../development/python-modules/scspell { };
+ 
+   sdbus = callPackage ../development/python-modules/sdbus { };
