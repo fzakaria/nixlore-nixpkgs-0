@@ -1,103 +1,27 @@
-From: "Louis Bailleau" <louis13.bailleau@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 139.0.3405.104 -> 139.0.3405.111
-Date: Sat, 23 Aug 2025 09:25:01 +0000
-Message-ID: <436137.patch.474f47c12326@nixpkgs.nixlore.dev>
-In-Reply-To: <436137@nixpkgs.nixlore.dev>
-References: <436137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
+Date: Sat, 23 Aug 2025 09:26:17 +0000
+Message-ID: <436106.rc2295523119@nixpkgs.nixlore.dev>
+In-Reply-To: <436106.rc2295511812@nixpkgs.nixlore.dev>
+References: <436106@nixpkgs.nixlore.dev> <436106.rc2295511812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436137/commits/474f47c12326f52338c0e226b3c5f5aad72717c6
-X-GitHub-Login: Bricklou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#discussion_r2295523119
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 20 ++------------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+> diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
+> @@ -7,13 +7,13 @@
+> [...]
+> +  flit-core,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "sphinxext-opengraph";
+>    version = "0.12.0";
+> -  format = "setuptools";
+> +  format = "pyproject";
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 5a0971829d4b..2361333a8112 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -6,7 +6,6 @@
-   patchelf,
-   bintools,
-   dpkg,
--
-   # Linked dynamic libraries.
-   alsa-lib,
-   at-spi2-atk,
-@@ -47,20 +46,15 @@
-   pipewire,
-   vulkan-loader,
-   wayland, # ozone/wayland
--
-   # Command line programs
-   coreutils,
--
-   # command line arguments which are always set e.g "--disable-gpu"
-   commandLineArgs ? "",
--
-   # Will crash without.
-   systemd,
--
-   # Loaded at runtime.
-   libexif,
-   pciutils,
--
-   # Additional dependencies according to other distros.
-   ## Ubuntu
-   curl,
-@@ -79,34 +73,25 @@
-   ## Gentoo
-   bzip2,
-   libcap,
--
-   # Necessary for USB audio devices.
-   libpulseaudio,
-   pulseSupport ? true,
--
-   adwaita-icon-theme,
-   gsettings-desktop-schemas,
--
-   # For video acceleration via VA-API (--enable-features=VaapiVideoDecoder)
-   libva,
-   libvaSupport ? true,
--
-   # For Vulkan support (--enable-features=Vulkan)
-   addDriverRunpath,
--
-   # For QT support
-   qt6,
--
-   # Edge AAD sync
-   cacert,
-   libsecret,
--
-   # Edge Specific
-   libuuid,
- }:
--
- let
--
-   opusWithCustomModes = libopus.override { withCustomModes = true; };
- 
-   deps = [
-@@ -175,14 +160,13 @@ let
-   ++ lib.optionals pulseSupport [ libpulseaudio ]
-   ++ lib.optionals libvaSupport [ libva ];
- in
--
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "139.0.3405.102";
-+  version = "139.0.3405.111";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-rY6Q3sMIAGX/ZKOVvwSl6cxq24SB1PiCn7b1pMXMeps=";
-+    hash = "sha256-1hsvzvaVCDSWGEpqMjsrz7V9Ra+PtoZ//lSXSlmS3FI=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+- See also: https://github.com/NixOS/nixpkgs/issues/253154
