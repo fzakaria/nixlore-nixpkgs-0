@@ -1,27 +1,19 @@
-From: "teohz" <teohz@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctv-viewer: 0.1.9-unstable-2025-06-13 -> 0.1.9-dev
-Date: Sat, 23 Aug 2025 01:26:21 +0000
-Message-ID: <435266.c3216072505@nixpkgs.nixlore.dev>
-In-Reply-To: <435266@nixpkgs.nixlore.dev>
-References: <435266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zed-editor: 0.199.10 -> 0.201.4
+Date: Sat, 23 Aug 2025 02:11:39 +0000
+Message-ID: <435447.c3216120427@nixpkgs.nixlore.dev>
+In-Reply-To: <435447@nixpkgs.nixlore.dev>
+References: <435447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435266#issuecomment-3216072505
-X-GitHub-Login: teohz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435447#issuecomment-3216120427
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+nix-build failed. Push commits to this branch and mark as "ready for review"
+once the build issues have been resolved.
 
-Command: `nixpkgs-review pr 435266`
-Commit: `e5a680a91ead3759095f583e975dafda297c6a49`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cctv-viewer
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/17169464485)
