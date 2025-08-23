@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 0.58.0 -> 0.59.0
-Date: Sat, 23 Aug 2025 06:43:39 +0000
-Message-ID: <435785.merged.1755931419@nixpkgs.nixlore.dev>
-In-Reply-To: <435785@nixpkgs.nixlore.dev>
-References: <435785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchNextcloudApp: add sha512
+Date: Sat, 23 Aug 2025 06:45:46 +0000
+Message-ID: <435930.c3216452998@nixpkgs.nixlore.dev>
+In-Reply-To: <435930@nixpkgs.nixlore.dev>
+References: <435930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435785
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435930#issuecomment-3216452998
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fe13e42e66b72be8c928d7b0b5c37c392198f55.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435930`
+Commit: `86869484e35c6c1672be0b8c51668ac8b243db70`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
