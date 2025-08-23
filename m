@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] img4lib: init at 0-unstable-2021-11-28
-Date: Sat, 23 Aug 2025 12:27:56 +0000
-Message-ID: <435847.c3216860238@nixpkgs.nixlore.dev>
-In-Reply-To: <435847@nixpkgs.nixlore.dev>
-References: <435847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crush: 0.6.1 -> 0.7.4
+Date: Sat, 23 Aug 2025 12:31:29 +0000
+Message-ID: <435690.c3216878153@nixpkgs.nixlore.dev>
+In-Reply-To: <435690@nixpkgs.nixlore.dev>
+References: <435690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435847#issuecomment-3216860238
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435690#issuecomment-3216878153
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both for reviewing!
+Context is here: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3191338294
+
+Workflow: Inspected both parents of the merge and returned to the one that was staging-next, and not master. Then redid the merge without mergiraf.
