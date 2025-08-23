@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/podman: doesn't replace the docker socket with a symlink to its own
-Date: Sat, 23 Aug 2025 12:43:19 +0000
-Message-ID: <433630.c3216921764@nixpkgs.nixlore.dev>
-In-Reply-To: <433630@nixpkgs.nixlore.dev>
-References: <433630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-contract: 2.4.0 -> 2.4.1
+Date: Sat, 23 Aug 2025 14:06:02 +0000
+Message-ID: <433748.merged.1755957962@nixpkgs.nixlore.dev>
+In-Reply-To: <433748@nixpkgs.nixlore.dev>
+References: <433748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433630#issuecomment-3216921764
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433748
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I didn't realise that systemd doesn't consider this a failure.
-
-I'm not sure how to improve upon this though, since we rely on systemd to decide whether the activation was successful or not.
+Merged into master as c78d2cab479f7f093ad6a2f4054f2612723b30b3.
