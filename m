@@ -1,15 +1,20 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.cupy: Build is broken with `error: cython-0.29.37.1 not supported for interpreter python3.13`
-Date: Sat, 23 Aug 2025 00:27:46 +0000
-Message-ID: <436026.c3216005544@nixpkgs.nixlore.dev>
-In-Reply-To: <436026@nixpkgs.nixlore.dev>
-References: <436026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] weechat-unwrapped: 4.7.0 -> 4.7.1
+Date: Sat, 23 Aug 2025 00:29:51 +0000
+Message-ID: <436028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436026#issuecomment-3216005544
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found https://github.com/NixOS/nixpkgs/pull/419894/files, which looks like it solved the problem for another package. I might test if that works here too.
+Bot-based backport to `release-25.05`, triggered by a label in #434328.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436028
+base-commit: 51b0a4b13e076354e17c85df49699c8b77219345
