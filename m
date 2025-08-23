@@ -1,17 +1,15 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_w3m:_0.5.4_=E2=86=92_0.5.5?=
-Date: Sat, 23 Aug 2025 15:29:28 +0000
-Message-ID: <436145.c3217112989@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 15:30:18 +0000
+Message-ID: <436145.c3217113710@nixpkgs.nixlore.dev>
 In-Reply-To: <436145@nixpkgs.nixlore.dev>
 References: <436145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436145#issuecomment-3217112989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436145#issuecomment-3217113710
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.sr.ht/~rkta/w3m/refs/v0.5.5
-
-?
+@ofborg build w3m
