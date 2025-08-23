@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
-Date: Sat, 23 Aug 2025 10:08:08 +0000
-Message-ID: <429810.c3216660565@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 10:15:28 +0000
+Message-ID: <429810.c3216672921@nixpkgs.nixlore.dev>
 In-Reply-To: <429810@nixpkgs.nixlore.dev>
 References: <429810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3216660565
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3216672921
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> to merge/rebase past the staging-next iteration
-
-I tried, but I'll defer to @sternenseemann - you probably have a better idea of the involved conflicts already.
+@vcunat We'll want to, thank you. Missed that it got merged.
