@@ -1,120 +1,67 @@
-From: "aanhlongg" <david.nguyen@stud.uni-heidelberg.de>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kakaotalk: init at 25.7.3
-Date: Sat, 23 Aug 2025 19:58:53 +0000
-Message-ID: <436278.patch.974b48876a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <436278@nixpkgs.nixlore.dev>
-References: <436278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taradino{,-shareware}: init at 20251031
+Date: Sat, 23 Aug 2025 20:04:33 +0000
+Message-ID: <436275.c3217313802@nixpkgs.nixlore.dev>
+In-Reply-To: <436275@nixpkgs.nixlore.dev>
+References: <436275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436278/commits/974b48876a5b2c2a4e0f2244dd1752768217f754
-X-GitHub-Login: aanhlongg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436275#issuecomment-3217313802
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kakaotalk/package.nix | 95 +++++++++++++++++++++++++++
- 1 file changed, 95 insertions(+)
- create mode 100644 pkgs/by-name/ka/kakaotalk/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kakaotalk/package.nix b/pkgs/by-name/ka/kakaotalk/package.nix
-new file mode 100644
-index 000000000000..c7ccec56eca3
---- /dev/null
-+++ b/pkgs/by-name/ka/kakaotalk/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  runtimeShell,
-+  wine,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kakaotalk";
-+  version = "25.7.3";
-+
-+  src = fetchurl {
-+    url = "https://app-pc.kakaocdn.net/talk/win32/KakaoTalk_Setup.exe";
-+    hash = "sha256-c4ufYpQgc3MCmE9Olbkta0YxE+fvN8RYeUvT0B72VMU=";
-+  };
-+
-+  icon = fetchurl {
-+    name = "kakaotalk.png";
-+    url = "https://t1.kakaocdn.net/kakaocorp/kakaocorp/admin/service/453a624d017900001.png";
-+    hash = "sha256-1RTNnl3GN84RhvWLjud5RNdHUu88CwsSyfNrko8IqCs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    wine
-+  ];
-+
-+  dontUnpack = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cat <<'EOF' > $out/bin/kakaotalk
-+    #!${runtimeShell}
-+    export PATH=${wine}/bin:$PATH
-+    export WINEARCH=win32
-+    export WINEPREFIX="''${KAKAOTALK_HOME:-"''${XDG_DATA_HOME:-"''${HOME}/.local/share"}/kakaotalk"}/wine"
-+    export WINEDLLOVERRIDES="mscoree=;winemenubuilder.exe="
-+    if [ ! -d "$WINEPREFIX" ] ; then
-+      mkdir -p "$WINEPREFIX"
-+      wine ${finalAttrs.src} /S
-+    fi
-+    wine "$WINEPREFIX/drive_c/Program Files/Kakao/KakaoTalk/KakaoTalk.exe" &
-+    KAKAO_PID=$!
-+    CONFIG_FILE="$WINEPREFIX/drive_c/users/$(whoami)/AppData/Local/Kakao/KakaoTalk/pref.ini"
-+    for i in {1..30}; do
-+      if [ -f "$CONFIG_FILE" ]; then
-+        sed -i 's/use_new_loco = .*/use_new_loco = no/' "$CONFIG_FILE"
-+        if ! grep -q "use_new_loco" "$CONFIG_FILE"; then
-+          echo "use_new_loco = no" >> "$CONFIG_FILE"
-+        fi
-+        break
-+      fi
-+      sleep 1
-+    done
-+    wait $KAKAO_PID
-+    EOF
-+    chmod +x $out/bin/kakaotalk
-+    install -Dm644 ${finalAttrs.icon} $out/share/icons/hicolor/256x256/apps/kakaotalk.png
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "KakaoTalk";
-+      exec = "kakaotalk";
-+      icon = "kakaotalk";
-+      desktopName = "KakaoTalk";
-+      comment = finalAttrs.meta.description;
-+      categories = [
-+        "Network"
-+        "InstantMessaging"
-+      ];
-+      terminal = false;
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Instant Messaging App operated by Kakao Corporation in South Korea";
-+    homepage = "https://www.kakaocorp.com/page/service/service/KakaoTalk";
-+    maintainers = with lib.maintainers; [ aanhlongg ];
-+    license = lib.licenses.unfree;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "kakaotalk";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436275`
+Commit: [`c2172963658e4636929a359e96ea0c3d9f2519cb`](https://github.com/NixOS/nixpkgs/commit/c2172963658e4636929a359e96ea0c3d9f2519cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2172963658e4636929a359e96ea0c3d9f2519cb..pull/436275/head))
+Merge: [`91582905e66f50d407312153ba5e69aa8e4ba1ab`](https://github.com/NixOS/nixpkgs/commit/91582905e66f50d407312153ba5e69aa8e4ba1ab)
+
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/17179520661
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- taradino-shareware
+
+  :white_check_mark: 1 package built:
+
+- taradino
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- taradino-shareware
+
+  :white_check_mark: 1 package built:
+
+- taradino
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- taradino-shareware
+
+  :white_check_mark: 1 package built:
+
+- taradino
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- taradino-shareware
+
+  :white_check_mark: 1 package built:
+
+- taradino
