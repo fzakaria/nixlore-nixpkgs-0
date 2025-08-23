@@ -1,27 +1,34 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmgui: init at 1.0.0
-Date: Sat, 23 Aug 2025 23:29:20 +0000
-Message-ID: <436160.rc2296374401@nixpkgs.nixlore.dev>
-In-Reply-To: <436160.rc2296370672@nixpkgs.nixlore.dev>
-References: <436160@nixpkgs.nixlore.dev> <436160.rc2296370672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virt-top: fix build for gettext 0.25
+Date: Sat, 23 Aug 2025 23:39:54 +0000
+Message-ID: <436086.c3217479876@nixpkgs.nixlore.dev>
+In-Reply-To: <436086@nixpkgs.nixlore.dev>
+References: <436086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436160#discussion_r2296374401
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436086#issuecomment-3217479876
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmgui/package.nix b/pkgs/by-name/nm/nmgui/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  glib,
-> +  networkmanager,
-> +  makeDesktopItem,
-> +}:
-> +
-> +let
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
+## `nixpkgs-review` result
 
-Is there any convention about that, i dont remember :smile:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436086`
+Commit: `916ca48b75afe895a7b5be7941607c74f9517317`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- virt-top
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- virt-top
