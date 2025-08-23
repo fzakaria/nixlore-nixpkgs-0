@@ -1,22 +1,51 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove packages which depend on freeimage
-Date: Sat, 23 Aug 2025 15:46:57 +0000
-Message-ID: <427558.rc2296167399@nixpkgs.nixlore.dev>
-In-Reply-To: <427558.patch.c5557de2a4f8@nixpkgs.nixlore.dev>
-References: <427558@nixpkgs.nixlore.dev> <427558.patch.c5557de2a4f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: init at 1.3.15
+Date: Sat, 23 Aug 2025 20:28:14 +0000
+Message-ID: <427703.r3148896988@nixpkgs.nixlore.dev>
+In-Reply-To: <427703@nixpkgs.nixlore.dev>
+References: <427703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427558#discussion_r2296167399
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427703#pullrequestreview-3148896988
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2030,6 +2039,7 @@ mapAliases {
->    transcode = throw "transcode has been removed as it is unmaintained"; # Added 2024-12-11
->    transfig = fig2dev; # Added 2022-02-15
->    transifex-client = transifex-cli; # Added 2023-12-29
-> +  trenchbroom = throw "trenchbroom was removed due to numerous vulnerabilities in freeimage";
+Approved.
 
-Please add the date to each of these, similar to all the other aliases.
+Builds and works as well as you expect YouTube clients to work (intermittently if you don't have a Google account).
+
+**nitpick**: remove comments in build phases 
+
+Don't have comments in phases since changing them will trigger a rebuild and also [1], I'd just recommend removing this comment since your implementation speaks for itself. 
+
+1: we can see the comment within the phase code itself (\n -> newlines for readability)
+```
+nix-repl> vacuum-tube.installPhase
+"runHook preInstall
+
+mkdir -p $out/opt
+cp -r ./dist/*-unpacked $out/opt/VacuumTube
+
+# Install icons
+for i in 16 32 48 64 256 512; do
+  install -Dm644 \"assets/icons/$i\"x\"$i.png\" \\
+    \"$out/share/icons/hicolor/$i\"x\"$i/apps/rocks.shy.VacuumTube.png\"
+done
+
+install -Dm644 flatpak/rocks.shy.VacuumTube.desktop $out/share/applications/VacuumTube.desktop
+
+substituteInPlace $out/share/applications/VacuumTube.desktop \\
+  --replace-fail 'Exec=startvacuumtube' 'Exec=VacuumTube'
+
+makeWrapper \"/nix/store/f6v9qh3jmp8in7hwmhvfdsxfyqx24aym-electron-37.3.1/bin/electron\" \"$out/bin/VacuumTube\" \\
+  --add-flags \"$out/opt/VacuumTube/resources/app.asar\" \\
+  --add-flags \"\\\${NIXOS_OZONE_WL:+\\\${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}\"
+
+runHook postInstall
+"
+
+```
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
