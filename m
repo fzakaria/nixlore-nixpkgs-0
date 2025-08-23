@@ -1,17 +1,27 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.14.1 -> 0.15.1
-Date: Sat, 23 Aug 2025 09:55:26 +0000
-Message-ID: <435835.c3216629782@nixpkgs.nixlore.dev>
-In-Reply-To: <435835@nixpkgs.nixlore.dev>
-References: <435835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
+Date: Sat, 23 Aug 2025 10:09:56 +0000
+Message-ID: <435929.rc2295685915@nixpkgs.nixlore.dev>
+In-Reply-To: <435929.rc2294836928@nixpkgs.nixlore.dev>
+References: <435929@nixpkgs.nixlore.dev> <435929.rc2294836928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435835#issuecomment-3216629782
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929#discussion_r2295685915
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryan4yin thank you for testing!
+> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+> @@ -15,19 +15,30 @@ jobs:
+> [...]
+> +        with:
+> +          script: |
+> +            const { serverUrl, repo, runId, payload } = context
+> +            const target_url =
+> +              `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${runId}`
+> +            await github.rest.repos.createCommitStatus({
+> +              ...repo,
+> +              sha: payload.pull_request.head.sha,
 
-I just requested review from the `zig` maintainers. I think we should be good to go afterwards.
+Yes, good catch, thanks!
