@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] paperless-ngx: 2.17.1 -> 2.18.1
-Date: Sat, 23 Aug 2025 13:15:16 +0000
-Message-ID: <434598.rc2296038614@nixpkgs.nixlore.dev>
-In-Reply-To: <434598.patch.ae730b371bcd@nixpkgs.nixlore.dev>
-References: <434598@nixpkgs.nixlore.dev> <434598.patch.ae730b371bcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: Fix cross `No package 'wayland-scanner' found`
+Date: Sat, 23 Aug 2025 15:59:15 +0000
+Message-ID: <434998.closed.1755964755@nixpkgs.nixlore.dev>
+In-Reply-To: <434998@nixpkgs.nixlore.dev>
+References: <434998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434598#discussion_r2296038614
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
-> @@ -135,7 +135,7 @@ python.pkgs.buildPythonApplication rec {
->    '';
->  
->    nativeCheckInputs = with python.pkgs; [
-> -    (postgresql.withPackages (p: [ p.postgis ]))
-> +    (postgresql.withPackages (p: [ p.postgis ])).out
-
-This should only be a temporary fix until https://github.com/NixOS/nixpkgs/pull/426704 is through staging.
+Closed without merging.
