@@ -1,15 +1,15 @@
-From: "ndom91" <ndom91@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: widevine-cdm: x86 Google CDN returns 404
-Date: Sat, 23 Aug 2025 16:09:26 +0000
-Message-ID: <435671.c3217143607@nixpkgs.nixlore.dev>
-In-Reply-To: <435671@nixpkgs.nixlore.dev>
-References: <435671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixPackageSets.{lix_2_93,git}.perl-bindings: init
+Date: Sat, 23 Aug 2025 16:17:35 +0000
+Message-ID: <435681.c3217148477@nixpkgs.nixlore.dev>
+In-Reply-To: <435681@nixpkgs.nixlore.dev>
+References: <435681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435671#issuecomment-3217143607
-X-GitHub-Login: ndom91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435681#issuecomment-3217148477
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing this as well for Vivaldi. The override with the zip from `alien.slacbook.org` however seems to work there as well 🙏
+I can't claim to have any Perl expertise, but it doesn't seem obviously broken and builds, so why not.
