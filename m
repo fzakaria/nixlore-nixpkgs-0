@@ -1,19 +1,15 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate ruby packages to by-name and update
-Date: Sat, 23 Aug 2025 14:07:19 +0000
-Message-ID: <434244.r3148159633@nixpkgs.nixlore.dev>
-In-Reply-To: <434244@nixpkgs.nixlore.dev>
-References: <434244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.parse-type: 0.6.4 -> 0.6.6
+Date: Sat, 23 Aug 2025 14:37:35 +0000
+Message-ID: <434172.merged.1755959855@nixpkgs.nixlore.dev>
+In-Reply-To: <434172@nixpkgs.nixlore.dev>
+References: <434172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434244#pullrequestreview-3148159633
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434172
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Mailcatcher is okay to me. Didn't test the other ones
-
-Reviewed-by: zarelit <zarelit@users.noreply.github.com>
+Merged into master as ebb8659c9f6ccd616a7809c29f211fe7495271b8.
