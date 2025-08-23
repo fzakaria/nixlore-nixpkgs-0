@@ -1,27 +1,49 @@
-From: "t-monaghan" <t-monaghan@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shortcat: 0.11.4 -> 0.12.2
-Date: Sat, 23 Aug 2025 06:31:21 +0000
-Message-ID: <432990.c3216414437@nixpkgs.nixlore.dev>
-In-Reply-To: <432990@nixpkgs.nixlore.dev>
-References: <432990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 1.64.1 -> 1.73.0
+Date: Sat, 23 Aug 2025 07:24:02 +0000
+Message-ID: <432850.c3216527120@nixpkgs.nixlore.dev>
+In-Reply-To: <432850@nixpkgs.nixlore.dev>
+References: <432850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432990#issuecomment-3216414437
-X-GitHub-Login: t-monaghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432850#issuecomment-3216527120
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 432990`
-Commit: `c0387a60af81ada4fedbf5cd9968bebab92ac399`
+Command: `nixpkgs-review pr 432850`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/17172731172
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- shortcat
+- process-compose
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- process-compose
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- process-compose
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- process-compose
