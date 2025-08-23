@@ -1,15 +1,27 @@
-From: "WaytrueDeng" <WaytrueDeng@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: R
-Date: Sat, 23 Aug 2025 21:18:12 +0000
-Message-ID: <433986.c3217419945@nixpkgs.nixlore.dev>
-In-Reply-To: <433986@nixpkgs.nixlore.dev>
-References: <433986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-theme-nazhua: 0.6.6 -> 0.7.0
+Date: Sat, 23 Aug 2025 21:40:51 +0000
+Message-ID: <433802.c3217429248@nixpkgs.nixlore.dev>
+In-Reply-To: <433802@nixpkgs.nixlore.dev>
+References: <433802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433986#issuecomment-3217419945
-X-GitHub-Login: WaytrueDeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433802#issuecomment-3217429248
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for your kind and warm-hearted reply, I want to build org.Hs.eg.db package from bioconductor. I can't get it from nixpkgs, however, I find its name in the bioc-annotation-packages.json under r-module folder within nixpkg's github folder.  I don't know how to build it because the lack of nix programming skill, which even gpt can't give me the correct unswer neigher. So I have to ask for  help here. Thanks  for your reply again.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433802`
+Commit: `10e4009b918abb455a24397cb327b53be0e2eb99`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nezha-theme-nazhua
