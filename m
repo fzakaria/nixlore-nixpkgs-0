@@ -1,19 +1,29 @@
-From: "hellerbarde" <hellerbarde@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prusa-slicer: saving password fails
-Date: Sat, 23 Aug 2025 23:10:23 +0000
-Message-ID: <428545.c3217468258@nixpkgs.nixlore.dev>
-In-Reply-To: <428545@nixpkgs.nixlore.dev>
-References: <428545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite: init at 0-unstable-2025-01-06
+Date: Sat, 23 Aug 2025 23:29:54 +0000
+Message-ID: <428206.rc2296374534@nixpkgs.nixlore.dev>
+In-Reply-To: <428206@nixpkgs.nixlore.dev>
+References: <428206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428545#issuecomment-3217468258
-X-GitHub-Login: hellerbarde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206#discussion_r2296374534
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that for me the path is actually `/org/freedesktop/secrets/collection/kdewallet`. This is not something configured inside Prusa-Slicer. It comes from DBus and is the answer to `/org/freedesktop/secrets GetAll org.freedesktop.Secret.Service`. 
+> diff --git a/pkgs/by-name/gr/graphite-editor/package.nix b/pkgs/by-name/gr/graphite-editor/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +
+> +let
+> +  cef = libcef.overrideAttrs (
+> +    finalAttrs: previousAttrs: {
+> +      # Version needs to match the version used by cef crate
+> +      version = "139.0.17";
+> +      gitRevision = "6c347eb";
+> +      chromiumVersion = "139.0.7258.31";
 
-Is it possible that you have your secret service configuration incorrectly set up? 
+I assume this means that chromium security-releases won't bubble down to this package immediately, right? Though I don't know what / how many parts of chromium are actually used by cef.
 
-What Desktop Environment are you using?
+Might still make sense to get an opinion from the chromium maintainers, cc @emilylange @networkException
