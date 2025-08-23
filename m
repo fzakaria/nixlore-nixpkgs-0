@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyswitchbot: 0.68.3 -> 0.68.4
-Date: Sat, 23 Aug 2025 07:33:03 +0000
-Message-ID: <436077.merged.1755934383@nixpkgs.nixlore.dev>
-In-Reply-To: <436077@nixpkgs.nixlore.dev>
-References: <436077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] github-runner: 2.327.1 -> 2.328.0
+Date: Sat, 23 Aug 2025 07:33:26 +0000
+Message-ID: <436104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436104
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7182ad97278708eda4b683e3b29ccd65f355f7ba.
+Bot-based backport to `release-25.05`, triggered by a label in #435227.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436104
+base-commit: b1b3291469652d5a2edb0becc4ef0246fff97a7c
