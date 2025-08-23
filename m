@@ -1,19 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbyak: 7.28 -> 7.29.2
-Date: Sat, 23 Aug 2025 21:59:09 +0000
-Message-ID: <436049.r3148952463@nixpkgs.nixlore.dev>
-In-Reply-To: <436049@nixpkgs.nixlore.dev>
-References: <436049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: 3.11.2 -> 3.11.3
+Date: Sat, 23 Aug 2025 22:17:28 +0000
+Message-ID: <435991.merged.1755987448@nixpkgs.nixlore.dev>
+In-Reply-To: <435991@nixpkgs.nixlore.dev>
+References: <435991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436049#pullrequestreview-3148952463
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435991
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested that `azahar` builds and runs on `x86_64-linux`.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Merged into master as 47c513e1b0bf4db96d30612ed46ce939daa6ba02.
