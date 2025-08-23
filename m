@@ -1,26 +1,25 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: fix sysinfo redefinition with musl
-Date: Sat, 23 Aug 2025 21:50:30 +0000
-Message-ID: <436237.rc2296338493@nixpkgs.nixlore.dev>
-In-Reply-To: <436237.rc2296244267@nixpkgs.nixlore.dev>
-References: <436237@nixpkgs.nixlore.dev> <436237.rc2296244267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
+Date: Sat, 23 Aug 2025 21:53:13 +0000
+Message-ID: <436204.rc2296339098@nixpkgs.nixlore.dev>
+In-Reply-To: <436204.rc2296263920@nixpkgs.nixlore.dev>
+References: <436204@nixpkgs.nixlore.dev> <436204.rc2296263920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436237#discussion_r2296338493
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436204#discussion_r2296339098
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-> @@ -24,6 +25,15 @@ stdenv.mkDerivation rec {
->      hash = "sha256-igjjwirg3O5mC3DzGCAO9OgrH2drnE/gV6NH7ZLNnFE=";
->    };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5773,6 +5773,10 @@ with pkgs;
+>    jre = jdk;
+>    jre_headless = jdk_headless;
 >  
-> +  patches = [
-> +    # Fix redefinition when using linux/netlink.h from libbpf with musl
-> +    # https://github.com/libbpf/libbpf/pull/919
-> +    (fetchpatch {
-> +      url = "https://github.com/yuyuyureka/libbpf/commit/448f3f2e2065a5ef20010133dae58c5311ecc538.patch";
+> +  jre11_minimal = callPackage ../development/compilers/openjdk/jre.nix {
+> +    jdk = jdk11;
+> +    jdkOnBuild = buildPackages.jdk11;
+> +  };
 
-Vendored the patch
+As per https://github.com/NixOS/nixpkgs/pull/422077#issuecomment-3033037082 I think bypassing CI is correct in this case.
