@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marp-cli: 4.2.2 -> 4.2.3
-Date: Fri, 22 Aug 2025 22:18:17 +0000
-Message-ID: <433791.merged.1755901097@nixpkgs.nixlore.dev>
-In-Reply-To: <433791@nixpkgs.nixlore.dev>
-References: <433791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windows.sdk: 17.14.10+36327.8 -> 17.14.13+36414.22
+Date: Sat, 23 Aug 2025 01:16:13 +0000
+Message-ID: <434017.r3146641761@nixpkgs.nixlore.dev>
+In-Reply-To: <434017@nixpkgs.nixlore.dev>
+References: <434017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433791
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434017#pullrequestreview-3146641761
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7b49e09c4fc46b5d36a2c62b6dd62e86036d93d.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
