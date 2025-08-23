@@ -1,36 +1,31 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "Phantomwise" <Phantomwise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
-Date: Sat, 23 Aug 2025 04:38:13 +0000
-Message-ID: <433252.c3216237950@nixpkgs.nixlore.dev>
-In-Reply-To: <433252@nixpkgs.nixlore.dev>
-References: <433252@nixpkgs.nixlore.dev>
+Subject: Re: libation: fails to launch, no error messages
+Date: Sat, 23 Aug 2025 09:41:04 +0000
+Message-ID: <433269.c3216608932@nixpkgs.nixlore.dev>
+In-Reply-To: <433269@nixpkgs.nixlore.dev>
+References: <433269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#issuecomment-3216237950
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433269#issuecomment-3216608932
+X-GitHub-Login: Phantomwise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should fix the root cause of compilation error on darwin platform when USE_VTK=ON, not just disabling the whole Draw module. Draw module is enabled by default and homebrew does not disable it, though homebrew's recipe does not include vtk dependency.
-> 
-> This patch based on VTK_USE_X can apply to occt-7.8.1 should work (however can not apply to occt-git)
-> 
-> ```
-> diff --git a/CMakeLists.txt b/CMakeLists.txt
-> index 86905287dc..19214e8f2d 100644
-> --- a/CMakeLists.txt
-> +++ b/CMakeLists.txt
-> @@ -623,6 +623,10 @@ if (USE_VTK)
->    add_definitions (-DHAVE_VTK)
->    set (OCCT_VTK_USED_TARGETS "" CACHE INTERNAL "" FORCE)
->    OCCT_INCLUDE_CMAKE_FILE ("adm/cmake/vtk")
-> +  if (DEFINED VTK_USE_X AND NOT VTK_USE_X)
-> +      message (STATUS "Info: TKIVtkDraw toolkits excluded due to VTK has no glx support")
-> +      list (REMOVE_ITEM BUILD_TOOLKITS TKIVtkDraw)
-> +  endif()
->  else()
->    OCCT_CHECK_AND_UNSET_GROUP ("3RDPARTY_VTK")
-> ```
+Now it launches! 🥳
 
-Understood, I'll add this patch to the changeset.
+With an error message:
+
+https://github.com/user-attachments/assets/ad164b2e-7994-457d-8442-7bbd31eaac9f
+
+It happens on every launch, not just the first time.
+
+But the app seems to work fine regardless.
+
+Still no output when launching Libation from the terminal, but I've found the logs!
+
+It seems they've been moved to `~/.local/share/Libation` along with `Settings.json` and all the rest. `~/Libation` is still created, but there's nothing in it aside an empty `Books` folder. If I delete `~/.local/share/Libation` and run the app again it gives the new user dialog to create a profile, so everything seems fine.
+
+[Log202508.log](https://github.com/user-attachments/files/21948475/Log202508.log)
+
+The app says v12.4.9.0
