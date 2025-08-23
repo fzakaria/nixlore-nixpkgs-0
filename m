@@ -1,35 +1,19 @@
-From: "ilian" <git@ilian.dev>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update ilian email
-Date: Sat, 23 Aug 2025 12:23:40 +0000
-Message-ID: <436181.patch.107a0aad60f1@nixpkgs.nixlore.dev>
-In-Reply-To: <436181@nixpkgs.nixlore.dev>
-References: <436181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp3: add xz input for liblzma
+Date: Sat, 23 Aug 2025 12:24:23 +0000
+Message-ID: <436143.c3216845360@nixpkgs.nixlore.dev>
+In-Reply-To: <436143@nixpkgs.nixlore.dev>
+References: <436143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436181/commits/107a0aad60f1e4ca7ec949ba755c7b6e3e2cfa0a
-X-GitHub-Login: ilian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436143#issuecomment-3216845360
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is likely caused by libtiff no longer propagates xz (added the context to commit message when squash merging).
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9ed80895b3d0..f1c1d31ef1a3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10778,10 +10778,10 @@
-     name = "Ilham AM";
-   };
-   ilian = {
--    email = "ilian@tuta.io";
-+    email = "nixos@ilian.dev";
-     github = "ilian";
-     githubId = 25505957;
--    name = "Ilian";
-+    name = "ilian";
-   };
-   iliayar = {
-     email = "iliayar3@gmail.com";
+- #292568
+
+I've verified that this PR `nix log .#gimp3 | grep found | grep NO` is identical to last success hydra build.
