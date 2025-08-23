@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] paperless-ngx: 2.17.1 -> 2.18.1
-Date: Sat, 23 Aug 2025 18:27:04 +0000
-Message-ID: <434598.rc2296254244@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 18:33:56 +0000
+Message-ID: <434598.rc2296256097@nixpkgs.nixlore.dev>
 In-Reply-To: <434598.rc2296038614@nixpkgs.nixlore.dev>
 References: <434598@nixpkgs.nixlore.dev> <434598.rc2296038614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434598#discussion_r2296254244
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434598#discussion_r2296256097
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    (postgresql.withPackages (p: [ p.postgis ]))
 > +    (postgresql.withPackages (p: [ p.postgis ])).out
 
-Because I will definitely forget that 😅 https://github.com/NixOS/nixpkgs/pull/436258
+Was already fixed in #436193, sorry for not back-referencing that.
