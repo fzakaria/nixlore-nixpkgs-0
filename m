@@ -1,24 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.buildRustPackage: miscelaneous modernization to unify `unpackPhase` and `cargoDeps.unpackPhase`
-Date: Sat, 23 Aug 2025 02:31:58 +0000
-Message-ID: <435278.rc2295029152@nixpkgs.nixlore.dev>
-In-Reply-To: <435278.rc2293526199@nixpkgs.nixlore.dev>
-References: <435278@nixpkgs.nixlore.dev> <435278.rc2293526199@nixpkgs.nixlore.dev>
+Subject: Re: package request: zedless
+Date: Sat, 23 Aug 2025 03:25:32 +0000
+Message-ID: <435399.c3216193247@nixpkgs.nixlore.dev>
+In-Reply-To: <435399@nixpkgs.nixlore.dev>
+References: <435399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435278#discussion_r2295029152
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435399#issuecomment-3216193247
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -15,6 +15,10 @@
->    windows,
->  }:
->  
-> +let
-> +  interpolateString =
-> +    s: if lib.isList s then lib.concatMapStringsSep " " interpolateString s else "${s}";
-
-Addressed.
+https://github.com/NixOS/nixpkgs/pull/391926
+https://github.com/NixOS/nixpkgs/issues/425040
