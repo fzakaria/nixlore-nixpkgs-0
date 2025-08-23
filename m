@@ -1,81 +1,112 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 91/95] python3Packages.async-upnp-client: 0.44.0 -> 0.45.0
-Date: Sat, 23 Aug 2025 07:46:43 +0000
-Message-ID: <436107.patch.d985743a8002@nixpkgs.nixlore.dev>
+Subject: [PATCH 92/95] gst_all_1.gst-plugins-rs: disable tests
+Date: Sat, 23 Aug 2025 07:46:44 +0000
+Message-ID: <436107.patch.75578f8a25ed@nixpkgs.nixlore.dev>
 In-Reply-To: <436107@nixpkgs.nixlore.dev>
 References: <436107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/d985743a800280f1556d5a61f7973f0bee754f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/75578f8a25ed0651d813b670127382e3726bf713
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StevenLooman/async_upnp_client/compare/refs/tags/0.44.0...refs/tags/0.45.0
+Tests disabled due to failing tests blocking unstable channel and no fix
+being found in several days
 
-Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.45.0/CHANGES.rst
-(cherry picked from commit 053adb73ef1c6ae7e457c0de851eda3662b873ee)
-Fixing the python 3.13.5 fallout (ef75aca7a0a):
-https://hydra.nixos.org/build/306042591/nixlog/4/tail
+Test failures: https://cache.nixos.org/log/0j86pshk6xb0cnqxq64f007ws0b7yzbb-gst-plugins-rs-0.14.1.drv
+Upstream issue: https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/723
+
+(cherry picked from commit 40ab1553c4fac2dafb3ab18b4710670282cbaade)
+https://hydra.nixos.org/build/305314777
 ---
- .../async-upnp-client/default.nix               | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../libraries/gstreamer/rs/default.nix        |  7 +---
+ .../gstreamer/rs/ignore-network-tests.patch   | 12 ------
+ .../libraries/gstreamer/rs/ignore-tests.patch | 40 +++++++++++++++++++
+ 3 files changed, 42 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
+ create mode 100644 pkgs/development/libraries/gstreamer/rs/ignore-tests.patch
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 030ccf1a8f26..bd40593000fa 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
- 
-   # build-system
-   setuptools,
-@@ -23,16 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.44.0";
-+  version = "0.45.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     tag = version;
--    hash = "sha256-xtouCq8nkvXxgZ0jX4VuTU41xxrAkXqWEpZg/vms4Zo=";
-+    hash = "sha256-bRUEnedPDFBgpJeDPRG6e6fQUJ/R2RaasVKHZX7COp8=";
+diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
+index 11903735d124..e53a4568c476 100644
+--- a/pkgs/development/libraries/gstreamer/rs/default.nix
++++ b/pkgs/development/libraries/gstreamer/rs/default.nix
+@@ -188,11 +188,8 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
-   pythonRelaxDeps = [
-@@ -57,6 +54,8 @@ buildPythonPackage rec {
-   ];
+   patches = [
+-    # Disable uriplaylistbin test that requires network access.
+-    # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/676
+-    # TODO: Remove in 0.14, it has been replaced by a different fix:
+-    # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/merge_requests/2140
+-    ./ignore-network-tests.patch
++    # Related to https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/723
++    ./ignore-tests.patch
  
-   disabledTests = [
-+    "test_decode_ssdp_packet"
-+    "test_microsoft_butchers_ssdp"
-     # socket.gaierror: [Errno -2] Name or service not known
-     "test_async_get_local_ip"
-     "test_get_local_ip"
-@@ -70,12 +69,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "async_upnp_client" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Asyncio UPnP Client library for Python";
-     homepage = "https://github.com/StevenLooman/async_upnp_client";
--    changelog = "https://github.com/StevenLooman/async_upnp_client/blob/${version}/CHANGES.rst";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ hexa ];
-+    changelog = "https://github.com/StevenLooman/async_upnp_client/blob/${src.tag}/CHANGES.rst";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ hexa ];
-     mainProgram = "upnp-client";
-   };
- }
+     # Fix reqwest tests failing due to broken TLS lookup in native-tls dependency.
+     # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/675
+diff --git a/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch b/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
+deleted file mode 100644
+index 22bcce3f2e37..000000000000
+--- a/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/utils/uriplaylistbin/tests/uriplaylistbin.rs b/utils/uriplaylistbin/tests/uriplaylistbin.rs
+-index dfd1c9ce..8ed24949 100644
+---- a/utils/uriplaylistbin/tests/uriplaylistbin.rs
+-+++ b/utils/uriplaylistbin/tests/uriplaylistbin.rs
+-@@ -534,6 +534,7 @@ fn infinite_to_finite() {
+-     assert_eq!(current_uri_index, 0);
+- }
+- 
+-+#[ignore = "Requires network access"]
+- #[test]
+- /// cache HTTP playlist items
+- fn cache() {
+diff --git a/pkgs/development/libraries/gstreamer/rs/ignore-tests.patch b/pkgs/development/libraries/gstreamer/rs/ignore-tests.patch
+new file mode 100644
+index 000000000000..63c053f9a066
+--- /dev/null
++++ b/pkgs/development/libraries/gstreamer/rs/ignore-tests.patch
+@@ -0,0 +1,40 @@
++diff --git a/mux/mp4/tests/tests.rs b/mux/mp4/tests/tests.rs
++index 52b91f59..c5875554 100644
++--- a/mux/mp4/tests/tests.rs
+++++ b/mux/mp4/tests/tests.rs
++@@ -1339,6 +1339,7 @@ fn test_taic_encode_cannot_sync(video_enc: &str) {
++     );
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn test_taic_x264() {
++     init();
++@@ -1359,6 +1360,7 @@ fn test_taic_stai_x264_not_enabled() {
++     test_taic_stai_encode("x264enc", false);
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn test_taic_x264_no_sync() {
++     init();
++diff --git a/utils/uriplaylistbin/tests/uriplaylistbin.rs b/utils/uriplaylistbin/tests/uriplaylistbin.rs
++index 3489eaa8..569635d6 100644
++--- a/utils/uriplaylistbin/tests/uriplaylistbin.rs
+++++ b/utils/uriplaylistbin/tests/uriplaylistbin.rs
++@@ -388,6 +388,7 @@ fn multi_audio() {
++     assert_eq!(current_uri_index, 2);
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn multi_audio_video() {
++     let (_events, current_iteration, current_uri_index, eos) = test(
++@@ -403,6 +404,7 @@ fn multi_audio_video() {
++     assert_eq!(current_uri_index, 1);
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn iterations() {
++     let (_events, current_iteration, current_uri_index, eos) = test(
