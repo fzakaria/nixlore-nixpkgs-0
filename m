@@ -1,37 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/95] python313: 3.13.4 -> 3.13.5
-Date: Sat, 23 Aug 2025 07:45:13 +0000
-Message-ID: <436107.patch.ef75aca7a0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/95] tcl,tk: 8.6.15 -> 8.6.16
+Date: Sat, 23 Aug 2025 07:45:14 +0000
+Message-ID: <436107.patch.4efe076b221b@nixpkgs.nixlore.dev>
 In-Reply-To: <436107@nixpkgs.nixlore.dev>
 References: <436107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/ef75aca7a0a99ea7ac8edf1fa062373af7e2d55d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/4efe076b221be05a0ed5e35f108139ba6dc3e4e7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.13.5/whatsnew/changelog.html
-(cherry picked from commit 70b32c168d054a88348bdcafe22e717745c0b77d)
+(cherry picked from commit b8ea17dbd3c12fbe1110f89a162e84796436ec0f)
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/tcl/8.6.nix | 4 ++--
+ pkgs/development/libraries/tk/8.6.nix     | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index c4e40d499279..15a24044c779 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -80,10 +80,10 @@
-       sourceVersion = {
-         major = "3";
-         minor = "13";
--        patch = "4";
-+        patch = "5";
-         suffix = "";
-       };
--      hash = "sha256-J7FaeXViopcdzj/+MbshYELOC5lbOddozxX3hMx1c2U=";
-+      hash = "sha256-k+WD8kNFTm6eRYjKLCZiIGrZYWWYYyd6/NuWgBZH1kA=";
-       inherit passthruFun;
+diff --git a/pkgs/development/interpreters/tcl/8.6.nix b/pkgs/development/interpreters/tcl/8.6.nix
+index 1c6217e79d52..2c3a57df6b81 100644
+--- a/pkgs/development/interpreters/tcl/8.6.nix
++++ b/pkgs/development/interpreters/tcl/8.6.nix
+@@ -4,13 +4,13 @@ callPackage ./generic.nix (
+   args
+   // rec {
+     release = "8.6";
+-    version = "${release}.15";
++    version = "${release}.16";
+ 
+     # Note: when updating, the hash in pkgs/development/libraries/tk/8.6.nix must also be updated!
+ 
+     src = fetchurl {
+       url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
+-      sha256 = "sha256-hh4Vl1Py4vvW7BSEEDcVsL5WvjNXUiuFjTy7X4k//vE=";
++      hash = "sha256-kcuPphdxxjwmLvtVMFm3x61nV6+lhXr2Jl5LC9wqFKU=";
+     };
+   }
+ )
+diff --git a/pkgs/development/libraries/tk/8.6.nix b/pkgs/development/libraries/tk/8.6.nix
+index bb5f3e97da64..ca655c01ae44 100644
+--- a/pkgs/development/libraries/tk/8.6.nix
++++ b/pkgs/development/libraries/tk/8.6.nix
+@@ -11,7 +11,7 @@ callPackage ./generic.nix (
+ 
+     src = fetchurl {
+       url = "mirror://sourceforge/tcl/tk${tcl.version}-src.tar.gz";
+-      sha256 = "sha256-VQlp81N5+VKzAg86t7ndW/0Rwe98m3xqdfXEmsp5P+w=";
++      hash = "sha256-vp+U01ddSzCZ2EvDwQ3omU3y16pAUggXPHCcxASn5f4=";
      };
  
+     patches = [
