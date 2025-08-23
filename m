@@ -1,53 +1,44 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport to release-25.05] warp-terminal: 0.2025.07.09.08.11.stable_01 -> 0.2025.08.20.08.11.stable_03
-Date: Sat, 23 Aug 2025 16:47:02 +0000
-Message-ID: <436238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] warp-terminal: 0.2025.07.09.08.11.stable_01 -> 0.2025.07.23.08.12.stable_02
+Date: Sat, 23 Aug 2025 16:47:03 +0000
+Message-ID: <436238.patch.173db72f47bc@nixpkgs.nixlore.dev>
+In-Reply-To: <436238@nixpkgs.nixlore.dev>
+References: <436238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436238/commits/173db72f47bc021c4aafbba73721734343b31a7c
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 0df4905d50197a97c699d318b8afd86aae44fde1)
 ---
+ pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436238
-base-commit: e51271eb201567cc0152d3f173e1bb3c12e58eb7
+diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
+index 69be747e2ba6..b13d1af8fca2 100644
+--- a/pkgs/by-name/wa/warp-terminal/versions.json
++++ b/pkgs/by-name/wa/warp-terminal/versions.json
+@@ -1,14 +1,14 @@
+ {
+   "darwin": {
+-    "hash": "sha256-nRI0xtLFyFqqNCZjIH07Dxut4OdZMO3KHHyPeNT3XKo=",
+-    "version": "0.2025.07.09.08.11.stable_01"
++    "hash": "sha256-JAqWQ3dfk4B+CNV5knj4HCnpVu3Q5STnyriqaeLPQD0=",
++    "version": "0.2025.07.23.08.12.stable_02"
+   },
+   "linux_x86_64": {
+-    "hash": "sha256-zk3yHo3aimdmgA9bxbQrrZXXWYzNjJRB619PB/MRIG4=",
+-    "version": "0.2025.07.09.08.11.stable_01"
++    "hash": "sha256-C9p95LRS/ma5FEIq6ZQqda+dQhgbVT8dhDJIDpCilWI=",
++    "version": "0.2025.07.23.08.12.stable_02"
+   },
+   "linux_aarch64": {
+-    "hash": "sha256-b208xahTJ0e0wABB2m2M7x6CAyHKr/7uHMF/cY4LVfM=",
+-    "version": "0.2025.07.09.08.11.stable_01"
++    "hash": "sha256-KGmkuL/4I+oN99ubjtGMrEt6Ijlak9yv39LksPAo8/U=",
++    "version": "0.2025.07.23.08.12.stable_02"
+   }
+ }
