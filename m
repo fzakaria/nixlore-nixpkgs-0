@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarkus: 3.25.3 -> 3.25.4
-Date: Sat, 23 Aug 2025 06:30:12 +0000
-Message-ID: <436092.patch.dc05318fb314@nixpkgs.nixlore.dev>
-In-Reply-To: <436092@nixpkgs.nixlore.dev>
-References: <436092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.proliphix: init at 0.5.0
+Date: Sat, 23 Aug 2025 06:30:15 +0000
+Message-ID: <436089.c3216411980@nixpkgs.nixlore.dev>
+In-Reply-To: <436089@nixpkgs.nixlore.dev>
+References: <436089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436092/commits/dc05318fb3140bbf2b2597eb9faaf0c179a5fd36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436089#issuecomment-3216411980
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quarkus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-index 076bbc7a8473..a3a49e1124bf 100644
---- a/pkgs/by-name/qu/quarkus/package.nix
-+++ b/pkgs/by-name/qu/quarkus/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quarkus-cli";
--  version = "3.25.3";
-+  version = "3.25.4";
- 
-   src = fetchurl {
-     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
--    hash = "sha256-4tOduWY1PaW6FMnwL1jPARxpm4lKg7MJP36bpZavtxY=";
-+    hash = "sha256-L7j+yuYjCWUuAuUA6YQjnU/fyppn9HkxPvsNiRDj8I8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436089`
+Commit: `0cf818c9549b4156256e3068e20d3339bf87b352`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.proliphix
+- python312Packages.proliphix.dist
+- python313Packages.proliphix
+- python313Packages.proliphix.dist
