@@ -1,56 +1,61 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] lxde.lxpanel: 0.10.1 -> 0.11.1
-Date: Sat, 23 Aug 2025 07:38:28 +0000
-Message-ID: <436105.patch.abe24880dcb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] lxde.lxtask: cleanup
+Date: Sat, 23 Aug 2025 07:38:29 +0000
+Message-ID: <436105.patch.db00f84b5784@nixpkgs.nixlore.dev>
 In-Reply-To: <436105@nixpkgs.nixlore.dev>
 References: <436105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/abe24880dcb8c8f22fd204d7cd477e0eee12f9dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105/commits/db00f84b57848a24dba7e1b75628db9075e65763
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxde/core/lxpanel/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/desktops/lxde/core/lxtask/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
-index f2ae37e93620..c970ea9e4ac3 100644
---- a/pkgs/desktops/lxde/core/lxpanel/default.nix
-+++ b/pkgs/desktops/lxde/core/lxpanel/default.nix
-@@ -32,24 +32,15 @@
+diff --git a/pkgs/desktops/lxde/core/lxtask/default.nix b/pkgs/desktops/lxde/core/lxtask/default.nix
+index 84e1b76ad428..4f83726c5b43 100644
+--- a/pkgs/desktops/lxde/core/lxtask/default.nix
++++ b/pkgs/desktops/lxde/core/lxtask/default.nix
+@@ -10,14 +10,14 @@
+   gitUpdater,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lxpanel";
--  version = "0.10.1";
-+  version = "0.11.1";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "lxtask";
+   version = "0.1.12";
  
    src = fetchFromGitHub {
      owner = "lxde";
-     repo = "lxpanel";
-     tag = finalAttrs.version;
--    hash = "sha256-YUoDFO+Ip6uWjXMP+PTJqcfiGPAE4EfjQz8F4M0FxZM=";
-+    hash = "sha256-jpe5AfRkyTVKQ9biOJiWKv0OVqP8gRCzfhSLDjnrEPc=";
+     repo = "lxtask";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-BI50jV/17jGX91rcmg98+gkoy35oNpdSSaVDLyagbIc=";
    };
  
--  patches = [
--    # fix build with gcc14
--    # https://github.com/lxde/lxpanel/commit/0853b0fc981285ebd2ac52f8dfc2a09b1090748c
--    (fetchpatch2 {
--      url = "https://github.com/lxde/lxpanel/commit/0853b0fc981285ebd2ac52f8dfc2a09b1090748c.patch?full_index=1";
--      hash = "sha256-lj4CWdiUQhEc9J8UNKcP7/tmsGnPjA5pwXAok5YFW4M=";
--    })
--  ];
--
-   enableParallelBuilding = true;
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [
-@@ -88,5 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     maintainers = [ lib.maintainers.ryneeverett ];
-     platforms = lib.platforms.linux;
-+    mainProgram = "lxpanel";
+   passthru.updateScript = gitUpdater { };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://lxde.sourceforge.net/";
+     description = "Lightweight and desktop independent task manager";
+     mainProgram = "lxtask";
+@@ -47,8 +47,8 @@ stdenv.mkDerivation rec {
+       Desktop Environment, it's totally desktop independent and only
+       requires pure GTK.
+     '';
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.romildo ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.romildo ];
    };
- })
+-}
++})
