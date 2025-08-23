@@ -1,53 +1,52 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.05] sope: apply patch for CVE-2025-53603
-Date: Sat, 23 Aug 2025 10:47:29 +0000
-Message-ID: <436161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sope: apply patch for CVE-2025-53603
+Date: Sat, 23 Aug 2025 10:47:30 +0000
+Message-ID: <436161.patch.7cbe49d2495f@nixpkgs.nixlore.dev>
+In-Reply-To: <436161@nixpkgs.nixlore.dev>
+References: <436161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436161/commits/7cbe49d2495f56682f3d6c264a8db40eb2672f6b
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/so/sope/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436161
-base-commit: e723c103469ecd91b1dc5b975121750711137f71
+diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
+index 9c4b359b952b..be4a78b7d387 100644
+--- a/pkgs/by-name/so/sope/package.nix
++++ b/pkgs/by-name/so/sope/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   clangStdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   libxml2,
+   openssl,
+   openldap,
+@@ -23,6 +24,14 @@ clangStdenv.mkDerivation rec {
+     hash = "sha256-6vec2ZgpK5jcKr3c2SLn6fLAun56MDjupWtR6dMdjag=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2025-53603.patch";
++      url = "https://github.com/Alinto/sope/commit/e954ab0cd254dc1837af690329b04504410cbe63.patch";
++      hash = "sha256-F/dexphHH8S90njmTDvm+NZChbKekv78tUgB+VFOsSY=";
++    })
++  ];
++
+   buildInputs = [
+     gnustep-base
+     libxml2
+@@ -74,6 +83,5 @@ clangStdenv.mkDerivation rec {
+     homepage = "https://github.com/inverse-inc/sope";
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ jceb ];
+-    knownVulnerabilities = [ "CVE-2025-53603" ];
+   };
+ }
