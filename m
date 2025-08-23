@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-text-pthread: 2.0.5 -> 2.0.6
-Date: Sat, 23 Aug 2025 13:36:18 +0000
-Message-ID: <436196.patch.c8b5657f154f@nixpkgs.nixlore.dev>
-In-Reply-To: <436196@nixpkgs.nixlore.dev>
-References: <436196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 139.0.3405.104 -> 139.0.3405.111
+Date: Sat, 23 Aug 2025 13:36:28 +0000
+Message-ID: <436197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436196/commits/c8b5657f154f59c549e7aab1cb96fd48cae92543
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-text-pthread.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #436137.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix b/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
-index 8a6e77b51f87..411fb9b04d84 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-text-pthread.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-text-pthread";
--  version = "2.0.5";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "norihiro";
-     repo = "obs-text-pthread";
-     rev = version;
--    sha256 = "sha256-zrgxKs3jmrwQJiEgKfZz1BOVToTLauQXtFYcuFlV71o=";
-+    sha256 = "sha256-lDGji2ZdK5XoBKLRdgYCIDPndVkhIZltc94wWFRTLCA=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436197
+base-commit: e723c103469ecd91b1dc5b975121750711137f71
