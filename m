@@ -1,22 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/iso-image: Implement the "Ventoy Compatible" protocol
-Date: Sat, 23 Aug 2025 07:28:59 +0000
-Message-ID: <435753.rc2295426331@nixpkgs.nixlore.dev>
-In-Reply-To: <435753.rc2293751021@nixpkgs.nixlore.dev>
-References: <435753@nixpkgs.nixlore.dev> <435753.rc2293751021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autotrash: refactor
+Date: Sat, 23 Aug 2025 07:29:49 +0000
+Message-ID: <436002.merged.1755934189@nixpkgs.nixlore.dev>
+In-Reply-To: <436002@nixpkgs.nixlore.dev>
+References: <436002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753#discussion_r2295426331
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436002
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -548,6 +548,7 @@ in
->        ];
->      })
->      ../../image/file-options.nix
-> +    ./iso-image-ventoy-compat.nix
-
-Easy enough to add to the `boot.nix` test. Done
+Merged into master as 6fa3f31c80f399ce499b06fc30fb0b4f149251d9.
