@@ -1,54 +1,71 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbpf: fix sysinfo redefinition with musl
-Date: Sat, 23 Aug 2025 16:46:18 +0000
-Message-ID: <436237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbpf: fix sysinfo redefinition with musl
+Date: Sat, 23 Aug 2025 16:46:19 +0000
+Message-ID: <436237.patch.82739272e226@nixpkgs.nixlore.dev>
+In-Reply-To: <436237@nixpkgs.nixlore.dev>
+References: <436237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436237/commits/82739272e226a9ee586456cfbe27f2486a6539cd
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Alternative to #436218
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/libbpf/default.nix     |  6 ++++
+ ...from-linux-kernel-h-to-linux-const-h.patch | 28 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/libbpf/sync-uapi-move-constants-from-linux-kernel-h-to-linux-const-h.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436237
-base-commit: d210f641804541d1ab8719413b620f2385c7086f
+diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+index 01806675843e..0f8a08b25789 100644
+--- a/pkgs/os-specific/linux/libbpf/default.nix
++++ b/pkgs/os-specific/linux/libbpf/default.nix
+@@ -24,6 +24,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-igjjwirg3O5mC3DzGCAO9OgrH2drnE/gV6NH7ZLNnFE=";
+   };
+ 
++  patches = [
++    # Fix redefinition when using linux/netlink.h from libbpf with musl
++    # https://github.com/libbpf/libbpf/pull/919
++    ./sync-uapi-move-constants-from-linux-kernel-h-to-linux-const-h.patch
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     elfutils
+diff --git a/pkgs/os-specific/linux/libbpf/sync-uapi-move-constants-from-linux-kernel-h-to-linux-const-h.patch b/pkgs/os-specific/linux/libbpf/sync-uapi-move-constants-from-linux-kernel-h-to-linux-const-h.patch
+new file mode 100644
+index 000000000000..70b17dd218ff
+--- /dev/null
++++ b/pkgs/os-specific/linux/libbpf/sync-uapi-move-constants-from-linux-kernel-h-to-linux-const-h.patch
+@@ -0,0 +1,28 @@
++From 448f3f2e2065a5ef20010133dae58c5311ecc538 Mon Sep 17 00:00:00 2001
++From: Yureka <yuka@yuka.dev>
++Date: Sat, 23 Aug 2025 18:24:07 +0200
++Subject: [PATCH] sync: uapi: move constants from <linux/kernel.h> to
++ <linux/const.h>
++
++This change was applied to the kernel tree in 2020 afaict, to fix redefinition issues with musl-libc.
++
++I ran into this issue while building with the headers included with libbpf, since it seems they were not synced since then.
++
++Signed-off-by: Yureka Lilian <yuka@yuka.dev>
++---
++ include/uapi/linux/netlink.h | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/include/uapi/linux/netlink.h b/include/uapi/linux/netlink.h
++index b857821e3..e900b1f88 100644
++--- a/include/uapi/linux/netlink.h
+++++ b/include/uapi/linux/netlink.h
++@@ -2,7 +2,7 @@
++ #ifndef __LINUX_NETLINK_H
++ #define __LINUX_NETLINK_H
++ 
++-#include <linux/kernel.h>
+++#include <linux/const.h>
++ #include <linux/socket.h> /* for __kernel_sa_family_t */
++ #include <linux/types.h>
++ 
