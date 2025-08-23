@@ -1,8 +1,8 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] crush: 0.6.1 -> 0.7.4
-Date: Sat, 23 Aug 2025 12:26:33 +0000
-Message-ID: <435690.closed.1755951993@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 12:26:41 +0000
+Message-ID: <435690.reopened.1755952001@nixpkgs.nixlore.dev>
 In-Reply-To: <435690@nixpkgs.nixlore.dev>
 References: <435690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
