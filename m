@@ -1,15 +1,26 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxManualConfig: reinstate Rust
-Date: Sat, 23 Aug 2025 17:55:16 +0000
-Message-ID: <436245.c3217225149@nixpkgs.nixlore.dev>
-In-Reply-To: <436245@nixpkgs.nixlore.dev>
-References: <436245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: fix sysinfo redefinition with musl
+Date: Sat, 23 Aug 2025 17:55:51 +0000
+Message-ID: <436237.rc2296244267@nixpkgs.nixlore.dev>
+In-Reply-To: <436237.patch.82739272e226@nixpkgs.nixlore.dev>
+References: <436237@nixpkgs.nixlore.dev> <436237.patch.82739272e226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436245#issuecomment-3217225149
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436237#discussion_r2296244267
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we need a migration guide for structuredAttrs if this is a common problem? I guess our builders do not use `.attrs.sh`?
+> diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+> @@ -24,6 +25,15 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-igjjwirg3O5mC3DzGCAO9OgrH2drnE/gV6NH7ZLNnFE=";
+>    };
+>  
+> +  patches = [
+> +    # Fix redefinition when using linux/netlink.h from libbpf with musl
+> +    # https://github.com/libbpf/libbpf/pull/919
+> +    (fetchpatch {
+> +      url = "https://github.com/yuyuyureka/libbpf/commit/448f3f2e2065a5ef20010133dae58c5311ecc538.patch";
+
+Not really a stable URL, so should be vendored per pkgs/README.md, unless you can use fetchpatch flags to get the commit from the Linux repo to apply.
