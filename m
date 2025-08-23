@@ -1,34 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.08.13.08.12.stable_02 -> 0.2025.08.20.08.11.stable_03
-Date: Sat, 23 Aug 2025 11:18:13 +0000
-Message-ID: <436154.c3216721752@nixpkgs.nixlore.dev>
-In-Reply-To: <436154@nixpkgs.nixlore.dev>
-References: <436154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] h2o: apply patch for CVE-2025-8671
+Date: Sat, 23 Aug 2025 11:20:52 +0000
+Message-ID: <436124.r3147772181@nixpkgs.nixlore.dev>
+In-Reply-To: <436124@nixpkgs.nixlore.dev>
+References: <436124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436154#issuecomment-3216721752
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436124#pullrequestreview-3147772181
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+assuming the builds pass, seems fine
 
-Command: `nixpkgs-review pr 436154`
-Commit: `d17c8dc9f37955f7b83a7651b7c53e94459d51f0`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
+Reviewed-by: toastal <toastal@users.noreply.github.com>
