@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl2-compat: fix cross build on mingw
-Date: Sat, 23 Aug 2025 11:44:29 +0000
-Message-ID: <435897.c3216775886@nixpkgs.nixlore.dev>
-In-Reply-To: <435897@nixpkgs.nixlore.dev>
-References: <435897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfdashboard: 1.0.0-unstable-2025-07-18 -> 1.1.0
+Date: Sat, 23 Aug 2025 11:45:42 +0000
+Message-ID: <435909.merged.1755949542@nixpkgs.nixlore.dev>
+In-Reply-To: <435909@nixpkgs.nixlore.dev>
+References: <435909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435897#issuecomment-3216775886
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435909
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5789
+Merged into master as 368cc61a5ce65e761ace4ca10dd36fe82107e2be.
