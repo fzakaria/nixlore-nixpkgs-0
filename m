@@ -1,45 +1,122 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 3.3.13 -> 3.4.6
-Date: Sat, 23 Aug 2025 00:58:39 +0000
-Message-ID: <436033.patch.83b4a4bde950@nixpkgs.nixlore.dev>
-In-Reply-To: <436033@nixpkgs.nixlore.dev>
-References: <436033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] x{gamma,gc,host,kbutils,kill}: update (some), refactor & move to pkgs/by-name from xorg namespace
+Date: Sat, 23 Aug 2025 01:05:13 +0000
+Message-ID: <436034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436033/commits/83b4a4bde950a6c873a5e95a9c4aabb32a9254ca
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436034
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joplin-desktop/release-data.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+this is the script i use to get the packages that don't depend on other xorg packages:
+```nix
+let
+  inherit (import <nixpkgs> { }) lib;
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index 748c3518da51..329257377897 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "3.3.13",
-+  "version": "3.4.6",
-   "x86_64-linux": {
--    "url": "https://github.com/laurent22/joplin/releases/download/v3.3.13/Joplin-3.3.13.AppImage",
--    "sha256": "1gd5qlkjwrx8kxx5d97r58v5wxw4zbzjblr24ydjqbbfhjrr1zr2"
-+    "url": "https://github.com/laurent22/joplin/releases/download/v3.4.6/Joplin-3.4.6.AppImage",
-+    "sha256": "0xf5lmjv49rq5bnczpydflzzhha8rzcn3iy7zpi5wqzmzsp0jg2p"
-   },
-   "x86_64-darwin": {
--    "url": "https://github.com/laurent22/joplin/releases/download/v3.3.13/Joplin-3.3.13.dmg",
--    "sha256": "05v5idqnajlya83ax252xs6d1nc0p6679aihij35b885nqiql6f5"
-+    "url": "https://github.com/laurent22/joplin/releases/download/v3.4.6/Joplin-3.4.6.dmg",
-+    "sha256": "1yahng1rciyrviykksqhk2wfkmrff77frsb7fkaxbhll1p8p74hm"
-   },
-   "aarch64-darwin": {
--    "url": "https://github.com/laurent22/joplin/releases/download/v3.3.13/Joplin-3.3.13-arm64.dmg",
--    "sha256": "1bafq33n0qdw4hxbq3mp2499zpzz0kc4gqh9cdp650994kmq8207"
-+    "url": "https://github.com/laurent22/joplin/releases/download/v3.4.6/Joplin-3.4.6-arm64.dmg",
-+    "sha256": "1k5ipsbss3qkyi5b3bw9agk4jmbsakvskrff71v8hg5wk6vi3m7c"
-   }
- }
+  done = import ./pkgs/servers/x11/xorg/default.nix |> lib.functionArgs |> lib.attrNames;
+
+  pkgs =
+    (import ./default.nix { }).xorg
+    |> lib.filterAttrs (
+      n: v:
+      lib.isAttrs v
+      && v ? pname
+      && !lib.elem n done
+      && !lib.elem n (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem v.pname done
+      && !lib.elem v.pname (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+      && !lib.elem (lib.toLower n) done
+      && !lib.elem (lib.toLower n) (map (lib.replaceStrings [ "-" ] [ "" ]) done)
+    );
+
+  pnames = lib.mapAttrsToList (_: v: v.pname) pkgs;
+
+  filteredPkgs =
+    pkgs
+    |> lib.filterAttrs (
+      n: v:
+      true
+      # && !v.meta.unfree
+      # && !v.meta.broken
+      # && !v.meta.unsupported
+      # && !lib.hasPrefix "font" n
+      && !lib.hasPrefix "xf86" n
+    );
+in
+filteredPkgs
+# get deps
+|> lib.mapAttrs (
+  _: v:
+  v.buildInputs ++ v.nativeBuildInputs ++ v.propagatedBuildInputs ++ v.propagatedNativeBuildInputs
+)
+# filter deps for xorg packages
+|> lib.mapAttrs (_: v: lib.filter (x: x ? pname && lib.elem x.pname pnames) v)
+# map deps to list and count
+|> lib.mapAttrsToList (
+  name: value: {
+    inherit name;
+    deps = map (x: x.pname or "error") value |> lib.unique;
+    count = lib.length value;
+  }
+)
+# sort
+|> lib.sort (
+  x: y: x.count < y.count || (x.count == y.count && (lib.toLower x.name) > (lib.toLower y.name))
+)
+|> lib.reverseList
+# represent as string
+|> map (x: "${toString x.count} - ${toString x.name}: ${lib.concatStringsSep " " x.deps}")
+```
+you can call it like this to get a nice output:
+```sh
+nix eval --json --file ./xorg-nodepends.nix | jq .[] --raw-output
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] x86_64-linux static
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - as far as  they are testable inside a wayland compositor
+  - mostly only the help output or something
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] ran passthru.updateScript
+- [x] ran nixpkgs-hammer
+- [x] ran nix-check-deps
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436034
+base-commit: 8e04e5ddf4eabc69b58f70674a834649aed4dfce
