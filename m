@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.google-cloud-storage: 3.2.0 -> 3.3.0
-Date: Sat, 23 Aug 2025 08:20:22 +0000
-Message-ID: <434265.merged.1755937222@nixpkgs.nixlore.dev>
-In-Reply-To: <434265@nixpkgs.nixlore.dev>
-References: <434265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-25.05] freecad: 1.0.1 -> 1.0.2, various fixes
+Date: Sat, 23 Aug 2025 09:07:57 +0000
+Message-ID: <434327.c3216591422@nixpkgs.nixlore.dev>
+In-Reply-To: <434327@nixpkgs.nixlore.dev>
+References: <434327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434265
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434327#issuecomment-3216591422
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c0149b3859ebbeaa2014a8252fe085c71ec208e4.
+`freecad-qt6` is still stalling indefinitely. The loading window opens, but the actual freecad never shows. It does work when forcing x11 via `QT_QPA_PLATFORM=xcb` though, not sure why wayland fails.
