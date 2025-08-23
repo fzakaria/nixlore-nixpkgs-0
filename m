@@ -1,27 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "hellerbarde" <hellerbarde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: init at 0-unstable-2025-01-06
-Date: Sat, 23 Aug 2025 21:50:05 +0000
-Message-ID: <428206.rc2296338392@nixpkgs.nixlore.dev>
-In-Reply-To: <428206@nixpkgs.nixlore.dev>
-References: <428206@nixpkgs.nixlore.dev>
+Subject: Re: prusa-slicer: saving password fails
+Date: Sat, 23 Aug 2025 23:02:07 +0000
+Message-ID: <428545.c3217464540@nixpkgs.nixlore.dev>
+In-Reply-To: <428545@nixpkgs.nixlore.dev>
+References: <428545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206#discussion_r2296338392
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428545#issuecomment-3217464540
+X-GitHub-Login: hellerbarde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphite-editor/package.nix b/pkgs/by-name/gr/graphite-editor/package.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +
-> +      # libcef uses finalAttrs.version while fetching src therefore we don't need to override src
-> +      __intentionallyOverridingVersion = true;
-> +
-> +      # strip debug symbols to reduce size
-> +      postInstall = ''
-> +        strip $out/lib/*
-> +      '';
+Also, for me, the issue was that somehow, prusa-slicer created many entries and none of them were being displayed in KWalletManager. 
+To fix it (for now, the login at least suvived two program restarts.) I used this:
 
-I think this could also be done by setting `dontStrip` back to `false` here?
+```shell
+secret-tool clear service PrusaSlicer/PrusaAccount/tokens
+```
+
+To check if you also have many (stale) tokens lying around:
+```shell
+secret-tool search --all "service" "PrusaSlicer/PrusaAccount/tokens"
+```
