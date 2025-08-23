@@ -1,30 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/95] staging-next-25.05 iteration 3 - 2025-08-23
-Date: Sat, 23 Aug 2025 07:45:12 +0000
-Message-ID: <436107@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/95] python313: 3.13.4 -> 3.13.5
+Date: Sat, 23 Aug 2025 07:45:13 +0000
+Message-ID: <436107.patch.ef75aca7a0a9@nixpkgs.nixlore.dev>
+In-Reply-To: <436107@nixpkgs.nixlore.dev>
+References: <436107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107/commits/ef75aca7a0a99ea7ac8edf1fa062373af7e2d55d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.05/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.05/darwin-tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-25.05-small/tested#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-25.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-25.05: https://github.com/NixOS/nixpkgs/pull/429274
-##### Important breakages
-_nothing so far_
-
+https://docs.python.org/release/3.13.5/whatsnew/changelog.html
+(cherry picked from commit 70b32c168d054a88348bdcafe22e717745c0b77d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436107
-base-commit: a3725bf81b116a08b4e38accd983966b4d08d261
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index c4e40d499279..15a24044c779 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -80,10 +80,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "13";
+-        patch = "4";
++        patch = "5";
+         suffix = "";
+       };
+-      hash = "sha256-J7FaeXViopcdzj/+MbshYELOC5lbOddozxX3hMx1c2U=";
++      hash = "sha256-k+WD8kNFTm6eRYjKLCZiIGrZYWWYYyd6/NuWgBZH1kA=";
+       inherit passthruFun;
+     };
+ 
