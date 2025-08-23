@@ -1,34 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] varnish77: 7.7.2 -> 7.7.3
-Date: Sat, 23 Aug 2025 09:56:00 +0000
-Message-ID: <436144.patch.349c2206cae1@nixpkgs.nixlore.dev>
-In-Reply-To: <436144@nixpkgs.nixlore.dev>
-References: <436144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
+Date: Sat, 23 Aug 2025 09:56:42 +0000
+Message-ID: <436106.rc2295621232@nixpkgs.nixlore.dev>
+In-Reply-To: <436106.rc2295511812@nixpkgs.nixlore.dev>
+References: <436106@nixpkgs.nixlore.dev> <436106.rc2295511812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436144/commits/349c2206cae116051892c2e56fbd5ff49939f25d
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#discussion_r2295621232
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://varnish-cache.org/releases/rel7.7.3.html
----
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
+> @@ -7,13 +7,13 @@
+> [...]
+> +  flit-core,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "sphinxext-opengraph";
+>    version = "0.12.0";
+> -  format = "setuptools";
+> +  format = "pyproject";
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 719bbf9a20e8..ad5e6b3db6ed 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -114,7 +114,7 @@ in
-   };
-   # EOL 2026-03-15
-   varnish77 = common {
--    version = "7.7.2";
--    hash = "sha256-/ad1DhKBog6czMbGZkgdJDf6fA2BZZLIbk+3un/EZK0=";
-+    version = "7.7.3";
-+    hash = "sha256-6W7q/Ez+KlWO0vtU8eIr46PZlfRvjADaVF1YOq74AjY=";
-   };
- }
+Yeah, https://github.com/NixOS/nixpkgs/issues/387072 is a full thread of those things. Its not great...
