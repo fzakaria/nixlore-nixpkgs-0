@@ -1,17 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_floorp_11.29.0_=E2=86=92_12.1.4?=
-Date: Sat, 23 Aug 2025 20:16:28 +0000
-Message-ID: <431292.c3217334448@nixpkgs.nixlore.dev>
-In-Reply-To: <431292@nixpkgs.nixlore.dev>
-References: <431292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-rs: add pam.services.su-l for su -l
+Date: Sat, 23 Aug 2025 20:46:33 +0000
+Message-ID: <431219.c3217397371@nixpkgs.nixlore.dev>
+In-Reply-To: <431219@nixpkgs.nixlore.dev>
+References: <431219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431292#issuecomment-3217334448
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431219#issuecomment-3217397371
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I've started to work on it.
-
-But there are unfortunaly quite a few build system changes, starting with the issue that an upstream (git) tag isn't completely reproducible, it seems.
+Can you explain this change in more detail? I don't quite understand it.
