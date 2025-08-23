@@ -1,16 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxMainline: 1.27.5 -> 1.29.1
-Date: Sat, 23 Aug 2025 09:05:20 +0000
-Message-ID: <436131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxMainline: 1.27.5 -> 1.29.1
+Date: Sat, 23 Aug 2025 09:05:21 +0000
+Message-ID: <436131.patch.bfd9268302cd@nixpkgs.nixlore.dev>
+In-Reply-To: <436131@nixpkgs.nixlore.dev>
+References: <436131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436131/commits/bfd9268302cda22ec3bf50454b0e83bd4b90284d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change was already accepted in #433600 but reverted in 106b1418bc30cbae35addcb643a883e22de9573b.
+This change was already accepted in #433600 but reverted in
+106b1418bc30cbae35addcb643a883e22de9573b.
 
 Changes:
 ```
@@ -67,44 +70,59 @@ Changes with nginx 1.29.0                                        24 Jun 2025
 
     *) Bugfixes and improvements in HTTP/3.
 ```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/http/nginx/generic.nix  | 7 -------
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ pkgs/servers/http/nginx/stable.nix   | 9 ++++++++-
+ 3 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436131
-base-commit: ba8a0dcb854262a40dcb9d1d095c5c39d1624b93
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index d339daba8b9f..34356f77fab4 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -218,13 +218,6 @@ stdenv.mkDerivation {
+         ./nix-etag-1.15.4.patch
+         ./nix-skip-check-logs-path.patch
+       ]
+-      ++ lib.optionals (!lib.versionAtLeast version "1.29.1") [
+-        (fetchpatch {
+-          name = "CVE-2025-53859.patch";
+-          url = "https://nginx.org/download/patch.2025.smtp.txt";
+-          hash = "sha256-v49sLskFNMoKuG8HQISw8ST7ga6DS+ngJiL0D3sUyGk=";
+-        })
+-      ]
+       ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+         (fetchpatch {
+           url = "https://raw.githubusercontent.com/openwrt/packages/c057dfb09c7027287c7862afab965a4cd95293a3/net/nginx/patches/102-sizeof_test_fix.patch";
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index e4ece30ec374..dece0210839e 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.27.5";
+-  hash = "sha256-6WrOu5wqbbigAMPdGzLsuhuBDwzVhiMtTZIeN2Z03Q4=";
++  version = "1.29.1";
++  hash = "sha256-xYn35+2AHdvZBK+/PeJq4k6wzOJ8dxei6U33+xLWrSc=";
+ }
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index d38c5d9f27cd..458d907357ea 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,6 +1,13 @@
+-{ callPackage, ... }@args:
++{ callPackage, fetchpatch, ... }@args:
+ 
+ callPackage ./generic.nix args {
+   version = "1.28.0";
+   hash = "sha256-xrXGsIbA3508o/9eCEwdDvkJ5gOCecccHD6YX1dv92o=";
++  extraPatches = [
++    (fetchpatch {
++      name = "CVE-2025-53859.patch";
++      url = "https://nginx.org/download/patch.2025.smtp.txt";
++      hash = "sha256-v49sLskFNMoKuG8HQISw8ST7ga6DS+ngJiL0D3sUyGk=";
++    })
++  ];
+ }
