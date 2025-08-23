@@ -1,52 +1,57 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxHeaders: patch for sysinfo redefinition under musl
-Date: Sat, 23 Aug 2025 15:23:24 +0000
-Message-ID: <436218.patch.07c9bf571e79@nixpkgs.nixlore.dev>
-In-Reply-To: <436218@nixpkgs.nixlore.dev>
-References: <436218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.05] linux: fix backwards-compat of structuredExtraConfig vs extraStructuredConfig
+Date: Sat, 23 Aug 2025 15:24:45 +0000
+Message-ID: <436219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436218/commits/07c9bf571e79b14cc54527fda8c8ec67667ec7d8
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436219
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...specific-inclusion-of-sysinfo.h-in-kernel.h.patch | 12 ++++++++++++
- pkgs/os-specific/linux/kernel-headers/default.nix    |  3 +++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/os-specific/linux/kernel-headers/1-4-glibc-specific-inclusion-of-sysinfo.h-in-kernel.h.patch
+Follow-up on #431115: the change from extraStructuredConfig to structuredExtraConfig is breaking. This patch accepts both variants (but not at the same time) and gives an eval-time warning about the hard-rename in unstable/25.11.
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/1-4-glibc-specific-inclusion-of-sysinfo.h-in-kernel.h.patch b/pkgs/os-specific/linux/kernel-headers/1-4-glibc-specific-inclusion-of-sysinfo.h-in-kernel.h.patch
-new file mode 100644
-index 000000000000..e3448369e1e9
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel-headers/1-4-glibc-specific-inclusion-of-sysinfo.h-in-kernel.h.patch
-@@ -0,0 +1,12 @@
-+--- a/include/uapi/linux/kernel.h
-++++ b/include/uapi/linux/kernel.h
-+@@ -1,7 +1,9 @@
-+ #ifndef _UAPI_LINUX_KERNEL_H
-+ #define _UAPI_LINUX_KERNEL_H
-+ 
-++#ifdef __GLIBC__
-+ #include <linux/sysinfo.h>
-++#endif
-+ #include <linux/const.h>
-+ 
-+ #endif /* _UAPI_LINUX_KERNEL_H */
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 0b36cdcbcedf..1585d119a484 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -162,6 +162,9 @@ in
-       };
-       patches = [
-         ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
-+
-+        # As used by Void, Alpine to fix musl "struct sysinfo" redefinition issues
-+        ./1-4-glibc-specific-inclusion-of-sysinfo.h-in-kernel.h.patch
-       ];
-     };
- }
+cc @EBADBEEF @viluon @dnr
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436219
+base-commit: c19d200364c690896bfa648419d08873913f0a98
