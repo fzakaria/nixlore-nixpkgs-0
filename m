@@ -1,32 +1,32 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libxres: refactor, move to pkgs/by-name and rename from xorg.libXres
-Date: Sat, 23 Aug 2025 19:27:55 +0000
-Message-ID: <436270.patch.741655d77aa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libxscrnsaver: refactor, move to pkgs/by-name and rename from xorg.libxscrnsaver
+Date: Sat, 23 Aug 2025 19:27:56 +0000
+Message-ID: <436270.patch.ab945fb3310d@nixpkgs.nixlore.dev>
 In-Reply-To: <436270@nixpkgs.nixlore.dev>
 References: <436270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436270/commits/741655d77aa56cd6d548d4300cabe714653de98e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436270/commits/ab945fb3310d1a61f5ac38d333441443179314ad
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxres/package.nix           | 62 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +-----------
+ pkgs/by-name/li/libxscrnsaver/package.nix     | 57 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  3 +
- pkgs/servers/x11/xorg/overrides.nix           | 10 ---
+ pkgs/servers/x11/xorg/overrides.nix           |  5 --
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 67 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/by-name/li/libxres/package.nix
+ 5 files changed, 62 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxscrnsaver/package.nix
 
-diff --git a/pkgs/by-name/li/libxres/package.nix b/pkgs/by-name/li/libxres/package.nix
+diff --git a/pkgs/by-name/li/libxscrnsaver/package.nix b/pkgs/by-name/li/libxscrnsaver/package.nix
 new file mode 100644
-index 000000000000..1dbf4c937f6c
+index 000000000000..e6a716365638
 --- /dev/null
-+++ b/pkgs/by-name/li/libxres/package.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/by-name/li/libxscrnsaver/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  stdenv,
@@ -39,17 +39,12 @@ index 000000000000..1dbf4c937f6c
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libxres";
-+  version = "1.2.3";
-+  outputs = [
-+    "out"
-+    "dev"
-+    "devdoc"
-+  ];
++  pname = "libxscrnsaver";
++  version = "1.2.5";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/lib/libXres-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-0t6PVAHWyGqJknkWVFR+uN71hd/cDAjMFuJO9q7radw=";
++    url = "mirror://xorg/individual/lib/libXScrnSaver-${finalAttrs.version}.tar.xz";
++    hash = "sha256-UFc2X4RyU+DidYcUQeEP94RsgyKl2I4eGH0ybeHNjQA=";
 +  };
 +
 +  strictDeps = true;
@@ -72,7 +67,7 @@ index 000000000000..1dbf4c937f6c
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+      version="$(list-directory-versions --pname libXres \
++      version="$(list-directory-versions --pname libXScrnSaver \
 +        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
@@ -81,40 +76,40 @@ index 000000000000..1dbf4c937f6c
 +  };
 +
 +  meta = {
-+    description = "X-Resource extension client library";
-+    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxres";
++    description = "X11 Screen Saver extension client library";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxscrnsaver";
 +    license = lib.licenses.x11;
 +    maintainers = [ ];
-+    pkgConfigModules = [ "xres" ];
++    pkgConfigModules = [ "xscrnsaver" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 572f15f35773..241955383f00 100644
+index 241955383f00..36eeac74ab32 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -68,6 +68,7 @@
-   libxpresent,
+@@ -69,6 +69,7 @@
    libxrandr,
    libxrender,
-+  libxres,
+   libxres,
++  libxscrnsaver,
    libxt,
    libxv,
    libxvmc,
-@@ -236,6 +237,7 @@ self: with self; {
-   libXpresent = libxpresent;
+@@ -238,6 +239,7 @@ self: with self; {
    libXrandr = libxrandr;
    libXrender = libxrender;
-+  libXres = libxres;
+   libXres = libxres;
++  libXScrnSaver = libxscrnsaver;
    libXt = libxt;
    libXv = libxv;
    libXvMC = libxvmc;
-@@ -1055,44 +1057,6 @@ self: with self; {
+@@ -941,44 +943,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  libXres = callPackage (
+-  libXScrnSaver = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -125,12 +120,12 @@ index 572f15f35773..241955383f00 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "libXres";
--      version = "1.2.3";
+-      pname = "libXScrnSaver";
+-      version = "1.2.5";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/lib/libXres-1.2.3.tar.xz";
--        sha256 = "1p39xfpgckp22v60h36wvy2zbpmqgra585krja4nmj6n05a8zpnj";
+-        url = "mirror://xorg/individual/lib/libXScrnSaver-1.2.5.tar.xz";
+-        sha256 = "004drphnsckx30g8xn554a1nr17p1zhl2547fpif0lvjhigkcmsh";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -145,73 +140,68 @@ index 572f15f35773..241955383f00 100644
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "xres" ];
+-        pkgConfigModules = [ "xscrnsaver" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   libXtst = callPackage (
+   libXTrap = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 3df582b38470..ff662e0f4be9 100755
+index ff662e0f4be9..958a76b60c98 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -79,6 +79,7 @@ $pcMap{"xpm"} = "libXpm";
- $pcMap{"xpresent"} = "libXpresent";
+@@ -80,6 +80,7 @@ $pcMap{"xpresent"} = "libXpresent";
  $pcMap{"xrandr"} = "libXrandr";
  $pcMap{"xrender"} = "libXrender";
-+$pcMap{"xres"} = "libXres";
+ $pcMap{"xres"} = "libXres";
++$pcMap{"xscrnsaver"} = "libXScrnSaver";
  $pcMap{"xt"} = "libXt";
  $pcMap{"xtrans"} = "xtrans";
  $pcMap{"xv"} = "libXv";
-@@ -393,6 +394,7 @@ print OUT <<EOF;
-   libxpresent,
+@@ -395,6 +396,7 @@ print OUT <<EOF;
    libxrandr,
    libxrender,
-+  libxres,
+   libxres,
++  libxscrnsaver,
    libxt,
    libxv,
    libxvmc,
-@@ -561,6 +563,7 @@ self: with self; {
-   libXpresent = libxpresent;
+@@ -564,6 +566,7 @@ self: with self; {
    libXrandr = libxrandr;
    libXrender = libxrender;
-+  libXres = libxres;
+   libXres = libxres;
++  libXScrnSaver = libxscrnsaver;
    libXt = libxt;
    libXv = libxv;
    libXvMC = libxvmc;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index a42f0b4e69eb..c67a93cebc87 100644
+index c67a93cebc87..0a3da33ecd2e 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -190,16 +190,6 @@ self: super:
+@@ -190,11 +190,6 @@ self: super:
      configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
    });
  
--  libXres = super.libXres.overrideAttrs (attrs: {
--    outputs = [
--      "out"
--      "dev"
--      "devdoc"
--    ];
+-  libXScrnSaver = super.libXScrnSaver.overrideAttrs (attrs: {
 -    buildInputs = attrs.buildInputs ++ [ xorg.utilmacros ];
 -    configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
 -  });
 -
-   libXScrnSaver = super.libXScrnSaver.overrideAttrs (attrs: {
-     buildInputs = attrs.buildInputs ++ [ xorg.utilmacros ];
-     configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
+   libxkbfile = super.libxkbfile.overrideAttrs (attrs: {
+     outputs = [
+       "out"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 91981e66bc43..126b1507e7a7 100644
+index 126b1507e7a7..1ea2ace0bf53 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -87,7 +87,6 @@ mirror://xorg/individual/font/font-misc-misc-1.1.3.tar.xz
  mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
  mirror://xorg/individual/lib/libXinerama-1.1.5.tar.xz
  mirror://xorg/individual/lib/libxkbfile-1.1.3.tar.xz
--mirror://xorg/individual/lib/libXres-1.2.3.tar.xz
- mirror://xorg/individual/lib/libXScrnSaver-1.2.5.tar.xz
+-mirror://xorg/individual/lib/libXScrnSaver-1.2.5.tar.xz
  mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz
  mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
+ mirror://xorg/individual/lib/libXtst-1.2.5.tar.xz
