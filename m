@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport release-25.05] freecad: 1.0.1 -> 1.0.2, various fixes
-Date: Sat, 23 Aug 2025 07:00:17 +0000
-Message-ID: <434327.c3216484642@nixpkgs.nixlore.dev>
-In-Reply-To: <434327@nixpkgs.nixlore.dev>
-References: <434327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.google-cloud-storage: 3.2.0 -> 3.3.0
+Date: Sat, 23 Aug 2025 08:20:22 +0000
+Message-ID: <434265.merged.1755937222@nixpkgs.nixlore.dev>
+In-Reply-To: <434265@nixpkgs.nixlore.dev>
+References: <434265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434327#issuecomment-3216484642
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434265
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The formatter is complaining, but i'll run a build
+Merged into staging as c0149b3859ebbeaa2014a8252fe085c71ec208e4.
