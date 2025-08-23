@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2025-08-13 -> 0-unstable-2025-08-19
-Date: Sat, 23 Aug 2025 18:17:32 +0000
-Message-ID: <435727.merged.1755973052@nixpkgs.nixlore.dev>
-In-Reply-To: <435727@nixpkgs.nixlore.dev>
-References: <435727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lsp-tree-sitter: 0.0.17 -> 0.0.18, unbreak
+Date: Sat, 23 Aug 2025 18:21:06 +0000
+Message-ID: <435923.c3217240142@nixpkgs.nixlore.dev>
+In-Reply-To: <435923@nixpkgs.nixlore.dev>
+References: <435923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435727
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435923#issuecomment-3217240142
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7eb909b955bd1b0d00db36152f3867293aeee38a.
+Thats the thing, reverting the `lsprotocol` bump doesn't even fix it, because then `lsprotocol` would fail...
