@@ -1,17 +1,32 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
-Date: Sat, 23 Aug 2025 07:58:26 +0000
-Message-ID: <436106.c3216549827@nixpkgs.nixlore.dev>
-In-Reply-To: <436106@nixpkgs.nixlore.dev>
-References: <436106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: paperless-ngx fixes
+Date: Sat, 23 Aug 2025 08:02:13 +0000
+Message-ID: <436108.c3216552554@nixpkgs.nixlore.dev>
+In-Reply-To: <436108@nixpkgs.nixlore.dev>
+References: <436108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#issuecomment-3216549827
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436108#issuecomment-3216552554
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `sphinx-reredirects` is broken in a similar way
+## `nixpkgs-review` result
 
-@LordGrimmauld Unfortunately, there are no packages in my configuration that would depend on `sphinx-reredirects`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436108`
+Commit: `413b9e7efc02554bb3dc1837aa9627c1ebcd8723`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
+- python312Packages.django-cachalot
+- python312Packages.django-cachalot.dist
+- python313Packages.django-cachalot
+- python313Packages.django-cachalot.dist
