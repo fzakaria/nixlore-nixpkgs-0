@@ -1,31 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioprometheus: unstable-2023-03-14 -> 22.5.0
-Date: Sat, 23 Aug 2025 05:20:39 +0000
-Message-ID: <436083.patch.6bea51e3ac55@nixpkgs.nixlore.dev>
-In-Reply-To: <436083@nixpkgs.nixlore.dev>
-References: <436083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.iglo: init at 1.2.7
+Date: Sat, 23 Aug 2025 05:28:38 +0000
+Message-ID: <436079.c3216287392@nixpkgs.nixlore.dev>
+In-Reply-To: <436079@nixpkgs.nixlore.dev>
+References: <436079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436083/commits/6bea51e3ac55166046b34103e5ade58065960595
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436079#issuecomment-3216287392
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioprometheus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aioprometheus/default.nix b/pkgs/development/python-modules/aioprometheus/default.nix
-index d1d429e484eb..a69eb6b7d5d2 100644
---- a/pkgs/development/python-modules/aioprometheus/default.nix
-+++ b/pkgs/development/python-modules/aioprometheus/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioprometheus";
--  version = "unstable-2023-03-14";
-+  version = "22.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436079`
+Commit: `a7b962d797544bcd82cc305ab8727ff76a528a33`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.iglo
+- python312Packages.iglo.dist
+- python313Packages.iglo
+- python313Packages.iglo.dist
