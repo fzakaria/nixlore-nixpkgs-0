@@ -1,27 +1,27 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 1.0.88 -> 1.0.89
-Date: Sat, 23 Aug 2025 09:48:30 +0000
-Message-ID: <436141.c3216618400@nixpkgs.nixlore.dev>
-In-Reply-To: <436141@nixpkgs.nixlore.dev>
-References: <436141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sphinx{ext-opengraph,-redirects} : switch to pyproject & flit-core to fix build
+Date: Sat, 23 Aug 2025 09:51:21 +0000
+Message-ID: <436106.rc2295588526@nixpkgs.nixlore.dev>
+In-Reply-To: <436106.rc2295511812@nixpkgs.nixlore.dev>
+References: <436106@nixpkgs.nixlore.dev> <436106.rc2295511812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436141#issuecomment-3216618400
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106#discussion_r2295588526
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
+> @@ -7,13 +7,13 @@
+> [...]
+> +  flit-core,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "sphinxext-opengraph";
+>    version = "0.12.0";
+> -  format = "setuptools";
+> +  format = "pyproject";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436141`
-Commit: `d91402763eaa74b13551619201d4b5185e94f700`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+Thank you for that extra context, done
