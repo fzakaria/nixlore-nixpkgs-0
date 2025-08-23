@@ -1,40 +1,30 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sphinx-reredirects: switch to flit-core to fix build
-Date: Sat, 23 Aug 2025 07:44:26 +0000
-Message-ID: <436106.patch.498d03f92f29@nixpkgs.nixlore.dev>
-In-Reply-To: <436106@nixpkgs.nixlore.dev>
-References: <436106@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/95] staging-next-25.05 iteration 3 - 2025-08-23
+Date: Sat, 23 Aug 2025 07:45:12 +0000
+Message-ID: <436107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436106/commits/498d03f92f29c1869f3804ccd5ae0bf3ba9f033a
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436107
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/sphinx-reredirects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Helpful links
 
-diff --git a/pkgs/development/python-modules/sphinx-reredirects/default.nix b/pkgs/development/python-modules/sphinx-reredirects/default.nix
-index b250106a46c9..877676192611 100644
---- a/pkgs/development/python-modules/sphinx-reredirects/default.nix
-+++ b/pkgs/development/python-modules/sphinx-reredirects/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  setuptools,
-+  flit-core,
-   sphinx,
- }:
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   };
- 
-   build-system = [
--    setuptools
-+    flit-core
-   ];
- 
-   dependencies = [
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-25.05/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixpkgs/staging-next-25.05/darwin-tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-25.05-small/tested#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-25.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-25.05: https://github.com/NixOS/nixpkgs/pull/429274
+##### Important breakages
+_nothing so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436107
+base-commit: a3725bf81b116a08b4e38accd983966b4d08d261
