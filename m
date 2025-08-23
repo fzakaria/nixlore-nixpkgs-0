@@ -1,19 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "hellerbarde" <hellerbarde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equicord, equibop: updates
-Date: Sat, 23 Aug 2025 14:55:06 +0000
-Message-ID: <428217.c3217082385@nixpkgs.nixlore.dev>
-In-Reply-To: <428217@nixpkgs.nixlore.dev>
-References: <428217@nixpkgs.nixlore.dev>
+Subject: Re: prusa-slicer: saving password fails
+Date: Sat, 23 Aug 2025 18:53:12 +0000
+Message-ID: <428545.c3217256520@nixpkgs.nixlore.dev>
+In-Reply-To: <428545@nixpkgs.nixlore.dev>
+References: <428545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428217#issuecomment-3217082385
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428545#issuecomment-3217256520
+X-GitHub-Login: hellerbarde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> equibop 2.1.6 has been released, can this be updated to that version?
+FYI: PrusaSlicer uses wxSecretStore to interact with password storage. 
 
-I think it's fine in a follow up PR, `equibop` and `equicord` is so outdated on master, I don't think we should delay the merge further.
-
-FYI latest `equicord` will need to change `pnpm_9` to `pnpm_10`, otherwise I think updates it's just a matter of bumping the version and hash. I'm happy to do the bumps after this.
+[For Reference](https://github.com/prusa3d/PrusaSlicer/blob/0a12dd5fe07a5c9a8407b89a705785470f1e8752/src/slic3r/GUI/UserAccountCommunication.cpp)
