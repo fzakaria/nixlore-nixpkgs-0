@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lsp-tree-sitter: 0.0.17 -> 0.0.18, unbreak
-Date: Sat, 23 Aug 2025 18:26:43 +0000
-Message-ID: <435923.c3217242734@nixpkgs.nixlore.dev>
-In-Reply-To: <435923@nixpkgs.nixlore.dev>
-References: <435923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbake: 1.3.1 -> 1.4.1.pre
+Date: Sat, 23 Aug 2025 18:43:38 +0000
+Message-ID: <436022.merged.1755974618@nixpkgs.nixlore.dev>
+In-Reply-To: <436022@nixpkgs.nixlore.dev>
+References: <436022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435923#issuecomment-3217242734
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436022
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, hell.
+Merged into master as a352c640b76407bc7a0f16af30d5c94ee34e676c.
