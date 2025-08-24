@@ -1,17 +1,19 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Fix Python deps, the third time
-Date: Sun, 24 Aug 2025 18:53:33 +0000
-Message-ID: <436516.r3149473488@nixpkgs.nixlore.dev>
-In-Reply-To: <436516@nixpkgs.nixlore.dev>
-References: <436516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.26.0 -> 1.29.0
+Date: Sun, 24 Aug 2025 18:54:51 +0000
+Message-ID: <436533.r3149473775@nixpkgs.nixlore.dev>
+In-Reply-To: <436533@nixpkgs.nixlore.dev>
+References: <436533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436516#pullrequestreview-3149473488
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436533#pullrequestreview-3149473775
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This might be the wrong fix, I'm holding this until we figure it out on [Matrix `#cross-compiling:nixos.org`](https://matrix.to/#/#cross-compiling:nixos.org)
+built on x86_64-linux and tests pass!
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
