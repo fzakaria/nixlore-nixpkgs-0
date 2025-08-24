@@ -1,33 +1,31 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
-Date: Sun, 24 Aug 2025 03:30:51 +0000
-Message-ID: <435096.rc2296489214@nixpkgs.nixlore.dev>
-In-Reply-To: <435096.patch.adaf301dad3f@nixpkgs.nixlore.dev>
-References: <435096@nixpkgs.nixlore.dev> <435096.patch.adaf301dad3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] workflows/test: init
+Date: Sun, 24 Aug 2025 10:10:33 +0000
+Message-ID: <435547.rc2296599570@nixpkgs.nixlore.dev>
+In-Reply-To: <435547.rc2296355425@nixpkgs.nixlore.dev>
+References: <435547@nixpkgs.nixlore.dev> <435547.rc2296355425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#discussion_r2296489214
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#discussion_r2296599570
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-mozc/package.nix b/pkgs/by-name/fc/fcitx5-mozc/package.nix
-> @@ -66,7 +66,7 @@ buildBazelPackage {
->        rm -rf $bazelOut/external/fcitx5
+> diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
+> @@ -16,7 +16,7 @@ module.exports = async ({ github, context, core, dry }) => {
+>            run_id: context.runId,
+>            per_page: 100,
+>          })
+> -      ).find(({ name }) => name === 'Check / cherry-pick').html_url +
+> +      ).find(({ name }) => name.includes('cherry-pick')).html_url +
 
-Similar to the patch on mozc.
+Yeah, you're right - that's not very robust. Especially when #435596 changes it to just `includes('commits')`, which is even less unspecific.
 
-```diff
-   fetchAttrs = {
-     preInstall = ''
-+      # Remove reference to buildInput
-       rm -rf $bazelOut/external/fcitx5
-+      # Remove reference to the host platform
-+      rm -rv "$bazelOut"/external/host_platform
-     '';
+I looked at the API results for this PR, the job names are actually:
+- Test: `PR / Check / cherry-pick`
+- PR: `Check / cherry-pick`
 
--    sha256 = "sha256-rrRp/v1pty7Py80/6I8rVVQvkeY72W+nlixUeYkjp+o=";
-+    hash = "sha256-nFPGhZWvzzBOSeIa35XQbK6dHgJJSYum/5X8eAA0uCY=";
-   };
-```
+Aka what we see in the UI is always the workflow name + `/` + the job name. All the remaining `/` are in the job name.
+
+Thus, I went with `.endsWith('Check / cherry-pick')`.
