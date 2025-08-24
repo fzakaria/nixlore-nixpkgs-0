@@ -1,61 +1,53 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql.tests.postgresql.postgresql-backup-all: fix random dump
-Date: Sun, 24 Aug 2025 09:09:41 +0000
-Message-ID: <436410.patch.44d6b48a5fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <436410@nixpkgs.nixlore.dev>
-References: <436410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmind: 25.04.03523-202505300040 -> 25.07.03033-202507241842
+Date: Sun, 24 Aug 2025 09:12:57 +0000
+Message-ID: <436411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436410/commits/44d6b48a5fe12d0585e931b10b450a38cb1b6fb8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436411
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new `\restrict` migitation creates random keys in the dump file by
-default, which breaks a before/after test for the backup module. By
-making the restrict key reproducible, the test passes again.
+## Things done
 
-(cherry picked from commit 87e1134406989ce4ce68fe9d7289ef9564a2b58a)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/backup/postgresql-backup.nix | 7 ++-----
- nixos/tests/postgresql/postgresql.nix               | 1 +
- 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-index 8a3a8173354e..c87387ca026c 100644
---- a/nixos/modules/services/backup/postgresql-backup.nix
-+++ b/nixos/modules/services/backup/postgresql-backup.nix
-@@ -124,10 +124,7 @@ in
-         type = lib.types.separatedString " ";
-         default = "-C";
-         description = ''
--          Command line options for pg_dump. This options is not used
--          if `config.services.postgresqlBackup.backupAll` is enabled.
--          Note that config.services.postgresqlBackup.backupAll is also active,
--          when no databases where specified.
-+          Command line options for pg_dump or pg_dumpall.
-         '';
-       };
- 
-@@ -177,7 +174,7 @@ in
-       ];
-     })
-     (lib.mkIf (cfg.enable && cfg.backupAll) {
--      systemd.services.postgresqlBackup = postgresqlBackupService "all" "pg_dumpall";
-+      systemd.services.postgresqlBackup = postgresqlBackupService "all" "pg_dumpall ${cfg.pgdumpOptions}";
-     })
-     (lib.mkIf (cfg.enable && !cfg.backupAll) {
-       systemd.services = lib.listToAttrs (
-diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
-index ecf1b5552804..d779a0263e46 100644
---- a/nixos/tests/postgresql/postgresql.nix
-+++ b/nixos/tests/postgresql/postgresql.nix
-@@ -65,6 +65,7 @@ let
-           services.postgresqlBackup = {
-             enable = true;
-             databases = lib.optional (!backupAll) "postgres";
-+            pgdumpOptions = "--restrict-key=ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-           };
-         };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436411
+base-commit: 07dec8191796fa9cd8806b1bac24a49ec05e5d2d
