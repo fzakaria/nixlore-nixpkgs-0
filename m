@@ -1,15 +1,20 @@
-From: "thornoar" <thornoar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pshash: 0.1.15.0 -> 0.1.15.1
-Date: Sun, 24 Aug 2025 01:29:50 +0000
-Message-ID: <436322.c3217541677@nixpkgs.nixlore.dev>
-In-Reply-To: <436322@nixpkgs.nixlore.dev>
-References: <436322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] freetube: 0.23.7 -> 0.23.8
+Date: Sun, 24 Aug 2025 01:31:51 +0000
+Message-ID: <436328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436322#issuecomment-3217541677
-X-GitHub-Login: thornoar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436328
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continued in https://github.com/NixOS/nixpkgs/pull/436327
+Bot-based backport to `release-25.05`, triggered by a label in #436220.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436328
+base-commit: bcee0b6291a0db67c0421fb08f569f84b34b07e4
