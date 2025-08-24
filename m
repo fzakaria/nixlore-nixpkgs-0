@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-machete: 0.9.0 -> 0.9.1
-Date: Sun, 24 Aug 2025 03:15:58 +0000
-Message-ID: <436343.patch.b5c602cc5d81@nixpkgs.nixlore.dev>
-In-Reply-To: <436343@nixpkgs.nixlore.dev>
-References: <436343@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_netbird-dashboard_2.9.0_=E2=86=92_2.14.0?=
+Date: Sun, 24 Aug 2025 03:19:42 +0000
+Message-ID: <436344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436343/commits/b5c602cc5d81669c4160ef0ba9c8b3d7ab7c4659
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436344
+X-GitHub-Login: TheMaxMur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-machete/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/ca/cargo-machete/package.nix b/pkgs/by-name/ca/cargo-machete/package.nix
-index d2af29170431..4e95d8380472 100644
---- a/pkgs/by-name/ca/cargo-machete/package.nix
-+++ b/pkgs/by-name/ca/cargo-machete/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-machete";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "bnjbvr";
-     repo = "cargo-machete";
-     rev = "v${version}";
--    hash = "sha256-exET/zBm5sjnrEx++PRgoWaz7lr7AEF+GVOTOZRGbbU=";
-+    hash = "sha256-4tzffZeHdhAq6/K1BGkThqT+CBa3rUw+kR7aLwnqZjc=";
-   };
- 
--  cargoHash = "sha256-vv6QYIkQtrwlXMKPuZ1ZRJkhaN2qDI0x8vSK/bzDipE=";
-+  cargoHash = "sha256-ahTvfxYYo3prPKDTalw2f2FPJLsPzGkE/2LCcyuniFY=";
- 
-   # tests require internet access
-   doCheck = false;
+netbird-dashboard
+
+### Version in unstable
+
+2.14.0
+
+### Version in stable
+
+2.9.0
+
+### Reasoning for backport
+
+Netbird management in stable has version 0.43.3, and i get this error:
+
+https://github.com/user-attachments/assets/af9a50f0-1b44-457e-8345-f07c777b6d80
+
+Find this comment from contributor -- https://github.com/netbirdio/dashboard/issues/463#issuecomment-2853778794
+
+I tried change `services.netbird.server.dashboard.package = pkgs.unstable.netbird-dashboard;` and everything works.
+
+### Notify maintainers
+
+@nazarewk @saturn745 @LoCrealloc @PatrickDaG
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/436344
