@@ -1,17 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] rPackages: CRAN and BioC update
-Date: Sun, 24 Aug 2025 16:04:24 +0000
-Message-ID: <434138.r3149427039@nixpkgs.nixlore.dev>
-In-Reply-To: <434138@nixpkgs.nixlore.dev>
-References: <434138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] jol: init at 0.17
+Date: Sun, 24 Aug 2025 16:38:12 +0000
+Message-ID: <434304.c3218226507@nixpkgs.nixlore.dev>
+In-Reply-To: <434304@nixpkgs.nixlore.dev>
+References: <434304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434138#pullrequestreview-3149427039
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434304#issuecomment-3218226507
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Need to get latest libxml2 from master, it'll enable a few fixes.
+Thanks a lot for your assistance!
