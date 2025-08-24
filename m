@@ -1,44 +1,36 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dotnetCorePackages.sdk_10_0-bin: 10.0.100-preview.6.25358.103 -> 10.0.100-preview.7.25380.108
-Date: Sun, 24 Aug 2025 22:24:22 +0000
-Message-ID: <436593.patch.fdcbc89bc2c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dotnetCorePackages.dotnet_10.vmr: 10.0.0-preview.6 -> 10.0.0-preview.7
+Date: Sun, 24 Aug 2025 22:24:23 +0000
+Message-ID: <436593.patch.64694d3f2bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <436593@nixpkgs.nixlore.dev>
 References: <436593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436593/commits/fdcbc89bc2c07017409ce4f5a5d49ef1b081efb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436593/commits/64694d3f2bd727e7e944bc24fa8cc007af23d22e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 90227a2bcc63fa7f111a599e4c236fe6417ef8ab)
+(cherry picked from commit 954b774bb5eba412f1e930f9501721b866fab58b)
 ---
- pkgs/development/compilers/dotnet/update.sh   |   6 +
- .../compilers/dotnet/versions/10.0.nix        | 431 ++++++++++--------
- 2 files changed, 249 insertions(+), 188 deletions(-)
+ .../compilers/dotnet/10/bootstrap-sdk.nix     | 376 +++++++++---------
+ .../development/compilers/dotnet/10/deps.json |  48 +--
+ .../compilers/dotnet/10/release-info.json     |   6 +-
+ .../compilers/dotnet/10/release.json          |  14 +-
+ ...-size-estimation-when-bundling-symli.patch |  47 +++
+ ...x-missing-libunwind-symbols-on-linux.patch |  42 ++
+ ...ernals-overwrite-rather-than-append-.patch |  26 --
+ pkgs/development/compilers/dotnet/vmr.nix     |  27 +-
+ 8 files changed, 328 insertions(+), 258 deletions(-)
+ create mode 100644 pkgs/development/compilers/dotnet/bundler-fix-file-size-estimation-when-bundling-symli.patch
+ create mode 100644 pkgs/development/compilers/dotnet/mscordac-fix-missing-libunwind-symbols-on-linux.patch
+ delete mode 100644 pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch
 
-diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-index 2eb3d9cc234e..e5024f8e4ba0 100755
---- a/pkgs/development/compilers/dotnet/update.sh
-+++ b/pkgs/development/compilers/dotnet/update.sh
-@@ -220,6 +220,12 @@ netcore_target_packages () {
-         esac
-     fi
- 
-+    if versionAtLeast "$version" 10; then
-+        pkgs+=(
-+            "Microsoft.NETCore.App.Runtime.NativeAOT.$rid"
-+        )
-+    fi
-+
-     generate_package_list "$version" '      ' "${pkgs[@]}"
- }
- 
-diff --git a/pkgs/development/compilers/dotnet/versions/10.0.nix b/pkgs/development/compilers/dotnet/versions/10.0.nix
-index 3b43dd48e172..694ec7c5fb0d 100644
---- a/pkgs/development/compilers/dotnet/versions/10.0.nix
-+++ b/pkgs/development/compilers/dotnet/versions/10.0.nix
+diff --git a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+index f9f308809983..2c89bde437d9 100644
+--- a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
++++ b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
 @@ -11,28 +11,28 @@ let
    commonPackages = [
      (fetchNupkg {
@@ -235,7 +227,7 @@ index 3b43dd48e172..694ec7c5fb0d 100644
        })
      ];
    };
-@@ -160,361 +160,416 @@ let
+@@ -160,361 +160,361 @@ let
      linux-arm = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-arm";
@@ -264,11 +256,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-h8mVEj/5JRPzKcDpoHvnQ0wt7nn7+euuPKLDtWH4yiAWztH8CX6udfHqjIE103USfpfMKEEcEWRqOe877rgp2Q==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-HmKdrzhgbW4ikm6lKWgaBm5OokH7aPyGuaniMHvRKnHSeUxDYMj2PU/ZSIlIxTntxELeTBd+ZcJlknJqR7Duuw==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-arm";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-3WlHMaSa60X/owt47VYhN/RYy/98jKjoQtzW/FoZUfc0E3aCN3pJeUGbEq9NrNLfu0XbEriwTuwVG6zyI0rr8A==";
        })
      ];
      linux-arm64 = [
@@ -299,11 +286,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-poxX0QwFAsVfHDfH85V0BVd5dEtlhr+/3rPhCe5qhkFscmUM31BcD1ABbzdxYt/PRJKnKMCCA/tOHhMU5rUieA==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-BLvup3LOAkOw5G/xJ0j9pcTNNQuPLibW0u5bTVAmMYYZny8b39xNWWVqNQ8Rl5jewPko/8luoany0SbHZ+GUpQ==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-arm64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-koC5WN2WuOaApo6XSGjcdWKUhR94/7vZUiQZ9XKemdGJ2rpjgAhGvdQr0PcNqyTUDd+vC6LOsWjwwqg2GSHYnw==";
        })
      ];
      linux-x64 = [
@@ -334,11 +316,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-ykHn7VUDn711h67XQd+nx5Tn0L0vYWQY8kKWqqTXm/mBEM5CjoMd9qft6jirusGORVxC5RAnUENDt5n48B4xfg==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-PTVNAmlIQRHnMCcw8Pm5+t8eLLtwyZ1J6lUjTcZ68dU9FGXIySRr750lekvMpBugMjmXIsNw0VQvg9AnL5SIDQ==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-cMnylrJR3P9phPos6bJJDinj8YO7eSeYxUijvcDHhGPXXzpD2aTZh2anv7WOSB84I21xKCpyjjgdhcdPgTCyJQ==";
        })
      ];
      linux-musl-arm = [
@@ -369,11 +346,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-tMM7GajJVqT1W1qOzxmrvYyFTsTiSNrXSl0ww5CYz/pKr05gvncBdK0kCD9lYHruYMPVdlYyBCAICFg1kvO7aA==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-prERCrIwyGg735ahEDi15HwriaDnwZlQidlFkiDSOuh4EJTXLqbYvwJxSygCNIgKAivNEwt5HuqAR0WxIzxLJA==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-musl-arm";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-SvUcMwIUDjSW7wIrQEChlhqEmSWIhruBP6pfvPaWu6WI4n9X6PtPvqyJp5dza77GATyc5i9sjECy8HNxRro07w==";
        })
      ];
      linux-musl-arm64 = [
@@ -404,11 +376,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-RaDmfdtde+m27g31HXvBUJme7NUUT07bv5+Wp3mPH/FXE6tT8W1DvG9XNRcT2rIEDq24ktpfyBiNbN8fieBfqw==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-dnHqxZvkLe4SubfrXiPhb08qkj2FOrdCBWLHo/Hd+pSop3C86rCTRJY454LrPwjnktjnQf/X0b4anadwOkckrg==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-musl-arm64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-ewu+rh/Kky08pqSvyC33WsqopzmUojhx4NZRn5bFF3pcO0xbdhOEBuZR8ZQspXA2tuKL/n9bAKWDIPsVdDMdyg==";
        })
      ];
      linux-musl-x64 = [
@@ -439,11 +406,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-3PwE2oDr4+n93nPZbHz1kgJkpdus91UR5IXKnMWMMxcEq+VgNvNpU4+M+khwPOXSmxK9LY6dsd9beQVIFtrDVg==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-D8SDjyznO8H+3w5eAuL1pl+JZ+4S8eXM8gIMuNaDXvBZv43lU2by27Gk+Ue4eH5zV+462fBtBvqZtaETgfPsgQ==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-musl-x64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-zPgYi5k0qLWv1+BGxMmZnNplAa6tAnTpibzsSQTCcSmLJfazFww4sRI4qFYZ+H8/Tc1jVyIPHu3whUL3UirX+w==";
        })
      ];
      osx-arm64 = [
@@ -474,11 +436,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-CtxI7P/Il0bLfPXN6ofeL4Vm4ISp3TjvRBZt8MkACaTErFseNiwIIAKNqZ+d9lIxj1MDGA5fCfVn/0PsGIksRg==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-K7jCpNm0lYr/dHheLoaPadsd9q8oQ0X+iK/rJkeKrZ76FLzAvcC1FqX9yXICwAW44m63bXcmg0ggra1+yXx0/Q==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.osx-arm64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-HAloa6WZYn4LvTyANZMWs9l5q8NR0Bqvs7pGKKarpE2JnmlH7R371+nMg20Ejxw9UYp0SNNZ775dw83G/WX/oA==";
        })
      ];
      osx-x64 = [
@@ -509,11 +466,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-ui1NVLgK7tEN1Xv+MO8FRovfg1OR4sKGf5GXHz2CN88GLkzznp5m9sSAETN2IPueRV+aaQ8JFaLEEw1QOdlh2Q==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-K7fKG8YuufAgq6VcvotJH/D4uHmcjg/X9TwWq8EmbyysqyNCuMkg6a1torpyaomdooKSZ0LSOodqbo57B6jERg==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.osx-x64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-AAcenMQyUXqNewaFwVv74m4OyOy4DH/seZDjjmMtE6BcYchYlWjJjU7Dh7lR3qk1KFuRBdeIvLHpGUZS0+GcqQ==";
        })
      ];
      win-arm64 = [
@@ -544,11 +496,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-CUdm0Uw4kGSk6oVm8QZLSwxngMFmbNoiFXve2hT0/Csu4mJe6ttV8C/Y0VLPBJr3GmoovOzMeH3coQfEf2YvBA==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-LneCr0cNCIEYVfDI2Ab++j+baaKut+pqTsCb3R9FAp9pqYVXveSEXn8V4xx+N0i//SQx4i9Dkd+oYGERun9k2A==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.win-arm64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-xgYN99ynL4a37SaZebTPpeiui+2OVxCHFfPrW5vBoqoHLvAxhM67ZpqAY3zQELjS4Kb0ZxsLfOS4OPFKbcweSA==";
        })
      ];
      win-x64 = [
@@ -579,11 +526,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-Btz15yrqllW8cQ82bDOMB+fo1ONv4j+BvpZGQTt4zwqgyxq3qznnxVHrMxiG+UUwhDlD4ajCGYuZCjHECODTHg==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-8fiTrOmlVMojv2oFxSO4zKP0Mz+3HazxfqBFBbgioN+/dMNiCa6ql3Sm0kp88Qmfcb68PwhWCJLy3x3XHLEUuA==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-m4+5c4eH8FsloMih4Pl/Fuf5dVljpTasP7wzRjn5UAt2M7RdQC5DbC3ZZDTuDSIwuDVKXoLzUbDV6ui5SBJ0mA==";
        })
      ];
      win-x86 = [
@@ -614,11 +556,6 @@ index 3b43dd48e172..694ec7c5fb0d 100644
 -        hash = "sha512-e4ZDOtOGLbKnCy90C+6+pAtkX/CJlAI3dPV3zF8Dtk4kCG6m+4TnbohG8z+CBaY4Tyh7HRXfCwA0sMhkZIhJ/A==";
 +        version = "10.0.0-preview.7.25380.108";
 +        hash = "sha512-npZ0pXzs+1mOb/G8asxE4QYUrrQlvuVjO24sgaqgQ/o8Ir3m1jTxXhETRj7IXKiPiVMIaLPV+c3XtpdDKouH9A==";
-+      })
-+      (fetchNupkg {
-+        pname = "Microsoft.NETCore.App.Runtime.NativeAOT.win-x86";
-+        version = "10.0.0-preview.7.25380.108";
-+        hash = "sha512-7mbJh2PmKeWmniK6eOPGC1RZ5MGgLzf4czbisbCrCvw/wS/TXlq3kfkmT8sU+jjQQvutRbNXCES8HYK4vuVaog==";
        })
      ];
    };
@@ -792,3 +729,314 @@ index 3b43dd48e172..694ec7c5fb0d 100644
        };
      };
      inherit commonPackages hostPackages targetPackages;
+diff --git a/pkgs/development/compilers/dotnet/10/deps.json b/pkgs/development/compilers/dotnet/10/deps.json
+index 6a0248680962..7e94efd6ed1b 100644
+--- a/pkgs/development/compilers/dotnet/10/deps.json
++++ b/pkgs/development/compilers/dotnet/10/deps.json
+@@ -1,50 +1,50 @@
+ [
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "ac90a9d11e9397e6e3dff022f99459d0666e2d29e899ac06471e860ae5173980",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.0-preview.6.25302.104/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "sha256": "aa14afd80807b2b9f4956b8600d20f7d3516aecf05f55d1ca7d905a329cfe83b",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.0-preview.7.25322.101/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   },
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "c5a904d430cbe6014fea6ace35a339838f598ac2560ab741ecc085a00f37ae49",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.0-preview.6.25302.104/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "sha256": "53c920333f4762f1f79b108726129c1d8c1416ccd76526fe3a9a7ab7a1f93597",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.0-preview.7.25322.101/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   },
+   {
+-    "hash": "sha256-Nupnw/U9dxLxWNqETTtxyvJhuuGDPyU+ksmZ+qwSkxk=",
++    "hash": "sha256-KhdfkhtQFehIcwo3koGdmmqSTXZD3jbZUMxj61cX0LA=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.0-preview.6.25302.104/runtime.linux-x64.microsoft.netcore.ilasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.0-preview.7.25322.101/runtime.linux-x64.microsoft.netcore.ilasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   },
+   {
+-    "hash": "sha256-QHSni2ad7MQEQoCMRPWTtwmMOTZaDWn/CZbUanLAc2Y=",
++    "hash": "sha256-/R26o0IJCYf6Fa/uxTNpRh4E9Sm5JrUlC6yr7V/sMiw=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILDAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.0-preview.6.25302.104/runtime.linux-x64.microsoft.netcore.ildasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.0-preview.7.25322.101/runtime.linux-x64.microsoft.netcore.ildasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "06130621565ec2be89c86e322af5abc095c4efe0334f8dfc3ea43695c1ed9893",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.0-preview.6.25302.104/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "sha256": "7a685b61f9aa514104e2d43698696a035b701879262bfd9795ef282a506a572e",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.0-preview.7.25322.101/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "43da2ec6d8351784865e8a18113f2c90211c13966d352765316b5d5c9f4b3cbd",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.0-preview.6.25302.104/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "sha256": "ff8889ae28490cfe2906cf1fb9ea1a299dbe7300e5645d36e1b144ec79ae7374",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.0-preview.7.25322.101/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILAsm",
+-    "sha256": "0234d829a2e019b4b3f87b93c068c14cc3d71be6d489a3c8e4c358f9a1609d36",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.0-preview.6.25302.104/runtime.osx-x64.microsoft.netcore.ilasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "sha256": "3a512f5afee951500f328f2c166eb11d877cc0ce8a176358ecc5bbabe8a14f7a",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.0-preview.7.25322.101/runtime.osx-x64.microsoft.netcore.ilasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "ce1b95a1611a442ead51a5a6f33939311a94c20dee287d1aa903b0e1425a5e28",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.0-preview.6.25302.104/runtime.osx-x64.microsoft.netcore.ildasm.10.0.0-preview.6.25302.104.nupkg",
+-    "version": "10.0.0-preview.6.25302.104"
++    "sha256": "7c0cf48f6a48ab0b7b4cd339aed9c1626873674e614fea33e15ee7c938514e8d",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.0-preview.7.25322.101/runtime.osx-x64.microsoft.netcore.ildasm.10.0.0-preview.7.25322.101.nupkg",
++    "version": "10.0.0-preview.7.25322.101"
+   }
+ ]
+diff --git a/pkgs/development/compilers/dotnet/10/release-info.json b/pkgs/development/compilers/dotnet/10/release-info.json
+index 49f114107afb..535b6de70133 100644
+--- a/pkgs/development/compilers/dotnet/10/release-info.json
++++ b/pkgs/development/compilers/dotnet/10/release-info.json
+@@ -1,5 +1,5 @@
+ {
+-  "tarballHash": "sha256-ffQAL6kerSjdOcd4YsC1374zH2gBDsdWJeBTwEsTUbo=",
+-  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.10.0.100-preview.6.25302.104.centos.9-x64.tar.gz",
+-  "artifactsHash": "sha256-CEmna8eEx6+8nxThVGnqWkz6DSJOnJWuFrCWzDRoAYo="
++  "tarballHash": "sha256-sE7HIeZfg3Q4/izN7ZNg+KHCQAkp7NwJXoe2BA+E4Ww=",
++  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.10.0.100-preview.7.25322.101-1.centos.10-x64.tar.gz",
++  "artifactsHash": "sha256-jwyPybGkBPrmwDBkesqEauTEFNTgBv/sUW3jaUnWbt4="
+ }
+diff --git a/pkgs/development/compilers/dotnet/10/release.json b/pkgs/development/compilers/dotnet/10/release.json
+index 7e368bbb2a0d..98a497ec5bc7 100644
+--- a/pkgs/development/compilers/dotnet/10/release.json
++++ b/pkgs/development/compilers/dotnet/10/release.json
+@@ -1,11 +1,11 @@
+ {
+-  "release": "10.0.0-preview.6",
++  "release": "10.0.0-preview.7",
+   "channel": "10.0",
+-  "tag": "v10.0.0-preview.6.25358.103",
+-  "sdkVersion": "10.0.100-preview.6.25358.103",
+-  "runtimeVersion": "10.0.0-preview.6.25358.103",
+-  "aspNetCoreVersion": "10.0.0-preview.6.25358.103",
++  "tag": "v10.0.100-preview.7.25380.108",
++  "sdkVersion": "10.0.100-preview.7.25380.108",
++  "runtimeVersion": "10.0.0-preview.7.25380.108",
++  "aspNetCoreVersion": "10.0.0-preview.7.25380.108",
+   "sourceRepository": "https://github.com/dotnet/dotnet",
+-  "sourceVersion": "75972a5ba730bdaf7cf3a34f528ab0f5c7f05183",
+-  "officialBuildId": "20250708.3"
++  "sourceVersion": "30000d883e06c122311a66894579bc12329a09d4",
++  "officialBuildId": "20250730.8"
+ }
+diff --git a/pkgs/development/compilers/dotnet/bundler-fix-file-size-estimation-when-bundling-symli.patch b/pkgs/development/compilers/dotnet/bundler-fix-file-size-estimation-when-bundling-symli.patch
+new file mode 100644
+index 000000000000..deb7f49211cb
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/bundler-fix-file-size-estimation-when-bundling-symli.patch
+@@ -0,0 +1,47 @@
++From 8fa3570bf75c48bf68f42b74790bf8ba0f032a3f Mon Sep 17 00:00:00 2001
++From: David McFarland <corngood@gmail.com>
++Date: Thu, 14 Aug 2025 10:49:40 -0300
++Subject: [PATCH] bundler: fix file size estimation when bundling symlinks
++
++---
++ .../managed/Microsoft.NET.HostModel/Bundle/Bundler.cs  | 10 ++++++++--
++ 1 file changed, 8 insertions(+), 2 deletions(-)
++
++diff --git a/src/runtime/src/installer/managed/Microsoft.NET.HostModel/Bundle/Bundler.cs b/src/runtime/src/installer/managed/Microsoft.NET.HostModel/Bundle/Bundler.cs
++index a5e8b593484..39f39334251 100644
++--- a/src/runtime/src/installer/managed/Microsoft.NET.HostModel/Bundle/Bundler.cs
+++++ b/src/runtime/src/installer/managed/Microsoft.NET.HostModel/Bundle/Bundler.cs
++@@ -284,6 +284,12 @@ public string GenerateBundle(IReadOnlyList<FileSpec> fileSpecs)
++                 throw new ArgumentException("Invalid input specification: Must specify the host binary");
++             }
++ 
+++            static long GetFileLength(string path)
+++            {
+++                var info = new FileInfo(path);
+++                return ((FileInfo?)info.ResolveLinkTarget(true) ?? info).Length;
+++            }
+++
++             (FileSpec Spec, FileType Type)[] relativePathToSpec = GetFilteredFileSpecs(fileSpecs);
++             long bundledFilesSize = 0;
++             // Conservatively estimate the size of bundled files.
++@@ -293,7 +299,7 @@ public string GenerateBundle(IReadOnlyList<FileSpec> fileSpecs)
++             // We will memory map a larger file than needed, but we'll take that trade-off.
++             foreach (var (spec, type) in relativePathToSpec)
++             {
++-                bundledFilesSize += new FileInfo(spec.SourcePath).Length;
+++                bundledFilesSize += GetFileLength(spec.SourcePath);
++                 if (type == FileType.Assembly)
++                 {
++                     // Alignment could be as much as AssemblyAlignment - 1 bytes.
++@@ -314,7 +320,7 @@ public string GenerateBundle(IReadOnlyList<FileSpec> fileSpecs)
++             {
++                 Directory.CreateDirectory(destinationDirectory);
++             }
++-            var hostLength = new FileInfo(hostSource).Length;
+++            var hostLength = GetFileLength(hostSource);
++             var bundleManifestLength = Manifest.GetManifestLength(BundleManifest.BundleMajorVersion, relativePathToSpec.Select(x => x.Spec.BundleRelativePath));
++             long bundleTotalSize = hostLength + bundledFilesSize + bundleManifestLength;
++             if (_target.IsOSX && _macosCodesign)
++-- 
++2.50.1
++
+diff --git a/pkgs/development/compilers/dotnet/mscordac-fix-missing-libunwind-symbols-on-linux.patch b/pkgs/development/compilers/dotnet/mscordac-fix-missing-libunwind-symbols-on-linux.patch
+new file mode 100644
+index 000000000000..a6e95daf1841
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/mscordac-fix-missing-libunwind-symbols-on-linux.patch
+@@ -0,0 +1,42 @@
++From 9ec09da8755f2888a2ae15c52e223953785bc146 Mon Sep 17 00:00:00 2001
++From: David McFarland <corngood@gmail.com>
++Date: Wed, 13 Aug 2025 16:03:41 -0300
++Subject: [PATCH] mscordac: fix missing libunwind symbols on linux
++
++---
++ src/runtime/src/coreclr/dlls/mscordac/CMakeLists.txt | 12 ++++++------
++ 1 file changed, 6 insertions(+), 6 deletions(-)
++
++diff --git a/src/runtime/src/coreclr/dlls/mscordac/CMakeLists.txt b/src/runtime/src/coreclr/dlls/mscordac/CMakeLists.txt
++index 71b69336e2e..dc3b79d6933 100644
++--- a/src/runtime/src/coreclr/dlls/mscordac/CMakeLists.txt
+++++ b/src/runtime/src/coreclr/dlls/mscordac/CMakeLists.txt
++@@ -157,6 +157,12 @@ set(COREDAC_LIBRARIES
++     ${END_LIBRARY_GROUP} # End group of libraries that have circular references
++ )
++ 
+++if(CLR_CMAKE_HOST_UNIX)
+++    list(APPEND COREDAC_LIBRARIES
+++        coreclrpal_dac
+++    )
+++endif(CLR_CMAKE_HOST_UNIX)
+++
++ if(CLR_CMAKE_HOST_WIN32)
++     # mscordac.def should be generated before mscordaccore.dll is built
++     add_dependencies(mscordaccore mscordaccore_def)
++@@ -205,12 +211,6 @@ if(CLR_CMAKE_HOST_WIN32 AND CLR_CMAKE_TARGET_UNIX)
++     )
++ endif(CLR_CMAKE_HOST_WIN32 AND CLR_CMAKE_TARGET_UNIX)
++ 
++-if(CLR_CMAKE_HOST_UNIX)
++-    list(APPEND COREDAC_LIBRARIES
++-        coreclrpal_dac
++-    )
++-endif(CLR_CMAKE_HOST_UNIX)
++-
++ target_link_libraries(mscordaccore PRIVATE ${COREDAC_LIBRARIES})
++ 
++ esrp_sign(mscordaccore)
++-- 
++2.50.0
++
+diff --git a/pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch b/pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch
+deleted file mode 100644
+index a52fb2d9244a..000000000000
+--- a/pkgs/development/compilers/dotnet/source-build-externals-overwrite-rather-than-append-.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-From 393d224e7b05c73baf9f5d5130d7c9d15c5fc526 Mon Sep 17 00:00:00 2001
+-From: David McFarland <corngood@gmail.com>
+-Date: Fri, 13 Jun 2025 15:32:52 -0300
+-Subject: [PATCH] source-build-externals: overwrite rather than append
+- NuGet.config
+-
+----
+- .../src/repos/projects/Directory.Build.targets                  | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/src/source-build-externals/src/repos/projects/Directory.Build.targets b/src/source-build-externals/src/repos/projects/Directory.Build.targets
+-index 5b374f4fc42..9ed8cff895c 100644
+---- a/src/source-build-externals/src/repos/projects/Directory.Build.targets
+-+++ b/src/source-build-externals/src/repos/projects/Directory.Build.targets
+-@@ -101,7 +101,7 @@
+- ]]>
+-       </NewNuGetConfigContent>
+-     </PropertyGroup>
+--    <WriteLinesToFile Lines="$(NewNuGetConfigContent)" File="$(NewNuGetConfigFile)" />
+-+    <WriteLinesToFile Lines="$(NewNuGetConfigContent)" File="$(NewNuGetConfigFile)" Overwrite="True" />
+- 
+-     <AddSourceToNuGetConfig NuGetConfigFile="$(NewNuGetConfigFile)"
+-                             SourceName="%(_DependencyProjectsPackagesOutput.RepositoryName)"
+--- 
+-2.49.0
+-
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index ff029423255a..aae226361e5b 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -18,6 +18,7 @@
+   darwin,
+   xcbuild,
+   swiftPackages,
++  apple-sdk_13,
+   openssl,
+   getconf,
+   python3,
+@@ -109,12 +110,15 @@ stdenv.mkDerivation rec {
+     krb5
+     lttng-ust_2_12
+   ]
+-  ++ lib.optionals isDarwin [
+-    xcbuild
+-    swift
+-    krb5
+-    sigtool
+-  ];
++  ++ lib.optionals isDarwin (
++    [
++      xcbuild
++      swift
++      krb5
++      sigtool
++    ]
++    ++ lib.optional (lib.versionAtLeast version "10") apple-sdk_13
++  );
+ 
+   # This is required to fix the error:
+   # > CSSM_ModuleLoad(): One or more parameters passed to a function were not valid.
+@@ -139,9 +143,8 @@ stdenv.mkDerivation rec {
+       ./fix-aspnetcore-portable-build.patch
+     ]
+     ++ lib.optionals (lib.versionAtLeast version "10") [
+-      # src/repos/projects/Directory.Build.targets(106,5): error MSB4018: The "AddSourceToNuGetConfig" task failed unexpectedly.
+-      # src/repos/projects/Directory.Build.targets(106,5): error MSB4018: System.Xml.XmlException->Microsoft.Build.Framework.BuildException.GenericBuildTransferredException: There are multiple root elements. Line 9, position 2.
+-      ./source-build-externals-overwrite-rather-than-append-.patch
++      ./mscordac-fix-missing-libunwind-symbols-on-linux.patch
++      ./bundler-fix-file-size-estimation-when-bundling-symli.patch
+     ];
+ 
+   postPatch = ''
+@@ -176,11 +179,15 @@ stdenv.mkDerivation rec {
+       -s \$prev -t elem -n NoWarn -v '$(NoWarn);AD0001' \
+       src/source-build-reference-packages/src/referencePackages/Directory.Build.props
+ 
++  ''
++  + lib.optionalString (lib.versionOlder version "10") ''
+     # https://github.com/microsoft/ApplicationInsights-dotnet/issues/2848
+     xmlstarlet ed \
+       --inplace \
+       -u //_:Project/_:PropertyGroup/_:BuildNumber -v 0 \
+-      src/source-build-externals/src/${lib.optionalString (lib.versionAtLeast version "10") "repos/src/"}application-insights/.props/_GlobalStaticVersion.props
++      src/source-build-externals/src/application-insights/.props/_GlobalStaticVersion.props
++  ''
++  + ''
+ 
+     # this fixes compile errors with clang 15 (e.g. darwin)
+     substituteInPlace \
