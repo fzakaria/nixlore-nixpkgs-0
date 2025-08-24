@@ -1,27 +1,17 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minefair: init at 1.5.0
-Date: Sun, 24 Aug 2025 14:58:13 +0000
-Message-ID: <435044.c3218169622@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 15:00:07 +0000
+Message-ID: <435044.r3149376374@nixpkgs.nixlore.dev>
 In-Reply-To: <435044@nixpkgs.nixlore.dev>
 References: <435044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044#issuecomment-3218169622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044#pullrequestreview-3149376374
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435044`
-Commit: `815b37425f8365c621c6217c3aa4f3bc1be8d8b4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- minefair
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
