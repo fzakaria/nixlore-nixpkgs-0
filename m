@@ -1,8 +1,8 @@
 From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Sun, 24 Aug 2025 05:39:52 +0000
-Message-ID: <433895.closed.1756013992@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 05:39:55 +0000
+Message-ID: <433895.reopened.1756013995@nixpkgs.nixlore.dev>
 In-Reply-To: <433895@nixpkgs.nixlore.dev>
 References: <433895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
