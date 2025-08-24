@@ -1,38 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mattermostLatest: 10.10.1 -> 10.11.1
-Date: Sun, 24 Aug 2025 07:05:24 +0000
-Message-ID: <436386.patch.2f4e6b622206@nixpkgs.nixlore.dev>
-In-Reply-To: <436386@nixpkgs.nixlore.dev>
-References: <436386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli: 1.4.0 -> 1.6.0
+Date: Sun, 24 Aug 2025 07:06:14 +0000
+Message-ID: <436354.c3217895829@nixpkgs.nixlore.dev>
+In-Reply-To: <436354@nixpkgs.nixlore.dev>
+References: <436354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436386/commits/2f4e6b6222064972be7d034b84f15007a3a93711
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436354#issuecomment-3217895829
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8f4e2b88a75b098efb5b664d26c177a929139de)
----
- pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 69d2dcf29a24..21467244b2a9 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -11,10 +11,10 @@ mattermost.override {
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
-     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
--    version = "10.10.1";
--    srcHash = "sha256-tPjwtbGzg1G9fWoo8UC82RLm2GOQhvtQiw4vXKxz2ww=";
--    vendorHash = "sha256-hsTmqwISOln2YlMXNBXKu4iPwWsLEyoe5IIth9lYjbM=";
--    npmDepsHash = "sha256-Uv2lqcz2AV/gJJFWSN5cSP7JYgnEJBXzexruKqNU7p4=";
-+    version = "10.11.1";
-+    srcHash = "sha256-iWznWqnsPDcq9hZqnPHCxqsOJESolVWDC6413hitFpk=";
-+    vendorHash = "sha256-Lqa463LLy41aaRbrtJFclfOj55vLjK4pWFAFLzX3TJE=";
-+    npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
-     lockfileOverlay = ''
-       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
-     '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436354`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/17185226710
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- goose-cli
+
+---
+
+Error logs: `x86_64-darwin`
+
+goose-cli
+<pre>Test directory: /nix/build/nix-build-goose-cli-1.6.0.drv-7306-663785231/goose_test_no_session_2241708974_l1i4E5/goose_test_test_session_with_error_1836190404_cNnCqm/goose_test_test_session_without_error_512675385_EfrSsi
+Log directory created: true
+Wrote first test log entry
+Wrote second test log entry
+Log directory exists: false
+Error reading log directory: No such file or directory (os error 2)
+
+thread 'logging::tests::test_log_file_name_session_without_error_capture' panicked at crates/goose-cli/src/logging.rs:311:17:
+Failed to read log directory: No such file or directory (os error 2)
+
+failures:
+    logging::tests::test_log_file_name_session_without_error_capture
+    recipes::extract_from_cli::tests::test_extract_recipe_info_from_cli_basic
+    recipes::extract_from_cli::tests::test_extract_recipe_info_from_cli_with_additional_sub_recipes
+    recipes::recipe::tests::load_recipe::test_load_recipe_success
+
+test result: FAILED. 82 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.86s
+
+error: test failed, to rerun pass `-p goose-cli --lib`</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
