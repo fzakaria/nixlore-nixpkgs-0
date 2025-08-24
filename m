@@ -1,66 +1,29 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "mara004" <mara004@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl: 2.5.5 -> 2.5.7
-Date: Sun, 24 Aug 2025 18:04:25 +0000
-Message-ID: <436532.patch.ac8ce97fe343@nixpkgs.nixlore.dev>
-In-Reply-To: <436532@nixpkgs.nixlore.dev>
-References: <436532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pypdfium2: 4.30.1 -> 5.0.0
+Date: Sun, 24 Aug 2025 18:07:24 +0000
+Message-ID: <436330.rc2296756254@nixpkgs.nixlore.dev>
+In-Reply-To: <436330.patch.fbf2b41342f1@nixpkgs.nixlore.dev>
+References: <436330@nixpkgs.nixlore.dev> <436330.patch.fbf2b41342f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436532/commits/ac8ce97fe343bc127e844c6a5859c0f6f6d55591
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436330#discussion_r2296756254
+X-GitHub-Login: mara004
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/sbcl/default.nix |  2 +-
- pkgs/top-level/all-packages.nix             | 10 +++++-----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -80,43 +58,25 @@ buildPythonPackage rec {
+> [...]
+> -        --replace-fail 'PdfiumVer.to_full(build)._asdict()' \
+> -                       '{"major": 133, "minor": 0, "build": ${pdfiumVersion}, "patch": 1}'
+> -    '';
+> -  env.PDFIUM_PLATFORM = "system:${pdfiumVersion}";
+> +    {
+> +      PDFIUM_PLATFORM = "system-search:${pdfium-binaries.version}";
+> +      PDFIUM_HEADERS = "${pdfium-binaries}/include";
+> +      PDFIUM_BINARY = "${pdfium-binaries}/lib/libpdfium${stdenv.targetPlatform.extensions.sharedLibrary}";
 
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 1991e52f63cf..94bb15d58e70 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -29,8 +29,8 @@ let
-     "2.4.10".sha256 = "sha256-zus5a2nSkT7uBIQcKva+ylw0LOFGTD/j5FPy3hDF4vg=";
-     # By unofficial and very loose convention we keep the latest version of
-     # SBCL, and the previous one in case someone quickly needs to roll back.
--    "2.5.4".sha256 = "sha256-XxS07ZKUKp44dZT6wAC5bbdGfpzlYTBn/8CSPfPsIHI=";
-     "2.5.5".sha256 = "sha256-ZQJnCvs2G6m+RKL6/pr5tZ57JK5QmnkaZrVIHylVlQs=";
-+    "2.5.7".sha256 = "sha256-xPr+t5VpnVvP+QhQkazHYtz15V+FI1Yl89eu8SyJ0dM=";
-   };
-   # Collection of pre-built SBCL binaries for platforms that need them for
-   # bootstrapping. Ideally these are to be avoided.  If ECL (or any other
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3072866de458..fae5f992daa8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9672,23 +9672,23 @@ with pkgs;
-       "3000"
-     ];
-   };
--  sbcl_2_5_4 = wrapLisp {
--    pkg = callPackage ../development/compilers/sbcl { version = "2.5.4"; };
-+  sbcl_2_5_5 = wrapLisp {
-+    pkg = callPackage ../development/compilers/sbcl { version = "2.5.5"; };
-     faslExt = "fasl";
-     flags = [
-       "--dynamic-space-size"
-       "3000"
-     ];
-   };
--  sbcl_2_5_5 = wrapLisp {
--    pkg = callPackage ../development/compilers/sbcl { version = "2.5.5"; };
-+  sbcl_2_5_7 = wrapLisp {
-+    pkg = callPackage ../development/compilers/sbcl { version = "2.5.7"; };
-     faslExt = "fasl";
-     flags = [
-       "--dynamic-space-size"
-       "3000"
-     ];
-   };
--  sbcl = sbcl_2_5_5;
-+  sbcl = sbcl_2_5_7;
- 
-   sbclPackages = recurseIntoAttrs sbcl.pkgs;
- 
+Tip: We also have [built-in formatting in pypdfium2-ctypesgen's libraryloader](https://github.com/pypdfium2-team/ctypesgen/blob/3961621c3e057015362db82471e07f3a57822b15/src/ctypesgen/libraryloader.py#L21) so something like `${pdfium-binaries}/lib/{prefix}{name}.{suffix}` should work too.
+
+Your approach is also OK though.
