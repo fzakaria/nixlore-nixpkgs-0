@@ -1,30 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumeric: switch to gitlab sources, fix build
-Date: Sun, 24 Aug 2025 13:47:43 +0000
-Message-ID: <436451.c3218115744@nixpkgs.nixlore.dev>
-In-Reply-To: <436451@nixpkgs.nixlore.dev>
-References: <436451@nixpkgs.nixlore.dev>
+Subject: Re: mesa: All applications can't work with EGL since some update
+Date: Sun, 24 Aug 2025 13:49:40 +0000
+Message-ID: <436438.c3218116765@nixpkgs.nixlore.dev>
+In-Reply-To: <436438@nixpkgs.nixlore.dev>
+References: <436438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436451#issuecomment-3218115744
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436438#issuecomment-3218116765
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436451`
-Commit: `6770ea5ddde1d5dece5baf96e8434c380449b232`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- gnumeric
+Have you tried using the version from the same nixpkgs revision? Also, have you tried using a different compositor?
