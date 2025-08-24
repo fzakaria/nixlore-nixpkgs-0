@@ -1,62 +1,57 @@
-From: "danjl1100" <danjl1100@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zellij: add no-web-server variant
-Date: Sun, 24 Aug 2025 19:35:35 +0000
-Message-ID: <436559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zls: 0.14.0 -> 0.15.0
+Date: Sun, 24 Aug 2025 19:46:10 +0000
+Message-ID: <436560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436559
-X-GitHub-Login: danjl1100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436560
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Changelog: https://zigtools.org/zls/releases/0.15.0/
+Diff: https://github.com/zigtools/zls/compare/0.14.0...0.15.0
 
-- Unstable (25.11)
+removed tracy from `deps.nix` as instructed here: https://github.com/zigtools/zls/blob/ce6c8f02c78e622421cfc2405c67c5222819ec03/build.zig.zon#L9-L13
 
-### Additional context
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I'm curious how much general interest there is in maintaining the `zellij-no-web-server` variant.  I personally plan on using the web-enabled version in certain cases (VMs mostly) but prefer my default to have web functionality statically disabled.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The [docs](https://zellij.dev/documentation/web-client.html) mention to remove the crate feature `web_server_capability` in order to disable the web server capability statically.  Upstream distributes a separate binary for this option, and I would appreciate having the same option easily-accessible (pre-built) in nixpkgs.
-
-This is a proof of concept of the build override.   Ideally this would be available as a package named `zellij-no-web-server` or similar (or `zellij.no-web-server`?)
-```
-{pkgs ? import <nixpkgs> {}}:
-pkgs.zellij.overrideAttrs (oldAttrs: {
-  postPatch =
-    (oldAttrs.postPatch or "")
-    + ''
-      substituteInPlace Cargo.toml \
-        --replace-fail ', "web_server_capability"' ""
-    '';
-})
-```
-or
-```
-{pkgs ? import <nixpkgs> {}}:
-pkgs.zellij.override { enableWebServer = false; }
-```
-### Notify maintainers
-
-@therealansh @0x4A6F @wahjava @pyrox0 @matthiasbeyer @ryan4yin
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/436559
+GitHub: https://github.com/NixOS/nixpkgs/pull/436560
+base-commit: 07ed5f418cf6aace306f2caa424bf5a066b95ad7
