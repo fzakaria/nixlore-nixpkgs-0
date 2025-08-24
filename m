@@ -1,210 +1,200 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/radicle-native-ci: init module
-Date: Sun, 24 Aug 2025 21:36:23 +0000
-Message-ID: <436583.patch.125dc2330e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests/radicle-ci-broker: init
+Date: Sun, 24 Aug 2025 21:36:24 +0000
+Message-ID: <436583.patch.c88215b4a8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <436583@nixpkgs.nixlore.dev>
 References: <436583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436583/commits/125dc2330e845f7b4ee2ae768dfade114655bfba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436583/commits/c88215b4a8b4a08251a849548ecbd49a305aafca
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2511.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../radicle/adapters/native.nix               | 141 ++++++++++++++++++
- .../radicle/ci-broker.nix                     |   5 +-
- 4 files changed, 148 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/continuous-integration/radicle/adapters/native.nix
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/radicle-ci-broker.nix             | 137 ++++++++++++++++++
+ pkgs/by-name/ra/radicle-ci-broker/package.nix |   6 +-
+ 3 files changed, 143 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/radicle-ci-broker.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 516a5a7c9cdf..a90ca3797fd4 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -60,6 +60,8 @@
- 
- - [radicle-ci-broker](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:zwTxygwuz5LDGBq255RA2CbNGrz8), runs CI for repositories in the local [Radicle](https://radicle.xyz/) node. Available as [services.radicle.ci.broker.enable](#opt-services.radicle.ci.broker.enable).
- 
-+- [radicle-native-ci](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3qg5TKmN83afz2fj9z3fQjU8vaYE), an adapter for the [Radicle CI broker](https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:zwTxygwuz5LDGBq255RA2CbNGrz8), for performing CI runs locally. Available as [services.radicle.ci.adapters.native](#opt-services.radicle.ci.adapters.native.instances).
-+
- - [llama-swap](https://github.com/mostlygeek/llama-swap), a light weight transparent proxy server that provides automatic model swapping to llama.cpp's server (or any server with an OpenAI compatible endpoint). Available as [](#opt-services.llama-swap.enable).
- 
- - [tuwunel](https://matrix-construct.github.io/tuwunel/), a federated chat server implementing the Matrix protocol, forked from Conduwuit. Available as [services.matrix-tuwunel](#opt-services.matrix-tuwunel.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ebc1ac37df3f..63964a5cac56 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -505,6 +505,7 @@
-   ./services/continuous-integration/jenkins/default.nix
-   ./services/continuous-integration/jenkins/job-builder.nix
-   ./services/continuous-integration/jenkins/slave.nix
-+  ./services/continuous-integration/radicle/adapters/native.nix
-   ./services/continuous-integration/radicle/ci-broker.nix
-   ./services/continuous-integration/woodpecker/agents.nix
-   ./services/continuous-integration/woodpecker/server.nix
-diff --git a/nixos/modules/services/continuous-integration/radicle/adapters/native.nix b/nixos/modules/services/continuous-integration/radicle/adapters/native.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5edeb115fb5a..413240a23b8b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1281,6 +1281,7 @@ in
+   radarr = runTest ./radarr.nix;
+   radicale = runTest ./radicale.nix;
+   radicle = runTest ./radicle.nix;
++  radicle-ci-broker = runTest ./radicle-ci-broker.nix;
+   ragnarwm = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./ragnarwm.nix;
+   rasdaemon = runTest ./rasdaemon.nix;
+   rathole = runTest ./rathole.nix;
+diff --git a/nixos/tests/radicle-ci-broker.nix b/nixos/tests/radicle-ci-broker.nix
 new file mode 100644
-index 000000000000..5ac5d02fbbe6
+index 000000000000..849192664571
 --- /dev/null
-+++ b/nixos/modules/services/continuous-integration/radicle/adapters/native.nix
-@@ -0,0 +1,141 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++++ b/nixos/tests/radicle-ci-broker.nix
+@@ -0,0 +1,137 @@
++{ lib, pkgs, ... }:
 +
 +let
-+  cfg = config.services.radicle.ci.adapters.native;
-+  brokerCfg = config.services.radicle.ci.broker;
++  seed-nid = "z6Mkg52RcwDrPKRzzHaYgBkHH3Gi5p4694fvPstVE9HTyMB6";
++  seed-ssh-keys = import ./ssh-keys.nix pkgs;
 +
-+  settingsFormat = pkgs.formats.yaml { };
-+
-+  enabledInstances = lib.filter (instance: instance.enable) (lib.attrValues cfg.instances);
++  radicleConfig =
++    alias:
++    pkgs.writeText "config.json" (
++      builtins.toJSON {
++        preferredSeeds = [ "${seed-nid}@seed:8776" ];
++        node = { inherit alias; };
++      }
++    );
 +in
 +
 +{
++  name = "radicle-ci-broker";
 +  meta.maintainers = with lib.maintainers; [ defelo ];
 +
-+  options.services.radicle.ci.adapters.native = {
-+    instances = lib.mkOption {
-+      type = lib.types.attrsOf (
-+        lib.types.submodule (
-+          { config, name, ... }:
-+          {
-+            options = {
-+              enable = lib.mkEnableOption "this radicle-native-ci instance" // {
-+                default = true;
-+                example = false;
-+              };
++  nodes.seed = {
++    services.radicle = {
++      enable = true;
++      privateKeyFile = seed-ssh-keys.snakeOilEd25519PrivateKey;
++      publicKey = seed-ssh-keys.snakeOilEd25519PublicKey;
++      node.openFirewall = true;
++      settings = {
++        preferredSeeds = [ ];
++        node.alias = "seed";
++      };
 +
-+              name = lib.mkOption {
-+                type = lib.types.str;
-+                description = ''
-+                  Adapter name that is used in the radicle-ci-broker configuration.
-+                  Defaults to the attribute name.
-+                '';
-+              };
-+
-+              package = lib.mkPackageOption pkgs "radicle-native-ci" { };
-+
-+              runtimePackages = lib.mkOption {
-+                type = lib.types.listOf lib.types.package;
-+                description = "Packages added to the adapter's {env}`PATH`.";
-+                defaultText = lib.literalExpression ''
-+                  with pkgs; [
-+                    bash
-+                    coreutils
-+                    curl
-+                    gawk
-+                    gitMinimal
-+                    gnused
-+                    wget
-+                  ]
-+                '';
-+              };
-+
-+              settings = lib.mkOption {
-+                type = lib.types.submodule {
-+                  freeformType = settingsFormat.type;
-+
-+                  options = {
-+                    state = lib.mkOption {
-+                      type = lib.types.path;
-+                      description = "Directory where per-run directories are stored.";
-+                      defaultText = lib.literalExpression ''"''${config.services.radicle.ci.broker.stateDir}/adapters/native/${config.name}"'';
-+                    };
-+
-+                    log = lib.mkOption {
-+                      type = lib.types.path;
-+                      description = "File where radicle-native-ci should write the run log.";
-+                      defaultText = lib.literalExpression ''"''${config.services.radicle.ci.broker.logDir}/adapters/native/${config.name}.log"'';
-+                    };
-+
-+                    base_url = lib.mkOption {
-+                      type = lib.types.nullOr lib.types.str;
-+                      description = "Base URL for build logs (mandatory for access from CI broker page).";
-+                      default = null;
-+                    };
-+                  };
-+                };
-+                description = ''
-+                  Configuration of radicle-native-ci.
-+                  See <https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3qg5TKmN83afz2fj9z3fQjU8vaYE#configuration> for more information.
-+                '';
-+                default = { };
-+              };
-+            };
-+
-+            config = {
-+              name = lib.mkDefault name;
-+
-+              runtimePackages = with pkgs; [
-+                bash
-+                coreutils
-+                curl
-+                gawk
-+                gitMinimal
-+                gnused
-+                wget
++      ci = {
++        adapters.native.instances.native = { };
++        broker = {
++          enable = true;
++          settings.triggers = [
++            {
++              adapter = "native";
++              filters = [
++                {
++                  And = [
++                    { HasFile = ".radicle/native.yaml"; }
++                    "DefaultBranch"
++                  ];
++                }
 +              ];
-+
-+              settings = {
-+                state = lib.mkDefault "${brokerCfg.stateDir}/adapters/native/${config.name}";
-+                log = lib.mkDefault "${brokerCfg.logDir}/adapters/native/${config.name}.log";
-+              };
-+            };
-+          }
-+        )
-+      );
-+      description = "radicle-native-ci adapter instances.";
-+      default = { };
++            }
++          ];
++        };
++      };
 +    };
 +  };
 +
-+  config = lib.mkIf (enabledInstances != [ ]) {
-+    services.radicle.ci.broker.settings.adapters = lib.listToAttrs (
-+      map (
-+        instance:
-+        lib.nameValuePair instance.name {
-+          command = lib.getExe instance.package;
-+          config = instance.settings;
-+          config_env = "RADICLE_NATIVE_CI";
-+          env.PATH = lib.makeBinPath instance.runtimePackages;
-+        }
-+      ) enabledInstances
-+    );
++  nodes.alice =
++    { pkgs, ... }:
++    {
++      environment.etc."gitconfig".text = ''
++        [init]
++          defaultBranch = main
++        [user]
++          email = root@alice
++          name = alice
++      '';
 +
-+    systemd.tmpfiles.settings.radicle-native-ci = lib.listToAttrs (
-+      map (
-+        instance:
-+        lib.nameValuePair (builtins.dirOf instance.settings.log) {
-+          d = {
-+            user = config.users.users.radicle.name;
-+            group = config.users.groups.radicle.name;
-+          };
-+        }
-+      ) enabledInstances
-+    );
-+  };
++      environment.systemPackages = with pkgs; [
++        gitMinimal
++        radicle-node
++        radicle-job
++      ];
++    };
++
++  testScript = ''
++    import json
++    import time
++
++    start_all()
++
++    seed.wait_for_unit("radicle-ci-broker.service")
++
++    alice.succeed("rad auth --alias alice --stdin </dev/null")
++    alice.copy_from_host("${radicleConfig "alice"}", "/root/.radicle/config.json")
++    alice.succeed("rad node start")
++
++    alice_nid = alice.succeed("rad self --nid").strip()
++
++    alice.succeed("mkdir /tmp/repo")
++    alice.succeed("git -C /tmp/repo init")
++    alice.succeed("mkdir /tmp/repo/.radicle")
++    alice.succeed("echo 'shell: echo -n it works > /run/radicle-ci-broker/result' > /tmp/repo/.radicle/native.yaml")
++    alice.succeed("git -C /tmp/repo add .")
++    alice.succeed("git -C /tmp/repo commit -m init")
++
++    alice.succeed("cd /tmp/repo && rad init --name repo --description \"\" --default-branch main --public")
++    rid = alice.succeed("rad inspect --rid /tmp/repo").strip()
++
++    def git_head():
++      return alice.succeed("git -C /tmp/repo rev-parse HEAD").strip()
++
++    def list_runs(oid):
++      alice.succeed(f"rad sync {rid} -f")
++      jobs = json.loads(alice.succeed(f"rad job --repository {rid} list"))["jobs"]
++      return [
++        {"node_id": run["node_id"], **node_run}
++        for job in jobs if job["oid"] == oid
++        for run in job["runs"] for node_run in run["runs"]
++      ]
++
++    def run_succeeded(run):
++      return run["node_id"] == "${seed-nid}" and run["status"] == {"Finished": "Succeeded"}
++
++    def _retry(f):
++      for _ in range(10):
++        if out := f(): return out
++        time.sleep(1)
++      assert False
++
++    assert list_runs(head := git_head()) == []
++    seed.succeed(f"rad-system seed {rid}")
++    assert seed.wait_until_succeeds("cat /run/radicle-ci-broker/result") == "it works"
++    _retry(lambda: len(runs := list_runs(head)) == 1 and run_succeeded(runs[0]))
++
++    alice.succeed("echo 'shell: echo -n second commit > /run/radicle-ci-broker/result2' > /tmp/repo/.radicle/native.yaml")
++    alice.succeed("git -C /tmp/repo add .")
++    alice.succeed("git -C /tmp/repo commit -m 2")
++    assert list_runs(head := git_head()) == []
++    alice.succeed("git -C /tmp/repo push")
++    assert seed.wait_until_succeeds("cat /run/radicle-ci-broker/result2") == "second commit"
++    run = _retry(lambda: len(runs := list_runs(head)) == 1 and run_succeeded(run := runs[0]) and run)
++
++    seed.succeed("rm /run/radicle-ci-broker/result2")
++    seed.fail("cat /run/radicle-ci-broker/result2")
++    seed.succeed(f"cibtool-system trigger --repo repo --node {alice_nid} --commit main")
++    assert seed.wait_until_succeeds("cat /run/radicle-ci-broker/result2") == "second commit"
++    _retry(lambda: len(runs := sorted(list_runs(head), key=run.__ne__)) == 2
++      and runs[0] == run and runs[1]["run_id"] != run["run_id"] and run_succeeded(runs[1]))
++  '';
 +}
-diff --git a/nixos/modules/services/continuous-integration/radicle/ci-broker.nix b/nixos/modules/services/continuous-integration/radicle/ci-broker.nix
-index 9f428dfac92d..d2616ba32b28 100644
---- a/nixos/modules/services/continuous-integration/radicle/ci-broker.nix
-+++ b/nixos/modules/services/continuous-integration/radicle/ci-broker.nix
-@@ -103,7 +103,10 @@ in
-                 };
-               }
-             );
--            description = "CI adapters.";
-+            description = ''
-+              CI adapters.
-+              See also the options under [services.radicle.ci.adapters](#opt-services.radicle.ci.adapters.native.instances).
-+            '';
-             default = { };
-           };
+diff --git a/pkgs/by-name/ra/radicle-ci-broker/package.nix b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+index a25b9d43276a..532466da8fa1 100644
+--- a/pkgs/by-name/ra/radicle-ci-broker/package.nix
++++ b/pkgs/by-name/ra/radicle-ci-broker/package.nix
+@@ -8,6 +8,7 @@
+   sqlite,
+   radicle-node,
+   versionCheckHook,
++  nixosTests,
+ }:
  
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -56,7 +57,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    tests = { inherit (nixosTests) radicle-ci-broker; };
++    updateScript = ./update.sh;
++  };
+ 
+   meta = {
+     description = "Radicle CI broker";
