@@ -1,27 +1,48 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: init at 0-unstable-2025-01-06
-Date: Sun, 24 Aug 2025 06:03:55 +0000
-Message-ID: <428206.rc2296523296@nixpkgs.nixlore.dev>
-In-Reply-To: <428206.rc2296374534@nixpkgs.nixlore.dev>
-References: <428206@nixpkgs.nixlore.dev> <428206.rc2296374534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: 2.27.1 -> 2.27.2
+Date: Sun, 24 Aug 2025 16:55:20 +0000
+Message-ID: <428177.c3218236091@nixpkgs.nixlore.dev>
+In-Reply-To: <428177@nixpkgs.nixlore.dev>
+References: <428177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206#discussion_r2296523296
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428177#issuecomment-3218236091
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphite-editor/package.nix b/pkgs/by-name/gr/graphite-editor/package.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +
-> +let
-> +  cef = libcef.overrideAttrs (
-> +    finalAttrs: previousAttrs: {
-> +      # Version needs to match the version used by cef crate
-> +      version = "139.0.17";
-> +      gitRevision = "6c347eb";
-> +      chromiumVersion = "139.0.7258.31";
+## `nixpkgs-review` result
 
-Ok, I'll be removing the overrideAttrs. Should work fine as long as `libcef`moves reasonably fast and we patch out the version check in the Cef crate.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428177`
+Commit: `00c97669d78041edc41a8743fad5f6e30edc79d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geoserver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geoserver
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- geoserver
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- geoserver
