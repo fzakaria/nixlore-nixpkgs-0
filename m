@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyairtable: init at 3.1.1
-Date: Sun, 24 Aug 2025 03:33:54 +0000
-Message-ID: <427230.merged.1756006434@nixpkgs.nixlore.dev>
-In-Reply-To: <427230@nixpkgs.nixlore.dev>
-References: <427230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivpn: 3.14.29 -> 3.14.34
+Date: Sun, 24 Aug 2025 10:11:49 +0000
+Message-ID: <427151.closed.1756030309@nixpkgs.nixlore.dev>
+In-Reply-To: <427151@nixpkgs.nixlore.dev>
+References: <427151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427230
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427151
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b47d19985a83d6e402f838bbd525377a86d17db3.
+Closed without merging.
