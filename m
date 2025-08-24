@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/tests: Use autoFormat
-Date: Sun, 24 Aug 2025 19:37:33 +0000
-Message-ID: <434312.r3149484590@nixpkgs.nixlore.dev>
-In-Reply-To: <434312@nixpkgs.nixlore.dev>
-References: <434312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] limine: 9.5.2 -> 9.6.0
+Date: Sun, 24 Aug 2025 19:40:21 +0000
+Message-ID: <434310.merged.1756064421@nixpkgs.nixlore.dev>
+In-Reply-To: <434310@nixpkgs.nixlore.dev>
+References: <434310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434312#pullrequestreview-3149484590
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434310
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+Merged into release-25.05 as d74d174f0b9917d3419181302f6ef235c0ce1587.
