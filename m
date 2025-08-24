@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyxt: init nixos test
-Date: Sun, 24 Aug 2025 11:55:58 +0000
-Message-ID: <427912.merged.1756036558@nixpkgs.nixlore.dev>
-In-Reply-To: <427912@nixpkgs.nixlore.dev>
-References: <427912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
+Date: Sun, 24 Aug 2025 12:59:13 +0000
+Message-ID: <427944.c3218089369@nixpkgs.nixlore.dev>
+In-Reply-To: <427944@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427912
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#issuecomment-3218089369
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457564bbad7f330f7884edad2e5a27d68525372b.
+> should I feel bad about all the places I'm adding missing include dirs with cxxflags and haven't made an upstream fix yet 😭
+
+Nah it's C++'s fault for not adopting a module system (yet) and AMD's fault for not rewriting ROCm in Rust when they had a chance pre ROCm 5 /s
