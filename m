@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyglove: init at 0.4.5
-Date: Sun, 24 Aug 2025 02:41:58 +0000
-Message-ID: <429789.c3217659241@nixpkgs.nixlore.dev>
-In-Reply-To: <429789@nixpkgs.nixlore.dev>
-References: <429789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.185.0 -> 3.190.0
+Date: Sun, 24 Aug 2025 10:45:40 +0000
+Message-ID: <430029.merged.1756032340@nixpkgs.nixlore.dev>
+In-Reply-To: <430029@nixpkgs.nixlore.dev>
+References: <430029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429789#issuecomment-3217659241
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430029
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hendrikheil I have also a test failure for `test_thread_safety`
-Considering it is the single failure on 1625 tests, we can probably just skip it
+Merged into master as 8ebf9bb8fd6064eddc908776c43a32149301bf40.
