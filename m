@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c-blosc2: 2.19.1 -> 2.21.1
-Date: Sun, 24 Aug 2025 13:59:31 +0000
-Message-ID: <433169.c3218121929@nixpkgs.nixlore.dev>
-In-Reply-To: <433169@nixpkgs.nixlore.dev>
-References: <433169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lucida-downloader: nix-update-script, update to 0.3.0
+Date: Sun, 24 Aug 2025 14:04:59 +0000
+Message-ID: <433146.c3218125497@nixpkgs.nixlore.dev>
+In-Reply-To: <433146@nixpkgs.nixlore.dev>
+References: <433146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433169#issuecomment-3218121929
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433146#issuecomment-3218125497
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` implies there are no new failures on macos 12 x86_64, nixos x86_64 & aarch64-linux, although there are plenty of unrelated breakages at the moment in the rebuilt packages.
+rebased + updated to 0.6.0 instead which is now the latest version
