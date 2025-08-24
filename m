@@ -1,34 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn: 4.2.0 -> 4.14.0
-Date: Sun, 24 Aug 2025 08:42:26 +0000
-Message-ID: <436407.c3217944762@nixpkgs.nixlore.dev>
-In-Reply-To: <436407@nixpkgs.nixlore.dev>
-References: <436407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] waydroid: 1.5.2 -> 1.5.4
+Date: Sun, 24 Aug 2025 09:01:29 +0000
+Message-ID: <436378.r3149250837@nixpkgs.nixlore.dev>
+In-Reply-To: <436378@nixpkgs.nixlore.dev>
+References: <436378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436407#issuecomment-3217944762
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436378#pullrequestreview-3149250837
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436407`
-Commit: `6f162684fe3f4fe7778a86adec9306bb188b9463`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- eddie
-- msbuild
-- networkminer
-- spotlight-downloader
-
-  :white_check_mark: 1 package built:
-
-- roslyn
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
