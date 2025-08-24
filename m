@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "BlueDrink9" <BlueDrink9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 6.5.0 -> 6.6.0
-Date: Sun, 24 Aug 2025 03:57:19 +0000
-Message-ID: <435621.c3217734607@nixpkgs.nixlore.dev>
-In-Reply-To: <435621@nixpkgs.nixlore.dev>
-References: <435621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add Plex kodi addon
+Date: Sun, 24 Aug 2025 08:03:56 +0000
+Message-ID: <435793.c3217924954@nixpkgs.nixlore.dev>
+In-Reply-To: <435793@nixpkgs.nixlore.dev>
+References: <435793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435621#issuecomment-3217734607
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435793#issuecomment-3217924954
+X-GitHub-Login: BlueDrink9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+This could probably be one commit; is it ok to leave the squashing to a 'squash and merge' merge?
