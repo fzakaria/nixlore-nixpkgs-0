@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.14.3 -> 7.15.0
-Date: Sun, 24 Aug 2025 02:55:20 +0000
-Message-ID: <436341.patch.f0e2b8f8d765@nixpkgs.nixlore.dev>
-In-Reply-To: <436341@nixpkgs.nixlore.dev>
-References: <436341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycayennelpp: fix eval
+Date: Sun, 24 Aug 2025 02:57:03 +0000
+Message-ID: <436313.c3217674196@nixpkgs.nixlore.dev>
+In-Reply-To: <436313@nixpkgs.nixlore.dev>
+References: <436313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436341/commits/f0e2b8f8d765f7edb4606d6f9a4b99bcc7478fa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436313#issuecomment-3217674196
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/advanced-camera-card/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-index 6cbbd38cb81b..4e1381b3183a 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "advanced-camera-card";
--  version = "7.14.3";
-+  version = "7.15.0";
- 
-   src = fetchzip {
-     url = "https://github.com/dermotduffy/advanced-camera-card/releases/download/v${version}/advanced-camera-card.zip";
--    hash = "sha256-pbca+z0abg2aeffBZ3yqfz7nbR+sqQgvRUML2DH0tIY=";
-+    hash = "sha256-7Xtr+MloMWB9lGOZvPNGjRWdznkal8HMhiU0fvZ6bK0=";
-   };
- 
-   # TODO: build from source once yarn berry support lands in nixpkgs
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436313`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/17183232949
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pycayennelpp
+- python312Packages.pycayennelpp.dist
+- python313Packages.pycayennelpp
+- python313Packages.pycayennelpp.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pycayennelpp
+- python312Packages.pycayennelpp.dist
+- python313Packages.pycayennelpp
+- python313Packages.pycayennelpp.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pycayennelpp
+- python312Packages.pycayennelpp.dist
+- python313Packages.pycayennelpp
+- python313Packages.pycayennelpp.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pycayennelpp
+- python312Packages.pycayennelpp.dist
+- python313Packages.pycayennelpp
+- python313Packages.pycayennelpp.dist
