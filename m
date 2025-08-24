@@ -1,15 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Shavyn" <Shavyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-later: remove
-Date: Sun, 24 Aug 2025 19:55:41 +0000
-Message-ID: <436531.r3149488539@nixpkgs.nixlore.dev>
-In-Reply-To: <436531@nixpkgs.nixlore.dev>
-References: <436531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 4.5.0 -> 4.6.0
+Date: Sun, 24 Aug 2025 20:02:25 +0000
+Message-ID: <436542.r3149489995@nixpkgs.nixlore.dev>
+In-Reply-To: <436542@nixpkgs.nixlore.dev>
+References: <436542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436531#pullrequestreview-3149488539
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436542#pullrequestreview-3149489995
+X-GitHub-Login: Shavyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Shavyn <Shavyn@users.noreply.github.com>
