@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.14.3 -> 7.15.0
-Date: Sun, 24 Aug 2025 14:37:42 +0000
-Message-ID: <436341.merged.1756046262@nixpkgs.nixlore.dev>
-In-Reply-To: <436341@nixpkgs.nixlore.dev>
-References: <436341@nixpkgs.nixlore.dev>
+Subject: Re: mesa: All applications can't work with EGL since some update
+Date: Sun, 24 Aug 2025 14:37:47 +0000
+Message-ID: <436438.c3218158226@nixpkgs.nixlore.dev>
+In-Reply-To: <436438@nixpkgs.nixlore.dev>
+References: <436438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436341
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436438#issuecomment-3218158226
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2af0f196e49270ef65b773284cce2af6b049b390.
+That is very interesting. What does `eglinfo` output on the affected system?
