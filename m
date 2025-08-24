@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] complgen: 0.4.0 -> 0.5.0
-Date: Sun, 24 Aug 2025 14:41:02 +0000
-Message-ID: <436490.patch.b8fe0f64255f@nixpkgs.nixlore.dev>
-In-Reply-To: <436490@nixpkgs.nixlore.dev>
-References: <436490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] postfix-tlspol: 1.8.13 -> 1.8.14
+Date: Sun, 24 Aug 2025 14:41:11 +0000
+Message-ID: <436491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436490/commits/b8fe0f64255f882f34d2ec115268eb3e35ca3305
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/complgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #436346.
 
-diff --git a/pkgs/by-name/co/complgen/package.nix b/pkgs/by-name/co/complgen/package.nix
-index 47bf6e23e9af..a39ece4aa553 100644
---- a/pkgs/by-name/co/complgen/package.nix
-+++ b/pkgs/by-name/co/complgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "complgen";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "adaszko";
-     repo = "complgen";
-     rev = "v${version}";
--    hash = "sha256-RSNOpe2VCNw9TJGD7QuuZT9WOdA6AFFcF9AOg4/+94w=";
-+    hash = "sha256-GgGFlrAJN9w+bsoXmVJaYUyx/ViH9m4E4EeJlmWRo6o=";
-   };
- 
--  cargoHash = "sha256-0e3PTetpWjagBuagfkdsNfn1k+rEbzOJJONMXv7G96o=";
-+  cargoHash = "sha256-JexvR/djdRGq3BsOWfEhFCbTe3OaP/jqQgiO+RkK1Tg=";
- 
-   meta = with lib; {
-     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436491
+base-commit: 2bb4913c18c0dc06bf232cadeb0e050c7df3704c
