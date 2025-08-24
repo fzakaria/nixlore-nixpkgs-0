@@ -1,126 +1,55 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mat2
-Date: Sun, 24 Aug 2025 09:59:14 +0000
-Message-ID: <436421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus-engines.libpinyin: Fix typelib finding
+Date: Sun, 24 Aug 2025 10:00:27 +0000
+Message-ID: <436422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436421
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436422
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Same as 9f7bd20a997a.
 
-- Unstable (25.11)
+Fixes `ValueError: Namespace Gtk not available for version 3.0` when opening ibus-setup-libpinyin from gnome-control-center (when `cat ./result/libexec/ibus-setup-libpinyin` you will now find `GI_TYPELIB_PATH` being passed to `makeCWrapper`).
 
-### Steps to reproduce
+The issue can be not reproducible on some impure environments, I guess the best way to test is to directly run
+`GI_TYPELIB_PATH= ./result/libexec/ibus-setup-libpinyin`
 
-- build *mat2*
+https://github.com/user-attachments/assets/eb9fccb9-7780-44c1-b8fc-eb08796aab15
 
-### Can Hydra reproduce this build failure?
+## Things done
 
-Yes, Hydra can reproduce this build failure.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Link to Hydra build job
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-https://hydra.nixos.org/build/305820043
-
-### Relevant log output
-```console
-=================================== FAILURES ===================================
-____________________________ TestCleaning.test_html ____________________________
-
-self = <tests.test_libmat2.TestCleaning testMethod=test_html>
-
-    def test_html(self):
-        shutil.copy('./tests/data/dirty.html', './tests/data/clean.html')
-        p = web.HTMLParser('./tests/data/clean.html')
-    
-        meta = p.get_meta()
-        self.assertEqual(meta['author'], 'jvoisin')
-    
-        ret = p.remove_all()
-        self.assertTrue(ret)
-    
-        p = web.HTMLParser('./tests/data/clean.cleaned.html')
-        self.assertEqual(p.get_meta(), {})
-        self.assertTrue(p.remove_all())
-    
-        os.remove('./tests/data/clean.html')
-        os.remove('./tests/data/clean.cleaned.html')
-        os.remove('./tests/data/clean.cleaned.cleaned.html')
-    
-        with open('./tests/data/clean.html', 'w') as f:
-            f.write('<title><title><pouet/><meta/></title></title><test/>')
->       p = web.HTMLParser('./tests/data/clean.html')
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-tests/test_libmat2.py:633: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-libmat2/web.py:57: in __init__
-    self.__parser.feed(f.read())
-/nix/store/iyff8129iampdw13nlfqalzhxy8y1hi9-python3-3.13.6/lib/python3.13/html/parser.py:159: in feed
-    self.goahead(0)
-/nix/store/iyff8129iampdw13nlfqalzhxy8y1hi9-python3-3.13.6/lib/python3.13/html/parser.py:228: in goahead
-    k = self.parse_endtag(i)
-        ^^^^^^^^^^^^^^^^^^^^
-/nix/store/iyff8129iampdw13nlfqalzhxy8y1hi9-python3-3.13.6/lib/python3.13/html/parser.py:472: in parse_endtag
-    self.handle_endtag(tag)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <libmat2.web._HTMLParser object at 0x7ffff4ac0f30>, tag = 'title'
-
-    def handle_endtag(self, tag: str):
-        if not self.__validation_queue:
->           raise ValueError("The closing tag %s doesn't have a corresponding "
-                             "opening one in %s." % (tag, self.filename))
-E           ValueError: The closing tag title doesn't have a corresponding opening one in ./tests/data/clean.html.
-
-libmat2/web.py:133: ValueError
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.43, NixOS, 25.11 (Xantusia), 25.11.20250822.f937f8e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.93.3
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/misile/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/misile/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/misile/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/misile/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/s7izz6akz2q6wilmbll41nrwnfrgfl68-lix-2.93.3/share`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/bs1sz392mx4ig6l17a6baj8qv1w9pr4s-source`
-
-### Notify maintainers
-
-@dotlambda
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/436421
+GitHub: https://github.com/NixOS/nixpkgs/pull/436422
+base-commit: 966bb73ab58ab2ae34cac1e5602a8dd786fa09ba
