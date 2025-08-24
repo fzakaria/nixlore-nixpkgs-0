@@ -1,17 +1,19 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-addr2line: init at 0.25.0
-Date: Sun, 24 Aug 2025 18:44:27 +0000
-Message-ID: <431216.r3149470816@nixpkgs.nixlore.dev>
-In-Reply-To: <431216@nixpkgs.nixlore.dev>
-References: <431216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-rs: add pam.services.su-l for su -l
+Date: Sun, 24 Aug 2025 19:15:51 +0000
+Message-ID: <431219.r3149479777@nixpkgs.nixlore.dev>
+In-Reply-To: <431219@nixpkgs.nixlore.dev>
+References: <431219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431216#pullrequestreview-3149470816
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431219#pullrequestreview-3149479777
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+lgtm
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
