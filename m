@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmfuse: unstable-2021-06-06 -> 0.2.3
-Date: Sun, 24 Aug 2025 10:43:50 +0000
-Message-ID: <436436.patch.25061288da92@nixpkgs.nixlore.dev>
-In-Reply-To: <436436@nixpkgs.nixlore.dev>
-References: <436436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle{,_7,_8,_9}{,-unwrapped}: remove callPackage from all-packages.nix
+Date: Sun, 24 Aug 2025 10:45:56 +0000
+Message-ID: <436358.rc2296609427@nixpkgs.nixlore.dev>
+In-Reply-To: <436358.patch.0996bd37f3f8@nixpkgs.nixlore.dev>
+References: <436358@nixpkgs.nixlore.dev> <436358.patch.0996bd37f3f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436436/commits/25061288da92a85522676d9aa8a129c6f3ea5c72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436358#discussion_r2296609427
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rm/rmfuse/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -1,12 +1,107 @@
+> [...]
+> +            extraArgs = [
+> +              "--url=https://github.com/gradle/gradle"
+> +              # Gradle’s .0 releases are tagged as `vX.Y.0`, but the actual
+> +              # release version omits the `.0`, so we’ll wanto to only capture
+> +              # the version up but not including the the trailing `.0`.
+> +              "--version-regex=^v(\\d+\\.\\d+(?:\\.[1-9]\\d?)?)(\\.0)?$"
+> +            ];
+> +          };
 
-diff --git a/pkgs/by-name/rm/rmfuse/package.nix b/pkgs/by-name/rm/rmfuse/package.nix
-index 25de3b42ca68..830fff401bf6 100644
---- a/pkgs/by-name/rm/rmfuse/package.nix
-+++ b/pkgs/by-name/rm/rmfuse/package.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "rmfuse";
--  version = "unstable-2021-06-06";
-+  version = "0.2.3";
- 
-   pyproject = true;
- 
+You might be able to get rid of `updateAttrPath` by adding the updateScript conditionally based on whether `finalAttrs.finalPackage == gradle`, where gradle is an argument to `gen` passed via callPackage. If that creates infinite recursion, then maybe you'd need to compare outpaths of both.
