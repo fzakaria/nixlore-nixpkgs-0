@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashcat: 7.0.0 -> 7.1.2
-Date: Sun, 24 Aug 2025 15:28:28 +0000
-Message-ID: <434999.merged.1756049308@nixpkgs.nixlore.dev>
-In-Reply-To: <434999@nixpkgs.nixlore.dev>
-References: <434999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 3.0.4 -> 3.0.5
+Date: Sun, 24 Aug 2025 16:35:40 +0000
+Message-ID: <434787.merged.1756053340@nixpkgs.nixlore.dev>
+In-Reply-To: <434787@nixpkgs.nixlore.dev>
+References: <434787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434999
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434787
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6b95499831f4392da8ba2594238c5b4a7586b30.
+Merged into master as 952b7c3948bacd1ba57e83311dde094a0862862e.
