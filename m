@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatmcp: 0.0.71 -> 0.0.74
-Date: Sun, 24 Aug 2025 10:28:09 +0000
-Message-ID: <432997.merged.1756031289@nixpkgs.nixlore.dev>
-In-Reply-To: <432997@nixpkgs.nixlore.dev>
-References: <432997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasuite-docs: fix mail notifications
+Date: Sun, 24 Aug 2025 20:25:58 +0000
+Message-ID: <432753.c3218356966@nixpkgs.nixlore.dev>
+In-Reply-To: <432753@nixpkgs.nixlore.dev>
+References: <432753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432997
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432753#issuecomment-3218356966
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648593d68619287bbd67143afd3641de3c2d0b01.
+Since the patch isn't nix-specific and may be useful for other people, I filed an usptream PR for it: https://github.com/suitenumerique/docs/pull/1300
