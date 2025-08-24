@@ -1,41 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/11]_jsonrpc-glib:_3.44.1_=E2=86=92_3.44.2?=
-Date: Sun, 24 Aug 2025 15:39:29 +0000
-Message-ID: <436507.patch.01b70961dfba@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/11]_libspelling:_0.4.8_=E2=86=92_0.4.9?=
+Date: Sun, 24 Aug 2025 15:39:30 +0000
+Message-ID: <436507.patch.974f16a0c912@nixpkgs.nixlore.dev>
 In-Reply-To: <436507@nixpkgs.nixlore.dev>
 References: <436507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436507/commits/01b70961dfbaf8f844737c9dfc261bde54e6df7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436507/commits/974f16a0c9123d757febbb4fe9a1f113e8a31cc1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/jsonrpc-glib/-/compare/3.44.1...3.44.2
+https://gitlab.gnome.org/GNOME/libspelling/-/compare/0.4.8...0.4.9
 ---
- pkgs/by-name/js/jsonrpc-glib/package.nix | 4 ++--
+ pkgs/by-name/li/libspelling/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/js/jsonrpc-glib/package.nix b/pkgs/by-name/js/jsonrpc-glib/package.nix
-index 51d2b0551148..33720e56ac6d 100644
---- a/pkgs/by-name/js/jsonrpc-glib/package.nix
-+++ b/pkgs/by-name/js/jsonrpc-glib/package.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/li/libspelling/package.nix b/pkgs/by-name/li/libspelling/package.nix
+index 66c7ac8b7ea0..2fb121dad148 100644
+--- a/pkgs/by-name/li/libspelling/package.nix
++++ b/pkgs/by-name/li/libspelling/package.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "jsonrpc-glib";
--  version = "3.44.1";
-+  version = "3.44.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libspelling";
+-  version = "0.4.8";
++  version = "0.4.9";
  
    outputs = [
      "out"
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "E2HRfpyAVkav5RAuWbr4ykUCOGAPyr0BWGxlS3i7MN8=";
-+    sha256 = "llSWtuExTzRotIKl2ANA3DsDQKVALXeDytJBVK7nc5Y=";
+     url = "mirror://gnome/sources/libspelling/${lib.versions.majorMinor finalAttrs.version}/libspelling-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-J3ZGKFgY2nspXvAHssXr2BXQkws60JdQWzztlpZa9Rc=";
++    hash = "sha256-0JP9Na4PHJj7WIdlBSh/wKiF5H2p0kEdbXzVlfNNTr8=";
    };
  
    nativeBuildInputs = [
