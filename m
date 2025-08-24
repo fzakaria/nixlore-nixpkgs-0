@@ -1,49 +1,90 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] workflows/{merge-group,pr}: avoid posting "no PR failures" for pull_request trigger
-Date: Sun, 24 Aug 2025 19:11:30 +0000
-Message-ID: <436551.patch.fc237c6b07df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] workflows/check: allow owners to fail when ci/OWNERS is untouched
+Date: Sun, 24 Aug 2025 19:11:31 +0000
+Message-ID: <436551.patch.78287e87bed9@nixpkgs.nixlore.dev>
 In-Reply-To: <436551@nixpkgs.nixlore.dev>
 References: <436551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436551/commits/fc237c6b07dff0804a9c2d300b3477f60148c17f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436551/commits/78287e87bed9cc3297074a650e0ecf3a6bf25975
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The required status checks should depend on exactly one workflow,
-triggered via pull_request_target or merge_group. Anything that is
-triggered by pull_request is for testing purposes of the workflows
-themselves only.
+The owners check is not reproducible, because it depends on the state of
+the NixOS org on GitHub. Owners can rename their accounts or they can
+leave the organisation and access to Nixpkgs can be removed from teams.
+All of this breaks the owners check for reasons unrelated to the PR at
+hand.
 
-(cherry picked from commit 5ff32763b23369e3e1c06d3728e71a7bace4e0e3)
+This PR makes the check for the owners file conditionally required: Only
+when the ci/OWNERS file is actually modified a failed check will block
+merging the PR. When that's not the case, the check will still fail
+visibily in the checklist, but the failure can be ignored.
+
+This is especially relevant for the Merge Queue, which should not be
+entirely blocked whenever any of these events happen.
+
+Also, it allows passing the checks in a fork when testing, where the
+owners check will *always* fail, because the respective teams and
+members are never part of the "user org" that a fork is.
+
+(cherry picked from commit 956d0a744d2fa17a392bb04b2a25d10aef642813)
 ---
- .github/workflows/merge-group.yml | 1 +
- .github/workflows/pr.yml          | 1 +
- 2 files changed, 2 insertions(+)
+ .github/workflows/check.yml | 4 ++++
+ .github/workflows/pr.yml    | 1 +
+ ci/github-script/prepare.js | 6 ++++--
+ 3 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-index e7404d5a6975..9af5cf0ebb71 100644
---- a/.github/workflows/merge-group.yml
-+++ b/.github/workflows/merge-group.yml
-@@ -29,6 +29,7 @@ jobs:
-   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
-   # It "needs" all the jobs that should block the Merge Queue.
-   unlock:
-+    if: github.event_name != 'pull_request'
-     # Modify this list to add or remove jobs from required status checks.
-     needs:
-       - lint
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index ded8bad536c4..9192264266a1 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -12,6 +12,9 @@ on:
+       mergedSha:
+         required: true
+         type: string
++      ownersCanFail:
++        required: true
++        type: boolean
+       targetSha:
+         required: true
+         type: string
+@@ -94,6 +97,7 @@ jobs:
+   # handling untrusted PR input.
+   owners:
+     runs-on: ubuntu-24.04-arm
++    continue-on-error: ${{ inputs.ownersCanFail }}
+     timeout-minutes: 5
+     steps:
+       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 diff --git a/.github/workflows/pr.yml b/.github/workflows/pr.yml
-index b280e7c4dd35..936a9173e7c4 100644
+index 936a9173e7c4..81f0f1d0f507 100644
 --- a/.github/workflows/pr.yml
 +++ b/.github/workflows/pr.yml
-@@ -122,6 +122,7 @@ jobs:
-   # This job's only purpose is to create the target for the "Required Status Checks" branch ruleset.
-   # It "needs" all the jobs that should block merging a PR.
-   unlock:
-+    if: github.event_name != 'pull_request'
-     # Modify this list to add or remove jobs from required status checks.
-     needs:
-       - check
+@@ -61,6 +61,7 @@ jobs:
+       headBranch: ${{ needs.prepare.outputs.headBranch }}
+       mergedSha: ${{ needs.prepare.outputs.mergedSha }}
+       targetSha: ${{ needs.prepare.outputs.targetSha }}
++      ownersCanFail: ${{ !contains(fromJSON(needs.prepare.outputs.touched), 'owners') }}
+ 
+   lint:
+     name: Lint
+diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
+index fb000cb6820a..0fcec880f376 100644
+--- a/ci/github-script/prepare.js
++++ b/ci/github-script/prepare.js
+@@ -76,8 +76,10 @@ module.exports = async ({ github, context, core }) => {
+       })
+     ).map((file) => file.filename)
+ 
+-    if (files.includes('ci/pinned.json')) core.setOutput('touched', ['pinned'])
+-    else core.setOutput('touched', [])
++    const touched = []
++    if (files.includes('ci/pinned.json')) touched.push('pinned')
++    if (files.includes('ci/OWNERS')) touched.push('owners')
++    core.setOutput('touched', touched)
+ 
+     return
+   }
