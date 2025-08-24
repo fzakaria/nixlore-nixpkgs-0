@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl2-compat: fix cross build on mingw
-Date: Sun, 24 Aug 2025 12:04:32 +0000
-Message-ID: <435897.c3218054329@nixpkgs.nixlore.dev>
-In-Reply-To: <435897@nixpkgs.nixlore.dev>
-References: <435897@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_waydroid_1.5.1_=E2=86=92_1.5.4?=
+Date: Sun, 24 Aug 2025 12:09:30 +0000
+Message-ID: <435811.c3218059888@nixpkgs.nixlore.dev>
+In-Reply-To: <435811@nixpkgs.nixlore.dev>
+References: <435811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435897#issuecomment-3218054329
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435811#issuecomment-3218059888
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+closed in #436378
