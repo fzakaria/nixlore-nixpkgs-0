@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: All applications can't work with EGL since some update
-Date: Sun, 24 Aug 2025 19:00:18 +0000
-Message-ID: <436438.c3218306329@nixpkgs.nixlore.dev>
-In-Reply-To: <436438@nixpkgs.nixlore.dev>
-References: <436438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "linuxManualConfig: reinstate Rust"
+Date: Sun, 24 Aug 2025 19:01:01 +0000
+Message-ID: <436543.c3218306760@nixpkgs.nixlore.dev>
+In-Reply-To: <436543@nixpkgs.nixlore.dev>
+References: <436543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436438#issuecomment-3218306329
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436543#issuecomment-3218306760
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You want to bisect with `--first-parent`, otherwise you end up in intermediate commits that may not be cached.
+As discussed in Matrix, this isn't needed anymore.
