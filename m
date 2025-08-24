@@ -1,17 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Sun, 24 Aug 2025 10:52:28 +0000
-Message-ID: <435547.c3218014701@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 10:53:20 +0000
+Message-ID: <435547.c3218015110@nixpkgs.nixlore.dev>
 In-Reply-To: <435547@nixpkgs.nixlore.dev>
 References: <435547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3218014701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3218015110
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like I missed passing some permissions for the `test` workflow: https://github.com/NixOS/nixpkgs/actions/runs/17187479040
-
-Interesting that this didn't happen in here, but only in the *next* PR touching the workflow files.
+Ah, no, that permission is only introduced in that other PR, so need to fix that instead.
