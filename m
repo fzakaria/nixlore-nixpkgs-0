@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 1.88.0 -> 1.90.0
-Date: Sun, 24 Aug 2025 10:08:30 +0000
-Message-ID: <434429.merged.1756030110@nixpkgs.nixlore.dev>
-In-Reply-To: <434429@nixpkgs.nixlore.dev>
-References: <434429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: 3.25.13 -> 3.25.16
+Date: Sun, 24 Aug 2025 10:09:02 +0000
+Message-ID: <434495.merged.1756030142@nixpkgs.nixlore.dev>
+In-Reply-To: <434495@nixpkgs.nixlore.dev>
+References: <434495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434495
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abdc750d1c32812323687ad61a60c8c11f99ec98.
+Merged into master as 9056ab1c035e21eb8542c0395713c9b543f2fb0d.
