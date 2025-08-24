@@ -1,19 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "mara004" <mara004@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-rs: disable tests
-Date: Sun, 24 Aug 2025 17:57:22 +0000
-Message-ID: <436518.r3149458002@nixpkgs.nixlore.dev>
-In-Reply-To: <436518@nixpkgs.nixlore.dev>
-References: <436518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pypdfium2: 4.30.1 -> 5.0.0
+Date: Sun, 24 Aug 2025 18:00:25 +0000
+Message-ID: <436330.rc2296754287@nixpkgs.nixlore.dev>
+In-Reply-To: <436330.patch.fbf2b41342f1@nixpkgs.nixlore.dev>
+References: <436330@nixpkgs.nixlore.dev> <436330.patch.fbf2b41342f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436518#pullrequestreview-3149458002
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436330#discussion_r2296754287
+X-GitHub-Login: mara004
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -80,43 +58,25 @@ buildPythonPackage rec {
+> [...]
+> -    '';
+> -  env.PDFIUM_PLATFORM = "system:${pdfiumVersion}";
+> +    {
+> +      PDFIUM_PLATFORM = "system-search:${pdfium-binaries.version}";
+> +      PDFIUM_HEADERS = "${pdfium-binaries}/include";
+> +      PDFIUM_BINARY = "${pdfium-binaries}/lib/libpdfium${stdenv.targetPlatform.extensions.sharedLibrary}";
+> +      LD_LIBRARY_PATH = ldPath;
+> +      DYLD_LIBRARY_PATH = ldPath;
 
-diff looks reasonable enough
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+As you're setting the path with `PDFIUM_BINARY`, I think you don't need to add it to the OS library search path as well?
