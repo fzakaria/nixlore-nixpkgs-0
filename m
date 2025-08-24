@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] freetube: 0.23.7 -> 0.23.8
-Date: Sun, 24 Aug 2025 01:31:51 +0000
-Message-ID: <436328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: 0.23.7 -> 0.23.8
+Date: Sun, 24 Aug 2025 01:31:52 +0000
+Message-ID: <436328.patch.5f958c274ea7@nixpkgs.nixlore.dev>
+In-Reply-To: <436328@nixpkgs.nixlore.dev>
+References: <436328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436328/commits/5f958c274ea71d12ca9ffe60be9d88bea9aaf24b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #436220.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.8-beta
+Diff:
+https://github.com/FreeTubeApp/FreeTube/compare/v0.23.7-beta...v0.23.8-beta
+(cherry picked from commit 0d6b66906da431698d58edeb2c252eba348f9e3a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436328
-base-commit: bcee0b6291a0db67c0421fb08f569f84b34b07e4
+ pkgs/by-name/fr/freetube/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index f2b7d8ac8541..69c1f4f3008a 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -20,13 +20,13 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.23.7";
++  version = "0.23.8";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-252d80xCWBZnPHnRESxRqYzT40Gu/LLBbzXr2nIJW/I=";
++    hash = "sha256-CHp/6/E/v6UdSe3xoB66Ot24WuZDPdmNyUG1w2w3bX0=";
+   };
+ 
+   # Darwin requires writable Electron dist
