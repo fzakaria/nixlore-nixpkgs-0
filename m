@@ -1,27 +1,21 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sharkey: 2025.4.3 -> 2025.4.4
-Date: Sun, 24 Aug 2025 14:33:10 +0000
-Message-ID: <431142.c3218155637@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 14:37:17 +0000
+Message-ID: <431142.r3149369365@nixpkgs.nixlore.dev>
 In-Reply-To: <431142@nixpkgs.nixlore.dev>
 References: <431142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431142#issuecomment-3218155637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431142#pullrequestreview-3149369365
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. NixOS test runs through as well.
 
-Command: `nixpkgs-review pr 431142`
-Commit: `82701aaf92286c978a160c578920690d6be76d47`
+@Sorixelle Feel free to add me as a maintainer if you'd like (doesn't really make sense to create another PR just for that) - my maintainer handle is `tmarkus`
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sharkey
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
