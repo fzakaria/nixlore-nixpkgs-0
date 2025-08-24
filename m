@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fstar:_2025.03.25_=E2=86=92_2025.08.07?=
-Date: Sun, 24 Aug 2025 06:22:19 +0000
-Message-ID: <434902.merged.1756016539@nixpkgs.nixlore.dev>
-In-Reply-To: <434902@nixpkgs.nixlore.dev>
-References: <434902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gambit-project: 16.3.0 -> 16.3.1
+Date: Sun, 24 Aug 2025 09:27:20 +0000
+Message-ID: <434973.c3217969690@nixpkgs.nixlore.dev>
+In-Reply-To: <434973@nixpkgs.nixlore.dev>
+References: <434973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434902
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434973#issuecomment-3217969690
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39ec9876676807ed4bfc999f8615d1288b438416.
+@NixOS/nixpkgs-merge-bot merge
