@@ -1,101 +1,87 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dwarf-fortress-packages: DF 51.11 -> DF 52.04; DT 42.1.13 -> DT 42.1.18
-Date: Sun, 24 Aug 2025 02:12:05 +0000
-Message-ID: <436336.patch.394fe94fa1a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dfhack: support 52.03
+Date: Sun, 24 Aug 2025 02:12:06 +0000
+Message-ID: <436336.patch.072fd2537859@nixpkgs.nixlore.dev>
 In-Reply-To: <436336@nixpkgs.nixlore.dev>
 References: <436336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436336/commits/394fe94fa1a2a3132c00eea3749cfd9a241eb9ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436336/commits/072fd2537859a9b8c2e5287a2e0a0a840b0be137
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Performed the following automatic DF updates:
-
-- DF 51.11 -> DF 52.04
-- DT 42.1.13 -> DT 42.1.18
+52.03 uses SDL functions for figuring out the Dwarf Fortress base
+directory for storing saves. Make sure it uses one outside the store.
 ---
- pkgs/games/dwarf-fortress/df.lock.json | 46 ++++++++++++++++++--------
- 1 file changed, 33 insertions(+), 13 deletions(-)
+ pkgs/games/dwarf-fortress/dfhack/default.nix  | 19 +++++---------
+ .../dfhack/use-df-linux-dir.patch             | 25 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/games/dwarf-fortress/dfhack/use-df-linux-dir.patch
 
-diff --git a/pkgs/games/dwarf-fortress/df.lock.json b/pkgs/games/dwarf-fortress/df.lock.json
-index 5ffff70c7e9a..4e4c5f3e8bc8 100644
---- a/pkgs/games/dwarf-fortress/df.lock.json
-+++ b/pkgs/games/dwarf-fortress/df.lock.json
-@@ -1,28 +1,48 @@
- {
-   "game": {
-     "latest": {
--      "linux": "51.11",
-+      "linux": "52.04",
-       "darwin": "0.47.05"
-     },
-     "versions": {
--      "51.11": {
-+      "52.04": {
-         "df": {
--          "version": "51.11",
-+          "version": "52.04",
-           "urls": {
-             "linux": {
--              "url": "https://www.bay12games.com/dwarves/df_51_11_linux.tar.bz2",
--              "outputHash": "sha256-51cwIFMm5cwSaXjjhpz4pS3D8B5/Mt5+k1ALu1F+JWc="
-+              "url": "https://www.bay12games.com/dwarves/df_52_04_linux.tar.bz2",
-+              "outputHash": "sha256-x/v4yWuojnbea0N7KUAINBdhPBjl0DoWy8Pi/eDCpec="
-             }
-           }
-         },
-         "hack": {
--          "version": "51.11-r1.2",
-+          "version": "52.04-r1",
-           "git": {
-             "url": "https://github.com/DFHack/dfhack.git",
--            "revision": "51.11-r1.2",
--            "outputHash": "sha256-x8zY8IGDhnyoeNz24Mt00o+2XLzSHZG165MXQHXW+YA="
-+            "revision": "52.04-r1",
-+            "outputHash": "sha256-DPW+fvurUYnwfGrEqV3JEN1TfllOJPHqGIlNJ3Wha90="
-           },
--          "xmlRev": "6502bdefd1796315365a7bb58e30e0ce34359bea"
-+          "xmlRev": "7b691d256f9427036e7ff24fa795a0f9334739e7"
-+        }
-+      },
-+      "51.13": {
-+        "df": {
-+          "version": "51.13",
-+          "urls": {
-+            "linux": {
-+              "url": "https://www.bay12games.com/dwarves/df_51_13_linux.tar.bz2",
-+              "outputHash": "sha256-Fdb3QS+P0xL4/U0z6nZyMh78KVHDiu9TI3fF6saAw3I="
-+            }
-+          }
-+        },
-+        "hack": {
-+          "version": "51.13-r1",
-+          "git": {
-+            "url": "https://github.com/DFHack/dfhack.git",
-+            "revision": "51.13-r1",
-+            "outputHash": "sha256-Z6ZmXl4BmSg9jRwPpYKMIw3fW6DYxBJEv8oboh+PbZQ="
-+          },
-+          "xmlRev": "ae7424d3f40bf60b3906b5b9b472cb9a7209a3a8"
-         }
-       },
-       "50.15": {
-@@ -96,12 +116,12 @@
-     }
-   },
-   "therapist": {
--    "version": "42.1.13",
--    "maxDfVersion": "51.11",
-+    "version": "42.1.18",
-+    "maxDfVersion": "52.03",
-     "git": {
-       "url": "https://github.com/Dwarf-Therapist/Dwarf-Therapist.git",
--      "revision": "v42.1.13",
--      "outputHash": "sha256-y/kUur/BTArznrEzw54FZBrxnD2KXHcwfrHE4WvoemA="
-+      "revision": "v42.1.18",
-+      "outputHash": "sha256-RdBUpVkjvsNjTowHpQ2FQUCtJiwfqls4dnoUIwKoXGg="
-     }
-   }
- }
+diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+index a97439344ab0..18c080f9d510 100644
+--- a/pkgs/games/dwarf-fortress/dfhack/default.nix
++++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
+@@ -120,23 +120,16 @@ stdenv.mkDerivation {
+       name = "rename-lerp.patch";
+       url = "https://github.com/DFHack/dfhack/commit/389dcf5cfcdb8bfb8deeb05fa5756c9f4f5709d1.patch";
+       hash = "sha256-QuDtGURhP+nM+x+8GIKO5LrMcmBkl9JSHHIeqzqGIPQ=";
+-    });
++    })
++    # Newer versions use SDL_GetBasePath and SDL_GetPrefPath with a Windows-esque directory
++    # that mismatches where we have historically stored data in nixpkgs:
++    # https://github.com/libsdl-org/SDL/blob/release-2.24.x/src/filesystem/unix/SDL_sysfilesystem.c#L136
++    # Use SDL_GetPrefPath since this takes XDG_DATA_HOME into account (which is correct).
++    ++ optional (versionAtLeast version "52.02-r2") ./use-df-linux-dir.patch;
+ 
+   # gcc 11 fix
+   CXXFLAGS = optionalString (versionOlder version "0.47.05-r3") "-fpermissive";
+ 
+-  # As of
+-  # https://github.com/DFHack/dfhack/commit/56e43a0dde023c5a4595a22b29d800153b31e3c4,
+-  # dfhack gets its goodies from the directory above the Dwarf_Fortress
+-  # executable, which leads to stock Dwarf Fortress and not the built
+-  # environment where all the dfhack resources are symlinked to (typically
+-  # ~/.local/share/df_linux). This causes errors like `tweak is not a
+-  # recognized command` to be reported and dfhack to lose some of its
+-  # functionality.
+-  postPatch = ''
+-    sed -i 's@cached_path = path_string.*@cached_path = getenv("DF_DIR");@' library/Process-linux.cpp
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+diff --git a/pkgs/games/dwarf-fortress/dfhack/use-df-linux-dir.patch b/pkgs/games/dwarf-fortress/dfhack/use-df-linux-dir.patch
+new file mode 100644
+index 000000000000..8b8fcabfdd62
+--- /dev/null
++++ b/pkgs/games/dwarf-fortress/dfhack/use-df-linux-dir.patch
+@@ -0,0 +1,25 @@
++diff --git a/library/modules/Filesystem.cpp b/library/modules/Filesystem.cpp
++index 7a6b09a50..d5827f016 100644
++--- a/library/modules/Filesystem.cpp
+++++ b/library/modules/Filesystem.cpp
++@@ -232,17 +232,10 @@ std::filesystem::path Filesystem::canonicalize(std::filesystem::path p) noexcept
++ 
++ std::filesystem::path Filesystem::getInstallDir() noexcept
++ {
++-    return std::filesystem::path{ DFSDL::DFSDL_GetBasePath() };
+++    return std::filesystem::path{ DFSDL::DFSDL_GetPrefPath("", "df_linux") };
++ }
++ 
++ std::filesystem::path Filesystem::getBaseDir() noexcept
++ {
++-    auto getsavebase = []() {
++-        // assume portable mode is _on_ if init is missing
++-        if (!df::global::init || df::global::init->media.flag.is_set(df::enums::init_media_flags::PORTABLE_MODE))
++-            return DFSDL::DFSDL_GetBasePath();
++-        else
++-            return DFSDL::DFSDL_GetPrefPath("Bay 12 Games", "Dwarf Fortress");
++-        };
++-    return std::filesystem::path{ getsavebase() };
+++    return std::filesystem::path{ DFSDL::DFSDL_GetPrefPath("", "df_linux") };
++ }
++
