@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] mattermost: 10.5.9 -> 10.5.10
-Date: Sun, 24 Aug 2025 06:40:27 +0000
-Message-ID: <436379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: 10.5.9 -> 10.5.10
+Date: Sun, 24 Aug 2025 06:40:28 +0000
+Message-ID: <436379.patch.0f9b573a9880@nixpkgs.nixlore.dev>
+In-Reply-To: <436379@nixpkgs.nixlore.dev>
+References: <436379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436379/commits/0f9b573a9880150fc1bea55296abc495c569d346
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #434342.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b93eeb740d0ae38bee00d4161f9f4d85bdc401e7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436379
-base-commit: a456165572c75e3ad89821ae2a2dd6e3e6455e05
+ pkgs/by-name/ma/mattermost/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index aae23999cc15..fe52b09f085f 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -19,8 +19,8 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(10\\.5\\.[0-9]+)$";
+-    version = "10.5.9";
+-    srcHash = "sha256-Jnm6M9d5vkYGX357QiOvCRDPGFpvRrsWqk8+SV0PtBs=";
++    version = "10.5.10";
++    srcHash = "sha256-fQqUoSo8saERRfgx4OT26VQktejzYPPqBIL2OA0PQy0=";
+     vendorHash = "sha256-uryErnXPVd/gmiAk0F2DVaqz368H6j97nBn0eNW7DFk=";
+     npmDepsHash = "sha256-tIeuDUZbqgqooDm5TRfViiTT5OIyN0BPwvJdI+wf7p0=";
+     lockfileOverlay = ''
