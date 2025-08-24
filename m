@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyupgrade: 3.19.1 -> 3.20.0
-Date: Sun, 24 Aug 2025 05:50:58 +0000
-Message-ID: <436373.patch.f42fcf5a5927@nixpkgs.nixlore.dev>
-In-Reply-To: <436373@nixpkgs.nixlore.dev>
-References: <436373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: bump version up to 0.2
+Date: Sun, 24 Aug 2025 05:54:11 +0000
+Message-ID: <436329.merged.1756014851@nixpkgs.nixlore.dev>
+In-Reply-To: <436329@nixpkgs.nixlore.dev>
+References: <436329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436373/commits/f42fcf5a59272d333a87bd49b3c7290ce1189ec7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436329
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyupgrade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
-index b4a4027b28cd..b1c5fe9fe22c 100644
---- a/pkgs/development/python-modules/pyupgrade/default.nix
-+++ b/pkgs/development/python-modules/pyupgrade/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyupgrade";
--  version = "3.19.1";
-+  version = "3.20.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "asottile";
-     repo = "pyupgrade";
-     rev = "v${version}";
--    hash = "sha256-bijW1uxoaVKLO0Psv3JeAG6rKeTwGa9ZW06VU1qFrrU=";
-+    hash = "sha256-u4tbzxO7Q9+lGoAtg6cs0pyr/VCLmICOt6VVlvPmZV0=";
-   };
- 
-   propagatedBuildInputs = [ tokenize-rt ];
+Merged into master as e25925708ed1bac5f67f28c22fc058f616b02650.
