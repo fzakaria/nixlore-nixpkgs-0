@@ -1,26 +1,17 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
-Date: Sun, 24 Aug 2025 10:45:32 +0000
-Message-ID: <434791.rc2296609312@nixpkgs.nixlore.dev>
-In-Reply-To: <434791.rc2296376185@nixpkgs.nixlore.dev>
-References: <434791@nixpkgs.nixlore.dev> <434791.rc2296376185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 6134 -> 6202
+Date: Sun, 24 Aug 2025 11:22:37 +0000
+Message-ID: <434947.c3218031658@nixpkgs.nixlore.dev>
+In-Reply-To: <434947@nixpkgs.nixlore.dev>
+References: <434947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#discussion_r2296609312
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434947#issuecomment-3218031658
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-> @@ -26,10 +26,10 @@ let
->    darwinSource = triliumSource "macos";
->  
->    # exposed like this for update.sh
-> -  x86_64-linux.sha256 = "12ms6knzaawryf7qisfnj5fj7v1icvkq7r0fpw55aajm7y0mpmf0";
-> -  aarch64-linux.sha256 = "0qgvasic531crlckwqn8mm9aimm7kliab2y7i264k60pb8h5spmp";
-> -  x86_64-darwin.sha256 = "1dam3ig7z21vi6icd4ww46smgn4d7kis3r51h0r5cvi8mc9ahq1i";
-> -  aarch64-darwin.sha256 = "0wysa3kacxryv1g1rmqm4ikjv9hfp1bqjcv1yn8drsi80zscm4lj";
-> +  x86_64-linux.sha256 = "sha256-GrREVY6P9L0ymH6QbXdtOm3mNzFD3u8HAOWDI7/x1VU=";
+https://github.com/NixOS/nixpkgs/pull/435195 has been merged in the meantime
 
-What does this do?
+How is that possible that it updates to `b6210` and does not drop the patch and the CI says that `llama-cpp-vulkan` also built just fine? Shouldn't it fail if the patch has been already upstreamed?
