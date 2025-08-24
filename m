@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.signify: 0.7.1 -> 0.8.1
-Date: Sun, 24 Aug 2025 03:54:10 +0000
-Message-ID: <436309.merged.1756007650@nixpkgs.nixlore.dev>
-In-Reply-To: <436309@nixpkgs.nixlore.dev>
-References: <436309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] waydroid: 1.5.1 -> 1.5.2
+Date: Sun, 24 Aug 2025 03:54:15 +0000
+Message-ID: <436351.c3217732479@nixpkgs.nixlore.dev>
+In-Reply-To: <436351@nixpkgs.nixlore.dev>
+References: <436351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436309
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436351#issuecomment-3217732479
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78726cdb54412f456524edf683ac609d125c5292.
+Related: #435811, follow up: #420510
