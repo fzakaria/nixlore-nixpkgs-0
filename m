@@ -1,27 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
-Date: Sun, 24 Aug 2025 10:20:44 +0000
-Message-ID: <435929.rc2296602378@nixpkgs.nixlore.dev>
-In-Reply-To: <435929.rc2296351430@nixpkgs.nixlore.dev>
-References: <435929@nixpkgs.nixlore.dev> <435929.rc2296351430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.22.0 -> 0.23.0
+Date: Sun, 24 Aug 2025 10:30:15 +0000
+Message-ID: <435576.rc2296605204@nixpkgs.nixlore.dev>
+In-Reply-To: <435576.patch.8ffe606188d6@nixpkgs.nixlore.dev>
+References: <435576@nixpkgs.nixlore.dev> <435576.patch.8ffe606188d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929#discussion_r2296602378
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435576#discussion_r2296605204
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
-> @@ -15,19 +15,30 @@ jobs:
-> [...]
-> +        with:
-> +          script: |
-> +            const { serverUrl, repo, runId, payload } = context
-> +            const target_url =
-> +              `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${runId}`
-> +            await github.rest.repos.createCommitStatus({
-> +              ...repo,
-> +              sha: payload.merge_group.head.sha,
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -69,6 +69,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "--skip=diff_render::tests::ui_snapshot_update_details_with_rename"
+>      # Attempted to creat a NULL object
+>      "--skip=test_apply_patch_tool"
+> +    "--skip=overrides_turn_context_but_keeps_cached_prefix_and_key_constant"
+> +    "--skip=per_turn_overrides_keep_cached_prefix_and_key_constant"
 
-Oh my.. thanks for triple checking my work. I even briefly thought about copying it from further up in the same file, where it was correct already... but then was like "nah, it's just pull_request -> merge_group, that's simple enough"...
+Built fine for me without skipping these tests (on x86_64-linux).
