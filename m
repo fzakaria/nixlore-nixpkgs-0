@@ -1,30 +1,37 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Fix Python deps, the third time
-Date: Sun, 24 Aug 2025 19:02:32 +0000
-Message-ID: <436516.rc2296772014@nixpkgs.nixlore.dev>
-In-Reply-To: <436516.patch.537f408abf80@nixpkgs.nixlore.dev>
-References: <436516@nixpkgs.nixlore.dev> <436516.patch.537f408abf80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing: 1.30.0 -> 2.0.3; nixos/synthing: fix flags against 2.0
+Date: Sun, 24 Aug 2025 19:03:14 +0000
+Message-ID: <436432.c3218308143@nixpkgs.nixlore.dev>
+In-Reply-To: <436432@nixpkgs.nixlore.dev>
+References: <436432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436516#discussion_r2296772014
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436432#issuecomment-3218308143
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -170,7 +170,9 @@ stdenv.mkDerivation (finalAttrs: {
->      perl
->  
->      # Don't change this to python3 and python3.pkgs.*, breaks cross-compilation
-> -    (python3Packages.python.withPackages (ps: with ps; [ distlib ]))
-> +    # And don't use `python.withPackages` directly, use `python.pythonOnBuildForHost.withPackages` instead
-> +    # because the result of `withPackages` doesn't get respliced
-> +    (python3Packages.python.pythonOnBuildForHost.withPackages (ps: with ps; [ distlib ]))
+## `nixpkgs-review` result
 
-```suggestion
-    python3Packages.python
-    python3Packages.distlib
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Should fix cross *and* qemu-user
+Command: `nixpkgs-review pr 436432`
+Commit: `a8e19a85f7455ab51427f12f0b521cb2f8789e85`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 6 packages built:
+
+- qsyncthingtray
+- syncthing
+- syncthing-discovery
+- syncthing-relay
+- syncthingtray
+- syncthingtray-minimal
