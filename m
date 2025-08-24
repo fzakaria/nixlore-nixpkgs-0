@@ -1,23 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs nongnu packages: Nonexisting revision
-Date: Sun, 24 Aug 2025 18:26:40 +0000
-Message-ID: <436534.c3218287726@nixpkgs.nixlore.dev>
-In-Reply-To: <436534@nixpkgs.nixlore.dev>
-References: <436534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.20.12 -> 1.21.0-rc.7
+Date: Sun, 24 Aug 2025 18:28:54 +0000
+Message-ID: <436539.c3218288733@nixpkgs.nixlore.dev>
+In-Reply-To: <436539@nixpkgs.nixlore.dev>
+References: <436539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436534#issuecomment-3218287726
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436539#issuecomment-3218288733
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report!
+## `nixpkgs-review` result
 
-This is a known issue and has been reported in https://github.com/nix-community/emacs-overlay/issues/499.  Let's track it here in Nixpkgs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The minimal reproducer is to build `emacs.pkgs.ws-butler.src` in nixos-25.05.
+Command: `nixpkgs-review pr 436539`
+Commit: `e4cbe6247099d98a912e570df36ea1223bbdb315`
 
-I have done some [investigation](https://github.com/nix-community/emacs-overlay/issues/499#issuecomment-3011918714).
+---
+### `x86_64-linux`
 
-A few quick fixes are mentioned in https://github.com/nix-community/emacs-overlay/issues/499.  You can use one to fix this issue locally.
+  :white_check_mark: 1 package built:
+
+- vintagestory
