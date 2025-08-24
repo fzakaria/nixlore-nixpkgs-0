@@ -1,36 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartz-wm: 1.3.1 -> 1.3.2; modernize
-Date: Sun, 24 Aug 2025 17:22:26 +0000
-Message-ID: <435463.c3218251022@nixpkgs.nixlore.dev>
-In-Reply-To: <435463@nixpkgs.nixlore.dev>
-References: <435463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/logind: migrate to settings option
+Date: Sun, 24 Aug 2025 17:23:47 +0000
+Message-ID: <435407.r3149447897@nixpkgs.nixlore.dev>
+In-Reply-To: <435407@nixpkgs.nixlore.dev>
+References: <435407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435463#issuecomment-3218251022
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435407#pullrequestreview-3149447897
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'd still like to have a proper discussion with the systemd folks about whether we should align `KillUserProcesses` with upstream systemd defaults, but as a 1:1 migration this PR looks pretty good. That discussion can happen elsewhere. Thank you :)
 
-Command: `nixpkgs-review pr 435463`
-Commit: `4a3a6d3c8f503604767129cd265263a5061abe43`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- quartz-wm
-- xquartz
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- quartz-wm
-- xquartz
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
