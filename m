@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 17.3.3 -> 17.3.4
-Date: Sun, 24 Aug 2025 10:01:35 +0000
-Message-ID: <433176.merged.1756029695@nixpkgs.nixlore.dev>
-In-Reply-To: <433176@nixpkgs.nixlore.dev>
-References: <433176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.asyncprawcore: 2.4.0 -> 3.0.2
+Date: Sun, 24 Aug 2025 10:16:03 +0000
+Message-ID: <433460.c3217996302@nixpkgs.nixlore.dev>
+In-Reply-To: <433460@nixpkgs.nixlore.dev>
+References: <433460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433176
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433460#issuecomment-3217996302
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0022ec2602a3ec134b3118dfea1adf7950c7af31.
+I'd wait until official support in [asyncpraw](https://github.com/praw-dev/asyncpraw), since that is the only package that depends on it.
