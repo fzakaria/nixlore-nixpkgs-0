@@ -1,19 +1,28 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo-rs: add pam.services.su-l for su -l
-Date: Sun, 24 Aug 2025 19:15:51 +0000
-Message-ID: <431219.r3149479777@nixpkgs.nixlore.dev>
-In-Reply-To: <431219@nixpkgs.nixlore.dev>
-References: <431219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typos-lsp: 0.1.40 -> 0.1.41
+Date: Sun, 24 Aug 2025 20:33:35 +0000
+Message-ID: <431460.c3218360881@nixpkgs.nixlore.dev>
+In-Reply-To: <431460@nixpkgs.nixlore.dev>
+References: <431460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431219#pullrequestreview-3149479777
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431460#issuecomment-3218360881
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-lgtm
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Command: `nixpkgs-review pr 431460`
+Commit: `48f3c9e441d2080fde07537e2f6ded26ddba4baa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- typos-lsp
+- vscode-extensions.tekumara.typos-vscode
