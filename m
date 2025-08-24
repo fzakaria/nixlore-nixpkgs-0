@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tr3foil" <tr3foil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] urserver: 3.13.0.2505 -> 3.14.0.2574, clean up
-Date: Sun, 24 Aug 2025 21:56:29 +0000
-Message-ID: <434689.c3218401831@nixpkgs.nixlore.dev>
-In-Reply-To: <434689@nixpkgs.nixlore.dev>
-References: <434689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minefair: init at 1.5.0
+Date: Sun, 24 Aug 2025 21:58:10 +0000
+Message-ID: <435044.c3218402632@nixpkgs.nixlore.dev>
+In-Reply-To: <435044@nixpkgs.nixlore.dev>
+References: <435044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434689#issuecomment-3218401831
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044#issuecomment-3218402632
+X-GitHub-Login: tr3foil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5793
+Alright, I've rebased for the latest version upstream! I've also added a commit updating my entry in `maintainers.nix`, since I have updated my git configuration.
