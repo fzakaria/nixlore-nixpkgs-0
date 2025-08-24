@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plac: 1.4.3 -> 1.4.5
-Date: Sun, 24 Aug 2025 09:16:26 +0000
-Message-ID: <436412.patch.5524d0c2f5a8@nixpkgs.nixlore.dev>
-In-Reply-To: <436412@nixpkgs.nixlore.dev>
-References: <436412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle{,_7,_8,_9}{,-unwrapped}: remove callPackage from all-packages.nix
+Date: Sun, 24 Aug 2025 09:16:56 +0000
+Message-ID: <436358.rc2296582685@nixpkgs.nixlore.dev>
+In-Reply-To: <436358@nixpkgs.nixlore.dev>
+References: <436358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436412/commits/5524d0c2f5a8bab2437018e36da163303d1ad20f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436358#discussion_r2296582685
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gr/gradle-unwrapped/package.nix b/pkgs/by-name/gr/gradle-unwrapped/package.nix
+> @@ -0,0 +1,5 @@
+> +{
+> +  gradle_8-unwrapped,
+> +  ...
+> +}@args:
+> +gradle_8-unwrapped.override args
 
-diff --git a/pkgs/development/python-modules/plac/default.nix b/pkgs/development/python-modules/plac/default.nix
-index fe8f973132f0..d263ee27fce5 100644
---- a/pkgs/development/python-modules/plac/default.nix
-+++ b/pkgs/development/python-modules/plac/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "plac";
--  version = "1.4.3";
-+  version = "1.4.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "ialbert";
-     repo = "plac";
-     tag = "v${version}";
--    hash = "sha256-EWwDtS2cRLBe4aZuH72hgg2BQnVJQ39GmPx05NxTNjE=";
-+    hash = "sha256-GcPZ9Ufr2NU+95XZRVgB0+cKGAc17kIYxuxYvWiq//4=";
-   };
- 
-   # tests are broken, see https://github.com/ialbert/plac/issues/74
+I think this pattern might be what @emilazy meant with "breaks the API surface" in https://github.com/NixOS/nixpkgs/pull/435514#discussion_r2291973459 ?
+
+Aka, overriding `gradle-unwrapped` will not be possible anymore, IIUC. You could only override `gradle_8-unwrapped` nothing else.
+
+I think these have to stay in `all-packages` - they are essentially just aliases.
+
+Haven't thought too much about the other cases, but I think this applies to all of them (?).
+
+(Edit: Maybe overriding also works, but it's a bit confusing to have this layer of `callPackage` in there - something feels odd, I don't know what exactly)
