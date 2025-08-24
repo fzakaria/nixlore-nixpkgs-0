@@ -1,55 +1,48 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlc: 3.9a -> 3.11b
-Date: Sun, 24 Aug 2025 18:16:01 +0000
-Message-ID: <436538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlc: 3.9a -> 3.11b
+Date: Sun, 24 Aug 2025 18:16:02 +0000
+Message-ID: <436538.patch.3062b447501d@nixpkgs.nixlore.dev>
+In-Reply-To: <436538@nixpkgs.nixlore.dev>
+References: <436538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436538/commits/3062b447501dccaae8ccd7396875317016cb3ba8
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The derivation also did not build anymore, since the mlc 3.9a URL is not valid anymore.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The derivation also did not build anymore, since the mlc 3.9a URL is not
+valid anymore.
 ---
+ pkgs/by-name/ml/mlc/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436538
-base-commit: 053accab73732272e3a2f6736b064fd9e150e7e6
+diff --git a/pkgs/by-name/ml/mlc/package.nix b/pkgs/by-name/ml/mlc/package.nix
+index ee0bf347bac6..1a9fdf8713ac 100644
+--- a/pkgs/by-name/ml/mlc/package.nix
++++ b/pkgs/by-name/ml/mlc/package.nix
+@@ -4,13 +4,13 @@
+   fetchurl,
+   patchelf,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (prevAttrs: {
+   pname = "mlc";
+-  version = "3.9a";
++  version = "3.11b";
+ 
+   src = fetchurl {
+-    url = "https://downloadmirror.intel.com/736634/mlc_v${version}.tgz";
+-    sha256 = "EDa5V56qCPQxgCu4eddYiWDrk7vkYS0jisnG004L+jQ=";
++    url = "https://downloadmirror.intel.com/834254/mlc_v${prevAttrs.version}.tgz";
++    sha256 = "sha256-XVq9J9FFr1nVZMnFOTgwGgggXwdbm9QfL5K0yO/rKCQ=";
+   };
+ 
+   sourceRoot = "Linux";
+@@ -34,4 +34,4 @@ stdenv.mkDerivation rec {
+     platforms = with platforms; linux;
+     mainProgram = "mlc";
+   };
+-}
++})
