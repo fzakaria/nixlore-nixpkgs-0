@@ -1,17 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: new_package request, curlew the audio converter
-Date: Sun, 24 Aug 2025 16:47:32 +0000
-Message-ID: <436493.c3218231642@nixpkgs.nixlore.dev>
-In-Reply-To: <436493@nixpkgs.nixlore.dev>
-References: <436493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] psi-plus: 1.5.2072 -> 1.5.2081
+Date: Sun, 24 Aug 2025 16:48:08 +0000
+Message-ID: <436519.r3149438442@nixpkgs.nixlore.dev>
+In-Reply-To: <436519@nixpkgs.nixlore.dev>
+References: <436519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436493#issuecomment-3218231642
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436519#pullrequestreview-3149438442
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, currently Nixpkgs is not accepting new package requests, due to a historical lack of maintenance for these packages after being added.
+Approved.
 
-That being said, you can PR to add the package yourself, since you'd be a user and maintainer who can keep the package functioning. If you need help figuring out how to write the package derivation feel free to discuss it here or ask in our official Matrix.
+Tested manually
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
