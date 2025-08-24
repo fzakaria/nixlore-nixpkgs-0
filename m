@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nmgui: init at 1.0.0
-Date: Sun, 24 Aug 2025 08:04:46 +0000
-Message-ID: <436160.rc2296559579@nixpkgs.nixlore.dev>
-In-Reply-To: <436160.rc2296370672@nixpkgs.nixlore.dev>
-References: <436160@nixpkgs.nixlore.dev> <436160.rc2296370672@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 08:06:01 +0000
+Message-ID: <436160.rc2296559936@nixpkgs.nixlore.dev>
+In-Reply-To: <436160.patch.b65a6037444f@nixpkgs.nixlore.dev>
+References: <436160@nixpkgs.nixlore.dev> <436160.patch.b65a6037444f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436160#discussion_r2296559579
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436160#discussion_r2296559936
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,18 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/nm/nmgui/package.nix b/pkgs/by-name/nm/nmgui/package.nix
 > @@ -0,0 +1,119 @@
 > [...]
-> +  glib,
-> +  networkmanager,
-> +  makeDesktopItem,
-> +}:
+> +      mkdir -p $out/bin
+> +      mkdir -p $out/share/applications
+> +      mkdir -p $out/opt/nmgui
 > +
-> +let
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
+> +      # Copy the app files
+> +      cp -r app $out/opt/nmgui/
+> +
+> +      cp -r ${desktopItem}/share/applications/* $out/share/applications/
 
-Oh no, octoprint is a mess... Please don't take that as reference, put this thing into its own python package *please*. Yes it is an extra file, but it will make this all WAY less cursed. ANd give better compat for multiple python versions at once.
+https://github.com/NixOS/nixpkgs/blob/bd76323df345ec7efa40ed43ec3fb89681602d33/doc/build-helpers/trivial-build-helpers.chapter.md#usage-2-of-makedesktopitem
 
-Keep in mind the commit order would then be:
-- maintainers: add ktechmidas
-- python3Packages.nmcli: init at 1.5.0
-- nmgui: init at 1.5.0
+Use `desktopItems` and `nativeBuildInputs = [ copyDesktopItems ];`
