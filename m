@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: All applications can't work with EGL since some update
-Date: Sun, 24 Aug 2025 19:37:33 +0000
-Message-ID: <436438.c3218327426@nixpkgs.nixlore.dev>
-In-Reply-To: <436438@nixpkgs.nixlore.dev>
-References: <436438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.24.0 -> 2.5.0
+Date: Sun, 24 Aug 2025 19:37:54 +0000
+Message-ID: <436555.r3149484665@nixpkgs.nixlore.dev>
+In-Reply-To: <436555@nixpkgs.nixlore.dev>
+References: <436555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436438#issuecomment-3218327426
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436555#pullrequestreview-3149484665
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well that's kind of what I expected, but also narrows down the range at least somewhat? You'd have to bisect into that staging merge though, which will take a while...
+Changes requested.
+
+IMO this isn't as easy. This makes upgrading quite hard as it requires an update directly with the OS upgrade. This isn't a sensible way for an important software like a database. Also the NixOS module requires changes as ferretdb doesn't support sqlite anymore (this is the most obvious thing to me, there are probably others).
+
+I propose a seperate `ferretdb_2` package and adding a switch based on the used version in the module and warnings to upgrade.
