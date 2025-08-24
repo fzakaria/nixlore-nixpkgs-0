@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g3proxy: 1.11.9 -> 1.12.1
-Date: Sun, 24 Aug 2025 16:48:31 +0000
-Message-ID: <432215.merged.1756054111@nixpkgs.nixlore.dev>
-In-Reply-To: <432215@nixpkgs.nixlore.dev>
-References: <432215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 3.8.1 -> 3.9
+Date: Sun, 24 Aug 2025 17:33:41 +0000
+Message-ID: <432119.merged.1756056821@nixpkgs.nixlore.dev>
+In-Reply-To: <432119@nixpkgs.nixlore.dev>
+References: <432119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432215
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432119
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abd53a7255c5bff62c4477bea8e0e1b6b44c82ea.
+Merged into master as 4079b505adbe73979556b86ce93cae0a6acf69a8.
