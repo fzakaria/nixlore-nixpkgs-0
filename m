@@ -1,57 +1,81 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pycmus: init at 0.1.1
-Date: Sun, 24 Aug 2025 04:22:38 +0000
-Message-ID: <436355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pycmus: init at 0.1.1
+Date: Sun, 24 Aug 2025 04:22:39 +0000
+Message-ID: <436355.patch.5b727d64cade@nixpkgs.nixlore.dev>
+In-Reply-To: <436355@nixpkgs.nixlore.dev>
+References: <436355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436355/commits/5b727d64cadeff58ecb73da158d4bcaabcac3021
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/pycmus/
-- https://github.com/mtreinish/pycmus
-- https://www.home-assistant.io/integrations/cmus/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pycmus/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycmus/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436355
-base-commit: cae27f3ab102b5557c730f6d66b87e7f3119b9a7
+diff --git a/pkgs/development/python-modules/pycmus/default.nix b/pkgs/development/python-modules/pycmus/default.nix
+new file mode 100644
+index 000000000000..66fbba7eafa3
+--- /dev/null
++++ b/pkgs/development/python-modules/pycmus/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pbr,
++  setuptools,
++  six,
++}:
++
++buildPythonPackage rec {
++  pname = "pycmus";
++  version = "0.1.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Wk9J/XjKZB13o8QmdByVWHcAdfNOicwLaH2Sh4qJcIw=";
++  };
++
++  build-system = [
++    pbr
++    setuptools
++  ];
++
++  dependencies = [
++    six
++  ];
++
++  # No tests available
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pycmus"
++  ];
++
++  meta = {
++    description = "Python library for sending commands to the cmus music player";
++    homepage = "https://github.com/mtreinish/pycmus";
++    license = lib.licenses.gpl3Only;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e3429aee40ea..301a1a2c5be3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12597,6 +12597,8 @@ self: super: with self; {
+ 
+   pycmarkgfm = callPackage ../development/python-modules/pycmarkgfm { };
+ 
++  pycmus = callPackage ../development/python-modules/pycmus { };
++
+   pycocotools = callPackage ../development/python-modules/pycocotools { };
+ 
+   pycodestyle = callPackage ../development/python-modules/pycodestyle { };
