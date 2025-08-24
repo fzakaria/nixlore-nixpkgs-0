@@ -1,15 +1,15 @@
-From: "pablomartan" <pablomartan@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: error loading library zvbi; fails to start
-Date: Sun, 24 Aug 2025 17:15:12 +0000
-Message-ID: <436153.c3218247153@nixpkgs.nixlore.dev>
-In-Reply-To: <436153@nixpkgs.nixlore.dev>
-References: <436153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] zfs_unstable: 2.3.3 -> 2.4.0-rc1
+Date: Sun, 24 Aug 2025 17:20:35 +0000
+Message-ID: <436180.merged.1756056035@nixpkgs.nixlore.dev>
+In-Reply-To: <436180@nixpkgs.nixlore.dev>
+References: <436180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436153#issuecomment-3218247153
-X-GitHub-Login: pablomartan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436180
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not touch that env variable, and don't use any wrappers for `nextcloud-client`. Nontheless, how would that affect `zvbi`'s library being empty?
+Merged into release-25.05 as 8a43ec9631666f232e84374ae4fe2cd3d30c91d3.
