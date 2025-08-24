@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DXC-0" <DXC-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikit-base: 0.12.4 -> 0.12.5
-Date: Sun, 24 Aug 2025 20:47:46 +0000
-Message-ID: <436573.patch.c45e1c3ad054@nixpkgs.nixlore.dev>
-In-Reply-To: <436573@nixpkgs.nixlore.dev>
-References: <436573@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_freetube_23.7_=E2=86=92_23.8?=
+Date: Sun, 24 Aug 2025 20:58:50 +0000
+Message-ID: <436574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436573/commits/c45e1c3ad0540a98512c748dedf0eb01921ff273
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436574
+X-GitHub-Login: DXC-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-base/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/scikit-base/default.nix b/pkgs/development/python-modules/scikit-base/default.nix
-index 29e4b9385bd3..146053af5015 100644
---- a/pkgs/development/python-modules/scikit-base/default.nix
-+++ b/pkgs/development/python-modules/scikit-base/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-base";
--  version = "0.12.4";
-+  version = "0.12.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sktime";
-     repo = "skbase";
-     tag = "v${version}";
--    hash = "sha256-gyI/UCPAIH3gtW/e93w0D5e/HDdLA7GpSml/IJE8ipM=";
-+    hash = "sha256-+7GAMpXS013Fqm5/13Cawf3ha6IcZfZ8t/QGVImPxcQ=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (25.11)
+
+### Package name
+
+freetube
+
+### Upstream version
+
+23.8
+
+### Nixpkgs version
+
+23.7
+
+### Changelog
+
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.8-beta
+
+### Additional context
+
+This hotfix release fixes the This video is unavailable errors. (Regular update is necessary to allow to bypass blockages after youtube update. About one update per week at upstream)
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/436574
