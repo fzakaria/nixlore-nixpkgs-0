@@ -1,32 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/{merge-group,pr}: improve "no PR failures" handling
-Date: Sun, 24 Aug 2025 18:08:41 +0000
-Message-ID: <435929.rc2296756495@nixpkgs.nixlore.dev>
-In-Reply-To: <435929.rc2296638041@nixpkgs.nixlore.dev>
-References: <435929@nixpkgs.nixlore.dev> <435929.rc2296638041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.22.0 -> 0.23.0
+Date: Sun, 24 Aug 2025 18:08:42 +0000
+Message-ID: <435576.rc2296756497@nixpkgs.nixlore.dev>
+In-Reply-To: <435576.rc2296605204@nixpkgs.nixlore.dev>
+References: <435576@nixpkgs.nixlore.dev> <435576.rc2296605204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435929#discussion_r2296756495
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435576#discussion_r2296756497
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-> @@ -76,6 +76,9 @@ jobs:
->      name: Merge Group
->      needs: [prepare]
->      uses: ./.github/workflows/merge-group.yml
-> +    # Those are not actually used on merge_group, but will throw an error if not set.
-> +    permissions:
-> +      statuses: write
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -69,6 +69,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "--skip=diff_render::tests::ui_snapshot_update_details_with_rename"
+>      # Attempted to creat a NULL object
+>      "--skip=test_apply_patch_tool"
+> +    "--skip=overrides_turn_context_but_keeps_cached_prefix_and_key_constant"
+> +    "--skip=per_turn_overrides_keep_cached_prefix_and_key_constant"
 
-Yeah, so GitHub will complain when requesting permissions in the called workflow, when they were not given in the calling workflow. That will just lead to a start up error, where the workflow won't even start running.
-
-It looks like this: https://github.com/NixOS/nixpkgs/actions/runs/17187479040
-
-```
-
-Invalid workflow file: .github/workflows/test.yml#L74
-The workflow is not valid. .github/workflows/test.yml (Line: 74, Col: 3): Error calling workflow 'NixOS/nixpkgs/.github/workflows/merge-group.yml@5a137567929f60e719b0764d353e13f60580f3d6'. The nested job 'unlock' is requesting 'statuses: write', but is only allowed 'statuses: none'.
-```
+In the logs you posted as a result of nixpkgs-review the failures aren't related to failing tests. So I'd just remove these. I can do a nixpkgs-review afterwards to prove that it works.
