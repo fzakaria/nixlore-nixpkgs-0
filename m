@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.grandalf: 0.7 -> 0.8
-Date: Sun, 24 Aug 2025 05:45:39 +0000
-Message-ID: <436372.patch.c681277fa66b@nixpkgs.nixlore.dev>
-In-Reply-To: <436372@nixpkgs.nixlore.dev>
-References: <436372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] waydroid: 1.5.1 -> 1.5.2
+Date: Sun, 24 Aug 2025 05:50:15 +0000
+Message-ID: <436351.merged.1756014615@nixpkgs.nixlore.dev>
+In-Reply-To: <436351@nixpkgs.nixlore.dev>
+References: <436351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436372/commits/c681277fa66b5d9a548ca667277a8b4cd1b814c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436351
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grandalf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/grandalf/default.nix b/pkgs/development/python-modules/grandalf/default.nix
-index eab783bf4f94..c7b561e1b9a8 100644
---- a/pkgs/development/python-modules/grandalf/default.nix
-+++ b/pkgs/development/python-modules/grandalf/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "grandalf";
--  version = "0.7";
-+  version = "0.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "bdcht";
-     repo = "grandalf";
-     rev = "v${version}";
--    hash = "sha256-j2SvpQvDMfwoj2PAQSxzEIyIzzJ61Eb9wgetKyni6A4=";
-+    hash = "sha256-oKuzk/vsEkoiEPgt/fsaaurKfz5CElXPEJe88aFBLqU=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into release-25.05 as e4079bad1d3dfdaee3636da28051cf7ef7471b51.
