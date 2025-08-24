@@ -1,206 +1,244 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.pypdfium2: 4.30.1 -> 5.0.0
-Date: Sun, 24 Aug 2025 01:45:26 +0000
-Message-ID: <436330.patch.fbf2b41342f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pypdfium2: 4.30.1 -> 5.0.0
+Date: Sun, 24 Aug 2025 01:47:25 +0000
+Message-ID: <436330.c3217566623@nixpkgs.nixlore.dev>
 In-Reply-To: <436330@nixpkgs.nixlore.dev>
 References: <436330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436330/commits/fbf2b41342f138a22a4c336b0ddadf2c5545b736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436330#issuecomment-3217566623
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdfium-binaries/package.nix   |  1 -
- .../python-modules/pypdfium2/default.nix      | 81 +++++--------------
- .../pypdfium2/fix-cc-detection.patch          | 25 ------
- 3 files changed, 18 insertions(+), 89 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pypdfium2/fix-cc-detection.patch
+Tests fail with:
 
-diff --git a/pkgs/by-name/pd/pdfium-binaries/package.nix b/pkgs/by-name/pd/pdfium-binaries/package.nix
-index 7b96a89ba2d8..b61b8b12d42f 100644
---- a/pkgs/by-name/pd/pdfium-binaries/package.nix
-+++ b/pkgs/by-name/pd/pdfium-binaries/package.nix
-@@ -8,7 +8,6 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdfium-binaries";
--  # also update rev of headers in python3Packages.pypdfium2
-   version = "7363";
- 
-   src =
-diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
-index 8a566a791873..5acd2148dcce 100644
---- a/pkgs/development/python-modules/pypdfium2/default.nix
-+++ b/pkgs/development/python-modules/pypdfium2/default.nix
-@@ -1,10 +1,9 @@
- {
-   stdenv,
-   lib,
--  pkgs,
-+  pkgsCross,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchgit,
-   gitUpdater,
-   setuptools-scm,
-   pdfium-binaries,
-@@ -13,22 +12,9 @@
-   pytestCheckHook,
-   removeReferencesTo,
-   python,
--  replaceVars,
- }:
- 
- let
--  pdfiumVersion = "${pdfium-binaries.version}";
--
--  headers = fetchgit {
--    url = "https://pdfium.googlesource.com/pdfium";
--    # The latest revision on the chromium/${pdfiumVersion} branch
--    rev = "9232d7c94a0007377a8034222f47683fe391d474";
--    hash = "sha256-dI3jTyVYc0EmMLHTiVjGSf3C2noS9Ru5WijEJFtiSFk=";
--    sparseCheckout = [
--      "public"
--    ];
--  };
--
-   # They demand their own fork of ctypesgen
-   ctypesgen = buildPythonPackage rec {
-     pname = "ctypesgen";
-@@ -38,34 +24,26 @@ let
-     src = fetchFromGitHub {
-       owner = "pypdfium2-team";
-       repo = "ctypesgen";
--      rev = "848e9fbb1374f7f58a7ebf5e5da5c33292480b30";
--      hash = "sha256-3JA7cW/xaEj/DxMHEypROwrKGo7EwUEcipRqALTvydw=";
-+      rev = "3961621c3e057015362db82471e07f3a57822b15";
-+      hash = "sha256-0OBY7/Zn12rG20jNYG65lANTRVRIFvE0SgUdYGFpRtU=";
-     };
- 
--    patches = [
--      (replaceVars ./fix-cc-detection.patch {
--        cc = "${stdenv.cc.targetPrefix}cc";
--      })
--    ];
--
-     build-system = [
-       setuptools-scm
-     ];
--
--    env.SETUPTOOLS_SCM_PRETEND_VERSION = "${version}";
-   };
- 
- in
- buildPythonPackage rec {
-   pname = "pypdfium2";
--  version = "4.30.1";
-+  version = "5.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pypdfium2-team";
-     repo = "pypdfium2";
-     tag = version;
--    hash = "sha256-v8f/XruGJYK3H9z4Q1rLg4fEnPHa8tTOlNTBMVxPEgA=";
-+    hash = "sha256-to6l8kfi6pYRs+hv+9zdxpSyhKCxX79G/EMdz6OBBaA=";
-   };
- 
-   build-system = [
-@@ -81,43 +59,19 @@ buildPythonPackage rec {
-     pdfium-binaries
-   ];
- 
--  # Build system insists on fetching from the internet unless "cached" files
--  # are prepared. Even then, some code patching needs to happen to make it not
--  # talk to the internet.
--
--  # The project doesn't seem very open to allow for offline building either,
--  # see: https://github.com/pypdfium2-team/pypdfium2/discussions/274
--  preBuild =
--    let
--      pdfiumLib = lib.makeLibraryPath [ pdfium-binaries ];
--      inputVersionFile = (pkgs.formats.json { }).generate "version.json" {
--        version = lib.strings.toInt pdfiumVersion;
--        source = "generated";
--        flags = [ ];
--        run_lds = [ pdfiumLib ];
--        guard_symbols = false;
--      };
--      bindingsDir = "data/bindings";
--      headersDir = "${bindingsDir}/headers";
--      versionFile = "${bindingsDir}/version.json";
--    in
--    ''
--      # Preseed the headers and version file
--      mkdir -p ${bindingsDir}
--      cp -r ${headers}/public ${headersDir}
--      install -m 644 ${inputVersionFile} ${versionFile}
--
--      # Make generated bindings consider pdfium derivation path when loading dynamic libraries
--      substituteInPlace setupsrc/pypdfium2_setup/emplace.py \
--        --replace-fail 'build_pdfium_bindings(pdfium_ver, flags=flags, guard_symbols=True, run_lds=[])' \
--                       'build_pdfium_bindings(pdfium_ver, flags=flags, guard_symbols=True, run_lds=["${pdfiumLib}"])'
-+  preBuild = ''
-+    getVersion() {
-+      cat ${pdfium-binaries}/VERSION | grep $1 | sed 's/.*=//'
-+    }
-+    export GIVEN_FULLVER="$(getVersion MAJOR).$(getVersion MINOR).$(getVersion BUILD).$(getVersion PATCH)"
-+  '';
- 
--      # Short circuit the version pull from the internet
--      substituteInPlace setupsrc/pypdfium2_setup/packaging_base.py \
--        --replace-fail 'PdfiumVer.to_full(build)._asdict()' \
--                       '{"major": 133, "minor": 0, "build": ${pdfiumVersion}, "patch": 1}'
--    '';
--  env.PDFIUM_PLATFORM = "system:${pdfiumVersion}";
-+  env = {
-+    PDFIUM_PLATFORM = "system-search:${pdfium-binaries.version}";
-+    PDFIUM_HEADERS = "${pdfium-binaries}/include";
-+    PDFIUM_BINARY = "${pdfium-binaries}/lib/libpdfium${stdenv.targetPlatform.extensions.sharedLibrary}";
-+    CPP = "${stdenv.cc.targetPrefix}cpp";
-+  };
- 
-   # Remove references to stdenv in comments.
-   postInstall = ''
-@@ -138,6 +92,7 @@ buildPythonPackage rec {
-     updateScript = gitUpdater {
-       allowedVersions = "^[.0-9]+$";
-     };
-+    tests.cross = pkgsCross.aarch64-multiplatform.python3Packages.pypdfium2;
-   };
- 
-   meta = {
-diff --git a/pkgs/development/python-modules/pypdfium2/fix-cc-detection.patch b/pkgs/development/python-modules/pypdfium2/fix-cc-detection.patch
-deleted file mode 100644
-index e01cc90901f5..000000000000
---- a/pkgs/development/python-modules/pypdfium2/fix-cc-detection.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--diff --git a/src/ctypesgen/__main__.py b/src/ctypesgen/__main__.py
--index 23ee014..2d0cfc1 100644
----- a/src/ctypesgen/__main__.py
--+++ b/src/ctypesgen/__main__.py
--@@ -89,17 +89,9 @@ def main_impl(args, cmd_str):
--         assert _is_relative_to(args.output, args.linkage_anchor)
--     
--     if args.cpp:
---        assert shutil.which(args.cpp[0]), f"Given pre-processor {args.cpp[0]!r} is not available."
---    else:
---        if shutil.which("gcc"):
---            args.cpp = ["gcc", "-E"]
---        elif shutil.which("cpp"):
---            args.cpp = ["cpp"]
---        elif shutil.which("clang"):
---            args.cpp = ["clang", "-E"]
---        else:
---            raise RuntimeError("C pre-processor auto-detection failed: neither gcc nor clang available.")
---    
--+        print("cpp argument ignored for nix build")
--+    args.cpp = ["@cc@", "-E"]
--+ 
--     # Important: must not use +=, this would mutate the original object, which is problematic when default=[] is used and ctypesgen called repeatedly from within python
--     args.compile_libdirs = args.compile_libdirs + args.universal_libdirs
--     args.runtime_libdirs = args.runtime_libdirs + args.universal_libdirs
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.13.6, pytest-8.4.1, pluggy-1.6.0
+rootdir: /private/tmp/nix-build-python3.13-pypdfium2-5.0.0b2.drv-0/source
+configfile: pyproject.toml
+collected 159 items                                                            
+
+tests/test_attachments.py .                                              [  0%]
+tests/test_cli.py ...............                                        [ 10%]
+tests/test_document.py ..........................                        [ 26%]
+tests/test_misc.py ..FFFFF......F............s                           [ 43%]
+tests/test_nup.py .                                                      [ 44%]
+tests/test_opener.py .........                                           [ 49%]
+tests/test_page.py ......                                                [ 53%]
+tests/test_pageobjects.py ..........                                     [ 59%]
+tests/test_rendering.py ............................................     [ 87%]
+tests/test_saving.py ..........                                          [ 93%]
+tests/test_textpage.py ........                                          [ 98%]
+tests/test_toc.py ..                                                     [100%]
+
+=================================== FAILURES ===================================
+_________________ test_const_converters[mapping0-True-items0] __________________
+
+mapping = {1: 1, 2: 3, 3: 4, 4: 4}, use_keys = True, items = [2, 4, 5, 3, 1]
+
+    @pytest.mark.parametrize(
+        ["mapping", "use_keys", "items"],
+        [
+            (pdfium_i.BitmapTypeToNChannels,   True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStr,         True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStrReverse,  True,  BitmapNsp),
+            (pdfium_i.BitmapStrToConst,        False, BitmapNsp),
+            (pdfium_i.BitmapStrReverseToConst, False, BitmapNsp),
+            (pdfium_i.FormTypeToStr,           True,  _filter("FORMTYPE_", [pdfium_c.FORMTYPE_COUNT])),
+            (pdfium_i.ColorspaceToStr,         True,  _filter("FPDF_COLORSPACE_")),
+            (pdfium_i.ViewmodeToStr,           True,  _filter("PDFDEST_VIEW_")),
+            (pdfium_i.ObjectTypeToStr,         True,  PageObjNsp),
+            (pdfium_i.ObjectTypeToConst,       False, PageObjNsp),
+            (pdfium_i.PageModeToStr,           True,  _filter("PAGEMODE_")),
+            (ErrorMapping,                     True,  _filter("FPDF_ERR_")),
+            (pdfium_i.UnsupportedInfoToStr,    True,  _filter("FPDF_UNSP_")),
+        ]
+    )
+    def test_const_converters(mapping, use_keys, items):
+    
+>       assert len(mapping) == len(items)
+E       assert 4 == 5
+E        +  where 4 = len({1: 1, 2: 3, 3: 4, 4: 4})
+E        +  and   5 = len([2, 4, 5, 3, 1])
+
+tests/test_misc.py:73: AssertionError
+_________________ test_const_converters[mapping1-True-items1] __________________
+
+mapping = {1: 'L', 2: 'BGR', 3: 'BGRX', 4: 'BGRA'}, use_keys = True
+items = [2, 4, 5, 3, 1]
+
+    @pytest.mark.parametrize(
+        ["mapping", "use_keys", "items"],
+        [
+            (pdfium_i.BitmapTypeToNChannels,   True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStr,         True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStrReverse,  True,  BitmapNsp),
+            (pdfium_i.BitmapStrToConst,        False, BitmapNsp),
+            (pdfium_i.BitmapStrReverseToConst, False, BitmapNsp),
+            (pdfium_i.FormTypeToStr,           True,  _filter("FORMTYPE_", [pdfium_c.FORMTYPE_COUNT])),
+            (pdfium_i.ColorspaceToStr,         True,  _filter("FPDF_COLORSPACE_")),
+            (pdfium_i.ViewmodeToStr,           True,  _filter("PDFDEST_VIEW_")),
+            (pdfium_i.ObjectTypeToStr,         True,  PageObjNsp),
+            (pdfium_i.ObjectTypeToConst,       False, PageObjNsp),
+            (pdfium_i.PageModeToStr,           True,  _filter("PAGEMODE_")),
+            (ErrorMapping,                     True,  _filter("FPDF_ERR_")),
+            (pdfium_i.UnsupportedInfoToStr,    True,  _filter("FPDF_UNSP_")),
+        ]
+    )
+    def test_const_converters(mapping, use_keys, items):
+    
+>       assert len(mapping) == len(items)
+E       AssertionError: assert 4 == 5
+E        +  where 4 = len({1: 'L', 2: 'BGR', 3: 'BGRX', 4: 'BGRA'})
+E        +  and   5 = len([2, 4, 5, 3, 1])
+
+tests/test_misc.py:73: AssertionError
+_________________ test_const_converters[mapping2-True-items2] __________________
+
+mapping = {1: 'L', 2: 'RGB', 3: 'RGBX', 4: 'RGBA'}, use_keys = True
+items = [2, 4, 5, 3, 1]
+
+    @pytest.mark.parametrize(
+        ["mapping", "use_keys", "items"],
+        [
+            (pdfium_i.BitmapTypeToNChannels,   True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStr,         True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStrReverse,  True,  BitmapNsp),
+            (pdfium_i.BitmapStrToConst,        False, BitmapNsp),
+            (pdfium_i.BitmapStrReverseToConst, False, BitmapNsp),
+            (pdfium_i.FormTypeToStr,           True,  _filter("FORMTYPE_", [pdfium_c.FORMTYPE_COUNT])),
+            (pdfium_i.ColorspaceToStr,         True,  _filter("FPDF_COLORSPACE_")),
+            (pdfium_i.ViewmodeToStr,           True,  _filter("PDFDEST_VIEW_")),
+            (pdfium_i.ObjectTypeToStr,         True,  PageObjNsp),
+            (pdfium_i.ObjectTypeToConst,       False, PageObjNsp),
+            (pdfium_i.PageModeToStr,           True,  _filter("PAGEMODE_")),
+            (ErrorMapping,                     True,  _filter("FPDF_ERR_")),
+            (pdfium_i.UnsupportedInfoToStr,    True,  _filter("FPDF_UNSP_")),
+        ]
+    )
+    def test_const_converters(mapping, use_keys, items):
+    
+>       assert len(mapping) == len(items)
+E       AssertionError: assert 4 == 5
+E        +  where 4 = len({1: 'L', 2: 'RGB', 3: 'RGBX', 4: 'RGBA'})
+E        +  and   5 = len([2, 4, 5, 3, 1])
+
+tests/test_misc.py:73: AssertionError
+_________________ test_const_converters[mapping3-False-items3] _________________
+
+mapping = {'BGR': 2, 'BGRA': 4, 'BGRX': 3, 'L': 1}, use_keys = False
+items = [2, 4, 5, 3, 1]
+
+    @pytest.mark.parametrize(
+        ["mapping", "use_keys", "items"],
+        [
+            (pdfium_i.BitmapTypeToNChannels,   True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStr,         True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStrReverse,  True,  BitmapNsp),
+            (pdfium_i.BitmapStrToConst,        False, BitmapNsp),
+            (pdfium_i.BitmapStrReverseToConst, False, BitmapNsp),
+            (pdfium_i.FormTypeToStr,           True,  _filter("FORMTYPE_", [pdfium_c.FORMTYPE_COUNT])),
+            (pdfium_i.ColorspaceToStr,         True,  _filter("FPDF_COLORSPACE_")),
+            (pdfium_i.ViewmodeToStr,           True,  _filter("PDFDEST_VIEW_")),
+            (pdfium_i.ObjectTypeToStr,         True,  PageObjNsp),
+            (pdfium_i.ObjectTypeToConst,       False, PageObjNsp),
+            (pdfium_i.PageModeToStr,           True,  _filter("PAGEMODE_")),
+            (ErrorMapping,                     True,  _filter("FPDF_ERR_")),
+            (pdfium_i.UnsupportedInfoToStr,    True,  _filter("FPDF_UNSP_")),
+        ]
+    )
+    def test_const_converters(mapping, use_keys, items):
+    
+>       assert len(mapping) == len(items)
+E       AssertionError: assert 4 == 5
+E        +  where 4 = len({'BGR': 2, 'BGRA': 4, 'BGRX': 3, 'L': 1})
+E        +  and   5 = len([2, 4, 5, 3, 1])
+
+tests/test_misc.py:73: AssertionError
+_________________ test_const_converters[mapping4-False-items4] _________________
+
+mapping = {'L': 1, 'RGB': 2, 'RGBA': 4, 'RGBX': 3}, use_keys = False
+items = [2, 4, 5, 3, 1]
+
+    @pytest.mark.parametrize(
+        ["mapping", "use_keys", "items"],
+        [
+            (pdfium_i.BitmapTypeToNChannels,   True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStr,         True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStrReverse,  True,  BitmapNsp),
+            (pdfium_i.BitmapStrToConst,        False, BitmapNsp),
+            (pdfium_i.BitmapStrReverseToConst, False, BitmapNsp),
+            (pdfium_i.FormTypeToStr,           True,  _filter("FORMTYPE_", [pdfium_c.FORMTYPE_COUNT])),
+            (pdfium_i.ColorspaceToStr,         True,  _filter("FPDF_COLORSPACE_")),
+            (pdfium_i.ViewmodeToStr,           True,  _filter("PDFDEST_VIEW_")),
+            (pdfium_i.ObjectTypeToStr,         True,  PageObjNsp),
+            (pdfium_i.ObjectTypeToConst,       False, PageObjNsp),
+            (pdfium_i.PageModeToStr,           True,  _filter("PAGEMODE_")),
+            (ErrorMapping,                     True,  _filter("FPDF_ERR_")),
+            (pdfium_i.UnsupportedInfoToStr,    True,  _filter("FPDF_UNSP_")),
+        ]
+    )
+    def test_const_converters(mapping, use_keys, items):
+    
+>       assert len(mapping) == len(items)
+E       AssertionError: assert 4 == 5
+E        +  where 4 = len({'L': 1, 'RGB': 2, 'RGBA': 4, 'RGBX': 3})
+E        +  and   5 = len([2, 4, 5, 3, 1])
+
+tests/test_misc.py:73: AssertionError
+________________ test_const_converters[mapping11-True-items11] _________________
+
+mapping = {0: 'Success', 1: 'Unknown error', 2: 'File access error', 3: 'Data format error', 4: 'Incorrect password error', 5: 'Unsupported security scheme error', 6: 'Pa
+ge not found or content error'}
+use_keys = True, items = [2, 3, 6, 4, 5, 0, ...]
+
+    @pytest.mark.parametrize(
+        ["mapping", "use_keys", "items"],
+        [
+            (pdfium_i.BitmapTypeToNChannels,   True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStr,         True,  BitmapNsp),
+            (pdfium_i.BitmapTypeToStrReverse,  True,  BitmapNsp),
+            (pdfium_i.BitmapStrToConst,        False, BitmapNsp),
+            (pdfium_i.BitmapStrReverseToConst, False, BitmapNsp),
+            (pdfium_i.FormTypeToStr,           True,  _filter("FORMTYPE_", [pdfium_c.FORMTYPE_COUNT])),
+            (pdfium_i.ColorspaceToStr,         True,  _filter("FPDF_COLORSPACE_")),
+            (pdfium_i.ViewmodeToStr,           True,  _filter("PDFDEST_VIEW_")),
+            (pdfium_i.ObjectTypeToStr,         True,  PageObjNsp),
+            (pdfium_i.ObjectTypeToConst,       False, PageObjNsp),
+            (pdfium_i.PageModeToStr,           True,  _filter("PAGEMODE_")),
+            (ErrorMapping,                     True,  _filter("FPDF_ERR_")),
+            (pdfium_i.UnsupportedInfoToStr,    True,  _filter("FPDF_UNSP_")),
+        ]
+    )
+    def test_const_converters(mapping, use_keys, items):
+    
+>       assert len(mapping) == len(items)
+E       AssertionError: assert 7 == 9
+E        +  where 7 = len({0: 'Success', 1: 'Unknown error', 2: 'File access error', 3: 'Data format error', 4: 'Incorrect password error', 5: 'Unsupported security schem
+e error', 6: 'Page not found or content error'})
+E        +  and   9 = len([2, 3, 6, 4, 5, 0, ...])
+
+tests/test_misc.py:73: AssertionError
+=============================== warnings summary ===============================
+tests/test_rendering.py::test_render_pil_numpy_eq
+tests/test_rendering.py::test_render_pil_numpy_eq
+tests/test_rendering.py::test_render_pil_numpy_eq
+  /private/tmp/nix-build-python3.13-pypdfium2-5.0.0b2.drv-0/source/tests/test_rendering.py:249: DeprecationWarning: 'mode' parameter is deprecated and will be removed in 
+Pillow 13 (2026-10-15)
+    pil_image_from_array = PIL.Image.fromarray(np_array, mode="RGBX")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_misc.py::test_const_converters[mapping0-True-items0] - assert 4 == 5
+FAILED tests/test_misc.py::test_const_converters[mapping1-True-items1] - AssertionError: assert 4 == 5
+FAILED tests/test_misc.py::test_const_converters[mapping2-True-items2] - AssertionError: assert 4 == 5
+FAILED tests/test_misc.py::test_const_converters[mapping3-False-items3] - AssertionError: assert 4 == 5
+FAILED tests/test_misc.py::test_const_converters[mapping4-False-items4] - AssertionError: assert 4 == 5
+FAILED tests/test_misc.py::test_const_converters[mapping11-True-items11] - AssertionError: assert 7 == 9
+============= 6 failed, 152 passed, 1 skipped, 3 warnings in 0.55s =============
+
+
+```
