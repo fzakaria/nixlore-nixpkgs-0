@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] log4cxx: 1.2.0 -> 1.5.0
-Date: Sun, 24 Aug 2025 21:06:13 +0000
-Message-ID: <436575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] log4cxx: 1.2.0 -> 1.5.0
+Date: Sun, 24 Aug 2025 21:06:14 +0000
+Message-ID: <436575.patch.75e39c9515a2@nixpkgs.nixlore.dev>
+In-Reply-To: <436575@nixpkgs.nixlore.dev>
+References: <436575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436575/commits/75e39c9515a20584a891e47b78442955deed7875
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #362344.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b66de0973ddab400115f162dbc816cf64e5f1998)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436575
-base-commit: 7083431e0cbce10cb531e8cbea9659d475665034
+ pkgs/by-name/lo/log4cxx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lo/log4cxx/package.nix b/pkgs/by-name/lo/log4cxx/package.nix
+index 175bdb5d471e..56965768132e 100644
+--- a/pkgs/by-name/lo/log4cxx/package.nix
++++ b/pkgs/by-name/lo/log4cxx/package.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "log4cxx";
+-  version = "1.2.0";
++  version = "1.5.0";
+ 
+   src = fetchurl {
+     url = "mirror://apache/logging/log4cxx/${version}/apache-${pname}-${version}.tar.gz";
+-    hash = "sha256-CfR0iqVnXvXAdwvtv14ASIZokzxak1pDrFuFviQ2xIo=";
++    hash = "sha256-qiP0fDFkqiz4SMIli0tLw3Lnlk1KPtR8K0pKkVxd+jc=";
+   };
+ 
+   postPatch = ''
