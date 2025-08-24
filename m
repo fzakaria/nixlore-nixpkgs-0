@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmlb: 0.3.22 -> 0.3.23
-Date: Sun, 24 Aug 2025 18:42:25 +0000
-Message-ID: <431755.merged.1756060945@nixpkgs.nixlore.dev>
-In-Reply-To: <431755@nixpkgs.nixlore.dev>
-References: <431755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
+Date: Sun, 24 Aug 2025 19:53:53 +0000
+Message-ID: <431871.c3218335877@nixpkgs.nixlore.dev>
+In-Reply-To: <431871@nixpkgs.nixlore.dev>
+References: <431871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431755
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871#issuecomment-3218335877
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 65b50e98e944f8b94df1300c4db92a232bff0558.
+I'd like to update to latest & adopt the module from the other PR (maybe in a follow up just to speed things up)
