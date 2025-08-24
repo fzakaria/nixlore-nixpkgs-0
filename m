@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ibus-engines.libpinyin: Fix typelib finding
-Date: Sun, 24 Aug 2025 14:51:56 +0000
-Message-ID: <436480.merged.1756047116@nixpkgs.nixlore.dev>
-In-Reply-To: <436480@nixpkgs.nixlore.dev>
-References: <436480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npins: remove explicit dependency on nix
+Date: Sun, 24 Aug 2025 14:52:01 +0000
+Message-ID: <436447.merged.1756047121@nixpkgs.nixlore.dev>
+In-Reply-To: <436447@nixpkgs.nixlore.dev>
+References: <436447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436480
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436447
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5aa5517bf26d0e321368f8e2647c6eecaaa5162f.
+Merged into master as bb713207bce29839b3ce2839775e70a7ca530395.
