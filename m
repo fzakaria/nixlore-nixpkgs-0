@@ -1,61 +1,57 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/generic: Test that ikconfig == configfile
-Date: Sun, 24 Aug 2025 10:59:50 +0000
-Message-ID: <436442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/generic: Test that ikconfig == configfile
+Date: Sun, 24 Aug 2025 10:59:51 +0000
+Message-ID: <436442.patch.5cbc5e91ecae@nixpkgs.nixlore.dev>
+In-Reply-To: <436442@nixpkgs.nixlore.dev>
+References: <436442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436442/commits/5cbc5e91ecaef8ce34db602d21c58de86cfd3107
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For linuxManualConfig, we run make oldconfig. However, the generic kernels should not have their config change at this point. If it changed, there's something wrong.
+For linuxManualConfig, we run make oldconfig. However, the generic
+kernels should not have their config change at this point. If it
+changed, there's something wrong.
 
-In fact, make oldconfig avoid rewriting the config file if it does not change, so we can rely on it being an exact match.
+In fact, make oldconfig avoid rewriting the config file if it does not
+change, so we can rely on it being an exact match.
 
-Hopefully this means things like the build breaking Rust support (see #436245) does not happen again.
+Hopefully this means things like the build breaking Rust support
+(see #436245) does not happen again.
 
-This depends on IKCONFIG=y, however it is already in our common config, and thus should only fail if someone uses the generic kernel, *and* overrides IKCONFIG=n, *and* tries to run this test.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This depends on IKCONFIG=y, however it is already in our common config,
+and thus should only fail if someone uses the generic kernel, *and*
+overrides IKCONFIG=n, *and* tries to run this test.
 ---
+ pkgs/os-specific/linux/kernel/generic.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436442
-base-commit: 8ebf9bb8fd6064eddc908776c43a32149301bf40
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 8899e7bad9d9..7c5f6467fc95 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -398,9 +398,20 @@ let
+                       )
+                     )).version
+                     emptyFile;
++                ikconfigSameAsConfigfile =
++                  pkgsBuildBuild.runCommandNoCC "${finalAttrs.finalPackage.name}-ikconfig-same"
++                    {
++                      nativeBuildInputs = [ pkgsBuildBuild.linux-scripts ];
++                      kernel = "${finalAttrs.finalPackage}/${stdenv.hostPlatform.linux-kernel.target}";
++                    }
++                    ''
++                      extract-ikconfig "$kernel" > ikconfig
++                      diff -U0 "${configfile}" ikconfig
++                      touch "$out"
++                    '';
+               in
+               {
+-                inherit versionDoesNotDependOnPatchesEtc;
++                inherit versionDoesNotDependOnPatchesEtc ikconfigSameAsConfigfile;
+                 testsForKernel = nixosTests.kernel-generic.passthru.testsForKernel overridableKernel;
+                 # Disabled by default, because the infinite recursion is hard to understand. The other test's error is better and produces a shorter trace.
+                 # inherit versionDoesNotDependOnPatchesEtcNixOS;
