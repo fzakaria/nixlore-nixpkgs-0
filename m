@@ -1,27 +1,34 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle{,_7,_8,_9}{,-unwrapped}: remove callPackage from all-packages.nix
-Date: Sun, 24 Aug 2025 05:05:47 +0000
-Message-ID: <436358.rc2296511195@nixpkgs.nixlore.dev>
-In-Reply-To: <436358.patch.f537468f1924@nixpkgs.nixlore.dev>
-References: <436358@nixpkgs.nixlore.dev> <436358.patch.f537468f1924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli: 1.4.0 -> 1.6.0
+Date: Sun, 24 Aug 2025 05:14:54 +0000
+Message-ID: <436354.c3217802106@nixpkgs.nixlore.dev>
+In-Reply-To: <436354@nixpkgs.nixlore.dev>
+References: <436354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436358#discussion_r2296511195
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436354#issuecomment-3217802106
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6943,25 +6943,10 @@ with pkgs;
-> [...]
-> -  gradle_9-unwrapped = callPackage gradle-packages.gradle_9 { };
-> -  gradle-unwrapped = gradle_8-unwrapped;
->  
-> -  gradle_7 = wrapGradle gradle_7-unwrapped null;
-> -  gradle_8 = wrapGradle gradle_8-unwrapped null;
-> -  gradle_9 = wrapGradle gradle_9-unwrapped null;
-> -  gradle = wrapGradle gradle-unwrapped "gradle-unwrapped";
-> +  gradle-packages = callPackage ../development/tools/build-managers/gradle { };
+## `nixpkgs-review` result
 
-I don't think this particularly matters for nixpkgs-vet after all, since it's not a derivation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436354`
+Commit: `4101bc05332d5c274c4baf3c9bd81142775321fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
