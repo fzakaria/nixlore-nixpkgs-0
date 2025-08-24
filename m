@@ -1,32 +1,37 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "s0ssh" <me@s0s.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tutanota-desktop: add awwpotato as maintainer
-Date: Sun, 24 Aug 2025 18:37:23 +0000
-Message-ID: <436544.patch.7197c3479696@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] tutanota-desktop: 299.250725.1 -> 301.250806.1
+Date: Sun, 24 Aug 2025 18:37:24 +0000
+Message-ID: <436544.patch.ff53e487ddad@nixpkgs.nixlore.dev>
 In-Reply-To: <436544@nixpkgs.nixlore.dev>
 References: <436544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436544/commits/7197c3479696bcfe845b3a35d616b9aa8f09be10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436544/commits/ff53e487ddad86ac38dc12ef2c834c5e1cbf8d8e
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a7cc6431ebbe249b32d123b3a827c01c602c5743)
+(cherry picked from commit 61accd1d09b6269bed42aaf792466152d60e4859)
 ---
- pkgs/by-name/tu/tutanota-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 2ffea6e5a7e7..b8a4041f7867 100644
+index b8a4041f7867..200bb529de23 100644
 --- a/pkgs/by-name/tu/tutanota-desktop/package.nix
 +++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -46,7 +46,7 @@ appimageTools.wrapType2 rec {
-     changelog = "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-${version}";
-     license = licenses.gpl3Only;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.awwpotato ];
-     mainProgram = "tutanota-desktop";
-     platforms = [ "x86_64-linux" ];
+@@ -8,11 +8,11 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "tutanota-desktop";
+-  version = "299.250725.1";
++  version = "301.250806.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
+-    hash = "sha256-nZ9LdXqGAEeCM/1tzfz0jnq6AyamobmP/vNgJoHjfhs=";
++    hash = "sha256-vnHw1cOvLuJZYxisVaF6sh5XBqlDiaCS3PLugbbNaKk=";
    };
+ 
+   extraPkgs = pkgs: [ pkgs.libsecret ];
