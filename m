@@ -1,30 +1,29 @@
-From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s-tar: force '-std=c89' so it builds with recent compilers
-Date: Sun, 24 Aug 2025 16:05:32 +0000
-Message-ID: <436514.patch.2d01080cdea6@nixpkgs.nixlore.dev>
-In-Reply-To: <436514@nixpkgs.nixlore.dev>
-References: <436514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/temporal: init module
+Date: Sun, 24 Aug 2025 16:14:42 +0000
+Message-ID: <436466.rc2296722959@nixpkgs.nixlore.dev>
+In-Reply-To: <436466.patch.397d5560f235@nixpkgs.nixlore.dev>
+References: <436466@nixpkgs.nixlore.dev> <436466.patch.397d5560f235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436514/commits/2d01080cdea6843b20d396bf2a067be4a6991c1c
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436466#discussion_r2296722959
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s-/s-tar/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/cluster/temporal/default.nix b/nixos/modules/services/cluster/temporal/default.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +
+> +  settingsFormat = pkgs.formats.yaml { };
+> +
+> +  usingDefaultDataDir = cfg.dataDir == "/var/lib/temporal";
+> +  usingDefaultUserAndGroup = cfg.user == "temporal" && cfg.group == "temporal";
+> +in
+> +{
+> +
 
-diff --git a/pkgs/by-name/s-/s-tar/package.nix b/pkgs/by-name/s-/s-tar/package.nix
-index b6782f7f14ce..13cfb3dbefd1 100644
---- a/pkgs/by-name/s-/s-tar/package.nix
-+++ b/pkgs/by-name/s-/s-tar/package.nix
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
-   preConfigure = "rm configure";
-   preBuild = "sed 's_/bin/__g' -i RULES/*";
-   makeFlags = [ "GMAKE_NOWARN=true" ];
-+  env.NIX_CFLAGS_COMPILE = "-std=c89";
-   installFlags = [
-     "DESTDIR=$(out)"
-     "INS_BASE=/"
+```suggestion
+    meta.maintainers = [ lib.maintainers.jpds ];
+```
