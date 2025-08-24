@@ -1,24 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blowfish-tools: init at 1.10.0
-Date: Sun, 24 Aug 2025 04:26:26 +0000
-Message-ID: <426247.c3217757733@nixpkgs.nixlore.dev>
-In-Reply-To: <426247@nixpkgs.nixlore.dev>
-References: <426247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 2.4.6 -> 2.4.7
+Date: Sun, 24 Aug 2025 18:37:57 +0000
+Message-ID: <426479.merged.1756060677@nixpkgs.nixlore.dev>
+In-Reply-To: <426479@nixpkgs.nixlore.dev>
+References: <426479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426247#issuecomment-3217757733
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426479
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could provide `hugo` in the package too?
-```
-Welcome to Blowfish tools.
-I can help you setup a new project from scratch or configure an existing one (or both).
-Please choose one of the options below, start typing to search.
-✔ What do you need help with? · Setup a new website with Blowfish
-✖ Hugo is not available
-Please install Hugo and try again.
-You can download it from https://gohugo.io/getting-started/installing/
-```
+Merged into staging as acb5e91fd5e4cadfcaa87c1526680114420e13c5.
