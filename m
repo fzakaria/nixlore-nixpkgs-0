@@ -1,55 +1,116 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "Felix Kimmel" <felix.kimmel@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulsemeeter: 1.2.14 -> 2.0.0
-Date: Sun, 24 Aug 2025 08:31:02 +0000
-Message-ID: <436403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulsemeeter: 1.2.14 -> 2.0.0
+Date: Sun, 24 Aug 2025 08:31:03 +0000
+Message-ID: <436403.patch.579483f46e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <436403@nixpkgs.nixlore.dev>
+References: <436403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436403/commits/579483f46e9a0f8c707df9a77fd74b2725306b0f
 X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Fixes #434504
-https://github.com/theRealCarneiro/pulsemeeter/releases/tag/v2.0.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2511.section.md         |  2 ++
+ pkgs/by-name/pu/pulsemeeter/package.nix      | 21 ++++++++++++--------
+ pkgs/by-name/pu/pulsemeeter/version-test.nix |  4 ++--
+ 3 files changed, 17 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436403
-base-commit: 717f39dad861d3273ade36bd7e256a893d912dac
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 5c3751767271..09789cc48f05 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -114,6 +114,8 @@
+ 
+ - `lxde` scope has been removed, and its packages have been moved the top-level.
+ 
++- `pulsemeeter` has been updated to `2.0.0`. The configuration file from older versions has to be deleted. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/theRealCarneiro/pulsemeeter/releases/tag/v2.0.0).
++
+ ## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
+index 64211a9dbbd7..1d02788682a3 100644
+--- a/pkgs/by-name/pu/pulsemeeter/package.nix
++++ b/pkgs/by-name/pu/pulsemeeter/package.nix
+@@ -2,43 +2,48 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
+-  libpulseaudio,
+   libappindicator,
+   gobject-introspection,
+-  wrapGAppsHook3,
++  wrapGAppsHook4,
+   callPackage,
+   bash,
++  pipewire,
++  gtk4,
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "pulsemeeter";
+-  version = "1.2.14";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "theRealCarneiro";
+     repo = "pulsemeeter";
+     tag = "v${version}";
+-    hash = "sha256-QTXVE5WvunsjLS8I1rgX34BW1mT1UY+cRxURwXiQp5A=";
++    hash = "sha256-hmQI+E6WmYOK7oN7zTmshFZgJ0UiN2KdZ6ZiXwxRpNs=";
+   };
+ 
+   build-system = with python3Packages; [
+     setuptools
++    babel
+   ];
+ 
+   dependencies = with python3Packages; [
+-    pulsectl
+     pygobject3
++    pydantic
++    pulsectl
++    pulsectl-asyncio
+   ];
+ 
+   nativeBuildInputs = [
+-    wrapGAppsHook3
++    wrapGAppsHook4
+     gobject-introspection
+   ];
+ 
+   buildInputs = [
+     libappindicator
+-    libpulseaudio
++    pipewire
+     bash
++    gtk4
+   ];
+ 
+   makeWrapperArgs = [
+@@ -52,7 +57,7 @@ python3Packages.buildPythonApplication rec {
+   passthru.tests.version = callPackage ./version-test.nix { inherit version; };
+ 
+   meta = {
+-    description = "Frontend of pulseaudio's routing capabilities, mimicking voicemeeter's workflow";
++    description = "Pulseaudio and pipewire audio mixer inspired by voicemeeter";
+     license = lib.licenses.mit;
+     homepage = "https://github.com/theRealCarneiro/pulsemeeter";
+     maintainers = with lib.maintainers; [
+diff --git a/pkgs/by-name/pu/pulsemeeter/version-test.nix b/pkgs/by-name/pu/pulsemeeter/version-test.nix
+index 4561918f144c..9ac6f12cafd8 100644
+--- a/pkgs/by-name/pu/pulsemeeter/version-test.nix
++++ b/pkgs/by-name/pu/pulsemeeter/version-test.nix
+@@ -27,7 +27,7 @@ pkgs.testers.runNixOSTest {
+     machine.wait_for_unit("default.target")
+     machine.succeed("su -- root -c 'systemctl start pulseaudio'")
+     machine.succeed("su -- alice -c 'mkdir -p /home/alice/.config/pulsemeeter'")
+-    version = machine.execute("su -- alice -c 'pulsemeeter -s | head -n 4 | tail -n 1'")
+-    assert version == (0, 'Pulsemeeter version: \x1b[1m${version}\x1b[0m\n')
++    version = machine.execute("su -- alice -c 'pulsemeeter -v'")
++    assert version == (0, '${version}\n')
+   '';
+ }
