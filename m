@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.103.15539 -> 1.103.25610
-Date: Sun, 24 Aug 2025 06:19:38 +0000
-Message-ID: <436370.merged.1756016378@nixpkgs.nixlore.dev>
-In-Reply-To: <436370@nixpkgs.nixlore.dev>
-References: <436370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.12 -> 3.16.13
+Date: Sun, 24 Aug 2025 06:20:44 +0000
+Message-ID: <436371.merged.1756016444@nixpkgs.nixlore.dev>
+In-Reply-To: <436371@nixpkgs.nixlore.dev>
+References: <436371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436370
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436371
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce933656a3666ee082e48a6758e39bf391ade1d8.
+Merged into master as 54411f5aca7fc452951472d58af51f134d00aeba.
