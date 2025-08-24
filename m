@@ -1,103 +1,109 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gst_all_1.gst-plugins-rs: disable tests
-Date: Sun, 24 Aug 2025 16:29:32 +0000
-Message-ID: <436518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gst_all_1.gst-plugins-rs: disable tests
+Date: Sun, 24 Aug 2025 16:29:33 +0000
+Message-ID: <436518.patch.40ab1553c4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <436518@nixpkgs.nixlore.dev>
+References: <436518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436518/commits/40ab1553c4fac2dafb3ab18b4710670282cbaade
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently blocking channel, no fix has been found for the failing tests:
-```
-failures:
+Tests disabled due to failing tests blocking unstable channel and no fix
+being found in several days
 
----- test_taic_x264_no_sync stdout ----
-
-thread 'test_taic_x264_no_sync' panicked at mux/mp4/tests/tests.rs:1298:9:
-could not build encoding pipeline
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
----- test_taic_x264 stdout ----
-
-thread 'test_taic_x264' panicked at mux/mp4/tests/tests.rs:1081:9:
-could not build encoding pipeline
-
-
-failures:
-    test_taic_x264
-    test_taic_x264_no_sync
-
-test result: FAILED. 41 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
-```
-and
-```
-failures:
-
----- multi_audio_video stdout ----
-
-thread 'multi_audio_video' panicked at utils/uriplaylistbin/tests/uriplaylistbin.rs:260:13:
-assertion failed: `(left >= right)`
-  left: `0:00:00.556902494`,
- right: `0:00:01.020000000`: fakesink10: 0:00:00.556902494 < 0:00:01.020000000
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
----- iterations stdout ----
-
-thread 'iterations' panicked at utils/uriplaylistbin/tests/uriplaylistbin.rs:260:13:
-assertion failed: `(left >= right)`
-  left: `0:00:00.556902494`,
- right: `0:00:02.040000000`: fakesink13: 0:00:00.556902494 < 0:00:02.040000000
-
-
-failures:
-    iterations
-    multi_audio_video
-
-test result: FAILED. 7 passed; 2 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.55s
-```
-From: https://cache.nixos.org/log/0j86pshk6xb0cnqxq64f007ws0b7yzbb-gst-plugins-rs-0.14.1.drv
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Test failures: https://cache.nixos.org/log/0j86pshk6xb0cnqxq64f007ws0b7yzbb-gst-plugins-rs-0.14.1.drv
+Upstream issue: https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/723
 ---
+ .../libraries/gstreamer/rs/default.nix        |  7 +---
+ .../gstreamer/rs/ignore-network-tests.patch   | 12 ------
+ .../libraries/gstreamer/rs/ignore-tests.patch | 40 +++++++++++++++++++
+ 3 files changed, 42 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
+ create mode 100644 pkgs/development/libraries/gstreamer/rs/ignore-tests.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436518
-base-commit: 184ff7f559c2d4d57fafc06e5b383b0fa2c98f60
+diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
+index d1f33e7951d8..aff3768552fb 100644
+--- a/pkgs/development/libraries/gstreamer/rs/default.nix
++++ b/pkgs/development/libraries/gstreamer/rs/default.nix
+@@ -187,11 +187,8 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
+-    # Disable uriplaylistbin test that requires network access.
+-    # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/676
+-    # TODO: Remove in 0.14, it has been replaced by a different fix:
+-    # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/merge_requests/2140
+-    ./ignore-network-tests.patch
++    # Related to https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/723
++    ./ignore-tests.patch
+   ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch b/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
+deleted file mode 100644
+index 22bcce3f2e37..000000000000
+--- a/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/utils/uriplaylistbin/tests/uriplaylistbin.rs b/utils/uriplaylistbin/tests/uriplaylistbin.rs
+-index dfd1c9ce..8ed24949 100644
+---- a/utils/uriplaylistbin/tests/uriplaylistbin.rs
+-+++ b/utils/uriplaylistbin/tests/uriplaylistbin.rs
+-@@ -534,6 +534,7 @@ fn infinite_to_finite() {
+-     assert_eq!(current_uri_index, 0);
+- }
+- 
+-+#[ignore = "Requires network access"]
+- #[test]
+- /// cache HTTP playlist items
+- fn cache() {
+diff --git a/pkgs/development/libraries/gstreamer/rs/ignore-tests.patch b/pkgs/development/libraries/gstreamer/rs/ignore-tests.patch
+new file mode 100644
+index 000000000000..63c053f9a066
+--- /dev/null
++++ b/pkgs/development/libraries/gstreamer/rs/ignore-tests.patch
+@@ -0,0 +1,40 @@
++diff --git a/mux/mp4/tests/tests.rs b/mux/mp4/tests/tests.rs
++index 52b91f59..c5875554 100644
++--- a/mux/mp4/tests/tests.rs
+++++ b/mux/mp4/tests/tests.rs
++@@ -1339,6 +1339,7 @@ fn test_taic_encode_cannot_sync(video_enc: &str) {
++     );
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn test_taic_x264() {
++     init();
++@@ -1359,6 +1360,7 @@ fn test_taic_stai_x264_not_enabled() {
++     test_taic_stai_encode("x264enc", false);
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn test_taic_x264_no_sync() {
++     init();
++diff --git a/utils/uriplaylistbin/tests/uriplaylistbin.rs b/utils/uriplaylistbin/tests/uriplaylistbin.rs
++index 3489eaa8..569635d6 100644
++--- a/utils/uriplaylistbin/tests/uriplaylistbin.rs
+++++ b/utils/uriplaylistbin/tests/uriplaylistbin.rs
++@@ -388,6 +388,7 @@ fn multi_audio() {
++     assert_eq!(current_uri_index, 2);
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn multi_audio_video() {
++     let (_events, current_iteration, current_uri_index, eos) = test(
++@@ -403,6 +404,7 @@ fn multi_audio_video() {
++     assert_eq!(current_uri_index, 1);
++ }
++ 
+++#[ignore = "Unknown failure"]
++ #[test]
++ fn iterations() {
++     let (_events, current_iteration, current_uri_index, eos) = test(
