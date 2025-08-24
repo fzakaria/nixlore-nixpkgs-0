@@ -1,19 +1,37 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logind: migrate to settings option
-Date: Sun, 24 Aug 2025 19:20:17 +0000
-Message-ID: <435407.r3149480752@nixpkgs.nixlore.dev>
-In-Reply-To: <435407@nixpkgs.nixlore.dev>
-References: <435407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
+Date: Sun, 24 Aug 2025 19:25:22 +0000
+Message-ID: <435096.c3218321011@nixpkgs.nixlore.dev>
+In-Reply-To: <435096@nixpkgs.nixlore.dev>
+References: <435096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435407#pullrequestreview-3149480752
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#issuecomment-3218321011
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, I'll leave it to the systemd team to merge.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Command: `nixpkgs-review pr 435096`
+Commit: `95cfbc3383cc7b7680fc4c5c74ea8e0ffdaf5d42`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- anytype
+- anytype-heart
+- bant
+- fcitx5-mozc
+- fcitx5-mozc-ut
+- mozc (ibus-engines.mozc)
+- mozc-ut (ibus-engines.mozc-ut)
+- perf_data_converter
+- protoc-gen-js
+- verible
+- veridian
