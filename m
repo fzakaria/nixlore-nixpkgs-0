@@ -1,104 +1,95 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/11]_simple-scan:_46.0_=E2=86=92_48.1?=
-Date: Sun, 24 Aug 2025 15:39:31 +0000
-Message-ID: <436507.patch.503e392247e5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/11]_librest=5F1=5F0:_0.9.1_=E2=86=92_0.10.2?=
+Date: Sun, 24 Aug 2025 15:39:32 +0000
+Message-ID: <436507.patch.f05a6901cb73@nixpkgs.nixlore.dev>
 In-Reply-To: <436507@nixpkgs.nixlore.dev>
 References: <436507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436507/commits/503e392247e5e59262b4a456ea14cd5ec4800d3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436507/commits/f05a6901cb7355b629db3326c4e86e21f6c54fab
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/simple-scan/-/compare/46.0...48.1
-
-Switch to fetchFromGitLab due to https://gitlab.gnome.org/GNOME/simple-scan/-/issues/488
+https://gitlab.gnome.org/GNOME/librest/-/compare/0.9.1...0.10.2
 ---
- pkgs/by-name/si/simple-scan/package.nix | 36 +++++++++----------------
- 1 file changed, 12 insertions(+), 24 deletions(-)
+ pkgs/development/libraries/librest/1.0.nix | 35 ++++------------------
+ 1 file changed, 5 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/by-name/si/simple-scan/package.nix b/pkgs/by-name/si/simple-scan/package.nix
-index 05d550d7d1f6..da3d143821fd 100644
---- a/pkgs/by-name/si/simple-scan/package.nix
-+++ b/pkgs/by-name/si/simple-scan/package.nix
-@@ -1,14 +1,12 @@
+diff --git a/pkgs/development/libraries/librest/1.0.nix b/pkgs/development/libraries/librest/1.0.nix
+index 128fd56a57e7..291be022365c 100644
+--- a/pkgs/development/libraries/librest/1.0.nix
++++ b/pkgs/development/libraries/librest/1.0.nix
+@@ -1,7 +1,6 @@
  {
    lib,
    stdenv,
--  fetchurl,
 -  fetchpatch,
-+  fetchFromGitLab,
+   fetchurl,
    meson,
    ninja,
-   pkg-config,
-   gettext,
-   itstool,
--  python3,
-   wrapGAppsHook4,
-   cairo,
-   gdk-pixbuf,
-@@ -22,35 +20,28 @@
-   libxml2,
-   sane-backends,
-   vala,
--  gnome,
-+  gitUpdater,
-   gobject-introspection,
+@@ -16,8 +15,8 @@
  }:
  
  stdenv.mkDerivation rec {
-   pname = "simple-scan";
--  version = "46.0";
-+  version = "48.1";
+-  pname = "rest";
+-  version = "0.9.1";
++  pname = "librest";
++  version = "0.10.2";
  
--  src = fetchurl {
--    url = "mirror://gnome/sources/simple-scan/${lib.versions.major version}/simple-scan-${version}.tar.xz";
--    hash = "sha256-wW5lkBQv5WO+UUMSKzu7U/awCn2p2VL2HEf6Jve08Kk=";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = "simple-scan";
-+    tag = version;
-+    hash = "sha256-Y+uVAW0jpXJgadP6CjG8zeLgikFY2Pm0z4TZoyYK4+g=";
+   outputs = [
+     "out"
+@@ -26,22 +25,10 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "kmalwQ7OOD4ZPft/+we1CcwfUVIauNrXavlu0UISwuM=";
++    url = "mirror://gnome/sources/librest/${lib.versions.majorMinor version}/librest-${version}.tar.xz";
++    sha256 = "e2y5Ers6Is+n3PAFkl3LYogwJNsMCQmUhufWhRGFybg=";
    };
  
 -  patches = [
--    # simple-scan: Use RDNN app ID
--    # https://gitlab.gnome.org/GNOME/simple-scan/-/issues/390
+-    # Pick up MR 30 (https://gitlab.gnome.org/GNOME/librest/-/merge_requests/30) to fix GOA crashes with libsoup 3
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/simple-scan/-/commit/c09a6def153e52494072a36233c7e7b3307b67bf.patch";
--      hash = "sha256-deyssrsVwPAfT5ru6c0LFwR2pEFnZ0v8wMqoi96tw8s=";
+-      url = "https://gitlab.gnome.org/GNOME/librest/-/commit/fbad64abe28a96f591a30e3a5d3189c10172a414.patch";
+-      hash = "sha256-r8+h84Y/AdM1IOMRcBVwDvfqapqOY8ZtRXdOIQvFR9w=";
+-    })
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/librest/-/commit/8049048a0f7d52b3f4101c7123797fed099d4cc8.patch";
+-      hash = "sha256-AMhHKzzOoTIlkRwN4KfUwdhxlqvtRgiVjKRfnG7KZwc=";
 -    })
 -  ];
 -
+   strictDeps = true;
+   depsBuildBuild = [ pkg-config ];
    nativeBuildInputs = [
-     meson
-     ninja
-     gettext
-     itstool
-     pkg-config
--    python3
-     wrapGAppsHook4
-     libxml2
-     gobject-introspection # For setup hook
-@@ -70,15 +61,12 @@ stdenv.mkDerivation rec {
-     sane-backends
+@@ -67,18 +54,6 @@ stdenv.mkDerivation rec {
+     "-Dca_certificates_path=/etc/ssl/certs/ca-certificates.crt"
    ];
  
 -  postPatch = ''
--    patchShebangs data/meson_compile_gschema.py
+-    # https://gitlab.gnome.org/GNOME/librest/-/merge_requests/19
+-    substituteInPlace meson.build \
+-      --replace "con." "conf."
+-
+-    # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
+-    # it should be a build-time dep for build
+-    # TODO: send upstream
+-    substituteInPlace docs/meson.build \
+-      --replace "'gi-docgen', ver" "'gi-docgen', native:true, ver"
 -  '';
 -
-   doCheck = true;
+   postFixup = ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+     moveToOutput "share/doc" "$devdoc"
+@@ -88,7 +63,7 @@ stdenv.mkDerivation rec {
  
    passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "simple-scan";
-+    updateScript = gitUpdater {
-+      # Ignore tags like 48.1-2, which actually does not introduce any changes.
-+      ignoredVersions = "-";
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "librest";
+       attrPath = "librest_1_0";
+       versionPolicy = "odd-unstable";
      };
-   };
- 
