@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flix: 0.60.0 -> 0.62.0
-Date: Sun, 24 Aug 2025 14:08:59 +0000
-Message-ID: <436482.patch.5fd65222dfde@nixpkgs.nixlore.dev>
-In-Reply-To: <436482@nixpkgs.nixlore.dev>
-References: <436482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebp: set meta.pkgConfigModules
+Date: Sun, 24 Aug 2025 14:14:31 +0000
+Message-ID: <436468.rc2296679493@nixpkgs.nixlore.dev>
+In-Reply-To: <436468.patch.513698386816@nixpkgs.nixlore.dev>
+References: <436468@nixpkgs.nixlore.dev> <436468.patch.513698386816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436482/commits/5fd65222dfde8e416cea895d4391f4d2c5bec34f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436468#discussion_r2296679493
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libwebp/package.nix b/pkgs/by-name/li/libwebp/package.nix
+> @@ -79,6 +81,7 @@ stdenv.mkDerivation rec {
+>        ;
+>      inherit (python3.pkgs) pillow imread;
+>      haskell-webp = haskellPackages.webp;
+> +    pkg-config = testers.hasPkgConfigModules { package = libwebp; };
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index 22db5a4ab256..0b85a7f7a726 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.60.0";
-+  version = "0.62.0";
- 
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-mSCxB8m060K/F8b1VhQbTMjtv//feS3pobxShFBc08U=";
-+    sha256 = "sha256-YUFeEeDpgRQ9nciOMtyoFjEJ81D8ATQFBgb1H707FtM=";
-   };
- 
-   dontUnpack = true;
+I'd argue that, even if the other tests are doing this effectively, we should *still* do it right here and use `finalAttrs.finalPackage`. Especially because there are separate variants of this test depending on `libwebpmuxSupport`. But I'd also say the same thing about the other PR.
+
+It would technically be out of scope for this PR, but a welcome improvement, to override the other three packages in `passthru.tests` to be passed as `libwebp = finalAttrs.finalPackage`, too.
