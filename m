@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-tar: force '-std=c89' so it builds with recent compilers
-Date: Sun, 24 Aug 2025 17:02:03 +0000
-Message-ID: <436514.c3218239684@nixpkgs.nixlore.dev>
-In-Reply-To: <436514@nixpkgs.nixlore.dev>
-References: <436514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unstructured: 0.18.12 -> 0.18.13
+Date: Sun, 24 Aug 2025 17:09:45 +0000
+Message-ID: <436406.merged.1756055385@nixpkgs.nixlore.dev>
+In-Reply-To: <436406@nixpkgs.nixlore.dev>
+References: <436406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436514#issuecomment-3218239684
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436406
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #357774 and #304628 are related to this, but I think we should fix this derivation, while the other PRs are still worked on.
+Merged into master as 25845a52fee515073b0bcf8503ed0f2f78ce89a5.
