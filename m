@@ -1,66 +1,129 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdePackages.sierra-breeze-enhanced: migrate to by-name, switch to unstable qt6
-Date: Sun, 24 Aug 2025 15:10:01 +0000
-Message-ID: <436501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdePackages.sierra-breeze-enhanced: migrate to by-name, switch to qt6 unstable
+Date: Sun, 24 Aug 2025 15:10:02 +0000
+Message-ID: <436501.patch.14b05bf9938e@nixpkgs.nixlore.dev>
+In-Reply-To: <436501@nixpkgs.nixlore.dev>
+References: <436501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436501/commits/14b05bf9938e2426fc662b3e9f8f8e3f5beb9462
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates the Sierra Breeze Enhanced KDE window decoration package in Nixpkgs. It migrates the package to the by-name directory, updates it to a newer git revision, and adds support for automated updates. The most significant changes are outlined below.
-
-**Migration and Update of Sierra Breeze Enhanced:**
-
-* Moved the package definition from `pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix` to `pkgs/by-name/si/sierra-breeze-enhanced/package.nix` and updated references in `pkgs/top-level/qt6-packages.nix` to point to the new location.
-
-* Updated the package to a newer, unstable git revision (`4a4f085...`) with a new version string (`2.1.1-unstable-2025-10-14`).
-* Changed the `changelog` URL to compare the previous release with the current git revision for more accurate change tracking.
-
-**Automation Improvements:**
-
-* Added a `passthru.updateScript` using `unstableGitUpdater` to enable automated updates from the `master` branch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../si/sierra-breeze-enhanced/package.nix     | 41 +++++++++++++++++++
+ .../sierra-breeze-enhanced/default.nix        | 41 -------------------
+ pkgs/top-level/qt6-packages.nix               |  2 +-
+ 3 files changed, 42 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/si/sierra-breeze-enhanced/package.nix
+ delete mode 100644 pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436501
-base-commit: f06c5c86b0c499678806b3934ef833f6ed3056da
+diff --git a/pkgs/by-name/si/sierra-breeze-enhanced/package.nix b/pkgs/by-name/si/sierra-breeze-enhanced/package.nix
+new file mode 100644
+index 000000000000..0014f68370cb
+--- /dev/null
++++ b/pkgs/by-name/si/sierra-breeze-enhanced/package.nix
+@@ -0,0 +1,41 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  extra-cmake-modules,
++  wrapQtAppsHook,
++  kwin,
++  lib,
++}:
++stdenv.mkDerivation rec {
++  pname = "sierra-breeze-enhanced";
++  version = "2.1.1-unstable-2025-10-14";
++
++  src = fetchFromGitHub {
++    owner = "kupiqu";
++    repo = "SierraBreezeEnhanced";
++    rev = "4a4f085aa5c48ad11071dee4e92289c2cc4a36cd";
++    hash = "sha256-dOIC2EQqninEIktVK6dLctzN/IiQIRvp1Qmcop9h7Dw=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    wrapQtAppsHook
++  ];
++  buildInputs = [ kwin ];
++
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_PREFIX=$out"
++    "-DBUILD_TESTING=OFF"
++    "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON"
++  ];
++
++  meta = {
++    description = "OSX-like window decoration for KDE Plasma written in C++";
++    homepage = "https://github.com/kupiqu/SierraBreezeEnhanced";
++    changelog = "https://github.com/kupiqu/SierraBreezeEnhanced/releases/tag/V${version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ A1ca7raz ];
++  };
++}
+diff --git a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix b/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
+deleted file mode 100644
+index 835c51aaa9d8..000000000000
+--- a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  extra-cmake-modules,
+-  wrapQtAppsHook,
+-  kwin,
+-  lib,
+-}:
+-stdenv.mkDerivation rec {
+-  pname = "sierra-breeze-enhanced";
+-  version = "2.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "kupiqu";
+-    repo = "SierraBreezeEnhanced";
+-    rev = if version == "2.1.1" then "V.2.1.1" else "V${version}";
+-    hash = "sha256-7mQnJCQr/zm9zEdg2JPr7jQn8uajyCXvyYRQZWxG+Q8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-    wrapQtAppsHook
+-  ];
+-  buildInputs = [ kwin ];
+-
+-  cmakeFlags = [
+-    "-DCMAKE_INSTALL_PREFIX=$out"
+-    "-DBUILD_TESTING=OFF"
+-    "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON"
+-  ];
+-
+-  meta = {
+-    description = "OSX-like window decoration for KDE Plasma written in C++";
+-    homepage = "https://github.com/kupiqu/SierraBreezeEnhanced";
+-    changelog = "https://github.com/kupiqu/SierraBreezeEnhanced/releases/tag/V${version}";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ A1ca7raz ];
+-  };
+-}
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index 42d87e0f4d62..dad5469734b7 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -142,7 +142,7 @@ makeScopeWithSplicing' {
+       sddm = kdePackages.callPackage ../applications/display-managers/sddm { };
+ 
+       sierra-breeze-enhanced =
+-        kdePackages.callPackage ../data/themes/kwin-decorations/sierra-breeze-enhanced
++        kdePackages.callPackage ../by-name/si/sierra-breeze-enhanced/package.nix
+           { };
+ 
+       signond = callPackage ../development/libraries/signond { };
