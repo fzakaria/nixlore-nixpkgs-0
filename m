@@ -1,27 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmgui: init at 1.0.0
-Date: Sun, 24 Aug 2025 20:02:45 +0000
-Message-ID: <436160.rc2296788727@nixpkgs.nixlore.dev>
-In-Reply-To: <436160.patch.e91003d551ec@nixpkgs.nixlore.dev>
-References: <436160@nixpkgs.nixlore.dev> <436160.patch.e91003d551ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: 1.106.0-66192 -> 1.109.0-67185
+Date: Sun, 24 Aug 2025 20:15:27 +0000
+Message-ID: <436287.r3149493068@nixpkgs.nixlore.dev>
+In-Reply-To: <436287@nixpkgs.nixlore.dev>
+References: <436287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436160#discussion_r2296788727
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436287#pullrequestreview-3149493068
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nmcli/default.nix b/pkgs/development/python-modules/nmcli/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ushiboy";
-> +    repo = "nmcli";
-> +    tag = "v${version}";
-> +    hash = "sha256-1gVj4WfTx1NcoyWA9OK5EyGze9hmrXV0Mq50C1S3bfM=";
-> +  };
-> +
+Approved.
 
-You also seem to have forgotten the patching of the `nmcli` path here, you do need to add that back.
+Confirmed the hash, no real build to test anyway since it is a binary package.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
