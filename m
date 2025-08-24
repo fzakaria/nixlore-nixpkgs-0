@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] waydroid: 1.5.2 -> 1.5.4
-Date: Sun, 24 Aug 2025 06:37:05 +0000
-Message-ID: <436378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waydroid: 1.5.2 -> 1.5.4
+Date: Sun, 24 Aug 2025 06:37:06 +0000
+Message-ID: <436378.patch.9972f436d9b2@nixpkgs.nixlore.dev>
+In-Reply-To: <436378@nixpkgs.nixlore.dev>
+References: <436378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436378/commits/9972f436d9b23cf0ad0102152d9b8a6eb9053c29
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420510.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2c899485e2fd678dc462694d0158d3cbf2f35b63)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436378
-base-commit: a456165572c75e3ad89821ae2a2dd6e3e6455e05
+ pkgs/by-name/wa/waydroid/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
+index 446c15d1bf83..7c69c637fe9c 100644
+--- a/pkgs/by-name/wa/waydroid/package.nix
++++ b/pkgs/by-name/wa/waydroid/package.nix
+@@ -21,14 +21,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "waydroid";
+-  version = "1.5.2";
++  version = "1.5.4";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "waydroid";
+     repo = "waydroid";
+     tag = version;
+-    hash = "sha256-wDLnkHcVdHqjaR1Sfu+bhfZO2nfHadG3LgJtYJw6bsQ=";
++    hash = "sha256-K4uJ9MVmr5+7O1em1yUJXZj6H8bpfm2ZAE2uqgiyDBQ=";
+   };
+ 
+   patches = [
