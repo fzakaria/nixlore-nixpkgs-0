@@ -1,19 +1,34 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
-Date: Sun, 24 Aug 2025 01:47:57 +0000
-Message-ID: <435142.r3149068899@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 01:50:09 +0000
+Message-ID: <435142.c3217580636@nixpkgs.nixlore.dev>
 In-Reply-To: <435142@nixpkgs.nixlore.dev>
 References: <435142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142#pullrequestreview-3149068899
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142#issuecomment-3217580636
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Seems good to me, but it's best to wait for a Yazi maintainer to review this as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Command: `nixpkgs-review pr 435142`
+Commit: `b2782b4176d0774847cbc0b0ed7b1b3793510ea7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.recycle-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.recycle-bin
