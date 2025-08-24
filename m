@@ -1,29 +1,52 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
-Date: Sat, 23 Aug 2025 23:37:34 +0000
-Message-ID: <434791.rc2296376185@nixpkgs.nixlore.dev>
-In-Reply-To: <434791.patch.d636fc577b78@nixpkgs.nixlore.dev>
-References: <434791@nixpkgs.nixlore.dev> <434791.patch.d636fc577b78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2025.3.0 -> 2025.6.0
+Date: Sun, 24 Aug 2025 02:06:02 +0000
+Message-ID: <434721.rc2296436563@nixpkgs.nixlore.dev>
+In-Reply-To: <434721.patch.447aaff2fd16@nixpkgs.nixlore.dev>
+References: <434721@nixpkgs.nixlore.dev> <434721.patch.447aaff2fd16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#discussion_r2296376185
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434721#discussion_r2296436563
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-> @@ -26,10 +26,10 @@ let
->    darwinSource = triliumSource "macos";
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -87,7 +129,7 @@ buildNpmPackage {
+>      hash = "sha256-NxkVMsfLzdzifdn+f0C6mBJGd1oLwcMTAIXv+gBG7rI=";
+>    };
 >  
->    # exposed like this for update.sh
-> -  x86_64-linux.sha256 = "12ms6knzaawryf7qisfnj5fj7v1icvkq7r0fpw55aajm7y0mpmf0";
-> -  aarch64-linux.sha256 = "0qgvasic531crlckwqn8mm9aimm7kliab2y7i264k60pb8h5spmp";
-> -  x86_64-darwin.sha256 = "1dam3ig7z21vi6icd4ww46smgn4d7kis3r51h0r5cvi8mc9ahq1i";
-> -  aarch64-darwin.sha256 = "0wysa3kacxryv1g1rmqm4ikjv9hfp1bqjcv1yn8drsi80zscm4lj";
-> +  x86_64-linux.sha256 = "sha256-GrREVY6P9L0ymH6QbXdtOm3mNzFD3u8HAOWDI7/x1VU=";
+> -  npmDepsHash = "sha256-GWkyRlizPSA72WwoY+mRLwaMeD/SXdo6oUVwsd2gp7c=";
+> +  npmDepsHash = "sha256-4Zr+8ANZJ9XX2umY/SY7BrEHPheVelFSeZipgOaW6bI==";
 
-```suggestion
-  x86_64-linux.hash = "sha256-GrREVY6P9L0ymH6QbXdtOm3mNzFD3u8HAOWDI7/x1VU=";
+This time the npmDepsHash got updated but versions above was left at 2025.3.0 :grin: 
+(from your original patch)
 ```
-And `inherit hash` on `trilliumSource`.
+diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+index 7372e17a8344..2338f5c841ee 100644
+--- a/pkgs/by-name/cr/cryptpad/package.nix
++++ b/pkgs/by-name/cr/cryptpad/package.nix
+@@ -11,10 +11,11 @@
+   nodejs,
+   rdfind,
+   unzip,
++  nix-update-script,
+ }:
+ 
+ let
+-  version = "2025.3.0";
++  version = "2025.6.0";
+   # nix version of install-onlyoffice.sh
+   # a later version could rebuild from sdkjs/web-apps as per
+   # https://github.com/cryptpad/onlyoffice-builds/blob/main/build.sh
+@@ -126,7 +127,7 @@ buildNpmPackage {
+     owner = "cryptpad";
+     repo = "cryptpad";
+     rev = version;
+-    hash = "sha256-NxkVMsfLzdzifdn+f0C6mBJGd1oLwcMTAIXv+gBG7rI=";
++    hash = "sha256-R8Oonrnb1tqvl1zTkWv5Xv/f8bFtUljD6X/re72IvsU=";
+   };
+ 
+   npmDepsHash = "sha256-4Zr+8ANZJ9XX2umY/SY7BrEHPheVelFSeZipgOaW6bI==";
+```
