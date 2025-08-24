@@ -1,22 +1,22 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-later: remove
-Date: Sun, 24 Aug 2025 18:25:07 +0000
-Message-ID: <436531.rc2296761518@nixpkgs.nixlore.dev>
-In-Reply-To: <436531.rc2296757925@nixpkgs.nixlore.dev>
-References: <436531@nixpkgs.nixlore.dev> <436531.rc2296757925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.triton: always support ROCm
+Date: Sun, 24 Aug 2025 18:26:03 +0000
+Message-ID: <436500.rc2296761754@nixpkgs.nixlore.dev>
+In-Reply-To: <436500.rc2296697927@nixpkgs.nixlore.dev>
+References: <436500@nixpkgs.nixlore.dev> <436500.rc2296697927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436531#discussion_r2296761518
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436500#discussion_r2296761754
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -78,7 +78,6 @@ mapAliases ({
->    amiibo-py = throw "amiibo-py has been removed because the upstream repository was removed"; # Added 2025-01-13
->    ansible-base = throw "ansible-base has been removed, because it is end of life"; # added 2022-03-30
->    ansible-doctor = throw "ansible-doctor has been promoted to a top-level attribute name: `pkgs.ansible-doctor`"; # Added 2023-05-16
-> -  ansible-later = throw "ansible-later has been promoted to a top-level attribute name: `pkgs.ansible-later`"; # Added 2023-05-16
+> diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+> @@ -23,8 +23,6 @@
+>    torchWithRocm,
+>    zlib,
+>    cudaSupport ? config.cudaSupport,
+> -  rocmSupport ? config.rocmSupport,
 
-Oh, gotcha! Will do :+1:
+I guess "1 release cycle" deprecation period is still a common courtesy, but otherwise no we don't?
