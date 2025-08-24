@@ -1,55 +1,32 @@
-From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
+From: "Plume" <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] lib.attrsets.{genAttrs,genAttrs'}: add tests
-Date: Sun, 24 Aug 2025 10:35:34 +0000
-Message-ID: <436434.patch.4bac4d8e82e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Update lib/attrsets.nix
+Date: Sun, 24 Aug 2025 10:35:35 +0000
+Message-ID: <436434.patch.36f36bfcb6a7@nixpkgs.nixlore.dev>
 In-Reply-To: <436434@nixpkgs.nixlore.dev>
 References: <436434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436434/commits/4bac4d8e82e0d9192f4e41dcf63b49b84620d0d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436434/commits/36f36bfcb6a753c2d0d1ac1381662edfdbcb2edf
 X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Johannes Kirschbauer <hsjobeki+github@gmail.com>
 ---
- lib/tests/misc.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ lib/attrsets.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index d9a72b29f2f4..1509846622e7 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -1936,6 +1936,32 @@ runTests {
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index f35d31be690a..ccc68f1f8996 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -1230,7 +1230,7 @@ rec {
  
-   # ATTRSETS
+     `f`
  
-+  testGenAttrs = {
-+    expr = attrsets.genAttrs [ "foo" "bar" ] (name: "x_" + name);
-+    expected = {
-+      foo = "x_foo";
-+      bar = "x_bar";
-+    };
-+  };
-+  testGenAttrs' = {
-+    expr = attrsets.genAttrs' [ "foo" "bar" ] (s: nameValuePair ("x_" + s) ("y_" + s));
-+    expected = {
-+      x_foo = "y_foo";
-+      x_bar = "y_bar";
-+    };
-+  };
-+  testGenAttrs'Example2 = {
-+    expr = attrsets.genAttrs' [
-+      {
-+        x = "foo";
-+        y = "baz";
-+      }
-+    ] (s: lib.nameValuePair ("x_" + s.x) ("y_" + s.y));
-+    expected = {
-+      x_foo = "y_baz";
-+    };
-+  };
-+
-   testConcatMapAttrs = {
-     expr =
-       concatMapAttrs
+-    : A function, given the a string s from the list xs, returns a new `nameValuePair`.
++    : A function, given a string `s` from the list `xs`, returns a new `nameValuePair`.
+ 
+     # Type
+ 
