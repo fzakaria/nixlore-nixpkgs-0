@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyinstrument: 5.1.0 -> 5.1.1
-Date: Sun, 24 Aug 2025 14:42:32 +0000
-Message-ID: <434887.merged.1756046552@nixpkgs.nixlore.dev>
-In-Reply-To: <434887@nixpkgs.nixlore.dev>
-References: <434887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minefair: init at 1.5.0
+Date: Sun, 24 Aug 2025 14:58:13 +0000
+Message-ID: <435044.c3218169622@nixpkgs.nixlore.dev>
+In-Reply-To: <435044@nixpkgs.nixlore.dev>
+References: <435044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434887
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044#issuecomment-3218169622
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5af339e0912ac4f5c083e0cae1cb8a1ef3971c6e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435044`
+Commit: `815b37425f8365c621c6217c3aa4f3bc1be8d8b4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minefair
