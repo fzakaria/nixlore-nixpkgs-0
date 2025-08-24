@@ -1,57 +1,75 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glitchtip: fix dependencies
-Date: Sun, 24 Aug 2025 14:54:12 +0000
-Message-ID: <436494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.oracledb: fix build and modernize
+Date: Sun, 24 Aug 2025 14:54:13 +0000
+Message-ID: <436494.patch.6499992bd349@nixpkgs.nixlore.dev>
+In-Reply-To: <436494@nixpkgs.nixlore.dev>
+References: <436494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436494/commits/6499992bd3498d95d5493a5913a091b769e2cfc8
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These two packages were broken, causing `glitchtip` to not build properly. Now the package does build and run properly.
-
-Also, the `oracledb` source was switched to git fetching, for better reliability. `pythonRelaxDeps` did not work to fix the cython dependency, so I used the `postPatch` hook instead.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/oracledb/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436494
-base-commit: bb713207bce29839b3ce2839775e70a7ca530395
+diff --git a/pkgs/development/python-modules/oracledb/default.nix b/pkgs/development/python-modules/oracledb/default.nix
+index e0ea963e9d4e..e1957ef0cf5c 100644
+--- a/pkgs/development/python-modules/oracledb/default.nix
++++ b/pkgs/development/python-modules/oracledb/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
+   cryptography,
+   cython,
+-  fetchPypi,
++  fetchFromGitHub,
+   pythonOlder,
+   setuptools,
+   wheel,
+@@ -14,13 +14,21 @@ buildPythonPackage rec {
+   version = "3.3.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-6DDTVEoVeClryqVMboyK4QpYx9tGfFKMSyetv5yLTLA=";
++  src = fetchFromGitHub {
++    owner = "oracle";
++    repo = "python-oracledb";
++    tag = "v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-SHIEl4pzuQBJ02KRPmOydFtmVD9qF3LGk9WPiDSpVzQ=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "cython == 3.1" "cython"
++  '';
++
+   build-system = [
+     cython
+     setuptools
+@@ -34,14 +42,14 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "oracledb" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python driver for Oracle Database";
+     homepage = "https://oracle.github.io/python-oracledb";
+     changelog = "https://github.com/oracle/python-oracledb/blob/v${version}/doc/src/release_notes.rst";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       asl20 # and or
+       upl
+     ];
+-    maintainers = with maintainers; [ harvidsen ];
++    maintainers = with lib.maintainers; [ harvidsen ];
+   };
+ }
