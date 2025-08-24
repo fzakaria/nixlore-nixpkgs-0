@@ -1,32 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.attrsets.genAttrs': init
-Date: Sun, 24 Aug 2025 12:32:14 +0000
-Message-ID: <436434.rc2296643063@nixpkgs.nixlore.dev>
-In-Reply-To: <436434.patch.301abe827ba5@nixpkgs.nixlore.dev>
-References: <436434@nixpkgs.nixlore.dev> <436434.patch.301abe827ba5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle{,_7,_8,_9}{,-unwrapped}: remove callPackage from all-packages.nix
+Date: Sun, 24 Aug 2025 12:33:26 +0000
+Message-ID: <436358.rc2296643477@nixpkgs.nixlore.dev>
+In-Reply-To: <436358.rc2296582685@nixpkgs.nixlore.dev>
+References: <436358@nixpkgs.nixlore.dev> <436358.rc2296582685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436434#discussion_r2296643063
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436358#discussion_r2296643477
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1218,6 +1218,39 @@ rec {
-> [...]
-> +    `f`
-> +
-> +    : A function, given the a string s from the list xs, returns a new `nameValuePair`.
-> +
-> +    # Type
-> +
-> +    ```
-> +    genAttrs' :: [ String ] -> (String -> { name :: String; value :: Any; }) -> AttrSet
+> diff --git a/pkgs/by-name/gr/gradle-unwrapped/package.nix b/pkgs/by-name/gr/gradle-unwrapped/package.nix
+> @@ -0,0 +1,5 @@
+> +{
+> +  gradle_8-unwrapped,
+> +  ...
+> +}@args:
+> +gradle_8-unwrapped.override args
 
-the types here are not correct currently. this lambda unlike `genAttrs` would allow for things other then a list of strings. for example
+I clarified what I meant there.
 
-```nix
-genAttrs' [ { x = "foo"; y = "baz"; } ] (s: lib.nameValuePair ("x_" + s.x) ("y_" + s.y))
-=> { x_foo = "y_baz"; }
-```
+Honestly I hate out-of-band version overrides in package arguments that obscure what version is being used anyway though.
+
+But this definitely feels excessive. Does the `override` hack here even work?
