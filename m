@@ -1,13 +1,13 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codex: 0.22.0 -> 0.23.0
-Date: Sun, 24 Aug 2025 10:30:15 +0000
-Message-ID: <435576.rc2296605204@nixpkgs.nixlore.dev>
-In-Reply-To: <435576.patch.8ffe606188d6@nixpkgs.nixlore.dev>
-References: <435576@nixpkgs.nixlore.dev> <435576.patch.8ffe606188d6@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 10:36:44 +0000
+Message-ID: <435576.rc2296606950@nixpkgs.nixlore.dev>
+In-Reply-To: <435576.rc2296605204@nixpkgs.nixlore.dev>
+References: <435576@nixpkgs.nixlore.dev> <435576.rc2296605204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435576#discussion_r2296605204
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435576#discussion_r2296606950
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--skip=overrides_turn_context_but_keeps_cached_prefix_and_key_constant"
 > +    "--skip=per_turn_overrides_keep_cached_prefix_and_key_constant"
 
-Built fine for me without skipping these tests (on x86_64-linux).
+I think, that most of the test issues are darwin specific. However, I didn't investigate much.
