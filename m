@@ -1,48 +1,31 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python313Packages.docling: 2.43.0 -> 2.47.1
-Date: Sun, 24 Aug 2025 00:38:54 +0000
-Message-ID: <436319.patch.a120ad68aad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python313Packes.docling: disable tests that access network
+Date: Sun, 24 Aug 2025 00:38:55 +0000
+Message-ID: <436319.patch.6e17d1560a09@nixpkgs.nixlore.dev>
 In-Reply-To: <436319@nixpkgs.nixlore.dev>
 References: <436319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436319/commits/a120ad68aad1d8c9a0fad127c25fbda66ee2f1b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436319/commits/6e17d1560a09a8a13d9a4c21212cf82b7773dadd
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/docling/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/docling/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/docling/default.nix b/pkgs/development/python-modules/docling/default.nix
-index 54731e8bcb56..2392c0754e34 100644
+index 2392c0754e34..aa0d05259557 100644
 --- a/pkgs/development/python-modules/docling/default.nix
 +++ b/pkgs/development/python-modules/docling/default.nix
-@@ -52,14 +52,14 @@
+@@ -169,6 +169,8 @@ buildPythonPackage rec {
+     "test_confidence"
+     "test_e2e_webp_conversions"
+     "test_asr_pipeline_conversion"
++    "test_threaded_pipeline"
++    "test_pipeline_comparison"
  
- buildPythonPackage rec {
-   pname = "docling";
--  version = "2.43.0";
-+  version = "2.47.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling";
-     tag = "v${version}";
--    hash = "sha256-fMLED97DhfHp74GVDtdPXrJvfpKw6bOvQAaGTWZrPyE=";
-+    hash = "sha256-U82hGvWXkKwZ4um0VevVoYiIfzswu5hLDYvxtqJqmHU=";
-   };
- 
-   build-system = [
-@@ -101,6 +101,8 @@ buildPythonPackage rec {
-   ];
- 
-   pythonRelaxDeps = [
-+    "lxml"
-+    "pypdfium2"
-     "pillow"
-   ];
- 
+     # AssertionError: pred_itxt==true_itxt
+     "test_e2e_valid_csv_conversions"
