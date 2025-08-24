@@ -1,21 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Fix Python deps, the third time
-Date: Sun, 24 Aug 2025 23:26:52 +0000
-Message-ID: <436516.r3149547810@nixpkgs.nixlore.dev>
-In-Reply-To: <436516@nixpkgs.nixlore.dev>
-References: <436516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.20.12 -> 1.21.0-rc.7
+Date: Sun, 24 Aug 2025 23:32:36 +0000
+Message-ID: <436539.c3218451946@nixpkgs.nixlore.dev>
+In-Reply-To: <436539@nixpkgs.nixlore.dev>
+References: <436539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436516#pullrequestreview-3149547810
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436539#issuecomment-3218451946
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can't we just wait a little longer for the actual `1.21.0` stable release?
 
-`qemu-user` currently does not start natively built either, giving an error like `/nix/store/qil3nqnisxb8kmpjfp3i50wgfgdbhh76-qemu-user-10.0.3/bin/qemu-aarch64: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory`
-
-This fixes that, not just cross. I also built it cross and tested that it starts at least without error.
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+Normally I wouldn't propose an RC, but we don't know when the `1.21.0` stable release will be. And this change does help us get towards our goal of getting off .NET 7.
