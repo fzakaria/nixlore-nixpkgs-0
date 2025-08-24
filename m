@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] workflows/test: init
-Date: Sun, 24 Aug 2025 10:15:04 +0000
-Message-ID: <435547.c3217995883@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 10:52:28 +0000
+Message-ID: <435547.c3218014701@nixpkgs.nixlore.dev>
 In-Reply-To: <435547@nixpkgs.nixlore.dev>
 References: <435547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3217995883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435547#issuecomment-3218014701
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #436428
+Seems like I missed passing some permissions for the `test` workflow: https://github.com/NixOS/nixpkgs/actions/runs/17187479040
+
+Interesting that this didn't happen in here, but only in the *next* PR touching the workflow files.
