@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vcver: 0.2.12 -> 0.2.0
-Date: Sun, 24 Aug 2025 18:43:18 +0000
-Message-ID: <436545.patch.b6518d7a2a19@nixpkgs.nixlore.dev>
-In-Reply-To: <436545@nixpkgs.nixlore.dev>
-References: <436545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.triton: always support ROCm
+Date: Sun, 24 Aug 2025 18:44:26 +0000
+Message-ID: <436500.c3218297382@nixpkgs.nixlore.dev>
+In-Reply-To: <436500@nixpkgs.nixlore.dev>
+References: <436500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436545/commits/b6518d7a2a1974c2fb7b5b714c15d4a310aa5c28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436500#issuecomment-3218297382
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vcver/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Late-binding ROCm sounds great! UX question: AFAIU in the current implementation the user is expected to know they need to start Python with ROCM_PATH set; how do you see us communicating or alleviating that?
 
-diff --git a/pkgs/development/python-modules/vcver/default.nix b/pkgs/development/python-modules/vcver/default.nix
-index d1f5d20566f4..b28b1bf6cca5 100644
---- a/pkgs/development/python-modules/vcver/default.nix
-+++ b/pkgs/development/python-modules/vcver/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage {
-   pname = "vcver";
--  version = "0.2.12";
-+  version = "0.2.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+For libamdhip64: it can pick it up from `hipconfig` in path too. `clr` provides hipconfig in PATH and sets HIP_PATH so I think in typical usage there's no change needed at the use site.
+
+A case that could break is nixpkgs with `enableRocm = true` + python3 + triton + no other ROCm packages. Release notes entry calling this out?
