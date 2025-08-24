@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartz-wm: 1.3.1 -> 1.3.2; modernize
-Date: Sun, 24 Aug 2025 14:31:33 +0000
-Message-ID: <435463.rc2296685221@nixpkgs.nixlore.dev>
-In-Reply-To: <435463.patch.4a3a6d3c8f50@nixpkgs.nixlore.dev>
-References: <435463@nixpkgs.nixlore.dev> <435463.patch.4a3a6d3c8f50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcd_3_4: remove
+Date: Sun, 24 Aug 2025 16:27:18 +0000
+Message-ID: <435349.reopened.1756052838@nixpkgs.nixlore.dev>
+In-Reply-To: <435349@nixpkgs.nixlore.dev>
+References: <435349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435463#discussion_r2296685221
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435349
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/quartz-wm/default.nix b/pkgs/servers/x11/quartz-wm/default.nix
-> @@ -31,9 +33,11 @@ stdenv.mkDerivation {
->      xorg.libXext
-
-These can be direction imported, without `xorg` namespace
+Reopened.
