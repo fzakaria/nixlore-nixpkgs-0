@@ -1,129 +1,93 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kdePackages.sierra-breeze-enhanced: migrate to by-name, switch to qt6 unstable
-Date: Sun, 24 Aug 2025 15:10:02 +0000
-Message-ID: <436501.patch.14b05bf9938e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kdePackages.sierra-breeze-enhanced: add finalAttrs and unstable git updater
+Date: Sun, 24 Aug 2025 15:10:03 +0000
+Message-ID: <436501.patch.0281bff5cfb7@nixpkgs.nixlore.dev>
 In-Reply-To: <436501@nixpkgs.nixlore.dev>
 References: <436501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436501/commits/14b05bf9938e2426fc662b3e9f8f8e3f5beb9462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436501/commits/0281bff5cfb7323a7a6bf2633d63c7a2773ccf8b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../si/sierra-breeze-enhanced/package.nix     | 41 +++++++++++++++++++
- .../sierra-breeze-enhanced/default.nix        | 41 -------------------
- pkgs/top-level/qt6-packages.nix               |  2 +-
- 3 files changed, 42 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/si/sierra-breeze-enhanced/package.nix
- delete mode 100644 pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
+ .../si/sierra-breeze-enhanced/package.nix     | 23 +++++++++++--------
+ pkgs/top-level/aliases.nix                    |  2 --
+ 2 files changed, 14 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/si/sierra-breeze-enhanced/package.nix b/pkgs/by-name/si/sierra-breeze-enhanced/package.nix
-new file mode 100644
-index 000000000000..0014f68370cb
---- /dev/null
+index 0014f68370cb..58a3cfe7c354 100644
+--- a/pkgs/by-name/si/sierra-breeze-enhanced/package.nix
 +++ b/pkgs/by-name/si/sierra-breeze-enhanced/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  extra-cmake-modules,
-+  wrapQtAppsHook,
-+  kwin,
-+  lib,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "sierra-breeze-enhanced";
-+  version = "2.1.1-unstable-2025-10-14";
-+
-+  src = fetchFromGitHub {
-+    owner = "kupiqu";
-+    repo = "SierraBreezeEnhanced";
-+    rev = "4a4f085aa5c48ad11071dee4e92289c2cc4a36cd";
-+    hash = "sha256-dOIC2EQqninEIktVK6dLctzN/IiQIRvp1Qmcop9h7Dw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
-+  buildInputs = [ kwin ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_PREFIX=$out"
-+    "-DBUILD_TESTING=OFF"
-+    "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON"
-+  ];
-+
-+  meta = {
-+    description = "OSX-like window decoration for KDE Plasma written in C++";
-+    homepage = "https://github.com/kupiqu/SierraBreezeEnhanced";
-+    changelog = "https://github.com/kupiqu/SierraBreezeEnhanced/releases/tag/V${version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ A1ca7raz ];
-+  };
-+}
-diff --git a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix b/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
-deleted file mode 100644
-index 835c51aaa9d8..000000000000
---- a/pkgs/data/themes/kwin-decorations/sierra-breeze-enhanced/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  stdenv,
--  fetchFromGitHub,
--  cmake,
+@@ -2,12 +2,11 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
 -  extra-cmake-modules,
 -  wrapQtAppsHook,
 -  kwin,
--  lib,
--}:
++  kdePackages,
+   lib,
++  unstableGitUpdater,
+ }:
 -stdenv.mkDerivation rec {
--  pname = "sierra-breeze-enhanced";
--  version = "2.1.1";
--
--  src = fetchFromGitHub {
--    owner = "kupiqu";
--    repo = "SierraBreezeEnhanced";
--    rev = if version == "2.1.1" then "V.2.1.1" else "V${version}";
--    hash = "sha256-7mQnJCQr/zm9zEdg2JPr7jQn8uajyCXvyYRQZWxG+Q8=";
--  };
--
--  nativeBuildInputs = [
--    cmake
++stdenv.mkDerivation (finalAttrs: {
+   pname = "sierra-breeze-enhanced";
+   version = "2.1.1-unstable-2025-10-14";
+ 
+@@ -20,10 +19,12 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
 -    extra-cmake-modules
 -    wrapQtAppsHook
--  ];
++    kdePackages.extra-cmake-modules
++    kdePackages.wrapQtAppsHook
++  ];
++  buildInputs = [
++    kdePackages.kwin
+   ];
 -  buildInputs = [ kwin ];
--
--  cmakeFlags = [
--    "-DCMAKE_INSTALL_PREFIX=$out"
--    "-DBUILD_TESTING=OFF"
--    "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON"
--  ];
--
--  meta = {
--    description = "OSX-like window decoration for KDE Plasma written in C++";
--    homepage = "https://github.com/kupiqu/SierraBreezeEnhanced";
+ 
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_PREFIX=$out"
+@@ -31,11 +32,15 @@ stdenv.mkDerivation rec {
+     "-DKDE_INSTALL_USE_QT_SYS_PATHS=ON"
+   ];
+ 
++  passthru.updateScript = unstableGitUpdater {
++    branch = "master";
++  };
++
+   meta = {
+     description = "OSX-like window decoration for KDE Plasma written in C++";
+     homepage = "https://github.com/kupiqu/SierraBreezeEnhanced";
 -    changelog = "https://github.com/kupiqu/SierraBreezeEnhanced/releases/tag/V${version}";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ A1ca7raz ];
--  };
++    changelog = "https://github.com/kupiqu/SierraBreezeEnhanced/compare/V.2.1.1...${finalAttrs.src.rev}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ A1ca7raz ];
+   };
 -}
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 42d87e0f4d62..dad5469734b7 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -142,7 +142,7 @@ makeScopeWithSplicing' {
-       sddm = kdePackages.callPackage ../applications/display-managers/sddm { };
- 
-       sierra-breeze-enhanced =
--        kdePackages.callPackage ../data/themes/kwin-decorations/sierra-breeze-enhanced
-+        kdePackages.callPackage ../by-name/si/sierra-breeze-enhanced/package.nix
-           { };
- 
-       signond = callPackage ../development/libraries/signond { };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 626bcab2aec7..6d5080a4f723 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -181,7 +181,6 @@ let
+       qmlkonsole
+       rocs
+       shelf
+-      sierra-breeze-enhanced
+       soundkonverter
+       station
+       telly-skout
+@@ -1714,7 +1713,6 @@ mapAliases {
+   shared_desktop_ontologies = throw "'shared_desktop_ontologies' has been removed as it had been abandoned upstream"; # Added 2025-11-09
+   shipyard = throw "'shipyard' has been renamed to/replaced by 'jumppad'"; # Converted to throw 2025-10-27
+   siduck76-st = throw "'siduck76-st' has been renamed to/replaced by 'st-snazzy'"; # Converted to throw 2025-10-27
+-  sierra-breeze-enhanced = throw "'sierra-breeze-enhanced' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   signal-desktop-source = throw "'signal-desktop-source' has been renamed to/replaced by 'signal-desktop'"; # Converted to throw 2025-10-27
+   simplesamlphp = throw "'simplesamlphp' was removed because it was unmaintained in nixpkgs"; # Added 2025-10-17
+   sioclient = throw "'sioclient' has been removed as it is no longer used by freedv, and doesn't build with newer asio"; # Added 2025-12-03
