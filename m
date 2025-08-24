@@ -1,17 +1,16 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdsf: 0.10.4 -> 0.10.5
-Date: Sun, 24 Aug 2025 10:03:54 +0000
-Message-ID: <436229.r3149270350@nixpkgs.nixlore.dev>
-In-Reply-To: <436229@nixpkgs.nixlore.dev>
-References: <436229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval.misc: run tasks in parallel
+Date: Sun, 24 Aug 2025 10:04:11 +0000
+Message-ID: <436171.c3217988770@nixpkgs.nixlore.dev>
+In-Reply-To: <436171@nixpkgs.nixlore.dev>
+References: <436171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436229#pullrequestreview-3149270350
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436171#issuecomment-3217988770
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #436424
