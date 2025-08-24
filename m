@@ -1,54 +1,85 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "cxandru" <cxandru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victorialogs: 1.26.0 -> 1.29.0
-Date: Sun, 24 Aug 2025 18:08:30 +0000
-Message-ID: <436533.patch.961847a69f21@nixpkgs.nixlore.dev>
-In-Reply-To: <436533@nixpkgs.nixlore.dev>
-References: <436533@nixpkgs.nixlore.dev>
+Subject: Emacs nongnu packages: Nonexisting revision
+Date: Sun, 24 Aug 2025 18:09:36 +0000
+Message-ID: <436534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436533/commits/961847a69f21dda52975f496ffb66fdee2e2bf85
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436534
+X-GitHub-Login: cxandru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/victorialogs/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 65f560443603..1743f4554197 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaLogs";
--  version = "1.26.0";
-+  version = "1.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaLogs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PnXpu2Dna5grozKOGRHi/Gic7djszYh7wJ96EiEYP8U=";
-+    hash = "sha256-IKKVCVsHFijSnLawy9oq1qCji2O4+QkSWUvQ4S6tAN8=";
-   };
- 
-   vendorHash = null;
-@@ -32,6 +32,15 @@ buildGoModule (finalAttrs: {
-     ]
-     ++ lib.optionals withVlAgent [ "app/vlagent" ];
- 
-+  postPatch = ''
-+    # Allow older go versions
-+    substituteInPlace go.mod \
-+      --replace-fail "go 1.25.0" "go ${finalAttrs.passthru.go.version}"
-+
-+    substituteInPlace vendor/modules.txt \
-+      --replace-fail "go 1.25.0" "go ${finalAttrs.passthru.go.version}"
-+  '';
-+
-   ldflags = [
-     "-s"
-     "-w"
+- Unstable (25.11)
+
+### Describe the bug
+
+I get the problem:
+`building nongnu-9ee5a76: error: Server does not allow request for unadvertised object 9ee5a7657a22e836618813c2e2b64a548d27d2ff`
+ while trying to update my nixos install. Indeed I did nix show derivation show `/nix/store/nl2amxp9wsdz8cy7z016hpbyql8qm274-nongnu-9ee5a76.drv` and `https://git.savannah.gnu.org/git/emacs/nongnu.git` does really not list an object with that revision. 
+
+I localized the issue to the file pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json by rgrepping in my local checkout of nixkpgs at the commit pinned in flake.lock.
+
+I've localized the no-longer available revision to commit 368c0731984399ad0118159e60abff73d78ccf08
+
+### Steps to reproduce
+
+try to build any emacs packages
+
+### Expected behaviour
+
+revision exists
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.0, NixOS, 25.05 (Warbler), 25.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.13`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(earendil): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+@jian-lin @NixOS/emacs 
+
+Maybe @Vonfry is also interested in fixing this?
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/436534
