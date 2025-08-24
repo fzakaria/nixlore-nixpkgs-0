@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsLLVM.linuxPackages: fix kernel modules building by setting makeFlags
-Date: Sun, 24 Aug 2025 17:45:31 +0000
-Message-ID: <430035.closed.1756057531@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 17:45:32 +0000
+Message-ID: <430035.reopened.1756057532@nixpkgs.nixlore.dev>
 In-Reply-To: <430035@nixpkgs.nixlore.dev>
 References: <430035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
