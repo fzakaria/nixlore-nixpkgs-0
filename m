@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gearlever: 3.4.0 -> 3.4.2
-Date: Sun, 24 Aug 2025 16:59:49 +0000
-Message-ID: <434035.merged.1756054789@nixpkgs.nixlore.dev>
-In-Reply-To: <434035@nixpkgs.nixlore.dev>
-References: <434035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at-spi2-core: fix systemdLibs dependency
+Date: Sun, 24 Aug 2025 17:25:37 +0000
+Message-ID: <433749.c3218252602@nixpkgs.nixlore.dev>
+In-Reply-To: <433749@nixpkgs.nixlore.dev>
+References: <433749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434035
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433749#issuecomment-3218252602
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd40fa4d4527a88e526b1023e4aece0c89e575b0.
+Oh great, thanks!
