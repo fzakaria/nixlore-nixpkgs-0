@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iio-hyprland: 0-unstable-2025-06-11 -> 0-unstable-2025-08-21
-Date: Sun, 24 Aug 2025 13:47:13 +0000
-Message-ID: <436477.patch.dbc4f676ddcc@nixpkgs.nixlore.dev>
-In-Reply-To: <436477@nixpkgs.nixlore.dev>
-References: <436477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumeric: switch to gitlab sources, fix build
+Date: Sun, 24 Aug 2025 13:47:43 +0000
+Message-ID: <436451.c3218115744@nixpkgs.nixlore.dev>
+In-Reply-To: <436451@nixpkgs.nixlore.dev>
+References: <436451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436477/commits/dbc4f676ddccd7daf1817ae41012a2a3b255a490
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436451#issuecomment-3218115744
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ii/iio-hyprland/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ii/iio-hyprland/package.nix b/pkgs/by-name/ii/iio-hyprland/package.nix
-index 71a4370f70fc..137dff309b13 100644
---- a/pkgs/by-name/ii/iio-hyprland/package.nix
-+++ b/pkgs/by-name/ii/iio-hyprland/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation {
-   pname = "iio-hyprland";
--  version = "0-unstable-2025-06-11";
-+  version = "0-unstable-2025-08-21";
- 
-   src = fetchFromGitHub {
-     owner = "JeanSchoeller";
-     repo = "iio-hyprland";
--    rev = "f7ae269294bc812e966b9b60b89beefcdfd68821";
--    hash = "sha256-tWMjZ5DktOIvgl45RRgaOF0x5Kj5gsKZG79LGNLyw58=";
-+    rev = "282f38c700ebf0b69df5aae40134d56e4cd67775";
-+    hash = "sha256-mzp2KV9SAsZL/exXSZHFPArcTV8uh3LXufADKX4ppEU=";
-   };
- 
-   buildInputs = [ dbus ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436451`
+Commit: `6770ea5ddde1d5dece5baf96e8434c380449b232`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- gnumeric
