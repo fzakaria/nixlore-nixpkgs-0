@@ -1,15 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM.linuxPackages: fix kernel modules building by setting makeFlags
-Date: Sun, 24 Aug 2025 17:50:20 +0000
-Message-ID: <430035.reopened.1756057820@nixpkgs.nixlore.dev>
-In-Reply-To: <430035@nixpkgs.nixlore.dev>
-References: <430035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.packagekit-qt: 1.1.2 -> 1.1.3
+Date: Sun, 24 Aug 2025 18:23:04 +0000
+Message-ID: <429730.merged.1756059784@nixpkgs.nixlore.dev>
+In-Reply-To: <429730@nixpkgs.nixlore.dev>
+References: <429730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430035
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429730
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b36af43f05e27a87ead8566038ab6295ff3f8771.
