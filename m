@@ -1,32 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pezewever" <pezewever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add Plex kodi addon
-Date: Sun, 24 Aug 2025 21:53:40 +0000
-Message-ID: <435793.rc2296819680@nixpkgs.nixlore.dev>
-In-Reply-To: <435793.patch.ba0d0d88ce18@nixpkgs.nixlore.dev>
-References: <435793@nixpkgs.nixlore.dev> <435793.patch.ba0d0d88ce18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libg15render: add standard headers to fix build with GCC 14
+Date: Sun, 24 Aug 2025 21:54:02 +0000
+Message-ID: <435706.c3218400674@nixpkgs.nixlore.dev>
+In-Reply-To: <435706@nixpkgs.nixlore.dev>
+References: <435706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435793#discussion_r2296819680
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435706#issuecomment-3218400674
+X-GitHub-Login: pezewever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/plex-for-kodi/default.nix b/pkgs/applications/video/kodi/addons/plex-for-kodi/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    six
-> +    requests
-> +    kodi-six
-> +  ];
-> +
-> +  passthru = {
+Thanks! I’m still actively using a G15 v1, so I can help with testing. I don’t have much experience with NixOS beyond my local configuration and I'm not sure about how much time I can dedicate, though. If you have something concrete that I can improve or test, I could look into it.
 
-```suggestion
-  passthru = {
-    pythonPath = "lib";
-```
-
-i kinda expected to see a `pythonPath` definition here... you're saying this plugin worked completely fine without the above?
+I did find a more modern [fork](https://gitlab.com/menelkir/g15daemon) (though it’s currently inactive as well) that might help to actualize the package, but I haven't tried it yet.
