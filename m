@@ -1,12 +1,12 @@
 From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
-Date: Sun, 24 Aug 2025 18:43:08 +0000
-Message-ID: <434791.rc2296765956@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 18:43:57 +0000
+Message-ID: <434791.rc2296766175@nixpkgs.nixlore.dev>
 In-Reply-To: <434791.rc2296376185@nixpkgs.nixlore.dev>
 References: <434791@nixpkgs.nixlore.dev> <434791.rc2296376185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#discussion_r2296765956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#discussion_r2296766175
 X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  aarch64-darwin.sha256 = "0wysa3kacxryv1g1rmqm4ikjv9hfp1bqjcv1yn8drsi80zscm4lj";
 > +  x86_64-linux.sha256 = "sha256-GrREVY6P9L0ymH6QbXdtOm3mNzFD3u8HAOWDI7/x1VU=";
 
-Ahh i see. I'm not quite sure how to implement the changes
+Specifically the inheritance part
