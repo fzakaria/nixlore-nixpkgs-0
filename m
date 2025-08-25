@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spaghettikart: init at 0-unstable-2025-08-07
-Date: Sun, 24 Aug 2025 03:33:36 +0000
-Message-ID: <427594.merged.1756006416@nixpkgs.nixlore.dev>
-In-Reply-To: <427594@nixpkgs.nixlore.dev>
-References: <427594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: init at 1.3.15
+Date: Mon, 25 Aug 2025 14:50:13 +0000
+Message-ID: <427703.c3220606607@nixpkgs.nixlore.dev>
+In-Reply-To: <427703@nixpkgs.nixlore.dev>
+References: <427703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427594
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427703#issuecomment-3220606607
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab02919b05f9d081dce2c7ee9b2dfe3c181e032a.
+Removed the comment.
