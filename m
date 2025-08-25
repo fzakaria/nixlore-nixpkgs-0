@@ -1,15 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
-Date: Mon, 25 Aug 2025 05:01:06 +0000
-Message-ID: <436676.c3218838183@nixpkgs.nixlore.dev>
-In-Reply-To: <436676@nixpkgs.nixlore.dev>
-References: <436676@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 05:02:57 +0000
+Message-ID: <436676.rc2297120748@nixpkgs.nixlore.dev>
+In-Reply-To: <436676.rc2297116923@nixpkgs.nixlore.dev>
+References: <436676@nixpkgs.nixlore.dev> <436676.rc2297116923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#issuecomment-3218838183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2297120748
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be a similar issue to pilipalax. Their upstream hasn’t taken desktop platforms into account. Pilipala may also involve copyright concerns.
+> diff --git a/pkgs/by-name/pi/piliplus/package.nix b/pkgs/by-name/pi/piliplus/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    copyDesktopItems
+> +  ];
+> +
+> +  buildInputs = [
+> +    mpv-unwrapped
+> +  ]
+> +  ++ mpv-unwrapped.buildInputs
+> +  ++ libplacebo.buildInputs;
+
+This should be safe to remove. like https://github.com/NixOS/nixpkgs/pull/369722
