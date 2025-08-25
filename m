@@ -1,95 +1,55 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: 0.46.1 -> 0.47.0
-Date: Mon, 25 Aug 2025 02:09:22 +0000
-Message-ID: <436594.c3218605530@nixpkgs.nixlore.dev>
-In-Reply-To: <436594@nixpkgs.nixlore.dev>
-References: <436594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metadata: drop
+Date: Mon, 25 Aug 2025 02:15:43 +0000
+Message-ID: <436641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436594#issuecomment-3218605530
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436641
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The software build has failed. It has no maintainer, the upstream project has not been updated for a half year, and it is difficult to maintain. It should be removed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 436594`
-Commit: `930252f697b23052f91af2d46d110c58826be0e3`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 14 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.torchao
-- python312Packages.torchao.dist
-- python312Packages.unsloth
-- python312Packages.unsloth.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.torchao
-- python313Packages.torchao.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.bitsandbytes
-- python312Packages.bitsandbytes.dist
-- python313Packages.bitsandbytes
-- python313Packages.bitsandbytes.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-python312Packages.torchao
-<pre>test/quantization/pt2e/test_quantize_pt2e_qat.py::TestQuantizePT2EQAT_ConvBn2d::test_qat_preserve_source_fn_stack
-test/quantization/pt2e/test_x86inductor_quantizer.py::TestQuantizePT2EX86Inductor::test_qat_conv2d_binary2
-test/quantization/pt2e/test_x86inductor_quantizer.py::TestQuantizePT2EX86Inductor::test_qat_conv2d_binary2
-test/quantization/pt2e/test_quantize_pt2e_qat.py::TestQuantizePT2EQAT_ConvBn1d::test_qat_preserve_source_fn_stack
-  /nix/store/xx9ynr56inlrngcmwgyf3jgsnnh1rhr4-python3.12-torch-2.7.1/lib/python3.12/site-packages/torch/fx/graph.py:1179: UserWarning: erase_node(batch_norm_5) on an already erased node
-    warnings.warn(f"erase_node({to_erase}) on an already erased node")
-
-test/quantization/pt2e/test_x86inductor_quantizer.py::TestQuantizePT2EX86Inductor::test_set_module_name_and_module_type_with_mixed_configs
-  /nix/store/mi627ra7z6zh370289a7bqw3r5c9g2dx-python3.12-ao-0.11.0/lib/python3.12/site-packages/torchao/quantization/pt2e/quantizer/x86_inductor_quantizer.py:484: UserWarning: Mixed dynamic and static quantization config is not supported.
-    warnings.warn(
-
-test/quantization/pt2e/test_x86inductor_quantizer.py::TestQuantizePT2EX86Inductor::test_set_module_name_and_module_type_with_mixed_configs
-  /nix/store/mi627ra7z6zh370289a7bqw3r5c9g2dx-python3.12-ao-0.11.0/lib/python3.12/site-packages/torchao/quantization/pt2e/quantizer/x86_inductor_quantizer.py:383: UserWarning: Skip the quantization config for <class 'torch.nn.modules.linear.Linear'>.
-    warnings.warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR test/kernel/test_fused_kernels.py
-ERROR test/kernel/test_galore_downproj.py
-==== 647 passed, 2145 skipped, 210 warnings, 2 errors in 420.82s (0:07:00) =====</pre>
-
-python313Packages.torchao
-<pre>test/quantization/pt2e/test_quantize_pt2e_qat.py::TestQuantizePT2EQAT_ConvBn1d::test_qat_conv_bn_fusion_no_conv_bias
-test/quantization/pt2e/test_quantize_pt2e_qat.py::TestQuantizePT2EQAT_ConvBn1d::test_qat_conv_bn_fusion_no_conv_bias
-test/quantization/pt2e/test_quantize_pt2e_qat.py::TestQuantizePT2EQAT_ConvBn2d::test_qat_conv_bn_fusion_no_conv_bias
-test/quantization/pt2e/test_quantize_pt2e_qat.py::TestQuantizePT2EQAT_ConvBn2d::test_qat_conv_bn_fusion_no_conv_bias
-  /nix/store/s2za22cy646yz9frcafgq0b73d4jlfl4-python3.13-torch-2.7.1/lib/python3.13/site-packages/torch/fx/graph.py:1179: UserWarning: erase_node(batch_norm_7) on an already erased node
-    warnings.warn(f"erase_node({to_erase}) on an already erased node")
-
-test/quantization/pt2e/test_x86inductor_quantizer.py::TestQuantizePT2EX86Inductor::test_set_module_name_and_module_type_with_mixed_configs
-  /nix/store/wxfcb613plnzi8rm43yc3k8nwdfhp4h7-python3.13-ao-0.11.0/lib/python3.13/site-packages/torchao/quantization/pt2e/quantizer/x86_inductor_quantizer.py:484: UserWarning: Mixed dynamic and static quantization config is not supported.
-    warnings.warn(
-
-test/quantization/pt2e/test_x86inductor_quantizer.py::TestQuantizePT2EX86Inductor::test_set_module_name_and_module_type_with_mixed_configs
-  /nix/store/wxfcb613plnzi8rm43yc3k8nwdfhp4h7-python3.13-ao-0.11.0/lib/python3.13/site-packages/torchao/quantization/pt2e/quantizer/x86_inductor_quantizer.py:383: UserWarning: Skip the quantization config for <class 'torch.nn.modules.linear.Linear'>.
-    warnings.warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR test/kernel/test_fused_kernels.py
-ERROR test/kernel/test_galore_downproj.py
-==== 647 passed, 2145 skipped, 210 warnings, 2 errors in 371.94s (0:06:11) =====</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/436641
+base-commit: 434576cbd5f669de9ccbf4472743a8ba90049484
