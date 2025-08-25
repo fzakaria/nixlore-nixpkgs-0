@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gipphe" <Gipphe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: added Maintainer, __structuredAttrs, strictDeps,functional jupyter-kernel
-Date: Mon, 25 Aug 2025 16:07:52 +0000
-Message-ID: <432632.c3220867549@nixpkgs.nixlore.dev>
-In-Reply-To: <432632@nixpkgs.nixlore.dev>
-References: <432632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdenticon-cli: init at 3.3.0
+Date: Mon, 25 Aug 2025 18:18:19 +0000
+Message-ID: <432643.c3221286659@nixpkgs.nixlore.dev>
+In-Reply-To: <432643@nixpkgs.nixlore.dev>
+References: <432643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432632#issuecomment-3220867549
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432643#issuecomment-3221286659
+X-GitHub-Login: Gipphe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5803
+Thank you both for the thorough and helpful reviews!
