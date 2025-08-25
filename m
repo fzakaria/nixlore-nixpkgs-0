@@ -1,30 +1,20 @@
-From: "Ezjfc" <Ezjfc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Mon, 25 Aug 2025 16:44:19 +0000
-Message-ID: <436806.rc2298595865@nixpkgs.nixlore.dev>
-In-Reply-To: <436806.rc2298530334@nixpkgs.nixlore.dev>
-References: <436806@nixpkgs.nixlore.dev> <436806.rc2298530334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] buildMozillaMach: use system onnxruntime, make profiling phase cheaper, prune patches
+Date: Mon, 25 Aug 2025 16:44:42 +0000
+Message-ID: <436819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2298595865
-X-GitHub-Login: Ezjfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +  };
-> +
-> +  fauLock = builtins.fromJSON (builtins.readFile ./fau-lock.json);
-> +  partialLock = builtins.fromJSON (builtins.readFile ./package-lock-partial.json);
-> +  lockFile = writeText "package-lock.json" (builtins.toJSON {
-> +    depends = fauLock.depends ++ partialLock.depends;
-> +  });
-> +in
+Bot-based backport to `release-25.05`, triggered by a label in #436667.
 
-The `fau` source code and its dependencies are required when building `animdustry`:
-https://github.com/NixOS/nixpkgs/blob/dde1ed711b06e7290dcb6ac721ea43f4f99a61e5/pkgs/by-name/an/animdustry/package.nix#L75-L76
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-If this suggestion is to make the code cleaner, it might not be worth it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436819
+base-commit: cea339775a4cb27ed581a1b964da168f30946321
