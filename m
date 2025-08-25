@@ -1,17 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 1.7.0 -> 1.9.1
-Date: Sun, 24 Aug 2025 22:05:15 +0000
-Message-ID: <436251.c3218406505@nixpkgs.nixlore.dev>
-In-Reply-To: <436251@nixpkgs.nixlore.dev>
-References: <436251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] objection: init at 1.12.3
+Date: Mon, 25 Aug 2025 03:17:15 +0000
+Message-ID: <436279.rc2297006821@nixpkgs.nixlore.dev>
+In-Reply-To: <436279.patch.7f56fa95fc56@nixpkgs.nixlore.dev>
+References: <436279@nixpkgs.nixlore.dev> <436279.patch.7f56fa95fc56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436251#issuecomment-3218406505
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436279#discussion_r2297006821
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there are at least two reports that user groups are still being lost
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18673,6 +18673,12 @@
+> [...]
+>      githubId = 99221043;
+>    };
+> +  nullstring1 = {
+> +    email = "nullstring1+nixpkgs@nullstring.one";
+> +    name = "nullstring1";
+> +    github = "nullstring1";
+> +    githubId = 53035336;
+> +  };
 
-That should be fixed in 1.9.1
+please do a rebase, the `add <maintainer>` commit should precede the package commit
