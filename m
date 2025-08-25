@@ -1,13 +1,13 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "tani" <tani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
-Date: Mon, 25 Aug 2025 06:20:21 +0000
-Message-ID: <434941.rc2297217939@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 09:11:08 +0000
+Message-ID: <434941.rc2297549014@nixpkgs.nixlore.dev>
 In-Reply-To: <434941.rc2296827650@nixpkgs.nixlore.dev>
 References: <434941@nixpkgs.nixlore.dev> <434941.rc2296827650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#discussion_r2297217939
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#discussion_r2297549014
+X-GitHub-Login: tani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +    && (withGTK3 || withPgtk || withNS || variant == "macport")
 > +    && (stdenv.hostPlatform.isDarwin || lib.versionOlder version "30"),
 
-I think you meant to mention @tani
+Thanks @alanpearce
+
+For @kfiz, I just follow the previous convention that is the combination of `!noGui` and the gui-framework. However, I agree with you that `(withGTK3 || withPgtk || withNS || variant == "macport")` is enough.
+
+The condition is
+- emacs should be built with one of the following
+  - GTK3
+  - Pgtk
+  - NS
+  - Cocoa
+- emacs should also be built with one of the following
+  - webkitgtk (for linux but not emacs 30 or later)
+  - webkit in Apple SDK
+
+emacs-nox for example, is built for Darwin but not with Gui. So, the condition is correct.
