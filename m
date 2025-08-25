@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci-edit: 51-unstable-2023-04-11 -> last_python_2
-Date: Mon, 25 Aug 2025 17:56:55 +0000
-Message-ID: <436830.patch.ea93681cdbb0@nixpkgs.nixlore.dev>
-In-Reply-To: <436830@nixpkgs.nixlore.dev>
-References: <436830@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_otree:_0.5.1_=E2=86=92_0.6.0?=
+Date: Mon, 25 Aug 2025 17:57:33 +0000
+Message-ID: <436821.merged.1756144653@nixpkgs.nixlore.dev>
+In-Reply-To: <436821@nixpkgs.nixlore.dev>
+References: <436821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436830/commits/ea93681cdbb0a701405dbc17e776b1f7c95b04a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436821
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/ci-edit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ci/ci-edit/package.nix b/pkgs/by-name/ci/ci-edit/package.nix
-index 02963c7e382c..58a84bd7bf0c 100644
---- a/pkgs/by-name/ci/ci-edit/package.nix
-+++ b/pkgs/by-name/ci/ci-edit/package.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "ci-edit";
--  version = "51-unstable-2023-04-11";
-+  version = "last_python_2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Merged into master as c714e7cd0876002d3545a45fd002eee79012171e.
