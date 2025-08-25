@@ -1,15 +1,28 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] packages-config.nix: don't index stuff thats not getting evaled
-Date: Mon, 25 Aug 2025 18:27:55 +0000
-Message-ID: <434501.c3221311409@nixpkgs.nixlore.dev>
-In-Reply-To: <434501@nixpkgs.nixlore.dev>
-References: <434501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost189: init at 1.89.0
+Date: Mon, 25 Aug 2025 18:33:00 +0000
+Message-ID: <434269.c3221324822@nixpkgs.nixlore.dev>
+In-Reply-To: <434269@nixpkgs.nixlore.dev>
+References: <434269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#issuecomment-3221311409
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434269#issuecomment-3221324822
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved them into #436840 and #436841
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 434269`
+Commit: `1d45f884d3a11025e09012bfe1b66a832a9a6967`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- boost189
+- boost189.dev
