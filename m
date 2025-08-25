@@ -1,17 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge haskell-updates into staging-next or master
-Date: Mon, 25 Aug 2025 10:20:19 +0000
-Message-ID: <427145.c3219679444@nixpkgs.nixlore.dev>
-In-Reply-To: <427145@nixpkgs.nixlore.dev>
-References: <427145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbackrest: 2.55.1 -> 2.56.0
+Date: Mon, 25 Aug 2025 18:46:34 +0000
+Message-ID: <427240.c3221363108@nixpkgs.nixlore.dev>
+In-Reply-To: <427240@nixpkgs.nixlore.dev>
+References: <427240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427145#issuecomment-3219679444
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427240#issuecomment-3221363108
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The core problem is when master and staging have diverged in a way that we can’t have haskell-updates in a state which evals based on both?
+## `nixpkgs-review` result
 
-That's one of the problems. Imho the bigger problem is that we can't make progress on required status checks or merge queues with this branch, because it regularly has merge conflicts that can only be solved when actually merging. Which is too late for the checks. And also this merge result will never be tested by CI before merging it into staging.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 427240`
+Commit: [`57678217c6aaaae560fa16b5976c219f073eec6b`](https://github.com/NixOS/nixpkgs/commit/57678217c6aaaae560fa16b5976c219f073eec6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57678217c6aaaae560fa16b5976c219f073eec6b..pull/427240/head))
+Merge: [`8e0ee36cddc21ca11d542040768fa0d339c169df`](https://github.com/NixOS/nixpkgs/commit/8e0ee36cddc21ca11d542040768fa0d339c169df)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17217680004
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbackrest
