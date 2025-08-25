@@ -1,27 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esptool: add shell completions
-Date: Mon, 25 Aug 2025 16:14:43 +0000
-Message-ID: <436586.rc2298534006@nixpkgs.nixlore.dev>
-In-Reply-To: <436586.rc2298509417@nixpkgs.nixlore.dev>
-References: <436586@nixpkgs.nixlore.dev> <436586.rc2298509417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Mon, 25 Aug 2025 16:15:38 +0000
+Message-ID: <436806.rc2298535865@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.patch.287485b2ce87@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.patch.287485b2ce87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436586#discussion_r2298534006
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2298535865
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/es/esptool/package.nix b/pkgs/by-name/es/esptool/package.nix
-> @@ -43,9 +45,30 @@ python3Packages.buildPythonApplication rec {
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,122 @@
 > [...]
-> -  '';
-> +  ''
-> +  +
-> +    lib.strings.concatMapStrings
-> +      (
-> +        cmd:
-> +        # Unfortunately, espsecure and espefuse do not run in cross-compilation
-> +        lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform || cmd == "esptool") ''
+> +
+> +    mv $out/bin/main $out/bin/animdustry
+> +    wrapProgram $out/bin/animdustry \
+> +      --suffix LD_LIBRARY_PATH : ${
+> +        lib.makeLibraryPath [
+> +          libpulseaudio
+> +        ]
+> +      }
 
-Done, thanks!
+I would probably use patchelf instead
