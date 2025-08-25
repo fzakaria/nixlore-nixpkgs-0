@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lf: 36 -> 37
-Date: Mon, 25 Aug 2025 17:37:23 +0000
-Message-ID: <436726.c3221149376@nixpkgs.nixlore.dev>
-In-Reply-To: <436726@nixpkgs.nixlore.dev>
-References: <436726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.incus: 0.3.1 -> 0.4.0
+Date: Mon, 25 Aug 2025 17:38:50 +0000
+Message-ID: <436774.merged.1756143530@nixpkgs.nixlore.dev>
+In-Reply-To: <436774@nixpkgs.nixlore.dev>
+References: <436774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436726#issuecomment-3221149376
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436774
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like [this](https://github.com/NixOS/nixpkgs/pull/380779/commits/80db1d7e7e21092c070e28d23df4647d9459d5dd)?
-
-Yes, correct, having the links in there is great.
+Merged into master as 889be423737323fe9901839812a4c2691933f882.
