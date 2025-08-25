@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 14.6.3 -> 15.0.1
-Date: Mon, 25 Aug 2025 17:53:23 +0000
-Message-ID: <436828.patch.3e4197f31d32@nixpkgs.nixlore.dev>
-In-Reply-To: <436828@nixpkgs.nixlore.dev>
-References: <436828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix links in module documentation
+Date: Mon, 25 Aug 2025 17:53:35 +0000
+Message-ID: <436820.rc2298740256@nixpkgs.nixlore.dev>
+In-Reply-To: <436820.patch.970dcca69c93@nixpkgs.nixlore.dev>
+References: <436820@nixpkgs.nixlore.dev> <436820.patch.970dcca69c93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436828/commits/3e4197f31d32807423beb4afae9bc3790c5dddd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436820#discussion_r2298740256
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/armadillo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/scheduling/prefect.nix b/nixos/modules/services/scheduling/prefect.nix
+> @@ -123,7 +123,7 @@ in
+>      baseUrl = lib.mkOption {
+>        type = nullOr str;
+>        default = null;
+> -      description = "external url when served by a reverse proxy, e.g. https://example.com/prefect";
+> +      description = "external url when served by a reverse proxy, e.g. `https://example.com/prefect`";
 
-diff --git a/pkgs/by-name/ar/armadillo/package.nix b/pkgs/by-name/ar/armadillo/package.nix
-index cb513eff6cc6..7ef8fac5e280 100644
---- a/pkgs/by-name/ar/armadillo/package.nix
-+++ b/pkgs/by-name/ar/armadillo/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "14.6.3";
-+  version = "15.0.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    hash = "sha256-rR4qpbkKOJq3FOLQCXLOZNpCWCsX3YnBiTU1hVHm4gU=";
-+    hash = "sha256-9SCg1Qu6/M17nnkzIc1//tN0aVwuOLvf1CiEF0XgTDc=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This is different from all the others, but LGTM.
