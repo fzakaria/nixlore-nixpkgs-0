@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.3.4 -> 3.3.5
-Date: Sun, 24 Aug 2025 18:32:42 +0000
-Message-ID: <429590.merged.1756060362@nixpkgs.nixlore.dev>
-In-Reply-To: <429590@nixpkgs.nixlore.dev>
-References: <429590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasilibc: 22-unstable-2024-10-26 -> 27
+Date: Mon, 25 Aug 2025 03:05:52 +0000
+Message-ID: <429596.merged.1756091152@nixpkgs.nixlore.dev>
+In-Reply-To: <429596@nixpkgs.nixlore.dev>
+References: <429596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429590
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429596
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 815514a00db6edb41f8815b91d595cab2b7f49ec.
+Merged into master as 00a3d3d4fb8d29f8fbaaea130c4dc5c405f9661f.
