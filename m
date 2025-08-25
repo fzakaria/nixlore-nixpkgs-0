@@ -1,17 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbootxyz-efi: 2.0.82 -> 2.0.87; modernize
-Date: Mon, 25 Aug 2025 08:19:27 +0000
-Message-ID: <428898.c3219290819@nixpkgs.nixlore.dev>
-In-Reply-To: <428898@nixpkgs.nixlore.dev>
-References: <428898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: 2.5.2 -> 2.5.3
+Date: Mon, 25 Aug 2025 09:43:45 +0000
+Message-ID: <428996.r3150677246@nixpkgs.nixlore.dev>
+In-Reply-To: <428996@nixpkgs.nixlore.dev>
+References: <428996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428898#issuecomment-3219290819
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428996#pullrequestreview-3150677246
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @pinpox please merge
+Approved.
 
-I don't have merge rights.
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
