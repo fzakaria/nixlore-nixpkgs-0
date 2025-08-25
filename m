@@ -1,15 +1,27 @@
 From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.incus: 0.3.1 -> 0.4.0
-Date: Mon, 25 Aug 2025 17:38:50 +0000
-Message-ID: <436774.merged.1756143530@nixpkgs.nixlore.dev>
-In-Reply-To: <436774@nixpkgs.nixlore.dev>
-References: <436774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
+Date: Mon, 25 Aug 2025 17:45:13 +0000
+Message-ID: <436780.rc2298724321@nixpkgs.nixlore.dev>
+In-Reply-To: <436780.rc2298572286@nixpkgs.nixlore.dev>
+References: <436780@nixpkgs.nixlore.dev> <436780.rc2298572286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#discussion_r2298724321
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 889be423737323fe9901839812a4c2691933f882.
+> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+> @@ -19,8 +19,8 @@ let
+> [...]
+>        repo = "nix";
+> -      rev = "031c3cf42d2e9391eee373507d8c12e0f9606779";
+> -      hash = "sha256-dOi/M6yNeuJlj88exI+7k154z+hAhFcuB8tZktiW7rg=";
+> +      rev = "b0972b0eee6726081d10b1199f54de6d2917f861";
+> +      hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
+>      })).overrideAttrs
+>        (old: {
+>          version = "2.30-devenv";
+
+Does it really matter so long as this derivation is only internal to devenv?
