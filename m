@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
-Date: Mon, 25 Aug 2025 20:35:35 +0000
-Message-ID: <436780.merged.1756154135@nixpkgs.nixlore.dev>
-In-Reply-To: <436780@nixpkgs.nixlore.dev>
-References: <436780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: make RuntimeDirectory instanced
+Date: Mon, 25 Aug 2025 20:38:43 +0000
+Message-ID: <436857.c3221672737@nixpkgs.nixlore.dev>
+In-Reply-To: <436857@nixpkgs.nixlore.dev>
+References: <436857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436857#issuecomment-3221672737
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 763ef459b3847d4f58c3994f264a4bf35f3c215e.
+Sorry for the ping, I believe you two are listed as maintainers, so I'd like to run this PR by you if possible :) Can't assign you as reviewers as I've left NixOS org already
+
+@soopyc @nullcubee
