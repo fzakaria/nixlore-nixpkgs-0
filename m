@@ -1,27 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lofreq: init at 2.1.5
-Date: Mon, 25 Aug 2025 21:18:07 +0000
-Message-ID: <436891.rc2299162671@nixpkgs.nixlore.dev>
-In-Reply-To: <436891.patch.c706f92f875a@nixpkgs.nixlore.dev>
-References: <436891@nixpkgs.nixlore.dev> <436891.patch.c706f92f875a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.15.10 -> 6.16.3
+Date: Mon, 25 Aug 2025 21:18:29 +0000
+Message-ID: <436895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436891#discussion_r2299162671
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436895
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lofreq/package.nix b/pkgs/by-name/lo/lofreq/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  buildInputs = [
-> +    htslib
-> +    python3
-> +    zlib
-> +  ];
-> +
-> +  configureFlags = [
-> +    # optional -- extremely useful but depending on PyVCF which isn't packaged (yet)
+Bot-based backport to `release-25.05`, triggered by a label in #436864.
 
-Can you give it a try?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436895
+base-commit: 0f7a14ff47792eb604cebbf34f63a2302cf3184a
