@@ -1,42 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdns-scanner: 0.22.4 -> 0.23.1
-Date: Mon, 25 Aug 2025 09:53:46 +0000
-Message-ID: <436735.patch.cee6f1174a05@nixpkgs.nixlore.dev>
-In-Reply-To: <436735@nixpkgs.nixlore.dev>
-References: <436735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: 0-unstable-2025-08-15 -> 0-unstable-2025-08-24
+Date: Mon, 25 Aug 2025 10:03:22 +0000
+Message-ID: <436691.c3219627412@nixpkgs.nixlore.dev>
+In-Reply-To: <436691@nixpkgs.nixlore.dev>
+References: <436691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436735/commits/cee6f1174a05e2d09e578a83a9ad89aa2fec017a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436691#issuecomment-3219627412
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-index e6f36cfe9506..7b23e3679bd3 100644
---- a/pkgs/by-name/md/mdns-scanner/package.nix
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdns-scanner";
--  version = "0.22.4";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "CramBL";
-     repo = "mdns-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9jteWQPI0jQFaLcWP9ZzjX0IoyqoSXDt0U8M7x8IHXk=";
-+    hash = "sha256-/r2yycdNghvZPS2gJIrf3NNfuX1yICCFVmnqXVkDXVE=";
-   };
- 
--  cargoHash = "sha256-JtreaCQe52pgJGlYy9hc1B+mUU5x5SpKqqC2q48hDXc=";
-+  cargoHash = "sha256-dPk/p4lb4TJvIM6hpbVNlCbDXjzmbP+ulYcG38idQtI=";
- 
-   meta = {
-     homepage = "https://github.com/CramBL/mdns-scanner";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436691`
+Commit: `723fc4c94b802dd25de308f467a5435966d7b4d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
+- postgresql18Packages.omnigres
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
+- postgresql18Packages.omnigres
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
+- postgresql18Packages.omnigres
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresqlPackages.omnigres (postgresql17Packages.omnigres)
+- postgresql18Packages.omnigres
