@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbw: 1.13.2 -> 1.14.0
-Date: Mon, 25 Aug 2025 00:41:57 +0000
-Message-ID: <436619.patch.9684c484070a@nixpkgs.nixlore.dev>
-In-Reply-To: <436619@nixpkgs.nixlore.dev>
-References: <436619@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fractal
+Date: Mon, 25 Aug 2025 00:43:54 +0000
+Message-ID: <436588.c3218512830@nixpkgs.nixlore.dev>
+In-Reply-To: <436588@nixpkgs.nixlore.dev>
+References: <436588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436619/commits/9684c484070a8bc050244df21a988b82284c9d55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436588#issuecomment-3218512830
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rb/rbw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Looks like `libwebp` is missing, [it was added as a dependency in August 2024](https://gitlab.gnome.org/World/fractal/-/commit/d0ec5dacaf2b18a04ca5d1ad11b2bc98e9bdb979)
 
-diff --git a/pkgs/by-name/rb/rbw/package.nix b/pkgs/by-name/rb/rbw/package.nix
-index a785dcc428f3..c1c4d74b2dac 100644
---- a/pkgs/by-name/rb/rbw/package.nix
-+++ b/pkgs/by-name/rb/rbw/package.nix
-@@ -24,14 +24,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbw";
--  version = "1.13.2";
-+  version = "1.14.0";
- 
-   src = fetchzip {
-     url = "https://git.tozt.net/rbw/snapshot/rbw-${version}.tar.gz";
--    hash = "sha256-ebLbdIF+BybK7ssNtZacGWmAEwdNZh8b94QYgvcwzmM=";
-+    hash = "sha256-5KEOjnhn12QnR2CBBuUMHLOOyfkCMY/R3LzoP/EfBbA=";
-   };
- 
--  cargoHash = "sha256-xDb4shDHCbd0yuTSAt80i1aqyuhpkfd/fYF98CfXdcM=";
-+  cargoHash = "sha256-GbPh999yM28qNRBpG2zs03EzwAKCG6CwqDP8JYedfl0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+I was able to build the executable and run it successfully after adding it (and rebuilding everything, that took a while)
+
+I'll open a PR for this
