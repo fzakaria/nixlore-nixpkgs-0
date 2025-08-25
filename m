@@ -1,27 +1,17 @@
-From: "eripa" <eripa@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blowfish-tools: init at 1.10.0
-Date: Mon, 25 Aug 2025 20:24:35 +0000
-Message-ID: <426247.c3221632845@nixpkgs.nixlore.dev>
-In-Reply-To: <426247@nixpkgs.nixlore.dev>
-References: <426247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch-scatter: init at 2.1.2
+Date: Mon, 25 Aug 2025 23:01:57 +0000
+Message-ID: <426378.c3221993114@nixpkgs.nixlore.dev>
+In-Reply-To: <426378@nixpkgs.nixlore.dev>
+References: <426378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426247#issuecomment-3221632845
-X-GitHub-Login: eripa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426378#issuecomment-3221993114
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we could provide `hugo` in the package too?
-> 
-> ```
-> Welcome to Blowfish tools.
-> I can help you setup a new project from scratch or configure an existing one (or both).
-> Please choose one of the options below, start typing to search.
-> ✔ What do you need help with? · Setup a new website with Blowfish
-> ✖ Hugo is not available
-> Please install Hugo and try again.
-> You can download it from https://gohugo.io/getting-started/installing/
-> ```
+How have you been testing this? It doesn't eval currently because `cudaVersion` isn't present in `cudaPackages`.
 
-Thanks for the suggestion. I added a wrapper which includes `hugo`.
+Additionally, the joining of the outputs presents as a code smell -- any reason in particular you need to do that? The setup should be able to work without joining them or be patched to avoid joining them.
