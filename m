@@ -1,47 +1,81 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.dbt-extractor: 0.5.1 -> 0.6.0
-Date: Mon, 25 Aug 2025 18:16:26 +0000
-Message-ID: <436834.patch.1b29cf8afce4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.dbt-snowflake: 1.9.1 -> 1.10.0
+Date: Mon, 25 Aug 2025 18:16:27 +0000
+Message-ID: <436834.patch.36753867a590@nixpkgs.nixlore.dev>
 In-Reply-To: <436834@nixpkgs.nixlore.dev>
 References: <436834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436834/commits/1b29cf8afce46e95acdd6771a7d2acae8a6aa14f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436834/commits/36753867a59072e493c94d7f6a2b054b6eeecac5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dbt-labs/dbt-extractor/blob/main/CHANGELOG.md
 ---
- pkgs/development/python-modules/dbt-extractor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/dbt-snowflake/default.nix  | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbt-extractor/default.nix b/pkgs/development/python-modules/dbt-extractor/default.nix
-index b6b197680bfc..9474194a4eb3 100644
---- a/pkgs/development/python-modules/dbt-extractor/default.nix
-+++ b/pkgs/development/python-modules/dbt-extractor/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/dbt-snowflake/default.nix b/pkgs/development/python-modules/dbt-snowflake/default.nix
+index 9bd0f8552020..4f824570cdd5 100644
+--- a/pkgs/development/python-modules/dbt-snowflake/default.nix
++++ b/pkgs/development/python-modules/dbt-snowflake/default.nix
+@@ -2,25 +2,29 @@
+   lib,
+   buildPythonPackage,
+   dbt-core,
+-  fetchFromGitHub,
++  fetchPypi,
+   pytestCheckHook,
+-  setuptools,
++  hatchling,
+   snowflake-connector-python,
+ }:
  
  buildPythonPackage rec {
-   pname = "dbt-extractor";
--  version = "0.5.1";
-+  version = "0.6.0";
+   pname = "dbt-snowflake";
+-  version = "1.9.1";
++  version = "1.10.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,12 +18,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "dbt_extractor";
-     inherit version;
--    hash = "sha256-zV2VV2qN6kGQJAqvmTajf9dLS3kTymmjw2j8RHK7fhM=";
-+    hash = "sha256-1s8I7Hk7i8K9biYO+BgjCuaKT3FDb6SJ8I19saUuL/4=";
+-  src = fetchFromGitHub {
+-    owner = "dbt-labs";
+-    repo = "dbt-snowflake";
+-    tag = "v${version}";
+-    hash = "sha256-oPzSdAQgb2fKES3YcSGYjILFqixxxjdLCNVytVPecTg=";
++  # missing tags on GitHub
++  src = fetchPypi {
++    pname = "dbt_snowflake";
++    inherit version;
++    hash = "sha256-Y5H7ATm8bntl4YaF5l9DZiRhHt2q2/XaICp+PR9ywIw=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-luPAuRl+yrHinLs6H0ZRVnce2zz1DUrniVOCa1hu1S4=";
-+    hash = "sha256-6Y4zfqhj1/IeEX+Ve49jblxeW565Q2ypNClb/Ej0xoc=";
-   };
+-  build-system = [ setuptools ];
++  pythonRelaxDeps = [
++    "certifi"
++  ];
++
++  build-system = [ hatchling ];
  
-   nativeBuildInputs = [
+   dependencies = [
+     dbt-core
+@@ -32,12 +36,17 @@ buildPythonPackage rec {
+ 
+   enabledTestPaths = [ "tests/unit" ];
+ 
++  pytestFlagsArray = [
++    # pyproject.toml specifies -n auto which only pytest-xdist understands
++    "--override-ini addopts=''"
++  ];
++
+   pythonImportsCheck = [ "dbt.adapters.snowflake" ];
+ 
+   meta = {
+     description = "Plugin enabling dbt to work with Snowflake";
+-    homepage = "https://github.com/dbt-labs/dbt-snowflake";
+-    changelog = "https://github.com/dbt-labs/dbt-snowflake/blob/${src.tag}/CHANGELOG.md";
++    homepage = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-snowflake";
++    changelog = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-snowflake/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ tjni ];
+   };
