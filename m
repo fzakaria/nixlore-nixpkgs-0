@@ -1,27 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.color-matcher: init at 0.6.0
-Date: Mon, 25 Aug 2025 15:13:35 +0000
-Message-ID: <436461.rc2298394713@nixpkgs.nixlore.dev>
-In-Reply-To: <436461.rc2296675108@nixpkgs.nixlore.dev>
-References: <436461@nixpkgs.nixlore.dev> <436461.rc2296675108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradia: 1.9.0 -> 1.11.1
+Date: Mon, 25 Aug 2025 15:29:52 +0000
+Message-ID: <436324.c3220744710@nixpkgs.nixlore.dev>
+In-Reply-To: <436324@nixpkgs.nixlore.dev>
+References: <436324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436461#discussion_r2298394713
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436324#issuecomment-3220744710
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/color-matcher/default.nix b/pkgs/development/python-modules/color-matcher/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +buildPythonPackage {
-> +  inherit pname version;
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-e6igB4LD5eWTHdp7H7nFcqzoLeDGyXZUQyt8/gqnSEM=";
-> +  };
+> #435982
 
-I agree in principle, however there's no tag for 0.6.0 on the repo and the tests seem broken on upstream. Also, several tests require the internet to download test data.
+If you want this PR to close this then you have to do `Resolves <issue #>`
