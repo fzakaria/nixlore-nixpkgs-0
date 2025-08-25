@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamerpresenter: change repository source to new location
-Date: Mon, 25 Aug 2025 20:07:42 +0000
-Message-ID: <434231.merged.1756152462@nixpkgs.nixlore.dev>
-In-Reply-To: <434231@nixpkgs.nixlore.dev>
-References: <434231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: add support for node24
+Date: Mon, 25 Aug 2025 20:32:52 +0000
+Message-ID: <434377.r3152941031@nixpkgs.nixlore.dev>
+In-Reply-To: <434377@nixpkgs.nixlore.dev>
+References: <434377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434231
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434377#pullrequestreview-3152941031
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86d363c634977f8e78e16eee10ff1cfd70e79ef4.
+Approved.
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
