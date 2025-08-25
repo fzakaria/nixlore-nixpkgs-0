@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulnix: 1.11.0 -> 1.12.0
-Date: Mon, 25 Aug 2025 19:38:57 +0000
-Message-ID: <435821.merged.1756150737@nixpkgs.nixlore.dev>
-In-Reply-To: <435821@nixpkgs.nixlore.dev>
-References: <435821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: replace `fetchFromSavannah` with mirror; adjust build
+Date: Mon, 25 Aug 2025 19:39:14 +0000
+Message-ID: <436020.r3152792497@nixpkgs.nixlore.dev>
+In-Reply-To: <436020@nixpkgs.nixlore.dev>
+References: <436020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435821
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436020#pullrequestreview-3152792497
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33d83ff29f05f9b2e30cd05b2f60b02a1fbe8a46.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
