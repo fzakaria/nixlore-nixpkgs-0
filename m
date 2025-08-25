@@ -1,31 +1,45 @@
-From: "YoshiRulz" <OSSYoshiRulz+git@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.toList: fix typo in docs
-Date: Mon, 25 Aug 2025 18:17:48 +0000
-Message-ID: <436837.patch.e17a4719a967@nixpkgs.nixlore.dev>
-In-Reply-To: <436837@nixpkgs.nixlore.dev>
-References: <436837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kxstitch: migrate to by-name
+Date: Mon, 25 Aug 2025 18:19:10 +0000
+Message-ID: <436833.c3221288798@nixpkgs.nixlore.dev>
+In-Reply-To: <436833@nixpkgs.nixlore.dev>
+References: <436833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436837/commits/e17a4719a967e856428eab1537cf511152f5e59a
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436833#issuecomment-3221288798
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/lists.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/lib/lists.nix b/lib/lists.nix
-index 226e264176a0..3d324e545dd4 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -829,7 +829,7 @@ rec {
-     toList [ 1 2 ]
-     => [ 1 2 ]
-     toList "hi"
--    => [ "hi "]
-+    => [ "hi" ]
-     ```
- 
-     :::
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436833`
+Commit: [`615e8c181f22637aac01590ea234afec0e80040a`](https://github.com/NixOS/nixpkgs/commit/615e8c181f22637aac01590ea234afec0e80040a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/615e8c181f22637aac01590ea234afec0e80040a..pull/436833/head))
+Merge: [`1270e9d2726a8f37934d79bed9274ff39ca1c21c`](https://github.com/NixOS/nixpkgs/commit/1270e9d2726a8f37934d79bed9274ff39ca1c21c)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/17216952511
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kxstitch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kxstitch
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
