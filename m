@@ -1,27 +1,17 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asciiquarium-transparent: 1.3 -> 1.4
-Date: Mon, 25 Aug 2025 22:53:26 +0000
-Message-ID: <436903.c3221978093@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 22:54:17 +0000
+Message-ID: <436903.r3153266728@nixpkgs.nixlore.dev>
 In-Reply-To: <436903@nixpkgs.nixlore.dev>
 References: <436903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436903#issuecomment-3221978093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436903#pullrequestreview-3153266728
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436903`
-Commit: `f1b8c38c4308b368a9cc932ed629550e6ada7496`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciiquarium-transparent
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
