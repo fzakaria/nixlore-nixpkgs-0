@@ -1,17 +1,19 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: fix nodeRuntimes option
-Date: Mon, 25 Aug 2025 06:32:45 +0000
-Message-ID: <435476.r3150096832@nixpkgs.nixlore.dev>
-In-Reply-To: <435476@nixpkgs.nixlore.dev>
-References: <435476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
+Date: Mon, 25 Aug 2025 07:05:26 +0000
+Message-ID: <435096.r3150182568@nixpkgs.nixlore.dev>
+In-Reply-To: <435096@nixpkgs.nixlore.dev>
+References: <435096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435476#pullrequestreview-3150096832
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#pullrequestreview-3150182568
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+Thanks @emilazy !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
