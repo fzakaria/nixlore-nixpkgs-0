@@ -1,31 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/traefik: add plugins option to install Nix-managed plugins
-Date: Mon, 25 Aug 2025 14:38:50 +0000
-Message-ID: <436793.rc2298301464@nixpkgs.nixlore.dev>
-In-Reply-To: <436793.patch.3c573e209bd4@nixpkgs.nixlore.dev>
-References: <436793@nixpkgs.nixlore.dev> <436793.patch.3c573e209bd4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lucide: init at 0.541.0
+Date: Mon, 25 Aug 2025 14:39:26 +0000
+Message-ID: <436766.rc2298303107@nixpkgs.nixlore.dev>
+In-Reply-To: <436766.r3151791631@nixpkgs.nixlore.dev>
+References: <436766@nixpkgs.nixlore.dev> <436766.r3151791631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436793#discussion_r2298301464
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436766#discussion_r2298303107
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -130,12 +143,27 @@ in
-> [...]
-> +          lib.optional (cfg.plugins != [ ]) (
-> +            pkgs.writeShellScript "traefikpre-start-plugins" ''
-> +              umask 077
-> +              ${concatLines (
-> +                map (plugin: ''
-> +                  ${getExe pkgs.coreutils "mkdir"} -p \
-> +                    plugins-local/src/${plugin.provider}/${plugin.owner} \
-> +                  && ${getExe pkgs.coreutils "ln"} -s \
+> diff --git a/lucide.ttf b/lucide.ttf
 
-```suggestion
-                  ${getExe' pkgs.coreutils "mkdir"} -p \
-                    plugins-local/src/${plugin.provider}/${plugin.owner} \
-                  && ${getExe' pkgs.coreutils "ln"} -s \
-```
+This should not be copied to Nixpkgs.
