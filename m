@@ -1,15 +1,29 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc-health-probe: init at 0.4.40
-Date: Mon, 25 Aug 2025 15:46:03 +0000
-Message-ID: <436778.c3220793905@nixpkgs.nixlore.dev>
-In-Reply-To: <436778@nixpkgs.nixlore.dev>
-References: <436778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4brains: init at 1.1.0
+Date: Mon, 25 Aug 2025 15:47:15 +0000
+Message-ID: <436597.rc2298468294@nixpkgs.nixlore.dev>
+In-Reply-To: <436597.patch.4f65f55a3a67@nixpkgs.nixlore.dev>
+References: <436597@nixpkgs.nixlore.dev> <436597.patch.4f65f55a3a67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436778#issuecomment-3220793905
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436597#discussion_r2298468294
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc You mean that I should move the function to `thanos.nix`? That's not the only place I want to use it, it's useful for #436466 and everything else that implements a gRPC server.
+> diff --git a/pkgs/by-name/lo/log4brains/package.nix b/pkgs/by-name/lo/log4brains/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +
+> +    makeWrapper
+> +
+> +    moreutils # sponge
+> +    jq
+> +  ];
+> +
+> +  passthru.tests.basic-scenario = callPackage ./test-basic-scenario.nix { };
+
+```suggestion
+  passthru.tests.basic-scenario = callPackage ./test-basic-scenario.nix { log4brains = finalAttrs.finalPackage; };
+```
