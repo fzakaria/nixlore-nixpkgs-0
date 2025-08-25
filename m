@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] dotnet-sdk_10: 10.0.0-preview.6 -> 10.0.0-preview.7
-Date: Mon, 25 Aug 2025 13:24:02 +0000
-Message-ID: <436593.merged.1756128242@nixpkgs.nixlore.dev>
-In-Reply-To: <436593@nixpkgs.nixlore.dev>
-References: <436593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetuith: 0.2.3 -> 0.2.5
+Date: Mon, 25 Aug 2025 13:25:11 +0000
+Message-ID: <436681.r3151451730@nixpkgs.nixlore.dev>
+In-Reply-To: <436681@nixpkgs.nixlore.dev>
+References: <436681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436593
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436681#pullrequestreview-3151451730
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as d7c5920acadb174195eac640ef4c9af6d77fc672.
+Approved.
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
