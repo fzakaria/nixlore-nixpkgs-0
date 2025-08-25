@@ -1,30 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pizzapi: init at 0.0.6
-Date: Mon, 25 Aug 2025 02:26:28 +0000
-Message-ID: <436626.c3218632521@nixpkgs.nixlore.dev>
-In-Reply-To: <436626@nixpkgs.nixlore.dev>
-References: <436626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.8.0 -> 1.9.0
+Date: Mon, 25 Aug 2025 02:27:02 +0000
+Message-ID: <436565.r3149699058@nixpkgs.nixlore.dev>
+In-Reply-To: <436565@nixpkgs.nixlore.dev>
+References: <436565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436626#issuecomment-3218632521
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436565#pullrequestreview-3149699058
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks great! It's fantastic to see the Pangolin package is now up-to-date. Thanks to everyone who worked on this.
 
-Command: `nixpkgs-review pr 436626`
-Commit: `4e756dad81aaa4810333a0436e41ee08fa768779`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pizzapi
-- python312Packages.pizzapi.dist
-- python313Packages.pizzapi
-- python313Packages.pizzapi.dist
+Reviewed-by: iedame <iedame@users.noreply.github.com>
