@@ -1,57 +1,52 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "Sander" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
-Date: Mon, 25 Aug 2025 13:28:06 +0000
-Message-ID: <436780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devenv: upgrade nix version for 1.8.2
+Date: Mon, 25 Aug 2025 13:28:07 +0000
+Message-ID: <436780.patch.01d8accd9ad6@nixpkgs.nixlore.dev>
+In-Reply-To: <436780@nixpkgs.nixlore.dev>
+References: <436780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780/commits/01d8accd9ad67d83fb392442de6aa58af3adf900
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A follow up to the [automated v1.8.2 bump](https://github.com/NixOS/nixpkgs/pull/435713). This bumps the internal Nix version to match the version in the release.
-
-Release log for `devenv-2.30.4`: https://github.com/cachix/nix/releases/tag/devenv-2.30.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/de/devenv/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436780
-base-commit: 2c5402b2268d33277252f5eabb3941106967dc2d
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index b50a71452fe2..5304121eaa18 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -15,22 +15,24 @@
+ }:
+ 
+ let
++  version = "1.8.2";
++  devenvNixVersion = "2.30.4";
++
+   devenv_nix =
+     (nixVersions.git.overrideSource (fetchFromGitHub {
+       owner = "cachix";
+       repo = "nix";
+-      rev = "031c3cf42d2e9391eee373507d8c12e0f9606779";
+-      hash = "sha256-dOi/M6yNeuJlj88exI+7k154z+hAhFcuB8tZktiW7rg=";
++      rev = "devenv-${devenvNixVersion}";
++      hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
+     })).overrideAttrs
+       (old: {
+-        version = "2.30-devenv";
++        pname = "devenv-nix";
++        version = devenvNixVersion;
+         doCheck = false;
+         doInstallCheck = false;
+         # do override src, but the Nix way so the warning is unaware of it
+         __intentionallyOverridingVersion = true;
+       });
+-
+-  version = "1.8.2";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "devenv";
