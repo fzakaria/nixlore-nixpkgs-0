@@ -1,53 +1,111 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nss: 3.114 -> 3.114.1; 3.115 -> 3.115.1
-Date: Mon, 25 Aug 2025 21:58:07 +0000
-Message-ID: <436911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nss: implement automated updates using nix-update-script
+Date: Mon, 25 Aug 2025 21:58:08 +0000
+Message-ID: <436911.patch.9a77eef2a9b9@nixpkgs.nixlore.dev>
+In-Reply-To: <436911@nixpkgs.nixlore.dev>
+References: <436911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436911/commits/9a77eef2a9b9f77ab774c26218d25bb23e48c940
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/nss/3_114.nix   |  2 ++
+ pkgs/development/libraries/nss/esr.nix     |  2 ++
+ pkgs/development/libraries/nss/generic.nix | 17 +++++++++++++++--
+ pkgs/development/libraries/nss/latest.nix  |  2 ++
+ pkgs/development/libraries/nss/update.sh   | 10 ----------
+ 5 files changed, 21 insertions(+), 12 deletions(-)
+ delete mode 100755 pkgs/development/libraries/nss/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436911
-base-commit: 5d2bd32a4061333a5e266a6a0b4b5c0aa26488cc
+diff --git a/pkgs/development/libraries/nss/3_114.nix b/pkgs/development/libraries/nss/3_114.nix
+index 3d17c3de971c..92b0671c8a79 100644
+--- a/pkgs/development/libraries/nss/3_114.nix
++++ b/pkgs/development/libraries/nss/3_114.nix
+@@ -1,4 +1,6 @@
+ import ./generic.nix {
+   version = "3.114";
+   hash = "sha256-YVtXk1U9JtqfOH7+m/+bUI/yXJcydqjjGbCy/5xbMe8=";
++  filename = "3_114.nix";
++  versionRegex = "NSS_(3)_(114)(?:_(\\d+))?_RTM";
+ }
+diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
+index f1b8c6df4acf..63b10c220152 100644
+--- a/pkgs/development/libraries/nss/esr.nix
++++ b/pkgs/development/libraries/nss/esr.nix
+@@ -1,4 +1,6 @@
+ import ./generic.nix {
+   version = "3.101.2";
+   hash = "sha256-i5K47pzQYOiD4vFHBN6VeqXEdPBOM7U1oSK0qSi2M2Y=";
++  filename = "esr.nix";
++  versionRegex = "NSS_(3)_(101)(?:_(\\d+))?_RTM";
+ }
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index 77d838a25ab0..6c274607e03c 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -1,4 +1,9 @@
+-{ version, hash }:
++{
++  version,
++  hash,
++  filename,
++  versionRegex,
++}:
+ {
+   lib,
+   stdenv,
+@@ -19,6 +24,7 @@
+   enableFIPS ? false,
+   nixosTests,
+   nss_latest,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -229,7 +235,14 @@ stdenv.mkDerivation rec {
+       runHook postInstall
+     '';
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--override-filename"
++      "pkgs/development/libraries/nss/${filename}"
++      "--version-regex"
++      versionRegex
++    ];
++  };
+ 
+   passthru.tests =
+     lib.optionalAttrs (lib.versionOlder version nss_latest.version) {
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 45cd7960539f..5711746540b7 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -7,4 +7,6 @@
+ import ./generic.nix {
+   version = "3.115";
+   hash = "sha256-8PeFeaIOtjBZJLBx3ONwZlK5SaLnjKEFoZWvVsu/3tA=";
++  filename = "latest.nix";
++  versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
+ }
+diff --git a/pkgs/development/libraries/nss/update.sh b/pkgs/development/libraries/nss/update.sh
+deleted file mode 100755
+index 600dbdff004c..000000000000
+--- a/pkgs/development/libraries/nss/update.sh
++++ /dev/null
+@@ -1,10 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl gnugrep gnused coreutils common-updater-scripts
+-
+-set -x
+-
+-base_url="https://ftp.mozilla.org/pub/security/nss/releases/"
+-
+-version="$(curl -sSL ${base_url}  | grep 'RTM' | grep -v WITH_CKBI | sed 's|.*>\(NSS_[0-9]*_[0-9]*_*[0-9]*_*[0-9]*_RTM\)/.*|\1|g' | sed 's|NSS_||g' | sed 's|_RTM||g' | sed 's|_|.|g' | sort -V | tail -1)"
+-hash="$(nix-hash --type sha256 --base32 ${base_url}/NSS_${version/\./_}_RTM/src/nss-${version}.tar.gz)"
+-update-source-version nss "${version}" "${hash}"
