@@ -1,40 +1,40 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] python3Packages.llama-index-embeddings-ollama: fix build by setting hatchling as build-system
-Date: Mon, 25 Aug 2025 03:06:35 +0000
-Message-ID: <436656.patch.b34b2af049e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] python3Packages.llama-index-embeddings-openai: fix build by setting hatchling as build-system
+Date: Mon, 25 Aug 2025 03:06:36 +0000
+Message-ID: <436656.patch.2f4d5012c8ce@nixpkgs.nixlore.dev>
 In-Reply-To: <436656@nixpkgs.nixlore.dev>
 References: <436656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436656/commits/b34b2af049e4983b7298102aeccd8a2a66ad6c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436656/commits/2f4d5012c8ce8e6c999370a32099c2eac8fff752
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-embeddings-ollama/default.nix  | 4 ++--
+ .../python-modules/llama-index-embeddings-openai/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix b/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix
-index b6e00c2d616c..e912fba6adca 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-ollama/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix b/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
+index 1f4da3f6b17c..23cb2b564f1b 100644
+--- a/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
++++ b/pkgs/development/python-modules/llama-index-embeddings-openai/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
    fetchPypi,
    llama-index-core,
-   ollama,
 -  poetry-core,
 +  hatchling,
    pythonOlder,
  }:
  
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [ "ollama" ];
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     hash = "sha256-rFh4OaERCJ6opiVfkhQBbXqBOzg7u7+SB3mb4RAHWOs=";
+   };
  
 -  build-system = [ poetry-core ];
 +  build-system = [ hatchling ];
  
-   dependencies = [
-     llama-index-core
+   dependencies = [ llama-index-core ];
+ 
