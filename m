@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
-Date: Mon, 25 Aug 2025 06:04:53 +0000
-Message-ID: <429745.r3150037253@nixpkgs.nixlore.dev>
-In-Reply-To: <429745@nixpkgs.nixlore.dev>
-References: <429745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ghc: 9.8.4 -> 9.10.3; Stackage LTS: 23.27 -> 24.9
+Date: Mon, 25 Aug 2025 11:34:03 +0000
+Message-ID: <429810.c3219914851@nixpkgs.nixlore.dev>
+In-Reply-To: <429810@nixpkgs.nixlore.dev>
+References: <429810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#pullrequestreview-3150037253
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429810#issuecomment-3219914851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+https://discourse.nixos.org/t/call-for-contributions-we-are-updating-to-ghc-9-10-2/67756/4
