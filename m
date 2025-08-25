@@ -1,32 +1,17 @@
-From: "Rafael Ieda" <60272+iedame@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: add maintainer iedame
-Date: Mon, 25 Aug 2025 04:07:32 +0000
-Message-ID: <436669.patch.b51e5561e2ab@nixpkgs.nixlore.dev>
-In-Reply-To: <436669@nixpkgs.nixlore.dev>
-References: <436669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.albucore: revert bump to fix albumentations
+Date: Mon, 25 Aug 2025 04:07:37 +0000
+Message-ID: <436666.c3218762460@nixpkgs.nixlore.dev>
+In-Reply-To: <436666@nixpkgs.nixlore.dev>
+References: <436666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436669/commits/b51e5561e2abc270a0c0719ef384b8c5d74c8bdd
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436666#issuecomment-3218762460
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arc-browser/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 8dcedf453eb2..c007d3097603 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -55,8 +55,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Arc from The Browser Company";
-     homepage = "https://arc.net/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ ];
--    knownVulnerabilities = [ "unmaintained" ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     platforms = [
-       "aarch64-darwin"
-       "x86_64-darwin"
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5794
