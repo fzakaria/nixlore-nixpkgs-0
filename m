@@ -1,19 +1,21 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telethon: 1.37.0 -> 1.40.0
-Date: Mon, 25 Aug 2025 16:07:25 +0000
-Message-ID: <436737.r3152126432@nixpkgs.nixlore.dev>
-In-Reply-To: <436737@nixpkgs.nixlore.dev>
-References: <436737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchTraefikPlugin: init
+Date: Mon, 25 Aug 2025 16:09:42 +0000
+Message-ID: <436805.rc2298522894@nixpkgs.nixlore.dev>
+In-Reply-To: <436805.rc2298475331@nixpkgs.nixlore.dev>
+References: <436805@nixpkgs.nixlore.dev> <436805.rc2298475331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436737#pullrequestreview-3152126432
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436805#discussion_r2298522894
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchtraefikplugin/default.nix b/pkgs/build-support/fetchtraefikplugin/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib, fetchzip }:
+> +
+> +lib.makeOverridable (
 
-Works for me, thanks!
-
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+Should be done. Let me know if I'm holding it wrong.
