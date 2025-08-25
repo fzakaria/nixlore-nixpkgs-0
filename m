@@ -1,17 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
-Date: Mon, 25 Aug 2025 00:26:34 +0000
-Message-ID: <435096.r3149573681@nixpkgs.nixlore.dev>
-In-Reply-To: <435096@nixpkgs.nixlore.dev>
-References: <435096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.llama-index-core: 0.12.46 -> 0.13.2
+Date: Mon, 25 Aug 2025 03:18:41 +0000
+Message-ID: <435233.c3218698861@nixpkgs.nixlore.dev>
+In-Reply-To: <435233@nixpkgs.nixlore.dev>
+References: <435233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#pullrequestreview-3149573681
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435233#issuecomment-3218698861
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The same bump was automatically applied in #431074 and causes build issues.
 
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+Made an attempt at fixing it in #436656
