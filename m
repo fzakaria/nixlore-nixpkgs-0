@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox-{beta,devedition}-unwrapped: 142.0b9 -> 143.0b2 (+ nss_latest: 3.114 -> 3.115, nss_3_114: init)
-Date: Mon, 25 Aug 2025 21:07:07 +0000
-Message-ID: <435623.c3221746006@nixpkgs.nixlore.dev>
-In-Reply-To: <435623@nixpkgs.nixlore.dev>
-References: <435623@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.packages.linux_6_12.system76-io: missing system76-thelio-io.ko module
+Date: Mon, 25 Aug 2025 21:25:29 +0000
+Message-ID: <436053.c3221795726@nixpkgs.nixlore.dev>
+In-Reply-To: <436053@nixpkgs.nixlore.dev>
+References: <436053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435623#issuecomment-3221746006
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436053#issuecomment-3221795726
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #436887
+Since around the time of change, by computer freezes after waking up (#413932) from hibernate. Going to try unloading the module before hibernating see if that helps.
