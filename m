@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Fix links in module documentation
-Date: Mon, 25 Aug 2025 17:57:49 +0000
-Message-ID: <436820.r3152475734@nixpkgs.nixlore.dev>
-In-Reply-To: <436820@nixpkgs.nixlore.dev>
-References: <436820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Mon, 25 Aug 2025 17:58:33 +0000
+Message-ID: <436806.rc2298749822@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.rc2298530334@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.rc2298530334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436820#pullrequestreview-3152475734
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2298749822
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm clueless and don't know about that `<https:/...>` syntax, but if it's legit, then the changes LGTM.
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +  };
+> +
+> +  fauLock = builtins.fromJSON (builtins.readFile ./fau-lock.json);
+> +  partialLock = builtins.fromJSON (builtins.readFile ./package-lock-partial.json);
+> +  lockFile = writeText "package-lock.json" (builtins.toJSON {
+> +    depends = fauLock.depends ++ partialLock.depends;
+> +  });
+> +in
+
+Yeah, you can just do `fau.src`
