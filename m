@@ -1,31 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.motmetrics: 1.4.0-unstable-2025-01-14 -> 1.4.0
-Date: Mon, 25 Aug 2025 02:59:21 +0000
-Message-ID: <436653.patch.d1943bbb4c76@nixpkgs.nixlore.dev>
-In-Reply-To: <436653@nixpkgs.nixlore.dev>
-References: <436653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.horimote: init at 0.4.1
+Date: Mon, 25 Aug 2025 02:59:26 +0000
+Message-ID: <436650.c3218672978@nixpkgs.nixlore.dev>
+In-Reply-To: <436650@nixpkgs.nixlore.dev>
+References: <436650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436653/commits/d1943bbb4c76e7fc034ffc874cad00a5e411b690
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436650#issuecomment-3218672978
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/motmetrics/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/motmetrics/default.nix b/pkgs/development/python-modules/motmetrics/default.nix
-index b29ed9b00602..dab877729751 100644
---- a/pkgs/development/python-modules/motmetrics/default.nix
-+++ b/pkgs/development/python-modules/motmetrics/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage {
-   pname = "motmetrics";
--  version = "1.4.0-unstable-2025-01-14";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436650`
+Commit: `acca207c565fa74349c68ecb308ead695e1b39ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.horimote
+- python312Packages.horimote.dist
+- python313Packages.horimote
+- python313Packages.horimote.dist
