@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulnix: 1.11.0 -> 1.12.0
-Date: Mon, 25 Aug 2025 19:39:38 +0000
-Message-ID: <435821.c3221513530@nixpkgs.nixlore.dev>
-In-Reply-To: <435821@nixpkgs.nixlore.dev>
-References: <435821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 1.1.6 -> 1.2.0
+Date: Mon, 25 Aug 2025 19:39:55 +0000
+Message-ID: <435979.merged.1756150795@nixpkgs.nixlore.dev>
+In-Reply-To: <435979@nixpkgs.nixlore.dev>
+References: <435979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435821#issuecomment-3221513530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435979
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-435821-to-release-25.05 origin/release-25.05
-cd .worktree/backport-435821-to-release-25.05
-git switch --create backport-435821-to-release-25.05
-git cherry-pick -x 9de2b9fddb16f73411bba341324eaa33d738d17e
-```
+Merged into master as f1b6e187b961aae637c0bf7e2b3b5bc4b4f1f66d.
