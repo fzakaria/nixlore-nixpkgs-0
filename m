@@ -1,29 +1,23 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4brains: init at 1.1.0
-Date: Mon, 25 Aug 2025 15:44:44 +0000
-Message-ID: <436597.rc2298463081@nixpkgs.nixlore.dev>
-In-Reply-To: <436597.patch.4f65f55a3a67@nixpkgs.nixlore.dev>
-References: <436597@nixpkgs.nixlore.dev> <436597.patch.4f65f55a3a67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.distutils-cfg: drop
+Date: Mon, 25 Aug 2025 15:44:50 +0000
+Message-ID: <436576.rc2298463288@nixpkgs.nixlore.dev>
+In-Reply-To: <436576@nixpkgs.nixlore.dev>
+References: <436576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436597#discussion_r2298463081
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436576#discussion_r2298463288
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/log4brains/package.nix b/pkgs/by-name/lo/log4brains/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    wrapProgram $out/bin/log4brains \
-> +      --suffix PATH : ${
-> +        lib.makeBinPath [
-> +          nodejs
-> +          yarn
-> +        ]
-> +      } \
-> +      --set-default NODE_PATH $out/lib/node_modules
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -186,6 +186,7 @@ mapAliases ({
+>    dictpath = pathable; # added 2023-01-28
+>    diff_cover = diff-cover; # added 2021-07-02
+>    discogs_client = discogs-client; # added 2021-07-02
+> +  distutils-cfg = throw "'distutils-cfg' had beem removed since it was removed Nov 2015"; # added 2025-08-24
 
-```suggestion
-      --set NODE_PATH $out/lib/node_modules
-```
+I think the alias is not needed, because it has not been in nixpkgs since 2015.
+For users of nixos 25.05, this package never existed
