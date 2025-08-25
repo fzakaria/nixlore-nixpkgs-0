@@ -1,19 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yices: 2.6.5 -> 2.7.0
-Date: Mon, 25 Aug 2025 07:34:15 +0000
-Message-ID: <436408.r3150263933@nixpkgs.nixlore.dev>
-In-Reply-To: <436408@nixpkgs.nixlore.dev>
-References: <436408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygls: pin at 1.3.1, init at 2.0.0a1
+Date: Mon, 25 Aug 2025 07:36:07 +0000
+Message-ID: <436449.c3219166203@nixpkgs.nixlore.dev>
+In-Reply-To: <436449@nixpkgs.nixlore.dev>
+References: <436449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436408#pullrequestreview-3150263933
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436449#issuecomment-3219166203
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: peti <peti@users.noreply.github.com>
+Looks like https://github.com/NixOS/nixpkgs/pull/436353 is updating pygls to a newer version.
