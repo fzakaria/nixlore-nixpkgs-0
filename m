@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asahi-plymouth-theme: init at 0.2
-Date: Sun, 24 Aug 2025 21:30:26 +0000
-Message-ID: <432344.closed.1756071026@nixpkgs.nixlore.dev>
-In-Reply-To: <432344@nixpkgs.nixlore.dev>
-References: <432344@nixpkgs.nixlore.dev>
+Subject: Re: arc-browser: Requesting a maintainer
+Date: Mon, 25 Aug 2025 03:50:16 +0000
+Message-ID: <432343.c3218739817@nixpkgs.nixlore.dev>
+In-Reply-To: <432343@nixpkgs.nixlore.dev>
+References: <432343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432344
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432343#issuecomment-3218739817
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'd be happy to help with arc-browser maintenance, you can add me.
