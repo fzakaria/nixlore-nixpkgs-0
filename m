@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.rchitect: 0.4.7 -> 0.4.8
-Date: Mon, 25 Aug 2025 18:11:26 +0000
-Message-ID: <436764.r3152534473@nixpkgs.nixlore.dev>
-In-Reply-To: <436764@nixpkgs.nixlore.dev>
-References: <436764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
+Date: Mon, 25 Aug 2025 18:14:42 +0000
+Message-ID: <436780.rc2298783799@nixpkgs.nixlore.dev>
+In-Reply-To: <436780.rc2298572286@nixpkgs.nixlore.dev>
+References: <436780@nixpkgs.nixlore.dev> <436780.rc2298572286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436764#pullrequestreview-3152534473
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#discussion_r2298783799
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+> @@ -19,8 +19,8 @@ let
+> [...]
+>        repo = "nix";
+> -      rev = "031c3cf42d2e9391eee373507d8c12e0f9606779";
+> -      hash = "sha256-dOi/M6yNeuJlj88exI+7k154z+hAhFcuB8tZktiW7rg=";
+> +      rev = "b0972b0eee6726081d10b1199f54de6d2917f861";
+> +      hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
+>      })).overrideAttrs
+>        (old: {
+>          version = "2.30-devenv";
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+I'll push here
