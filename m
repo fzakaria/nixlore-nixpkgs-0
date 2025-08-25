@@ -1,21 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] objection: init at 1.12.3
-Date: Mon, 25 Aug 2025 03:20:21 +0000
-Message-ID: <436279.r3149748232@nixpkgs.nixlore.dev>
-In-Reply-To: <436279@nixpkgs.nixlore.dev>
-References: <436279@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvpn3-25
+Date: Mon, 25 Aug 2025 03:42:26 +0000
+Message-ID: <436147.c3218729029@nixpkgs.nixlore.dev>
+In-Reply-To: <436147@nixpkgs.nixlore.dev>
+References: <436147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436279#pullrequestreview-3149748232
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436147#issuecomment-3218729029
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-fix commit messages and order
-
-`maintainers: add nullstring1`
-`objection: init at 1.11.0`
-`litecli: init at 1.12.3`
+@SCOTT-HAMILTON @JarvisCraft
