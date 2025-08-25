@@ -1,17 +1,23 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycyphal: 1.18.0 -> 1.24.3
-Date: Mon, 25 Aug 2025 15:27:37 +0000
-Message-ID: <436761.r3151991088@nixpkgs.nixlore.dev>
-In-Reply-To: <436761@nixpkgs.nixlore.dev>
-References: <436761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci,workflows: deal with ghost reviews
+Date: Mon, 25 Aug 2025 15:30:14 +0000
+Message-ID: <436777.rc2298434562@nixpkgs.nixlore.dev>
+In-Reply-To: <436777.rc2298425727@nixpkgs.nixlore.dev>
+References: <436777@nixpkgs.nixlore.dev> <436777.rc2298425727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436761#pullrequestreview-3151991088
-X-GitHub-Login: kip93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436777#discussion_r2298434562
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+> @@ -49,7 +49,7 @@ jobs:
+>                      repo: context.repo.repo,
+>                      pull_number: pull_request.number
+>                    })).filter(review =>
+> -                    review.user.login == 'github-actions[bot]' &&
+> +                    review.user?.login == 'github-actions[bot]' &&
 
-Cross compilation breaks on this new version, I'll try to do a proper fixed update soon
+`undefined == 'github-action[bot]`, actually, but yes.
