@@ -1,54 +1,36 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] python3Packages.langchain-fireworks: repair broken update, skipBulkUpdate
-Date: Mon, 25 Aug 2025 22:55:18 +0000
-Message-ID: <436925.patch.6acce342190f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] python3Packages.langchain-google-genai: apply skipBulkUpdate
+Date: Mon, 25 Aug 2025 22:55:19 +0000
+Message-ID: <436925.patch.e939491d8a00@nixpkgs.nixlore.dev>
 In-Reply-To: <436925@nixpkgs.nixlore.dev>
 References: <436925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436925/commits/6acce342190fe9c4a615ff97c98a099257cc1e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436925/commits/e939491d8a000e495362284eedc9a9fd7ca13e72
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-fireworks/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/langchain-google-genai/default.nix     | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
-index 48a221a7766c..3a614511e244 100644
---- a/pkgs/development/python-modules/langchain-fireworks/default.nix
-+++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/langchain-google-genai/default.nix b/pkgs/development/python-modules/langchain-google-genai/default.nix
+index 9ebf4abbc76d..37f2485556ba 100644
+--- a/pkgs/development/python-modules/langchain-google-genai/default.nix
++++ b/pkgs/development/python-modules/langchain-google-genai/default.nix
+@@ -72,8 +72,12 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "langchain-fireworks";
--  version = "0.3.72";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
--    tag = "langchain-core==${version}";
--    hash = "sha256-Q2uGMiODUtwkPdOyuSqp8vqjlLjiXk75QjXp7rr20tc=";
-+    tag = "langchain-fireworks==${version}";
-+    hash = "sha256-OZou323FAk2I4YuQV7sllbzDwFQWy/90FK3gIHnEBd0=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/fireworks";
-@@ -62,8 +62,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "langchain_fireworks" ];
+   pythonImportsCheck = [ "langchain_google_genai" ];
  
 -  passthru.updateScript = gitUpdater {
--    rev-prefix = "langchain-fireworks==";
+-    rev-prefix = "libs/genai/v";
 +  passthru = {
 +    # python updater script sets the wrong tag
 +    skipBulkUpdate = true;
 +    updateScript = gitUpdater {
-+      rev-prefix = "langchain-fireworks==";
++      rev-prefix = "libs/genai/v";
 +    };
    };
  
