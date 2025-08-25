@@ -1,29 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/traefik: add plugins option to install Nix-managed plugins
-Date: Mon, 25 Aug 2025 15:55:57 +0000
-Message-ID: <436793.rc2298487562@nixpkgs.nixlore.dev>
-In-Reply-To: <436793.patch.3c573e209bd4@nixpkgs.nixlore.dev>
-References: <436793@nixpkgs.nixlore.dev> <436793.patch.3c573e209bd4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc-health-probe: init at 0.4.40
+Date: Mon, 25 Aug 2025 15:56:10 +0000
+Message-ID: <436778.c3220826381@nixpkgs.nixlore.dev>
+In-Reply-To: <436778@nixpkgs.nixlore.dev>
+References: <436778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436793#discussion_r2298487562
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436778#issuecomment-3220826381
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -130,12 +143,25 @@ in
-> [...]
-> +              pluginsJoined = pkgs.symlinkJoin {
-> +                name = "traefik-plugins";
-> +                paths = cfg.plugins;
-> +              };
-> +            in
-> +            pkgs.writeShellScript "traefik-pre-start-plugins" ''
-> +              umask 077
-> +              ${getExe pkgs.coreutils "ln"} -s ${pluginsJoined} plugins-local
-
-```suggestion
-              ${getExe' pkgs.coreutils "ln"} -s ${pluginsJoined} plugins-local
-```
+Please move it out of the test driver.
