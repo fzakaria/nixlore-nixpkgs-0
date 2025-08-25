@@ -1,25 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] various: move to by-name
-Date: Mon, 25 Aug 2025 20:29:31 +0000
-Message-ID: <435514.rc2299061545@nixpkgs.nixlore.dev>
-In-Reply-To: <435514.rc2291403627@nixpkgs.nixlore.dev>
-References: <435514@nixpkgs.nixlore.dev> <435514.rc2291403627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
+Date: Mon, 25 Aug 2025 20:48:16 +0000
+Message-ID: <435096.r3152987238@nixpkgs.nixlore.dev>
+In-Reply-To: <435096@nixpkgs.nixlore.dev>
+References: <435096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435514#discussion_r2299061545
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#pullrequestreview-3152987238
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16006,9 +16006,7 @@ with pkgs;
->  
->    xp-pen-deco-01-v2-driver = libsForQt5.xp-pen-deco-01-v2-driver;
->  
-> -  newlib = callPackage ../development/misc/newlib { };
-> -
-> -  newlib-nano = callPackage ../development/misc/newlib {
-> +  newlib-nano = newlib.override {
+Approved.
 
-https://github.com/NixOS/nixpkgs/issues/404946 might be the issue at the heart of it.
+LGTM for
+  * bant
+  * perf_data_converter
+  * verible
+
+Thanks for working on this!
+
+Reviewed-by: hzeller <hzeller@users.noreply.github.com>
