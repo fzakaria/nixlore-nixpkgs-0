@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.taglib: 2.1 -> 2.1.1
-Date: Sun, 24 Aug 2025 20:47:33 +0000
-Message-ID: <426498.merged.1756068453@nixpkgs.nixlore.dev>
-In-Reply-To: <426498@nixpkgs.nixlore.dev>
-References: <426498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.50.2 -> 3.50.4
+Date: Mon, 25 Aug 2025 05:55:35 +0000
+Message-ID: <426289.c3218928523@nixpkgs.nixlore.dev>
+In-Reply-To: <426289@nixpkgs.nixlore.dev>
+References: <426289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426498
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426289#issuecomment-3218928523
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 42e54ecf3a95733608eaae03ce6d750a626f0f88.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5795
