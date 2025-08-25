@@ -1,17 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oo7: 0.4.3 -> 0.5.0
-Date: Mon, 25 Aug 2025 05:42:40 +0000
-Message-ID: <436674.r3149984666@nixpkgs.nixlore.dev>
-In-Reply-To: <436674@nixpkgs.nixlore.dev>
-References: <436674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aide: move to finalAttrs
+Date: Mon, 25 Aug 2025 05:43:37 +0000
+Message-ID: <436661.rc2297168719@nixpkgs.nixlore.dev>
+In-Reply-To: <436661.patch.6ae5c34ce692@nixpkgs.nixlore.dev>
+References: <436661@nixpkgs.nixlore.dev> <436661.patch.6ae5c34ce692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436674#pullrequestreview-3149984666
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436661#discussion_r2297168719
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ai/aide/package.nix b/pkgs/by-name/ai/aide/package.nix
+> @@ -14,15 +14,18 @@
+> [...]
+>    pname = "aide";
+>    version = "0.19.2";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/aide/aide/releases/download/v${version}/${pname}-${version}.tar.gz";
+> +    # We specifically want the tar.gz, so fetchFromGitHub is not suitable here
+> +    url = "https://github.com/aide/aide/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+>      sha256 = "sha256-I3YrBfRhEe3rPIoFAWyHMcAb24wfkb5IwVbDGrhedMQ=";
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+meanwhile you could change this attr to `hash`
