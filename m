@@ -1,19 +1,21 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "mora-unie-youer" <mora-unie-youer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygls: pin at 1.3.1, init at 2.0.0a1
-Date: Mon, 25 Aug 2025 10:21:59 +0000
-Message-ID: <436449.c3219684240@nixpkgs.nixlore.dev>
-In-Reply-To: <436449@nixpkgs.nixlore.dev>
-References: <436449@nixpkgs.nixlore.dev>
+Subject: Re: mesa: All applications can't work with EGL since some update
+Date: Mon, 25 Aug 2025 10:30:18 +0000
+Message-ID: <436438.c3219709123@nixpkgs.nixlore.dev>
+In-Reply-To: <436438@nixpkgs.nixlore.dev>
+References: <436438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436449#issuecomment-3219684240
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436438#issuecomment-3219709123
+X-GitHub-Login: mora-unie-youer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Prince213 I think we should do this manually because we might an alternative solution to fix the current pygls build issue. Bumping to alpha is a bit last resort :x
-> 
-> I need to investigate more on the `lsp-protocol` dep, which is why the pr is draft
+Today I found this issue, which was the idea of the fix: https://gitlab.freedesktop.org/mesa/mesa/-/issues/13719
 
-Current issue is due to incompatibility with new `lsprotocol` version landed ca. 2 weeks ago, you might want to override its version and hope nothing more breaks though I believe that mentioned alpha revision is stable enough.
+The problem in general was the usage of old wayland-client (1.23.1), while system was using (1.24.0). This issue was seen generally on packages I included as out-of-tree, or pinned on older version of nixpkgs (Floorp was one of them).
+
+Now, I stopped using pinned Floorp, updated out-of-tree packages by following latest nixpkgs-unstable, instead of using provided one. And now I don't have this issue.
+
+Unfortunately this solution breaks binary caches, but for now there's no other way to fix this.
