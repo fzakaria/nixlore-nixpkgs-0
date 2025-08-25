@@ -1,35 +1,31 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bork: fix build
-Date: Mon, 25 Aug 2025 19:55:37 +0000
-Message-ID: <436870.patch.71df0dfb9369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bork: fix build
+Date: Mon, 25 Aug 2025 20:00:45 +0000
+Message-ID: <436870.c3221566750@nixpkgs.nixlore.dev>
 In-Reply-To: <436870@nixpkgs.nixlore.dev>
 References: <436870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436870/commits/71df0dfb93694b4a0d754133b977913dda9ac441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436870#issuecomment-3221566750
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `bork` build broke when `build` [updated], so this commit un-borks `bork` by relaxing the build requirement on `build`.
+## `nixpkgs-review` result
 
-Yes, I do think I'm clever, why do you ask?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[updated]: e1338b72675e
+Command: `nixpkgs-review pr 436870`
+Commit: `71df0dfb93694b4a0d754133b977913dda9ac441`
+
 ---
- pkgs/development/python-modules/bork/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/bork/default.nix b/pkgs/development/python-modules/bork/default.nix
-index 83a8c6ccc59f..44060463c25f 100644
---- a/pkgs/development/python-modules/bork/default.nix
-+++ b/pkgs/development/python-modules/bork/default.nix
-@@ -34,6 +34,7 @@ buildPythonPackage rec {
-   ];
- 
-   pythonRelaxDeps = [
-+    "build"
-     "packaging"
-     "urllib3"
-   ];
+  :white_check_mark: 5 packages built:
+
+- python312Packages.bork
+- python312Packages.bork.dist
+- python313Packages.bork
+- python313Packages.bork.dist
+- tests.testers.runCommand.bork
