@@ -1,445 +1,78 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcp: 1.13.0 -> 1.14.0
-Date: Mon, 25 Aug 2025 23:38:28 +0000
-Message-ID: <436921.c3222054166@nixpkgs.nixlore.dev>
-In-Reply-To: <436921@nixpkgs.nixlore.dev>
-References: <436921@nixpkgs.nixlore.dev>
+Subject: Add better ways of handling/changing `nix` implementations
+Date: Mon, 25 Aug 2025 23:44:27 +0000
+Message-ID: <436936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436921#issuecomment-3222054166
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436936
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> [!NOTE]
+> Because this is also inconsistent and confusing:
+> - When I say "Nix", I am referring to the repository hosted at `NixOS/nix`
+> - When I say `nix`, I am referring to the a generic `nix` binary implementation
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## The Problem
 
-Command: `nixpkgs-review pr 436921`
-Commit: `69636776971bac7369a9c2c395459400c822ecfd`
+Over the last year(s), the community has grown a fair bit and with it, new implementations of `nix` itself have sprung up. This has introduced a problem we haven't really had before: many users in Nixpkgs now want to switch out their `nix`. So how can they do that?
 
----
-### `x86_64-linux`
+## Current Solutions
 
-  :x: 25 packages failed to build:
+I've seen three main ways:
 
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python312Packages.fastapi-mcp
-- python312Packages.fastapi-mcp.dist
-- python312Packages.fastmcp
-- python312Packages.fastmcp.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.atopile
-- python313Packages.atopile.dist
-- python313Packages.fastapi-mcp
-- python313Packages.fastapi-mcp.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+- Set `nix.package` in NixOS/home-manager
+  - This (mostly) only changes the default `nix` in your `$PATH`
+  - Some programs will respect this, some (most?) won't
+  - It avoids rebuilds(!!)
+- Overlay `nix`
+  - This is the primary approach taken in [lix-project/nixos-module](https://git.lix.systems/lix-project/nixos-module)
+  - It's a bit of a force brute method, and can (and has) cause(d) issues with software that uses some of the newer APIs introduced by Nix that aren't present in Lix
+  - Vastly improved by introducing the alias `nixForLinking`, which allowed packages to specifically depend on the Nix C API not present in Lix
+  - Causes rebuilds(!!)
+- Overriding packages
+  - Sorta a middleground between both of the above?
+  - Inconsistent, as some packages won't take in `nix` as an input
+  - Nice for fine-grained control, or patching the effects of the above overlay
 
-  :white_check_mark: 28 packages built:
+## Issues With Them
 
-- home-assistant-component-tests.mcp
-- home-assistant-component-tests.mcp_server
-- litellm
-- litellm.dist
-- mcp-proxy
-- mcp-proxy.dist
-- python312Packages.django-mcp-server
-- python312Packages.django-mcp-server.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.mcp
-- python312Packages.mcp.dist
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.openai-agents
-- python312Packages.openai-agents.dist
-- python313Packages.django-mcp-server
-- python313Packages.django-mcp-server.dist
-- python313Packages.gradio
-- python313Packages.gradio.dist
-- python313Packages.mcp
-- python313Packages.mcp.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.openai-agents
-- python313Packages.openai-agents.dist
-- rembg
-- rembg.dist
+IMO, much of the above boils down to a question of what exactly is `nix`?
+
+By the pure Nixpkgs definition, it's the latest "stable" version of Nix. This implies that programs which depend on it currently have compatibility with at least v2.28 of Nix
+
+https://github.com/NixOS/nixpkgs/blob/86eba14c1a25b6f54b64121ce2bf599a261a193d/pkgs/top-level/all-packages.nix#L15136
+
+Some packages - even in Nixpkgs itself - make different assumptions though. Namely:
+
+- `nix` is a generic implementation of `nix`
+- `nix` is something that's already present in the environment and doesn't need to be listed
+
+These three definitions of what `nix` is and how it's meant to be used create a good amount of inconsistency and confusion. Packagers/developers for example now have to ask questions like if they need to test against other implementations for compatibility, if they need to pin to a specific implementation/version, or if they should even include a `nix` input at all. Likewise, users are faced with multiple, distinct ways of replacing their `nix` implementation that might not replace it everywhere reasonable, could directly break some packages, or isn't possible outside of manipulating `$PATH`
+
+## Better Solutions?
+
+The main point of this issue is to encourage discussion on how to better solve the above, and make it easy enough for most users of Nixpkgs/NixOS to override the version or implementation of `nix` they're using.
+
+An idea I had was to make a more generic `nix` alias (similar to `nixForLinking`) that implies the use of features compatible with Nix 2.18 - as these are mostly shared between Lix and Nix. Most packages could then probably use this `nixGeneric` (placeholder name 😉) in the same way they use `nix` now, hopefully after they've tested for compatibility. This would give `nix` implementation upstreams a nice override target, developers and packagers and nice way to express generic compatibility support, and avoid the pitfalls of not including a `nix` input at all
+
+An alternative would of course be to just document `nix` itself as the "generic implementation", but I think that'd be slightly more breaking and put less emphasis on packagers actually testing to make sure they can use a generic implementation
+
+Regardless, I would really love to find a more consistent and document-able solution to all this here :)
+
+## Related work
+
+https://github.com/NixOS/nixpkgs/pull/384099
+https://github.com/NixOS/nixpkgs/pull/391402
+https://github.com/NixOS/nixpkgs/pull/396601
+https://github.com/NixOS/nixpkgs/pull/396442
+https://github.com/NixOS/nixpkgs/pull/433617
+https://github.com/NixOS/nixpkgs/pull/436447
+
+[Upstream Nix overlay](https://github.com/NixOS/nix/blob/c1e2396d58cfb62d92a3bcf91a5bc4c95ba70609/flake.nix#L299-L306)
+[Upstream Lix overlay](https://git.lix.systems/lix-project/nixos-module/src/branch/main/overlay.nix)
 
 ---
-### `aarch64-linux`
-
-  :x: 26 packages failed to build:
-
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python312Packages.fastapi-mcp
-- python312Packages.fastapi-mcp.dist
-- python312Packages.fastmcp
-- python312Packages.fastmcp.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python313Packages.atopile
-- python313Packages.atopile.dist
-- python313Packages.fastapi-mcp
-- python313Packages.fastapi-mcp.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.gradio
-- python313Packages.gradio.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-
-  :white_check_mark: 22 packages built:
-
-- home-assistant-component-tests.mcp
-- home-assistant-component-tests.mcp_server
-- litellm
-- litellm.dist
-- mcp-proxy
-- mcp-proxy.dist
-- python312Packages.django-mcp-server
-- python312Packages.django-mcp-server.dist
-- python312Packages.mcp
-- python312Packages.mcp.dist
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.openai-agents
-- python312Packages.openai-agents.dist
-- python313Packages.django-mcp-server
-- python313Packages.django-mcp-server.dist
-- python313Packages.mcp
-- python313Packages.mcp.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.openai-agents
-- python313Packages.openai-agents.dist
-
----
-### `aarch64-darwin`
-
-  :x: 19 packages failed to build:
-
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python312Packages.fastapi-mcp
-- python312Packages.fastapi-mcp.dist
-- python312Packages.fastmcp
-- python312Packages.fastmcp.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python313Packages.fastapi-mcp
-- python313Packages.fastapi-mcp.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
-
-  :white_check_mark: 24 packages built:
-
-- litellm
-- litellm.dist
-- mcp-proxy
-- mcp-proxy.dist
-- python312Packages.django-mcp-server
-- python312Packages.django-mcp-server.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.mcp
-- python312Packages.mcp.dist
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.openai-agents
-- python312Packages.openai-agents.dist
-- python313Packages.django-mcp-server
-- python313Packages.django-mcp-server.dist
-- python313Packages.gradio
-- python313Packages.gradio.dist
-- python313Packages.mcp
-- python313Packages.mcp.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.openai-agents
-- python313Packages.openai-agents.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python312Packages.fastapi-mcp
-<pre>ERROR tests/test_http_real_transport.py::test_http_error_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-================= 91 passed, 30 warnings, 28 errors in 13.89s ==================</pre>
-
-python312Packages.fastmcp
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {"action":"setPhase","phase":"updateAutotoolsGnuConfigScriptsPhase"}
-Running phase: configurePhase
-@nix {"action":"setPhase","phase":"configurePhase"}
-no configure script, doing nothing
-Running phase: buildPhase
-@nix {"action":"setPhase","phase":"buildPhase"}
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built fastmcp-2.11.1-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix {"action":"setPhase","phase":"pythonRuntimeDepsCheckHook"}
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for fastmcp-2.11.1-py3-none-any.whl
-  - openapi-core not installed</pre>
-
-python313Packages.fastapi-mcp
-<pre>ERROR tests/test_http_real_transport.py::test_http_error_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-================= 91 passed, 30 warnings, 28 errors in 14.18s ==================</pre>
-
----
-
-Error logs: `aarch64-linux`
-
-python312Packages.fastapi-mcp
-<pre>ERROR tests/test_http_real_transport.py::test_http_error_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-================= 91 passed, 30 warnings, 28 errors in 12.49s ==================</pre>
-
-python312Packages.fastmcp
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {"action":"setPhase","phase":"updateAutotoolsGnuConfigScriptsPhase"}
-Running phase: configurePhase
-@nix {"action":"setPhase","phase":"configurePhase"}
-no configure script, doing nothing
-Running phase: buildPhase
-@nix {"action":"setPhase","phase":"buildPhase"}
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built fastmcp-2.11.1-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix {"action":"setPhase","phase":"pythonRuntimeDepsCheckHook"}
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for fastmcp-2.11.1-py3-none-any.whl
-  - openapi-core not installed</pre>
-
-python312Packages.gradio
-<pre>  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/main.py", line 979 in genitems
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/main.py", line 813 in perform_collect
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/main.py", line 353 in pytest_collection
-  File "/nix/store/w6nl8wgrjwrk36giz8f65ml4vp1y4d81-python3.12-pluggy-1.6.0/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
-  File "/nix/store/w6nl8wgrjwrk36giz8f65ml4vp1y4d81-python3.12-pluggy-1.6.0/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
-  File "/nix/store/w6nl8wgrjwrk36giz8f65ml4vp1y4d81-python3.12-pluggy-1.6.0/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/main.py", line 342 in _main
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/main.py", line 289 in wrap_session
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/main.py", line 336 in pytest_cmdline_main
-  File "/nix/store/w6nl8wgrjwrk36giz8f65ml4vp1y4d81-python3.12-pluggy-1.6.0/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
-  File "/nix/store/w6nl8wgrjwrk36giz8f65ml4vp1y4d81-python3.12-pluggy-1.6.0/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
-  File "/nix/store/w6nl8wgrjwrk36giz8f65ml4vp1y4d81-python3.12-pluggy-1.6.0/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/config/__init__.py", line 175 in main
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/_pytest/config/__init__.py", line 201 in console_main
-  File "/nix/store/hqsrkwskfh8q9zc6l9bggy7zahfa9y6w-python3.12-pytest-8.4.1/lib/python3.12/site-packages/pytest/__main__.py", line 9 in <module>
-  File "<frozen runpy>", line 88 in _run_code
-  File "<frozen runpy>", line 198 in _run_module_as_main
-
-Extension modules: _brotli, charset_normalizer.md, requests.packages.charset_normalizer.md, requests.packages.chardet.md, yaml._yaml, websockets.speedups, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, PIL._imaging, markupsafe._speedups, PIL._avif, PIL._imagingmath, PIL._webp, psutil._psutil_linux, psutil._psutil_posix, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._mt19937, numpy.random._generator, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pandas._libs.ops, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing (total: 64)
-/nix/store/jfl5sh76hvg5xh64vfs7gj5f7xgfizag-pytest-check-hook/nix-support/setup-hook: line 23: 13006 Aborted                    (core dumped) /nix/store/hz4bs0j928y9f2fpdgy86ms050sn43k7-python3-3.12.11/bin/python3.12 "${flagsArray[@]}"</pre>
-
-python313Packages.fastapi-mcp
-<pre>ERROR tests/test_http_real_transport.py::test_http_error_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-================= 91 passed, 30 warnings, 28 errors in 12.61s ==================</pre>
-
-python313Packages.gradio
-<pre>  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/main.py", line 979 in genitems
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/main.py", line 813 in perform_collect
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/main.py", line 353 in pytest_collection
-  File "/nix/store/spziq1gaz7a9lsz8bbhsp95pkzn2b6bq-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
-  File "/nix/store/spziq1gaz7a9lsz8bbhsp95pkzn2b6bq-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py", line 120 in _hookexec
-  File "/nix/store/spziq1gaz7a9lsz8bbhsp95pkzn2b6bq-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py", line 512 in __call__
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/main.py", line 342 in _main
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/main.py", line 289 in wrap_session
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/main.py", line 336 in pytest_cmdline_main
-  File "/nix/store/spziq1gaz7a9lsz8bbhsp95pkzn2b6bq-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
-  File "/nix/store/spziq1gaz7a9lsz8bbhsp95pkzn2b6bq-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py", line 120 in _hookexec
-  File "/nix/store/spziq1gaz7a9lsz8bbhsp95pkzn2b6bq-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py", line 512 in __call__
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/config/__init__.py", line 175 in main
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/_pytest/config/__init__.py", line 201 in console_main
-  File "/nix/store/g39x49nc8ggacs4m4w67q0z6cw0gm1yv-python3.13-pytest-8.4.1/lib/python3.13/site-packages/pytest/__main__.py", line 9 in <module>
-  File "<frozen runpy>", line 88 in _run_code
-  File "<frozen runpy>", line 198 in _run_module_as_main
-
-Extension modules: _brotli, charset_normalizer.md, requests.packages.charset_normalizer.md, requests.packages.chardet.md, yaml._yaml, websockets.speedups, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, PIL._imaging, audioop._audioop, markupsafe._speedups, PIL._avif, PIL._imagingmath, PIL._webp, psutil._psutil_linux, psutil._psutil_posix, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._mt19937, numpy.random._generator, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pandas._libs.ops, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing (total: 65)
-/nix/store/lnianla4d0bbx5c4nnkx7dzqhxxl9wma-pytest-check-hook/nix-support/setup-hook: line 23: 12996 Aborted                    (core dumped) /nix/store/bv3hgziq4mv07whsa3df1d5zh72lxrbk-python3-3.13.6/bin/python3.13 "${flagsArray[@]}"</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.fastapi-mcp
-<pre>ERROR tests/test_http_real_transport.py::test_http_error_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-================= 91 passed, 57 warnings, 28 errors in 20.82s ==================</pre>
-
-python312Packages.fastmcp
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built fastmcp-2.11.1-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for fastmcp-2.11.1-py3-none-any.whl
-  - openapi-core not installed</pre>
-
-python313Packages.fastapi-mcp
-<pre>ERROR tests/test_http_real_transport.py::test_http_error_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[asyncio-simple_fastapi_app_with_root_path] - RuntimeError: Event loop is closed
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_initialize_request[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_list_tools[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_call_tool[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_ping[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_error_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_invalid_method[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app] - ModuleNotFoundError: No module named 'trio'
-ERROR tests/test_http_real_transport.py::test_http_notification_handling[trio-simple_fastapi_app_with_root_path] - ModuleNotFoundError: No module named 'trio'
-================= 91 passed, 57 warnings, 28 errors in 23.70s ==================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/436936
