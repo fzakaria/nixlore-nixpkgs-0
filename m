@@ -1,19 +1,23 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] various: refactor icon theme derivations
-Date: Mon, 25 Aug 2025 19:45:15 +0000
-Message-ID: <433107.r3152806708@nixpkgs.nixlore.dev>
-In-Reply-To: <433107@nixpkgs.nixlore.dev>
-References: <433107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: allow to add custom mirrors
+Date: Mon, 25 Aug 2025 22:48:14 +0000
+Message-ID: <433354.c3221967948@nixpkgs.nixlore.dev>
+In-Reply-To: <433354@nixpkgs.nixlore.dev>
+References: <433354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433107#pullrequestreview-3152806708
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433354#issuecomment-3221967948
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I also only maintain zrythm - if it's good for @magnetophon, it's good for me. I do agree though, there should probably be some things put in separate PR's, like the Carla stuff.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PowerUser64 <PowerUser64@users.noreply.github.com>
+Command: `nixpkgs-review pr 433354`
+Commit: `22e6928bd69c3e74f2a2f7ded88c56a26d264aa8`
+
+---
+### `x86_64-linux`
