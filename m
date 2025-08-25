@@ -1,17 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-08-10
-Date: Mon, 25 Aug 2025 10:32:39 +0000
-Message-ID: <432489.c3219715820@nixpkgs.nixlore.dev>
-In-Reply-To: <432489@nixpkgs.nixlore.dev>
-References: <432489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Mon, 25 Aug 2025 13:48:20 +0000
+Message-ID: <432529.c3220361287@nixpkgs.nixlore.dev>
+In-Reply-To: <432529@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3219715820
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#issuecomment-3220361287
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO it's better to create a build failure issues to notify the maintainers after merge of staging-next, as it should now follow the "normal" issues flow and also it's more visible for others now.
+> Let me just second @roberth that this should absolutely leverage Modular Services (#428084). Modular services removes us from "singleton" hell making the interface / instance distinction much clearer.
+> 
+> (In contrast, if you only have a single "PostgreSQL", for example, it is much harder to learn the difference between "the PostgresSQL module interface" (contract) an "_a_ PostgresSQL instance", because all there is the "_the_ PostgresSQL instance".)
 
-Still linking back to the staging-next pr is helpful.
+How would this work even, wouldn't this change a lot of the RFC as its implemented right now?
