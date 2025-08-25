@@ -1,15 +1,31 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charmcraft: 3.5.2 -> 3.5.3
-Date: Mon, 25 Aug 2025 10:35:33 +0000
-Message-ID: <434662.merged.1756118133@nixpkgs.nixlore.dev>
-In-Reply-To: <434662@nixpkgs.nixlore.dev>
-References: <434662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minefair: init at 1.5.0
+Date: Mon, 25 Aug 2025 10:51:03 +0000
+Message-ID: <435044.rc2297777510@nixpkgs.nixlore.dev>
+In-Reply-To: <435044.patch.47fd2277580b@nixpkgs.nixlore.dev>
+References: <435044@nixpkgs.nixlore.dev> <435044.patch.47fd2277580b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434662
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044#discussion_r2297777510
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ff42183ca5f8e4d50db1cc8bbad3bf9be9cc0cd.
+> diff --git a/pkgs/by-name/mi/minefair/package.nix b/pkgs/by-name/mi/minefair/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "minefair";
+> +  version = "1.5.0";
+> +  src = fetchFromGitHub {
+> +    owner = "LyricLy";
+> +    repo = finalAttrs.pname;
+
+Aaa, did i not see that first?
+
+```suggestion
+    repo = "minefair";
+```
