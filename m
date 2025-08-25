@@ -1,15 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: add support for node24
-Date: Mon, 25 Aug 2025 20:34:38 +0000
-Message-ID: <434377.c3221659793@nixpkgs.nixlore.dev>
-In-Reply-To: <434377@nixpkgs.nixlore.dev>
-References: <434377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] rPackages: CRAN and BioC update
+Date: Mon, 25 Aug 2025 21:52:13 +0000
+Message-ID: <434138.r3153141125@nixpkgs.nixlore.dev>
+In-Reply-To: <434138@nixpkgs.nixlore.dev>
+References: <434138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434377#issuecomment-3221659793
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434138#pullrequestreview-3153141125
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse @zimbatm let's merge this 🙂
+Approved.
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>
