@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] varnish77: 7.7.2 -> 7.7.3
-Date: Mon, 25 Aug 2025 17:34:56 +0000
-Message-ID: <436540.merged.1756143296@nixpkgs.nixlore.dev>
-In-Reply-To: <436540@nixpkgs.nixlore.dev>
-References: <436540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Fix Python deps, the third time
+Date: Mon, 25 Aug 2025 17:40:40 +0000
+Message-ID: <436516.r3152442392@nixpkgs.nixlore.dev>
+In-Reply-To: <436516@nixpkgs.nixlore.dev>
+References: <436516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436540
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436516#pullrequestreview-3152442392
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 73852a468716908ba4caf46f62d86a122994a788.
+Approved.
+
+I like dramforever's suggestion too.
+
+Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
