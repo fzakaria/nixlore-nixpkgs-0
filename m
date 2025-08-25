@@ -1,31 +1,30 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Fix Python deps, the third time
-Date: Mon, 25 Aug 2025 14:07:36 +0000
-Message-ID: <436516.rc2298214701@nixpkgs.nixlore.dev>
-In-Reply-To: <436516.patch.537f408abf80@nixpkgs.nixlore.dev>
-References: <436516@nixpkgs.nixlore.dev> <436516.patch.537f408abf80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bjoern: 3.2.1 -> 3.2.2
+Date: Mon, 25 Aug 2025 14:24:58 +0000
+Message-ID: <436323.c3220515472@nixpkgs.nixlore.dev>
+In-Reply-To: <436323@nixpkgs.nixlore.dev>
+References: <436323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436516#discussion_r2298214701
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436323#issuecomment-3220515472
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -170,7 +170,10 @@ stdenv.mkDerivation (finalAttrs: {
->      perl
->  
->      # Don't change this to python3 and python3.pkgs.*, breaks cross-compilation
-> -    (python3Packages.python.withPackages (ps: with ps; [ distlib ]))
-> +    # And don't use `python.withPackages` directly, use `python.pythonOnBuildForHost.withPackages` instead
-> +    # because the result of `withPackages` doesn't get respliced
+## `nixpkgs-review` result
 
-```suggestion
-    # python3Packages dependencies are fragile!
-    # If you need to change these, ping dramforever for review
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Feel like this might be a better thing to put in `.../qemu/default.nix`
+Command: `nixpkgs-review pr 436323`
+Commit: `685ee6c821777b2ca9e786f2e226498192f668dd`
 
-(`python.pythonOnBuildForHost.withPackages` won't work, *unless* there's another `python3Packages.*` pulling in the hook. It is, as I said, fragile.)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bjoern
+- python312Packages.bjoern.dist
+- python313Packages.bjoern
+- python313Packages.bjoern.dist
