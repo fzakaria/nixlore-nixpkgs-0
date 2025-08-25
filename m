@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Tyler-Hardin" <Tyler-Hardin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yices: 2.6.5 -> 2.7.0
-Date: Mon, 25 Aug 2025 02:00:01 +0000
-Message-ID: <436408.c3218593800@nixpkgs.nixlore.dev>
-In-Reply-To: <436408@nixpkgs.nixlore.dev>
-References: <436408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-cli: 1.4.0 -> 1.6.0
+Date: Mon, 25 Aug 2025 02:10:27 +0000
+Message-ID: <436354.r3149655549@nixpkgs.nixlore.dev>
+In-Reply-To: <436354@nixpkgs.nixlore.dev>
+References: <436354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436408#issuecomment-3218593800
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436354#pullrequestreview-3149655549
+X-GitHub-Login: Tyler-Hardin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`maude` failures look relevant; I'm going to re-run for x86_64-darwin to see if it's some fluke with the builder.
+Approved.
+
+Reviewed-by: Tyler-Hardin <Tyler-Hardin@users.noreply.github.com>
