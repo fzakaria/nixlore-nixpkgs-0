@@ -1,55 +1,69 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/lomiri: Exclude Morph Browser by default
-Date: Mon, 25 Aug 2025 08:43:00 +0000
-Message-ID: <436723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/lomiri: Exclude Morph Browser by default
+Date: Mon, 25 Aug 2025 08:43:01 +0000
+Message-ID: <436723.patch.5063462bf3a8@nixpkgs.nixlore.dev>
+In-Reply-To: <436723@nixpkgs.nixlore.dev>
+References: <436723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436723/commits/5063462bf3a895993cb9a19eae172bb4cdee840e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Qt5 `qtwebengine` has been marked insecure](https://github.com/NixOS/nixpkgs/pull/435067), so this blocks the entire DE from being usable.
+Qt5 qtwebengine will be marked insecure, so this would block the entire DE from being usable.
+Epiphany seems to work as a replacement until Morph can be built with Qt6.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Content-Hub test will still need adjustment, but keeping it out of this to make future reverting easier.
 ---
+ .../services/desktop-managers/lomiri.nix      |  5 ++++-
+ nixos/tests/lomiri.nix                        | 19 ++++++++++---------
+ 2 files changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436723
-base-commit: ae49b67fe2d589958df5d36ff52d73a4d9a03b5e
+diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
+index c0b04270b3ec..c74d2f316a93 100644
+--- a/nixos/modules/services/desktop-managers/lomiri.nix
++++ b/nixos/modules/services/desktop-managers/lomiri.nix
+@@ -125,7 +125,10 @@ in
+             lomiri-thumbnailer
+             lomiri-url-dispatcher
+             mediascanner2 # TODO possibly needs to be kicked off by graphical-session.target
+-            morph-browser
++            # Qt5 qtwebengine is not secure: https://github.com/NixOS/nixpkgs/pull/435067
++            # morph-browser
++            # Adding another browser that is known-working until Morph Browser can migrate to Qt6
++            pkgs.epiphany
+             qtmir # not having its desktop file for Xwayland available causes any X11 application to crash the session
+             teleports
+           ]);
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
+index d65682c8e2ee..5b3317b3168d 100644
+--- a/nixos/tests/lomiri.nix
++++ b/nixos/tests/lomiri.nix
+@@ -431,15 +431,16 @@ in
+               machine.send_key("alt-f4")
+ 
+           # Morph is how we go online
+-          with subtest("morph browser works"):
+-              open_starter()
+-              machine.send_chars("Morph\n")
+-              wait_for_text(r"(Bookmarks|address|site|visited any)")
+-              machine.screenshot("morph_open")
+-
+-              # morph-browser has a separate VM test to test its basic functionalities
+-
+-              machine.send_key("alt-f4")
++          # Qt5 qtwebengine is not secure: https://github.com/NixOS/nixpkgs/pull/435067
++          # with subtest("morph browser works"):
++          #     open_starter()
++          #     machine.send_chars("Morph\n")
++          #     wait_for_text(r"(Bookmarks|address|site|visited any)")
++          #     machine.screenshot("morph_open")
++          #
++          #     # morph-browser has a separate VM test to test its basic functionalities
++          #
++          #     machine.send_key("alt-f4")
+ 
+           # LSS provides DE settings
+           with subtest("system settings open"):
