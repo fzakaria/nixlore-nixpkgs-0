@@ -1,15 +1,15 @@
-From: "janTatesa" <janTatesa@users.noreply.github.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucide: init at 0.541.0
-Date: Mon, 25 Aug 2025 17:34:21 +0000
-Message-ID: <436766.c3221141284@nixpkgs.nixlore.dev>
-In-Reply-To: <436766@nixpkgs.nixlore.dev>
-References: <436766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lf: 36 -> 37
+Date: Mon, 25 Aug 2025 17:36:13 +0000
+Message-ID: <436726.c3221146419@nixpkgs.nixlore.dev>
+In-Reply-To: <436726@nixpkgs.nixlore.dev>
+References: <436726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436766#issuecomment-3221141284
-X-GitHub-Login: janTatesa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436726#issuecomment-3221146419
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to package it in such a way that it gets build. I figured out that to build you need pnpm and nodejs_24. Then you need to run `pnpm install; pnpm build:outline-icons; pnpm build:font`. I tried to put these commands in installPhase but it complains there isn't package.json
+Like [this](https://github.com/NixOS/nixpkgs/pull/380779/commits/80db1d7e7e21092c070e28d23df4647d9459d5dd)? Or verbatim? There is a ton of text. I don't think it's a good idea to inject prose into commit message.
