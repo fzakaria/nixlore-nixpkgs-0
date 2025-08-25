@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regbot: 0.9.0 -> 0.9.1
-Date: Mon, 25 Aug 2025 00:45:15 +0000
-Message-ID: <436620.patch.ae11304ceb40@nixpkgs.nixlore.dev>
-In-Reply-To: <436620@nixpkgs.nixlore.dev>
-References: <436620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] dotnet-sdk_10: 10.0.0-preview.6 -> 10.0.0-preview.7
+Date: Mon, 25 Aug 2025 00:46:00 +0000
+Message-ID: <436593.c3218514773@nixpkgs.nixlore.dev>
+In-Reply-To: <436593@nixpkgs.nixlore.dev>
+References: <436593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436620/commits/ae11304ceb4045369ee204d858e39312e0d7f716
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436593#issuecomment-3218514773
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 03cd1b939861..2fff212348a7 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -18,16 +18,16 @@ in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.9.0";
-+  version = "0.9.1";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-FVXTEP1CNlKmuorNxRE2SeiA90u2rz8sXELBtfRm9z0=";
-+    sha256 = "sha256-OPBnks4Y3bumjChLGjJBeow9+HXs1pTIOK4XuQKCd70=";
-   };
--  vendorHash = "sha256-MP/drjUbST5s3NKQ6omVOLSvl4rdPSfVaM0zlF/9Cq0=";
-+  vendorHash = "sha256-1jJ0iJSGYy1blbbA+WUqJE6wqEWvvdLu/g89BgMMJfI=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436593`
+Commit: `64694d3f2bd727e7e944bc24fa8cc007af23d22e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 11 packages built:
+
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_1xx-bin)
