@@ -1,31 +1,31 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] python3Packages.langchain-perplexity: repair broken update, apply skipBulkUpdate
-Date: Mon, 25 Aug 2025 22:55:26 +0000
-Message-ID: <436925.patch.ecd1b8bd6e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] python3Packages.langchain-tests: repair broken update, apply skipBulkUpdate
+Date: Mon, 25 Aug 2025 22:55:27 +0000
+Message-ID: <436925.patch.563020e89c9b@nixpkgs.nixlore.dev>
 In-Reply-To: <436925@nixpkgs.nixlore.dev>
 References: <436925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436925/commits/ecd1b8bd6e2c0d944ea452362caea864e391c8da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436925/commits/563020e89c9b37c1cfd77532884c66efe8963e7f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../langchain-perplexity/default.nix               | 14 +++++++++-----
+ .../python-modules/langchain-tests/default.nix     | 14 +++++++++-----
  1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-perplexity/default.nix b/pkgs/development/python-modules/langchain-perplexity/default.nix
-index 79f6078643a5..9638e5aa883d 100644
---- a/pkgs/development/python-modules/langchain-perplexity/default.nix
-+++ b/pkgs/development/python-modules/langchain-perplexity/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+index 42afbb15a0cc..c9c3659a7ae3 100644
+--- a/pkgs/development/python-modules/langchain-tests/default.nix
++++ b/pkgs/development/python-modules/langchain-tests/default.nix
+@@ -30,14 +30,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-perplexity";
+   pname = "langchain-tests";
 -  version = "0.3.72";
-+  version = "0.1.2";
++  version = "0.3.20";
    pyproject = true;
  
    src = fetchFromGitHub {
@@ -33,22 +33,22 @@ index 79f6078643a5..9638e5aa883d 100644
      repo = "langchain";
 -    tag = "langchain-core==${version}";
 -    hash = "sha256-Q2uGMiODUtwkPdOyuSqp8vqjlLjiXk75QjXp7rr20tc=";
-+    tag = "langchain-perplexity==${version}";
-+    hash = "sha256-4KYLyhGbG8Y8cDGffE4/8OM61eAKRFTgxKDKMTQExic=";
++    tag = "langchain-tests==${version}";
++    hash = "sha256-RMuxWA/n8d71FReFKO3Y/5P0MYk4aZ5WU2/TRxf9UuE=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/perplexity";
-@@ -60,8 +60,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "langchain_perplexity" ];
+   sourceRoot = "${src.name}/libs/standard-tests";
+@@ -72,8 +72,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
 -  passthru.updateScript = gitUpdater {
--    rev-prefix = "langchain-perplexity==";
+-    rev-prefix = "langchain-tests==";
 +  passthru = {
 +    # python updater script sets the wrong tag
 +    skipBulkUpdate = true;
 +    updateScript = gitUpdater {
-+      rev-prefix = "langchain-perplexity==";
++      rev-prefix = "langchain-tests==";
 +    };
    };
  
