@@ -1,39 +1,32 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-screenshot: 8.0.2 -> 8.0.3
-Date: Mon, 25 Aug 2025 23:36:26 +0000
-Message-ID: <436934.patch.4e310e5fcdd9@nixpkgs.nixlore.dev>
-In-Reply-To: <436934@nixpkgs.nixlore.dev>
-References: <436934@nixpkgs.nixlore.dev>
+Subject: extra-cmake-modules: cannot update to latest version?
+Date: Mon, 25 Aug 2025 23:37:03 +0000
+Message-ID: <436935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436934/commits/4e310e5fcdd9b86608b1b880786ab34897b98c68
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436935
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/screenshot/compare/8.0.2...8.0.3
----
- pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Despite `extra-cmake-modules` [having released version `6.17.0`](https://invent.kde.org/frameworks/extra-cmake-modules/-/tags), the update script (`./maintainers/scripts/fetch-kde-qt.sh`) does not seems to reflect it, and keep it `5.116.0`
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-index 5b854127ecd2..522c65c5e9c1 100644
---- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-screenshot";
--  version = "8.0.2";
-+  version = "8.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "screenshot";
-     rev = version;
--    hash = "sha256-yCLaiwR1zRoQZI8QVt0oMMGyS7xjaO7gbj7XfphBL2o=";
-+    hash = "sha256-nEJCyQs77zcUb9mc2dUBbZP3zWdPFHTOORROe3u6sSA=";
-   };
- 
-   nativeBuildInputs = [
+I want to update an old package, and getting stuck on
+```
+       > CMake Error at CMakeLists.txt:18 (find_package):
+       >   Could not find a configuration file for package "ECM" that is compatible
+       >   with requested version "6.0.0".
+       >
+       >   The following configuration files were considered but not accepted:
+       >
+       >     /nix/store/mljr8yq7sa77lkikbr43kac31vdg5svn-extra-cmake-modules-5.116.0/share/ECM/cmake/ECMConfig.cmake, version: 5.116.0
+       >
+       >
+       > 
+```
+
+@NixOS/qt-kde
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/436935
