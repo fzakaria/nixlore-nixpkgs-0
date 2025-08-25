@@ -1,17 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.albucore: revert bump to fix albumentations
-Date: Mon, 25 Aug 2025 04:49:57 +0000
-Message-ID: <436666.r3149897341@nixpkgs.nixlore.dev>
-In-Reply-To: <436666@nixpkgs.nixlore.dev>
-References: <436666@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 04:51:28 +0000
+Message-ID: <436666.rc2297110247@nixpkgs.nixlore.dev>
+In-Reply-To: <436666.rc2297106225@nixpkgs.nixlore.dev>
+References: <436666@nixpkgs.nixlore.dev> <436666.rc2297106225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436666#pullrequestreview-3149897341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436666#discussion_r2297110247
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
+> @@ -29,6 +29,17 @@
+>    torchvision,
+>  }:
+>  
+> +let
+> +  albucore' = albucore.overridePythonAttrs rec {
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+You can set `passthru.skipBulkUpdate` to prevent that.
