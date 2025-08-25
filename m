@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.15.10 -> 6.16.3
-Date: Mon, 25 Aug 2025 21:17:12 +0000
-Message-ID: <436864.merged.1756156632@nixpkgs.nixlore.dev>
-In-Reply-To: <436864@nixpkgs.nixlore.dev>
-References: <436864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lofreq: init at 2.1.5
+Date: Mon, 25 Aug 2025 21:17:16 +0000
+Message-ID: <436891.rc2299160899@nixpkgs.nixlore.dev>
+In-Reply-To: <436891.patch.c706f92f875a@nixpkgs.nixlore.dev>
+References: <436891@nixpkgs.nixlore.dev> <436891.patch.c706f92f875a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436864
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436891#discussion_r2299160899
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45f20ca3ac53c9dc8f517b1ef1bb58af8fdaac55.
+> diff --git a/pkgs/by-name/lo/lofreq/package.nix b/pkgs/by-name/lo/lofreq/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    repo = pname;
+> +    tag = "v${version}";
+> +    hash = "sha256-dA2B3dCD6LbJ1hS87XVR442GJc2B4WhcO1PJV4fNWmM=";
+> +
+> +    postFetch = ''
+> +      # just .tar.gz'd tag archives -- too large for no use with keeping
+> +      rm -rf dist
+> +    '';
+
+not sure to understand what we are doing here
