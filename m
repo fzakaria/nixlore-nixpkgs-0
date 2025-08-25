@@ -1,46 +1,27 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.einops: disable scripts/ tests due to reported failures
-Date: Mon, 25 Aug 2025 16:24:40 +0000
-Message-ID: <436813.patch.bdd7ef230c07@nixpkgs.nixlore.dev>
-In-Reply-To: <436813@nixpkgs.nixlore.dev>
-References: <436813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: add shell completions
+Date: Mon, 25 Aug 2025 16:25:07 +0000
+Message-ID: <436586.rc2298554152@nixpkgs.nixlore.dev>
+In-Reply-To: <436586.rc2298509417@nixpkgs.nixlore.dev>
+References: <436586@nixpkgs.nixlore.dev> <436586.rc2298509417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436813/commits/bdd7ef230c07b581d1075175951009da5bbe0162
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436586#discussion_r2298554152
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #418240 python312Packages.einops: (check) notebook.py test failed from timeout
----
- pkgs/development/python-modules/einops/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/by-name/es/esptool/package.nix b/pkgs/by-name/es/esptool/package.nix
+> @@ -43,9 +45,30 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> -  '';
+> +  ''
+> +  +
+> +    lib.strings.concatMapStrings
+> +      (
+> +        cmd:
+> +        # Unfortunately, espsecure and espefuse do not run in cross-compilation
+> +        lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform || cmd == "esptool") ''
 
-diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
-index 24757c9268b4..b4048b660337 100644
---- a/pkgs/development/python-modules/einops/default.nix
-+++ b/pkgs/development/python-modules/einops/default.nix
-@@ -45,18 +45,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "einops" ];
- 
--  disabledTests = [
--    # Tests are failing as mxnet is not pulled-in
--    # https://github.com/NixOS/nixpkgs/issues/174872
--    "test_all_notebooks"
--    "test_dl_notebook_with_all_backends"
--    "test_backends_installed"
--    # depends on tensorflow, which is not available on Python 3.13
--    "test_notebook_2_with_all_backends"
-+  disabledTestPaths = [
-+    # skip folder with notebook samples that depend on large packages
-+    # or accelerator access and have been unreliable
-+    "scripts/"
-   ];
- 
--  disabledTestPaths = [ "einops/tests/test_layers.py" ];
--
-   __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
+Pff, now the line was too long and it failed the formatter check. Fixed.
