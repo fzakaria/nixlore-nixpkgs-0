@@ -1,27 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dvdisaster: 0.79.10 -> 0.79.10-pl5, modernization, added myself as maintainer
-Date: Mon, 25 Aug 2025 16:42:28 +0000
-Message-ID: <435662.rc2298592726@nixpkgs.nixlore.dev>
-In-Reply-To: <435662.rc2297617236@nixpkgs.nixlore.dev>
-References: <435662@nixpkgs.nixlore.dev> <435662.rc2297617236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Mon, 25 Aug 2025 17:21:04 +0000
+Message-ID: <435854.c3221105505@nixpkgs.nixlore.dev>
+In-Reply-To: <435854@nixpkgs.nixlore.dev>
+References: <435854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435662#discussion_r2298592726
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435854#issuecomment-3221105505
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dv/dvdisaster/package.nix b/pkgs/by-name/dv/dvdisaster/package.nix
-> @@ -91,18 +87,28 @@ stdenv.mkDerivation rec {
-> [...]
-> -    platforms = platforms.linux;
-> -    maintainers = [ ];
-> +    license = lib.licenses.gpl3Plus;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = [ lib.maintainers.matteopacini ];
->      mainProgram = "dvdisaster";
-> +    # Tests are not parallelized, and take a long time to run (2-3 hours)
-> +    timeout = 86400; # 24 hours
-
-I've set it to 4 hours, thanks
+Builds fine, tested `electron_35`, `electron_36` + `electron_37` on `aarch64-linux`.
