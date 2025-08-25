@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inih: 60 -> 61
-Date: Sun, 24 Aug 2025 18:19:04 +0000
-Message-ID: <428338.merged.1756059544@nixpkgs.nixlore.dev>
-In-Reply-To: <428338@nixpkgs.nixlore.dev>
-References: <428338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] z-library: init at 2.4.3
+Date: Mon, 25 Aug 2025 06:48:01 +0000
+Message-ID: <428181.c3219042829@nixpkgs.nixlore.dev>
+In-Reply-To: <428181@nixpkgs.nixlore.dev>
+References: <428181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428338
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428181#issuecomment-3219042829
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3549480a200e2584a6e9c566a911d159c9b7917d.
+See also #399610.
