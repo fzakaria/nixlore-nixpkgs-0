@@ -1,17 +1,19 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pkg-about: 1.3.7 -> 1.4.0
-Date: Mon, 25 Aug 2025 14:30:28 +0000
-Message-ID: <436199.r3151750766@nixpkgs.nixlore.dev>
-In-Reply-To: <436199@nixpkgs.nixlore.dev>
-References: <436199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] github-runner: 2.327.1 -> 2.328.0
+Date: Mon, 25 Aug 2025 17:13:20 +0000
+Message-ID: <436104.r3152366683@nixpkgs.nixlore.dev>
+In-Reply-To: <436104@nixpkgs.nixlore.dev>
+References: <436104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436199#pullrequestreview-3151750766
-X-GitHub-Login: kip93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436104#pullrequestreview-3152366683
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kip93 <kip93@users.noreply.github.com>
+- [x] yes, this PR is applicable for a stable backport.
+
+Reviewed-by: osnyx <osnyx@users.noreply.github.com>
