@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.injector: 0.21.0 -> 0.22.0
-Date: Mon, 25 Aug 2025 13:29:05 +0000
-Message-ID: <436782.patch.9f5bec752d96@nixpkgs.nixlore.dev>
-In-Reply-To: <436782@nixpkgs.nixlore.dev>
-References: <436782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ci,workflows: deal with ghost reviews
+Date: Mon, 25 Aug 2025 13:29:22 +0000
+Message-ID: <436783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436782/commits/9f5bec752d96ee24aba2b3f06c6251b2f426b074
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/injector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #436777.
 
-diff --git a/pkgs/development/python-modules/injector/default.nix b/pkgs/development/python-modules/injector/default.nix
-index 499c40918bad..f696c4e77a7f 100644
---- a/pkgs/development/python-modules/injector/default.nix
-+++ b/pkgs/development/python-modules/injector/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "injector";
--  version = "0.21.0";
-+  version = "0.22.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "python-injector";
-     repo = "injector";
-     tag = version;
--    hash = "sha256-5O4vJSXfYNTrUzmv5XuT9pSUndNSvTZTxfVwiAd+0ck=";
-+    hash = "sha256-FRO/stQDTa4W1f6mLPDCJslYFfIvgS0EgoEhuh0rxwA=";
-   };
- 
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.9") [ typing-extensions ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436783
+base-commit: e670dbde20dcbca2395e70f0b068c10f86c3e8a0
