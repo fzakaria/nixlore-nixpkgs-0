@@ -1,27 +1,17 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
-Date: Mon, 25 Aug 2025 15:05:22 +0000
-Message-ID: <432111.rc2298376740@nixpkgs.nixlore.dev>
-In-Reply-To: <432111.patch.d2a37af6c736@nixpkgs.nixlore.dev>
-References: <432111@nixpkgs.nixlore.dev> <432111.patch.d2a37af6c736@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 15:05:31 +0000
+Message-ID: <432111.r3151908375@nixpkgs.nixlore.dev>
+In-Reply-To: <432111@nixpkgs.nixlore.dev>
+References: <432111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#discussion_r2298376740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#pullrequestreview-3151908375
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/directories.nix b/nixos/modules/config/xdg/directories.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +          '';
-> +        };
-> +        cache-home = mkXdgHome "CACHE" ".cache";
-> +        config-home = mkXdgHome "CONFIG" ".config";
-> +        data-home = mkXdgHome "DATA" ".local/share";
-> +        state-home = mkXdgHome "STATE" ".local/state";
-> +      };
-> +  };
+Changes requested.
 
-This seems to be a breaking change, and should be treated as such. This could break users in various non-obvious ways.
+Cool idea, I'm however wondering how controversial this change would be, or if it would be considered something that should just be done through home manager. I'm personally not sure where I land on that question, but I get the sense that it would be a good idea to get a slight amount of consensus, so that people aren't surprised this was done.
