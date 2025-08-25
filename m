@@ -1,27 +1,17 @@
-From: "Ezjfc" <Ezjfc@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Mon, 25 Aug 2025 16:35:47 +0000
-Message-ID: <436806.rc2298576476@nixpkgs.nixlore.dev>
-In-Reply-To: <436806.rc2298535865@nixpkgs.nixlore.dev>
-References: <436806@nixpkgs.nixlore.dev> <436806.rc2298535865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc-health-probe: init at 0.4.40
+Date: Mon, 25 Aug 2025 16:37:47 +0000
+Message-ID: <436778.r3152244501@nixpkgs.nixlore.dev>
+In-Reply-To: <436778@nixpkgs.nixlore.dev>
+References: <436778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2298576476
-X-GitHub-Login: Ezjfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436778#pullrequestreview-3152244501
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +
-> +    mv $out/bin/main $out/bin/animdustry
-> +    wrapProgram $out/bin/animdustry \
-> +      --suffix LD_LIBRARY_PATH : ${
-> +        lib.makeLibraryPath [
-> +          libpulseaudio
-> +        ]
-> +      }
+Approved.
 
-Thank you for the suggestion. I will take a look.
+Reviewed-by: tfc <tfc@users.noreply.github.com>
