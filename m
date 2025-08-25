@@ -1,15 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telethon: 1.37.0 -> 1.40.0
-Date: Mon, 25 Aug 2025 17:23:25 +0000
-Message-ID: <436737.r3152394402@nixpkgs.nixlore.dev>
-In-Reply-To: <436737@nixpkgs.nixlore.dev>
-References: <436737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.msgraph-core: Fix missing dependency
+Date: Mon, 25 Aug 2025 17:24:58 +0000
+Message-ID: <436822.rc2298684975@nixpkgs.nixlore.dev>
+In-Reply-To: <436822.patch.32617b57880e@nixpkgs.nixlore.dev>
+References: <436822@nixpkgs.nixlore.dev> <436822.patch.32617b57880e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436737#pullrequestreview-3152394402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436822#discussion_r2298684975
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.changelog` should point to https://github.com/LonamiWebs/Telethon/blob/v1.40.0/readthedocs/misc/changelog.rst
+> diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
+> @@ -36,13 +36,14 @@ buildPythonPackage rec {
+> [...]
+> +  ]
+> +  ++ httpx.optional-dependencies.http2;
+>  
+>    nativeCheckInputs = [
+>      azure-identity
+>      pytestCheckHook
+>      python-dotenv
+> +    microsoft-kiota-serialization-json
+
+This was previously ordered alphabetically.
