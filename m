@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ezjfc" <Ezjfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
-Date: Mon, 25 Aug 2025 16:33:59 +0000
-Message-ID: <436780.rc2298572286@nixpkgs.nixlore.dev>
-In-Reply-To: <436780.patch.01d8accd9ad6@nixpkgs.nixlore.dev>
-References: <436780@nixpkgs.nixlore.dev> <436780.patch.01d8accd9ad6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Mon, 25 Aug 2025 16:34:30 +0000
+Message-ID: <436806.rc2298573345@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.rc2298536971@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.rc2298536971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#discussion_r2298572286
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2298573345
+X-GitHub-Login: Ezjfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-> @@ -19,8 +19,8 @@ let
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,122 @@
 > [...]
->        repo = "nix";
-> -      rev = "031c3cf42d2e9391eee373507d8c12e0f9606779";
-> -      hash = "sha256-dOi/M6yNeuJlj88exI+7k154z+hAhFcuB8tZktiW7rg=";
-> +      rev = "b0972b0eee6726081d10b1199f54de6d2917f861";
-> +      hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
->      })).overrideAttrs
->        (old: {
->          version = "2.30-devenv";
+> +    in
+> +    makeDesktopItem {
+> +      inherit name icon exec;
+> +      desktopName = name;
+> +      categories = [ "Game" ];
+> +    };
+> +
+> +  meta = with lib; {
 
-Should this version carry an `-unstable-YYYY-MM-DD` suffix? I think so, since we're fetching a specific rev.
+Seems like it is still needed by `    maintainers = with maintainers; [` at line 118.
