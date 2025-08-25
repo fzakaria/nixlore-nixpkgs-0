@@ -1,57 +1,41 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mullvad-browser: 14.5.5 -> 14.5.6
-Date: Mon, 25 Aug 2025 21:56:15 +0000
-Message-ID: <436910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mullvad-browser: 14.5.5 -> 14.5.6
+Date: Mon, 25 Aug 2025 21:56:16 +0000
+Message-ID: <436910.patch.0838da41814d@nixpkgs.nixlore.dev>
+In-Reply-To: <436910@nixpkgs.nixlore.dev>
+References: <436910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436910/commits/0838da41814d626f4d4666a0a3f3ff6b9d5089dd
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mullvad/mullvad-browser/releases/tag/14.5.6
-
-Includes important [security updates](https://www.mozilla.org/en-US/security/advisories/mfsa2025-66/) for Firefox.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436910
-base-commit: 5d2bd32a4061333a5e266a6a0b4b5c0aa26488cc
+diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
+index 92d10debd1cd..7316c456b846 100644
+--- a/pkgs/by-name/mu/mullvad-browser/package.nix
++++ b/pkgs/by-name/mu/mullvad-browser/package.nix
+@@ -97,7 +97,7 @@ let
+     ++ lib.optionals mediaSupport [ ffmpeg ]
+   );
+ 
+-  version = "14.5.5";
++  version = "14.5.6";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -109,7 +109,7 @@ let
+         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-PwqxYylW602XAKBvEJk4Rl8q6nWBGH3pFvTOuAYtr/w=";
++      hash = "sha256-oUbeteUlgQIzRezEQy9APDtXWX8RuOCtUXQAWlzqkyM=";
+     };
+   };
+ 
