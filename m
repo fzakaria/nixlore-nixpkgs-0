@@ -1,55 +1,73 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kxstitch: migrate to by-name
-Date: Mon, 25 Aug 2025 18:08:19 +0000
-Message-ID: <436833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kxstitch: unstable-2023-12-31 -> unstable-2025-08-16
+Date: Mon, 25 Aug 2025 18:08:20 +0000
+Message-ID: <436833.patch.615e8c181f22@nixpkgs.nixlore.dev>
+In-Reply-To: <436833@nixpkgs.nixlore.dev>
+References: <436833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436833/commits/615e8c181f22637aac01590ea234afec0e80040a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade kxstitch to KDE6 and migrate to by-name
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+kxstitch: move to KDE6 frameworks
 ---
+ pkgs/by-name/kx/kxstitch/package.nix | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436833
-base-commit: dbfdaa1a1cef034a790d0287bdd885ee78ecb11c
+diff --git a/pkgs/by-name/kx/kxstitch/package.nix b/pkgs/by-name/kx/kxstitch/package.nix
+index 6b5f5f272c8b..15d5f03339d4 100644
+--- a/pkgs/by-name/kx/kxstitch/package.nix
++++ b/pkgs/by-name/kx/kxstitch/package.nix
+@@ -3,35 +3,40 @@
+   lib,
+   fetchgit,
+   cmake,
+-  extra-cmake-modules,
+   imagemagick,
+-  libsForQt5,
++  kdePackages,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "kxstitch";
+-  version = "unstable-2023-12-31";
++  version = "unstable-2025-08-16";
+ 
+   src = fetchgit {
+     url = "https://invent.kde.org/graphics/kxstitch.git";
+-    rev = "4bb575dcb89e3c997e67409c8833e675962e101a";
+-    hash = "sha256-pi+RpuT8YQYp1ogGtIgXpTPdYSFk19TUHTHDVyOcrMI=";
++    rev = "bfe934ffc2c2dfa1cc554bc4483a3285b027b00c";
++    hash = "sha256-B81nwInFWcQVDJU6VINII8crVPtV5zYBXADVVe+wCu4=";
+   };
+ 
+-  buildInputs = with libsForQt5; [
++  buildInputs = with kdePackages; [
+     qtbase
+     kconfig
+     kconfigwidgets
+     kcompletion
+     kio
++    ktextwidgets
++    kxmlgui
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+-    extra-cmake-modules
+     imagemagick
+-    libsForQt5.wrapQtAppsHook
+-  ];
++    pkg-config
++  ]
++  ++ (with kdePackages; [
++    extra-cmake-modules
++    wrapQtAppsHook
++  ]);
+ 
+   postInstall = ''
+     install -D $src/org.kde.kxstitch.desktop $out/share/applications/org.kde.kxstitch.desktop
