@@ -1,32 +1,27 @@
-From: "Ezjfc" <Ezjfc@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Mon, 25 Aug 2025 16:33:27 +0000
-Message-ID: <436806.rc2298571090@nixpkgs.nixlore.dev>
-In-Reply-To: <436806.rc2298545895@nixpkgs.nixlore.dev>
-References: <436806@nixpkgs.nixlore.dev> <436806.rc2298545895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
+Date: Mon, 25 Aug 2025 16:33:59 +0000
+Message-ID: <436780.rc2298572286@nixpkgs.nixlore.dev>
+In-Reply-To: <436780.patch.01d8accd9ad6@nixpkgs.nixlore.dev>
+References: <436780@nixpkgs.nixlore.dev> <436780.patch.01d8accd9ad6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2298571090
-X-GitHub-Login: Ezjfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#discussion_r2298572286
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
-> @@ -0,0 +1,122 @@
+> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+> @@ -19,8 +19,8 @@ let
 > [...]
-> +    downloadPage = "https://github.com/Anuken/animdustry/releases";
-> +    description = "Anime gacha rhythm game";
-> +    longDescription = ''
-> +      the anime gacha bullet hell rhythm game;
-> +      created as a mindustry april 1st event";
-> +    '';
-> +    sourceProvenance = with sourceTypes; [ fromSource ];
-> +    license = licenses.gpl3;
+>        repo = "nix";
+> -      rev = "031c3cf42d2e9391eee373507d8c12e0f9606779";
+> -      hash = "sha256-dOi/M6yNeuJlj88exI+7k154z+hAhFcuB8tZktiW7rg=";
+> +      rev = "b0972b0eee6726081d10b1199f54de6d2917f861";
+> +      hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
+>      })).overrideAttrs
+>        (old: {
+>          version = "2.30-devenv";
 
-Hi, the type of license was listed in animdustry.nimble
-https://github.com/Anuken/animdustry/blob/f408e632872929964a9b3f8888f1c7a18e6c1ead/animdustry.nimble#L4
-
-```suggestion
-    license = licenses.gpl3; # Listed in animdustry.nimble
-```
+Should this version carry an `-unstable-YYYY-MM-DD` suffix? I think so, since we're fetching a specific rev.
