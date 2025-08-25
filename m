@@ -1,28 +1,55 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rust needs target_env for conditional compilation
-Date: Mon, 25 Aug 2025 18:06:43 +0000
-Message-ID: <436832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kxstitch: migrate to by-name
+Date: Mon, 25 Aug 2025 18:08:19 +0000
+Message-ID: <436833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436832
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436833
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`target_env` is a way of querying the target platform Rust code will run on, used for conditional compilation.](https://doc.rust-lang.org/reference/conditional-compilation.html#r-cfg.target_env)
+Upgrade kxstitch to KDE6 and migrate to by-name
 
-Rust's target platform information is reflected in Nix as `stdenv.*platform.rust.platform`, and presently [doesn't include `env`](https://github.com/NixOS/nixpkgs/blob/435da4fd302aeb7d601f261cb6234e57727b333a/lib/systems/default.nix#L423) unless you explicitly include it. [`buildRustCrate` also hard-codes `target_env` to `gnu`.](https://github.com/NixOS/nixpkgs/blob/1a3c1b05ceee89de9c99491f1557a21ecf022572/pkgs/build-support/rust/build-rust-crate/configure-crate.nix#L150)
+## Things done
 
-Presumably this was fine at one point, but (in Rust terminology) `wasm32-wasip1` and `wasm32-wasip1` share `arch` and `os` values, being differentiated only by `env`, and there is already code out there in the wild that uses `target_env` for conditional compilation.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-If the entire Rust part of the build from dependency/feature resolution down is being driven by Cargo, then the status quo is still fine - Cargo knows the mapping from Rust's target names to `target_env` values (or maybe it queries rustc for them; I don't actually know). However, if you're using Nix to drive Rust builds (e.g., with crate2nix), this is a problem: nix-community/crate2nix#402 has a demonstration of this blowing up (though that bug's really in crate2nix, it applies morally to Nixpkgs' handling of `env` as well, and a pure `buildRustCrate` invocation could fail the same way).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The problem is that `target_env` is arbitrary and not very predictable; it's a function of the target 'triple', but doesn't correspond exactly to any single part of it and has special cases. If Nixpkgs could just ask rustc interactively for the target platform's information (e.g., `rustc --print cfg --target wasm32-wasip2`), that'd be great, but that's not an option.
-
-There's a further complication that, as `buildRustCrate` (and crate2nix) set `env` to `"gnu"` unconditionally but the default case probably has to be `""`, a partialy-wrong mapping that misses some cases where that condition really does obtain would break certain builds that were working and really should work as written on a Nixpkgs upgrade. Maybe that hazard is tolerable, but it makes me feel a bit queasy.
-
-Maybe the dumbest solution would be to programmatically get the `target_env` from every target Rust supports (`rustc --print target-list` and then `rustc --print cfg --target $TARGET` would do it; perhaps there's a better way) and dump that in to Nixpkgs as an attrset. I can't give a concrete reason why this wouldn't work except that it would be very funny.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/436832
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436833
+base-commit: dbfdaa1a1cef034a790d0287bdd885ee78ecb11c
