@@ -1,18 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reproducible builds: nondeterministic NT_GNU_BUILD_ID in qt/kde packages
-Date: Mon, 25 Aug 2025 07:26:31 +0000
-Message-ID: <436703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: add missing `libwebp` runtime dependency
+Date: Mon, 25 Aug 2025 07:26:43 +0000
+Message-ID: <436623.c3219139834@nixpkgs.nixlore.dev>
+In-Reply-To: <436623@nixpkgs.nixlore.dev>
+References: <436623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436703
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436623#issuecomment-3219139834
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're seeing a number of Qt/KDE applications that are not reproducible, and where the only difference is in the `NT_GNU_BUILD_ID`.
-
-/cc @NixOS/qt-kde
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/436703
+@ofborg build fractal
