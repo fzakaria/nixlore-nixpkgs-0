@@ -1,33 +1,82 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucide: init at 0.541.0
-Date: Mon, 25 Aug 2025 13:49:27 +0000
-Message-ID: <436766.rc2298166836@nixpkgs.nixlore.dev>
-In-Reply-To: <436766.r3151549711@nixpkgs.nixlore.dev>
-References: <436766@nixpkgs.nixlore.dev> <436766.r3151549711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dvclive: 3.48.4 -> 3.48.5
+Date: Mon, 25 Aug 2025 13:49:30 +0000
+Message-ID: <436775.c3220365302@nixpkgs.nixlore.dev>
+In-Reply-To: <436775@nixpkgs.nixlore.dev>
+References: <436775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436766#discussion_r2298166836
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436775#issuecomment-3220365302
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/lucide/default.nix b/pkgs/data/fonts/lucide/default.nix
-> @@ -0,0 +1,33 @@
-> +{
-> +  stdenvNoCC,
-> +  lib,
-> +  fetchurl,
-> +}:
-> +stdenvNoCC.mkDerivation rec {
+## `nixpkgs-review` result
 
-```suggestion
-stdenvNoCC.mkDerivation (finalAttrs: {
-```
-Nit: `stdenv.mkDerivation` supports a new pattern for recursively accessing its own values. Switching to that pattern will avoid some [common pitfalls regarding recursive attribute sets](https://nix.dev/guides/best-practices#recursive-attribute-set-rec). You'll then be able to access this derivation's values by prefixing them with `finalAttrs`, like this:
-```nix
-{
-  tag = "v${finalAttrs.version}"
-}
-```
-Don't forget the closing parenthesis at the end of the file.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436775`
+Commit: `342b93ab5b3e84d2739b53bd8e54f01873b3ec1b`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+
+---
+### `aarch64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
