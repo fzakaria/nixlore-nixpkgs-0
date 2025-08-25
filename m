@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eripa" <eripa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.50.2 -> 3.50.4
-Date: Mon, 25 Aug 2025 05:55:35 +0000
-Message-ID: <426289.c3218928523@nixpkgs.nixlore.dev>
-In-Reply-To: <426289@nixpkgs.nixlore.dev>
-References: <426289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blowfish-tools: init at 1.10.0
+Date: Mon, 25 Aug 2025 20:24:35 +0000
+Message-ID: <426247.c3221632845@nixpkgs.nixlore.dev>
+In-Reply-To: <426247@nixpkgs.nixlore.dev>
+References: <426247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426289#issuecomment-3218928523
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426247#issuecomment-3221632845
+X-GitHub-Login: eripa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Maybe we could provide `hugo` in the package too?
+> 
+> ```
+> Welcome to Blowfish tools.
+> I can help you setup a new project from scratch or configure an existing one (or both).
+> Please choose one of the options below, start typing to search.
+> ✔ What do you need help with? · Setup a new website with Blowfish
+> ✖ Hugo is not available
+> Please install Hugo and try again.
+> You can download it from https://gohugo.io/getting-started/installing/
+> ```
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5795
+Thanks for the suggestion. I added a wrapper which includes `hugo`.
