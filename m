@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.albucore: revert bump to fix albumentations
-Date: Mon, 25 Aug 2025 05:18:02 +0000
-Message-ID: <436666.merged.1756099082@nixpkgs.nixlore.dev>
-In-Reply-To: <436666@nixpkgs.nixlore.dev>
-References: <436666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
+Date: Mon, 25 Aug 2025 05:20:31 +0000
+Message-ID: <436676.rc2297138514@nixpkgs.nixlore.dev>
+In-Reply-To: <436676.patch.7a7ffbfd6604@nixpkgs.nixlore.dev>
+References: <436676@nixpkgs.nixlore.dev> <436676.patch.7a7ffbfd6604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436666
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2297138514
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e6353f322e157635acdbb60490a0814b737c7d0.
+> diff --git a/pkgs/by-name/pi/piliplus/package.nix b/pkgs/by-name/pi/piliplus/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +
+> +  preBuild = ''
+> +    lib/scripts/build.sh
+> +  '';
+> +
+> +  postInstall = ''
+> +    # The app attempts to get the total size of TMPDIR at startup.
+> +    wrapProgramShell $out/bin/piliplus \
+
+please use `extraWrapProgramArgs`
