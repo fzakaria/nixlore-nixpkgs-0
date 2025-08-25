@@ -1,22 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.distutils-cfg: drop
-Date: Mon, 25 Aug 2025 16:25:18 +0000
-Message-ID: <436576.rc2298554445@nixpkgs.nixlore.dev>
-In-Reply-To: <436576.rc2298463288@nixpkgs.nixlore.dev>
-References: <436576@nixpkgs.nixlore.dev> <436576.rc2298463288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate usages of `nix hash` to `nix-hash`
+Date: Mon, 25 Aug 2025 16:26:28 +0000
+Message-ID: <436570.c3220927166@nixpkgs.nixlore.dev>
+In-Reply-To: <436570@nixpkgs.nixlore.dev>
+References: <436570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436576#discussion_r2298554445
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436570#issuecomment-3220927166
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -186,6 +186,7 @@ mapAliases ({
->    dictpath = pathable; # added 2023-01-28
->    diff_cover = diff-cover; # added 2021-07-02
->    discogs_client = discogs-client; # added 2021-07-02
-> +  distutils-cfg = throw "'distutils-cfg' had beem removed since it was removed Nov 2015"; # added 2025-08-24
+Thanks, https://github.com/NixOS/nixpkgs/issues/425551 is quite relevant, and the other issues you linked sketch out the problem also. I've subscribed to that issue. I think I now agree with you that using the ambient Nix is the only way to go in light of the Nix-in-Nix (or Lix-in-Lix or various version combinations outlined in those issues) problems.
 
-Yeah, it never existed for users that came on the [Dingo release](https://nixos.org/manual/nixos/stable/release-notes#sec-release-15.09) onwards :sweat_smile:
+I wish it were not so.
