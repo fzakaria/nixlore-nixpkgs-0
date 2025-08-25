@@ -1,19 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbom-tool: init at 4.1.0
-Date: Mon, 25 Aug 2025 01:15:40 +0000
-Message-ID: <434631.c3218544896@nixpkgs.nixlore.dev>
-In-Reply-To: <434631@nixpkgs.nixlore.dev>
-References: <434631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Mon, 25 Aug 2025 06:20:21 +0000
+Message-ID: <434941.rc2297217939@nixpkgs.nixlore.dev>
+In-Reply-To: <434941.rc2296827650@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev> <434941.rc2296827650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434631#issuecomment-3218544896
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#discussion_r2297217939
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made the suggested changes regarding the CLI name, though I'm not sure about the pname.
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -96,10 +96,11 @@
+> [...]
+>    withXwidgets ?
+> -    !stdenv.hostPlatform.isDarwin
+> -    && !noGui
+> -    && (withGTK3 || withPgtk)
+> -    && (lib.versionOlder version "30"), # XXX: upstream bug 66068 precludes newer versions of webkit2gtk (https://lists.gnu.org/archive/html/bug-gnu-emacs/2024-09/msg00695.html)
+> +    !noGui
+> +    && (withGTK3 || withPgtk || withNS || variant == "macport")
+> +    && (stdenv.hostPlatform.isDarwin || lib.versionOlder version "30"),
 
-The project is called "SBOM Tool", and it's already packaged under `sbom-tool` in other distros[^1]. If there were other conflicting packages with the same name, or nixpkgs regularly used the `microsoft-` prefix for other packages, I would agree with you. But I don't think that's the case
-
-[^1]: https://repology.org/project/sbom-tool/versions
+I think you meant to mention @tani
