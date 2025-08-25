@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyais: 2.13.0 -> 2.13.1
-Date: Mon, 25 Aug 2025 14:37:56 +0000
-Message-ID: <436612.r3151783962@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 14:38:02 +0000
+Message-ID: <436612.merged.1756132682@nixpkgs.nixlore.dev>
 In-Reply-To: <436612@nixpkgs.nixlore.dev>
 References: <436612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436612#pullrequestreview-3151783962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436612
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as de4fcaf65482cb05da7d9ad6339d2102576b726a.
