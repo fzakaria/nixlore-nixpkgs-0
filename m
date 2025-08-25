@@ -1,27 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/traefik: add plugins option to install Nix-managed plugins
-Date: Mon, 25 Aug 2025 16:12:07 +0000
-Message-ID: <436793.rc2298527835@nixpkgs.nixlore.dev>
-In-Reply-To: <436793.rc2298487562@nixpkgs.nixlore.dev>
-References: <436793@nixpkgs.nixlore.dev> <436793.rc2298487562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Mon, 25 Aug 2025 16:13:09 +0000
+Message-ID: <436806.rc2298530334@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.patch.287485b2ce87@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.patch.287485b2ce87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436793#discussion_r2298527835
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2298530334
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -130,12 +143,25 @@ in
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,122 @@
 > [...]
-> +              pluginsJoined = pkgs.symlinkJoin {
-> +                name = "traefik-plugins";
-> +                paths = cfg.plugins;
-> +              };
-> +            in
-> +            pkgs.writeShellScript "traefik-pre-start-plugins" ''
-> +              umask 077
-> +              ${getExe pkgs.coreutils "ln"} -s ${pluginsJoined} plugins-local
+> +  };
+> +
+> +  fauLock = builtins.fromJSON (builtins.readFile ./fau-lock.json);
+> +  partialLock = builtins.fromJSON (builtins.readFile ./package-lock-partial.json);
+> +  lockFile = writeText "package-lock.json" (builtins.toJSON {
+> +    depends = fauLock.depends ++ partialLock.depends;
+> +  });
+> +in
 
-dang it
+Please move this to either:
+1. Its own package
+2. Its own file
