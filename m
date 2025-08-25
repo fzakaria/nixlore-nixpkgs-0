@@ -1,18 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.12.3 -> 0.12.4
-Date: Mon, 25 Aug 2025 09:39:52 +0000
-Message-ID: <434568.c3219553384@nixpkgs.nixlore.dev>
-In-Reply-To: <434568@nixpkgs.nixlore.dev>
-References: <434568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charmcraft: 3.5.2 -> 3.5.3
+Date: Mon, 25 Aug 2025 10:35:33 +0000
+Message-ID: <434662.merged.1756118133@nixpkgs.nixlore.dev>
+In-Reply-To: <434662@nixpkgs.nixlore.dev>
+References: <434662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434568#issuecomment-3219553384
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434662
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why can't I merge?
-> I'm one of the maintainers, the pr author and committer?
-
-You can only merge PRs from r-ryantm, not your own.
+Merged into master as 9ff42183ca5f8e4d50db1cc8bbad3bf9be9cc0cd.
