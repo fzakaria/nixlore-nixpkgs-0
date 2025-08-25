@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.llama-index-core: 0.12.46 -> 0.13.2
-Date: Mon, 25 Aug 2025 03:18:41 +0000
-Message-ID: <435233.c3218698861@nixpkgs.nixlore.dev>
-In-Reply-To: <435233@nixpkgs.nixlore.dev>
-References: <435233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-grepper: init at 2.5.0-unstable-2025-08-18
+Date: Mon, 25 Aug 2025 04:15:21 +0000
+Message-ID: <435115.c3218773426@nixpkgs.nixlore.dev>
+In-Reply-To: <435115@nixpkgs.nixlore.dev>
+References: <435115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435233#issuecomment-3218698861
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435115#issuecomment-3218773426
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same bump was automatically applied in #431074 and causes build issues.
-
-Made an attempt at fixing it in #436656
+archived upstream, find different software :)
