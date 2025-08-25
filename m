@@ -1,30 +1,65 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Ezjfc" <Ezjfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cachier: unbreak
-Date: Mon, 25 Aug 2025 23:10:48 +0000
-Message-ID: <436852.c3222008793@nixpkgs.nixlore.dev>
-In-Reply-To: <436852@nixpkgs.nixlore.dev>
-References: <436852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Mon, 25 Aug 2025 23:11:06 +0000
+Message-ID: <436806.rc2299331412@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.rc2298535865@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.rc2298535865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436852#issuecomment-3222008793
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2299331412
+X-GitHub-Login: Ezjfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +
+> +    mv $out/bin/main $out/bin/animdustry
+> +    wrapProgram $out/bin/animdustry \
+> +      --suffix LD_LIBRARY_PATH : ${
+> +        lib.makeLibraryPath [
+> +          libpulseaudio
+> +        ]
+> +      }
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sorry, patchelf did not work well for it. I am getting errors like this:
+```
+nix-configurations/pkgs on  wip [✘»!+?] took 59s 
+❯ ./result/bin/animdustry
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: no version information available (required by /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry)
+/home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: symbol lookup error: /home/rickastley/Documents/nix/nix-configurations/pkgs/./result/bin/animdustry: undefined symbol: , version 
+```
 
-Command: `nixpkgs-review pr 436852 --extra-nixpkgs-config '{  }'`
-Commit: `de54227ba194d3d06c54d897d6d2f0b57df0d05e`
+when I build it with
+```bash
+    BIN="$out/bin/animdustry"
+    mv $out/bin/main $BIN
+    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} $BIN
+    patchelf --set-rpath ${
+      lib.makeLibraryPath (
+        buildInputs ++ [ libpulseaudio ]
+      )
+    }:$(patchelf --print-rpath $BIN) $BIN
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.cachier
-- python312Packages.cachier.dist
-- python313Packages.cachier
-- python313Packages.cachier.dist
+Using `autoPatchelfHook` also did not work as `libpulseaudio` required by `animdustry` could not be detected by `ldd`.
