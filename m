@@ -1,24 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
-Date: Mon, 25 Aug 2025 20:48:16 +0000
-Message-ID: <435096.r3152987238@nixpkgs.nixlore.dev>
-In-Reply-To: <435096@nixpkgs.nixlore.dev>
-References: <435096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: mark vulnerable
+Date: Mon, 25 Aug 2025 21:02:30 +0000
+Message-ID: <435067.merged.1756155750@nixpkgs.nixlore.dev>
+In-Reply-To: <435067@nixpkgs.nixlore.dev>
+References: <435067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#pullrequestreview-3152987238
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM for
-  * bant
-  * perf_data_converter
-  * verible
-
-Thanks for working on this!
-
-Reviewed-by: hzeller <hzeller@users.noreply.github.com>
+Merged into master as 5f450c860a6471f673c0e39157b257b486783ebc.
