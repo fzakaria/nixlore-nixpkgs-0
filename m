@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fslpy: 3.21.1 -> 3.23.0
-Date: Mon, 25 Aug 2025 17:45:23 +0000
-Message-ID: <436827.patch.f177c2cbc7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <436827@nixpkgs.nixlore.dev>
-References: <436827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
+Date: Mon, 25 Aug 2025 17:47:09 +0000
+Message-ID: <436780.rc2298727932@nixpkgs.nixlore.dev>
+In-Reply-To: <436780.rc2298572286@nixpkgs.nixlore.dev>
+References: <436780@nixpkgs.nixlore.dev> <436780.rc2298572286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436827/commits/f177c2cbc7c99c6981e4ac1502c9a60b78b97d73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#discussion_r2298727932
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fslpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+> @@ -19,8 +19,8 @@ let
+> [...]
+>        repo = "nix";
+> -      rev = "031c3cf42d2e9391eee373507d8c12e0f9606779";
+> -      hash = "sha256-dOi/M6yNeuJlj88exI+7k154z+hAhFcuB8tZktiW7rg=";
+> +      rev = "b0972b0eee6726081d10b1199f54de6d2917f861";
+> +      hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
+>      })).overrideAttrs
+>        (old: {
+>          version = "2.30-devenv";
 
-diff --git a/pkgs/development/python-modules/fslpy/default.nix b/pkgs/development/python-modules/fslpy/default.nix
-index 48d828abea24..3edbf75a21de 100644
---- a/pkgs/development/python-modules/fslpy/default.nix
-+++ b/pkgs/development/python-modules/fslpy/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "fslpy";
--  version = "3.21.1";
-+  version = "3.23.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "fsl";
-     repo = "fslpy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-O0bhzu6zZeuGJqXAwlgM8qHkgtaGCmg7xSkOqbZH2eA=";
-+    hash = "sha256-lY/7TNOqGK0pRm5Rne1nrqXVQDZPkHwlZV9ITsOwp9Q=";
-   };
- 
-   build-system = [ setuptools ];
+I find it very handy for debugging, when looking at store paths etc, to have a specific version number in there.
