@@ -1,40 +1,17 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Mon, 25 Aug 2025 03:13:38 +0000
-Message-ID: <436658.patch.07d3d720ba95@nixpkgs.nixlore.dev>
-In-Reply-To: <436658@nixpkgs.nixlore.dev>
-References: <436658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound: 0.40.1 -> 0.40.3
+Date: Mon, 25 Aug 2025 03:15:17 +0000
+Message-ID: <436611.r3149746484@nixpkgs.nixlore.dev>
+In-Reply-To: <436611@nixpkgs.nixlore.dev>
+References: <436611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436658/commits/07d3d720ba957c2dce69a4b7f9cdc891c0080ad6
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436611#pullrequestreview-3149746484
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d6731d9505f9..eadd340c1a92 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3885,7 +3885,8 @@
-       ];
-     "nasweb" =
-       ps: with ps; [
--      ]; # missing inputs: webio-api
-+        webio-api
-+      ];
-     "national_grid_us" =
-       ps: with ps; [
-       ];
-@@ -7435,6 +7436,7 @@
-     "nam"
-     "namecheapdns"
-     "nanoleaf"
-+    "nasweb"
-     "neato"
-     "ness_alarm"
-     "nest"
+Reviewed-by: jljox <jljox@users.noreply.github.com>
