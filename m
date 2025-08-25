@@ -1,68 +1,89 @@
-From: "Devan Carpenter" <git@dvn.me>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phanpy: init at 2025.07.18.3f4b1a6
-Date: Mon, 25 Aug 2025 17:13:49 +0000
-Message-ID: <436823.patch.58d27c70f32e@nixpkgs.nixlore.dev>
-In-Reply-To: <436823@nixpkgs.nixlore.dev>
-References: <436823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.reflex: 0.8.6 -> 0.8.7
+Date: Mon, 25 Aug 2025 17:15:57 +0000
+Message-ID: <436707.c3221091317@nixpkgs.nixlore.dev>
+In-Reply-To: <436707@nixpkgs.nixlore.dev>
+References: <436707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436823/commits/58d27c70f32e3a70196a1fc8a935fbade4fa5161
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436707#issuecomment-3221091317
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phanpy/package.nix | 43 ++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ph/phanpy/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ph/phanpy/package.nix b/pkgs/by-name/ph/phanpy/package.nix
-new file mode 100644
-index 000000000000..de7292a2bed0
---- /dev/null
-+++ b/pkgs/by-name/ph/phanpy/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  config,
-+  writeText,
-+  conf ? config.phanpy.conf or null,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "phanpy";
-+  version = "2025.07.18.3f4b1a6";
-+
-+  src = fetchFromGitHub {
-+    owner = "cheeaun";
-+    repo = "phanpy";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-0OkH/XojM0W2oun797sNJqFrxNqFau1P+NECxCrib20=";
-+  };
-+
-+  npmDepsHash = "sha256-2a+5G0ENpjOvw+TuxEJrkabAB3uoQnaBQc7Nek7a/dw=";
-+
-+  preBuild = lib.optionalString (conf != null) ''
-+    ${writeText ".env" conf}
-+  '';
-+
-+  installPhase = ''
-+    cp -ar dist $out
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Minimalistic opinionated Mastodon web client";
-+    homepage = "https://phanpy.social/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      dvn0
-+    ];
-+    mainProgram = "phanpy";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436707 --extra-nixpkgs-config '{  }'`
+Commit: `f220a3ee983370ac266c3d21a330c6bb61ca927d`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- uv-sort
+- uv-sort.dist
+
+  :white_check_mark: 32 packages built:
+
+- devpi-client
+- devpi-client.dist
+- python312Packages.getjump
+- python312Packages.getjump.dist
+- python312Packages.pypitoken
+- python312Packages.pypitoken.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python312Packages.returns
+- python312Packages.returns.dist
+- python312Packages.uv-dynamic-versioning
+- python312Packages.uv-dynamic-versioning.dist
+- python313Packages.getjump
+- python313Packages.getjump.dist
+- python313Packages.pypitoken
+- python313Packages.pypitoken.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
+- python313Packages.returns
+- python313Packages.returns.dist
+- python313Packages.uv-dynamic-versioning
+- python313Packages.uv-dynamic-versioning.dist
+- vunnel
+- vunnel.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+uv-sort
+<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built uv_sort-0.6.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for uv_sort-0.6.0-py3-none-any.whl
+  - packaging~=24.1 not satisfied by version 25.0</pre>
