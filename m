@@ -1,47 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oo7: 0.4.3 -> 0.5.0
-Date: Mon, 25 Aug 2025 06:53:16 +0000
-Message-ID: <436693.patch.b66c93435efd@nixpkgs.nixlore.dev>
-In-Reply-To: <436693@nixpkgs.nixlore.dev>
-References: <436693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pnpm_10: 10.14.0 -> 10.15.0
+Date: Mon, 25 Aug 2025 06:53:20 +0000
+Message-ID: <436694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436693/commits/b66c93435efda249381029ea6f8ca4945dda7c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436694
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1127296f57fdc251506c84137eef0e7c2a83cb55)
----
- pkgs/by-name/oo/oo7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #435718.
 
-diff --git a/pkgs/by-name/oo/oo7/package.nix b/pkgs/by-name/oo/oo7/package.nix
-index 3462e38d3bcf..44e6de58f2f2 100644
---- a/pkgs/by-name/oo/oo7/package.nix
-+++ b/pkgs/by-name/oo/oo7/package.nix
-@@ -10,20 +10,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oo7";
--  version = "0.4.3";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "bilelmoussaoui";
-     repo = "oo7";
-     rev = version;
--    hash = "sha256-P20hxwTT/O4o+Z1LnXJJkeEHv1IILfj4/pPMNde55mY=";
-+    hash = "sha256-FIHXjbxAqEH3ekTNL0/TBFZoeDYZ84W2+UeJDxcauk8=";
-   };
- 
-   # TODO: this won't cover tests from the client crate
-   # Additionally cargo-credential will also not be built here
-   buildAndTestSubdir = "cli";
- 
--  cargoHash = "sha256-VNgbdvX5ttW+/V2Zzkd3rGIjVe1ENRE6WLg7M48ij7o=";
-+  cargoHash = "sha256-4ibhHCRBsEcwG5+6Gf/uuswA/k9zJLj+RcMdmBcmvD4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/436694
+base-commit: 7083431e0cbce10cb531e8cbea9659d475665034
