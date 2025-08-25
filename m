@@ -1,42 +1,58 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci,workflows: deal with ghost reviews
-Date: Mon, 25 Aug 2025 13:18:39 +0000
-Message-ID: <436777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci,workflows: deal with ghost reviews
+Date: Mon, 25 Aug 2025 13:18:40 +0000
+Message-ID: <436777.patch.41ae23c0e7bc@nixpkgs.nixlore.dev>
+In-Reply-To: <436777@nixpkgs.nixlore.dev>
+References: <436777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436777/commits/41ae23c0e7bc34853d2e9b8be63b0c599174259c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a user deletes their account, they appear as a "ghost user". This user is represented as `null` on API requests. If such a user had posted a review before, this breaks a few places, which assume to be able to access `user.login`.
-
-Example in #413992, https://github.com/NixOS/nixpkgs/actions/runs/17208956375/job/48815819939?pr=413992.
-
-## Things done
-
-- [x] Tested locally.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When a user deletes their account, they appear as a "ghost user". This
+user is represented as `null` on API requests. If such a user had posted
+a review before, this breaks a few places, which assume to be able to
+access `user.login`.
 ---
+ .github/workflows/dismissed-review.yml | 2 +-
+ ci/github-script/reviews.js            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436777
-base-commit: 3ce8806f8aa5999cf6924a5de90359db17c43e58
+diff --git a/.github/workflows/dismissed-review.yml b/.github/workflows/dismissed-review.yml
+index 1d99c1c9cf06..224ea0af7249 100644
+--- a/.github/workflows/dismissed-review.yml
++++ b/.github/workflows/dismissed-review.yml
+@@ -49,7 +49,7 @@ jobs:
+                     repo: context.repo.repo,
+                     pull_number: pull_request.number
+                   })).filter(review =>
+-                    review.user.login == 'github-actions[bot]' &&
++                    review.user?.login == 'github-actions[bot]' &&
+                     review.state == 'DISMISSED'
+                   ).map(review => github.graphql(`
+                     mutation($node_id:ID!) {
+diff --git a/ci/github-script/reviews.js b/ci/github-script/reviews.js
+index 107ec3975c98..f10f141d84cb 100644
+--- a/ci/github-script/reviews.js
++++ b/ci/github-script/reviews.js
+@@ -12,7 +12,7 @@ async function dismissReviews({ github, context, dry }) {
+         pull_number,
+       })
+     )
+-      .filter((review) => review.user.login === 'github-actions[bot]')
++      .filter((review) => review.user?.login === 'github-actions[bot]')
+       .map(async (review) => {
+         if (review.state === 'CHANGES_REQUESTED') {
+           await github.rest.pulls.dismissReview({
+@@ -46,7 +46,7 @@ async function postReview({ github, context, core, dry, body }) {
+     })
+   ).find(
+     (review) =>
+-      review.user.login === 'github-actions[bot]' &&
++      review.user?.login === 'github-actions[bot]' &&
+       // If a review is still pending, we can just update this instead
+       // of posting a new one.
+       (review.state === 'CHANGES_REQUESTED' ||
