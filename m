@@ -1,20 +1,19 @@
-From: "lowgos" <lowgos@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
-Date: Mon, 25 Aug 2025 07:40:33 +0000
-Message-ID: <428283.c3219178755@nixpkgs.nixlore.dev>
-In-Reply-To: <428283@nixpkgs.nixlore.dev>
-References: <428283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: 2.27.1 -> 2.27.2
+Date: Mon, 25 Aug 2025 09:12:25 +0000
+Message-ID: <428177.c3219462634@nixpkgs.nixlore.dev>
+In-Reply-To: <428177@nixpkgs.nixlore.dev>
+References: <428177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#issuecomment-3219178755
-X-GitHub-Login: lowgos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428177#issuecomment-3219462634
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I just noticed something, it seems there is a bug similar to one that was fixed on signal-desktop a while ago, I think it was also a problem that rose up because of an Electron update.~
-~When trying to open Feishin on Gnome Wayland (Gnome 48 to be precise) the application doesn't start immediately. You have to click the icon another time to show the window. So in summary, you have to click 2 times to start the program.~
+> Seems like all tests are marked as broken now.
+> 
+> Is this good to go, then?
 
-~Here is the issue for signal-desktop: https://github.com/signalapp/Signal-Desktop/issues/6368#issuecomment-2967446268~
-
-After updating the whole system multiple times through a week the problem seems resolved.
+Sorry, I can't find the place where tests are set as broken. I don't see any related change in git log as well ? Also, I think ony aarch64-linux and aarch64-darwin tests where failing. Do you have any more details ?
