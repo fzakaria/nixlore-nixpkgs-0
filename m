@@ -1,19 +1,75 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradia: 1.9.0 -> 1.11.1
-Date: Mon, 25 Aug 2025 15:50:47 +0000
-Message-ID: <436324.c3220809253@nixpkgs.nixlore.dev>
-In-Reply-To: <436324@nixpkgs.nixlore.dev>
-References: <436324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn: 4.2.0 -> 4.14.0
+Date: Mon, 25 Aug 2025 15:56:50 +0000
+Message-ID: <436407.c3220828597@nixpkgs.nixlore.dev>
+In-Reply-To: <436407@nixpkgs.nixlore.dev>
+References: <436407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436324#issuecomment-3220809253
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436407#issuecomment-3220828597
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > #435982
->
-> If you want this PR to close this then you have to do `Resolves <pr #>`
+## `nixpkgs-review` result
 
-I just wanted to mention the issue here as reason why not to merge it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436407`
+Commit: [`967502cfdd7d8279f40744706ebf8fb56dfd4ac6`](https://github.com/NixOS/nixpkgs/commit/967502cfdd7d8279f40744706ebf8fb56dfd4ac6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/967502cfdd7d8279f40744706ebf8fb56dfd4ac6..pull/436407/head))
+Merge: [`e8750aaf63dcad73a9f18cb5e91662b778972b7f`](https://github.com/NixOS/nixpkgs/commit/e8750aaf63dcad73a9f18cb5e91662b778972b7f)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/17213708733
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- eddie
+- msbuild
+- networkminer
+- spotlight-downloader
+
+  :white_check_mark: 1 package built:
+
+- roslyn
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- eddie
+- msbuild
+- networkminer
+- spotlight-downloader
+
+  :white_check_mark: 1 package built:
+
+- roslyn
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- msbuild
+- spotlight-downloader
+
+  :x: 1 package failed to build:
+
+- roslyn
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- msbuild
+- spotlight-downloader
+
+  :x: 1 package failed to build:
+
+- roslyn
