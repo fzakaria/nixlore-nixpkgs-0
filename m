@@ -1,17 +1,17 @@
-From: "janTatesa" <janTatesa@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucide: init at 0.541.0
-Date: Mon, 25 Aug 2025 17:30:42 +0000
-Message-ID: <436766.rc2298696370@nixpkgs.nixlore.dev>
-In-Reply-To: <436766.rc2298303107@nixpkgs.nixlore.dev>
-References: <436766@nixpkgs.nixlore.dev> <436766.rc2298303107@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_otree:_0.5.1_=E2=86=92_0.6.0?=
+Date: Mon, 25 Aug 2025 17:33:47 +0000
+Message-ID: <436821.r3152421805@nixpkgs.nixlore.dev>
+In-Reply-To: <436821@nixpkgs.nixlore.dev>
+References: <436821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436766#discussion_r2298696370
-X-GitHub-Login: janTatesa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436821#pullrequestreview-3152421805
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lucide.ttf b/lucide.ttf
+Approved.
 
-Accident sorry
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
