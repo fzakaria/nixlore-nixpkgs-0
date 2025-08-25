@@ -1,53 +1,52 @@
-From: "spacedentist" <spacedentist@users.noreply.github.com>
+From: "Sven Over" <sven@svenover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spr 1.3.4 -> 1.3.7
-Date: Mon, 25 Aug 2025 13:39:09 +0000
-Message-ID: <436786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spr 1.3.4 -> 1.3.7
+Date: Mon, 25 Aug 2025 13:39:10 +0000
+Message-ID: <436786.patch.ba68d96c62ce@nixpkgs.nixlore.dev>
+In-Reply-To: <436786@nixpkgs.nixlore.dev>
+References: <436786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436786/commits/ba68d96c62ceeaf274063e606b488c8709314644
 X-GitHub-Login: spacedentist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/spr/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436786
-base-commit: b08a703f67b9b26486976857193b09bf8269bb00
+diff --git a/pkgs/by-name/sp/spr/package.nix b/pkgs/by-name/sp/spr/package.nix
+index f5dfe9252be8..9d32e9c54e48 100644
+--- a/pkgs/by-name/sp/spr/package.nix
++++ b/pkgs/by-name/sp/spr/package.nix
+@@ -1,19 +1,25 @@
+ {
++  fetchCrate,
+   lib,
++  openssl,
++  pkg-config,
+   rustPlatform,
+-  fetchCrate,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spr";
+-  version = "1.3.4";
++  version = "1.3.7";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-lsdWInJWcofwU3P4vAWcLQeZuV3Xn1z30B7mhODJ4Vc=";
++    hash = "sha256-YmmPxsDoV1sYmqY0Jfqm3xTPmu7WWuIUQyOaICu3stM=";
+   };
+ 
+-  cargoHash = "sha256-4fYQM+GQ5yqES8HQ23ft4wfM5mwDdcWuE5Ed2LST9Gw=";
++  cargoHash = "sha256-cQsxRrs/pBe/xmqpp5vi1VRJo8jCAufYJrMigxs/tWY=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
+ 
+   meta = with lib; {
+     description = "Submit pull requests for individual, amendable, rebaseable commits to GitHub";
