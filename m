@@ -1,15 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-grepper: init at 2.5.0-unstable-2025-08-18
-Date: Mon, 25 Aug 2025 04:15:21 +0000
-Message-ID: <435115.closed.1756095321@nixpkgs.nixlore.dev>
-In-Reply-To: <435115@nixpkgs.nixlore.dev>
-References: <435115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runner: fix nodeRuntimes option
+Date: Mon, 25 Aug 2025 06:32:45 +0000
+Message-ID: <435476.r3150096832@nixpkgs.nixlore.dev>
+In-Reply-To: <435476@nixpkgs.nixlore.dev>
+References: <435476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435115
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435476#pullrequestreview-3150096832
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
