@@ -1,32 +1,30 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Mon, 25 Aug 2025 02:25:56 +0000
-Message-ID: <436646.patch.8a5764ce0731@nixpkgs.nixlore.dev>
-In-Reply-To: <436646@nixpkgs.nixlore.dev>
-References: <436646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pizzapi: init at 0.0.6
+Date: Mon, 25 Aug 2025 02:26:28 +0000
+Message-ID: <436626.c3218632521@nixpkgs.nixlore.dev>
+In-Reply-To: <436626@nixpkgs.nixlore.dev>
+References: <436626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436646/commits/8a5764ce073120b99e4763e527e79e2744910823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436626#issuecomment-3218632521
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d6731d9505f9..c9f79725a1e7 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2039,7 +2039,8 @@
-       ];
-     "gitter" =
-       ps: with ps; [
--      ]; # missing inputs: gitterpy
-+        gitterpy
-+      ];
-     "glances" =
-       ps: with ps; [
-         glances-api
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436626`
+Commit: `4e756dad81aaa4810333a0436e41ee08fa768779`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pizzapi
+- python312Packages.pizzapi.dist
+- python313Packages.pizzapi
+- python313Packages.pizzapi.dist
