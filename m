@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bazel: bazel_6 -> bazel_7; bazel_6: drop
-Date: Mon, 25 Aug 2025 07:05:26 +0000
-Message-ID: <435096.r3150182568@nixpkgs.nixlore.dev>
-In-Reply-To: <435096@nixpkgs.nixlore.dev>
-References: <435096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] immich: 1.138.0 -> 1.138.1
+Date: Mon, 25 Aug 2025 07:31:53 +0000
+Message-ID: <435326.r3150257100@nixpkgs.nixlore.dev>
+In-Reply-To: <435326@nixpkgs.nixlore.dev>
+References: <435326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435096#pullrequestreview-3150182568
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435326#pullrequestreview-3150257100
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks @emilazy !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
