@@ -1,31 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pybluez: unstable-2022-01-28 -> 0.23
-Date: Mon, 25 Aug 2025 08:39:50 +0000
-Message-ID: <436722.patch.362cf75fac82@nixpkgs.nixlore.dev>
-In-Reply-To: <436722@nixpkgs.nixlore.dev>
-References: <436722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymc: fix
+Date: Mon, 25 Aug 2025 08:41:04 +0000
+Message-ID: <436717.c3219355530@nixpkgs.nixlore.dev>
+In-Reply-To: <436717@nixpkgs.nixlore.dev>
+References: <436717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436722/commits/362cf75fac82479bb9e6def4c69312d81fb5cac8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436717#issuecomment-3219355530
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybluez/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pybluez/default.nix b/pkgs/development/python-modules/pybluez/default.nix
-index 3f9ae13c516b..bffe15e40a69 100644
---- a/pkgs/development/python-modules/pybluez/default.nix
-+++ b/pkgs/development/python-modules/pybluez/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage {
-   pname = "pybluez";
--  version = "unstable-2022-01-28";
-+  version = "0.23";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436717`
+Commit: `147ac1a05405dc87b8033d75eae9c6f4340d4535`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
