@@ -1,31 +1,44 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pub2nix.generatePackageGraph: init
-Date: Mon, 25 Aug 2025 14:09:38 +0000
-Message-ID: <434957.rc2298222376@nixpkgs.nixlore.dev>
-In-Reply-To: <434957.r3151247749@nixpkgs.nixlore.dev>
-References: <434957@nixpkgs.nixlore.dev> <434957.r3151247749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briar-desktop: 0.6.3-beta -> 0.6.4-beta
+Date: Mon, 25 Aug 2025 14:10:26 +0000
+Message-ID: <434719.r3151659759@nixpkgs.nixlore.dev>
+In-Reply-To: <434719@nixpkgs.nixlore.dev>
+References: <434719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434957#discussion_r2298222376
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434719#pullrequestreview-3151659759
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dart/pub2nix/package-graph/default.nix b/pkgs/build-support/dart/pub2nix/package-graph/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      inherit (src) packageRoot;
-> +    }
-> +  );
-> +in
-> +(runCommand ((if name != null then "${name}-" else "") + "package-graph.json") {
-> +  inherit packages pubspecFile;
-> +
-> +  nativeBuildInputs = [ (python3.withPackages (ps: with ps; [ pyyaml ])) ];
+Approved.
 
-```suggestion
-  nativeBuildInputs = [ python3 python3Packages.pyyaml ];
-```
+## `nixpkgs-review` result
 
-Python packages get added to the PYTHONPATH through setup hooks, so there's no need to build a wrapper here.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 434719`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/17211198110
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- briar-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
