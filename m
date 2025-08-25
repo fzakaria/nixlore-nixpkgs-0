@@ -1,15 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate usages of `nix hash` to `nix-hash`
+Subject: [PATCH 1/1] tayga: fix cross
 Date: Mon, 25 Aug 2025 16:22:54 +0000
-Message-ID: <436570.c3220916762@nixpkgs.nixlore.dev>
-In-Reply-To: <436570@nixpkgs.nixlore.dev>
-References: <436570@nixpkgs.nixlore.dev>
+Message-ID: <436812.patch.d1cf1c2e507f@nixpkgs.nixlore.dev>
+In-Reply-To: <436812@nixpkgs.nixlore.dev>
+References: <436812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436570#issuecomment-3220916762
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436812/commits/d1cf1c2e507f0abd601dcfc0706b3d8a5f3cc50e
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also related: #421261 and #400784. I think there were some other issues somewhere around incompatibilities between running certain Nix versions with certain Lix daemons or the other way around (maybe even newer Nix vs older Nix). So even with a pinned Lix/Nix in the shell, it would still have to talk to the daemon if any builds were made. Not sure whether that's the case for any update script, but certainly for some of the other scripts we have in-tree.
+---
+ pkgs/by-name/ta/tayga/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ta/tayga/package.nix b/pkgs/by-name/ta/tayga/package.nix
+index 5e6adac35c75..718bf40dbd0d 100644
+--- a/pkgs/by-name/ta/tayga/package.nix
++++ b/pkgs/by-name/ta/tayga/package.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-xOm4fetFq2UGuhOojrT8WOcX78c6MLTMVbDv+O62x2E=";
+   };
+ 
++  makeFlags = [ "CC=${lib.getExe stdenv.cc}" ];
++
+   preBuild = ''
+     echo "#define TAYGA_VERSION \"${finalAttrs.version}\"" > version.h
+   '';
