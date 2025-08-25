@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sorixelle" <Sorixelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: 1.21.3 -> 1.22.1
-Date: Mon, 25 Aug 2025 10:19:17 +0000
-Message-ID: <431454.merged.1756117157@nixpkgs.nixlore.dev>
-In-Reply-To: <431454@nixpkgs.nixlore.dev>
-References: <431454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sharkey: 2025.4.3 -> 2025.4.4
+Date: Mon, 25 Aug 2025 10:21:06 +0000
+Message-ID: <431142.c3219681776@nixpkgs.nixlore.dev>
+In-Reply-To: <431142@nixpkgs.nixlore.dev>
+References: <431142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431454
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431142#issuecomment-3219681776
+X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4d2d3165217c0557d4e4c13efd9ea83cdaa83c81.
+Thanks! I've added you as a maintainer to the Sharkey bits - let me know if you don't want to be on some of them
