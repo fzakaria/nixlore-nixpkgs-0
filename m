@@ -1,39 +1,34 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.returns: remove curio dependency
-Date: Mon, 25 Aug 2025 07:46:26 +0000
-Message-ID: <436707.patch.f220a3ee9833@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] uv-sort: unbreak
+Date: Mon, 25 Aug 2025 07:46:27 +0000
+Message-ID: <436707.patch.b3ee7ce66f58@nixpkgs.nixlore.dev>
 In-Reply-To: <436707@nixpkgs.nixlore.dev>
 References: <436707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436707/commits/f220a3ee983370ac266c3d21a330c6bb61ca927d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436707/commits/b3ee7ce66f58982ed6695b486d4f1d8c7e6b6fc2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-curio is not supported by anyio anymore as of v4
 ---
- pkgs/development/python-modules/returns/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/uv/uv-sort/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/returns/default.nix b/pkgs/development/python-modules/returns/default.nix
-index dc2a443f4a95..74b36df70095 100644
---- a/pkgs/development/python-modules/returns/default.nix
-+++ b/pkgs/development/python-modules/returns/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   anyio,
-   buildPythonPackage,
--  curio,
-   fetchFromGitHub,
-   httpx,
-   hypothesis,
-@@ -42,7 +41,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/uv/uv-sort/package.nix b/pkgs/by-name/uv/uv-sort/package.nix
+index ed3e901a7efc..2e6cd323b6a5 100644
+--- a/pkgs/by-name/uv/uv-sort/package.nix
++++ b/pkgs/by-name/uv/uv-sort/package.nix
+@@ -17,6 +17,11 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-umKMcQcQST0bBGf7ZXxNcWq/5/ht3jp+3JVjowBdeO0=";
+   };
  
-   nativeCheckInputs = [
-     anyio
--    curio
-     httpx
-     hypothesis
-     pytestCheckHook
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"packaging~=24.1"' '"packaging"'
++  '';
++
+   build-system = with python3Packages; [
+     hatchling
+     uv-dynamic-versioning
