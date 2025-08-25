@@ -1,23 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.distutils-cfg: drop
-Date: Mon, 25 Aug 2025 15:44:50 +0000
-Message-ID: <436576.rc2298463288@nixpkgs.nixlore.dev>
-In-Reply-To: <436576@nixpkgs.nixlore.dev>
-References: <436576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc-health-probe: init at 0.4.40
+Date: Mon, 25 Aug 2025 15:46:03 +0000
+Message-ID: <436778.c3220793905@nixpkgs.nixlore.dev>
+In-Reply-To: <436778@nixpkgs.nixlore.dev>
+References: <436778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436576#discussion_r2298463288
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436778#issuecomment-3220793905
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -186,6 +186,7 @@ mapAliases ({
->    dictpath = pathable; # added 2023-01-28
->    diff_cover = diff-cover; # added 2021-07-02
->    discogs_client = discogs-client; # added 2021-07-02
-> +  distutils-cfg = throw "'distutils-cfg' had beem removed since it was removed Nov 2015"; # added 2025-08-24
-
-I think the alias is not needed, because it has not been in nixpkgs since 2015.
-For users of nixos 25.05, this package never existed
+@tfc You mean that I should move the function to `thanos.nix`? That's not the only place I want to use it, it's useful for #436466 and everything else that implements a gRPC server.
