@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ntc-templates: 8.1.0 -> 9.2.0
-Date: Mon, 25 Aug 2025 17:55:24 +0000
-Message-ID: <436829.patch.20644add7b02@nixpkgs.nixlore.dev>
-In-Reply-To: <436829@nixpkgs.nixlore.dev>
-References: <436829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix links in module documentation
+Date: Mon, 25 Aug 2025 17:56:08 +0000
+Message-ID: <436820.rc2298745182@nixpkgs.nixlore.dev>
+In-Reply-To: <436820.patch.970dcca69c93@nixpkgs.nixlore.dev>
+References: <436820@nixpkgs.nixlore.dev> <436820.patch.970dcca69c93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436829/commits/20644add7b02bda109194423f2f29e11c837dd71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436820#discussion_r2298745182
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ntc-templates/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/mail/mailman.md b/nixos/modules/services/mail/mailman.md
+> @@ -48,7 +48,7 @@ DNS records will also be required:
+>  After this has been done and appropriate DNS records have been
+>  set up, the Postorius mailing list manager and the Hyperkitty
+>  archive browser will be available at
+> -https://lists.example.org/. Note that this setup is not
+> +`https://lists.example.org/`. Note that this setup is not
 
-diff --git a/pkgs/development/python-modules/ntc-templates/default.nix b/pkgs/development/python-modules/ntc-templates/default.nix
-index cd83ce167b1d..33bcc241bb6a 100644
---- a/pkgs/development/python-modules/ntc-templates/default.nix
-+++ b/pkgs/development/python-modules/ntc-templates/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "ntc-templates";
--  version = "8.1.0";
-+  version = "9.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "networktocode";
-     repo = "ntc-templates";
-     tag = "v${version}";
--    hash = "sha256-J1Icf9UG5IMYBH90Mfxd+p+rk57z2OXQENnoRAaepN4=";
-+    hash = "sha256-iKG1+sc/J+PdFNNmmqCR9xmw7KVuP0P2mNPqHiZDe7M=";
-   };
- 
-   build-system = [ poetry-core ];
+Same here. Also LGTM.
