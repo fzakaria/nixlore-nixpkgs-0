@@ -1,24 +1,28 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{liquidhaskell, liquidhaskell-boot, liquid-fixpoint, smtlib-backends-process, smtlib-backends-tests}: unbreak
-Date: Mon, 25 Aug 2025 13:05:58 +0000
-Message-ID: <433722.rc2298055617@nixpkgs.nixlore.dev>
-In-Reply-To: <433722.rc2279756197@nixpkgs.nixlore.dev>
-References: <433722@nixpkgs.nixlore.dev> <433722.rc2279756197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove nixfmt from update scripts' shebangs
+Date: Mon, 25 Aug 2025 16:38:23 +0000
+Message-ID: <433588.c3220962824@nixpkgs.nixlore.dev>
+In-Reply-To: <433588@nixpkgs.nixlore.dev>
+References: <433588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433722#discussion_r2298055617
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433588#issuecomment-3220962824
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3196,6 +3196,25 @@ with haskellLib;
->        }
->        + "/libssh2";
->    } super.libssh2;
-> +
-> +  # 2025-8-13: Too strict bound on tasty <1.15; relaxed on Hackage as of today
-> +  smtlib-backends-tests = doJailbreak super.smtlib-backends-tests;
+Having a consistent shebang across all the update scripts is a meaningful increase in consistency and quality. Since it relies on an ambient `nix-shell` (or some other mechanism) all of the issues from https://github.com/NixOS/nixpkgs/issues/425551 apply.
 
-Here you go: https://github.com/NixOS/nixpkgs/pull/436771
+In that issue, @infinisil suggests something like the following (with an appropriate number of `../`'s):
+```
+#!/usr/bin/env nix-shell
+#!nix-shell --expr 'with import ../../../../ci {}; with pkgs; mkShellNoCC { packages = [ <list of packages> ]; }
+```
+That accomplishes the following:
+
+1. Pinned `nixpkgs` that gets updated regularly
+2. Consistent `config` imports (no aliases)
+3. Tools like `treefmt` and `nixpkgs-vet` that are configured for Nixpkgs use (only somewhat relevant for update scripts, but more can be added)
+
+This all sums up, in my mind, to a greater chance that the update script will work.
