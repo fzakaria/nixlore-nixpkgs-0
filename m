@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.signxml: 4.1.0 -> 4.2.0
-Date: Mon, 25 Aug 2025 20:21:18 +0000
-Message-ID: <436875.patch.5935f88cb439@nixpkgs.nixlore.dev>
-In-Reply-To: <436875@nixpkgs.nixlore.dev>
-References: <436875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
+Date: Mon, 25 Aug 2025 20:22:17 +0000
+Message-ID: <436780.c3221627170@nixpkgs.nixlore.dev>
+In-Reply-To: <436780@nixpkgs.nixlore.dev>
+References: <436780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436875/commits/5935f88cb439aa2e6d0d4b38e454c7476d09d11a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#issuecomment-3221627170
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/signxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/signxml/default.nix b/pkgs/development/python-modules/signxml/default.nix
-index 1737c0b52090..cae86a7df16d 100644
---- a/pkgs/development/python-modules/signxml/default.nix
-+++ b/pkgs/development/python-modules/signxml/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "signxml";
--  version = "4.1.0";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "XML-Security";
-     repo = "signxml";
-     tag = "v${version}";
--    hash = "sha256-yNxqU5sg2xANCKLkaWYn1sr1SWQLPVfu9Jg3VF6Qf28=";
-+    hash = "sha256-oyDhJZVn08rIcR3ti9jsYxyBPgz6VaJSbBVYrTQkbVU=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436780`
+Commit: `01d8accd9ad67d83fb392442de6aa58af3adf900`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- devenv
