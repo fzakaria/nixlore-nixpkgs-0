@@ -1,15 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests: fix tests that use SDDM
-Date: Mon, 25 Aug 2025 08:22:50 +0000
-Message-ID: <436705.merged.1756110170@nixpkgs.nixlore.dev>
-In-Reply-To: <436705@nixpkgs.nixlore.dev>
-References: <436705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
+Date: Mon, 25 Aug 2025 08:24:02 +0000
+Message-ID: <436676.rc2297447824@nixpkgs.nixlore.dev>
+In-Reply-To: <436676.patch.7a7ffbfd6604@nixpkgs.nixlore.dev>
+References: <436676@nixpkgs.nixlore.dev> <436676.patch.7a7ffbfd6604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436705
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2297447824
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 756bd89fb2aa775a51305ed778cfaf8e051726b7.
+> diff --git a/pkgs/by-name/pi/piliplus/package.nix b/pkgs/by-name/pi/piliplus/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +        static const int buildTime = $SOURCE_DATE_EPOCH;
+> +        static const String commitHash = '${rev}';
+> +      }
+> +      EOL
+> +    '';
+> +
+> +    # The app attempts to get the total size of TMPDIR at startup.
+> +    extraWrapProgramArgs = "--run 'export TMPDIR=\"$(mktemp -d)\"'";
+
+```suggestion
+    extraWrapProgramArgs = ''
+      --run 'export TMPDIR="$(mktemp -d)"'
+    '';
+```
