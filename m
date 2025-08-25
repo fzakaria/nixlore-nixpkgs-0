@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlr-layout-ui: 1.6.15 -> 1.6.16
-Date: Mon, 25 Aug 2025 16:10:50 +0000
-Message-ID: <436810.patch.46c70a0ed9d6@nixpkgs.nixlore.dev>
-In-Reply-To: <436810@nixpkgs.nixlore.dev>
-References: <436810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traefik: add plugins option to install Nix-managed plugins
+Date: Mon, 25 Aug 2025 16:12:07 +0000
+Message-ID: <436793.rc2298527835@nixpkgs.nixlore.dev>
+In-Reply-To: <436793.rc2298487562@nixpkgs.nixlore.dev>
+References: <436793@nixpkgs.nixlore.dev> <436793.rc2298487562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436810/commits/46c70a0ed9d6d29be962a6af9eddf3cdee9400e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436793#discussion_r2298527835
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlr-layout-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -130,12 +143,25 @@ in
+> [...]
+> +              pluginsJoined = pkgs.symlinkJoin {
+> +                name = "traefik-plugins";
+> +                paths = cfg.plugins;
+> +              };
+> +            in
+> +            pkgs.writeShellScript "traefik-pre-start-plugins" ''
+> +              umask 077
+> +              ${getExe pkgs.coreutils "ln"} -s ${pluginsJoined} plugins-local
 
-diff --git a/pkgs/by-name/wl/wlr-layout-ui/package.nix b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-index 5fc6fbe41f8c..56b0f7d4b835 100644
---- a/pkgs/by-name/wl/wlr-layout-ui/package.nix
-+++ b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "wlr-layout-ui";
--  version = "1.6.15";
-+  version = "1.6.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fdev31";
-     repo = "wlr-layout-ui";
-     tag = version;
--    hash = "sha256-9dGwqh4uq7Hc8OjD8mxAnwesoOSCXHjYIWBPylznxu4=";
-+    hash = "sha256-CghOj5fQnuHd6PMeLOX4NKdVw7+pueZXahzYcAMwNOA=";
-   };
- 
-   nativeBuildInputs = [
+dang it
