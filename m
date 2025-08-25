@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/github-script/prepare: identify real base branch
-Date: Mon, 25 Aug 2025 12:05:53 +0000
-Message-ID: <435596.c3220006765@nixpkgs.nixlore.dev>
-In-Reply-To: <435596@nixpkgs.nixlore.dev>
-References: <435596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdin-cli: 4.9.1 -> 4.10.0
+Date: Mon, 25 Aug 2025 12:45:53 +0000
+Message-ID: <435902.r3151282408@nixpkgs.nixlore.dev>
+In-Reply-To: <435902@nixpkgs.nixlore.dev>
+References: <435902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435596#issuecomment-3220006765
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435902#pullrequestreview-3151282408
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #436758
+Approved.
+
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
