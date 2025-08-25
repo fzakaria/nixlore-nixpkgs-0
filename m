@@ -1,17 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pypy: make CFFI builds find libsqlite3
-Date: Mon, 25 Aug 2025 10:01:55 +0000
-Message-ID: <431707.c3219622810@nixpkgs.nixlore.dev>
-In-Reply-To: <431707@nixpkgs.nixlore.dev>
-References: <431707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: set upper limit for parallelism in test-suite
+Date: Mon, 25 Aug 2025 10:26:16 +0000
+Message-ID: <431768.c3219697949@nixpkgs.nixlore.dev>
+In-Reply-To: <431768@nixpkgs.nixlore.dev>
+References: <431768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431707#issuecomment-3219622810
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431768#issuecomment-3219697949
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cherry-picked 20d8a653d0a826994e59c9bddede2b7d58598b1c for backport in #408059.
+Backport failed for `staging-25.05`, because it was unable to cherry-pick the commit(s).
 
-Edit: And f6b62e03ed4e485506b194fd1ca4d572072c90ab as well...
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-25.05
+git worktree add -d .worktree/backport-431768-to-staging-25.05 origin/staging-25.05
+cd .worktree/backport-431768-to-staging-25.05
+git switch --create backport-431768-to-staging-25.05
+git cherry-pick -x 8e4b0ab719788bfcbc76f635bb50fa307aa8b7f4
+```
