@@ -1,41 +1,17 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ayatana-indicator-sound: Lengthen timeouts in tests
-Date: Mon, 25 Aug 2025 08:43:03 +0000
-Message-ID: <436723.patch.f03a8caee567@nixpkgs.nixlore.dev>
-In-Reply-To: <436723@nixpkgs.nixlore.dev>
-References: <436723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
+Date: Mon, 25 Aug 2025 08:46:45 +0000
+Message-ID: <436676.c3219377862@nixpkgs.nixlore.dev>
+In-Reply-To: <436676@nixpkgs.nixlore.dev>
+References: <436676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436723/commits/f03a8caee567853df1713958eb33aa0ee8697ad4
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#issuecomment-3219377862
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg please...
----
- pkgs/by-name/ay/ayatana-indicator-sound/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> This might be a similar issue to pilipalax. Their upstream hasn’t taken desktop platforms into account. Pilipala may also involve copyright concerns.
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-sound/package.nix b/pkgs/by-name/ay/ayatana-indicator-sound/package.nix
-index cb21509d75ed..142aefe75ad6 100644
---- a/pkgs/by-name/ay/ayatana-indicator-sound/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-sound/package.nix
-@@ -48,6 +48,17 @@ stdenv.mkDerivation (finalAttrs: {
-     # Build-time Vala codegen
-     substituteInPlace src/CMakeLists.txt \
-       --replace-fail '/usr/share/gir-1.0/AccountsService-1.0.gir' '${lib.getDev accountsservice}/share/gir-1.0/AccountsService-1.0.gir'
-+
-+    # timeouts are too short for aarch64 OfBorg builder under loads, which leads to spurious test failures
-+    substituteInPlace \
-+      tests/accounts-service-user.cc \
-+      tests/media-player-user.cc \
-+      tests/name-watch-test.cc \
-+      tests/notifications-test.cc \
-+      tests/volume-control-test.cc \
-+      --replace-quiet 'loop(50)' 'loop(500)' \
-+      --replace-quiet 'loop(100)' 'loop(1000)' \
-+      --replace-quiet 'loop(500)' 'loop(5000)' \
-   '';
- 
-   strictDeps = true;
+The packaging looks fine, but this still have these two issues. And software encounters crashes and MissingPluginException issues during runtime.
