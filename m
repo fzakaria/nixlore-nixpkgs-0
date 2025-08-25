@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjpeg: 2.5.2 -> 2.5.3
-Date: Mon, 25 Aug 2025 09:43:45 +0000
-Message-ID: <428996.r3150677246@nixpkgs.nixlore.dev>
-In-Reply-To: <428996@nixpkgs.nixlore.dev>
-References: <428996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 3.0.2 -> 3.1.2
+Date: Mon, 25 Aug 2025 09:44:32 +0000
+Message-ID: <428994.r3150684071@nixpkgs.nixlore.dev>
+In-Reply-To: <428994@nixpkgs.nixlore.dev>
+References: <428994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428996#pullrequestreview-3150677246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428994#pullrequestreview-3150684071
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
