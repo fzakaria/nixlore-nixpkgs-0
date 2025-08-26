@@ -1,19 +1,16 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "yankscally" <yankscally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/gotenberg: fix starting chromium, expand nixos test; gotenberg: 8.21.1 -> 8.22.0
-Date: Tue, 26 Aug 2025 15:28:57 +0000
-Message-ID: <437143.r3156206427@nixpkgs.nixlore.dev>
-In-Reply-To: <437143@nixpkgs.nixlore.dev>
-References: <437143@nixpkgs.nixlore.dev>
+Subject: package request: FMOD Studio
+Date: Tue, 26 Aug 2025 15:29:04 +0000
+Message-ID: <437153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437143#pullrequestreview-3156206427
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437153
+X-GitHub-Login: yankscally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://www.fmod.com/studio/
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437153
