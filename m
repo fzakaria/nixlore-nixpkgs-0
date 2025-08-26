@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: Prevent pollution from other Python packages/envs
-Date: Mon, 25 Aug 2025 21:37:17 +0000
-Message-ID: <428297.r3153107031@nixpkgs.nixlore.dev>
-In-Reply-To: <428297@nixpkgs.nixlore.dev>
-References: <428297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 2506a -> 2506
+Date: Tue, 26 Aug 2025 07:11:56 +0000
+Message-ID: <428120.closed.1756192316@nixpkgs.nixlore.dev>
+In-Reply-To: <428120@nixpkgs.nixlore.dev>
+References: <428120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428297#pullrequestreview-3153107031
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428120
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase so CI re-runs eval, and post a nixpkgs-review run?
+Closed without merging.
