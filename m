@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mayersj1" <mayersj1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
-Date: Tue, 26 Aug 2025 16:48:18 +0000
-Message-ID: <436780.c3224973449@nixpkgs.nixlore.dev>
-In-Reply-To: <436780@nixpkgs.nixlore.dev>
-References: <436780@nixpkgs.nixlore.dev>
+Subject: Re: ueberzug: error: OS unsupported while attempting a build
+Date: Tue, 26 Aug 2025 16:51:12 +0000
+Message-ID: <436876.c3224982629@nixpkgs.nixlore.dev>
+In-Reply-To: <436876@nixpkgs.nixlore.dev>
+References: <436876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#issuecomment-3224973449
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436876#issuecomment-3224982629
+X-GitHub-Login: mayersj1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #437179
+Verified same error occurs on Mac Mini installed with MacOS 26 Developer Beta 8 (using darwin-rebuild)
