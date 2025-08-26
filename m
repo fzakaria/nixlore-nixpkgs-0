@@ -1,35 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1447 -> 3.0.1449
-Date: Tue, 26 Aug 2025 22:15:57 +0000
-Message-ID: <437295.c3225896544@nixpkgs.nixlore.dev>
-In-Reply-To: <437295@nixpkgs.nixlore.dev>
-References: <437295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rime-wanxiang: remove buildPhase and close to upstream
+Date: Tue, 26 Aug 2025 22:17:55 +0000
+Message-ID: <437189.rc2302262974@nixpkgs.nixlore.dev>
+In-Reply-To: <437189.patch.72e9aec8ccee@nixpkgs.nixlore.dev>
+References: <437189@nixpkgs.nixlore.dev> <437189.patch.72e9aec8ccee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437295#issuecomment-3225896544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437189#discussion_r2302262974
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
+> @@ -1,60 +1,35 @@
+>  {
+>    lib,
+> -  fetchFromGitHub,
+>    stdenvNoCC,
+> -  librime,
+> -  rime-data,
+> -  nix-update-script,
+> +  fetchFromGitHub,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437295`
-Commit: `43b2f6f51b352a49c1fe45eb129b75deab7b187b`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- open-webui
-- open-webui.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+nit: do not move unrelated `fetchFromGitHub` around.  We should not introduce unrelated diff.  Free free to ignore this nitpicking.
