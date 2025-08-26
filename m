@@ -1,29 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filius,ipfetch,starfetch: fix use of deprecated command options
-Date: Tue, 26 Aug 2025 18:47:07 +0000
-Message-ID: <435131.c3225325873@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 18:47:33 +0000
+Message-ID: <435131.merged.1756234053@nixpkgs.nixlore.dev>
 In-Reply-To: <435131@nixpkgs.nixlore.dev>
 References: <435131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435131#issuecomment-3225325873
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435131
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 435131`
-Commit: `c4d9e6d21924564b148d5901415bb24fb66b45a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- filius
-- ipfetch
-- starfetch
+Merged into master as 0844c32b215efa5c2376050e30bb8be5bb0c1e0c.
