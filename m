@@ -1,17 +1,15 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.223 -> 2.240
-Date: Tue, 26 Aug 2025 11:58:54 +0000
-Message-ID: <436867.r3155313988@nixpkgs.nixlore.dev>
-In-Reply-To: <436867@nixpkgs.nixlore.dev>
-References: <436867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 3.2.1 to 3.3.0
+Date: Tue, 26 Aug 2025 12:01:32 +0000
+Message-ID: <436885.merged.1756209692@nixpkgs.nixlore.dev>
+In-Reply-To: <436885@nixpkgs.nixlore.dev>
+References: <436885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436867#pullrequestreview-3155313988
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436885
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: elfenermarcell <elfenermarcell@users.noreply.github.com>
+Merged into master as 6b007af1fcf99b3b11781069d4fff11b09c7f9e7.
