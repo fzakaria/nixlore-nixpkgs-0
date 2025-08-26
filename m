@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: scx.cscheds
-Date: Tue, 26 Aug 2025 09:17:43 +0000
-Message-ID: <436580.closed.1756199863@nixpkgs.nixlore.dev>
-In-Reply-To: <436580@nixpkgs.nixlore.dev>
-References: <436580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.1.4 -> 3.3.1
+Date: Tue, 26 Aug 2025 09:28:23 +0000
+Message-ID: <436794.merged.1756200503@nixpkgs.nixlore.dev>
+In-Reply-To: <436794@nixpkgs.nixlore.dev>
+References: <436794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436580
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436794
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b0430f3fb11ba7d8a021a063ee27867b36a90ed4.
