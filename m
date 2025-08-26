@@ -1,46 +1,33 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shader-slang: fix LLVM build
-Date: Tue, 26 Aug 2025 00:54:16 +0000
-Message-ID: <436961.patch.21e30b33b9fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shader-slang-llvm: init
+Date: Tue, 26 Aug 2025 00:54:17 +0000
+Message-ID: <436961.patch.850b4798e51a@nixpkgs.nixlore.dev>
 In-Reply-To: <436961@nixpkgs.nixlore.dev>
 References: <436961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436961/commits/21e30b33b9fa4847d50ddc7cdefd05aab84dde2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436961/commits/850b4798e51af1a481e813d6ae67e2fd11720c58
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This uses libllvm instead of the environment's compiler for compiling
+shaders to CPU targets.
 ---
- pkgs/by-name/sh/shader-slang/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-index b45b51197a47..c854f92fe523 100644
---- a/pkgs/by-name/sh/shader-slang/package.nix
-+++ b/pkgs/by-name/sh/shader-slang/package.nix
-@@ -10,7 +10,7 @@
-   libxml2,
-   libX11,
-   glslang,
--  llvmPackages_13,
-+  llvmPackages_14,
-   versionCheckHook,
-   gitUpdater,
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04521e6c4eab..f35280090bee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9042,6 +9042,8 @@ with pkgs;
  
-@@ -78,10 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libX11
-   ]
-   ++ lib.optionals withLLVM [
--    # Slang only supports LLVM 13:
--    # https://github.com/shader-slang/slang/blob/master/docs/building.md#llvm-support
--    llvmPackages_13.llvm
--    llvmPackages_13.libclang
-+    # Slang only supports LLVM 14:
-+    # https://github.com/shader-slang/slang/blob/v2025.14.3/docs/building.md#llvm-support
-+    llvmPackages_14.llvm
-+    llvmPackages_14.libclang
-   ]
-   ++ lib.optionals withGlslang [
-     # SPIRV-tools is included in glslang.
+   sdr-j-fm = libsForQt5.callPackage ../applications/radio/sdr-j-fm { };
+ 
++  shader-slang-llvm = callPackage ../by-name/sh/shader-slang/package.nix { withLLVM = true; };
++
+   sigdigger = libsForQt5.callPackage ../applications/radio/sigdigger { };
+ 
+   sev-snp-measure = with python3Packages; toPythonApplication sev-snp-measure;
