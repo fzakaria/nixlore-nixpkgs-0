@@ -1,19 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.4.5 -> 1.5.5
-Date: Tue, 26 Aug 2025 03:05:31 +0000
-Message-ID: <436980.r3153696568@nixpkgs.nixlore.dev>
-In-Reply-To: <436980@nixpkgs.nixlore.dev>
-References: <436980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Tue, 26 Aug 2025 03:08:15 +0000
+Message-ID: <436806.rc2299623587@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.rc2298530334@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.rc2298530334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436980#pullrequestreview-3153696568
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2299623587
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +  };
+> +
+> +  fauLock = builtins.fromJSON (builtins.readFile ./fau-lock.json);
+> +  partialLock = builtins.fromJSON (builtins.readFile ./package-lock-partial.json);
+> +  lockFile = writeText "package-lock.json" (builtins.toJSON {
+> +    depends = fauLock.depends ++ partialLock.depends;
+> +  });
+> +in
 
-Tested basic editing features on aarch64-darwin.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+? this is not resolved, you did not do anything.
