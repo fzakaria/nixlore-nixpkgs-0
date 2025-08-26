@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tyro: 0.9.27 -> 0.9.28
-Date: Tue, 26 Aug 2025 10:09:45 +0000
-Message-ID: <437064.c3223523583@nixpkgs.nixlore.dev>
-In-Reply-To: <437064@nixpkgs.nixlore.dev>
-References: <437064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mullvad-browser: 14.5.5 -> 14.5.6
+Date: Tue, 26 Aug 2025 10:13:52 +0000
+Message-ID: <437060.merged.1756203232@nixpkgs.nixlore.dev>
+In-Reply-To: <437060@nixpkgs.nixlore.dev>
+References: <437060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437064#issuecomment-3223523583
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437060
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.unsloth` is failing because of `bitsandbytes` (fixed in #436594).
+Merged into release-25.05 as b37d5819ce717d6612babeaaef83cb67d71c9e7d.
