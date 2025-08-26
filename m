@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nix-plugins:_bump_to_nix_2.30_but_also_make_the?= =?utf-8?q?_nixComponents_overrid=E2=80=A6?=
-Date: Tue, 26 Aug 2025 08:00:27 +0000
-Message-ID: <437034.c3223056862@nixpkgs.nixlore.dev>
-In-Reply-To: <437034@nixpkgs.nixlore.dev>
-References: <437034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-heuristic-gc: bump to nix 2.30
+Date: Tue, 26 Aug 2025 08:00:37 +0000
+Message-ID: <437035.c3223057364@nixpkgs.nixlore.dev>
+In-Reply-To: <437035@nixpkgs.nixlore.dev>
+References: <437035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437034#issuecomment-3223056862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437035#issuecomment-3223057364
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,37 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 437034`
-Commit: `cb08c0f9c89d7b2b9b704cc6d8cba48d8d18f0f7`
+Command: `nixpkgs-review pr 437035`
+Commit: `31d6b53408a2ab69fb265ca9d3d94e0e8c35ce94`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- nix-plugins
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- nix-plugins
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- nix-plugins
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- nix-plugins
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
