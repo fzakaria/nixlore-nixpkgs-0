@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptg: 0.5.post0 -> 0.5.1
-Date: Tue, 26 Aug 2025 20:12:53 +0000
-Message-ID: <436011.merged.1756239173@nixpkgs.nixlore.dev>
-In-Reply-To: <436011@nixpkgs.nixlore.dev>
-References: <436011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchNextcloudApp: add sha512
+Date: Tue, 26 Aug 2025 20:22:05 +0000
+Message-ID: <435930.rc2302056066@nixpkgs.nixlore.dev>
+In-Reply-To: <435930.patch.49548431d7d7@nixpkgs.nixlore.dev>
+References: <435930@nixpkgs.nixlore.dev> <435930.patch.49548431d7d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436011
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435930#discussion_r2302056066
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 863872b894c88936daef021bfa90a6ede8e88c79.
+> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
+> @@ -42,6 +48,7 @@ applyPatches (
+>          exit 1
+>        fi
+>      '';
+> +    # Optionally set name if appName and appVersion are provided
+
+This seems unrelated to the rest of the PR.
