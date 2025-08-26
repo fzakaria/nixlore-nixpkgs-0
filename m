@@ -1,27 +1,18 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu21: 21.0.4 -> 21.0.8
-Date: Tue, 26 Aug 2025 23:31:34 +0000
-Message-ID: <437327.c3226071623@nixpkgs.nixlore.dev>
-In-Reply-To: <437327@nixpkgs.nixlore.dev>
-References: <437327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: move emcasPackages back to all-packages.nix
+Date: Tue, 26 Aug 2025 23:31:39 +0000
+Message-ID: <437197.r3157632684@nixpkgs.nixlore.dev>
+In-Reply-To: <437197@nixpkgs.nixlore.dev>
+References: <437197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437327#issuecomment-3226071623
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437197#pullrequestreview-3157632684
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+BTW, there are two unrelated commits in this PR.  Please remove them.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437327`
-Commit: `431fbb1bf0f2c10764c8a390829679cb76ae6c76`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zulu (zulu21)
+- python3Packages.celery: build from github
+- python3Packages.celery: disable flaky test under load on Darwin
