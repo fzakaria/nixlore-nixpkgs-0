@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get julia working on aarch64-darwin (redux)
-Date: Tue, 26 Aug 2025 10:22:36 +0000
-Message-ID: <434986.c3223562496@nixpkgs.nixlore.dev>
-In-Reply-To: <434986@nixpkgs.nixlore.dev>
-References: <434986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
+Date: Tue, 26 Aug 2025 10:27:29 +0000
+Message-ID: <434791.c3223577110@nixpkgs.nixlore.dev>
+In-Reply-To: <434791@nixpkgs.nixlore.dev>
+References: <434791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434986#issuecomment-3223562496
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#issuecomment-3223577110
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @NickCao, do you think this is okay to merge now?
+Ideally, they'd be separate. If you're not using something like magit or lazygit or jujutsu, I understand why it would be difficult to split them.
