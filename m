@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taze: 19.1.0 -> 19.3.0
-Date: Tue, 26 Aug 2025 11:16:30 +0000
-Message-ID: <437018.c3223736667@nixpkgs.nixlore.dev>
-In-Reply-To: <437018@nixpkgs.nixlore.dev>
-References: <437018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.223 -> 2.240
+Date: Tue, 26 Aug 2025 11:23:08 +0000
+Message-ID: <436867.c3223756159@nixpkgs.nixlore.dev>
+In-Reply-To: <436867@nixpkgs.nixlore.dev>
+References: <436867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437018#issuecomment-3223736667
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436867#issuecomment-3223756159
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436867`
+Commit: `4ac842be6e865ef31042f301478315588b17dc14`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
