@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate usages of `nix hash` to `nix-hash`
-Date: Tue, 26 Aug 2025 19:35:54 +0000
-Message-ID: <436570.c3225488794@nixpkgs.nixlore.dev>
-In-Reply-To: <436570@nixpkgs.nixlore.dev>
-References: <436570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-layout-ui: 1.6.15 -> 1.6.16
+Date: Tue, 26 Aug 2025 19:37:10 +0000
+Message-ID: <436810.r3157056706@nixpkgs.nixlore.dev>
+In-Reply-To: <436810@nixpkgs.nixlore.dev>
+References: <436810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436570#issuecomment-3225488794
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436810#pullrequestreview-3157056706
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume somewhere in `pkgs/common-updater` would be the right place to put such a script.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
