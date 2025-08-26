@@ -1,109 +1,41 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.coincurve: fix build, modernize
-Date: Tue, 26 Aug 2025 10:30:29 +0000
-Message-ID: <437071.c3223586064@nixpkgs.nixlore.dev>
-In-Reply-To: <437071@nixpkgs.nixlore.dev>
-References: <437071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] maintainers: drop various / fix github handles
+Date: Tue, 26 Aug 2025 10:39:10 +0000
+Message-ID: <437078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437071#issuecomment-3223586064
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437078
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This was produced with `maintainers/scripts/fix-maintainers.pl`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+All the dropped maintainers have their GitHub account removed already.
 
-Command: `nixpkgs-review pr 437071`
-Commit: `190b1f6fbec02525a2520c2313d20b5cb27f8077`
+## Things done
 
----
-### `x86_64-linux`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :x: 3 packages failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- basicswap
-- basicswap.dist
-- blockstream-electrs
-
-  :white_check_mark: 50 packages built:
-
-- echidna
-- electrum
-- electrum-grs
-- electrum-grs.dist
-- electrum.dist
-- python312Packages.bip-utils
-- python312Packages.bip-utils.dist
-- python312Packages.bip32
-- python312Packages.bip32.dist
-- python312Packages.coincurve
-- python312Packages.coincurve.dist
-- python312Packages.eth-account
-- python312Packages.eth-account.dist
-- python312Packages.eth-keyfile
-- python312Packages.eth-keyfile.dist
-- python312Packages.eth-keys
-- python312Packages.eth-keys.dist
-- python312Packages.eth-tester
-- python312Packages.eth-tester.dist
-- python312Packages.ledger-bitcoin
-- python312Packages.ledger-bitcoin.dist
-- python312Packages.py-evm
-- python312Packages.py-evm.dist
-- python312Packages.slither-analyzer
-- python312Packages.slither-analyzer.dist
-- python312Packages.web3
-- python312Packages.web3.dist
-- python313Packages.bip-utils
-- python313Packages.bip-utils.dist
-- python313Packages.bip32
-- python313Packages.bip32.dist
-- python313Packages.coincurve
-- python313Packages.coincurve.dist
-- python313Packages.eth-account
-- python313Packages.eth-account.dist
-- python313Packages.eth-keyfile
-- python313Packages.eth-keyfile.dist
-- python313Packages.eth-keys
-- python313Packages.eth-keys.dist
-- python313Packages.eth-tester
-- python313Packages.eth-tester.dist
-- python313Packages.ledger-bitcoin
-- python313Packages.ledger-bitcoin.dist
-- python313Packages.py-evm
-- python313Packages.py-evm.dist
-- slither-analyzer (python313Packages.slither-analyzer)
-- slither-analyzer.dist (python313Packages.slither-analyzer.dist)
-- python313Packages.web3
-- python313Packages.web3.dist
-- zeronet-conservancy
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-blockstream-electrs
-<pre>  1.07 | I | daemon.Daemon | stopped
-test test_electrum ... FAILED
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-failures:
-
----- test_electrum stdout ----
-
-thread &#x27;test_electrum&#x27; panicked at tests/electrum.rs:46:13:
-assertion `left == right` failed
-  left: None
- right: Some(&quot;0.1&quot;)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    test_electrum
-
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.64s
-
-error: test failed, to rerun pass `--test electrum`</pre>
-
-The build failure from basicswap comes from a different coincurve that interferes with the patch.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437078
+base-commit: 33de6dfc313d6367b9785d163780eb22bc28c418
