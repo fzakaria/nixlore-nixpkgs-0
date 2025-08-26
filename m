@@ -1,81 +1,93 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.unsloth-zoo: 2025.8.1 -> 2025.8.8
-Date: Tue, 26 Aug 2025 09:38:47 +0000
-Message-ID: <437064.patch.8871ae8fe404@nixpkgs.nixlore.dev>
-In-Reply-To: <437064@nixpkgs.nixlore.dev>
-References: <437064@nixpkgs.nixlore.dev>
+Subject: nixos/weblate: local ssh wrapper points to store path of ssh binary
+Date: Tue, 26 Aug 2025 09:39:42 +0000
+Message-ID: <437065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437064/commits/8871ae8fe4040ad5a25da521712540645eeb86e6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437065
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unsloth-zoo/default.nix  | 5 +++--
- .../unsloth-zoo/dont-require-unsloth.patch               | 9 ++++-----
- 2 files changed, 7 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
-index d5f50d0578ec..605f7eae4d8d 100644
---- a/pkgs/development/python-modules/unsloth-zoo/default.nix
-+++ b/pkgs/development/python-modules/unsloth-zoo/default.nix
-@@ -27,20 +27,21 @@
- 
- buildPythonPackage rec {
-   pname = "unsloth-zoo";
--  version = "2025.8.1";
-+  version = "2025.8.8";
-   pyproject = true;
- 
-   # no tags on GitHub
-   src = fetchPypi {
-     pname = "unsloth_zoo";
-     inherit version;
--    hash = "sha256-AkAfd+dJb8A9cUYK/VH30Q5xN2BW/x4zyndnIyN9y14=";
-+    hash = "sha256-Njezsl9+oxAyiRF87AXQJbLjNz/lco0j8JG8RnTiZAE=";
-   };
- 
-   # pyproject.toml requires an obsolete version of protobuf,
-   # but it is not used.
-   # Upstream issue: https://github.com/unslothai/unsloth-zoo/pull/68
-   pythonRelaxDeps = [
-+    "datasets"
-     "protobuf"
-     "transformers"
-     "torch"
-diff --git a/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch b/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
-index 4d4bdb13a05c..f1f2990d318f 100644
---- a/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
-+++ b/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
-@@ -1,9 +1,9 @@
- diff --git a/unsloth_zoo/__init__.py b/unsloth_zoo/__init__.py
--index a629854..06014b1 100644
-+index 2332907..2eed5e9 100644
- --- a/unsloth_zoo/__init__.py
- +++ b/unsloth_zoo/__init__.py
--@@ -17,8 +17,6 @@
-- __version__ = "2025.5.11"
-+@@ -64,8 +64,6 @@ pass
-+ 
-  
-  from importlib.util import find_spec
- -if find_spec("unsloth") is None:
-@@ -11,7 +11,7 @@ index a629854..06014b1 100644
-  pass
-  del find_spec
-  
--@@ -28,13 +26,14 @@ def get_device_type():
-+@@ -75,12 +73,13 @@ def get_device_type():
-          return "cuda"
-      elif hasattr(torch, "xpu") and torch.xpu.is_available():
-          return "xpu"
-@@ -22,7 +22,6 @@ index a629854..06014b1 100644
-  pass
-  DEVICE_TYPE : str = get_device_type()
-  
-- import os
- -if not ("UNSLOTH_IS_PRESENT" in os.environ):
- -    raise ImportError("Please install Unsloth via `pip install unsloth`!")
-  pass
+- Stable (25.05)
+
+### Describe the bug
+
+Weblate appears to generate a local wrapper script for calling `ssh` (e.g., for git operations) and `scp`. This script is (for me) located at `/var/lib/weblate/ssh/bin-df2b168dfff1f26f/ssh` (and `scp`, respectively) and looks like this:
+
+```
+#!/bin/sh
+exec /nix/store/i0nlz4mcyxzxd96x5dv0zcy23z6xkvzy-openssh-10.0p2/bin/ssh \
+    -o "UserKnownHostsFile=/var/lib/weblate/ssh/known_hosts" \
+    -o "IdentityFile=/var/lib/weblate/ssh/id_rsa" \
+    -o "IdentityFile=/var/lib/weblate/ssh/id_ed25519" \
+    -o StrictHostKeyChecking=yes \
+    -o HashKnownHosts=no \
+    -o UpdateHostKeys=yes \
+    -F /var/lib/weblate/ssh/config \
+     \
+    "$@"
+```
+
+This works as long as the store path exists, but after updating my system it eventually was garbage collected.
+
+### Steps to reproduce
+
+1. Enable the `services.weblate` module and run it for a few months
+2. Update your system and enable Nix garbage collection
+3. Git push/pull operations in Weblate break because the SSH binary disappeared
+
+### Expected behaviour
+
+The wrapper script should either be generated in the nix store by the module so it's respected by the garbace collector, or point to a more stable path like `/etc/profiles/per-user/weblate/bin/ssh`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.40, NixOS, 25.05 (Warbler), 25.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/x2k3b38vdbrpxsf262lpwlmpf8nggbxj-source`
+
+### Notify maintainers
+
+@erictapen 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437065
