@@ -1,52 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-lsp-server: 1.13.0 -> 1.13.1
-Date: Tue, 26 Aug 2025 23:30:21 +0000
-Message-ID: <437328.patch.a947f82d1256@nixpkgs.nixlore.dev>
-In-Reply-To: <437328@nixpkgs.nixlore.dev>
-References: <437328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu21: 21.0.4 -> 21.0.8
+Date: Tue, 26 Aug 2025 23:31:34 +0000
+Message-ID: <437327.c3226071623@nixpkgs.nixlore.dev>
+In-Reply-To: <437327@nixpkgs.nixlore.dev>
+References: <437327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437328/commits/a947f82d12569e3f0bc5ddb35eac04232c922936
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437327#issuecomment-3226071623
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-lsp/python-lsp-server/compare/v1.13.0...v1.13.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/python-lsp/python-lsp-server/blob/v1.13.1/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437327`
+Commit: `431fbb1bf0f2c10764c8a390829679cb76ae6c76`
+
 ---
- .../python-modules/python-lsp-server/default.nix           | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index b20357d1b4c2..6667e5e69cff 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-lsp-server";
--  version = "1.13.0";
-+  version = "1.13.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-lsp";
-     repo = "python-lsp-server";
-     tag = "v${version}";
--    hash = "sha256-NIqBIB4IG4xo7zDhaafWvT1RUnkqup1gm9WQhdtpIfc=";
-+    hash = "sha256-wxouTbqkieH3fxnXY0PIKDtDV97AbGWujisS2JmjBkE=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -123,6 +123,9 @@ buildPythonPackage rec {
- 
-     # Flaky: ValueError: I/O operation on closed file
-     "test_concurrent_ws_requests"
-+
-+    # AttributeError: 'NoneType' object has no attribute 'plugin_manager'
-+    "test_missing_message"
-   ];
- 
-   pythonImportsCheck = [
+  :white_check_mark: 1 package built:
+
+- zulu (zulu21)
