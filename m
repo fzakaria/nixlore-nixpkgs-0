@@ -1,27 +1,17 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-browser: 14.5.5 -> 14.5.6
-Date: Tue, 26 Aug 2025 09:06:45 +0000
-Message-ID: <436910.c3223289361@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 09:09:00 +0000
+Message-ID: <436910.r3154703733@nixpkgs.nixlore.dev>
 In-Reply-To: <436910@nixpkgs.nixlore.dev>
 References: <436910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436910#issuecomment-3223289361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436910#pullrequestreview-3154703733
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436910`
-Commit: `0838da41814d626f4d4666a0a3f3ff6b9d5089dd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mullvad-browser
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
