@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 2.1.0 to 2.1.1
-Date: Tue, 26 Aug 2025 07:19:38 +0000
-Message-ID: <436918.r3154281371@nixpkgs.nixlore.dev>
-In-Reply-To: <436918@nixpkgs.nixlore.dev>
-References: <436918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: Add fix for Rust 1.89 elided lifetimes
+Date: Tue, 26 Aug 2025 07:20:20 +0000
+Message-ID: <436860.c3222939208@nixpkgs.nixlore.dev>
+In-Reply-To: <436860@nixpkgs.nixlore.dev>
+References: <436860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436918#pullrequestreview-3154281371
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436860#issuecomment-3222939208
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes: https://hydra.nixos.org/build/305099670/nixlog/2
 
-Just a downgrade to require Node 20 instead of Node 24. Not relevant for us.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+And: #431899
