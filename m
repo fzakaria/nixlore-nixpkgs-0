@@ -1,55 +1,123 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dart.metadata_god,dart.fvp,dart.audiotags: drop
-Date: Tue, 26 Aug 2025 21:47:45 +0000
-Message-ID: <437300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dart.metadata_god: drop
+Date: Tue, 26 Aug 2025 21:47:46 +0000
+Message-ID: <437300.patch.cf20b51ab55d@nixpkgs.nixlore.dev>
+In-Reply-To: <437300@nixpkgs.nixlore.dev>
+References: <437300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437300/commits/cf20b51ab55da918d74d8490fe62263ac0bb164a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These libraries are not used by any packages. They were left behind when related packages were previously removed. They should be deleted.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../dart/package-source-builders/default.nix  |  1 -
+ .../metadata_god/default.nix                  | 44 -------------------
+ .../metadata_god/metadata_god.patch           | 33 --------------
+ 3 files changed, 78 deletions(-)
+ delete mode 100644 pkgs/development/compilers/dart/package-source-builders/metadata_god/default.nix
+ delete mode 100644 pkgs/development/compilers/dart/package-source-builders/metadata_god/metadata_god.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437300
-base-commit: 54fe89e470956a623bef9342d8933e383e5d656c
+diff --git a/pkgs/development/compilers/dart/package-source-builders/default.nix b/pkgs/development/compilers/dart/package-source-builders/default.nix
+index 3f19d1a21062..707e890d90cf 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/default.nix
+@@ -11,7 +11,6 @@
+   handy_window = callPackage ./handy-window { };
+   matrix = callPackage ./matrix { };
+   media_kit_libs_linux = callPackage ./media_kit_libs_linux { };
+-  metadata_god = callPackage ./metadata_god { };
+   olm = callPackage ./olm { };
+   objectbox_flutter_libs = callPackage ./objectbox_flutter_libs { };
+   pdfrx = callPackage ./pdfrx { };
+diff --git a/pkgs/development/compilers/dart/package-source-builders/metadata_god/default.nix b/pkgs/development/compilers/dart/package-source-builders/metadata_god/default.nix
+deleted file mode 100644
+index 0fed9828b5f8..000000000000
+--- a/pkgs/development/compilers/dart/package-source-builders/metadata_god/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchzip,
+-  replaceVars,
+-}:
+-
+-{ version, src, ... }:
+-
+-let
+-  inherit (stdenv.hostPlatform) system;
+-  selectSystem =
+-    attrs: attrs.${system} or (throw "metadata_god: ${stdenv.hostPlatform.system} is not supported");
+-  suffix = selectSystem {
+-    x86_64-linux = "linux-x64";
+-    aarch64-linux = "linux-arm64";
+-  };
+-  metadata_god = fetchzip {
+-    url = "https://github.com/KRTirtho/frb_plugins/releases/download/metadata_god-v0.5.3/linux.tar.gz";
+-    hash = "sha256-ZR/q1dF8w4Yab6dRRiS5ZCChVnoecFUrtGiHXGlll9A=";
+-    stripRoot = false;
+-  };
+-in
+-stdenv.mkDerivation {
+-  pname = "metadata_god";
+-  inherit version src;
+-  inherit (src) passthru;
+-
+-  patches = [
+-    (replaceVars ./metadata_god.patch {
+-      output_lib = "${metadata_god}/${suffix}/libmetadata_god.so";
+-    })
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    cp -r . $out
+-
+-    runHook postInstall
+-  '';
+-
+-  meta.sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-}
+diff --git a/pkgs/development/compilers/dart/package-source-builders/metadata_god/metadata_god.patch b/pkgs/development/compilers/dart/package-source-builders/metadata_god/metadata_god.patch
+deleted file mode 100644
+index 230be8693e5b..000000000000
+--- a/pkgs/development/compilers/dart/package-source-builders/metadata_god/metadata_god.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+---- old/linux/CMakeLists.txt	2024-11-30 12:48:42.346266052 +0000
+-+++ new/linux/CMakeLists.txt	2024-11-30 12:50:45.495928529 +0000
+-@@ -9,29 +9,10 @@
+- set(PROJECT_NAME "metadata_god")
+- project(${PROJECT_NAME} LANGUAGES CXX)
+- 
+--# Download the binaries if they are not already present.
+--set(LibRoot "${CMAKE_CURRENT_SOURCE_DIR}/${LibraryVersion}")
+--set(ArchivePath "${LibRoot}.tar.gz")
+--if(NOT EXISTS ${ArchivePath})
+--  file(DOWNLOAD
+--    "https://github.com/KRTirtho/metadata_god/releases/download/${LibraryVersion}/other.tar.gz"
+--    ${ArchivePath}
+--    TLS_VERIFY ON
+--  )
+--endif()
+--
+--# Extract the binaries, overriding any already present.
+--file(REMOVE_RECURSE ${LibRoot})
+--file(MAKE_DIRECTORY ${LibRoot})
+--execute_process(
+--  COMMAND ${CMAKE_COMMAND} -E tar xzf ${ArchivePath}
+--  WORKING_DIRECTORY ${LibRoot}
+--)
+--
+- # List of absolute paths to libraries that should be bundled with the plugin.
+- # This list could contain prebuilt libraries, or libraries created by an
+- # external build triggered from this build file.
+- set(metadata_god_bundled_libraries
+--  "${LibRoot}/${FLUTTER_TARGET_PLATFORM}/libmetadata_god.so"
+-+  @output_lib@
+-   PARENT_SCOPE
+- )
