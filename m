@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphinder: 1.11.6 -> 2.0.0b4
-Date: Tue, 26 Aug 2025 20:40:14 +0000
-Message-ID: <436069.merged.1756240814@nixpkgs.nixlore.dev>
-In-Reply-To: <436069@nixpkgs.nixlore.dev>
-References: <436069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lxde: various updates / cleanup
+Date: Tue, 26 Aug 2025 21:17:36 +0000
+Message-ID: <436105.rc2302164675@nixpkgs.nixlore.dev>
+In-Reply-To: <436105.patch.3c2a77a54aa8@nixpkgs.nixlore.dev>
+References: <436105@nixpkgs.nixlore.dev> <436105.patch.3c2a77a54aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436069
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436105#discussion_r2302164675
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e05bf2ec0c907f1dc199a3840f1105c45d0ac20.
+> diff --git a/pkgs/desktops/lxde/core/lxappearance/default.nix b/pkgs/desktops/lxde/core/lxappearance/default.nix
+> @@ -35,6 +45,8 @@ stdenv.mkDerivation rec {
+>      ./lxappearance-0.6.3-xdg.system.data.dirs.patch
+>    ];
+>  
+> +  env.XSLTPROC = lib.getExe' (lib.getBin libxslt) "xsltproc";
+
+`getExe'` should already `getBin`?
