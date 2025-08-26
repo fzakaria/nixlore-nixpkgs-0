@@ -1,15 +1,15 @@
-From: "FredeHoey" <FredeHoey@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.perfanno-nvim: init at 2024-12-28
-Date: Tue, 26 Aug 2025 10:13:17 +0000
-Message-ID: <436798.c3223534352@nixpkgs.nixlore.dev>
-In-Reply-To: <436798@nixpkgs.nixlore.dev>
-References: <436798@nixpkgs.nixlore.dev>
+Subject: Re: nixos/traefik: plugin support
+Date: Tue, 26 Aug 2025 10:16:23 +0000
+Message-ID: <436807.c3223543574@nixpkgs.nixlore.dev>
+In-Reply-To: <436807@nixpkgs.nixlore.dev>
+References: <436807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436798#issuecomment-3223534352
-X-GitHub-Login: FredeHoey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436807#issuecomment-3223543574
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do. Thanks @GaetanLepage
+`master` merge: #437073
