@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aio-pika: 9.5.5 -> 9.5.6
-Date: Tue, 26 Aug 2025 15:39:52 +0000
-Message-ID: <437158.patch.f35d4ec9e6b1@nixpkgs.nixlore.dev>
-In-Reply-To: <437158@nixpkgs.nixlore.dev>
-References: <437158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mealie: 3.0.2 -> 3.1.2
+Date: Tue, 26 Aug 2025 15:40:15 +0000
+Message-ID: <437155.r3156255203@nixpkgs.nixlore.dev>
+In-Reply-To: <437155@nixpkgs.nixlore.dev>
+References: <437155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437158/commits/f35d4ec9e6b158d1ceb1bf530faffd5df60513ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437155#pullrequestreview-3156255203
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aio-pika/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't understand why the yarn dependencies didn't get a hash update, but looking at my build log there's something fishy happening with the version of the package:
 
-diff --git a/pkgs/development/python-modules/aio-pika/default.nix b/pkgs/development/python-modules/aio-pika/default.nix
-index 63858b74e239..529c709e5313 100644
---- a/pkgs/development/python-modules/aio-pika/default.nix
-+++ b/pkgs/development/python-modules/aio-pika/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "aio-pika";
--  version = "9.5.5";
-+  version = "9.5.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "mosquito";
-     repo = "aio-pika";
-     tag = version;
--    hash = "sha256-Gs01y1VRVgk5i4JI+fqtRo6mOyzBzHM/2hJPVenc+3g=";
-+    hash = "sha256-VpZgAAAt9d0NxSgTGnyBg5fu5GcT3Tg0qOieX7KqmyM=";
-   };
- 
-   build-system = [ poetry-core ];
+```
+Successfully built mealie-3.1.1-py3-none-any.whl
+```
+
+---
+
+EDIT: ah, it's because https://github.com/mealie-recipes/mealie/commit/aa164424d3171dcfb2f9d51eecdba0f62586a191 is applied _after_ the tagged release. Hence the tagged release is still marked as the previous version in `pyproject.toml` (and `frontend/package.json`)...
