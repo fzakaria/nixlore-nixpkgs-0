@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: eval and build
-Date: Tue, 26 Aug 2025 18:21:22 +0000
-Message-ID: <437199.c3225243978@nixpkgs.nixlore.dev>
-In-Reply-To: <437199@nixpkgs.nixlore.dev>
-References: <437199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] lmath: init at 1.10.15
+Date: Tue, 26 Aug 2025 18:24:41 +0000
+Message-ID: <437209.merged.1756232681@nixpkgs.nixlore.dev>
+In-Reply-To: <437209@nixpkgs.nixlore.dev>
+References: <437209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437199#issuecomment-3225243978
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437209
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant discussion in https://github.com/NixOS/nixpkgs/pull/434501#discussion_r2281043955.
+Merged into release-25.05 as b2a4ceaccf8c2aefcffd6c480bfbc38dc033a5b8.
