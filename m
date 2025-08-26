@@ -1,41 +1,62 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jaxlib: fix eval, infinate recursion
-Date: Tue, 26 Aug 2025 10:00:50 +0000
-Message-ID: <437069.patch.e4f6313e8545@nixpkgs.nixlore.dev>
-In-Reply-To: <437069@nixpkgs.nixlore.dev>
-References: <437069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-multiapi-storage: fix import check
+Date: Tue, 26 Aug 2025 10:02:37 +0000
+Message-ID: <437062.c3223498405@nixpkgs.nixlore.dev>
+In-Reply-To: <437062@nixpkgs.nixlore.dev>
+References: <437062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437069/commits/e4f6313e8545b459ae5a7dec3ca9881e3198cbe7
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437062#issuecomment-3223498405
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jaxlib/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index 429dce1b4594..6182440701b0 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -6,8 +6,7 @@
-   # Build-time dependencies:
-   addDriverRunpath,
-   autoAddDriverRunpath,
--  #bazel_6,
--  bazel,
-+  bazel_7,
-   binutils,
-   buildBazelPackage,
-   buildPythonPackage,
-@@ -226,7 +225,7 @@ let
- 
-     # See https://github.com/google/jax/blob/main/.bazelversion for the latest.
-     #bazel = bazel_6;
--    bazel = bazel;
-+    bazel = bazel_7;
- 
-     src = fetchFromGitHub {
-       owner = "google";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437062`
+Commit: `0b1f71b5d57ddb2ac2987704fb68b070f3542c9b`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- azure-cli
+- azure-cli.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.azure-multiapi-storage
+- python312Packages.azure-multiapi-storage.dist
+- python313Packages.azure-multiapi-storage
+- python313Packages.azure-multiapi-storage.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+azure-cli
+<pre>    cmd.load_arguments()  # this loads the arguments via reflection
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/gpzgfhhihpwagccjrx31llgj46s5sgsj-python3.13-azure-cli-core-2.75.0/lib/python3.13/site-packages/azure/cli/core/commands/__init__.py", line 321, in load_arguments
+    super().load_arguments()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/ai8v427i2jwj997k8v0sm72zaxc8grcr-python3.13-knack-0.12.0/lib/python3.13/site-packages/knack/commands.py", line 104, in load_arguments
+    cmd_args = self.arguments_loader()
+  File "/nix/store/gpzgfhhihpwagccjrx31llgj46s5sgsj-python3.13-azure-cli-core-2.75.0/lib/python3.13/site-packages/azure/cli/core/commands/command_operation.py", line 124, in arguments_loader
+    op = self.get_op_handler(self.op_path)
+  File "/nix/store/gpzgfhhihpwagccjrx31llgj46s5sgsj-python3.13-azure-cli-core-2.75.0/lib/python3.13/site-packages/azure/cli/core/commands/command_operation.py", line 54, in get_op_handler
+    get_versioned_sdk_path(self.cli_ctx.cloud.profile, rt,
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           operation_group=self.operation_group))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/gpzgfhhihpwagccjrx31llgj46s5sgsj-python3.13-azure-cli-core-2.75.0/lib/python3.13/site-packages/azure/cli/core/profiles/_shared.py", line 503, in get_versioned_sdk_path
+    api_version = getattr(api_version, operation_group)
+  File "/nix/store/gpzgfhhihpwagccjrx31llgj46s5sgsj-python3.13-azure-cli-core-2.75.0/lib/python3.13/site-packages/azure/cli/core/profiles/_shared.py", line 301, in __getattr__
+    raise AttributeError('Attribute {} does not exist.'.format(item))
+AttributeError: Attribute managed_clusters does not exist.
+To check existing issues, please visit: https://github.com/Azure/azure-cli/issues</pre>
