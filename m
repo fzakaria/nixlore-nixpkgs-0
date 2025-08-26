@@ -1,30 +1,35 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rime-wanxiang: remove buildPhase and close to upstream
-Date: Tue, 26 Aug 2025 22:15:34 +0000
-Message-ID: <437189.rc2302259446@nixpkgs.nixlore.dev>
-In-Reply-To: <437189.patch.72e9aec8ccee@nixpkgs.nixlore.dev>
-References: <437189@nixpkgs.nixlore.dev> <437189.patch.72e9aec8ccee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1447 -> 3.0.1449
+Date: Tue, 26 Aug 2025 22:15:57 +0000
+Message-ID: <437295.c3225896544@nixpkgs.nixlore.dev>
+In-Reply-To: <437295@nixpkgs.nixlore.dev>
+References: <437295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437189#discussion_r2302259446
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437295#issuecomment-3225896544
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-> @@ -1,60 +1,35 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "amzxyz";
->      repo = "rime_wanxiang";
->      tag = "v" + finalAttrs.version;
-> -    hash = "sha256-tCQ2mPOw7meA7ex7e4BgVco86MNNtxsSC9L6oaVebo4=";
-> +    hash = "sha256-XVeFpDSgBRbYFKSwDszsKooMC4WJaCxEiCI2yTTCP7I=";
->    };
+## `nixpkgs-review` result
 
-I guess the version bump is not related to "the fix".  If so, please place it in the second commit to make it clear.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- rime-wanxiang: fix custom patch not taking effect
-- rime-wanxiang: 11.3.1 -> 11.3.2
+Command: `nixpkgs-review pr 437295`
+Commit: `43b2f6f51b352a49c1fe45eb129b75deab7b187b`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
