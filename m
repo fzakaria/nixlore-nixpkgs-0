@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: 2.4.0 -> 2.4.2
-Date: Tue, 26 Aug 2025 15:29:30 +0000
-Message-ID: <433095.merged.1756222170@nixpkgs.nixlore.dev>
-In-Reply-To: <433095@nixpkgs.nixlore.dev>
-References: <433095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyautogui: Run the checkPhase only for Linux
+Date: Tue, 26 Aug 2025 16:29:36 +0000
+Message-ID: <433084.rc2301533269@nixpkgs.nixlore.dev>
+In-Reply-To: <433084.rc2273871904@nixpkgs.nixlore.dev>
+References: <433084@nixpkgs.nixlore.dev> <433084.rc2273871904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433095
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433084#discussion_r2301533269
+X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 896f128b5f8ddbee63bfb0273d47c6a8eba4fedd.
+> diff --git a/pkgs/development/python-modules/pyautogui/default.nix b/pkgs/development/python-modules/pyautogui/default.nix
+> @@ -25,11 +26,12 @@ buildPythonPackage {
+>      hash = "sha256-R9tcTqxUaqw63FLOGFRaO/Oz6kD7V6MPHdQ8A29NdXw=";
+>    };
+>  
+> -  nativeCheckInputs = [
+> +  doCheck = stdenv.hostPlatform.isLinux;
+
+Done
