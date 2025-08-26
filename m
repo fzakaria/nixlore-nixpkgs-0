@@ -1,57 +1,60 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nix-plugins:_bump_to_nix_2.30_but_also_make_the_nix?= =?utf-8?q?Components_overrid=E2=80=A6?=
-Date: Tue, 26 Aug 2025 07:32:50 +0000
-Message-ID: <437034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-plugins: bump to nix 2.30 but also make the nixComponents overridable
+Date: Tue, 26 Aug 2025 07:32:51 +0000
+Message-ID: <437034.patch.cb08c0f9c89d@nixpkgs.nixlore.dev>
+In-Reply-To: <437034@nixpkgs.nixlore.dev>
+References: <437034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437034/commits/cb08c0f9c89d7b2b9b704cc6d8cba48d8d18f0f7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…able
-
 this allows to adjust plugins to the wanted version
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ni/nix-plugins/package.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437034
-base-commit: 77ae3f85d5e814698380c00ad3a867ebc3204cb1
+diff --git a/pkgs/by-name/ni/nix-plugins/package.nix b/pkgs/by-name/ni/nix-plugins/package.nix
+index 918734291ffd..e9fb5d62d1f5 100644
+--- a/pkgs/by-name/ni/nix-plugins/package.nix
++++ b/pkgs/by-name/ni/nix-plugins/package.nix
+@@ -2,7 +2,9 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   nixVersions,
++  nixComponents ? nixVersions.nixComponents_2_30,
+   cmake,
+   pkg-config,
+   boost,
+@@ -19,13 +21,25 @@ stdenv.mkDerivation rec {
+     hash = "sha256-C4VqKHi6nVAHuXVhqvTRRyn0Bb619ez4LzgUWPH1cbM=";
+   };
+ 
++  patches = [
++    # https://github.com/shlevy/nix-plugins/pull/22
++    (fetchpatch2 {
++      name = "fix-build-nix-2.28.patch";
++      url = "https://github.com/shlevy/nix-plugins/commit/7279e18911fede252b95765d3920dd38b206271a.patch";
++      hash = "sha256-Mwjxg7IUVrBefGz1iRJBGqkVCDqG1v8qT4StrINkXH8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+   ];
+ 
+   buildInputs = [
+-    nixVersions.nix_2_24
++    nixComponents.nix-expr
++    nixComponents.nix-main
++    nixComponents.nix-store
++    nixComponents.nix-cmd
+     boost
+   ];
+ 
