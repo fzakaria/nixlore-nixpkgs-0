@@ -1,34 +1,25 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.argos-translate-files: modernize, fix missing deps
-Date: Tue, 26 Aug 2025 00:24:12 +0000
-Message-ID: <436952.c3222133036@nixpkgs.nixlore.dev>
-In-Reply-To: <436952@nixpkgs.nixlore.dev>
-References: <436952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-github-install: drop
+Date: Tue, 26 Aug 2025 00:24:30 +0000
+Message-ID: <436942.rc2299419069@nixpkgs.nixlore.dev>
+In-Reply-To: <436942.patch.ddc03319fe55@nixpkgs.nixlore.dev>
+References: <436942@nixpkgs.nixlore.dev> <436942.patch.ddc03319fe55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436952#issuecomment-3222133036
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436942#discussion_r2299419069
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -799,7 +799,7 @@ mapAliases {
+>    eintopf = lauti; # Project was renamed, added 2025-05-01
+>    elasticsearch7Plugins = elasticsearchPlugins;
+>    electronplayer = throw "'electronplayer' has been removed as it had been discontinued upstream since October 2024"; # Added 2024-12-17
+> -
+> +  elm-github-install = throw "'elm-github-install' has been removed as it is abandonned upstream and only support elm 0.18.0"; # Added 2025-08-25
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436952`
-Commit: `fbfcacf42af64042b2eb76f794a0f04263e0bbbb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
-- python312Packages.libretranslate
-- python312Packages.libretranslate.dist
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
+```suggestion
+  elm-github-install = throw "'elm-github-install' has been removed as it is abandoned upstream and only supports Elm 0.18.0"; # Added 2025-08-25
+```
