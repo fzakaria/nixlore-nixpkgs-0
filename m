@@ -1,15 +1,29 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] virtualbox: 7.1.12 -> 7.2.0
-Date: Tue, 26 Aug 2025 18:45:12 +0000
-Message-ID: <435491.c3225319735@nixpkgs.nixlore.dev>
-In-Reply-To: <435491@nixpkgs.nixlore.dev>
-References: <435491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filius,ipfetch,starfetch: fix use of deprecated command options
+Date: Tue, 26 Aug 2025 18:47:07 +0000
+Message-ID: <435131.c3225325873@nixpkgs.nixlore.dev>
+In-Reply-To: <435131@nixpkgs.nixlore.dev>
+References: <435131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435491#issuecomment-3225319735
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435131#issuecomment-3225325873
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-virtualbox itself failed to build
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435131`
+Commit: `c4d9e6d21924564b148d5901415bb24fb66b45a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- filius
+- ipfetch
+- starfetch
