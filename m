@@ -1,22 +1,57 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: fix powerpc-linux cross compilers; lib.systems: add ppc32 target
-Date: Tue, 26 Aug 2025 14:54:36 +0000
-Message-ID: <437113.rc2301271811@nixpkgs.nixlore.dev>
-In-Reply-To: <437113.patch.d228fe86f62d@nixpkgs.nixlore.dev>
-References: <437113@nixpkgs.nixlore.dev> <437113.patch.d228fe86f62d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bootspec: 1.0.1 -> 1.1.0
+Date: Tue, 26 Aug 2025 14:56:22 +0000
+Message-ID: <437139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437113#discussion_r2301271811
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437139
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -89,6 +89,7 @@ rec {
->          "armv7l-linux"
->          "i686-linux"
->          "loongarch64-linux"
-> +        "powerpc-linux"
+## Things done
 
-This is certainly not a [tier 1 target platform](https://doc.rust-lang.org/nightly/rustc/platform-support.html)… but then, most of the other platforms listed here aren’t either. @alyssais I guess this list is actually “tier 2 with host tools”?
+This fixes the `systemd-boot.no-bootspec` test which is currently broken on `master`.
+
+@RaitoBezarius I'm not sure if you'd want to do the same thing for bootspec-lix. That package already pulls in another patch to fix synthesis on aarch64, but it broke in the same way as the bootspec package. The patch in this PR supersedes the one in bootspec-lix.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437139
+base-commit: b8de0d2844732040d8869c9a6bdf08815f28b127
