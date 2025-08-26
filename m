@@ -1,19 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafanaPlugins.grafana-sentry-datasource: init at 2.2.1
-Date: Tue, 26 Aug 2025 15:28:29 +0000
-Message-ID: <435972.r3156203933@nixpkgs.nixlore.dev>
-In-Reply-To: <435972@nixpkgs.nixlore.dev>
-References: <435972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] Backport of #413251
+Date: Tue, 26 Aug 2025 15:33:56 +0000
+Message-ID: <435593.r3156229636@nixpkgs.nixlore.dev>
+In-Reply-To: <435593@nixpkgs.nixlore.dev>
+References: <435593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435972#pullrequestreview-3156203933
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435593#pullrequestreview-3156229636
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I gave consent being added as a maintainer
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Reviewed-by: bct <bct@users.noreply.github.com>
