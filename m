@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minefair: init at 1.5.0
-Date: Tue, 26 Aug 2025 16:51:05 +0000
-Message-ID: <435044.merged.1756227065@nixpkgs.nixlore.dev>
-In-Reply-To: <435044@nixpkgs.nixlore.dev>
-References: <435044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-signal 0.8.5 -> 0.8.6
+Date: Tue, 26 Aug 2025 16:56:19 +0000
+Message-ID: <434567.c3224997469@nixpkgs.nixlore.dev>
+In-Reply-To: <434567@nixpkgs.nixlore.dev>
+References: <434567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434567#issuecomment-3224997469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dfdb92fd0b877385b25ed7d4230226383853b7c.
+Successfully created backport PR for `release-25.05`:
+- #437184
