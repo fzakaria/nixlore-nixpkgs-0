@@ -1,33 +1,26 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/weblate: local ssh wrapper points to store path of ssh binary
-Date: Tue, 26 Aug 2025 10:15:38 +0000
-Message-ID: <437065.c3223541308@nixpkgs.nixlore.dev>
-In-Reply-To: <437065@nixpkgs.nixlore.dev>
-References: <437065@nixpkgs.nixlore.dev>
+Subject: styluslabs-write-bin: remove/deprecate in favor of styluslabs-write
+Date: Tue, 26 Aug 2025 10:15:51 +0000
+Message-ID: <437075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437065#issuecomment-3223541308
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437075
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good find, never noticed these wrappers before.
+Just as the title says. ~~Is there a reason for keeping the bin package?~~ Actually, I found that the built-from-source package has a bug that the binary package does not have: I cannot seem to use the mouse scroll wheel.
 
-Interestingly, for me the content of /var/lib/weblate/ssh/bin-df2b168dfff1f26f/ssh is
+See https://github.com/styluslabs/Write/issues/5#issuecomment-2611685472:
 
-```sh
-#!/bin/sh
-exec None \
-    -o "UserKnownHostsFile=/var/lib/weblate/ssh/known_hosts" \
-    -o "IdentityFile=/var/lib/weblate/ssh/id_rsa" \
-    -o "IdentityFile=/var/lib/weblate/ssh/id_ed25519" \
-    -o StrictHostKeyChecking=yes \
-    -o HashKnownHosts=no \
-    -o UpdateHostKeys=yes \
-    -F /var/lib/weblate/ssh/config \
-     \
-    "$@"
-```
+> The git rev for any build is available in Preferences -> About. If there is some concern about the old binary version, it should just be removed in favor of the newer build from source.
 
-Ideally upstream would get rid of wrappers, but I think for now the best course of action is to fix [the logic which figures out the location of the ssh executable](https://github.com/WeblateOrg/weblate/blob/main/weblate/vcs/ssh.py#L368-L375) and just set it to `ssh` (or `scp`). Maybe just checking for the case when the path starts with `/nix/store` would be enough and upstream might be convinced that this doesn't break anything else.
+> That's probably fair. We have both in Nixpkgs right now but, given that the from-source port works just fine, we can probably just drop the binary package.
+> 
+> Thanks for open sourcing btw :)
+
+@oyren @lukts30 @Atemu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437075
