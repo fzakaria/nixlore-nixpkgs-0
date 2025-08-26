@@ -1,41 +1,52 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workflows/labels: prevent error on token creation for Test workflow
-Date: Tue, 26 Aug 2025 11:54:28 +0000
-Message-ID: <437094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/github-script: fix run script
+Date: Tue, 26 Aug 2025 11:54:29 +0000
+Message-ID: <437094.patch.eb766e2d51e2@nixpkgs.nixlore.dev>
+In-Reply-To: <437094@nixpkgs.nixlore.dev>
+References: <437094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437094/commits/eb766e2d51e24016df00a6ddfb472601f49a43be
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This only happens when the label workflow runs in pull_request context *and* from within nixpkgs (not a fork). This is the case for dependabot updates, for example #436918.
-
-Also fixed a bug in `ci/github-script/run`, which prevented the `labels` job from running locally.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not a problem for prepare/commits, but the labels comand will remove the
+temp directory again, before it actually runs the command. Nothing good
+will come out of that!
 ---
+ ci/github-script/run | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437094
-base-commit: 4b0ba186cb01352bcd126101e426a74b2aa3db60
+diff --git a/ci/github-script/run b/ci/github-script/run
+index eeaee253ef42..1d974cf5355f 100755
+--- a/ci/github-script/run
++++ b/ci/github-script/run
+@@ -49,7 +49,7 @@ program
+   .option('--no-dry', 'Make actual modifications')
+   .action(async (owner, repo, pr, options) => {
+     const prepare = (await import('./prepare.js')).default
+-    run(prepare, owner, repo, pr, options)
++    await run(prepare, owner, repo, pr, options)
+   })
+ 
+ program
+@@ -61,7 +61,7 @@ program
+   .option('--no-cherry-picks', 'Do not expect cherry-picks.')
+   .action(async (owner, repo, pr, options) => {
+     const commits = (await import('./commits.js')).default
+-    run(commits, owner, repo, pr, options)
++    await run(commits, owner, repo, pr, options)
+   })
+ 
+ program
+@@ -77,7 +77,7 @@ program
+     try {
+       process.env.GITHUB_WORKSPACE = tmp
+       process.chdir(tmp)
+-      run(labels, owner, repo, pr, options)
++      await run(labels, owner, repo, pr, options)
+     } finally {
+       rmSync(tmp, { recursive: true })
+     }
