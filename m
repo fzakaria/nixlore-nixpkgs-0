@@ -1,38 +1,16 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: 4.5.1 -> 4.5.2
-Date: Tue, 26 Aug 2025 03:28:53 +0000
-Message-ID: <436994.patch.b1d5653c1f12@nixpkgs.nixlore.dev>
-In-Reply-To: <436994@nixpkgs.nixlore.dev>
-References: <436994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Tue, 26 Aug 2025 03:29:52 +0000
+Message-ID: <436806.c3222454624@nixpkgs.nixlore.dev>
+In-Reply-To: <436806@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436994/commits/b1d5653c1f120fc1a9ebc0217a3b006d3327f54d
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#issuecomment-3222454624
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://developer.blender.org/docs/release_notes/4.5/corrective_releases/
----
- pkgs/by-name/bl/blender/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index 9cae88fc7820..22a805042ff9 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -115,12 +115,12 @@ in
- 
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "blender";
--  version = "4.5.1";
-+  version = "4.5.2";
- 
-   src = fetchzip {
-     name = "source";
-     url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
--    hash = "sha256-x1zeBQ0aTBFUpB7c4XfP6b2p+ENRFEnTGa4m/7Pl24k=";
-+    hash = "sha256-6blXwp3DeWNM5Q6M5gWj4O+K/gFxEOj41lzlc5biEYQ=";
-   };
- 
-   postPatch =
+https://github.com/user-attachments/assets/f86aecb0-1142-430a-b9b8-db38594ac347
+https://github.com/user-attachments/assets/238a2dd0-dae7-4856-97f1-061b2f9a242f
