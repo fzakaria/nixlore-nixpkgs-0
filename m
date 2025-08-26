@@ -1,60 +1,51 @@
-From: "michaelfranzl" <michaelfranzl@users.noreply.github.com>
+From: "Michael Franzl" <michael@franzl.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.exim: Fix failing systemd service ExecStartPre script
-Date: Tue, 26 Aug 2025 14:53:37 +0000
-Message-ID: <437138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.exim: Fix failing systemd service ExecStartPre script
+Date: Tue, 26 Aug 2025 14:53:38 +0000
+Message-ID: <437138.patch.f2a9d2b794de@nixpkgs.nixlore.dev>
+In-Reply-To: <437138@nixpkgs.nixlore.dev>
+References: <437138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437138/commits/f2a9d2b794de05d3eb919f4335a8b13ddf14609f
 X-GitHub-Login: michaelfranzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous script ran unprivileged by default (because the default value of cfg.user was "exim"), and enabling the exim service always failed. It also would have created the directory with unspecified permissions.
+The previous script ran unprivileged by default (because the default
+value of cfg.user was "exim"), and enabling the exim service always
+failed. It also would have created the directory with unspecified permissions.
 
-The new mechanism uses coreutil's install tool to create the directory on systemd service start, with proper ownership and restrictive permissions.
+The new mechanism uses coreutil's install tool to create the
+directory on systemd service start, with proper ownership and
+restrictive permissions.
 
 Fixes NixOS#385522
-
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/mail/exim.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437138
-base-commit: 453b21b1392b7764d5d8a57527be2f334a6d7cbe
+diff --git a/nixos/modules/services/mail/exim.nix b/nixos/modules/services/mail/exim.nix
+index 77f8bd4b0dca..56b29a311497 100644
+--- a/nixos/modules/services/mail/exim.nix
++++ b/nixos/modules/services/mail/exim.nix
+@@ -123,18 +123,11 @@ in
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ config.environment.etc."exim.conf".source ];
+       serviceConfig = {
++        ExecStartPre = "+${coreutils}/bin/install --group=${cfg.group} --owner=${cfg.user} --mode=0700 --directory ${cfg.spoolDir}";
+         ExecStart = "!${cfg.package}/bin/exim -bdf -q${cfg.queueRunnerInterval}";
+         ExecReload = "!${coreutils}/bin/kill -HUP $MAINPID";
+         User = cfg.user;
+       };
+-      preStart = ''
+-        if ! test -d ${cfg.spoolDir}; then
+-          ${coreutils}/bin/mkdir -p ${cfg.spoolDir}
+-          ${coreutils}/bin/chown ${cfg.user}:${cfg.group} ${cfg.spoolDir}
+-        fi
+-      '';
+     };
+-
+   };
+-
+ }
