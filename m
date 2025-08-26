@@ -1,16 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xkeyboard-config: option `fkeys:basic_13-24` does not work
-Date: Tue, 26 Aug 2025 21:57:51 +0000
-Message-ID: <436730.c3225852209@nixpkgs.nixlore.dev>
-In-Reply-To: <436730@nixpkgs.nixlore.dev>
-References: <436730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.liccheck: 0.9.2 -> 0.9.3
+Date: Tue, 26 Aug 2025 21:59:48 +0000
+Message-ID: <436701.r3157433118@nixpkgs.nixlore.dev>
+In-Reply-To: <436701@nixpkgs.nixlore.dev>
+References: <436701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436730#issuecomment-3225852209
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436701#pullrequestreview-3157433118
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you need to run `ydotool key 183:1 183:0` to press an release the key
-releasing the key over and over again does nothing
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
