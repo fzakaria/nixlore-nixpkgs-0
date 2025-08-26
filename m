@@ -1,34 +1,24 @@
-From: "Roosembert Palacios" <roosemberth@posteo.ch>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-annex: Remove myself as a maintainer
-Date: Tue, 26 Aug 2025 20:27:47 +0000
-Message-ID: <437256.patch.533668c73a63@nixpkgs.nixlore.dev>
-In-Reply-To: <437256@nixpkgs.nixlore.dev>
-References: <437256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] scx.full: 1.0.14 -> 1.0.15
+Date: Tue, 26 Aug 2025 20:29:08 +0000
+Message-ID: <437169.rc2302070202@nixpkgs.nixlore.dev>
+In-Reply-To: <437169.rc2301489110@nixpkgs.nixlore.dev>
+References: <437169@nixpkgs.nixlore.dev> <437169.rc2301489110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437256/commits/533668c73a63bc7d0c81c646d5beebe29b75fa1e
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169#discussion_r2302070202
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can not spend time to maintain this package.
+> diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+> @@ -47,7 +47,6 @@ rustPlatform.buildRustPackage {
+>        "-C link-args=-lelf"
+>        "-C link-args=-lz"
+>        "-C link-args=-lzstd"
+> -      "-L ${scx.cscheds.dev}/libbpf/src"
 
-Signed-off-by: Roosembert Palacios <roosemberth@posteo.ch>
----
- .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 --
- 1 file changed, 2 deletions(-)
+I guess we don't need it after all. 
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index beeb87c5306f..f9a27aca8843 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -435,8 +435,6 @@ package-maintainers:
-     - hercules-ci-cnix-store
-     - inline-c
-     - inline-c-cpp
--  roosemberth:
--    - git-annex
-   rvl:
-     - taffybar
-     - arbtt
+https://github.com/sched-ext/scx/commit/0c1e60d62fb383b116faa45668b687a3ccad63fe
