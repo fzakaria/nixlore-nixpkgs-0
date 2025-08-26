@@ -1,36 +1,19 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal-cli: tweak update script
-Date: Tue, 26 Aug 2025 02:57:43 +0000
-Message-ID: <436989.patch.dde48aff8993@nixpkgs.nixlore.dev>
-In-Reply-To: <436989@nixpkgs.nixlore.dev>
-References: <436989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.shader-slang.slang-language-extension: init at 2.0.1
+Date: Tue, 26 Aug 2025 02:59:30 +0000
+Message-ID: <436862.r3153687263@nixpkgs.nixlore.dev>
+In-Reply-To: <436862@nixpkgs.nixlore.dev>
+References: <436862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436989/commits/dde48aff8993a9ae5f08a311eb871ad1ef3ffb6e
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436862#pullrequestreview-3153687263
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/temporal-cli/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/te/temporal-cli/package.nix b/pkgs/by-name/te/temporal-cli/package.nix
-index f2d4c63c15af..ea43d1df4d01 100644
---- a/pkgs/by-name/te/temporal-cli/package.nix
-+++ b/pkgs/by-name/te/temporal-cli/package.nix
-@@ -56,7 +56,12 @@ buildGoModule (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^v(\\d+\\.\\d+\\.\\d+)$"
-+    ];
-+  };
- 
-   meta = {
-     description = "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal";
+Looks good!
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
