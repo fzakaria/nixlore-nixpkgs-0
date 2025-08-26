@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.357.0 -> 1.367.0
-Date: Tue, 26 Aug 2025 19:20:36 +0000
-Message-ID: <437235.patch.ce233db3b946@nixpkgs.nixlore.dev>
-In-Reply-To: <437235@nixpkgs.nixlore.dev>
-References: <437235@nixpkgs.nixlore.dev>
+Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
+Date: Tue, 26 Aug 2025 19:21:24 +0000
+Message-ID: <437208.c3225440006@nixpkgs.nixlore.dev>
+In-Reply-To: <437208@nixpkgs.nixlore.dev>
+References: <437208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437235/commits/ce233db3b946d24b1ed6570d72262d6039601e8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3225440006
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Could just set a relatively strict timeout and skip it on `staging`, right?
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index e2ba148501b9..138380b62719 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -45,11 +45,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.357.0";
-+  version = "1.367.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-native-${finalAttrs.version}.zip";
--    hash = "sha256-uVfQk26a/huFxsAtYKPfaJyYSWH17+8PqDh/HFecsdA=";
-+    hash = "sha256-RIxlKVTHXz/CZ0aA5TIuR+mWSiMEcI/M3JzIXnd3VOI=";
-     stripRoot = false;
-   };
- 
+I'd rather not do that for multiple reasons, one of them being that there *will* be changes to the nixos-test-driver that will make their way through staging (no matter the other discussion herein) and it would be good to have these covered as well.
+
+But maybe most of the changes about the test driver are actually about some of the packages involved, in which case using the pinned nixpkgs doesn't make sense.
