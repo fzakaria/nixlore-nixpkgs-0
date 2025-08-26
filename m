@@ -1,88 +1,86 @@
 From: "Tom Alexander" <tom@fizz.buzz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cysystemd: init at 2.0.1
-Date: Tue, 26 Aug 2025 01:14:05 +0000
-Message-ID: <436966.patch.8151a47a9d9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] amd-debug-tools: init at 0.2.8
+Date: Tue, 26 Aug 2025 01:14:06 +0000
+Message-ID: <436966.patch.8cf912739c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <436966@nixpkgs.nixlore.dev>
 References: <436966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436966/commits/8151a47a9d9ac6562c56ed8afef66377879e2591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436966/commits/8cf912739c6f4c00f7f32f16afe3c3023e85988e
 X-GitHub-Login: tomalexander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cysystemd is a python library for interacting with systemd. It is being added as a dependency of amd-debug-tools.
+amd-debug-tools contains a set of scripts that can be used to test/debug behavior on machines with AMD processors. This extends to s2idle sleep, pstates, and BIOS debugging.
 ---
- .../python-modules/cysystemd/default.nix      | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/cysystemd/default.nix
+ pkgs/by-name/am/amd-debug-tools/package.nix | 60 +++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/am/amd-debug-tools/package.nix
 
-diff --git a/pkgs/development/python-modules/cysystemd/default.nix b/pkgs/development/python-modules/cysystemd/default.nix
+diff --git a/pkgs/by-name/am/amd-debug-tools/package.nix b/pkgs/by-name/am/amd-debug-tools/package.nix
 new file mode 100644
-index 000000000000..41d60c652c61
+index 000000000000..91663018a4a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/cysystemd/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/am/amd-debug-tools/package.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
-+  pkgs,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  cython,
-+  pkg-config,
-+  setuptools,
++  fetchgit,
++  python3Packages,
++  acpica-tools,
++  ethtool,
++  libdisplay-info,
 +}:
 +
 +let
-+  version = "2.0.1";
++  version = "0.2.8";
 +in
-+buildPythonPackage {
-+  pname = "cysystemd";
++python3Packages.buildPythonApplication {
++  pname = "amd-debug-tools";
 +  inherit version;
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "mosquito";
-+    repo = "cysystemd";
++  build-system = with python3Packages; [
++    pyudev
++    setuptools
++    setuptools-git
++    setuptools-git-versioning
++  ];
++  dependencies = with python3Packages; [
++    acpica-tools
++    cysystemd
++    dbus-fast
++    ethtool
++    jinja2
++    libdisplay-info
++    matplotlib
++    pandas
++    pyudev
++    seaborn
++    tabulate
++  ];
++  src = fetchgit {
++    url = "https://git.kernel.org/pub/scm/linux/kernel/git/superm1/amd-debug-tools.git";
 +    tag = version;
-+    hash = "sha256-K2SlTRPuFRvKUlWovWrS1BrbSBUF5FOI3aNC0FiCNfI=";
++    hash = "sha256-EmXsW7Q5WMFL32LWr29W3GnGpw5aj53wlp9KbFV1r0Q=";
++    leaveDotGit = true;
 +  };
 +
-+  disabled = pythonOlder "3.6";
++  disabled = python3Packages.pythonOlder "3.7";
 +
-+  build-system = [
-+    setuptools
-+    cython
-+  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "setuptools-git-versioning>=2.0,<3"' ""
++  '';
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [ pkgs.systemd ];
-+
-+  pythonImportsCheck = [ "cysystemd" ];
++  pythonImportsCheck = [ "amd_debug" ];
 +
 +  meta = {
-+    description = "systemd wrapper on Cython";
-+    homepage = "https://github.com/mosquito/cysystemd";
-+    license = lib.licenses.asl20;
++    description = "Debug tools for AMD zen systems";
++    homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/superm1/amd-debug-tools.git/";
++    changelog = "https://git.kernel.org/pub/scm/linux/kernel/git/superm1/amd-debug-tools.git/tag/?h=${version}";
++    license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 868443a35ce2..d72bd3708592 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3278,6 +3278,8 @@ self: super: with self; {
- 
-   cysignals = callPackage ../development/python-modules/cysignals { };
- 
-+  cysystemd = callPackage ../development/python-modules/cysystemd { };
-+
-   cython = callPackage ../development/python-modules/cython { };
- 
-   cython-test-exception-raiser =
