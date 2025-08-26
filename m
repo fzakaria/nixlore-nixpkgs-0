@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMozillaMach: use system onnxruntime, make profiling phase cheaper, prune patches
-Date: Tue, 26 Aug 2025 08:05:21 +0000
-Message-ID: <436667.c3223071367@nixpkgs.nixlore.dev>
-In-Reply-To: <436667@nixpkgs.nixlore.dev>
-References: <436667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.argos-translate-files: modernize, fix missing deps
+Date: Tue, 26 Aug 2025 08:05:58 +0000
+Message-ID: <436952.c3223073107@nixpkgs.nixlore.dev>
+In-Reply-To: <436952@nixpkgs.nixlore.dev>
+References: <436952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436667#issuecomment-3223071367
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436952#issuecomment-3223073107
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess a screenshot will suffice:
-
-https://github.com/user-attachments/assets/77e9cef4-02bb-4896-9f03-95296af8537a
-
-Spoiler: there's indeed CI+Hydra set up elsewhere, Aleksana and I will talk about it during NixCon.
+Please consider adding yourself to `meta.maintainers` if you care about this package
