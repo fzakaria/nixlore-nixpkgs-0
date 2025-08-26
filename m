@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Elias-Graf" <Elias-Graf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snyk: 1.1298.2 -> 1.1298.3
-Date: Tue, 26 Aug 2025 18:40:16 +0000
-Message-ID: <434997.merged.1756233616@nixpkgs.nixlore.dev>
-In-Reply-To: <434997@nixpkgs.nixlore.dev>
-References: <434997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 7.5.3 -> 8.2.1
+Date: Tue, 26 Aug 2025 18:43:01 +0000
+Message-ID: <434597.c3225313955@nixpkgs.nixlore.dev>
+In-Reply-To: <434597@nixpkgs.nixlore.dev>
+References: <434597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434997
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434597#issuecomment-3225313955
+X-GitHub-Login: Elias-Graf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d51cc2feb3b2b7f0efe7b7b44811d82b5a3b96b7.
+Out of personal interest, how did you generate the deps.json? Since that is what was apparently holding my humble attempt at upgrading the package back. I was using nuget-to-json, as suggested somewhere in some documentation.
