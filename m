@@ -1,49 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-rhai: init at 2022-07-16
-Date: Tue, 26 Aug 2025 07:35:52 +0000
-Message-ID: <436975.c3222984901@nixpkgs.nixlore.dev>
-In-Reply-To: <436975@nixpkgs.nixlore.dev>
-References: <436975@nixpkgs.nixlore.dev>
+Subject: Re: Add better ways of handling/changing `nix` implementations
+Date: Tue, 26 Aug 2025 07:36:53 +0000
+Message-ID: <436936.c3222987787@nixpkgs.nixlore.dev>
+In-Reply-To: <436936@nixpkgs.nixlore.dev>
+References: <436936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436975#issuecomment-3222984901
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436936#issuecomment-3222987787
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 436975 -p vimPlugins.vim-rhai`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17231211008
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-rhai
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-rhai
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-rhai
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-rhai
+`nixForLinking` got replaced by `nixComponents`. The ABI today is already very different so there is no point in trying to find an abstraction as there is no project that is compatible with both Lix/Nix. Instead we we have different projects that explicitly link to one or the other.
