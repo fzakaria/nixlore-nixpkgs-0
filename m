@@ -1,15 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] vulnix: 1.11.0 -> 1.12.0
-Date: Tue, 26 Aug 2025 03:11:47 +0000
-Message-ID: <436863.merged.1756177907@nixpkgs.nixlore.dev>
-In-Reply-To: <436863@nixpkgs.nixlore.dev>
-References: <436863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mono{4,5}: remove
+Date: Tue, 26 Aug 2025 03:14:15 +0000
+Message-ID: <436991.c3222430561@nixpkgs.nixlore.dev>
+In-Reply-To: <436991@nixpkgs.nixlore.dev>
+References: <436991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436863
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436991#issuecomment-3222430561
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ee06857a8da5a5d37b6ba3f5317427477af8e6c4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436991`
+Commit: `8082ff95e0e203f77d498557adb28770bd1f8a46`
