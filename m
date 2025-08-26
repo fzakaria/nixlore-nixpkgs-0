@@ -1,305 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyocd: fix
-Date: Tue, 26 Aug 2025 21:09:21 +0000
-Message-ID: <437263.c3225737024@nixpkgs.nixlore.dev>
-In-Reply-To: <437263@nixpkgs.nixlore.dev>
-References: <437263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqruff: 0.25.28 -> 0.29.3
+Date: Tue, 26 Aug 2025 21:11:02 +0000
+Message-ID: <437270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437263#issuecomment-3225737024
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437270
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/quarylabs/sqruff/compare/v0.25.28...v0.29.3
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/quarylabs/sqruff/releases/tag/0.29.3
 
-Command: `nixpkgs-review pr 437263`
+Resolves: #431113
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17250279399
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :x: 8 packages failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- python312Packages.spsdk
-- python312Packages.spsdk-pyocd
-- python312Packages.spsdk-pyocd.dist
-- python312Packages.spsdk.dist
-- python313Packages.spsdk
-- python313Packages.spsdk-pyocd
-- python313Packages.spsdk-pyocd.dist
-- python313Packages.spsdk.dist
-
-  :white_check_mark: 8 packages built:
-
-- pyocd (python313Packages.pyocd)
-- pyocd.dist (python313Packages.pyocd.dist)
-- python312Packages.pyocd
-- python312Packages.pyocd-pemicro
-- python312Packages.pyocd-pemicro.dist
-- python312Packages.pyocd.dist
-- python313Packages.pyocd-pemicro
-- python313Packages.pyocd-pemicro.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python312Packages.spsdk-pyocd
-<pre>creating '/build/spsdk_pyocd-0.3.2/dist/.tmp-4eejvsjj/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
-
-python313Packages.spsdk-pyocd
-<pre>creating '/build/spsdk_pyocd-0.3.2/dist/.tmp-3lq6d_8v/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.spsdk-pyocd
-- python312Packages.spsdk-pyocd.dist
-- python313Packages.spsdk-pyocd
-- python313Packages.spsdk-pyocd.dist
-
-  :white_check_mark: 8 packages built:
-
-- pyocd (python313Packages.pyocd)
-- pyocd.dist (python313Packages.pyocd.dist)
-- python312Packages.pyocd
-- python312Packages.pyocd-pemicro
-- python312Packages.pyocd-pemicro.dist
-- python312Packages.pyocd.dist
-- python313Packages.pyocd-pemicro
-- python313Packages.pyocd-pemicro.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-python312Packages.spsdk-pyocd
-<pre>creating '/build/spsdk_pyocd-0.3.2/dist/.tmp-2azzdjh2/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.linux-aarch64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.linux-aarch64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
-
-python313Packages.spsdk-pyocd
-<pre>creating '/build/spsdk_pyocd-0.3.2/dist/.tmp-png8l75g/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.linux-aarch64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.linux-aarch64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.spsdk-pyocd
-- python312Packages.spsdk-pyocd.dist
-- python313Packages.spsdk-pyocd
-- python313Packages.spsdk-pyocd.dist
-
-  :white_check_mark: 8 packages built:
-
-- pyocd (python313Packages.pyocd)
-- pyocd.dist (python313Packages.pyocd.dist)
-- python312Packages.pyocd
-- python312Packages.pyocd-pemicro
-- python312Packages.pyocd-pemicro.dist
-- python312Packages.pyocd.dist
-- python313Packages.pyocd-pemicro
-- python313Packages.pyocd-pemicro.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-python312Packages.spsdk-pyocd
-<pre>creating '/nix/build/nix-build-python3.12-spsdk-pyocd-0.3.2.drv-3714-1531917795/spsdk_pyocd-0.3.2/dist/.tmp-5ojv12oc/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.macosx-11.3-x86_64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.macosx-11.3-x86_64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
-
-python313Packages.spsdk-pyocd
-<pre>creating '/nix/build/nix-build-python3.13-spsdk-pyocd-0.3.2.drv-3714-1531917793/spsdk_pyocd-0.3.2/dist/.tmp-korlpsa5/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.macosx-11.3-x86_64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.macosx-11.3-x86_64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 8 packages failed to build:
-
-- python312Packages.spsdk
-- python312Packages.spsdk-pyocd
-- python312Packages.spsdk-pyocd.dist
-- python312Packages.spsdk.dist
-- python313Packages.spsdk
-- python313Packages.spsdk-pyocd
-- python313Packages.spsdk-pyocd.dist
-- python313Packages.spsdk.dist
-
-  :white_check_mark: 8 packages built:
-
-- pyocd (python313Packages.pyocd)
-- pyocd.dist (python313Packages.pyocd.dist)
-- python312Packages.pyocd
-- python312Packages.pyocd-pemicro
-- python312Packages.pyocd-pemicro.dist
-- python312Packages.pyocd.dist
-- python313Packages.pyocd-pemicro
-- python313Packages.pyocd-pemicro.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.spsdk-pyocd
-<pre>creating '/nix/build/nix-build-python3.12-spsdk-pyocd-0.3.2.drv-2297-387365432/spsdk_pyocd-0.3.2/dist/.tmp-i1c3mlpk/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.macosx-11.3-arm64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.macosx-11.3-arm64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
-
-python313Packages.spsdk-pyocd
-<pre>creating '/nix/build/nix-build-python3.13-spsdk-pyocd-0.3.2.drv-2297-387365434/spsdk_pyocd-0.3.2/dist/.tmp-ubt1ps1y/spsdk_pyocd-0.3.2-py3-none-any.whl' and adding 'build/bdist.macosx-11.3-arm64/wheel' to it
-adding 'spsdk_pyocd/__init__.py'
-adding 'spsdk_pyocd/probe.py'
-adding 'spsdk_pyocd/__pyinstaller/__init__.py'
-adding 'spsdk_pyocd/__pyinstaller/hook-spsdk_pyocd.py'
-adding 'spsdk_pyocd-0.3.2.dist-info/licenses/LICENSE'
-adding 'spsdk_pyocd-0.3.2.dist-info/METADATA'
-adding 'spsdk_pyocd-0.3.2.dist-info/WHEEL'
-adding 'spsdk_pyocd-0.3.2.dist-info/entry_points.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/top_level.txt'
-adding 'spsdk_pyocd-0.3.2.dist-info/RECORD'
-removing build/bdist.macosx-11.3-arm64/wheel
-Successfully built spsdk_pyocd-0.3.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for spsdk_pyocd-0.3.2-py3-none-any.whl
-  - pyocd<0.37,>=0.35.1 not satisfied by version 0.38.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/437270
+base-commit: f7c8ea135741869895af97fbb7535be2589e6715
