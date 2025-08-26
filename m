@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.livekit-protocol: 1.0.12 -> 1.0.6
-Date: Tue, 26 Aug 2025 20:06:52 +0000
-Message-ID: <437250.patch.9f7a5070acaa@nixpkgs.nixlore.dev>
-In-Reply-To: <437250@nixpkgs.nixlore.dev>
-References: <437250@nixpkgs.nixlore.dev>
+Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
+Date: Tue, 26 Aug 2025 20:10:18 +0000
+Message-ID: <437208.c3225585351@nixpkgs.nixlore.dev>
+In-Reply-To: <437208@nixpkgs.nixlore.dev>
+References: <437208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437250/commits/9f7a5070acaa0fe3851233472d9a79f6b09117a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3225585351
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/livekit-protocol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The rule for `master` is usually 1k+ rebuilds
 
-diff --git a/pkgs/development/python-modules/livekit-protocol/default.nix b/pkgs/development/python-modules/livekit-protocol/default.nix
-index c2dfe95f1243..3146f6c9c2cf 100644
---- a/pkgs/development/python-modules/livekit-protocol/default.nix
-+++ b/pkgs/development/python-modules/livekit-protocol/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "livekit-protocol";
--  version = "1.0.12";
-+  version = "1.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "livekit";
-     repo = "python-sdks";
-     tag = "rtc-v${version}";
--    hash = "sha256-NfFlj44aRMA7oUXyIKljNdtb/2MLvjIJGcAvIGNbNxM=";
-+    hash = "sha256-iIqyfiWV6lH7t5n4Jk8faOn/HIg3/iWF8D7f9sAjhhg=";
-   };
- 
-   pypaBuildFlags = [ "livekit-protocol" ];
+Oh, OK. We will certainly have to update the contribution guidelines in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-causing-mass-rebuilds then. Also, it would make sense to adjust the labels slightly, because "501+" doesn't make much sense as a category anymore, then.
