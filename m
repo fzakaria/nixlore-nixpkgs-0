@@ -1,28 +1,19 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-heuristic-gc: bump to nix 2.30
-Date: Tue, 26 Aug 2025 07:56:33 +0000
-Message-ID: <437035.c3223045610@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 07:56:34 +0000
+Message-ID: <437035.r3154432486@nixpkgs.nixlore.dev>
 In-Reply-To: <437035@nixpkgs.nixlore.dev>
 References: <437035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437035#issuecomment-3223045610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437035#pullrequestreview-3154432486
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 437035`
-Commit: `31d6b53408a2ab69fb265ca9d3d94e0e8c35ce94`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-heuristic-gc
-- nix-heuristic-gc.dist
+Reviewed-by: me-and <me-and@users.noreply.github.com>
