@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-icon-theme: 2025-02-26 -> 2025-08-21
-Date: Tue, 26 Aug 2025 14:52:27 +0000
-Message-ID: <435604.merged.1756219947@nixpkgs.nixlore.dev>
-In-Reply-To: <435604@nixpkgs.nixlore.dev>
-References: <435604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flameshot: 13.0.1 -> 13.1.0
+Date: Tue, 26 Aug 2025 14:53:29 +0000
+Message-ID: <435558.merged.1756220009@nixpkgs.nixlore.dev>
+In-Reply-To: <435558@nixpkgs.nixlore.dev>
+References: <435558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435558
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c45fae48b5d0bc0390cc652351d35ba8c087736.
+Merged into master as 453b21b1392b7764d5d8a57527be2f334a6d7cbe.
