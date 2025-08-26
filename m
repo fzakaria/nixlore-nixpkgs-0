@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] instaloader: 4.14.2 -> 4.16.1
-Date: Tue, 26 Aug 2025 19:35:10 +0000
-Message-ID: <437239.patch.8ea8b9ac0520@nixpkgs.nixlore.dev>
-In-Reply-To: <437239@nixpkgs.nixlore.dev>
-References: <437239@nixpkgs.nixlore.dev>
+Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
+Date: Tue, 26 Aug 2025 19:37:38 +0000
+Message-ID: <437208.c3225495374@nixpkgs.nixlore.dev>
+In-Reply-To: <437208@nixpkgs.nixlore.dev>
+References: <437208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437239/commits/8ea8b9ac0520613dd60197159a408fab7bfb4e5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3225495374
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/instaloader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The "let's add changes to the nixos-test-driver to the _existing_ batching mechanism" only really makes sense if the kernel updates are more frequent than the nixos-test-driver changes.
 
-diff --git a/pkgs/by-name/in/instaloader/package.nix b/pkgs/by-name/in/instaloader/package.nix
-index ae8f3d09d73a..427652571a12 100644
---- a/pkgs/by-name/in/instaloader/package.nix
-+++ b/pkgs/by-name/in/instaloader/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "instaloader";
--  version = "4.14.2";
-+  version = "4.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "instaloader";
-     repo = "instaloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q5/lZ+BHnrod0vG/ZJw/5iJRKKaP3Gbns5yaZH0P2rE=";
-+    hash = "sha256-1+lEU+IjG7eZM0wCr4//bGrm0idU70KrAj0lQb2KzMY=";
-   };
- 
-   build-system = [
+I’m confused. By “changes to kernel packaging”, I mean things like https://github.com/NixOS/nixpkgs/pull/423933 that want to be batched with update PRs like https://github.com/NixOS/nixpkgs/pull/435344. Those are relatively rare compared to changes to stuff that affects the test driver, I think, so the main thing that is being *batched* on the branch would not be kernel updates. As I said, kernel updates happen on a roughly weekly basis, so things like QEMU and `ruff` can hit the channels much more quickly batched together with kernels than they could going into `staging`. So I guess I would say that the rough defining batching criteria is rebuilding NixOS tests – whether by changing things that are used on all NixOS systems or by changing the test driver itself – and that kernel updates just happen to be the PRs that will always be catching the train (and will be the trigger for merging into `master`).
+
+> But maybe most of the changes about the test driver are actually about some of the packages involved, in which case using the pinned nixpkgs doesn't make sense.
+
+Packaging changes have certainly broken the test driver, yeah. IIRC I merged a structured attributes PR from you that did so. But I think that was `staging` stuff, so it may not have helped anyway.
