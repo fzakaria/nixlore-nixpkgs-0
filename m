@@ -1,63 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tyro: 0.9.27 -> 0.9.28
-Date: Tue, 26 Aug 2025 10:09:05 +0000
-Message-ID: <437064.c3223519408@nixpkgs.nixlore.dev>
-In-Reply-To: <437064@nixpkgs.nixlore.dev>
-References: <437064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: 3.4.8 -> 3.4.10
+Date: Tue, 26 Aug 2025 10:09:38 +0000
+Message-ID: <437072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437064#issuecomment-3223519408
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437072
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/projectdiscovery/nuclei/compare/v3.4.8...v3.4.10
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.4.10
 
-Command: `nixpkgs-review pr 437064`
+## Things done
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17234684798
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 2 packages failed to build:
-
-- python312Packages.unsloth
-- python312Packages.unsloth.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.unsloth
-- python312Packages.unsloth.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.tyro
-- python312Packages.tyro.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/437072
+base-commit: bd95af6f35d8fd7786dee7897ee826a3d2284689
