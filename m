@@ -1,25 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vdirsyncer: fix test
-Date: Tue, 26 Aug 2025 15:04:54 +0000
-Message-ID: <437045.rc2301302001@nixpkgs.nixlore.dev>
-In-Reply-To: <437045.rc2301244398@nixpkgs.nixlore.dev>
-References: <437045@nixpkgs.nixlore.dev> <437045.rc2301244398@nixpkgs.nixlore.dev>
+Subject: Re: glitchtip: fails to start on 25.05
+Date: Tue, 26 Aug 2025 15:11:16 +0000
+Message-ID: <436831.closed.1756221076@nixpkgs.nixlore.dev>
+In-Reply-To: <436831@nixpkgs.nixlore.dev>
+References: <436831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437045#discussion_r2301302001
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436831
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-> @@ -38,6 +39,14 @@ buildPythonPackage rec {
->      hash = "sha256-5DeFH+uYXew1RGVPj5z23RCbCwP34ZlWCGYDCS/+so8=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      # fix event_loop missing
-> +      url = "https://github.com/pimutils/vdirsyncer/commit/164559ad7a95ed795ce4ae8d9b287bd27704742d.patch";
-
-we prefer revs over pr numbers, but adding the pr link as a comment is always nice :+1:
+Closed.
