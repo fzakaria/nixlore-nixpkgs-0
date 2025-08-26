@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bkcharts: drop
-Date: Tue, 26 Aug 2025 00:13:23 +0000
-Message-ID: <436944.reopened.1756167203@nixpkgs.nixlore.dev>
-In-Reply-To: <436944@nixpkgs.nixlore.dev>
-References: <436944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: fix missing dependencies
+Date: Tue, 26 Aug 2025 00:15:31 +0000
+Message-ID: <436950.closed.1756167331@nixpkgs.nixlore.dev>
+In-Reply-To: <436950@nixpkgs.nixlore.dev>
+References: <436950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436944
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436950
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
