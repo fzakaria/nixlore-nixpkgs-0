@@ -1,15 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] github-runner: 2.327.1 -> 2.328.0
-Date: Tue, 26 Aug 2025 16:59:12 +0000
-Message-ID: <436104.merged.1756227552@nixpkgs.nixlore.dev>
-In-Reply-To: <436104@nixpkgs.nixlore.dev>
-References: <436104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nmgui: init at 1.0.0
+Date: Tue, 26 Aug 2025 17:04:35 +0000
+Message-ID: <436160.c3225021684@nixpkgs.nixlore.dev>
+In-Reply-To: <436160@nixpkgs.nixlore.dev>
+References: <436160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436104
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436160#issuecomment-3225021684
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 08e508284687e02abd9ab2374455cc91904ef21e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436160`
+Commit: `663e9e86e7ffa4c36e0d5019c89a8be28dbe8e3c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nmgui
+- python312Packages.nmcli
+- python312Packages.nmcli.dist
+- python313Packages.nmcli
+- python313Packages.nmcli.dist
