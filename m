@@ -1,46 +1,56 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.langgraph*: fix bad bulk update, add `skipBulkUpdate=true`
-Date: Tue, 26 Aug 2025 17:05:34 +0000
-Message-ID: <437178.c3225024352@nixpkgs.nixlore.dev>
-In-Reply-To: <437178@nixpkgs.nixlore.dev>
-References: <437178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] slade{,-unstable}: move to by-name; refactor; adopt
+Date: Tue, 26 Aug 2025 17:11:46 +0000
+Message-ID: <437187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437178#issuecomment-3225024352
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437187
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`slade` will refuse to build due to `freeimage` being unsupported.
+`slade-unstable` is not affected since `freeimage` has been replaced in the master branch.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 437178`
-Commit: `6be0efbc906e6ff97c756ee3eccf974f835a262e`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 20 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-cli
-- python312Packages.langgraph-cli.dist
-- python312Packages.langgraph-runtime-inmem
-- python312Packages.langgraph-runtime-inmem.dist
-- python312Packages.langgraph-sdk
-- python312Packages.langgraph-sdk.dist
-- python312Packages.langgraph.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-sdk
-- python313Packages.langgraph-sdk.dist
-- python313Packages.langgraph.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437187
+base-commit: 5333e7414252ddb1edbbaa7b2d38110e8b421693
