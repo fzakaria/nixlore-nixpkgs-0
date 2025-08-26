@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Tue, 26 Aug 2025 03:21:53 +0000
-Message-ID: <436806.rc2299640014@nixpkgs.nixlore.dev>
-In-Reply-To: <436806.rc2298545895@nixpkgs.nixlore.dev>
-References: <436806@nixpkgs.nixlore.dev> <436806.rc2298545895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mono{4,5}: remove
+Date: Tue, 26 Aug 2025 03:24:48 +0000
+Message-ID: <436991.r3153736496@nixpkgs.nixlore.dev>
+In-Reply-To: <436991@nixpkgs.nixlore.dev>
+References: <436991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2299640014
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436991#pullrequestreview-3153736496
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    downloadPage = "https://github.com/Anuken/animdustry/releases";
-> +    description = "Anime gacha rhythm game";
-> +    longDescription = ''
-> +      the anime gacha bullet hell rhythm game;
-> +      created as a mindustry april 1st event";
-> +    '';
-> +    sourceProvenance = with sourceTypes; [ fromSource ];
-> +    license = licenses.gpl3;
-
-I see, alright.
+We may want a release note for this one?
