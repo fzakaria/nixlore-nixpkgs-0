@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fcitx5-chinese-addons: disable WebEngine support on qt5 to unbreak
-Date: Tue, 26 Aug 2025 20:07:39 +0000
-Message-ID: <436892.c3225576513@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 20:09:39 +0000
+Message-ID: <436892.c3225583170@nixpkgs.nixlore.dev>
 In-Reply-To: <436892@nixpkgs.nixlore.dev>
 References: <436892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436892#issuecomment-3225576513
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436892#issuecomment-3225583170
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, https://github.com/NixOS/nixpkgs/pull/417815
+Yeah i just saw, that is the better (and more thorough!) fix, thank you
