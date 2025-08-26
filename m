@@ -1,45 +1,56 @@
-From: "Colin" <colin@uninsane.org>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwvucontrol: fix cross compilation
-Date: Tue, 26 Aug 2025 08:53:00 +0000
-Message-ID: <437056.patch.4ff411c4b7e4@nixpkgs.nixlore.dev>
-In-Reply-To: <437056@nixpkgs.nixlore.dev>
-References: <437056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] choose: 1.3.6 -> 1.3.7
+Date: Tue, 26 Aug 2025 09:09:29 +0000
+Message-ID: <437057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437056/commits/4ff411c4b7e425a77a79bc7bc5ddd6618fe737a0
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437057
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pw/pwvucontrol/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-diff --git a/pkgs/by-name/pw/pwvucontrol/package.nix b/pkgs/by-name/pw/pwvucontrol/package.nix
-index 47fcecde48b7..35dab5a2f0e9 100644
---- a/pkgs/by-name/pw/pwvucontrol/package.nix
-+++ b/pkgs/by-name/pw/pwvucontrol/package.nix
-@@ -57,6 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-oQSH4P9WxvkXZ53KM5ZoRAZyQFt60Zz7guBbgT1iiBk=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace src/meson.build --replace-fail \
-+      "'src' / rust_target / meson.project_name()," \
-+      "'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name(),"
-+  '';
-+
-   nativeBuildInputs = [
-     cargo
-     desktop-file-utils
-@@ -80,6 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
-     wireplumber_0_4
-   ];
- 
-+  # For https://github.com/saivert/pwvucontrol/blob/7bf43c746cd49fffbfb244ac4474742c6b3737a9/src/meson.build#L45-L46
-+  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-+
-   meta = {
-     description = "Pipewire Volume Control";
-     homepage = "https://github.com/saivert/pwvucontrol";
+## Things done
+Diff: https://github.com/theryangeary/choose/compare/v1.3.6...v1.3.7
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437057
+base-commit: 91865b5276419c3750153d7cdfe9fc447f857ef4
