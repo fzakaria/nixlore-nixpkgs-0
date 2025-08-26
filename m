@@ -1,58 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.multidict: 6.6.3 -> 6.6.4
-Date: Tue, 26 Aug 2025 22:59:23 +0000
-Message-ID: <437321.patch.b7f63e35c912@nixpkgs.nixlore.dev>
-In-Reply-To: <437321@nixpkgs.nixlore.dev>
-References: <437321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20250722 -> 20250822
+Date: Tue, 26 Aug 2025 22:59:31 +0000
+Message-ID: <437131.merged.1756249171@nixpkgs.nixlore.dev>
+In-Reply-To: <437131@nixpkgs.nixlore.dev>
+References: <437131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437321/commits/b7f63e35c912a5c6db109b268714f9a8992bb5da
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437131
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/multidict/compare/v6.6.3...v6.6.4
-
-Changelog: https://github.com/aio-libs/multidict/blob/v6.6.4/CHANGES.rst
----
- pkgs/development/python-modules/multidict/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
-index c0c053d498bc..a35bbdbee805 100644
---- a/pkgs/development/python-modules/multidict/default.nix
-+++ b/pkgs/development/python-modules/multidict/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   buildPythonPackage,
-   objgraph,
-+  psutil,
-   pytestCheckHook,
-   pytest-codspeed,
-   pytest-cov-stub,
-@@ -14,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "multidict";
--  version = "6.6.3";
-+  version = "6.6.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "multidict";
-     tag = "v${version}";
--    hash = "sha256-AB35kVgKizzPi3r4tDVQ7vI50Xsb2BeBp3rFh+UOXQc=";
-+    hash = "sha256-Ewxwz+0Y8pXJpHobLxrV7cuA9fsAaawWmW9XoEg7dxU=";
-   };
- 
-   postPatch = ''
-@@ -44,6 +45,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     objgraph
-+    psutil
-     pytestCheckHook
-     pytest-codspeed
-     pytest-cov-stub
+Merged into master as 0a4f08a1d475fd52df3a9f5b4a9473edc704ec16.
