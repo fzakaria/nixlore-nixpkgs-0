@@ -1,33 +1,33 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] font-bh-75dpi: refactor, move to pkgs/by-name & rename from xorg.fontbh75dpi
-Date: Tue, 26 Aug 2025 14:24:29 +0000
-Message-ID: <437127.patch.14cf636039e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] font-bh-lucidatypewriter-100dpi: refactor, move to pkgs/by-name & rename from xorg.fontbhlucidatypewriter100dpi
+Date: Tue, 26 Aug 2025 14:24:30 +0000
+Message-ID: <437127.patch.7abbe6b31ef7@nixpkgs.nixlore.dev>
 In-Reply-To: <437127@nixpkgs.nixlore.dev>
 References: <437127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437127/commits/14cf636039e48082bc98432798cc4ad9444f47dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437127/commits/7abbe6b31ef74a20b96405abaf09c4a0773d3f44
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the package output doesn't change
+this doesn't change the package output'
 ---
- pkgs/by-name/fo/font-bh-75dpi/package.nix     | 51 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 43 +---------------
+ .../package.nix                               | 52 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 43 +--------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 55 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-bh-75dpi/package.nix
+ 5 files changed, 56 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/fo/font-bh-lucidatypewriter-100dpi/package.nix
 
-diff --git a/pkgs/by-name/fo/font-bh-75dpi/package.nix b/pkgs/by-name/fo/font-bh-75dpi/package.nix
+diff --git a/pkgs/by-name/fo/font-bh-lucidatypewriter-100dpi/package.nix b/pkgs/by-name/fo/font-bh-lucidatypewriter-100dpi/package.nix
 new file mode 100644
-index 000000000000..f639da44cfbe
+index 000000000000..d25eabfe905a
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-bh-75dpi/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/fo/font-bh-lucidatypewriter-100dpi/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  stdenv,
@@ -39,12 +39,12 @@ index 000000000000..f639da44cfbe
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-bh-75dpi";
++  pname = "font-bh-lucidatypewriter-100dpi";
 +  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/font-bh-75dpi-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-YCbYwHNWPdPLtIeNAHbu2XDeur0hQjs7Yd2QRBuefNo=";
++    url = "mirror://xorg/individual/font/font-bh-lucidatypewriter-100dpi-${finalAttrs.version}.tar.xz";
++    hash = "sha256-duwJ7aQJSinUe5HPWcProinI99HKa64qu7P5JeM96PI=";
 +  };
 +
 +  strictDeps = true;
@@ -72,39 +72,40 @@ index 000000000000..f639da44cfbe
 +  };
 +
 +  meta = {
-+    description = "Luxi 75dpi pcf fonts";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/bh-75dpi";
-+    license = lib.licenses.unfreeRedistributable;
++    description = "Lucida Sans Typewriter 100dpi pcf fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/bh-lucidatypewriter-100dpi";
++    # no license just a copyright notice
++    license = lib.licenses.unfree;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 8e2759acc1cb..568ff545aafd 100644
+index 568ff545aafd..685603d467a3 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -4,6 +4,7 @@
-   bdftopcf,
+@@ -5,6 +5,7 @@
    font-alias,
    font-bh-100dpi,
-+  font-bh-75dpi,
+   font-bh-75dpi,
++  font-bh-lucidatypewriter-100dpi,
    font-bh-ttf,
    font-bh-type1,
    font-encodings,
-@@ -120,6 +121,7 @@ self: with self; {
-   encodings = font-encodings;
+@@ -122,6 +123,7 @@ self: with self; {
    fontalias = font-alias;
    fontbh100dpi = font-bh-100dpi;
-+  fontbh75dpi = font-bh-75dpi;
+   fontbh75dpi = font-bh-75dpi;
++  fontbhlucidatypewriter100dpi = font-bh-lucidatypewriter-100dpi;
    fontbhttf = font-bh-ttf;
    fontbhtype1 = font-bh-type1;
    fontmuttmisc = font-mutt-misc;
-@@ -536,47 +538,6 @@ self: with self; {
+@@ -538,47 +540,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fontbh75dpi = callPackage (
+-  fontbhlucidatypewriter100dpi = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -115,12 +116,12 @@ index 8e2759acc1cb..568ff545aafd 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "font-bh-75dpi";
+-      pname = "font-bh-lucidatypewriter-100dpi";
 -      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/font-bh-75dpi-1.0.4.tar.xz";
--        sha256 = "1nkwkqdl946xc4xknhi1pnxdww6rxrv013c7nk5x6ganfg0dh9k0";
+-        url = "mirror://xorg/individual/font/font-bh-lucidatypewriter-100dpi-1.0.4.tar.xz";
+-        sha256 = "1wp87pijbydkpcmawsyas7vwhad2xg1mkkwigga2jjh9lknhkv3n";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -145,49 +146,49 @@ index 8e2759acc1cb..568ff545aafd 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontbhlucidatypewriter100dpi = callPackage (
+   fontbhlucidatypewriter75dpi = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 08c557c60974..f025450bddc9 100755
+index f025450bddc9..40b2c2ec1e4e 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -320,6 +320,7 @@ print OUT <<EOF;
-   bdftopcf,
+@@ -321,6 +321,7 @@ print OUT <<EOF;
    font-alias,
    font-bh-100dpi,
-+  font-bh-75dpi,
+   font-bh-75dpi,
++  font-bh-lucidatypewriter-100dpi,
    font-bh-ttf,
    font-bh-type1,
    font-encodings,
-@@ -436,6 +437,7 @@ self: with self; {
-   encodings = font-encodings;
+@@ -438,6 +439,7 @@ self: with self; {
    fontalias = font-alias;
    fontbh100dpi = font-bh-100dpi;
-+  fontbh75dpi = font-bh-75dpi;
+   fontbh75dpi = font-bh-75dpi;
++  fontbhlucidatypewriter100dpi = font-bh-lucidatypewriter-100dpi;
    fontbhttf = font-bh-ttf;
    fontbhtype1 = font-bh-type1;
    fontmuttmisc = font-mutt-misc;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index afeb0a04ac44..5c4ec3731aa5 100644
+index 5c4ec3731aa5..15c46a6434f8 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1023,7 +1023,6 @@ self: super:
-       "fontadobeutopia100dpi"
-       "fontadobeutopia75dpi"
-       "fontibmtype1"
--      "fontbh75dpi"
+@@ -1026,7 +1026,6 @@ self: super:
  
        # Bigelow & Holmes fonts
        # https://www.x.org/releases/current/doc/xorg-docs/License.html#Bigelow_Holmes_Inc_and_URW_GmbH_Luxi_font_license
+-      "fontbhlucidatypewriter100dpi"
+       "fontbhlucidatypewriter75dpi"
+     ];
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index e1800e31eeed..8ca724bf04ce 100644
+index 8ca724bf04ce..09669e27ea1b 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -99,7 +99,6 @@ mirror://xorg/individual/font/font-adobe-utopia-75dpi-1.0.5.tar.xz
- mirror://xorg/individual/font/font-adobe-utopia-100dpi-1.0.5.tar.xz
+@@ -100,7 +100,6 @@ mirror://xorg/individual/font/font-adobe-utopia-100dpi-1.0.5.tar.xz
  mirror://xorg/individual/font/font-adobe-utopia-type1-1.0.5.tar.xz
  mirror://xorg/individual/font/font-arabic-misc-1.0.4.tar.xz
--mirror://xorg/individual/font/font-bh-75dpi-1.0.4.tar.xz
  mirror://xorg/individual/font/font-bh-lucidatypewriter-75dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bh-lucidatypewriter-100dpi-1.0.4.tar.xz
+-mirror://xorg/individual/font/font-bh-lucidatypewriter-100dpi-1.0.4.tar.xz
  mirror://xorg/individual/font/font-bitstream-75dpi-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bitstream-100dpi-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bitstream-speedo-1.0.2.tar.gz
