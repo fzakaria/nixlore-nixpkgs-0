@@ -1,43 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.onnxconverter-common: 1.15.0 -> 0.16.0
-Date: Tue, 26 Aug 2025 22:14:08 +0000
-Message-ID: <437307.patch.5c980855c5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.crewai: 0.175.0 -> 0.186.1
+Date: Tue, 26 Aug 2025 22:14:09 +0000
+Message-ID: <437307.patch.f68891f1c059@nixpkgs.nixlore.dev>
 In-Reply-To: <437307@nixpkgs.nixlore.dev>
 References: <437307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307/commits/5c980855c5e0f67593a6fae39678fca3f1f77917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307/commits/f68891f1c05930ef02b561c9ac93bce34dc3c1e2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/onnxconverter-common/compare/v1.15.0...v0.16.0
+Diff: https://github.com/crewAIInc/crewAI/compare/0.175.0...0.186.1
 
-Changelog: https://github.com/microsoft/onnxconverter-common/releases/tag/v0.16.0
+Changelog: https://github.com/crewAIInc/crewAI/releases/tag/0.186.1
 ---
- .../python-modules/onnxconverter-common/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/crewai/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
-index f1abe38004fd..69856d6e2fe8 100644
---- a/pkgs/development/python-modules/onnxconverter-common/default.nix
-+++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
+index 2ea81b677222..2a33fd45a1be 100644
+--- a/pkgs/development/python-modules/crewai/default.nix
++++ b/pkgs/development/python-modules/crewai/default.nix
+@@ -44,14 +44,14 @@
  
  buildPythonPackage rec {
-   pname = "onnxconverter-common";
--  version = "1.15.0";
-+  version = "0.16.0";
- 
+   pname = "crewai";
+-  version = "0.175.0";
++  version = "0.186.1";
    pyproject = true;
  
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "onnxconverter-common";
-     tag = "v${version}";
--    hash = "sha256-e4rk1qTTSEFu+g/cP+RmMUqxkBQfodIpr2CVK24DPv4=";
-+    hash = "sha256-M62mbIqFwnPdRlf6J8DrNRhLH0uHns51K/pWnWLxI5Q=";
+   src = fetchFromGitHub {
+     owner = "crewAIInc";
+     repo = "crewAI";
+     tag = version;
+-    hash = "sha256-F1hw8MTQDA6eW9Rw+MdV3hJHiTuj1SHwu2c39KirPnI=";
++    hash = "sha256-rSVIbRATMq0cfMdgR/+/tNjij0Sk/ErWipy0m8hKvr4=";
    };
  
-   build-system = [
+   build-system = [ hatchling ];
+@@ -60,6 +60,7 @@ buildPythonPackage rec {
+     "chromadb"
+     "json-repair"
+     "litellm"
++    "onnxruntime"
+     "portalocker"
+     "pyvis"
+   ];
