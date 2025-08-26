@@ -1,25 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkminer: fix desktop file
-Date: Tue, 26 Aug 2025 21:09:51 +0000
-Message-ID: <434781.rc2302151382@nixpkgs.nixlore.dev>
-In-Reply-To: <434781.rc2301737256@nixpkgs.nixlore.dev>
-References: <434781@nixpkgs.nixlore.dev> <434781.rc2301737256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 1.7.6 -> 1.7.7
+Date: Tue, 26 Aug 2025 21:39:38 +0000
+Message-ID: <434868.r3157389083@nixpkgs.nixlore.dev>
+In-Reply-To: <434868@nixpkgs.nixlore.dev>
+References: <434868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434781#discussion_r2302151382
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434868#pullrequestreview-3157389083
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/networkminer/package.nix b/pkgs/by-name/ne/networkminer/package.nix
-> @@ -39,6 +39,10 @@ buildDotnetModule rec {
->      # Embedded base64-encoded app icon in resx fails to parse. Delete it
->      sed -zi 's|<data name="$this.Icon".*</data>||g' NetworkMiner/NamedPipeForm.resx
->      sed -zi 's|<data name="$this.Icon".*</data>||g' NetworkMiner/UpdateCheck.resx
-> +
-> +    # Remove the first three (corrupted) bytes for the desktop file.
-> +    tail --bytes +4 NetworkMiner/NetworkMiner.desktop > tmp
-> +    mv tmp NetworkMiner/NetworkMiner.desktop
+Approved.
 
-elegant!
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
