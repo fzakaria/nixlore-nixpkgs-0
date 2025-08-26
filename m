@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] font-adobe-100dpi: refactor, move to pkgs/by-name and rename from xorg.fontadobe100dpi
-Date: Tue, 26 Aug 2025 13:16:38 +0000
-Message-ID: <437110.patch.75bd8c83ce67@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] font-adobe-utopia-100dpi: refactor, move to pkgs/by-name and rename from xorg.fontadobeutopia100dpi
+Date: Tue, 26 Aug 2025 13:16:39 +0000
+Message-ID: <437110.patch.0861e46c26e2@nixpkgs.nixlore.dev>
 In-Reply-To: <437110@nixpkgs.nixlore.dev>
 References: <437110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437110/commits/75bd8c83ce6719eac6610cc893cbcff482ee54f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437110/commits/0861e46c26e298dc9833f6a0465dec952e477432
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,39 @@ relevant changes:
 - font is now in $out/share/fonts/X11 instead of $out/lib/X11/fonts
   i have no idea why fonts would be in lib, so lets see if this breaks
   anything
-
-this also fixes one occasion i could find in nixpkgs where the font path was relevant
+- font is now under the license adobeUtopia (recognised by SPDX) instead
+  of unfreeRedistributable
 ---
- pkgs/by-name/fo/font-adobe-100dpi/package.nix | 51 +++++++++++++++++++
- pkgs/by-name/xd/xdummy/package.nix            |  2 +-
+ lib/licenses.nix                              |  5 ++
+ .../fo/font-adobe-utopia-100dpi/package.nix   | 51 +++++++++++++++++++
  pkgs/servers/x11/xorg/default.nix             | 43 +---------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 56 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-adobe-100dpi/package.nix
+ 6 files changed, 60 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/fo/font-adobe-utopia-100dpi/package.nix
 
-diff --git a/pkgs/by-name/fo/font-adobe-100dpi/package.nix b/pkgs/by-name/fo/font-adobe-100dpi/package.nix
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 4e42b57a4b13..dd0123cd9f32 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -64,6 +64,11 @@ lib.mapAttrs mkLicense (
+       free = false;
+     };
+ 
++    adobeUtopia = {
++      fullName = "Adobe Utopia Font License";
++      spdxId = "Adobe-Utopia";
++    };
++
+     afl20 = {
+       spdxId = "AFL-2.0";
+       fullName = "Academic Free License v2.0";
+diff --git a/pkgs/by-name/fo/font-adobe-utopia-100dpi/package.nix b/pkgs/by-name/fo/font-adobe-utopia-100dpi/package.nix
 new file mode 100644
-index 000000000000..3acef2334674
+index 000000000000..1de4bd26fc0e
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-adobe-100dpi/package.nix
++++ b/pkgs/by-name/fo/font-adobe-utopia-100dpi/package.nix
 @@ -0,0 +1,51 @@
 +{
 +  lib,
@@ -44,12 +61,12 @@ index 000000000000..3acef2334674
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-adobe-100dpi";
-+  version = "1.0.4";
++  pname = "font-adobe-utopia-100dpi";
++  version = "1.0.5";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/font-adobe-100dpi-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-tnr/RF4FYyjVP5cy05iE9V3Y0wP8Ja89u6M6i6NanM8=";
++    url = "mirror://xorg/individual/font/font-adobe-utopia-100dpi-${finalAttrs.version}.tar.xz";
++    hash = "sha256-+4TsKXqQaXNUjKWbfG2uqtISRL7F0/sefJPfXvQ7Aks=";
 +  };
 +
 +  strictDeps = true;
@@ -77,52 +94,39 @@ index 000000000000..3acef2334674
 +  };
 +
 +  meta = {
-+    description = "Adobe 100dpi pcf fonts";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/adobe-100dpi";
-+    license = lib.licenses.hpndSellVariant; # plus a trademark that doesn't change the license
++    description = "Adobe Utopia 100dpi pcf fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/adobe-utopia-100dpi";
++    license = lib.licenses.adobeUtopia;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
-diff --git a/pkgs/by-name/xd/xdummy/package.nix b/pkgs/by-name/xd/xdummy/package.nix
-index df0911e1299f..33b8087ad225 100644
---- a/pkgs/by-name/xd/xdummy/package.nix
-+++ b/pkgs/by-name/xd/xdummy/package.nix
-@@ -30,7 +30,7 @@ let
-       ModulePath "${xorg.xf86videodummy}/lib/xorg/modules"
-       XkbDir "${xkeyboard_config}/share/X11/xkb"
-       FontPath "${xorg.fontadobe75dpi}/share/fonts/X11/75dpi"
--      FontPath "${xorg.fontadobe100dpi}/lib/X11/fonts/100dpi"
-+      FontPath "${xorg.fontadobe100dpi}/share/fonts/X11/100dpi"
-       FontPath "${xorg.fontmiscmisc}/lib/X11/fonts/misc"
-       FontPath "${xorg.fontcursormisc}/lib/X11/fonts/misc"
-     ${lib.optionalString unfreeFonts ''
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index c13ec42c4435..08de18866e42 100644
+index 08de18866e42..99ae83504c7f 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2,6 +2,7 @@
- {
-   lib,
+@@ -4,6 +4,7 @@
    bdftopcf,
-+  font-adobe-100dpi,
+   font-adobe-100dpi,
    font-adobe-75dpi,
++  font-adobe-utopia-100dpi,
    font-alias,
    font-bh-ttf,
-@@ -118,6 +119,7 @@ self: with self; {
-     xwud
-     ;
+   font-bh-type1,
+@@ -121,6 +122,7 @@ self: with self; {
    encodings = font-encodings;
-+  fontadobe100dpi = font-adobe-100dpi;
+   fontadobe100dpi = font-adobe-100dpi;
    fontadobe75dpi = font-adobe-75dpi;
++  fontadobeutopia100dpi = font-adobe-utopia-100dpi;
    fontalias = font-alias;
    fontbhttf = font-bh-ttf;
-@@ -294,47 +296,6 @@ self: with self; {
+   fontbhtype1 = font-bh-type1;
+@@ -296,47 +298,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fontadobe100dpi = callPackage (
+-  fontadobeutopia100dpi = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -133,12 +137,12 @@ index c13ec42c4435..08de18866e42 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "font-adobe-100dpi";
--      version = "1.0.4";
+-      pname = "font-adobe-utopia-100dpi";
+-      version = "1.0.5";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/font-adobe-100dpi-1.0.4.tar.xz";
--        sha256 = "1kwwbaiqnfm3pcysy9gw0g9xhpgmhjcd6clp7zajhqq5br2gyymn";
+-        url = "mirror://xorg/individual/font/font-adobe-utopia-100dpi-1.0.5.tar.xz";
+-        sha256 = "0jq27gs5xpwkghggply5pr215lmamrnpr6x5iia76schg8lyr17v";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -163,37 +167,49 @@ index c13ec42c4435..08de18866e42 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontadobeutopia100dpi = callPackage (
+   fontadobeutopia75dpi = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 240fd3d930d1..a26b9705523c 100755
+index a26b9705523c..ea34ad787bf7 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -318,6 +318,7 @@ print OUT <<EOF;
- {
-   lib,
+@@ -320,6 +320,7 @@ print OUT <<EOF;
    bdftopcf,
-+  font-adobe-100dpi,
+   font-adobe-100dpi,
    font-adobe-75dpi,
++  font-adobe-utopia-100dpi,
    font-alias,
    font-bh-ttf,
-@@ -434,6 +435,7 @@ self: with self; {
-     xwud
-     ;
+   font-bh-type1,
+@@ -437,6 +438,7 @@ self: with self; {
    encodings = font-encodings;
-+  fontadobe100dpi = font-adobe-100dpi;
+   fontadobe100dpi = font-adobe-100dpi;
    fontadobe75dpi = font-adobe-75dpi;
++  fontadobeutopia100dpi = font-adobe-utopia-100dpi;
    fontalias = font-alias;
    fontbhttf = font-bh-ttf;
+   fontbhtype1 = font-bh-type1;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index df416c019038..83442a2efd06 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1020,7 +1020,6 @@ self: super:
+     # unfree but redistributable
+     redist = [
+       "fontadobeutopiatype1"
+-      "fontadobeutopia100dpi"
+       "fontadobeutopia75dpi"
+       "fontibmtype1"
+       "fontbh100dpi"
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 01923915607d..56cb2f8dc545 100644
+index 56cb2f8dc545..f39883ed0fdd 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -93,7 +93,6 @@ mirror://xorg/individual/driver/xf86-video-vesa-2.6.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-vmware-13.4.0.tar.xz
+@@ -94,7 +94,6 @@ mirror://xorg/individual/driver/xf86-video-vmware-13.4.0.tar.xz
  mirror://xorg/individual/driver/xf86-video-voodoo-1.2.6.tar.xz
  mirror://xorg/individual/driver/xf86-video-wsfb-0.4.0.tar.bz2
--mirror://xorg/individual/font/font-adobe-100dpi-1.0.4.tar.xz
  mirror://xorg/individual/font/font-adobe-utopia-75dpi-1.0.5.tar.xz
- mirror://xorg/individual/font/font-adobe-utopia-100dpi-1.0.5.tar.xz
+-mirror://xorg/individual/font/font-adobe-utopia-100dpi-1.0.5.tar.xz
  mirror://xorg/individual/font/font-adobe-utopia-type1-1.0.5.tar.xz
+ mirror://xorg/individual/font/font-arabic-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-bh-75dpi-1.0.4.tar.xz
