@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 3.2.1 to 3.3.0
-Date: Tue, 26 Aug 2025 14:03:30 +0000
-Message-ID: <436885.c3224313020@nixpkgs.nixlore.dev>
-In-Reply-To: <436885@nixpkgs.nixlore.dev>
-References: <436885@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: git-branchless (Rust)
+Date: Tue, 26 Aug 2025 14:05:37 +0000
+Message-ID: <437051.c3224321101@nixpkgs.nixlore.dev>
+In-Reply-To: <437051@nixpkgs.nixlore.dev>
+References: <437051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436885#issuecomment-3224313020
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437051#issuecomment-3224321101
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really like the idea of signing the backported commits. Seems pretty simple too.
+Yeah this seems to be an upstream^2 bug (^2 because the issue originates from a third party crate the git-branchless itself depends on). I have no idea how this can be fixed downstream by us other than using an older rust compiler - which cannot be easily achieved since Nixpkgs only provide the latest stable rustc.
+
+I will see if there is any workaround since I myself heavily depend on git-branchless.
