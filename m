@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-sat: 0.1.8.dev17 -> 0.1.8.dev20
-Date: Tue, 26 Aug 2025 15:49:57 +0000
-Message-ID: <436751.merged.1756223397@nixpkgs.nixlore.dev>
-In-Reply-To: <436751@nixpkgs.nixlore.dev>
-References: <436751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 5.20.0 -> 5.20.1
+Date: Tue, 26 Aug 2025 15:51:45 +0000
+Message-ID: <436982.c3224771298@nixpkgs.nixlore.dev>
+In-Reply-To: <436982@nixpkgs.nixlore.dev>
+References: <436982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436751
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436982#issuecomment-3224771298
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f126df6d27ccfdd20ad8c7fb4edfdc92a31a8191.
+This update actually requires a electron update
