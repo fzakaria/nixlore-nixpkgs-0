@@ -1,95 +1,57 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop gm6k
-Date: Tue, 26 Aug 2025 11:10:04 +0000
-Message-ID: <437082.patch.699e441c42dc@nixpkgs.nixlore.dev>
-In-Reply-To: <437082@nixpkgs.nixlore.dev>
-References: <437082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccache: Add meta.mainProgram to links
+Date: Tue, 26 Aug 2025 11:11:35 +0000
+Message-ID: <437083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437082/commits/699e441c42dc391a1ff0b8731d2a7a5af975ae54
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437083
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not actively maintaining their packages. While there is *some* activity
-on GitHub and in the Nixpkgs repo, none of that is related to
-maintaining the packages they're listed for.
+Inherit meta.mainProgram from unwrappedCC, which should have meta.mainProgram set.
 
-The contribution guidelines say:
+Fixes #437074
 
-> We would typically look at it if we notice that the author hasn't
-reacted to package-related notifications for more than 3 months.
+## Things done
 
-There has been no activity on 5 update PRs to `minetest-mapserver`.
-`luci-go` is 10 months outdated, with a lot of activity upstream and
-failing to build since March this year.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix                      | 4 ----
- pkgs/by-name/al/alsa-lib-with-plugins/package.nix    | 1 -
- pkgs/by-name/lu/luci-go/package.nix                  | 1 -
- pkgs/by-name/mi/minetest-mapserver/package.nix       | 1 -
- pkgs/development/python-modules/pyldavis/default.nix | 1 -
- 5 files changed, 8 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 388a3a8a1332..d3477161efbe 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9434,10 +9434,6 @@
-     githubId = 47015416;
-     name = "globule655";
-   };
--  gm6k = {
--    email = "nix@quidecco.pl";
--    name = "Isidor Zeuner";
--  };
-   gmacon = {
-     name = "George Macon";
-     matrix = "@gmacon:matrix.org";
-diff --git a/pkgs/by-name/al/alsa-lib-with-plugins/package.nix b/pkgs/by-name/al/alsa-lib-with-plugins/package.nix
-index fb634fa5195e..d1d397132ba5 100644
---- a/pkgs/by-name/al/alsa-lib-with-plugins/package.nix
-+++ b/pkgs/by-name/al/alsa-lib-with-plugins/package.nix
-@@ -19,7 +19,6 @@ runCommand "${alsa-lib.pname}-${alsa-lib.version}"
-       description = "Wrapper to ease access to ALSA plugins";
-       mainProgram = "aserver";
-       platforms = platforms.linux;
--      maintainers = with maintainers; [ gm6k ];
-     };
-     outputs = alsa-lib.outputs;
-   }
-diff --git a/pkgs/by-name/lu/luci-go/package.nix b/pkgs/by-name/lu/luci-go/package.nix
-index b48f09c251ea..f92ead2934e1 100644
---- a/pkgs/by-name/lu/luci-go/package.nix
-+++ b/pkgs/by-name/lu/luci-go/package.nix
-@@ -45,6 +45,5 @@ buildGoModule {
-     homepage = "${git-repo}/";
-     changelog = "${git-repo}/+log?s=${commit}";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ gm6k ];
-   };
- }
-diff --git a/pkgs/by-name/mi/minetest-mapserver/package.nix b/pkgs/by-name/mi/minetest-mapserver/package.nix
-index f64d4fe658c2..34a2576deb50 100644
---- a/pkgs/by-name/mi/minetest-mapserver/package.nix
-+++ b/pkgs/by-name/mi/minetest-mapserver/package.nix
-@@ -27,6 +27,5 @@ buildGoModule rec {
-       cc-by-sa-30
-     ];
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ gm6k ];
-   };
- }
-diff --git a/pkgs/development/python-modules/pyldavis/default.nix b/pkgs/development/python-modules/pyldavis/default.nix
-index 8b26af56615c..d9fe6d3c0dd8 100644
---- a/pkgs/development/python-modules/pyldavis/default.nix
-+++ b/pkgs/development/python-modules/pyldavis/default.nix
-@@ -43,7 +43,6 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://github.com/bmabey/pyLDAvis";
-     description = "Python library for interactive topic model visualization";
--    maintainers = with lib.maintainers; [ gm6k ];
-     license = licenses.bsd3;
-     sourceProvenance = with sourceTypes; [ fromSource ];
-     platforms = platforms.all;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437083
+base-commit: 1a918f755d0f5e9227c93e301c4940c4c299b7fd
