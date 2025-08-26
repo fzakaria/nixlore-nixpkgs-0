@@ -1,57 +1,73 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipcat: fix build
-Date: Tue, 26 Aug 2025 08:00:16 +0000
-Message-ID: <437042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipcat: fix build
+Date: Tue, 26 Aug 2025 08:00:17 +0000
+Message-ID: <437042.patch.6d1db4e3fc93@nixpkgs.nixlore.dev>
+In-Reply-To: <437042@nixpkgs.nixlore.dev>
+References: <437042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437042/commits/6d1db4e3fc93d16b69652f27dd05c44b04ba0667
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clipcat fails to build due to rust 1.89. This PR fixes it.
-
-This PR also mark darwin as bad platform since dependency `nofity` fails to build on it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/clipcat/dummy.patch | 14 ++++++++++++++
+ pkgs/by-name/cl/clipcat/package.nix | 12 ++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clipcat/dummy.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437042
-base-commit: 8bb4e10098f4f5e47730856e8de5f8836ff7d49a
+diff --git a/pkgs/by-name/cl/clipcat/dummy.patch b/pkgs/by-name/cl/clipcat/dummy.patch
+new file mode 100644
+index 000000000000..4fdc3d60526a
+--- /dev/null
++++ b/pkgs/by-name/cl/clipcat/dummy.patch
+@@ -0,0 +1,14 @@
++diff --git a/crates/server/src/notification/dummy.rs b/crates/server/src/notification/dummy.rs
++index f85dda0..7489f22 100644
++--- a/crates/server/src/notification/dummy.rs
+++++ b/crates/server/src/notification/dummy.rs
++@@ -1,6 +1,9 @@
+++#[cfg(test)]
++ use crate::notification::traits;
++ 
+++#[cfg(test)]
++ #[derive(Clone, Copy, Debug, Default)]
++ pub struct Notification {}
++ 
+++#[cfg(test)]
++ impl traits::Notification for Notification {}
+diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
+index 56e2e87e051f..2b674db07e8f 100644
+--- a/pkgs/by-name/cl/clipcat/package.nix
++++ b/pkgs/by-name/cl/clipcat/package.nix
+@@ -5,6 +5,7 @@
+   rustPlatform,
+   protobuf,
+   installShellFiles,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -20,9 +21,20 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-UA+NTtZ2qffUPUmvCidnTHwFzD3WOPTlxHR2e2vKwPQ=";
+ 
++  patches = [
++    # Fix compilation errors caused by stricter restrictions on unused code in Rust 1.89.
++    # TODO: remove this patch after upstream fix it.
++    ./dummy.patch
++  ];
++
+   nativeBuildInputs = [
+     protobuf
+     installShellFiles
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # fix following error on darwin:
++    # objc/notify.h:1:9: fatal error: could not build module 'Cocoa'
++    writableTmpDirAsHomeHook
+   ];
+ 
+   checkFlags = [
