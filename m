@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/67] python312Packages.mypy-boto3-sagemaker-geospatial: 1.40.0 -> 1.40.18
-Date: Tue, 26 Aug 2025 20:55:35 +0000
-Message-ID: <437266.patch.220a574065bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/67] python312Packages.mypy-boto3-sagemaker-runtime: 1.40.0 -> 1.40.17
+Date: Tue, 26 Aug 2025 20:55:36 +0000
+Message-ID: <437266.patch.2933f5aabef3@nixpkgs.nixlore.dev>
 In-Reply-To: <437266@nixpkgs.nixlore.dev>
 References: <437266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437266/commits/220a574065bbd1344726927c6d58479ac21cdc1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437266/commits/2933f5aabef3e0cbec09ff74c513e66be3ca646a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 77c1b72dfdee..a4df48da14c3 100644
+index a4df48da14c3..02d2c66dbec4 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1189,8 +1189,8 @@ rec {
-       "sha256-p3zQ7rWP78gg2bBYdpGgVi2f771qZk+jwwxBcoQJwjk=";
+@@ -1197,8 +1197,8 @@ rec {
+       "sha256-ad7DooARgF8aOpOkvMnUig/zHHARPZe8Y6fkervBGUU=";
  
-   mypy-boto3-sagemaker-geospatial =
--    buildMypyBoto3Package "sagemaker-geospatial" "1.40.0"
--      "sha256-PHz//7ffPnSUAdLUj5CzjtbJ4XYvXY8/7hi/7HZ4RWg=";
-+    buildMypyBoto3Package "sagemaker-geospatial" "1.40.18"
-+      "sha256-yzqISXyDj1FhqTvct8hc+1L1Iutnq29hSGnPAarBE+M=";
+   mypy-boto3-sagemaker-runtime =
+-    buildMypyBoto3Package "sagemaker-runtime" "1.40.0"
+-      "sha256-gorL6w+a2l5yrVGBy+zOlINjmH77BdymsIxj8YWYio0=";
++    buildMypyBoto3Package "sagemaker-runtime" "1.40.17"
++      "sha256-NuIRRV2eq/OSMyeqKuZXGFfjzGQpX41Gx5Tv9l/2jOo=";
  
-   mypy-boto3-sagemaker-metrics =
-     buildMypyBoto3Package "sagemaker-metrics" "1.40.0"
+   mypy-boto3-savingsplans =
+     buildMypyBoto3Package "savingsplans" "1.40.0"
