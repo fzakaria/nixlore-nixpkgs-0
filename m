@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-rhai: init at 2022-07-16
-Date: Tue, 26 Aug 2025 09:34:10 +0000
-Message-ID: <436975.merged.1756200850@nixpkgs.nixlore.dev>
-In-Reply-To: <436975@nixpkgs.nixlore.dev>
-References: <436975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci-edit: drop
+Date: Tue, 26 Aug 2025 09:40:15 +0000
+Message-ID: <437031.r3154830797@nixpkgs.nixlore.dev>
+In-Reply-To: <437031@nixpkgs.nixlore.dev>
+References: <437031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436975
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437031#pullrequestreview-3154830797
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f62d0997059ae3731d3c3a54b4c5c83ca0de555b.
+Approved.
+
+Reviewed-by: msanft <msanft@users.noreply.github.com>
