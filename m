@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] urserver: 3.13.0.2505 -> 3.14.0.2574, clean up
-Date: Tue, 26 Aug 2025 15:46:11 +0000
-Message-ID: <434689.merged.1756223171@nixpkgs.nixlore.dev>
-In-Reply-To: <434689@nixpkgs.nixlore.dev>
-References: <434689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.12.3 -> 0.12.4
+Date: Tue, 26 Aug 2025 16:06:47 +0000
+Message-ID: <434568.r3156366272@nixpkgs.nixlore.dev>
+In-Reply-To: <434568@nixpkgs.nixlore.dev>
+References: <434568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434689
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434568#pullrequestreview-3156366272
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5427afe989492aa92d939156b59242c55d153793.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
