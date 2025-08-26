@@ -1,27 +1,23 @@
-From: "neil-lobo" <neil-lobo@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatterino: fix git commit display
-Date: Tue, 26 Aug 2025 22:55:39 +0000
-Message-ID: <435434.rc2302324017@nixpkgs.nixlore.dev>
-In-Reply-To: <435434.rc2301341485@nixpkgs.nixlore.dev>
-References: <435434@nixpkgs.nixlore.dev> <435434.rc2301341485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
+Date: Tue, 26 Aug 2025 23:20:11 +0000
+Message-ID: <435142.c3226040117@nixpkgs.nixlore.dev>
+In-Reply-To: <435142@nixpkgs.nixlore.dev>
+References: <435142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435434#discussion_r2302324017
-X-GitHub-Login: neil-lobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435142#issuecomment-3226040117
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatterino2/package.nix b/pkgs/by-name/ch/chatterino2/package.nix
-> @@ -18,8 +18,13 @@
-> [...]
->          tag = "v${finalAttrs.version}";
-> -        hash = "sha256-W2sqlqL6aa68aQ3nE161G64x7K7p8iByX03g1dseQbs=";
-> +        hash = "sha256-IHnMKlWPowJdd+pmpi2w438bjpy4nvAGewfm7Nvdy0k=";
->          fetchSubmodules = true;
-> +        leaveDotGit = true;
-> +        postFetch = ''
-> +          git -C $out rev-parse --short HEAD > $out/GIT_HASH
-> +          rm -rf $out/.git
+> ```shell
+> git add pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix
+> ```
 
-why is this needed? there are no other `.git/` folders apart from the one in the root folder
+@khaneliman I cloned my fork with `gh repo clone guttermonk/nixpkgs` but when I ran `git reset HEAD~3` it deleted a bunch of the files (including all the yazi plugins). This causes the `git add pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix` to give these errors:
+```
+warning: could not open directory 'pkgs/by-name/ya/yazi/plugins/recycle-bin/': No such file or directory
+fatal: pathspec 'pkgs/by-name/ya/yazi/plugins/recycle-bin/default.nix' did not match any files
+```
