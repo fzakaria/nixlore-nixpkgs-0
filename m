@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.awscc: 1.51.0 -> 1.53.0
-Date: Tue, 26 Aug 2025 19:41:31 +0000
-Message-ID: <436917.merged.1756237291@nixpkgs.nixlore.dev>
-In-Reply-To: <436917@nixpkgs.nixlore.dev>
-References: <436917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-chinese-addons: disable WebEngine support on qt5 to unbreak
+Date: Tue, 26 Aug 2025 19:43:47 +0000
+Message-ID: <436892.c3225512928@nixpkgs.nixlore.dev>
+In-Reply-To: <436892@nixpkgs.nixlore.dev>
+References: <436892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436892#issuecomment-3225512928
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8ea278554318504c79207a98d20928e85435292.
+Merged https://github.com/NixOS/nixpkgs/pull/436892 instead.
