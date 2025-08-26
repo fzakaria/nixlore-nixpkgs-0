@@ -1,53 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdcat: fix compilation
-Date: Tue, 26 Aug 2025 16:52:29 +0000
-Message-ID: <437181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdcat: fix compilation
+Date: Tue, 26 Aug 2025 16:52:30 +0000
+Message-ID: <437181.patch.e02dbaf60588@nixpkgs.nixlore.dev>
+In-Reply-To: <437181@nixpkgs.nixlore.dev>
+References: <437181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437181/commits/e02dbaf605886eea0bc1eebcda25f273f4da8932
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/text/mdcat/default.nix     |  4 ++++
+ pkgs/tools/text/mdcat/fix-clippy.diff | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/tools/text/mdcat/fix-clippy.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437181
-base-commit: 7dfdb92fd0b877385b25ed7d4230226383853b7c
+diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
+index c58582acda4f..dda3a3977cc4 100644
+--- a/pkgs/tools/text/mdcat/default.nix
++++ b/pkgs/tools/text/mdcat/default.nix
+@@ -22,6 +22,10 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-j6BFXx5cyjE3+fo1gGKlqpsxrm3i9HfQ9tJGNNjjLwo=";
+   };
+ 
++  patches = [
++    ./fix-clippy.diff
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     asciidoctor
+diff --git a/pkgs/tools/text/mdcat/fix-clippy.diff b/pkgs/tools/text/mdcat/fix-clippy.diff
+new file mode 100644
+index 000000000000..d54b75ffd581
+--- /dev/null
++++ b/pkgs/tools/text/mdcat/fix-clippy.diff
+@@ -0,0 +1,14 @@
++diff --git a/pulldown-cmark-mdcat/src/terminal/osc.rs b/pulldown-cmark-mdcat/src/terminal/osc.rs
++index 8fa2db6..dc2a2da 100644
++--- a/pulldown-cmark-mdcat/src/terminal/osc.rs
+++++ b/pulldown-cmark-mdcat/src/terminal/osc.rs
++@@ -20,9 +20,6 @@ pub fn write_osc<W: Write + ?Sized>(writer: &mut W, command: &str) -> Result<()>
++     Ok(())
++ }
++ 
++-#[derive(Debug, PartialEq, Eq, Copy, Clone)]
++-pub struct Osc8Links;
++-
++ /// Whether the given `url` needs to get an explicit host.
++ ///
++ /// [OSC 8] links require that `file://` URLs give an explicit hostname, as
