@@ -1,39 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-badger: init at 1.2.0
-Date: Tue, 26 Aug 2025 10:55:42 +0000
-Message-ID: <436769.r3155066715@nixpkgs.nixlore.dev>
-In-Reply-To: <436769@nixpkgs.nixlore.dev>
-References: <436769@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zfs_2.3.3_=E2=86=92_2.3.4?=
+Date: Tue, 26 Aug 2025 11:02:33 +0000
+Message-ID: <437016.c3223694536@nixpkgs.nixlore.dev>
+In-Reply-To: <437016@nixpkgs.nixlore.dev>
+References: <437016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436769#pullrequestreview-3155066715
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437016#issuecomment-3223694536
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The final design would be something like this.
-
-```nix
-{
-  lib,
-  fetchTraefikPlugin,
-}:
-
-fetchTraefikPlugin {
-  plugin = "badger";
-  owner = "fosrl";
-  version = "1.2.0";
-  hash = "";
-
-  meta = {
-    description = "Traefik plugin that handles authentication for Pangolin resources";
-    homepage = "https://plugins.traefik.io/plugins/676da7c6eaa878daeef9c7e9/fossorial-badger";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      jackr
-      sigmasquadron
-    ];
-  };
-}
-```
+We’re aware this is out, thanks. It’ll be backported in a few days after it gets to unstable.
