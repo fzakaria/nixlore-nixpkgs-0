@@ -1,46 +1,88 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.kivy: Fix FTBFS
-Date: Tue, 26 Aug 2025 15:56:18 +0000
-Message-ID: <437165.patch.d8380109635e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.kivy: Small improvements
+Date: Tue, 26 Aug 2025 15:56:19 +0000
+Message-ID: <437165.patch.7e34e7d6db43@nixpkgs.nixlore.dev>
 In-Reply-To: <437165@nixpkgs.nixlore.dev>
 References: <437165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437165/commits/d8380109635e612ca5e023969ee19dda6b5393eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437165/commits/7e34e7d6db43268ee3982b8951d71efa2b6a58e0
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Get guaranteed-correct output of mtdev with library file via lib.getLib
+- Move all environment variables into env attrset
+- Drop meta-wide "with lib"
 ---
- pkgs/development/python-modules/kivy/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/kivy/default.nix           | 40 ++++++++++---------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
-index a0a9bbcd36be..84488c615402 100644
+index 84488c615402..3eff452ef759 100644
 --- a/pkgs/development/python-modules/kivy/default.nix
 +++ b/pkgs/development/python-modules/kivy/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pkg-config,
-   cython,
-   docutils,
-@@ -34,6 +35,15 @@ buildPythonPackage rec {
-     hash = "sha256-q8BoF/pUTW2GMKBhNsqWDBto5+nASanWifS9AcNRc8Q=";
-   };
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace kivy/lib/mtdev.py \
+-      --replace-fail "LoadLibrary('libmtdev.so.1')" "LoadLibrary('${mtdev}/lib/libmtdev.so.1')"
++      --replace-fail "LoadLibrary('libmtdev.so.1')" "LoadLibrary('${lib.getLib mtdev}/lib/libmtdev.so.1')"
+   '';
  
-+  patches = [
-+    # Fix compat with newer Cython
-+    (fetchpatch {
-+      name = "0001-kivy-Remove-old-Python-2-long.patch";
-+      url = "https://github.com/kivy/kivy/commit/5a1b27d7d3bdee6cedb55440bfae9c4e66fb3c68.patch";
-+      hash = "sha256-GDNYL8dC1Rh4KJ8oPiIjegOJGzRQ1CsgWQeAvx9+Rc8=";
-+    })
-+  ];
+   build-system = [
+@@ -95,20 +95,24 @@ buildPythonPackage rec {
+     filetype
+   ];
+ 
+-  KIVY_NO_CONFIG = 1;
+-  KIVY_NO_ARGS = 1;
+-  KIVY_NO_FILELOG = 1;
+-  # prefer pkg-config over hardcoded framework paths
+-  USE_OSX_FRAMEWORKS = 0;
+-  # work around python distutils compiling C++ with $CC (see issue #26709)
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    lib.optionals stdenv.cc.isGNU [
+-      "-Wno-error=incompatible-pointer-types"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
+-    ]
+-  );
++  env = {
++    KIVY_NO_CONFIG = 1;
++    KIVY_NO_ARGS = 1;
++    KIVY_NO_FILELOG = 1;
 +
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "setuptools~=69.2.0" "setuptools" \
++    # prefer pkg-config over hardcoded framework paths
++    USE_OSX_FRAMEWORKS = 0;
++
++    # work around python distutils compiling C++ with $CC (see issue #26709)
++    NIX_CFLAGS_COMPILE = toString (
++      lib.optionals stdenv.cc.isGNU [
++        "-Wno-error=incompatible-pointer-types"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
++      ]
++    );
++  };
+ 
+   /*
+     We cannot run tests as Kivy tries to import itself before being fully
+@@ -117,11 +121,11 @@ buildPythonPackage rec {
+   doCheck = false;
+   pythonImportsCheck = [ "kivy" ];
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/kivy/kivy/releases/tag/${src.tag}";
+     description = "Library for rapid development of hardware-accelerated multitouch applications";
+     homepage = "https://github.com/kivy/kivy";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ risson ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ risson ];
+   };
+ }
