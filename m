@@ -1,31 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.contextlib2: 21.6.0-unstable-2024-05-23 -> 21.6.0
-Date: Tue, 26 Aug 2025 19:43:33 +0000
-Message-ID: <437242.patch.f644e6aaccbd@nixpkgs.nixlore.dev>
-In-Reply-To: <437242@nixpkgs.nixlore.dev>
-References: <437242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecm: fix build via `-enable-gmp-cflags=false`
+Date: Tue, 26 Aug 2025 19:44:25 +0000
+Message-ID: <437237.rc2301977712@nixpkgs.nixlore.dev>
+In-Reply-To: <437237.patch.6ea6f7bcb271@nixpkgs.nixlore.dev>
+References: <437237@nixpkgs.nixlore.dev> <437237.patch.6ea6f7bcb271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437242/commits/f644e6aaccbdaf77987f51c9d222c47542183ac6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437237#discussion_r2301977712
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/contextlib2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ec/ecm/package.nix b/pkgs/by-name/ec/ecm/package.nix
+> @@ -26,8 +26,13 @@ stdenv.mkDerivation {
+>      substituteInPlace test.ecm --replace /bin/rm rm
+>    '';
+>  
+> -  # See https://trac.sagemath.org/ticket/19233
+> -  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--disable-asm-redc";
+> +  configureFlags = [
+> +    # Otherwise, gethostname is not available with c99 (the default) and gcc-15.
+> +    "CFLAGS=-std=gnu99"
 
-diff --git a/pkgs/development/python-modules/contextlib2/default.nix b/pkgs/development/python-modules/contextlib2/default.nix
-index 01edc594a594..b87615d1c253 100644
---- a/pkgs/development/python-modules/contextlib2/default.nix
-+++ b/pkgs/development/python-modules/contextlib2/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage {
-   pname = "contextlib2";
--  version = "21.6.0-unstable-2024-05-23";
-+  version = "21.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
+I guess this should be fixed upstream ideally; maybe by adding
+```c
+#define _GNU_SOURCE
+```
+in the appropriate places :thinking:
