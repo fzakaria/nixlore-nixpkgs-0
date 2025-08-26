@@ -1,19 +1,17 @@
-From: "benjaminhottell" <benjaminhottell@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.torch: 2.7.1 -> 2.8.0
-Date: Tue, 26 Aug 2025 00:04:21 +0000
-Message-ID: <431973.c3222096673@nixpkgs.nixlore.dev>
-In-Reply-To: <431973@nixpkgs.nixlore.dev>
-References: <431973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.triton: 3.3.1 -> 3.4.0
+Date: Tue, 26 Aug 2025 00:41:30 +0000
+Message-ID: <432046.c3222164195@nixpkgs.nixlore.dev>
+In-Reply-To: <432046@nixpkgs.nixlore.dev>
+References: <432046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431973#issuecomment-3222096673
-X-GitHub-Login: benjaminhottell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432046#issuecomment-3222164195
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I don't know if this will help much, but I believe I have a working setup for pytorch 2.8.0 with ROCm.
+Will see if we can backport compat for triton 2.4 in the short term since the 2.8 bump looks a bit complicated.
 
-https://github.com/benjaminhottell/nix-rocm-pytorch
-
-I don't think all of the things I did were strictly necessary. But maybe some of the patches will help you. Feel free to take as little or as much from that repo as you wish :)
+https://github.com/NixOS/nixpkgs/pull/436960
