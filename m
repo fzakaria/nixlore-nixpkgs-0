@@ -1,15 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-tube: init at 1.3.15
-Date: Mon, 25 Aug 2025 14:50:13 +0000
-Message-ID: <427703.c3220606607@nixpkgs.nixlore.dev>
-In-Reply-To: <427703@nixpkgs.nixlore.dev>
-References: <427703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: init at 1.11.3-19358
+Date: Tue, 26 Aug 2025 05:11:53 +0000
+Message-ID: <427676.c3222646693@nixpkgs.nixlore.dev>
+In-Reply-To: <427676@nixpkgs.nixlore.dev>
+References: <427676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427703#issuecomment-3220606607
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427676#issuecomment-3222646693
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the comment.
+Dropping this as I'm no longer using `darwin` machines as my main daily drivers.
+
+Thank you, and feel free to take the package :)
