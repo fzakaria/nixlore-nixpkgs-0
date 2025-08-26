@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] ciderpress2: init at 1.1.0
-Date: Tue, 26 Aug 2025 18:43:20 +0000
-Message-ID: <437219.merged.1756233800@nixpkgs.nixlore.dev>
-In-Reply-To: <437219@nixpkgs.nixlore.dev>
-References: <437219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/image/repart: repart.imageFile(Basename) -> image.baseName
+Date: Tue, 26 Aug 2025 18:43:32 +0000
+Message-ID: <437117.c3225315323@nixpkgs.nixlore.dev>
+In-Reply-To: <437117@nixpkgs.nixlore.dev>
+References: <437117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437219
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437117#issuecomment-3225315323
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 45f0416f071f442ddd7560a5cf859368759c7718.
+This seems to break `nixosTests.systemd-repart.create-root`, which works on master.
