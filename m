@@ -1,33 +1,20 @@
-From: "Nova Hahn" <mail@novahahn.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutris: Add adwaita-icon-theme to FHS environment
-Date: Tue, 26 Aug 2025 18:38:38 +0000
-Message-ID: <437218.patch.29fd041e6037@nixpkgs.nixlore.dev>
-In-Reply-To: <437218@nixpkgs.nixlore.dev>
-References: <437218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] ciderpress2: init at 1.1.0
+Date: Tue, 26 Aug 2025 18:38:39 +0000
+Message-ID: <437219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437218/commits/29fd041e6037a4ace8bcc9fa05efda3c19416cf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437219
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #435087
+Bot-based backport to `release-25.05`, triggered by a label in #436246.
 
-(cherry picked from commit d7f50bf6605a248f28ef94ac973ed19fdc1a6896)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/applications/misc/lutris/fhsenv.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
-index 0e3b8efc1b7a..af0a3989708a 100644
---- a/pkgs/applications/misc/lutris/fhsenv.nix
-+++ b/pkgs/applications/misc/lutris/fhsenv.nix
-@@ -22,6 +22,7 @@ let
-       gnome-desktop
-       libgnome-keyring
-       webkitgtk_4_1
-+      adwaita-icon-theme
-     ];
-   xorgDeps =
-     pkgs: with pkgs.xorg; [
+GitHub: https://github.com/NixOS/nixpkgs/pull/437219
+base-commit: b2a4ceaccf8c2aefcffd6c480bfbc38dc033a5b8
