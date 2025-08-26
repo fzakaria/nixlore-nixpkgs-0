@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2025.7.0 -> 2025.8.1
-Date: Tue, 26 Aug 2025 12:16:36 +0000
-Message-ID: <436873.r3155372245@nixpkgs.nixlore.dev>
-In-Reply-To: <436873@nixpkgs.nixlore.dev>
-References: <436873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traefik: add plugins option to install Nix-managed plugins
+Date: Tue, 26 Aug 2025 12:16:44 +0000
+Message-ID: <436793.c3223938565@nixpkgs.nixlore.dev>
+In-Reply-To: <436793@nixpkgs.nixlore.dev>
+References: <436793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436873#pullrequestreview-3155372245
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436793#issuecomment-3223938565
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, builds okay.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Yep. Sorry I missed it wasn’t master. :)
