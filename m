@@ -1,15 +1,19 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "emmertex" <emmertex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shishi: 1.0.2 -> 1.0.3
-Date: Tue, 26 Aug 2025 12:32:34 +0000
-Message-ID: <436187.c3223987654@nixpkgs.nixlore.dev>
-In-Reply-To: <436187@nixpkgs.nixlore.dev>
-References: <436187@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_immich_1.138.1_=E2=86=92_1.140.1?=
+Date: Tue, 26 Aug 2025 14:43:30 +0000
+Message-ID: <436076.c3224472990@nixpkgs.nixlore.dev>
+In-Reply-To: <436076@nixpkgs.nixlore.dev>
+References: <436076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436187#issuecomment-3223987654
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436076#issuecomment-3224472990
+X-GitHub-Login: emmertex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais sadly, pkgsCross.x86_64-freebsd.shishi does not even evaluate on master
+So immich transitioned to pnpm
+
+I had a read of 
+https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm
+but am not having any success.  bypassing the lock files and forced no cache, but didn't help, either I made new issues, or it is much more complicated.
