@@ -1,19 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.9.10 -> 1.9.12
-Date: Tue, 26 Aug 2025 18:11:49 +0000
-Message-ID: <437156.r3156772379@nixpkgs.nixlore.dev>
-In-Reply-To: <437156@nixpkgs.nixlore.dev>
-References: <437156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell{,Packages}: use recurseIntoAttrs
+Date: Tue, 26 Aug 2025 18:13:41 +0000
+Message-ID: <437195.r3156782841@nixpkgs.nixlore.dev>
+In-Reply-To: <437195@nixpkgs.nixlore.dev>
+References: <437195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437156#pullrequestreview-3156772379
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437195#pullrequestreview-3156782841
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I *think* this simplification should be alright, but "eval and build" is certainly wrong. This is, apart from one additional build, merely a refactor. We already build and eval haskell packages.
 
-LGTM, builds fine.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Also, I'll want to give @sternenseemann to look at this when he finds the time to do so (no urgency).
