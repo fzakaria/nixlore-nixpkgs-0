@@ -1,24 +1,34 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unifi: drop
-Date: Tue, 26 Aug 2025 00:22:32 +0000
-Message-ID: <436943.rc2299417323@nixpkgs.nixlore.dev>
-In-Reply-To: <436943.patch.6a6408eb90f9@nixpkgs.nixlore.dev>
-References: <436943@nixpkgs.nixlore.dev> <436943.patch.6a6408eb90f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.argos-translate-files: modernize, fix missing deps
+Date: Tue, 26 Aug 2025 00:24:12 +0000
+Message-ID: <436952.c3222133036@nixpkgs.nixlore.dev>
+In-Reply-To: <436952@nixpkgs.nixlore.dev>
+References: <436952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436943#discussion_r2299417323
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436952#issuecomment-3222133036
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -828,6 +828,7 @@ mapAliases ({
->    ufoLib2 = ufolib2; # added 2024-01-07
->    ukrainealarm = throw "ukrainealarm has been removed, as it has been replaced as a home-assistant dependency by uasiren."; # added 2024-01-05
->    unblob-native = throw "unblob-native has been removed because its functionality is merged into unblob 25.4.14."; # Added 2025-05-02
-> +  unifi = throw "'unify' has been removed as upstream was archived in 2017"; # Added 2025-08-25
+## `nixpkgs-review` result
 
-```suggestion
-  unifi = throw "'unifi' has been removed as upstream was archived in 2017"; # Added 2025-08-25
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436952`
+Commit: `fbfcacf42af64042b2eb76f794a0f04263e0bbbb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
