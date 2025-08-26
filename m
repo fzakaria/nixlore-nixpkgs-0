@@ -1,43 +1,101 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.reolink-aio: 0.14.6 -> 0.14.7
-Date: Tue, 26 Aug 2025 21:50:05 +0000
-Message-ID: <437303.patch.b21fcf1a658c@nixpkgs.nixlore.dev>
-In-Reply-To: <437303@nixpkgs.nixlore.dev>
-References: <437303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyocd: fix
+Date: Tue, 26 Aug 2025 21:50:13 +0000
+Message-ID: <437263.c3225837676@nixpkgs.nixlore.dev>
+In-Reply-To: <437263@nixpkgs.nixlore.dev>
+References: <437263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437303/commits/b21fcf1a658c95a8b6a77f665d7ad370dae021d8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437263#issuecomment-3225837676
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/0.14.6...0.14.7
+## `nixpkgs-review` result
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.14.7
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 437263`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17251092633
+
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 0680cd1e6b16..3807b650d4f8 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.14.6";
-+  version = "0.14.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = version;
--    hash = "sha256-7RCE1E1pWUdb7hW9N7nX9+e5dXX49nn+rTnkoS+ghJE=";
-+    hash = "sha256-N1N/XPOr7VdIWnsxqx6QAmBqjfdeJszrWdZxq7007p8=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 16 packages built:
+
+- pyocd (python313Packages.pyocd)
+- pyocd.dist (python313Packages.pyocd.dist)
+- python312Packages.pyocd
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- python312Packages.pyocd.dist
+- python312Packages.spsdk
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python312Packages.spsdk.dist
+- python313Packages.pyocd-pemicro
+- python313Packages.pyocd-pemicro.dist
+- python313Packages.spsdk
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+- python313Packages.spsdk.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- pyocd (python313Packages.pyocd)
+- pyocd.dist (python313Packages.pyocd.dist)
+- python312Packages.pyocd
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- python312Packages.pyocd.dist
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python313Packages.pyocd-pemicro
+- python313Packages.pyocd-pemicro.dist
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- pyocd (python313Packages.pyocd)
+- pyocd.dist (python313Packages.pyocd.dist)
+- python312Packages.pyocd
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- python312Packages.pyocd.dist
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python313Packages.pyocd-pemicro
+- python313Packages.pyocd-pemicro.dist
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- pyocd (python313Packages.pyocd)
+- pyocd.dist (python313Packages.pyocd.dist)
+- python312Packages.pyocd
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- python312Packages.pyocd.dist
+- python312Packages.spsdk
+- python312Packages.spsdk-pyocd
+- python312Packages.spsdk-pyocd.dist
+- python312Packages.spsdk.dist
+- python313Packages.pyocd-pemicro
+- python313Packages.pyocd-pemicro.dist
+- python313Packages.spsdk
+- python313Packages.spsdk-pyocd
+- python313Packages.spsdk-pyocd.dist
+- python313Packages.spsdk.dist
