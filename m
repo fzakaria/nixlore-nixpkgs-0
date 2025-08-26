@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pkg-about: 1.3.7 -> 1.4.0
-Date: Tue, 26 Aug 2025 15:24:58 +0000
-Message-ID: <436199.merged.1756221898@nixpkgs.nixlore.dev>
-In-Reply-To: <436199@nixpkgs.nixlore.dev>
-References: <436199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_immich_1.138.1_=E2=86=92_1.140.1?=
+Date: Tue, 26 Aug 2025 15:26:51 +0000
+Message-ID: <436076.c3224660605@nixpkgs.nixlore.dev>
+In-Reply-To: <436076@nixpkgs.nixlore.dev>
+References: <436076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436199
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436076#issuecomment-3224660605
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dbfca7ffea0273cd595fe9e6ff4d46e4cfd84b3.
+I have also been trying to get this to work. My approach was to get rid of the sub packages and build all components in a single buildPhase.
