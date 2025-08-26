@@ -1,55 +1,112 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "Larry May" <192939+mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMix: support for MIX_TARGET
-Date: Tue, 26 Aug 2025 23:07:40 +0000
-Message-ID: <437325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMix support for MIX_TARGET
+Date: Tue, 26 Aug 2025 23:07:41 +0000
+Message-ID: <437325.patch.6a2ab79946bf@nixpkgs.nixlore.dev>
+In-Reply-To: <437325@nixpkgs.nixlore.dev>
+References: <437325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437325/commits/6a2ab79946bf5badec5f80d13a228a54d1e31bc1
 X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mixBuild` currently puts all packages under `_build/$MIX_ENV/lib` paths i.e. `_build/prod/lib` or `_build/dev/lib` etc.  However, if building a Mix project against a  [MIX_TARGET](https://hexdocs.pm/mix/main/Mix.html#module-targets) other than the default of "host" the correct path is actually `_build/MIX_TARGET_MIX_ENV/lib`.  For example: `_build/rpi3_prod/lib` or `_build/qemu_dev/lib`.  This adds a `mixTarget` argument to `buildMix` and `mixRelease` so they build packages correctly in the presence of a `MIX_TARGET`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/beam-modules/build-mix.nix         | 5 ++++-
+ pkgs/development/beam-modules/fetch-mix-deps.nix    | 2 ++
+ pkgs/development/beam-modules/mix-configure-hook.sh | 4 ++--
+ pkgs/development/beam-modules/mix-release.nix       | 3 +++
+ 4 files changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437325
-base-commit: a68f2550a153f10408dca976844cf213ee7432cc
+diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+index 7903647ef43d..b8b365cdf01d 100644
+--- a/pkgs/development/beam-modules/build-mix.nix
++++ b/pkgs/development/beam-modules/build-mix.nix
+@@ -25,6 +25,7 @@
+   meta ? { },
+   enableDebugInfo ? false,
+   mixEnv ? "prod",
++  mixTarget ? "host",
+   removeConfig ? true,
+   # A config directory that is considered for all the dependencies of an app, typically in $src/config/
+   # This was initially added, as some of Mobilizon's dependencies need to access the config at build time.
+@@ -51,6 +52,8 @@ let
+         inherit version src;
+ 
+         MIX_ENV = mixEnv;
++        MIX_TARGET = mixTarget;
++        MIX_BUILD_PREFIX = (if mixTarget == "host" then "" else "${mixTarget}_") + "${mixEnv}";
+         MIX_DEBUG = if enableDebugInfo then 1 else 0;
+         HEX_OFFLINE = 1;
+ 
+@@ -122,7 +125,7 @@ let
+ 
+             # Some packages like db_connection will use _build/shared instead of
+             # honoring the $MIX_ENV variable.
+-            for reldir in _build/{$MIX_ENV,shared}/lib/${name}/{src,ebin,priv,include} ; do
++            for reldir in _build/{$MIX_BUILD_PREFIX,shared}/lib/${name}/{src,ebin,priv,include} ; do
+               if test -d $reldir ; then
+                 # Some builds produce symlinks (eg: phoenix priv dircetory). They must
+                 # be followed with -H flag.
+diff --git a/pkgs/development/beam-modules/fetch-mix-deps.nix b/pkgs/development/beam-modules/fetch-mix-deps.nix
+index 867410e4f0a0..b7b3a40e25e1 100644
+--- a/pkgs/development/beam-modules/fetch-mix-deps.nix
++++ b/pkgs/development/beam-modules/fetch-mix-deps.nix
+@@ -16,6 +16,7 @@
+   sha256 ? "",
+   src,
+   mixEnv ? "prod",
++  mixTarget ? "host",
+   debug ? false,
+   meta ? { },
+   patches ? [ ],
+@@ -53,6 +54,7 @@ stdenvNoCC.mkDerivation (
+     ];
+ 
+     MIX_ENV = mixEnv;
++    MIX_TARGET = mixTarget;
+     MIX_DEBUG = if debug then 1 else 0;
+     DEBUG = if debug then 1 else 0; # for rebar3
+     # the api with `mix local.rebar rebar path` makes a copy of the binary
+diff --git a/pkgs/development/beam-modules/mix-configure-hook.sh b/pkgs/development/beam-modules/mix-configure-hook.sh
+index f8b4f3d159fe..8c0ee23d5a1c 100755
+--- a/pkgs/development/beam-modules/mix-configure-hook.sh
++++ b/pkgs/development/beam-modules/mix-configure-hook.sh
+@@ -2,13 +2,13 @@
+ # this hook will symlink all dependencies found in ERL_LIBS
+ # since Elixir 1.12.2 elixir does not look into ERL_LIBS for
+ # elixir depencencies anymore, so those have to be symlinked to the _build directory
+-mkdir -p _build/"$MIX_ENV"/lib
++mkdir -p _build/"$MIX_BUILD_PREFIX"/lib
+ while read -r -d ':' lib; do
+     for dir in "$lib"/*; do
+     # Strip version number for directory name if it exists, so naming of
+     # all libs matches what mix's expectation.
+     dest=$(basename "$dir" | cut -d '-' -f1)
+-    build_dir="_build/$MIX_ENV/lib/$dest"
++    build_dir="_build/$MIX_BUILD_PREFIX/lib/$dest"
+     ((MIX_DEBUG == 1)) && echo "Linking $dir to $build_dir"
+     # Symlink libs to _build so that mix can find them when compiling.
+     # This is what allows mix to compile the package without searching
+diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
+index eedd0917617b..ffc5e6a58979 100644
+--- a/pkgs/development/beam-modules/mix-release.nix
++++ b/pkgs/development/beam-modules/mix-release.nix
+@@ -27,6 +27,7 @@
+   meta ? { },
+   enableDebugInfo ? false,
+   mixEnv ? "prod",
++  mixTarget ? "host",
+   compileFlags ? [ ],
+   # Build a particular named release.
+   # see https://hexdocs.pm/mix/1.12/Mix.Tasks.Release.html#content
+@@ -123,6 +124,8 @@ stdenv.mkDerivation (
+     buildInputs = buildInputs ++ lib.optionals (escriptBinName != null) [ erlang ];
+ 
+     MIX_ENV = mixEnv;
++    MIX_TARGET = mixTarget;
++    MIX_BUILD_PREFIX = (if mixTarget == "host" then "" else "${mixTarget}_") + "${mixEnv}";
+     MIX_DEBUG = if enableDebugInfo then 1 else 0;
+     HEX_OFFLINE = 1;
+ 
