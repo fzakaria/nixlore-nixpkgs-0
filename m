@@ -1,30 +1,19 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal: expose version 1.16
-Date: Tue, 26 Aug 2025 08:04:30 +0000
-Message-ID: <437046.patch.a3eea68e67c3@nixpkgs.nixlore.dev>
-In-Reply-To: <437046@nixpkgs.nixlore.dev>
-References: <437046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildMozillaMach: use system onnxruntime, make profiling phase cheaper, prune patches
+Date: Tue, 26 Aug 2025 08:05:21 +0000
+Message-ID: <436667.c3223071367@nixpkgs.nixlore.dev>
+In-Reply-To: <436667@nixpkgs.nixlore.dev>
+References: <436667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437046/commits/a3eea68e67c365f42220933058fb445a00db607f
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436667#issuecomment-3223071367
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+I guess a screenshot will suffice:
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bad2ecb11ca1..e29fae59c31e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4731,6 +4731,7 @@ with pkgs;
-     crystal_1_11
-     crystal_1_14
-     crystal_1_15
-+    crystal_1_16
-     crystal_1_17
-     crystal
-     ;
+https://github.com/user-attachments/assets/77e9cef4-02bb-4896-9f03-95296af8537a
+
+Spoiler: there's indeed CI+Hydra set up elsewhere, Aleksana and I will talk about it during NixCon.
