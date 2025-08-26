@@ -1,19 +1,19 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: use typer-slim
-Date: Tue, 26 Aug 2025 21:35:30 +0000
-Message-ID: <437105.r3157381209@nixpkgs.nixlore.dev>
-In-Reply-To: <437105@nixpkgs.nixlore.dev>
-References: <437105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.5.2 -> 1.5.3
+Date: Tue, 26 Aug 2025 21:36:25 +0000
+Message-ID: <437222.r3157383335@nixpkgs.nixlore.dev>
+In-Reply-To: <437222@nixpkgs.nixlore.dev>
+References: <437222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437105#pullrequestreview-3157381209
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437222#pullrequestreview-3157383335
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks good, haven't tested this though because building everything on staging is a bit much
+Diff LGTM https://github.com/nowrep/obs-vkcapture/compare/v1.5.2...v1.5.3
 
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
