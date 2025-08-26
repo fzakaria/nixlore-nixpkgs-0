@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.docling: 2.43.0 -> 2.47.1; fix build
-Date: Tue, 26 Aug 2025 00:53:34 +0000
-Message-ID: <436319.merged.1756169614@nixpkgs.nixlore.dev>
-In-Reply-To: <436319@nixpkgs.nixlore.dev>
-References: <436319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sentence-transformers: disable hanging tests on darwin
+Date: Tue, 26 Aug 2025 01:56:11 +0000
+Message-ID: <436357.c3222290768@nixpkgs.nixlore.dev>
+In-Reply-To: <436357@nixpkgs.nixlore.dev>
+References: <436357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436319
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436357#issuecomment-3222290768
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5496c1c9392daae19f9df211c262383eab24783.
+I understand the reason why the tests were disabled may be different but these are the same tests (the file was renamed in the latest version of the library so it seems different).
