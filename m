@@ -1,31 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/paperless: update link
-Date: Tue, 26 Aug 2025 15:15:13 +0000
-Message-ID: <437143.patch.53fb369dfaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/gotenberg: allow another syscall which caused a coredump while doing further testing
+Date: Tue, 26 Aug 2025 15:15:14 +0000
+Message-ID: <437143.patch.cb12d1512442@nixpkgs.nixlore.dev>
 In-Reply-To: <437143@nixpkgs.nixlore.dev>
 References: <437143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437143/commits/53fb369dfaaf670bcc137d8eda6c06ee8e3ed664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437143/commits/cb12d1512442e1acf979ced0f59e83b07eb00117
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/paperless.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/misc/gotenberg.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 4a54e637507a..78b427021408 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -598,7 +598,7 @@ in
+diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
+index de8c7805673c..e9a6388b970b 100644
+--- a/nixos/modules/services/misc/gotenberg.nix
++++ b/nixos/modules/services/misc/gotenberg.nix
+@@ -342,6 +342,7 @@ in
+           "@system-service"
+           "@chown"
+           "@pkey" # required by chromium or it crashes
++          "mincore"
+         ];
+         SystemCallArchitectures = "native";
  
-         services.gotenberg = lib.mkIf cfg.configureTika {
-           enable = true;
--          # https://github.com/paperless-ngx/paperless-ngx/blob/v2.15.3/docker/compose/docker-compose.sqlite-tika.yml#L64-L69
-+          # https://github.com/paperless-ngx/paperless-ngx/blob/v2.18.2/docker/compose/docker-compose.sqlite-tika.yml#L60-L65
-           chromium.disableJavascript = true;
-           extraArgs = [ "--chromium-allow-list=file:///tmp/.*" ];
-         };
