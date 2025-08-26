@@ -1,24 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_8{,-headless,-full}: init at 8.0
-Date: Mon, 25 Aug 2025 23:22:53 +0000
-Message-ID: <435958.rc2299345450@nixpkgs.nixlore.dev>
-In-Reply-To: <435958.rc2294838096@nixpkgs.nixlore.dev>
-References: <435958@nixpkgs.nixlore.dev> <435958.rc2294838096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python313Packages.atopile: 0.11.2 -> 0.12.4
+Date: Tue, 26 Aug 2025 00:00:29 +0000
+Message-ID: <435668.c3222088506@nixpkgs.nixlore.dev>
+In-Reply-To: <435668@nixpkgs.nixlore.dev>
+References: <435668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435958#discussion_r2299345450
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435668#issuecomment-3222088506
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -568,9 +575,12 @@ stdenv.mkDerivation (
->        # Ffmpeg > 4 doesn't know about the flag anymore
->        (enableFeature buildAvresample "avresample")
->      ]
-> +    ++ optionals (lib.versionOlder version "8.0") [
-> +      # FFMpeg > 8 doesn't know about the flag anymore
-> +      (enableFeature (buildPostproc && withGPL) "postproc")
+Can't build/test this due to failing deps:
 
-Thank you! merged this into my branch to ensure it retains attribution.
+pygls: `E   AttributeError: module 'lsprotocol.types' has no attribute 'TextDocumentContentChangeEvent_Type1'`
