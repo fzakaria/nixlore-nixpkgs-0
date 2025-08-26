@@ -1,57 +1,46 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joaosreis@outlook.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify/darwin: 1.2.69.449 -> 1.2.70.409
-Date: Tue, 26 Aug 2025 09:54:15 +0000
-Message-ID: <437067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify/darwin: 1.2.69.449 -> 1.2.70.409
+Date: Tue, 26 Aug 2025 09:54:16 +0000
+Message-ID: <437067.patch.245daf0bff48@nixpkgs.nixlore.dev>
+In-Reply-To: <437067@nixpkgs.nixlore.dev>
+References: <437067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437067/commits/245daf0bff4837fd562e0325b546d289b26eb70c
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Update: spotify/darwin: 1.2.69.449 -> 1.2.70.409
-Tested on both intel and arm64 macs.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/spotify/darwin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437067
-base-commit: 9d055d6a1f2b774b90415741ac2094c9f0fffe16
+diff --git a/pkgs/by-name/sp/spotify/darwin.nix b/pkgs/by-name/sp/spotify/darwin.nix
+index d2c24ad6ec5a..cb9ddae6591e 100644
+--- a/pkgs/by-name/sp/spotify/darwin.nix
++++ b/pkgs/by-name/sp/spotify/darwin.nix
+@@ -11,18 +11,18 @@
+ stdenv.mkDerivation {
+   inherit pname;
+ 
+-  version = "1.2.69.449";
++  version = "1.2.70.409";
+ 
+   src =
+     if stdenv.hostPlatform.isAarch64 then
+       (fetchurl {
+-        url = "https://web.archive.org/web/20250811170447/https://download.scdn.co/SpotifyARM64.dmg";
+-        hash = "sha256-x9lpcQI1kZc4OIvQBhKXmI7t/2DIDbzufZhpNCKTxPA=";
++        url = "https://web.archive.org/web/20250826093914/https://download.scdn.co/SpotifyARM64.dmg";
++        hash = "sha256-bs+rSMfIFG0FyHGDUtuk6tSbd5l6r6qUNH20hQQjZC0=";
+       })
+     else
+       (fetchurl {
+-        url = "https://web.archive.org/web/20250811170211/https://download.scdn.co/Spotify.dmg";
+-        hash = "sha256-z6pmQ3Wmwnd3YQNf1WPdPNCRxHX1PjqAEt50trGe0Bk=";
++        url = "https://web.archive.org/web/20250826093142/https://download.scdn.co/Spotify.dmg";
++        hash = "sha256-i1mHX7zo/07sHrGm8c6SQdFekRuJXOmqCcOk2IYPeLI=";
+       });
+ 
+   nativeBuildInputs = [ undmg ];
