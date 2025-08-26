@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Tue, 26 Aug 2025 18:16:23 +0000
-Message-ID: <433895.merged.1756232183@nixpkgs.nixlore.dev>
-In-Reply-To: <433895@nixpkgs.nixlore.dev>
-References: <433895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] phosh: 0.44.1 -> 0.48.0
+Date: Tue, 26 Aug 2025 19:20:09 +0000
+Message-ID: <433732.rc2301918425@nixpkgs.nixlore.dev>
+In-Reply-To: <433732.rc2301334517@nixpkgs.nixlore.dev>
+References: <433732@nixpkgs.nixlore.dev> <433732.rc2301334517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433732#discussion_r2301918425
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc4d586c44c167e6725032b34b274f2b0eb98f19.
+> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+> @@ -97,10 +121,16 @@ stdenv.mkDerivation (finalAttrs: {
+>    # Temporarily disabled - Test is broken (SIGABRT)
+>    doCheck = false;
+
+I don't know sorry
