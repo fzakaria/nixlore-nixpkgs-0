@@ -1,27 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pylibjpeg-libjpeg: unvendor libjpeg source
-Date: Mon, 25 Aug 2025 22:51:43 +0000
-Message-ID: <434557.rc2299307923@nixpkgs.nixlore.dev>
-In-Reply-To: <434557.rc2299305798@nixpkgs.nixlore.dev>
-References: <434557@nixpkgs.nixlore.dev> <434557.rc2299305798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minefair: init at 1.5.0
+Date: Tue, 26 Aug 2025 00:14:23 +0000
+Message-ID: <435044.r3153394640@nixpkgs.nixlore.dev>
+In-Reply-To: <435044@nixpkgs.nixlore.dev>
+References: <435044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434557#discussion_r2299307923
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435044#pullrequestreview-3153394640
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libjpeg-tools/package.nix b/pkgs/by-name/li/libjpeg-tools/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A complete implementation of 10918-1 (JPEG) coming from jpeg.org (the ISO group) with extensions for HDR, lossless and alpha channel coding standardized as ISO/IEC 18477 (JPEG XT)";
-> +    homepage = "https://github.com/thorfdbg/libjpeg";
-> +    license = with lib.licenses; [ gpl3 ];
-> +    changelog = "https://github.com/thorfdbg/libjpeg/README.history";
-> +    maintainers = with lib.maintainers; [ bcdarwin ];
-> +    platforms = lib.platforms.unix;
+Approved.
 
-marking it as broken on darwin should not affect the the python package since it only uses `.src`
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
