@@ -1,16 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-slim: .slim-state saved in nonsensical '"$(pwd)"' directory
-Date: Tue, 26 Aug 2025 13:37:57 +0000
-Message-ID: <437097.c3224220188@nixpkgs.nixlore.dev>
-In-Reply-To: <437097@nixpkgs.nixlore.dev>
-References: <437097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: Add meta.mainProgram to links
+Date: Tue, 26 Aug 2025 13:40:38 +0000
+Message-ID: <437083.c3224229939@nixpkgs.nixlore.dev>
+In-Reply-To: <437083@nixpkgs.nixlore.dev>
+References: <437083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437097#issuecomment-3224220188
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437083#issuecomment-3224229939
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/172583#issuecomment-1124320131 for the likely cause of this.
-Should be trivial to fix. ~I'll open~ I've opened a PR.
+I'm not familiar with ccacheStdenv. Please help with testing.
