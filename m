@@ -1,31 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.opower: 0.15.2 -> 0.15.3
-Date: Tue, 26 Aug 2025 21:51:05 +0000
-Message-ID: <437288.c3225839320@nixpkgs.nixlore.dev>
-In-Reply-To: <437288@nixpkgs.nixlore.dev>
-References: <437288@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_arocc_0-unstable-2025-03-05_=E2=86=92_0-unstabl?= =?utf-8?q?e-2025-08-22?=
+Date: Tue, 26 Aug 2025 21:51:55 +0000
+Message-ID: <437304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437288#issuecomment-3225839320
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437304
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 437288`
-Commit: `aff72e49582673d21946126e737075d6322d68ab`
+### Package name
+
+arocc
+
+### Upstream version
+
+0-unstable-2025-08-22
+
+### Nixpkgs version
+
+0-unstable-2025-03-05
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@RossComputerGuy
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- home-assistant-component-tests.opower
-- python312Packages.opower
-- python312Packages.opower.dist
-- python313Packages.opower
-- python313Packages.opower.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437304
