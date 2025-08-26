@@ -1,12 +1,12 @@
-From: "Jack Rosenberg" <github@jackr.eu>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] geoblock: init at 0.3.3
-Date: Tue, 26 Aug 2025 10:15:21 +0000
-Message-ID: <437073.patch.62595b8d2e3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] doc: add chapter for fetchTraefikPlugin
+Date: Tue, 26 Aug 2025 10:15:22 +0000
+Message-ID: <437073.patch.ec70eff4be21@nixpkgs.nixlore.dev>
 In-Reply-To: <437073@nixpkgs.nixlore.dev>
 References: <437073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437073/commits/62595b8d2e3facec8601d1326cf9a70117229223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437073/commits/ec70eff4be21060bfc093118dd9f0201f3938078
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,117 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/ge/geoblock/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/ge/geoblock/package.nix
+ doc/build-helpers/fetchers.chapter.md | 72 +++++++++++++++++++++++++++
+ doc/redirects.json                    | 12 +++++
+ 2 files changed, 84 insertions(+)
 
-diff --git a/pkgs/by-name/ge/geoblock/package.nix b/pkgs/by-name/ge/geoblock/package.nix
-new file mode 100644
-index 000000000000..46b57c9bb422
---- /dev/null
-+++ b/pkgs/by-name/ge/geoblock/package.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  fetchTraefikPlugin,
-+}:
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index e2ac6640ef6c..b1d1f1ea8b7e 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -1001,3 +1001,75 @@ fetchtorrent {
+ 
+ - `config`: When using `transmission` as the `backend`, a json configuration can
+   be supplied to transmission. Refer to the [upstream documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md) for information on how to configure.
 +
++## `fetchTraefikPlugin` {#sec-pkgs-fetchers-fetchtraefikplugin}
++
++This specialised fetcher can build local [Traefik](https://traefik.io) plugins in a format expected by the `experimental.localPlugins` option in a Traefik static configuration file.
++
++::::{.example #ex-fetchers-fetchtraefikplugin}
++# Building a Traefik plugin hosted on `plugins.traefik.io`
++
++The following recipe shows how to use `fetchTraefikPlugin` to fetch the `geoblock` Traefik plugin at version `0.3.3`:
++
++```nix
++{ fetchTraefikPlugin }:
 +fetchTraefikPlugin {
 +  plugin = "geoblock";
 +  owner = "PascalMinder";
 +  version = "0.3.3";
 +  hash = "sha256-gLhihjsBJEKGzpIwWzu/zmvLJbqnqXsF8ZiJWWKwDIA=";
-+
-+  meta = {
-+    description = "Traefik plugin that denies requests based on country of origin";
-+    homepage = "https://plugins.traefik.io/plugins/62d6ce04832ba9805374d62c/geo-block";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      jackr
-+      sigmasquadron
-+    ];
-+  };
 +}
++```
++
++After building the recipe, the derivation output will set up the appropriate paths expected by Traefik:
++
++```shell
++$ nix-build
++(output removed for clarity)
++/nix/store/m68kmlay1vdjzqjq7144r6ra885fd8l8-geoblock-0.3.3
++
++$ tree /nix/store/m68kmlay1vdjzqjq7144r6ra885fd8l8-geoblock-0.3.3
++/nix/store/m68kmlay1vdjzqjq7144r6ra885fd8l8-geoblock-0.3.3
++└── src
++    └── github.com
++        └── PascalMinder
++            └── geoblock
++                ├── docker
++                │   ├── dev-geoblock
++                │   │   └── docker-compose.yml
++                │   └── traefik-config
++                │       ├── dynamic-configuration.yml
++                │       └── traefik.yml
++                ├── lrucache
++                │   ├── lru.go
++                │   ├── lru_interface.go
++                │   └── lru_test.go
++                ├── LICENSE
++                ├── Makefile
++                ├── geoblock.go
++                ├── geoblock_test.go
++                ├── go.mod
++                └── readme.md
++```
++
++::::
++
++### Parameters {#sec-pkgs-fetchers-fetchtraefikplugin-parameters}
++
++- `plugin`: The plugin name, usually lowercase.
++
++- `owner`: The author of the plugin.
++
++- `version`: The version of the plugin, without the `v` prefix.
++
++- `hash`: The resulting hash of the derivation.
++
++#### Optional parameters {#sec-pkgs-fetchers-fetchtraefikplugin-parameters-optional}
++
++- `provider`: The forge hosting the plugin. This defaults to `github.com`, as most Traefik plugins are hosted on GitHub, but the fetcher will always fetch plugins from `plugins.traefik.io`, regardless of upstream provider.
++
++- `pname`: Defaults to the value of `plugin`.
++
++- `name`: Defaults to `${pname}-${version}`.
++
++- `meta`: Defaults to `{ }`, but can be configured similarly to any other package.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index cbff4ea2f226..3c006c976e20 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -102,6 +102,9 @@
+   "ex-build-helpers-extendMkDerivation": [
+     "index.html#ex-build-helpers-extendMkDerivation"
+   ],
++  "ex-fetchers-fetchtraefikplugin": [
++    "index.html#ex-fetchers-fetchtraefikplugin"
++  ],
+   "ex-pkgs-replace-vars": [
+     "index.html#ex-pkgs-replace-vars",
+     "index.html#ex-pkgs-substituteAll",
+@@ -549,6 +552,15 @@
+   "sec-debug": [
+     "index.html#sec-debug"
+   ],
++  "sec-pkgs-fetchers-fetchtraefikplugin": [
++    "index.html#sec-pkgs-fetchers-fetchtraefikplugin"
++  ],
++  "sec-pkgs-fetchers-fetchtraefikplugin-parameters": [
++    "index.html#sec-pkgs-fetchers-fetchtraefikplugin-parameters"
++  ],
++  "sec-pkgs-fetchers-fetchtraefikplugin-parameters-optional": [
++    "index.html#sec-pkgs-fetchers-fetchtraefikplugin-parameters-optional"
++  ],
+   "sec-prefer-remote-fetch": [
+     "index.html#sec-prefer-remote-fetch"
+   ],
