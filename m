@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: 14.5.5 -> 14.5.6
-Date: Tue, 26 Aug 2025 09:09:00 +0000
-Message-ID: <436910.r3154703733@nixpkgs.nixlore.dev>
-In-Reply-To: <436910@nixpkgs.nixlore.dev>
-References: <436910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 11.1.4 -> 11.3.1
+Date: Tue, 26 Aug 2025 09:12:40 +0000
+Message-ID: <436957.c3223308751@nixpkgs.nixlore.dev>
+In-Reply-To: <436957@nixpkgs.nixlore.dev>
+References: <436957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436910#pullrequestreview-3154703733
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436957#issuecomment-3223308751
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
