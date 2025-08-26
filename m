@@ -1,27 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] e-imzo-manager: init at 0.1.1
-Date: Tue, 26 Aug 2025 18:13:26 +0000
-Message-ID: <433895.c3225220809@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 18:15:40 +0000
+Message-ID: <433895.r3156766022@nixpkgs.nixlore.dev>
 In-Reply-To: <433895@nixpkgs.nixlore.dev>
 References: <433895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#issuecomment-3225220809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433895#pullrequestreview-3156766022
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 433895`
-Commit: `ffb190df0e0cc8323cd8c996f9d245c77ea3a56b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- e-imzo-manager
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
