@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/67] python312Packages.mypy-boto3-cloudtrail-data: 1.40.0 -> 1.40.17
-Date: Tue, 26 Aug 2025 20:54:48 +0000
-Message-ID: <437266.patch.47ba1d6537d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/67] python312Packages.mypy-boto3-codeartifact: 1.40.0 -> 1.40.17
+Date: Tue, 26 Aug 2025 20:54:49 +0000
+Message-ID: <437266.patch.d45381d61014@nixpkgs.nixlore.dev>
 In-Reply-To: <437266@nixpkgs.nixlore.dev>
 References: <437266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437266/commits/47ba1d6537d40a69b66572fa47989e38e6b965c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437266/commits/d45381d6101420b9464a448b9339dd9d3ae51913
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5008278f074d..94d98f2cb062 100644
+index 94d98f2cb062..e5d8bcee4e08 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -254,8 +254,8 @@ rec {
-       "sha256-aV+fpcURVMZv7jOsZ/LF6edo4doNZPtCwdG4YEGKMYc=";
+@@ -262,8 +262,8 @@ rec {
+       "sha256-SbEKbGXjkvk+jIXQHToTj+yzhUX1ob8VzT4awbWUAWs=";
  
-   mypy-boto3-cloudtrail-data =
--    buildMypyBoto3Package "cloudtrail-data" "1.40.0"
--      "sha256-1UfkYWjdEHdYQff3xCTH3jQapWyzc/L9pznEc/o5Stg=";
-+    buildMypyBoto3Package "cloudtrail-data" "1.40.17"
-+      "sha256-ghgArlI9Z/rk9kM6k6b+0x/Fugp7q25+uV+Y2dZFtSU=";
+   mypy-boto3-codeartifact =
+-    buildMypyBoto3Package "codeartifact" "1.40.0"
+-      "sha256-FyjlcLmx8cmYlTlzxI8AupyGJXwIWEh7OOtKeUA6vPk=";
++    buildMypyBoto3Package "codeartifact" "1.40.17"
++      "sha256-XqaCY0uawL5BKmcTl1D3uz1EgsKn3wtph036TX07/Fg=";
  
-   mypy-boto3-cloudwatch =
-     buildMypyBoto3Package "cloudwatch" "1.40.0"
+   mypy-boto3-codebuild =
+     buildMypyBoto3Package "codebuild" "1.40.8"
