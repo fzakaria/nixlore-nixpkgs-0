@@ -1,48 +1,19 @@
-From: "Antonio Yang" <yanganto@gmail.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitui: fix build for v0.27.0
-Date: Tue, 26 Aug 2025 08:24:24 +0000
-Message-ID: <437049.patch.9610b3651c46@nixpkgs.nixlore.dev>
-In-Reply-To: <437049@nixpkgs.nixlore.dev>
-References: <437049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.argos-translate-files: modernize, fix missing deps
+Date: Tue, 26 Aug 2025 08:26:20 +0000
+Message-ID: <436952.r3154536829@nixpkgs.nixlore.dev>
+In-Reply-To: <436952@nixpkgs.nixlore.dev>
+References: <436952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437049/commits/9610b3651c469304a3bfae9b482fc67ef244ecb1
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436952#pullrequestreview-3154536829
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Picnoir <picnoir@alternativebit.fr>
----
- pkgs/by-name/gi/gitui/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/gi/gitui/package.nix b/pkgs/by-name/gi/gitui/package.nix
-index 6c2f8cf7f342..8abe536cbb67 100644
---- a/pkgs/by-name/gi/gitui/package.nix
-+++ b/pkgs/by-name/gi/gitui/package.nix
-@@ -9,6 +9,7 @@
-   cmake,
-   xclip,
-   nix-update-script,
-+  fetchpatch,
- }:
- let
-   pname = "gitui";
-@@ -39,6 +40,16 @@ rustPlatform.buildRustPackage {
-     libiconv
-   ];
- 
-+  patches = [
-+    # Fixes the build for rust 1.89
-+    # Upstream PR: https://github.com/gitui-org/gitui/pull/2663
-+    # TOREMOVE for gitui > 0.27.0
-+    (fetchpatch {
-+      url = "https://github.com/gitui-org/gitui/commit/950e703cab1dd37e3d02e7316ec99cc0dc70513c.patch";
-+      sha256 = "sha256-KDgOPLKGuJaF0Nc6rw9FPFmcI07I8Gyp/KNX8x6+2xw=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # The cargo config overrides linkers for some targets, breaking the build
-     # on e.g. `aarch64-linux`. These overrides are not required in the Nix
+Tested by running libretranslate
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
