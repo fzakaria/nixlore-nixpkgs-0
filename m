@@ -1,12 +1,12 @@
 From: "heichro" <heichro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] epson-inkjet-printer-workforce-840-series: init at 1.0.0
-Date: Tue, 26 Aug 2025 07:29:22 +0000
-Message-ID: <428670.rc2300066435@nixpkgs.nixlore.dev>
-In-Reply-To: <428670.rc2299034575@nixpkgs.nixlore.dev>
-References: <428670@nixpkgs.nixlore.dev> <428670.rc2299034575@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 07:29:27 +0000
+Message-ID: <428670.rc2300066598@nixpkgs.nixlore.dev>
+In-Reply-To: <428670.rc2299040757@nixpkgs.nixlore.dev>
+References: <428670@nixpkgs.nixlore.dev> <428670.rc2299040757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428670#discussion_r2300066435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428670#discussion_r2300066598
 X-GitHub-Login: heichro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix
 > @@ -0,0 +1,136 @@
 > [...]
-> +    license = with lib.licenses; [
-> +      lgpl21
-> +      epson
-> +    ];
-> +    maintainers = with lib.maintainers; [ heichro ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "i686-linux"
+> +  #
+> +  # Therefore, an archive.org link has been added as a fallback
+> +  # option just in case.
+> +  src = fetchurl {
+> +    # NOTE: Don't forget to update the webarchive link too!
+> +    urls = [
+> +      "https://download.ebz.epson.net/dsc/op/stable/SRPMS/epson-inkjet-printer-workforce-840-series-${finalAttrs.version}-1lsb3.2.src.rpm"
+> +      "https://web.archive.org/web/https://download.ebz.epson.net/dsc/op/stable/SRPMS/epson-inkjet-printer-workforce-840-series-${finalAttrs.version}-1lsb3.2.src.rpm"
 
-I only built the package, I didn't test it. An `i686-linux` machine is missing for that. I'm not sure how to test it. In a virtual machine?
+The `web.archive.org` link isn't meant to bypass EULA acceptance.
 
-As described and recommended in the manual, I chose to build from source. I thought that it would then be built according to the platform. Isn't that the case?
+I wasn't even aware that this would work. You learn something new every day. For me, `web.archive.org` is just a snapshot of the internet where I can find websites that no longer exist or no longer function properly, etc.
 
-It's absolutely fine to restrict it to the `x86_86-linux` platform. So it would be best to remove the `i686-linux` part, correct?
+And in my case, that's what's needed: It is a fallback option due to the fact that the Epson download server has been rejecting non-browser-based requests for some time now. At the moment, I have no other solution for this.
+
+I'm not sure if I really want to go the `requireFile` route. I'd rather use a working Epson download link. Hence the detour via `web.archive.org`.
