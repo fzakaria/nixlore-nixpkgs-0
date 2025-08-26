@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyupgrade: 3.19.1 -> 3.20.0
-Date: Tue, 26 Aug 2025 20:16:48 +0000
-Message-ID: <437254.patch.6c9acac591f4@nixpkgs.nixlore.dev>
-In-Reply-To: <437254@nixpkgs.nixlore.dev>
-References: <437254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invoiceplane: fix build
+Date: Tue, 26 Aug 2025 20:18:49 +0000
+Message-ID: <437203.c3225608640@nixpkgs.nixlore.dev>
+In-Reply-To: <437203@nixpkgs.nixlore.dev>
+References: <437203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437254/commits/6c9acac591f487c13c2777e955863c457d6dab9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437203#issuecomment-3225608640
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyupgrade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Strange, ofborg fails with:
 
-diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
-index b4a4027b28cd..b1c5fe9fe22c 100644
---- a/pkgs/development/python-modules/pyupgrade/default.nix
-+++ b/pkgs/development/python-modules/pyupgrade/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyupgrade";
--  version = "3.19.1";
-+  version = "3.20.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "asottile";
-     repo = "pyupgrade";
-     rev = "v${version}";
--    hash = "sha256-bijW1uxoaVKLO0Psv3JeAG6rKeTwGa9ZW06VU1qFrrU=";
-+    hash = "sha256-u4tbzxO7Q9+lGoAtg6cs0pyr/VCLmICOt6VVlvPmZV0=";
-   };
- 
-   propagatedBuildInputs = [ tokenize-rt ];
+```
+This check is not blocking, but it is recommended to fix the issue.
+Finished composerVendorCheckHook
+Running phase: installPhase
+Executing composerVendorInstallHook
+Finished composerVendorInstallHook
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/272kmh8aaga9np02rrxpq92q62k69qhx-invoiceplane-composer-vendor-1.6.3
+checking for references to /build/ in /nix/store/272kmh8aaga9np02rrxpq92q62k69qhx-invoiceplane-composer-vendor-1.6.3...
+error: hash mismatch in fixed-output derivation '/nix/store/kgwmv227immxhhy1xy3lr05kx994a9nq-invoiceplane-composer-vendor-1.6.3.drv':
+         specified: sha256-UhdqlJr+ULlEPopXwrztbvxy0/oLM4FEg9wbQ5bC46c=
+            got:    sha256-/MLmMtjPW8ceLA0D1DGjgfO9gd6j3OtJ/YBlztB2ZXk=
+```
+
+I cannot reproduce this hash locally, not even with a fresh build `vendorHash = "";`.
