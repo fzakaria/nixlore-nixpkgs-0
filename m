@@ -1,15 +1,19 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop,trilium-server: 0.97.2 -> 0.98.0 | refactor
-Date: Tue, 26 Aug 2025 03:14:21 +0000
-Message-ID: <434791.c3222430695@nixpkgs.nixlore.dev>
-In-Reply-To: <434791@nixpkgs.nixlore.dev>
-References: <434791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: Fix cross `No package 'wayland-scanner' found`
+Date: Tue, 26 Aug 2025 03:21:59 +0000
+Message-ID: <434998.r3153725167@nixpkgs.nixlore.dev>
+In-Reply-To: <434998@nixpkgs.nixlore.dev>
+References: <434998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434791#issuecomment-3222430695
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434998#pullrequestreview-3153725167
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i amended the commits
+Approved.
+
+kinda sus, but it builds and the resulting files/closure looks correct so 👍
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
