@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncspot: 1.3.0 -> 1.3.1
-Date: Tue, 26 Aug 2025 16:47:33 +0000
-Message-ID: <436861.merged.1756226853@nixpkgs.nixlore.dev>
-In-Reply-To: <436861@nixpkgs.nixlore.dev>
-References: <436861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: upgrade nix version for 1.8.2
+Date: Tue, 26 Aug 2025 16:48:18 +0000
+Message-ID: <436780.c3224973449@nixpkgs.nixlore.dev>
+In-Reply-To: <436780@nixpkgs.nixlore.dev>
+References: <436780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436861
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436780#issuecomment-3224973449
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9b0aebb1352a3c0131a1c1dd4f10490e550403a.
+Successfully created backport PR for `release-25.05`:
+- #437179
