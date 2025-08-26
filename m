@@ -1,45 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dkmnx" <dkmnx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taze: 19.1.0 -> 19.3.0
-Date: Tue, 26 Aug 2025 05:36:58 +0000
-Message-ID: <437018.patch.df7db5736752@nixpkgs.nixlore.dev>
-In-Reply-To: <437018@nixpkgs.nixlore.dev>
-References: <437018@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_bun_1.2.20_=E2=86=92_1.2.21?=
+Date: Tue, 26 Aug 2025 05:39:16 +0000
+Message-ID: <437019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437018/commits/df7db57367528e3b9beaa303437fbb4fe20e27cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437019
+X-GitHub-Login: dkmnx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taze/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ta/taze/package.nix b/pkgs/by-name/ta/taze/package.nix
-index a4bd2fe26c45..c1556a9d2105 100644
---- a/pkgs/by-name/ta/taze/package.nix
-+++ b/pkgs/by-name/ta/taze/package.nix
-@@ -13,19 +13,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taze";
--  version = "19.1.0";
-+  version = "19.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "antfu-collective";
-     repo = "taze";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hBXs8S8mOMV7FQIhCzJuhcbTczkwMc5B44fTacAJvyw=";
-+    hash = "sha256-sgQHXaa8mPpmFgYfAVksjokuCvuYnT9blJRWG/tXdA8=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-aUMV2REINp5LDcj1s8bgQAj/4508UEewu+ebD+JT0+M=";
-+    hash = "sha256-Wb19IIh9SKc0/Uvh3Tq0SlxU5Yd5ivn493uiPUtXKbk=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.11)
+
+### Package name
+
+bun
+
+### Upstream version
+
+1.2.21
+
+### Nixpkgs version
+
+1.2.20
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437019
