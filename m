@@ -1,34 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/labels: prevent error on token creation for Test workflow
-Date: Tue, 26 Aug 2025 11:54:30 +0000
-Message-ID: <437094.patch.979687958f5d@nixpkgs.nixlore.dev>
-In-Reply-To: <437094@nixpkgs.nixlore.dev>
-References: <437094@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: i3ipc (Python)
+Date: Tue, 26 Aug 2025 11:58:18 +0000
+Message-ID: <437058.c3223882107@nixpkgs.nixlore.dev>
+In-Reply-To: <437058@nixpkgs.nixlore.dev>
+References: <437058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437094/commits/979687958f5d57b1d36006fbc769a26427369e73
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437058#issuecomment-3223882107
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This only happens when the label workflow runs in pull_request context
-*and* from within nixpkgs (not a fork). This is the case for dependabot
-updates.
----
- .github/workflows/labels.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I believe `final: prev:` has been the preferred overlay syntax for a while now tho … but for some reason the AIs parrot the `self: super:`. These `checkPhase` `echo`s aren’t super useful & can be dropped.
 
-diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-index 97049cb08f87..6a2b11c621a1 100644
---- a/.github/workflows/labels.yml
-+++ b/.github/workflows/labels.yml
-@@ -50,7 +50,7 @@ jobs:
- 
-       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
-       - uses: actions/create-github-app-token@0f859bf9e69e887678d5bbfbee594437cb440ffe # v2.1.0
--        if: vars.NIXPKGS_CI_APP_ID
-+        if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_APP_ID
-         id: app-token
-         with:
-           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+I already have the tests skipped in a couple packages in an overly… & it has _always_ been Python packages as the offender for tests breaking perpetually. I guess I will add another… so frustrating.
