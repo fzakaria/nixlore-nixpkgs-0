@@ -1,27 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.shader-slang.slang-language-extension: init at 2.0.1
-Date: Tue, 26 Aug 2025 08:44:54 +0000
-Message-ID: <436862.rc2300265703@nixpkgs.nixlore.dev>
-In-Reply-To: <436862.patch.974b2de7dc8f@nixpkgs.nixlore.dev>
-References: <436862@nixpkgs.nixlore.dev> <436862.patch.974b2de7dc8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.11.4 -> 0.11.7
+Date: Tue, 26 Aug 2025 08:52:54 +0000
+Message-ID: <437010.merged.1756198374@nixpkgs.nixlore.dev>
+In-Reply-To: <437010@nixpkgs.nixlore.dev>
+References: <437010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436862#discussion_r2300265703
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437010
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/shader-slang.slang-language-extension/default.nix b/pkgs/applications/editors/vscode/extensions/shader-slang.slang-language-extension/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    lib.concatLines (
-> +      [
-> +        "bin=$out/share/vscode/extensions/shader-slang.slang-language-extension/server/bin"
-> +        "rm -r $bin" # `bin/darwin-arm64` is present by default for some reason.
-> +        "mkdir -p $bin/${target}"
-> +      ]
-> +      # https://github.com/shader-slang/slang-vscode-extension/blob/v2.0.1/build_scripts/build-package.sh#L40-L43
-> +      ++ (map (path: "cp ${shader-slang}/${path} $bin/${target}/") [
-
-Do these have to be copied or would a symlink suffice?
+Merged into master as 0577c0042f425a61383cbf1d86518d6a576d4fa4.
