@@ -1,15 +1,31 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_86Box:_doesn=E2=80=99t_launch_(missing_libgcrypt)?=
-Date: Tue, 26 Aug 2025 21:59:33 +0000
-Message-ID: <437267.c3225855413@nixpkgs.nixlore.dev>
-In-Reply-To: <437267@nixpkgs.nixlore.dev>
-References: <437267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.qingping-ble: 0.10.0 -> 1.0.1
+Date: Tue, 26 Aug 2025 22:00:21 +0000
+Message-ID: <437289.c3225857309@nixpkgs.nixlore.dev>
+In-Reply-To: <437289@nixpkgs.nixlore.dev>
+References: <437289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437267#issuecomment-3225855413
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437289#issuecomment-3225857309
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thanks for pointing that out. This only happens with enableVncRenderer = true (which builds as of 86Box 5.0).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437289`
+Commit: `9ecfc36165ca742013adbea3888bc89a8ce8ab9c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.qingping
+- python312Packages.qingping-ble
+- python312Packages.qingping-ble.dist
+- python313Packages.qingping-ble
+- python313Packages.qingping-ble.dist
