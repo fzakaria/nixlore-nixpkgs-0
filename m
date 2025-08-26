@@ -1,26 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] scx.full: 1.0.14 -> 1.0.15
-Date: Tue, 26 Aug 2025 20:27:18 +0000
-Message-ID: <437169.rc2302066448@nixpkgs.nixlore.dev>
-In-Reply-To: <437169.rc2301489110@nixpkgs.nixlore.dev>
-References: <437169@nixpkgs.nixlore.dev> <437169.rc2301489110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-annex: Remove myself as a maintainer
+Date: Tue, 26 Aug 2025 20:27:46 +0000
+Message-ID: <437256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169#discussion_r2302066448
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437256
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-> @@ -47,7 +47,6 @@ rustPlatform.buildRustPackage {
->        "-C link-args=-lelf"
->        "-C link-args=-lz"
->        "-C link-args=-lzstd"
-> -      "-L ${scx.cscheds.dev}/libbpf/src"
+I can not spend time to maintain this package.
 
-https://github.com/sched-ext/scx/blob/059ce35c31c5d7906d2886b0e1c235ef5b6f6da4/meson.build#L347-L349
+I'm opening this PR against master since other than orphaning a package it has no impact in the current build status or distribution of git-annex. I also edited the generated file containing the actual derivation. If haskell-updates is not rebased or merged afterwards, this file will be overwritten when haskell-updates is merged on master. I'm not sure how that works anymore, so please let me know if I should target haskell-updates instead.
 
-I picked it up from meson.build, but I wonder why the crash though. 
-
-CC @JakeHillion
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437256
+base-commit: 68b1d1b6e47f6a0a398e6ea92249fd79b0fabbe1
