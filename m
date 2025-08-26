@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-kcp: 0.28.0 -> 0.28.1
-Date: Tue, 26 Aug 2025 13:59:46 +0000
-Message-ID: <437120.patch.7407b0137562@nixpkgs.nixlore.dev>
-In-Reply-To: <437120@nixpkgs.nixlore.dev>
-References: <437120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] buildMozillaMach: restore no-buildconfig patch
+Date: Tue, 26 Aug 2025 13:59:56 +0000
+Message-ID: <437121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437120/commits/7407b0137562a3ccc370b49ceb4342e6e0df7745
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubernetes-kcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #437088.
 
-diff --git a/pkgs/by-name/ku/kubernetes-kcp/package.nix b/pkgs/by-name/ku/kubernetes-kcp/package.nix
-index fd64e220a6f5..ee5a10dc922e 100644
---- a/pkgs/by-name/ku/kubernetes-kcp/package.nix
-+++ b/pkgs/by-name/ku/kubernetes-kcp/package.nix
-@@ -10,15 +10,15 @@
- 
- buildGoModule rec {
-   pname = "kubernetes-kcp";
--  version = "0.28.0";
-+  version = "0.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "kcp-dev";
-     repo = "kcp";
-     tag = "v${version}";
--    hash = "sha256-1oxX6jouJ71XkflzZj1vWRJvuUtaz4bh61pNBlb/Ub0=";
-+    hash = "sha256-GwfrFaGLrfUTxLoacGCHHzJ41+tA7flb4wvjWJntj+g=";
-   };
--  vendorHash = "sha256-jsrJwBF8knq7z25bChR15zWIAZww9e9gQ3Ki+Xhi5Mo=";
-+  vendorHash = "sha256-mJaWEZhuMiIy8NYlRJDc39nKfWxP4xlFuM9jiqmkJ0c=";
- 
-   subPackages = [ "cmd/kcp" ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437121
+base-commit: ad9e105a159b53904e7f6eacf6743e999eee46c6
