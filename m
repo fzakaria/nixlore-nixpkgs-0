@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
-Date: Tue, 26 Aug 2025 18:06:21 +0000
-Message-ID: <437208.c3225196320@nixpkgs.nixlore.dev>
-In-Reply-To: <437208@nixpkgs.nixlore.dev>
-References: <437208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 25.8.1 -> 25.8.2
+Date: Tue, 26 Aug 2025 18:06:57 +0000
+Message-ID: <437116.r3156751554@nixpkgs.nixlore.dev>
+In-Reply-To: <437116@nixpkgs.nixlore.dev>
+References: <437116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3225196320
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437116#pullrequestreview-3156751554
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you elaborate why merging these into `staging` won't work? That's my first instinct. "many rebuilds" -> staging.
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
