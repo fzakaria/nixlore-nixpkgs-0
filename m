@@ -1,27 +1,77 @@
-From: "tropf" <tropf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4brains: init at 1.1.0
-Date: Tue, 26 Aug 2025 10:23:55 +0000
-Message-ID: <436597.rc2300534737@nixpkgs.nixlore.dev>
-In-Reply-To: <436597.rc2298460479@nixpkgs.nixlore.dev>
-References: <436597@nixpkgs.nixlore.dev> <436597.rc2298460479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sagemaker-core: 1.0.52 -> 1.0.55
+Date: Tue, 26 Aug 2025 10:29:57 +0000
+Message-ID: <436924.c3223584506@nixpkgs.nixlore.dev>
+In-Reply-To: <436924@nixpkgs.nixlore.dev>
+References: <436924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436597#discussion_r2300534737
-X-GitHub-Login: tropf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436924#issuecomment-3223584506
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/log4brains/package.nix b/pkgs/by-name/lo/log4brains/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +  '';
-> +
-> +  # w/o yarn it just generated cryptic errors ENOENT
-> +  #
-> +  # There are some builds at runtime (marked as "hack" in the src),
-> +  # hence we need node_modules set
-> +  postInstall = ''
-> +    wrapProgram $out/bin/log4brains \
+## `nixpkgs-review` result
 
-switching dirs in `preInstall` worked, is applied
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436924`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17235122772
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.sagemaker
+- python312Packages.sagemaker-core
+- python312Packages.sagemaker-core.dist
+- python312Packages.sagemaker.dist
+- python313Packages.sagemaker
+- python313Packages.sagemaker-core
+- python313Packages.sagemaker-core.dist
+- python313Packages.sagemaker.dist
