@@ -1,32 +1,53 @@
-From: "JakeHillion" <JakeHillion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] scx.full: 1.0.14 -> 1.0.15
-Date: Tue, 26 Aug 2025 20:53:39 +0000
-Message-ID: <437169.rc2302122465@nixpkgs.nixlore.dev>
-In-Reply-To: <437169.rc2301489110@nixpkgs.nixlore.dev>
-References: <437169@nixpkgs.nixlore.dev> <437169.rc2301489110@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/67] python312Packages.mypy-boto3-*: updates
+Date: Tue, 26 Aug 2025 20:54:41 +0000
+Message-ID: <437266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169#discussion_r2302122465
-X-GitHub-Login: JakeHillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437266
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-> @@ -47,7 +47,6 @@ rustPlatform.buildRustPackage {
->        "-C link-args=-lelf"
->        "-C link-args=-lz"
->        "-C link-args=-lzstd"
-> -      "-L ${scx.cscheds.dev}/libbpf/src"
+## Things done
 
-> https://github.com/sched-ext/scx/blob/059ce35c31c5d7906d2886b0e1c235ef5b6f6da4/meson.build#L347-L349
-> 
-> I picked it up from meson.build, but I wonder why the crash though.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Turns out we need a really recent version of libbpf to fix that crash, we vendored it in https://github.com/sched-ext/scx/pull/2592 - would strongly recommend not providing your own libbpf, the Rust built one should work just fine.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> https://github.com/NixOS/nixpkgs/blob/c24b7133aee2224b37bf353a455a0db731f6d38b/pkgs/os-specific/linux/scx/scx_rustscheds.nix#L40-L43
-> 
-> My question should be to upstream, do we need these as well for buliding only Rust schedulers?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-libbpf should all be vendored with Cargo. You should be able to drop them, the only reason meson needed Linux headers is for some bpftrace scripts by memory.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437266
+base-commit: 3c080a2b80bc46d4abdd5cc15491d79e21e95d0c
