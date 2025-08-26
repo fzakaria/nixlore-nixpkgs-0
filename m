@@ -1,15 +1,17 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: fix build
-Date: Tue, 26 Aug 2025 09:00:35 +0000
-Message-ID: <437042.c3223267158@nixpkgs.nixlore.dev>
-In-Reply-To: <437042@nixpkgs.nixlore.dev>
-References: <437042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dvclive: 3.48.4 -> 3.48.5
+Date: Tue, 26 Aug 2025 09:00:40 +0000
+Message-ID: <436775.r3154675215@nixpkgs.nixlore.dev>
+In-Reply-To: <436775@nixpkgs.nixlore.dev>
+References: <436775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437042#issuecomment-3223267158
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436775#pullrequestreview-3154675215
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream stills use rust 1.85. I think upstream will fix the problem after it bumps to 1.89. @Bot-wxt1221
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
