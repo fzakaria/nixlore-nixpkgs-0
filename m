@@ -1,15 +1,17 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fex: update to qt6, make qt optional
-Date: Mon, 25 Aug 2025 18:55:24 +0000
-Message-ID: <432411.c3221386595@nixpkgs.nixlore.dev>
-In-Reply-To: <432411@nixpkgs.nixlore.dev>
-References: <432411@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3*Packages.cfn-lint
+Date: Tue, 26 Aug 2025 06:01:22 +0000
+Message-ID: <432354.c3222735492@nixpkgs.nixlore.dev>
+In-Reply-To: <432354@nixpkgs.nixlore.dev>
+References: <432354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432411#issuecomment-3221386595
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432354#issuecomment-3222735492
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added back vulkan-headers as vendored, as FEX tracks a specific commit it's compatible with (needed for library forwarding).
+That particular build originally happened on 2025-07-29 on Hydra, so as the log hints, exactly the same build starts to fail after 2025-07-31 😢
+
+So now on a mass rebuild, Hydra runs into the issue as well: https://hydra.nixos.org/build/305388763
