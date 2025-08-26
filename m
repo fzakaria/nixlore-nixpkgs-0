@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/paperless: fails processing mails
-Date: Tue, 26 Aug 2025 15:26:32 +0000
-Message-ID: <436513.c3224659302@nixpkgs.nixlore.dev>
-In-Reply-To: <436513@nixpkgs.nixlore.dev>
-References: <436513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-later: remove
+Date: Tue, 26 Aug 2025 18:09:26 +0000
+Message-ID: <436531.r3156759295@nixpkgs.nixlore.dev>
+In-Reply-To: <436531@nixpkgs.nixlore.dev>
+References: <436531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436513#issuecomment-3224659302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436531#pullrequestreview-3156759295
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see https://github.com/NixOS/nixpkgs/pull/437143
+Approved.
+
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
