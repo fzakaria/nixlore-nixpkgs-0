@@ -1,15 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 11.2.1 -> 11.5.0
-Date: Tue, 26 Aug 2025 12:11:32 +0000
-Message-ID: <427006.c3223922015@nixpkgs.nixlore.dev>
-In-Reply-To: <427006@nixpkgs.nixlore.dev>
-References: <427006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: init module
+Date: Tue, 26 Aug 2025 21:58:49 +0000
+Message-ID: <426875.closed.1756245529@nixpkgs.nixlore.dev>
+In-Reply-To: <426875@nixpkgs.nixlore.dev>
+References: <426875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427006#issuecomment-3223922015
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426875
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/harfbuzz/harfbuzz/releases/tag/11.4.4 released
+Closed without merging.
