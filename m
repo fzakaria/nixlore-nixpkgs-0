@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tyro: 0.9.27 -> 0.9.28
-Date: Tue, 26 Aug 2025 14:38:13 +0000
-Message-ID: <437064.r3155965580@nixpkgs.nixlore.dev>
-In-Reply-To: <437064@nixpkgs.nixlore.dev>
-References: <437064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-allauth: add headless-spec optional dependencies
+Date: Tue, 26 Aug 2025 14:39:42 +0000
+Message-ID: <437118.merged.1756219182@nixpkgs.nixlore.dev>
+In-Reply-To: <437118@nixpkgs.nixlore.dev>
+References: <437118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437064#pullrequestreview-3155965580
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437118
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Merged into master as 16d688b06db62f745154a94c1342fc82e72ab83d.
