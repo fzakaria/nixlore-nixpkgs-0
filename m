@@ -1,41 +1,79 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.onnxruntime-tools: cleanup
-Date: Tue, 26 Aug 2025 22:14:05 +0000
-Message-ID: <437307.patch.0a6220495c29@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.onnxslim: 0.1.62 -> 0.1.68
+Date: Tue, 26 Aug 2025 22:14:06 +0000
+Message-ID: <437307.patch.1a29ea3780b3@nixpkgs.nixlore.dev>
 In-Reply-To: <437307@nixpkgs.nixlore.dev>
 References: <437307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307/commits/0a6220495c292f37799b687d8e7fd151765ce165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307/commits/1a29ea3780b398b27fa166780e301532a2da9923
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/inisis/OnnxSlim/releases/tag/v0.1.68
 ---
- .../development/python-modules/onnxruntime-tools/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/onnxslim/default.nix       | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/onnxruntime-tools/default.nix b/pkgs/development/python-modules/onnxruntime-tools/default.nix
-index ac4a7b830795..4cb43574ab4b 100644
---- a/pkgs/development/python-modules/onnxruntime-tools/default.nix
-+++ b/pkgs/development/python-modules/onnxruntime-tools/default.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/development/python-modules/onnxslim/default.nix b/pkgs/development/python-modules/onnxslim/default.nix
+index a2e35dc06d0e..72d0af96ad07 100644
+--- a/pkgs/development/python-modules/onnxslim/default.nix
++++ b/pkgs/development/python-modules/onnxslim/default.nix
+@@ -1,9 +1,13 @@
+ {
    lib,
    buildPythonPackage,
-   fetchPypi,
+-  fetchPypi,
++  fetchFromGitHub,
++
++  # build-system
+   setuptools,
+-  wheel,
 +
 +  # dependencies
-   coloredlogs,
-   numpy,
++  colorama,
    onnx,
-@@ -42,6 +44,9 @@ buildPythonPackage rec {
+   packaging,
+   sympy,
+@@ -11,28 +15,31 @@
  
-   pythonImportsCheck = [ "onnxruntime_tools" ];
+ buildPythonPackage rec {
+   pname = "onnxslim";
+-  version = "0.1.62";
++  version = "0.1.68";
+   pyproject = true;
  
-+  # no tests
-+  doCheck = false;
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-f9SYFsqIM1h+W62ut3gezrNvv02mMVM/Q9UONJsE2Wg=";
++  src = fetchFromGitHub {
++    owner = "inisis";
++    repo = "OnnxSlim";
++    tag = "v${version}";
++    hash = "sha256-1jYdti/Ug1/PoNKN57lxKrHqRTE9BB35+wn8jTLZVpo=";
+   };
+ 
+   build-system = [
+     setuptools
+-    wheel
+   ];
+ 
+   dependencies = [
++    colorama
+     onnx
+     packaging
+     sympy
+   ];
+ 
+-  pythonImportsCheck = [
+-    "onnxslim"
+-  ];
++  pythonImportsCheck = [ "onnxslim" ];
 +
++  # __main__.py: error: the following arguments are required: --model-dir
++  doCheck = false;
+ 
    meta = {
-     description = "Transformers Model Optimization Tool of ONNXRuntime";
-     homepage = "https://pypi.org/project/onnxruntime-tools/";
+     description = "Toolkit to Help Optimize Onnx Model";
