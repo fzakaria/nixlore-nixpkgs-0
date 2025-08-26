@@ -1,80 +1,53 @@
-From: "langsjo" <104687438+langsjo@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lmath: init at 1.10.15
-Date: Tue, 26 Aug 2025 18:03:18 +0000
-Message-ID: <437209.patch.6a76c3e5c587@nixpkgs.nixlore.dev>
-In-Reply-To: <437209@nixpkgs.nixlore.dev>
-References: <437209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lctime: init at 0.0.26
+Date: Tue, 26 Aug 2025 18:03:29 +0000
+Message-ID: <437210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437209/commits/6a76c3e5c587df081c3ad08b458b44ec4bd33883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437210
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5586570626e6c57111a107caba7dcad56075ce9)
----
- pkgs/by-name/lm/lmath/package.nix | 54 +++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/lm/lmath/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
-new file mode 100644
-index 000000000000..9b29d50f552d
---- /dev/null
-+++ b/pkgs/by-name/lm/lmath/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  nix-update-script,
-+  fetchurl,
-+  appimageTools,
-+  makeBinaryWrapper,
-+}:
-+let
-+  pname = "lmath";
-+  version = "1.10.15";
-+  src = fetchurl {
-+    url = "https://github.com/lehtoroni/lmath-issues/releases/download/v${version}/LMath_Linux_r${version}-release.AppImage";
-+    hash = "sha256-JOV+g7izjctCkHl5q/9T2PSUZzPzVPisHppbPofVYy0=";
-+  };
-+
-+  appimageContents = appimageTools.extractType2 {
-+    inherit pname version src;
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
-+
-+  # '--skip-updated-bundle-check' stops automatic updates from breaking the package
-+  extraInstallCommands = ''
-+    install -Dm 444 ${appimageContents}/lmath.desktop $out/share/applications/lmath.desktop
-+    install -Dm 444 ${appimageContents}/lmath.png $out/share/icons/hicolor/512x512/apps/lmath.png
-+
-+    wrapProgram $out/bin/lmath \
-+      --add-flags "--no-update-check"
-+
-+    substituteInPlace $out/share/applications/lmath.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=lmath'
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^r([0-9\.]*)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Simple notebook app with LaTeX capabilities";
-+    homepage = "https://lehtodigital.fi/lmath/";
-+    mainProgram = "lmath";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ langsjo ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437210
+base-commit: 47f92138272bd1b3fd70749e421f1bc9a5067812
