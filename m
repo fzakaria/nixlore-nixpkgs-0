@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "aider-chat: fix tree-sitter query"
-Date: Tue, 26 Aug 2025 00:58:54 +0000
-Message-ID: <436926.c3222195289@nixpkgs.nixlore.dev>
-In-Reply-To: <436926@nixpkgs.nixlore.dev>
-References: <436926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: backport a triton 2.4 support patch
+Date: Tue, 26 Aug 2025 01:02:04 +0000
+Message-ID: <436960.c3222199923@nixpkgs.nixlore.dev>
+In-Reply-To: <436960@nixpkgs.nixlore.dev>
+References: <436960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436926#issuecomment-3222195289
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436960#issuecomment-3222199923
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, and welcome to Nixpkgs!
+torchWithRocm is failing so leaving as draft, will rebase after #436500 goes in and I can test properly.
