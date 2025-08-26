@@ -1,38 +1,39 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixosTests.scx: remove scx_central test - Not considered production-ready by upstream - Crashes shortly after being run
-Date: Tue, 26 Aug 2025 16:05:58 +0000
-Message-ID: <437169.patch.a00154fc9aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] scx.rustscheds: restore RUSTFLAGS
+Date: Tue, 26 Aug 2025 16:05:59 +0000
+Message-ID: <437169.patch.fc17b15c108a@nixpkgs.nixlore.dev>
 In-Reply-To: <437169@nixpkgs.nixlore.dev>
 References: <437169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169/commits/a00154fc9aafaa3bc7a15a335be3664cd9cf6ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169/commits/fc17b15c108af51a84d16146af39a30698e179f9
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/scx/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Per https://github.com/sched-ext/scx/blob/059ce35c31c5d7906d2886b0e1c235ef5b6f6da4/meson.build#L347-L349
+but linking libbpf is not required, built in rust one should work fine.
 
-diff --git a/nixos/tests/scx/default.nix b/nixos/tests/scx/default.nix
-index 11034d575633..d321314b4ef6 100644
---- a/nixos/tests/scx/default.nix
-+++ b/nixos/tests/scx/default.nix
-@@ -12,7 +12,6 @@
+See https://github.com/NixOS/nixpkgs/pull/437169/commits/8ec509cc139a8d5e665690fac7794ee277233f4a#r2302122465 and https://github.com/sched-ext/scx/pull/2592
+---
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+index edbdcfef4795..c43bfee59861 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+@@ -30,6 +30,12 @@ rustPlatform.buildRustPackage {
  
-     specialisation = {
-       bpfland.configuration.services.scx.scheduler = "scx_bpfland";
--      central.configuration.services.scx.scheduler = "scx_central";
-       cosmos.configuration.services.scx.scheduler = "scx_cosmos";
-       flash.configuration.services.scx.scheduler = "scx_flash";
-       flatcg.configuration.services.scx.scheduler = "scx_flatcg";
-@@ -29,7 +28,6 @@
-   testScript = ''
-     specialisation = [
-       "bpfland",
--      "central",
-       "cosmos",
-       "flash",
-       "flatcg",
+   env = {
+     BPF_CLANG = lib.getExe llvmPackages.clang;
++    RUSTFLAGS = lib.concatStringsSep " " [
++      "-C relocation-model=pic"
++      "-C link-args=-lelf"
++      "-C link-args=-lz"
++      "-C link-args=-lzstd"
++    ];
+   };
+ 
+   hardeningDisable = [
