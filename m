@@ -1,33 +1,20 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] scx.full: 1.0.14 -> 1.0.15
-Date: Tue, 26 Aug 2025 16:13:20 +0000
-Message-ID: <437169.c3224855833@nixpkgs.nixlore.dev>
-In-Reply-To: <437169@nixpkgs.nixlore.dev>
-References: <437169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mautrix-whatsapp: 0.12.3 -> 0.12.4
+Date: Tue, 26 Aug 2025 16:14:08 +0000
+Message-ID: <437171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169#issuecomment-3224855833
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437171
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #434568.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437169`
-Commit: `c24b7133aee2224b37bf353a455a0db731f6d38b`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- scx.cscheds
-- scx.cscheds.bin
-- scx.cscheds.dev
-- scx.full
-- scx.full.bin
-- scx.full.dev
-- scx.rustscheds
+GitHub: https://github.com/NixOS/nixpkgs/pull/437171
+base-commit: 7bc8d63262996cd7b38eed6cf281fe898b7d3ea9
