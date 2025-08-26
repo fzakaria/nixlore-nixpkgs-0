@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slic3r: drop
-Date: Tue, 26 Aug 2025 00:41:37 +0000
-Message-ID: <436907.r3153431667@nixpkgs.nixlore.dev>
-In-Reply-To: <436907@nixpkgs.nixlore.dev>
-References: <436907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.shader-slang.slang-language-extension: init at 2.0.1
+Date: Tue, 26 Aug 2025 00:41:56 +0000
+Message-ID: <436862.c3222165163@nixpkgs.nixlore.dev>
+In-Reply-To: <436862@nixpkgs.nixlore.dev>
+References: <436862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436907#pullrequestreview-3153431667
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436862#issuecomment-3222165163
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-You need to provide an alias for this package in `pkgs/top-level/aliases.nix`
+@RossSmyth changes applied; thanks!
