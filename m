@@ -1,15 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telethon: 1.37.0 -> 1.40.0
-Date: Tue, 26 Aug 2025 07:25:57 +0000
-Message-ID: <436737.c3222955663@nixpkgs.nixlore.dev>
-In-Reply-To: <436737@nixpkgs.nixlore.dev>
-References: <436737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-fortran: 9.0.4 -> 9.0.5
+Date: Tue, 26 Aug 2025 07:28:38 +0000
+Message-ID: <436970.r3154322561@nixpkgs.nixlore.dev>
+In-Reply-To: <436970@nixpkgs.nixlore.dev>
+References: <436970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436737#issuecomment-3222955663
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436970#pullrequestreview-3154322561
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda it's done
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
