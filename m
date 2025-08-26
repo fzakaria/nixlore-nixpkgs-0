@@ -1,19 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.langgraph
-Date: Tue, 26 Aug 2025 16:43:21 +0000
-Message-ID: <437081.c3224951932@nixpkgs.nixlore.dev>
-In-Reply-To: <437081@nixpkgs.nixlore.dev>
-References: <437081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] devenv: upgrade nix version for 1.8.2
+Date: Tue, 26 Aug 2025 16:48:17 +0000
+Message-ID: <437179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437081#issuecomment-3224951932
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. This broke due to a bulk update script doing the wrong thing. I filed PRs to fix all of `langchain` and `langgraph`.
+Bot-based backport to `release-25.05`, triggered by a label in #436780.
 
-Can you roll back your project dependencies for now? (For example, if you use flakes, is `flake.lock` version controlled? If so, you could revert the latest changes and get a working set of packages.)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Sorry for the inconvenience. It caught me by surprise too.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437179
+base-commit: 7bc8d63262996cd7b38eed6cf281fe898b7d3ea9
