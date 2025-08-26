@@ -1,64 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: restore MOZ_SYSTEM_DIR patch
-Date: Tue, 26 Aug 2025 20:02:28 +0000
-Message-ID: <437248.patch.fd0ad4fee834@nixpkgs.nixlore.dev>
-In-Reply-To: <437248@nixpkgs.nixlore.dev>
-References: <437248@nixpkgs.nixlore.dev>
+Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
+Date: Tue, 26 Aug 2025 20:04:01 +0000
+Message-ID: <437208.c3225567273@nixpkgs.nixlore.dev>
+In-Reply-To: <437208@nixpkgs.nixlore.dev>
+References: <437208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437248/commits/fd0ad4fee834fa585bc70424c0e67003015671a4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3225567273
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accidentally dropped while pruning obsolete patches.
----
- .../133-env-var-for-system-dir.patch          | 22 +++++++++++++++++++
- .../build-mozilla-mach/default.nix            |  3 +++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/build-support/build-mozilla-mach/133-env-var-for-system-dir.patch
+> tbh, I think [#423933](https://github.com/NixOS/nixpkgs/pull/423933) was wrong on master, no matter whether you batch or not. It has more than 4k rebuilds (+ the NixOS tests) and does not seem to be time-sensitive at all. Compare that with [#435344](https://github.com/NixOS/nixpkgs/pull/435344), with which it would be batched together which has... 1k rebuilds. That doesn't make sense to me.
+> 
+> Imho, [#423933](https://github.com/NixOS/nixpkgs/pull/423933) should have gone to staging. There was nothing critical about it. It's hard to say "500 rebuilds is the rough rule for master, with exceptions for security critical stuff" - and then do 3k more rebuilds at once without security impact.
+> 
+> One more reason for me, to call that branch kernel-_updates_, because that's what is the goal there. Not everything related to the kernel, only the updates.
 
-diff --git a/pkgs/build-support/build-mozilla-mach/133-env-var-for-system-dir.patch b/pkgs/build-support/build-mozilla-mach/133-env-var-for-system-dir.patch
-new file mode 100644
-index 000000000000..f35569c5909f
---- /dev/null
-+++ b/pkgs/build-support/build-mozilla-mach/133-env-var-for-system-dir.patch
-@@ -0,0 +1,22 @@
-+diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
-+index 6db876975187..5882c5d7f1d6 100644
-+--- a/toolkit/xre/nsXREDirProvider.cpp
-++++ b/toolkit/xre/nsXREDirProvider.cpp
-+@@ -11,6 +11,7 @@
-+ 
-+ #include "jsapi.h"
-+ #include "xpcpublic.h"
-++#include "prenv.h"
-+ #include "prprf.h"
-+ 
-+ #include "nsIAppStartup.h"
-+@@ -297,7 +297,8 @@ static nsresult GetSystemParentDirectory(nsIFile** aFile) {
-+       "/usr/lib/mozilla"_ns
-+ #    endif
-+       ;
-+-  rv = NS_NewNativeLocalFile(dirname, getter_AddRefs(localDir));
-++  const char* pathVar = PR_GetEnv("MOZ_SYSTEM_DIR");
-++  rv = NS_NewNativeLocalFile((pathVar && *pathVar) ? nsDependentCString(pathVar) : reinterpret_cast<const nsCString&>(dirname), getter_AddRefs(localDir));
-+ #  endif
-+ 
-+   if (NS_SUCCEEDED(rv)) {
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 043fc8ec537d..790ca307cdb1 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -305,7 +305,10 @@ buildStdenv.mkDerivation {
-   ];
- 
-   patches =
-+    # Remove references to the build clsoure
-     lib.optionals (lib.versionAtLeast version "136") [ ./136-no-buildconfig.patch ]
-+    # Add MOZ_SYSTEM_DIR env var for native messaging host support
-+    ++ lib.optionals (lib.versionAtLeast version "133") [ ./133-env-var-for-system-dir.patch ]
-     ++ lib.optionals (lib.versionAtLeast version "139" && lib.versionOlder version "141") [
-       # https://bugzilla.mozilla.org/show_bug.cgi?id=1955112
-       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
+All of the rebuilds of the linked PR are just kernel stuff. It is not too uncommon for kernel update PRs to reach that number of rebuilds too: https://github.com/NixOS/nixpkgs/pulls?q=kernel+in%3Atitle+label%3A%2210.rebuild-linux%3A+2501-5000%22.
+
+The rule for `master` is usually 1k+ rebuilds, but that is because PRs to `master` do not happen on a defined regular schedule. There is only one kernel updates PR, it happens once a week, and it does not block meaningful numbers of non‐kernel, non‐test jobs; the amortization is deterministic.
+
+TBH, I don’t think it makes sense to litigate the kernel update workflow here, in the absence of any problems it is causing. The people running it are plenty experienced with `staging`. We only have `staging` because it is *necessary* to avoid the channel update train from breaking down. Ideally, we want to send as little to `staging` as possible.
+
+Of course, if we can show that it is causing a meaningful problem with Hydra load in practice that would be another thing. But at a certain point we are going to end up sending way too many PRs to `staging`, and `staging-next` is going to continue to get longer and more painful, and things will end up even worse. So far, the main issue with kernel/test rebuilds seems to precisely be that stuff doesn’t get batched with them properly, hence the proposal for a branch and CI labelling.
