@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
-Date: Tue, 26 Aug 2025 15:52:50 +0000
-Message-ID: <437085.c3224775989@nixpkgs.nixlore.dev>
-In-Reply-To: <437085@nixpkgs.nixlore.dev>
-References: <437085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.9.10 -> 1.9.12
+Date: Tue, 26 Aug 2025 15:55:42 +0000
+Message-ID: <437156.r3156318460@nixpkgs.nixlore.dev>
+In-Reply-To: <437156@nixpkgs.nixlore.dev>
+References: <437156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#issuecomment-3224775989
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437156#pullrequestreview-3156318460
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Prior art:
-> 
-> * #273220
+Approved.
 
-It should be noted that this previous proposal of the same thing had **9** committer approvals already. I don't want to open a huge discussion around this again, but we should take that into consideration should we be able to get to a position where we can technically make the change without breaking things.
+diff lgtm (will take a bit before i can test x86_64-linux)
+
+Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>
