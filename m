@@ -1,47 +1,34 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.136.0 -> 1.137.0
-Date: Tue, 26 Aug 2025 10:16:29 +0000
-Message-ID: <437076.patch.c56150136a15@nixpkgs.nixlore.dev>
-In-Reply-To: <437076@nixpkgs.nixlore.dev>
-References: <437076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify/darwin: 1.2.69.449 -> 1.2.70.409
+Date: Tue, 26 Aug 2025 10:24:27 +0000
+Message-ID: <437067.c3223568012@nixpkgs.nixlore.dev>
+In-Reply-To: <437067@nixpkgs.nixlore.dev>
+References: <437067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437076/commits/c56150136a154b36e0fe5f749c365ba502c7407c
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437067#issuecomment-3223568012
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/synapse/compare/v1.136.0...v1.137.0
-Changelog: https://github.com/element-hq/synapse/releases/tag/v1.137.0
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index 7b29a8490732..a0791b5ac5f5 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -14,19 +14,19 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.136.0";
-+  version = "1.137.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-9nN4sQXCamVi+FRN9++FN5nQmjYZnPKDLxjxEuga6EM=";
-+    hash = "sha256-jnbW1p5JK00Of6XqoDfWs/4SqIztafjkvXUDWhMTm30=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-GX4lVg6aPVlqFgSSGsUg3wi7bne9jVWPTVx8rO5SjL8=";
-+    hash = "sha256-qpgDErV1VVzaUHHQX4ReXCPihdrSKI/4HtbDeQIblR8=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437067`
+Commit: `245daf0bff4837fd562e0325b546d289b26eb70c`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spotify
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spotify
