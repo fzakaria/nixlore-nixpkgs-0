@@ -1,55 +1,58 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thunderbird-esr: 128.x -> 140.x
-Date: Tue, 26 Aug 2025 15:44:21 +0000
-Message-ID: <437162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird-140: init at 140.2.0esr
+Date: Tue, 26 Aug 2025 15:44:22 +0000
+Message-ID: <437162.patch.59c943560f72@nixpkgs.nixlore.dev>
+In-Reply-To: <437162@nixpkgs.nixlore.dev>
+References: <437162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437162/commits/59c943560f72992b59c54ec1dd2a7319bea7c7f8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mozilla has released the last 128.x already, so it's high time.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is a bit late, with the default being 142 already.
 ---
+ .../networking/mailreaders/thunderbird/packages.nix | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix                     |  3 +++
+ 2 files changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437162
-base-commit: 5aeccbc3350942668db6f58174a2c695e63b5527
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index a598216c9fff..3cd5889b6fe5 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -112,6 +112,19 @@ rec {
+   # Eventually, switch to an updateScript without versionPrefix hardcoded...
+   thunderbird-esr = thunderbird-128;
+ 
++  thunderbird-140 = common {
++    applicationName = "Thunderbird ESR";
++
++    version = "140.2.0esr";
++    sha512 = "6a10f95b805f00a0820c822ae07bc52ac39d0a55f084c319d27f01710d8a1d809b7b224da966632ae0a22658bf14e76c8fd7cec022718316c306c43809a4997d";
++
++    updateScript = callPackage ./update.nix {
++      attrPath = "thunderbirdPackages.thunderbird-140";
++      versionPrefix = "140";
++      versionSuffix = "esr";
++    };
++  };
++
+   thunderbird-128 = common {
+     applicationName = "Thunderbird ESR";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a2391fb7cf6..904fc44be2dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13247,6 +13247,9 @@ with pkgs;
+   thunderbird-128-unwrapped = thunderbirdPackages.thunderbird-128;
+   thunderbird-128 = wrapThunderbird thunderbirdPackages.thunderbird-128 { };
+ 
++  thunderbird-140-unwrapped = thunderbirdPackages.thunderbird-140;
++  thunderbird-140 = wrapThunderbird thunderbirdPackages.thunderbird-140 { };
++
+   thunderbird-bin = thunderbird-latest-bin;
+   thunderbird-latest-bin = wrapThunderbird thunderbird-latest-bin-unwrapped {
+     pname = "thunderbird-bin";
