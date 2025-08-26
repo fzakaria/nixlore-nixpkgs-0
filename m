@@ -1,58 +1,45 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] npingler: unstable-2025-08-24 -> unstable-2025-08-26
-Date: Tue, 26 Aug 2025 22:58:43 +0000
-Message-ID: <437320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] npingler: unstable-2025-08-24 -> unstable-2025-08-26
+Date: Tue, 26 Aug 2025 22:58:44 +0000
+Message-ID: <437320.patch.a445cc0f3f3c@nixpkgs.nixlore.dev>
+In-Reply-To: <437320@nixpkgs.nixlore.dev>
+References: <437320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437320/commits/a445cc0f3f3c63104feb75f3ac2209a608a5dd52
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This installs `man` pages and shell completions for `npingler`.
-
 - Generate `man` pages: https://github.com/9999years/npingler/pull/29
 - Generate shell completions: https://github.com/9999years/npingler/pull/28
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/np/npingler/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437320
-base-commit: b634ce2ed8cf1b2320c68c0984b15f199d1cbc99
+diff --git a/pkgs/by-name/np/npingler/package.nix b/pkgs/by-name/np/npingler/package.nix
+index 443cf4f50b7c..5965492a9989 100644
+--- a/pkgs/by-name/np/npingler/package.nix
++++ b/pkgs/by-name/np/npingler/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "npingler";
+-  version = "unstable-2025-08-24";
++  version = "unstable-2025-08-26";
+ 
+   src = fetchFromGitHub {
+     owner = "9999years";
+     repo = "npingler";
+-    rev = "b897098be1df890b669dc734edcb10bf8fc798cb";
+-    hash = "sha256-mMwfonIP8fnJDNdl9ANhLmYlM8tPLtBCWNIPSRBT/D4=";
++    rev = "13781b1ee6a141dfebdaa4d885e153e1147a2312";
++    hash = "sha256-cWWzXsxvsETm3+91PuRnR27hSZZWVKnWU3YiTvB+t6A=";
+   };
+ 
+-  cargoHash = "sha256-VhMpgrNy0NauwBSCR+5vjod9H216HPC+rdQUIFVjnRg=";
++  cargoHash = "sha256-71uqdWsXBd6qsplwI3cA2TxXoj6JOThEHxnv9u6iraQ=";
+ 
+   meta = {
+     description = "Nix profile manager for use with npins";
