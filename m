@@ -1,16 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.aiohasupervisor: 0.3.1 -> 0.3.2
-Date: Tue, 26 Aug 2025 21:41:17 +0000
-Message-ID: <437292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.aioautomower: 2.1.2 -> 2.2.0
+Date: Tue, 26 Aug 2025 21:41:25 +0000
+Message-ID: <437293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437293
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/0.3.2
+Diff: https://github.com/Thomas55555/aioautomower/compare/v2.1.2...v2.2.0
+
+Changelog: https://github.com/Thomas55555/aioautomower/releases/tag/v2.2.0
 
 ## Things done
 
@@ -51,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/437292
-base-commit: a9c6fb2a7c99edfb92d92794524d7b1409dc7f51
+GitHub: https://github.com/NixOS/nixpkgs/pull/437293
+base-commit: 242c91c009c83adecef3d981207a89b8f4a69b43
