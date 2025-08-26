@@ -1,15 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdirsyncer: pin pytest-asyncio to 0.26
-Date: Tue, 26 Aug 2025 14:51:03 +0000
-Message-ID: <436209.c3224505825@nixpkgs.nixlore.dev>
-In-Reply-To: <436209@nixpkgs.nixlore.dev>
-References: <436209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_immich_1.138.1_=E2=86=92_1.140.1?=
+Date: Tue, 26 Aug 2025 15:02:06 +0000
+Message-ID: <436076.c3224553367@nixpkgs.nixlore.dev>
+In-Reply-To: <436076@nixpkgs.nixlore.dev>
+References: <436076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436209#issuecomment-3224505825
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436076#issuecomment-3224553367
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late review. It seems upstream fixed this in https://github.com/pimutils/vdirsyncer/pull/1185 and so https://github.com/NixOS/nixpkgs/pull/437045 is a cleaner way to fix the same issue. Apologies for the unnecessary reduplication.
+@emmertex have a look at filebrowser [package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/fi/filebrowser/package.nix) , i am using `buildNpmPackage`  to build the pnpm package.  I looked at [nix-update](https://github.com/Mic92/nix-update/blob/main/tests/testpkgs/pnpm.nix) tests for pnpm packaging for filebrowser.
