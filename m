@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: git-branchless (Rust)
-Date: Tue, 26 Aug 2025 12:02:42 +0000
-Message-ID: <437051.c3223895465@nixpkgs.nixlore.dev>
-In-Reply-To: <437051@nixpkgs.nixlore.dev>
-References: <437051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/traefik: add plugins option to install Nix-managed plugins
+Date: Tue, 26 Aug 2025 12:03:46 +0000
+Message-ID: <436793.c3223898825@nixpkgs.nixlore.dev>
+In-Reply-To: <436793@nixpkgs.nixlore.dev>
+References: <436793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437051#issuecomment-3223895465
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436793#issuecomment-3223898825
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/arxanas/git-branchless/issues/1585
+I'd probably suggest waiting a few days, and giving people time to review, before merging something like this.
