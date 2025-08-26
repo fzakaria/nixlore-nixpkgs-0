@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "psionic-k" <psionic-k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
-Date: Tue, 26 Aug 2025 15:08:14 +0000
-Message-ID: <437085.c3224580303@nixpkgs.nixlore.dev>
-In-Reply-To: <437085@nixpkgs.nixlore.dev>
-References: <437085@nixpkgs.nixlore.dev>
+Subject: Package Request: LLVM Propeller
+Date: Tue, 26 Aug 2025 15:14:32 +0000
+Message-ID: <437142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#issuecomment-3224580303
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437142
+X-GitHub-Login: psionic-k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> consider the githubId the source of truth
+I am not quite sure how to patch this on top of LLVM to obtain an `llvmPackges` that supports propeller.
+https://github.com/google/llvm-propeller
 
-If the CI happens to use the GitHub name as the ping mechanism, in practice, that's the source of truth; and if the CI doesn't use the GitHub name, what was it there for?
-
-(I believe that CI/etc uses the GitHub name, but I haven't checked the places where pings occur.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437142
