@@ -1,15 +1,29 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] factorio: 2.0.43 -> 2.0.60; factorio-experimental: 2.0.45 -> 2.0.64
-Date: Tue, 26 Aug 2025 15:09:25 +0000
-Message-ID: <435411.merged.1756220965@nixpkgs.nixlore.dev>
-In-Reply-To: <435411@nixpkgs.nixlore.dev>
-References: <435411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino: fix git commit display
+Date: Tue, 26 Aug 2025 15:17:57 +0000
+Message-ID: <435434.rc2301341485@nixpkgs.nixlore.dev>
+In-Reply-To: <435434.patch.5ef43d325a38@nixpkgs.nixlore.dev>
+References: <435434@nixpkgs.nixlore.dev> <435434.patch.5ef43d325a38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435411
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435434#discussion_r2301341485
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3ab3150e7c4ae2ba3e6a43086aa2727f80fa5561.
+> diff --git a/pkgs/by-name/ch/chatterino2/package.nix b/pkgs/by-name/ch/chatterino2/package.nix
+> @@ -18,8 +18,13 @@
+> [...]
+>          tag = "v${finalAttrs.version}";
+> -        hash = "sha256-W2sqlqL6aa68aQ3nE161G64x7K7p8iByX03g1dseQbs=";
+> +        hash = "sha256-IHnMKlWPowJdd+pmpi2w438bjpy4nvAGewfm7Nvdy0k=";
+>          fetchSubmodules = true;
+> +        leaveDotGit = true;
+> +        postFetch = ''
+> +          git -C $out rev-parse --short HEAD > $out/GIT_HASH
+> +          rm -rf $out/.git
+
+```suggestion
+          find "$out" -name .git -print0 | xargs -0 rm -rf
+```
