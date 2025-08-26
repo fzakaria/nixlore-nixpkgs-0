@@ -1,15 +1,26 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unifi: drop
-Date: Tue, 26 Aug 2025 10:51:03 +0000
-Message-ID: <436943.merged.1756205463@nixpkgs.nixlore.dev>
-In-Reply-To: <436943@nixpkgs.nixlore.dev>
-References: <436943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-badger: init at 1.2.0
+Date: Tue, 26 Aug 2025 10:51:13 +0000
+Message-ID: <436769.rc2300596563@nixpkgs.nixlore.dev>
+In-Reply-To: <436769.patch.1c0aac8ebdb3@nixpkgs.nixlore.dev>
+References: <436769@nixpkgs.nixlore.dev> <436769.patch.1c0aac8ebdb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436943
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436769#discussion_r2300596563
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbc5202a255afc92285b6266bf67e00ca911fc0d.
+> diff --git a/pkgs/by-name/fo/fosrl-badger/package.nix b/pkgs/by-name/fo/fosrl-badger/package.nix
+> @@ -0,0 +1,26 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +fetchFromGitHub rec {
+
+```suggestion
+fetchTraefikPlugin {
+```
