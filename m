@@ -1,67 +1,80 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mono{4,5}: remove
-Date: Tue, 26 Aug 2025 03:09:05 +0000
-Message-ID: <436991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mono5: remove
+Date: Tue, 26 Aug 2025 03:09:06 +0000
+Message-ID: <436991.patch.d8994cc376b6@nixpkgs.nixlore.dev>
+In-Reply-To: <436991@nixpkgs.nixlore.dev>
+References: <436991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436991/commits/d8994cc376b6d3f4ee652d529d97f8a1bab3d60c
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last nixpkgs dependency on `mono5` was removed in #238601
-`mono5` last shipped in 2019[^1] and was superseded by `mono6` in the same year[^2].
-The latest version of mono, `6.14.1`, shipped earlier this year[^3] and is the current version in nixpkgs.
-
-`mono4` last shipped in 2017[^4].
-The last nixpkgs dependency on `mono4` was `mono-addins`[^5], which last released in 2016[^6]
-
-[^1]: https://www.mono-project.com/docs/about-mono/releases/5.20.0/
-[^2]: https://www.mono-project.com/docs/about-mono/releases/6.0.0/
-[^3]: https://gitlab.winehq.org/mono/mono/-/releases/mono-6.14.1
-[^4]: https://www.mono-project.com/docs/about-mono/releases/4.8.1/
-[^5]: https://github.com/mono/mono-addins
-[^6]: https://github.com/mono/mono-addins/releases/tag/mono-addins-1.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2511.section.md  |  2 ++
+ pkgs/development/compilers/mono/5.nix | 14 --------------
+ pkgs/top-level/aliases.nix            |  1 +
+ pkgs/top-level/all-packages.nix       |  2 --
+ 4 files changed, 3 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/compilers/mono/5.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/436991
-base-commit: f71469fa24d0bd34559e8c2381c780b8ab9e2526
+diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+index 4d1065a1e84c..e414ac7995b3 100644
+--- a/doc/release-notes/rl-2511.section.md
++++ b/doc/release-notes/rl-2511.section.md
+@@ -18,6 +18,8 @@
+ 
+ - The minimum version of Nix required to evaluate Nixpkgs has been raised from 2.3 to 2.18.
+ 
++- `mono5` has been removed. Use `mono6` or `mono` instead.
++
+ - The `offrss` package was removed due to lack of upstream maintenance since 2012. It's recommended for users to migrate to another RSS reader
+ 
+ - GCC 9, 10, 11, and 12 have been removed, as they have reached end‐of‐life upstream and are no longer supported.
+diff --git a/pkgs/development/compilers/mono/5.nix b/pkgs/development/compilers/mono/5.nix
+deleted file mode 100644
+index f8c58914b65c..000000000000
+--- a/pkgs/development/compilers/mono/5.nix
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{
+-  callPackage,
+-  fetchurl,
+-}:
+-
+-callPackage ./generic.nix rec {
+-  version = "5.20.1.34";
+-  enableParallelBuilding = true;
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration";
+-  src = fetchurl {
+-    url = "https://download.mono-project.com/sources/mono/mono-${version}.tar.bz2";
+-    sha256 = "12vw5dkhmp1vk9l658pil8jiqirkpdsc5z8dm5mpj595yr6d94fd";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 87e506f06df1..88ac017fa7a3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1563,6 +1563,7 @@ mapAliases {
+   mod_spkac = throw "'mod_spkac' has been renamed to/replaced by 'apacheHttpdPackages.mod_spkac'"; # Converted to throw 2024-10-17
+   mod_pkcs12 = throw "'mod_pkcs12' has been renamed to/replaced by 'apacheHttpdPackages.mod_pkcs12'"; # Converted to throw 2024-10-17
+   mod_timestamp = throw "'mod_timestamp' has been renamed to/replaced by 'apacheHttpdPackages.mod_timestamp'"; # Converted to throw 2024-10-17
++  mono5 = mono6; # Added 2025-08-25
+   monero = throw "'monero' has been renamed to/replaced by 'monero-cli'"; # Converted to throw 2024-10-17
+   mongodb-4_4 = throw "mongodb-4_4 has been removed, it's end of life since April 2024"; # Added 2024-04-11
+   mongodb-5_0 = throw "mongodb-5_0 has been removed, it's end of life since October 2024"; # Added 2024-10-01
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04521e6c4eab..e081c6a11d58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5574,8 +5574,6 @@ with pkgs;
+ 
+   mono4 = lowPrio (callPackage ../development/compilers/mono/4.nix { });
+ 
+-  mono5 = callPackage ../development/compilers/mono/5.nix { };
+-
+   mono6 = callPackage ../development/compilers/mono/6.nix { };
+ 
+   mozart2 = callPackage ../development/compilers/mozart {
