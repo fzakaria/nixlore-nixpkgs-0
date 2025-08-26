@@ -1,33 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.greenlet: fix loongarch64-linux build
-Date: Tue, 26 Aug 2025 15:50:14 +0000
-Message-ID: <437164.patch.1084d9612d69@nixpkgs.nixlore.dev>
-In-Reply-To: <437164@nixpkgs.nixlore.dev>
-References: <437164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
+Date: Tue, 26 Aug 2025 15:52:50 +0000
+Message-ID: <437085.c3224775989@nixpkgs.nixlore.dev>
+In-Reply-To: <437085@nixpkgs.nixlore.dev>
+References: <437085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437164/commits/1084d9612d699068964588aea0d6c1da7573e3fe
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#issuecomment-3224775989
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/greenlet/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> Prior art:
+> 
+> * #273220
 
-diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
-index 03638e41377b..bde1bee459cd 100644
---- a/pkgs/development/python-modules/greenlet/default.nix
-+++ b/pkgs/development/python-modules/greenlet/default.nix
-@@ -37,7 +37,9 @@ let
-     ];
- 
-     # https://github.com/python-greenlet/greenlet/issues/395
--    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isPower64 "-fomit-frame-pointer";
-+    env.NIX_CFLAGS_COMPILE = lib.optionalString (
-+      stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isLoongArch64
-+    ) "-fomit-frame-pointer";
- 
-     preCheck = ''
-       pushd ${placeholder "out"}/${python.sitePackages}
+It should be noted that this previous proposal of the same thing had **9** committer approvals already. I don't want to open a huge discussion around this again, but we should take that into consideration should we be able to get to a position where we can technically make the change without breaking things.
