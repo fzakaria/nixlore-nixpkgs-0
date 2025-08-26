@@ -1,32 +1,19 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.inflections: jailbreak
-Date: Tue, 26 Aug 2025 15:41:11 +0000
-Message-ID: <437160.patch.591a8906e4dc@nixpkgs.nixlore.dev>
-In-Reply-To: <437160@nixpkgs.nixlore.dev>
-References: <437160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
+Date: Tue, 26 Aug 2025 15:43:42 +0000
+Message-ID: <437085.c3224736262@nixpkgs.nixlore.dev>
+In-Reply-To: <437085@nixpkgs.nixlore.dev>
+References: <437085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437160/commits/591a8906e4dcd1956b74ef4f0842d36110261084
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#issuecomment-3224736262
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+CI currently uses the GitHub **IDs**, then fetches names for these, then pings these names.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fc968246afc5..ef113a223d1a 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3236,6 +3236,9 @@ with haskellLib;
-   # i.e. tests assume existence of .git and also fail for some versions of CVC5,
-   # including the current one in nixpkgs.
-   liquid-fixpoint = dontCheck super.liquid-fixpoint;
-+
-+  # 2025-8-26: Too strict bounds on containers and text, see: https://github.com/stackbuilders/inflections-hs/pull/83
-+  inflections = doJailbreak super.inflections;
- }
- // import ./configuration-tensorflow.nix { inherit pkgs haskellLib; } self super
- 
+I think it's good to keep the ID, because it's an impossible-to-change source of truth. For example I removed an old maintainer in #437078, where the same GitHub name had meanwhile been taken by a different account. We should certainly keep the ID for these cases.
+
+I would like to find a way to keep the names mostly up2date, though, so that we don't need to make 1 API request per maintainer to fetch the right name on every pull request. My first try was #437078 in running the script that is already there, but we probably need to do more than that. With so many maintainers, these will be outdated quickly. Maybe we can fully automate these kinds of updates.
