@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-12 -> GE-Proton10-13
-Date: Tue, 26 Aug 2025 03:26:59 +0000
-Message-ID: <436904.r3153744359@nixpkgs.nixlore.dev>
-In-Reply-To: <436904@nixpkgs.nixlore.dev>
-References: <436904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.5.0 -> 24.6.0
+Date: Tue, 26 Aug 2025 03:27:12 +0000
+Message-ID: <436888.merged.1756178832@nixpkgs.nixlore.dev>
+In-Reply-To: <436888@nixpkgs.nixlore.dev>
+References: <436888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436904#pullrequestreview-3153744359
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436888
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Merged into release-25.05 as d98ce345cdab58477ca61855540999c86577d19d.
