@@ -1,17 +1,27 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: git-branchless (Rust)
-Date: Tue, 26 Aug 2025 14:05:37 +0000
-Message-ID: <437051.c3224321101@nixpkgs.nixlore.dev>
-In-Reply-To: <437051@nixpkgs.nixlore.dev>
-References: <437051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.chanhx.crabviz: 0.4.0 -> 0.5.0
+Date: Tue, 26 Aug 2025 14:05:57 +0000
+Message-ID: <436939.c3224322410@nixpkgs.nixlore.dev>
+In-Reply-To: <436939@nixpkgs.nixlore.dev>
+References: <436939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437051#issuecomment-3224321101
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436939#issuecomment-3224322410
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah this seems to be an upstream^2 bug (^2 because the issue originates from a third party crate the git-branchless itself depends on). I have no idea how this can be fixed downstream by us other than using an older rust compiler - which cannot be easily achieved since Nixpkgs only provide the latest stable rustc.
+## `nixpkgs-review` result
 
-I will see if there is any workaround since I myself heavily depend on git-branchless.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436939`
+Commit: `806e4f002867f02f2bf2ffeda76f6c108dd7fbff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.chanhx.crabviz
