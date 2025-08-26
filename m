@@ -1,57 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.multidict: 6.6.3 -> 6.6.4
-Date: Tue, 26 Aug 2025 22:59:22 +0000
-Message-ID: <437321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
+Date: Tue, 26 Aug 2025 22:59:23 +0000
+Message-ID: <437085.c3225991942@nixpkgs.nixlore.dev>
+In-Reply-To: <437085@nixpkgs.nixlore.dev>
+References: <437085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437321
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#issuecomment-3225991942
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/multidict/compare/v6.6.3...v6.6.4
+> This is a step in the wrong direction, but given we'll likely not migrate off GitHub anytime soon, I guess we might as well increase our reliance in Microsoft's platform.
 
-Changelog: https://github.com/aio-libs/multidict/blob/v6.6.4/CHANGES.rst
+I agree that it's a step in the wrong direction, but not with the implication of doing it anyway. As of 2025, reducing sovereignty seems rather anachronistic, and will in fact make it harder to migrate off.
 
-## Things done
+In fact, the PR seems to be based on a couple of misconceptions:
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+A GitHub handle is not required to ping maintainers. On various issues, I was able to ping maintainers easily by e-mail using a simple script (https://codeberg.org/gm6k/nix-maintainer-tooling/src/branch/main/mail-maintainers.nix) and a pipeline-capable MTA. This might be hacky, but I'm also available to contribute a more robust solution if there is a lack of developers who are familiar with non-proprietary communication protocols. In fact, I started on this some while ago (https://github.com/NixOS/ofborg/pull/665), but the reviewing and merging was slower that the underlying infrastructure being changed.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Also, it seems inappropriate to presume carelessness ("maintainers accidently forgetting to set these") in maintainers who decide that a communication channel offering more control (e.g. mail or matrix) works better for them. Providing a GitHub handle was purposefully made optional. With respect to the documented maintainer file format, strictly enforcing a GitHub handle should be considered a bug.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+The current policy seems to be that people are more important than code (https://github.com/NixOS/nixpkgs/issues/356607#issuecomment-2967903326), so we cannot consider maintainers (= human beings) to be issues "to be resolved first".
 
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437321
-base-commit: 8e04e5ddf4eabc69b58f70674a834649aed4dfce
+If the different channels for notifications that are implied by the documented maintainer file format have become so invisible that people start thinking only GitHub exists, let's streamline them and make them more visible, rather than hunting down those who use them. We'll also get a more resilient ecosystem by doing so.
