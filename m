@@ -1,49 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tidal-hifi: 5.20.0 -> 5.20.1
-Date: Tue, 26 Aug 2025 02:22:42 +0000
-Message-ID: <436982.patch.8922483351b5@nixpkgs.nixlore.dev>
-In-Reply-To: <436982@nixpkgs.nixlore.dev>
-References: <436982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchTraefikPlugin: init
+Date: Tue, 26 Aug 2025 02:25:46 +0000
+Message-ID: <436805.c3222344487@nixpkgs.nixlore.dev>
+In-Reply-To: <436805@nixpkgs.nixlore.dev>
+References: <436805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436982/commits/8922483351b5e612d77d430c929b7222798cd016
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436805#issuecomment-3222344487
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tidal-hifi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> No, I mean, can you give me an expression I can test out in `nix repl`?
 
-diff --git a/pkgs/by-name/ti/tidal-hifi/package.nix b/pkgs/by-name/ti/tidal-hifi/package.nix
-index 223c99a0da4a..85ca23dbeda9 100644
---- a/pkgs/by-name/ti/tidal-hifi/package.nix
-+++ b/pkgs/by-name/ti/tidal-hifi/package.nix
-@@ -47,7 +47,7 @@
- }:
- 
- let
--  version = "5.20.0";
-+  version = "5.20.1";
- 
-   electronLibPath = lib.makeLibraryPath [
-     alsa-lib
-@@ -95,7 +95,7 @@ buildNpmPackage (self: {
-     owner = "Mastermindzh";
-     repo = "tidal-hifi";
-     tag = version;
--    hash = "sha256-PENNkmCiCFcaHNCBfwVitYfqKN0ZR0QHwE3WQHp0tGI=";
-+    hash = "sha256-uiRvbxUztLwNSB1BHa9rGrPl2akt21VqxEV4pBgNwPo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -104,7 +104,7 @@ buildNpmPackage (self: {
-     copyDesktopItems
-   ];
- 
--  npmDepsHash = "sha256-4J5wGq/zpEK+xKtVg2zf7lIDHo9d4KW5fDY05siaFC4=";
-+  npmDepsHash = "sha256-BsHlATxdZ/5QFr2HAGSeKo+aR7udfD6X8h/qyJnBrr0=";
-   forceGitDeps = true;
-   makeCacheWritable = true;
- 
+```nix
+{
+  lib,
+  fetchTraefikPlugin,
+}:
+
+fetchTraefikPlugin {
+  plugin = "badger";
+  owner = "fosrl";
+  version = "1.2.0";
+  hash = "";
+
+  meta = {
+    description = "Traefik plugin that handles authentication for Pangolin resources";
+    homepage = "https://plugins.traefik.io/plugins/676da7c6eaa878daeef9c7e9/fossorial-badger";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [
+      jackr
+      sigmasquadron
+    ];
+  };
+}
+```
