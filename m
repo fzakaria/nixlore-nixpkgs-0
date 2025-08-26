@@ -1,55 +1,48 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "Antonio Yang" <yanganto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitui: fix v0.27.0
-Date: Tue, 26 Aug 2025 08:24:23 +0000
-Message-ID: <437049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitui: fix build for v0.27.0
+Date: Tue, 26 Aug 2025 08:24:24 +0000
+Message-ID: <437049.patch.9610b3651c46@nixpkgs.nixlore.dev>
+In-Reply-To: <437049@nixpkgs.nixlore.dev>
+References: <437049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437049/commits/9610b3651c469304a3bfae9b482fc67ef244ecb1
 X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-fix #437040
-
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Picnoir <picnoir@alternativebit.fr>
 ---
+ pkgs/by-name/gi/gitui/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437049
-base-commit: 4c202d26483c5ccf3cb95e0053163facde9f047e
+diff --git a/pkgs/by-name/gi/gitui/package.nix b/pkgs/by-name/gi/gitui/package.nix
+index 6c2f8cf7f342..8abe536cbb67 100644
+--- a/pkgs/by-name/gi/gitui/package.nix
++++ b/pkgs/by-name/gi/gitui/package.nix
+@@ -9,6 +9,7 @@
+   cmake,
+   xclip,
+   nix-update-script,
++  fetchpatch,
+ }:
+ let
+   pname = "gitui";
+@@ -39,6 +40,16 @@ rustPlatform.buildRustPackage {
+     libiconv
+   ];
+ 
++  patches = [
++    # Fixes the build for rust 1.89
++    # Upstream PR: https://github.com/gitui-org/gitui/pull/2663
++    # TOREMOVE for gitui > 0.27.0
++    (fetchpatch {
++      url = "https://github.com/gitui-org/gitui/commit/950e703cab1dd37e3d02e7316ec99cc0dc70513c.patch";
++      sha256 = "sha256-KDgOPLKGuJaF0Nc6rw9FPFmcI07I8Gyp/KNX8x6+2xw=";
++    })
++  ];
++
+   postPatch = ''
+     # The cargo config overrides linkers for some targets, breaking the build
+     # on e.g. `aarch64-linux`. These overrides are not required in the Nix
