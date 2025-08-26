@@ -1,19 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyautogui: Run the checkPhase only for Linux
-Date: Tue, 26 Aug 2025 18:37:35 +0000
-Message-ID: <433084.r3156855822@nixpkgs.nixlore.dev>
-In-Reply-To: <433084@nixpkgs.nixlore.dev>
-References: <433084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiqc: 1.29 -> 1.30
+Date: Tue, 26 Aug 2025 18:57:02 +0000
+Message-ID: <433130.rc2301866093@nixpkgs.nixlore.dev>
+In-Reply-To: <433130.patch.cea6a8bfa5db@nixpkgs.nixlore.dev>
+References: <433130@nixpkgs.nixlore.dev> <433130.patch.cea6a8bfa5db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433084#pullrequestreview-3156855822
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433130#discussion_r2301866093
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+> @@ -8,27 +8,28 @@
+> [...]
+> -  };
+> -in
+>  python3Packages.buildPythonApplication rec {
+>    pname = "multiqc";
+> -  version = "1.29";
+> -  pyproject = true;
+> +  version = "1.30";
+> +  format = "setuptools";
 
-Diff LGTM, please fix the commit message
-
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+please revert back to `pyproject = true;`, we intend to remove `format`
