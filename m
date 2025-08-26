@@ -1,38 +1,25 @@
-From: "David Flanagan" <david@rawkode.dev>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickup: 3.5.87 -> 3.5.120
-Date: Tue, 26 Aug 2025 19:02:56 +0000
-Message-ID: <437226.patch.9c7a4e38addd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickup: 3.5.87 -> 3.5.120
+Date: Tue, 26 Aug 2025 19:03:05 +0000
+Message-ID: <437226.r3156947984@nixpkgs.nixlore.dev>
 In-Reply-To: <437226@nixpkgs.nixlore.dev>
 References: <437226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437226/commits/9c7a4e38addd759d35e6030f2b6ef29196056628
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437226#pullrequestreview-3156947984
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull Request Overview
 
-diff --git a/pkgs/by-name/cl/clickup/package.nix b/pkgs/by-name/cl/clickup/package.nix
-index 4d1ec6b6030b..fe6a05d37577 100644
---- a/pkgs/by-name/cl/clickup/package.nix
-+++ b/pkgs/by-name/cl/clickup/package.nix
-@@ -7,12 +7,12 @@
- }:
- let
-   pname = "clickup";
--  version = "3.5.87";
-+  version = "3.5.120";
- 
-   src = fetchurl {
-     # Using archive.org because the website doesn't store older versions of the software.
--    url = "https://web.archive.org/web/20250419020454/https://desktop.clickup.com/linux";
--    hash = "sha256-+Et+N8ZR5pJ8dvsU/tZa+LLpatooTnq3D24c6t1NS18=";
-+    url = "https://web.archive.org/web/20250802083833/https://desktop.clickup.com/linux";
-+    hash = "sha256-LVHgXqTxDTsnVJ3zx74TzaSrEs2OD0wl0eioPd4+484=";
-   };
- 
-   appimage = appimageTools.wrapType2 {
+Updates the ClickUp desktop application from version 3.5.87 to 3.5.120.
+
+- Updates version number from 3.5.87 to 3.5.120
+- Updates the archive.org URL to fetch the newer version
+- Updates the hash to match the new binary
+
+---
+
+**Tip:** Customize your code reviews with copilot-instructions.md. Create the file </NixOS/nixpkgs/new/master/.github?filename=copilot-instructions.md> or learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
