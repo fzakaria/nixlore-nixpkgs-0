@@ -1,63 +1,133 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] onnxruntime: 1.22.0 -> 1.22.2
-Date: Tue, 26 Aug 2025 22:14:02 +0000
-Message-ID: <437307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] onnxruntime: 1.22.0 -> 1.22.2
+Date: Tue, 26 Aug 2025 22:14:03 +0000
+Message-ID: <437307.patch.aa5693fc1933@nixpkgs.nixlore.dev>
+In-Reply-To: <437307@nixpkgs.nixlore.dev>
+References: <437307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307/commits/aa5693fc1933a4452ba04efd68373996aca43483
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/microsoft/onnxruntime/compare/v1.22.0...v1.22.2
 
-- **[python3Packages.]onnxruntime: 1.22.0 -> 1.22.2**
-  Diff: https://github.com/microsoft/onnxruntime/compare/v1.22.0...v1.22.2
-  Changelog: https://github.com/microsoft/onnxruntime/releases/tag/v1.22.2
-- **python3Packages.onnx: 1.18.0 -> 1.19.0**
-  Diff: https://github.com/onnx/onnx/compare/v1.18.0...v1.19.0
-  Changelog: https://github.com/onnx/onnx/releases/tag/v1.19.0
-
-cc @puffnfresh @ck3d @cbourjau @acairncross 
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/microsoft/onnxruntime/releases/tag/v1.22.2
 ---
+ pkgs/by-name/on/onnxruntime/package.nix         | 17 ++++++-----------
+ .../python-modules/onnxruntime/default.nix      | 13 ++++++++-----
+ 2 files changed, 14 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437307
-base-commit: 0d7c15863b251a7a50265e57c1dca1a7add2e291
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index adf858797a23..e6c0ee78a57f 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   abseil-cpp_202407,
+   cmake,
+   cpuinfo,
+@@ -20,8 +19,7 @@
+   re2,
+   zlib,
+   microsoft-gsl,
+-  libiconv,
+-  protobuf_21,
++  protobuf,
+   pythonSupport ? true,
+   cudaSupport ? config.cudaSupport,
+   ncclSupport ? config.cudaSupport,
+@@ -29,14 +27,14 @@
+ }@inputs:
+ 
+ let
+-  version = "1.22.0";
++  version = "1.22.2";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "onnxruntime";
+     tag = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-fcTvMsEgO3tHOvCKCAqkO/bpZX4tcJHq9ZqpZH+uMqs=";
++    hash = "sha256-X8Pdtc0eR0iU+Xi2A1HrNo1xqCnoaxNjj4QFm/E3kSE=";
+   };
+ 
+   stdenv = throw "Use effectiveStdenv instead";
+@@ -114,7 +112,7 @@ effectiveStdenv.mkDerivation rec {
+     cmake
+     pkg-config
+     python3Packages.python
+-    protobuf_21
++    protobuf
+   ]
+   ++ lib.optionals pythonSupport (
+     with python3Packages;
+@@ -155,9 +153,6 @@ effectiveStdenv.mkDerivation rec {
+       packaging
+     ]
+   )
+-  ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [
+-    libiconv
+-  ]
+   ++ lib.optionals cudaSupport (
+     with cudaPackages;
+     [
+@@ -214,7 +209,7 @@ effectiveStdenv.mkDerivation rec {
+     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SAFEINT" "${safeint}")
+     (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
+     # fails to find protoc on darwin, so specify it
+-    (lib.cmakeFeature "ONNX_CUSTOM_PROTOC_EXECUTABLE" "${protobuf_21}/bin/protoc")
++    (lib.cmakeFeature "ONNX_CUSTOM_PROTOC_EXECUTABLE" (lib.getExe protobuf))
+     (lib.cmakeBool "onnxruntime_BUILD_SHARED_LIB" true)
+     (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" doCheck)
+     (lib.cmakeBool "onnxruntime_USE_FULL_PROTOBUF" false)
+@@ -283,7 +278,7 @@ effectiveStdenv.mkDerivation rec {
+ 
+   passthru = {
+     inherit cudaSupport cudaPackages; # for the python module
+-    protobuf = protobuf_21;
++    inherit protobuf;
+     tests = lib.optionalAttrs pythonSupport {
+       python = python3Packages.onnxruntime;
+     };
+diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
+index 6848b811518f..d8bdbe5c240b 100644
+--- a/pkgs/development/python-modules/onnxruntime/default.nix
++++ b/pkgs/development/python-modules/onnxruntime/default.nix
+@@ -2,14 +2,17 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  autoPatchelfHook,
+   onnxruntime,
+-  coloredlogs,
+-  numpy,
+-  packaging,
++  autoPatchelfHook,
++
++  # buildInputs
+   oneDNN,
+   re2,
+ 
++  # dependencies
++  coloredlogs,
++  numpy,
++  packaging,
+ }:
+ 
+ # onnxruntime requires an older protobuf.
+@@ -69,7 +72,7 @@ buildPythonPackage {
+     ]
+   );
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     coloredlogs
+     # flatbuffers
+     numpy
