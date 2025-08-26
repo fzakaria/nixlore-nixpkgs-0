@@ -1,15 +1,34 @@
-From: "freerig" <freerig@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotdl: 4.2.11 -> 4.4.1
-Date: Tue, 26 Aug 2025 22:59:23 +0000
-Message-ID: <431653.c3225991946@nixpkgs.nixlore.dev>
-In-Reply-To: <431653@nixpkgs.nixlore.dev>
-References: <431653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pytest-ansible: 25.5.0 -> 25.6.3, pythonPackages.pytest-plus: init at 0.8.1
+Date: Tue, 26 Aug 2025 23:57:27 +0000
+Message-ID: <431958.c3226158550@nixpkgs.nixlore.dev>
+In-Reply-To: <431958@nixpkgs.nixlore.dev>
+References: <431958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431653#issuecomment-3225991946
-X-GitHub-Login: freerig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431958#issuecomment-3226158550
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to build without `nativeCheckInputs`, `preCheck`, `disabledTestPaths` and `disabledTests`, idk if they are still needed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 431958`
+Commit: `75e6384be6fed93d60c0bbb05afb194f392ced8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-plus
+- python312Packages.pytest-plus.dist
+- python313Packages.pytest-ansible
+- python313Packages.pytest-ansible.dist
+- python313Packages.pytest-plus
+- python313Packages.pytest-plus.dist
