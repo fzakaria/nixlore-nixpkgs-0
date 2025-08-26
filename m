@@ -1,42 +1,36 @@
-From: "chrichrichri" <chrichrichri@users.noreply.github.com>
+From: "soup6020" <soup6020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs/odoo: Spawning multiple workers does not work
-Date: Tue, 26 Aug 2025 20:36:06 +0000
-Message-ID: <437260@nixpkgs.nixlore.dev>
+Subject: retroarch: vulkan video backend broken under wayland
+Date: Tue, 26 Aug 2025 20:37:35 +0000
+Message-ID: <437261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437260
-X-GitHub-Login: chrichrichri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437261
+X-GitHub-Login: soup6020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Stable (25.05)
+- Unstable (25.11)
 
 ### Describe the bug
 
-Generally odoo using the `services.odoo` config works fine, thanks for making it so easy to use! But when I configure it to spawn multiple workers, this does not seem to work, see stacktrace below
+When using the vulkan video driver on retroarch, extreme slowdowns and freezes may occur both within the menu and with a core loaded under certain wayland compositors (KDE and Hyprland confirmed). This does not occur using the gl driver. 
 
 ### Steps to reproduce
 
-Activate odoo with this config:
+- Open retroarch on an affected compositor
+- Switch to the settings tab
+- Find the "Drivers" section and change "Video" to "vulkan" and restart the application
+- Load a core and content (I used bsnes)
+- Attempt to play the content, or open the quick menu
 
-```
-   services.odoo = {
-    enable = true;
-    package = pkgs.odoo;
-    settings={
-        options = {
-          workers = 2;
-        };
-    };
-   };
-```
+Alternatively, set `video_driver=vulkan` in ~/.config/retroarch/retroarch.cfg and skip to step 4.
 
 ### Expected behaviour
 
-All workers are started properly
+Core should function as normal
 
 ### Screenshots
 
@@ -45,29 +39,25 @@ _No response_
 ### Relevant log output
 
 ```console
-Aug 26 22:02:45 databee odoo[1954802]:   File "/nix/store/3rfmk8p293089rq87l8789iq5j8ifdpr-odoo-18.0.20250506/bin/odoo", line 2
-Aug 26 22:02:45 databee odoo[1954802]:     PATH=${PATH:+':'$PATH':'}
-Aug 26 22:02:45 databee odoo[1954802]:          ^
-Aug 26 22:02:45 databee odoo[1954802]: SyntaxError: invalid syntax
+
 ```
 
 ### Additional context
 
-_No response_
+Upstream is aware of the issue, and it has been [patched in master](https://github.com/libretro/RetroArch/pull/18161). There has not been a new release with this change yet. The current commit used in nixpkgs is too old to have this change. 
 
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.16.0-zen1, NixOS, 25.05 (Warbler), 25.05.20250817.48f4c98`
+ - host os: `Linux 6.12.34-hardened1, NixOS, 25.11 (Xantusia), 25.11.20250825.3b9f00d`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/k8cpz9rqc5wqxc9nvc1zsimlk6w0vijd-source`
+ - nixpkgs: `/nix/store/r33xw4w5nmpmfac4g47h1lmrcl4qlz7k-source`
 
 ### Notify maintainers
 
-@mkg20001
-@siriobalmelli
+@matthewbauer @kolbycrouch @aanderse @edwtjo @hrdinka @thiagokokada @aanderse @edwtjo @hrdinka @thiagokokada
 
 ---
 
@@ -88,4 +78,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/437260
+GitHub: https://github.com/NixOS/nixpkgs/issues/437261
