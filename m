@@ -1,37 +1,47 @@
-From: "Alexandre Abreu" <git@abreu.id>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/69] vintagestory: 1.21.0-rc.7 -> 1.21.0
-Date: Wed, 27 Aug 2025 03:56:16 +0000
-Message-ID: <437376.patch.c7cc51db098b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/69] python3Packages.msgraph-core: Fix missing dependency
+Date: Wed, 27 Aug 2025 03:56:17 +0000
+Message-ID: <437376.patch.32617b57880e@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/c7cc51db098be356f782fd98a08666e3fcf53f7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/32617b57880eb292e54fff9064c9b0c3d1ae1cb1
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+unblocks authentik from building properly
 ---
- pkgs/by-name/vi/vintagestory/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/msgraph-core/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index 84fab6ea8e74..dec4ab0b33b3 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
+index 235a8be3a46a..c673d7e14421 100644
+--- a/pkgs/development/python-modules/msgraph-core/default.nix
++++ b/pkgs/development/python-modules/msgraph-core/default.nix
+@@ -9,7 +9,7 @@
+   microsoft-kiota-abstractions,
+   microsoft-kiota-authentication-azure,
+   microsoft-kiota-http,
+-  requests,
++  microsoft-kiota-serialization-json,
+   azure-identity,
+   pytestCheckHook,
+   responses,
+@@ -36,11 +36,12 @@ buildPythonPackage rec {
+     microsoft-kiota-abstractions
+     microsoft-kiota-authentication-azure
+     microsoft-kiota-http
+-    requests
+-  ];
++  ]
++  ++ httpx.optional-dependencies.http2;
  
- stdenv.mkDerivation rec {
-   pname = "vintagestory";
--  version = "1.21.0-rc.7";
-+  version = "1.21.0";
- 
-   src = fetchurl {
--    url = "https://cdn.vintagestory.at/gamefiles/unstable/vs_client_linux-x64_${version}.tar.gz";
--    hash = "sha256-uoQjsSzQQ/4JjhPCDp3VWV0NCQsM5lca7VKB8OnKtYA=";
-+    url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
-+    hash = "sha256-90YQOur7UhXxDBkGLSMnXQK7iQ6+Z8Mqx9PEG6FEXBs=";
-   };
- 
-   nativeBuildInputs = [
+   nativeCheckInputs = [
+     azure-identity
++    microsoft-kiota-serialization-json
+     pytestCheckHook
+     python-dotenv
+     responses
