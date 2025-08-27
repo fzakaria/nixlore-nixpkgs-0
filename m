@@ -1,16 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.visualstudiotoolsforunity.vstuc: 1.1.2 -> 1.1.3
-Date: Wed, 27 Aug 2025 10:08:01 +0000
-Message-ID: <436953.c3227588931@nixpkgs.nixlore.dev>
-In-Reply-To: <436953@nixpkgs.nixlore.dev>
-References: <436953@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate lib.inNixShell
+Date: Wed, 27 Aug 2025 10:08:11 +0000
+Message-ID: <436814.c3227589431@nixpkgs.nixlore.dev>
+In-Reply-To: <436814@nixpkgs.nixlore.dev>
+References: <436814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436953#issuecomment-3227588931
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436814#issuecomment-3227589431
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mibmo merge not permitted (#305350): 
-pkgs/applications/editors/vscode/extensions/default.nix is not in pkgs/by-name/
+We have deprecation warnings in `lib`, no problem.
+
+Note that the `shellAware` function for Haskell packages also uses it.
+
+> no longer share this mechanism (?).
+
+I had to check because I don't use this feature, which I agree is bad, but `nix develop nix` still sets it, as one data point.
+
+What matters is that we don't need this anymore.
