@@ -1,59 +1,125 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.apache-beam: 2.66.0 -> 2.67.0
-Date: Wed, 27 Aug 2025 21:39:09 +0000
-Message-ID: <437683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.apache-beam: 2.66.0 -> 2.67.0
+Date: Wed, 27 Aug 2025 21:39:10 +0000
+Message-ID: <437683.patch.628c4052dbce@nixpkgs.nixlore.dev>
+In-Reply-To: <437683@nixpkgs.nixlore.dev>
+References: <437683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437683/commits/628c4052dbce11527300ded40877346d42e3f8f0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/apache/beam/compare/v2.66.0...v2.67.0
+
 Changelog: https://github.com/apache/beam/blob/release-v2.67.0/CHANGES.md
-
-cc @ndl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/apache-beam/default.nix    | 43 ++++++++++++-------
+ 1 file changed, 27 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437683
-base-commit: 3a3e84195d35c71fbf0419f070a02f977fd58e66
+diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
+index f13ce79961f7..645b3b76c92f 100644
+--- a/pkgs/development/python-modules/apache-beam/default.nix
++++ b/pkgs/development/python-modules/apache-beam/default.nix
+@@ -31,6 +31,7 @@
+   protobuf,
+   pyarrow,
+   pydot,
++  pymilvus,
+   pymongo,
+   python-dateutil,
+   pytz,
+@@ -62,16 +63,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "apache-beam";
+-  version = "2.66.0";
++  version = "2.67.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "beam";
+     tag = "v${version}";
+-    hash = "sha256-nRofy9pvhO5SUvkIk73ViFm1gPWxEhj1rAUeCVYIpYs=";
++    hash = "sha256-gHlbmPNtSKjYO4YPPtWnjul977APsHwe/2cq2UG4wuk=";
+   };
+ 
++  sourceRoot = "${src.name}/sdks/python";
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "==" ">=" \
++      --replace-fail ",<2.3.0" ""
++
++    substituteInPlace setup.py \
++      --replace-fail "  copy_tests_from_docs()" ""
++  '';
++
+   pythonRelaxDeps = [
+     "grpcio"
+     "jsonpickle"
+@@ -95,8 +107,6 @@ buildPythonPackage rec {
+     "redis"
+   ];
+ 
+-  sourceRoot = "${src.name}/sdks/python";
+-
+   build-system = [
+     cython
+     distlib
+@@ -125,6 +135,7 @@ buildPythonPackage rec {
+     protobuf
+     pyarrow
+     pydot
++    pymilvus
+     pymongo
+     python-dateutil
+     pytz
+@@ -136,18 +147,6 @@ buildPythonPackage rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "distlib==0.3.7" "distlib" \
+-      --replace-fail "yapf==0.29.0" "yapf" \
+-      --replace-fail "grpcio-tools==1.62.1" "grpcio-tools" \
+-      --replace-fail "mypy-protobuf==3.5.0" "mypy-protobuf" \
+-      --replace-fail "numpy>=1.14.3,<2.3.0" "numpy"
+-
+-    substituteInPlace setup.py \
+-      --replace-fail "  copy_tests_from_docs()" ""
+-  '';
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   pythonImportsCheck = [ "apache_beam" ];
+@@ -178,6 +177,14 @@ buildPythonPackage rec {
+   '';
+ 
+   disabledTestPaths = [
++    #  FileNotFoundError: [Errno 2] No such file or directory:
++    # '/nix/store/...-python3.13-apache-beam-2.67.0/lib/python3.13/site-packages/apache_beam/yaml/docs/yaml.md'
++    "apache_beam/yaml/examples/testing/examples_test.py"
++
++    # from google.cloud.sql.connector import Connector
++    # E   ModuleNotFoundError: No module named 'google.cloud'
++    "apache_beam/ml/rag/ingestion/cloudsql_it_test.py"
++
+     # Fails with
+     #     _______ ERROR collecting apache_beam/io/external/xlang_jdbcio_it_test.py _______
+     #     apache_beam/io/external/xlang_jdbcio_it_test.py:80: in <module>
+@@ -339,6 +346,10 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
++    # fixture 'self' not found
++    "test_with_batched_input_exceeds_size_limit"
++    "test_with_batched_input_splits_large_batch"
++
+     # IndexError: list index out of range
+     "test_only_sample_exceptions"
+ 
