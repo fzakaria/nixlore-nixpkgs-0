@@ -1,15 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchNextcloudApp: add sha512
-Date: Wed, 27 Aug 2025 19:14:54 +0000
-Message-ID: <435930.merged.1756322094@nixpkgs.nixlore.dev>
-In-Reply-To: <435930@nixpkgs.nixlore.dev>
-References: <435930@nixpkgs.nixlore.dev>
+Subject: Re: Not possible to fetchNextcloudApp with sha512
+Date: Wed, 27 Aug 2025 19:14:55 +0000
+Message-ID: <435915.closed.1756322095@nixpkgs.nixlore.dev>
+In-Reply-To: <435915@nixpkgs.nixlore.dev>
+References: <435915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435915
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43d66715e541e95df15dd1d78acf89b22ec9a89a.
+Closed.
