@@ -1,19 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.7.9 -> 1.7.10
-Date: Wed, 27 Aug 2025 08:25:51 +0000
-Message-ID: <437185.c3227270491@nixpkgs.nixlore.dev>
-In-Reply-To: <437185@nixpkgs.nixlore.dev>
-References: <437185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] slade{,-unstable}: move to by-name; refactor; adopt
+Date: Wed, 27 Aug 2025 08:26:24 +0000
+Message-ID: <437187.c3227272150@nixpkgs.nixlore.dev>
+In-Reply-To: <437187@nixpkgs.nixlore.dev>
+References: <437187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437185#issuecomment-3227270491
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437187#issuecomment-3227272150
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@savyajha merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+Rebased.
