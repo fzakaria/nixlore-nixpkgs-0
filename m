@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop olifloof/oliviafloof
-Date: Wed, 27 Aug 2025 17:45:26 +0000
-Message-ID: <437599.c3229155134@nixpkgs.nixlore.dev>
-In-Reply-To: <437599@nixpkgs.nixlore.dev>
-References: <437599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuspell: build man pages in separate derivation
+Date: Wed, 27 Aug 2025 17:45:33 +0000
+Message-ID: <437567.c3229155441@nixpkgs.nixlore.dev>
+In-Reply-To: <437567@nixpkgs.nixlore.dev>
+References: <437567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437599#issuecomment-3229155134
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437567#issuecomment-3229155441
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also treefmt, wants to sort this differently now, so.. it would make sense to change your github user name as well. I will drop that change from the other PR then :)
+From what i know hydra does not build passthru and ci does not check it so that would mean that the man pages would no longer be tested and build by hydra and ci.
