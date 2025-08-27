@@ -1,55 +1,104 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.orm: drop
-Date: Wed, 27 Aug 2025 05:10:53 +0000
-Message-ID: <437394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.orm: drop
+Date: Wed, 27 Aug 2025 05:10:54 +0000
+Message-ID: <437394.patch.6496761ae230@nixpkgs.nixlore.dev>
+In-Reply-To: <437394@nixpkgs.nixlore.dev>
+References: <437394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437394/commits/6496761ae2304bcf6aeff7d576a41aafbba3f8ce
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 no maintainer, upstream archived.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/orm/default.nix            | 51 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/orm/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437394
-base-commit: 8a6d5427d99ec71c64f0b93d45778c889005d9c2
+diff --git a/pkgs/development/python-modules/orm/default.nix b/pkgs/development/python-modules/orm/default.nix
+deleted file mode 100644
+index 20825a18b550..000000000000
+--- a/pkgs/development/python-modules/orm/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  aiomysql,
+-  aiosqlite,
+-  asyncpg,
+-  buildPythonPackage,
+-  databases,
+-  fetchFromGitHub,
+-  pythonOlder,
+-  typesystem,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "orm";
+-  version = "0.3.1";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "encode";
+-    repo = "orm";
+-    rev = version;
+-    hash = "sha256-nlKEWdqttFnjBnXutlxTy9oILqFzKHKKPJpTtCUbJ5k=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    aiomysql
+-    aiosqlite
+-    asyncpg
+-    databases
+-    typesystem
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "typesystem==0.3.1" "typesystem"
+-  '';
+-
+-  # Tests require databases
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "orm" ];
+-
+-  meta = with lib; {
+-    description = "Async ORM";
+-    homepage = "https://github.com/encode/orm";
+-    license = licenses.bsd3;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index fdb38432f1dd..c27a73739bbc 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -493,6 +493,7 @@ mapAliases ({
+   opsdroid_get_image_size = opsdroid-get-image-size; # added 2023-10-16
+   opentracing = throw "The opentracing Python module was removed due to being unmaintained upstream. Use OpenTelemetry instead."; # Added 2024-12-09
+   ordereddict = throw "ordereddict has been removed because it is only useful on unsupported python versions."; # added 2022-05-28
++  orm = throw "orm has been removed as it is unmaintained"; # added 2025-08-27
+   pafy = throw "pafy has been removed because it is unmaintained and only a dependency of mps-youtube, itself superseded by yewtube"; # Added 2023-01-19
+   paho-mqtt_1 = throw "paho-mqtt_1 was removed because no package depends on it anymore"; # added 2025-03-05
+   paho-mqtt_2 = paho-mqtt; # added 2025-03-05
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 63a2b6385f5d..b81ef755ba4f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11068,8 +11068,6 @@ self: super: with self; {
+ 
+   orjson = callPackage ../development/python-modules/orjson { };
+ 
+-  orm = callPackage ../development/python-modules/orm { };
+-
+   ormar = callPackage ../development/python-modules/ormar { };
+ 
+   ormsgpack = callPackage ../development/python-modules/ormsgpack { };
