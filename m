@@ -1,23 +1,63 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixVersions.nix_2_31: init at 2.31.0
-Date: Wed, 27 Aug 2025 19:43:38 +0000
-Message-ID: <437584.rc2305141122@nixpkgs.nixlore.dev>
-In-Reply-To: <437584.rc2305088406@nixpkgs.nixlore.dev>
-References: <437584@nixpkgs.nixlore.dev> <437584.rc2305088406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3packages.gitingest: move GitHub organization, fix dependencies
+Date: Wed, 27 Aug 2025 19:45:21 +0000
+Message-ID: <437635.c3229533993@nixpkgs.nixlore.dev>
+In-Reply-To: <437635@nixpkgs.nixlore.dev>
+References: <437635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584#discussion_r2305141122
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437635#issuecomment-3229533993
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
-> @@ -65,6 +65,8 @@ mkMesonExecutable (finalAttrs: {
->                mkdir -p "$HOME"
->              ''
->              + ''
-> +              # Needed for nix_api_util_context.nix_store_get_storedir_default
-> +              export NIX_STATE_DIR=$(mktemp -d)
+## `nixpkgs-review` result for [#437635](https://github.com/NixOS/nixpkgs/pull/437635)
 
-What's the derivation which **runs** the tests in the upstream Nix context? This passes when run outside the Nix sandbox, but here the tests are run inside it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 437635`
+Commit: [`3a0660802582024337f6dfa232b4e694d3e5cb73`](https://github.com/NixOS/nixpkgs/commit/3a0660802582024337f6dfa232b4e694d3e5cb73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a0660802582024337f6dfa232b4e694d3e5cb73..pull/437635/head))
+Merge: [`696ffa52dcc962d2de7864daa5e722afb6e9ea79`](https://github.com/NixOS/nixpkgs/commit/696ffa52dcc962d2de7864daa5e722afb6e9ea79)
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/17276820093
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gitingest (python313Packages.gitingest)
+- gitingest.dist (python313Packages.gitingest.dist)
+- python312Packages.gitingest
+- python312Packages.gitingest.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gitingest (python313Packages.gitingest)
+- gitingest.dist (python313Packages.gitingest.dist)
+- python312Packages.gitingest
+- python312Packages.gitingest.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- gitingest (python313Packages.gitingest)
+- gitingest.dist (python313Packages.gitingest.dist)
+- python312Packages.gitingest
+- python312Packages.gitingest.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- gitingest (python313Packages.gitingest)
+- gitingest.dist (python313Packages.gitingest.dist)
+- python312Packages.gitingest
+- python312Packages.gitingest.dist
