@@ -1,42 +1,40 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/69] python313Packages.letpot: 0.6.1 -> 0.6.2
-Date: Wed, 27 Aug 2025 03:56:37 +0000
-Message-ID: <437376.patch.83de0534f382@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/69] python3Packages.genie-partner-sdk: 1.0.9 -> 1.0.10
+Date: Wed, 27 Aug 2025 03:56:38 +0000
+Message-ID: <437376.patch.f29d3a361e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/83de0534f382ed81a5277f9ee2f7fecbd29b5bb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/f29d3a361e2cedbfd08fa9a4a8560fc8612c4f59
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpelgrom/python-letpot/compare/v0.6.1...v0.6.2
-
-Changelog: https://github.com/jpelgrom/python-letpot/releases/tag/v0.6.2
 ---
- pkgs/development/python-modules/letpot/default.nix | 4 ++--
+ pkgs/development/python-modules/genie-partner-sdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/letpot/default.nix b/pkgs/development/python-modules/letpot/default.nix
-index c5a776479534..d6d2b03d56b5 100644
---- a/pkgs/development/python-modules/letpot/default.nix
-+++ b/pkgs/development/python-modules/letpot/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/genie-partner-sdk/default.nix b/pkgs/development/python-modules/genie-partner-sdk/default.nix
+index b287f8185da8..429aa38baa56 100644
+--- a/pkgs/development/python-modules/genie-partner-sdk/default.nix
++++ b/pkgs/development/python-modules/genie-partner-sdk/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "letpot";
--  version = "0.6.1";
-+  version = "0.6.2";
+   pname = "genie-partner-sdk";
+-  version = "1.0.9";
++  version = "1.0.10";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "jpelgrom";
-     repo = "python-letpot";
-     tag = "v${version}";
--    hash = "sha256-xcuBDygUpkPzwdGGG+GLQBaMPpkrj49Y/1KKh6w9jmA=";
-+    hash = "sha256-aSnh1tCHAa5nLWkt0vmEXE0Dow6A5Zb6AkbTX15F6A0=";
+   disabled = pythonOlder "3.11";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "genie_partner_sdk";
+-    hash = "sha256-9fnKbC/Kiu5DYF3Sz4EksOJbJzRG7C+H3Ku2uE3eTTY=";
++    hash = "sha256-wADTKmR/9p60VJtbK+chUfZuyHe8fYkDSzFHALpXApg=";
    };
  
-   build-system = [ poetry-core ];
+   nativeBuildInputs = [ hatchling ];
