@@ -1,54 +1,98 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixVersions.nix_2_31: init at 2.31.0
-Date: Wed, 27 Aug 2025 17:10:25 +0000
-Message-ID: <437584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixVersions: give unit tests access to a $HOME directory
+Date: Wed, 27 Aug 2025 17:10:26 +0000
+Message-ID: <437584.patch.d593eadfc668@nixpkgs.nixlore.dev>
+In-Reply-To: <437584@nixpkgs.nixlore.dev>
+References: <437584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584/commits/d593eadfc66875e41778d753b8970818512854be
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.30.2...2.31.0
+Also, don't try to access cache.nixos.org in the libstore unit tests.
+We have to disable the test in versions prior to 2.31; that's OK, since
+it was being skipped when run under Nix anyway before that.
 
-Changelog: https://discourse.nixos.org/t/nix-2-31-0-released/68465
+(cherry picked from commit 01388b3e78582553cc30ee772db5b5aba8d89edd)
 
-Previous release PR:
-
-- #423962
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Philip Taron <philip.taron@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/437584
-base-commit: d08231a8299033c520b97ee8a320de73602f56e9
+ .../modular/src/libflake-tests/package.nix    | 20 +++++++---------
+ .../modular/src/libstore-tests/package.nix    | 23 ++++++++++---------
+ 2 files changed, 20 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix
+index 93429e53812b..f84692827536 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix
+@@ -42,18 +42,14 @@ mkMesonExecutable (finalAttrs: {
+           {
+             meta.broken = !stdenv.hostPlatform.emulatorAvailable buildPackages;
+           }
+-          (
+-            lib.optionalString stdenv.hostPlatform.isWindows ''
+-              export HOME="$PWD/home-dir"
+-              mkdir -p "$HOME"
+-            ''
+-            + ''
+-              export _NIX_TEST_UNIT_DATA=${resolvePath ./data}
+-              export NIX_CONFIG="extra-experimental-features = flakes"
+-              ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage}
+-              touch $out
+-            ''
+-          );
++          (''
++            export _NIX_TEST_UNIT_DATA=${resolvePath ./data}
++            export NIX_CONFIG="extra-experimental-features = flakes"
++            export HOME="$TMPDIR/home"
++            mkdir -p "$HOME"
++            ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage}
++            touch $out
++          '');
+     };
+   };
+ 
+diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
+index be9a51a784d2..c3dc0343dfd9 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
+@@ -41,6 +41,10 @@ mkMesonExecutable (finalAttrs: {
+   mesonFlags = [
+   ];
+ 
++  excludedTestPatterns = lib.optionals (lib.versionOlder finalAttrs.version "2.31") [
++    "nix_api_util_context.nix_store_real_path_binary_cache"
++  ];
++
+   passthru = {
+     tests = {
+       run =
+@@ -59,17 +63,14 @@ mkMesonExecutable (finalAttrs: {
+           {
+             meta.broken = !stdenv.hostPlatform.emulatorAvailable buildPackages;
+           }
+-          (
+-            lib.optionalString stdenv.hostPlatform.isWindows ''
+-              export HOME="$PWD/home-dir"
+-              mkdir -p "$HOME"
+-            ''
+-            + ''
+-              export _NIX_TEST_UNIT_DATA=${data + "/src/libstore-tests/data"}
+-              ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage}
+-              touch $out
+-            ''
+-          );
++          (''
++            export _NIX_TEST_UNIT_DATA=${data + "/src/libstore-tests/data"}
++            export HOME="$TMPDIR/home"
++            mkdir -p "$HOME"
++            ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage} \
++              --gtest_filter=-${lib.concatStringsSep ":" finalAttrs.excludedTestPatterns}
++            touch $out
++          '');
+     };
+   };
+ 
