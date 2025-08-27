@@ -1,21 +1,30 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
-Date: Wed, 27 Aug 2025 17:24:11 +0000
-Message-ID: <437531.c3229088843@nixpkgs.nixlore.dev>
-In-Reply-To: <437531@nixpkgs.nixlore.dev>
-References: <437531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serve: init at 14.2.4, dokieli: nodePackages.serve -> serve
+Date: Wed, 27 Aug 2025 17:25:48 +0000
+Message-ID: <437493.rc2304784370@nixpkgs.nixlore.dev>
+In-Reply-To: <437493.patch.0834814d77c6@nixpkgs.nixlore.dev>
+References: <437493@nixpkgs.nixlore.dev> <437493.patch.0834814d77c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#issuecomment-3229088843
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437493#discussion_r2304784370
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for a more worked example. We have it packaged in a project and thought it could be useful upstream, and here it is in context and being used.
+> diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
+> @@ -0,0 +1,56 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  makeWrapper,
+> +  nodejs,
+> +  pnpm,
 
-https://github.com/tiiuae/ghaf/blob/main/packages/python-packages/qemuqmp/package.nix
+> It is highly recommended to use a pinned version of pnpm (i.e. pnpm_8 or pnpm_9), to increase future reproducibility. It might also be required to use an older version, if the package needs support for a certain lock file version.
 
-https://github.com/tiiuae/ghaf/blob/main/packages/python-packages/pci-hotplug/package.nix#L5
-
-https://github.com/tiiuae/ghaf/blob/main/packages/python-packages/pci-hotplug/pci-hotplug/pci_hotplug/main.py#L11
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#pnpm-javascript-pnpm
+```suggestion
+  pnpm_9,
+```
+is what upstream uses
