@@ -1,23 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixVersions.nix_2_31: init at 2.31.0
-Date: Wed, 27 Aug 2025 19:15:21 +0000
-Message-ID: <437584.rc2305088406@nixpkgs.nixlore.dev>
-In-Reply-To: <437584.patch.e1ff94f0921f@nixpkgs.nixlore.dev>
-References: <437584@nixpkgs.nixlore.dev> <437584.patch.e1ff94f0921f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: update postfix config names
+Date: Wed, 27 Aug 2025 19:15:28 +0000
+Message-ID: <437602.r3161458179@nixpkgs.nixlore.dev>
+In-Reply-To: <437602@nixpkgs.nixlore.dev>
+References: <437602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584#discussion_r2305088406
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437602#pullrequestreview-3161458179
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
-> @@ -65,6 +65,8 @@ mkMesonExecutable (finalAttrs: {
->                mkdir -p "$HOME"
->              ''
->              + ''
-> +              # Needed for nix_api_util_context.nix_store_get_storedir_default
-> +              export NIX_STATE_DIR=$(mktemp -d)
+Approved.
 
-Odd that we didn't need this upstream?
+see https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/mail/postfix.nix#L1282-L1285
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
