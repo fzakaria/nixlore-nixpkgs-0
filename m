@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wf-config: 0.9.0 -> 0.10.0
-Date: Wed, 27 Aug 2025 18:39:22 +0000
-Message-ID: <437615.patch.1131b6ab0ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <437615@nixpkgs.nixlore.dev>
-References: <437615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: small refactor
+Date: Wed, 27 Aug 2025 18:39:44 +0000
+Message-ID: <437595.rc2305003728@nixpkgs.nixlore.dev>
+In-Reply-To: <437595.rc2304989570@nixpkgs.nixlore.dev>
+References: <437595@nixpkgs.nixlore.dev> <437595.rc2304989570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437615/commits/1131b6ab0ff87b6782bee74894762c463a6b7dad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437595#discussion_r2305003728
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/wayfire/wf-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -826,8 +827,7 @@ stdenv.mkDerivation (
+>        perl
+>        pkg-config
+>      ]
+> -    # 8.0 is only compatible with nasm, and we don't want to rebuild all older ffmpeg builds at this moment.
+> -    ++ (if versionOlder version "8.0" then [ yasm ] else [ nasm ])
+> +    ++ optionals stdenv.hostPlatform.isx86 [ nasm ]
 
-diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
-index 80511e5abb67..b3afb230ba2e 100644
---- a/pkgs/applications/window-managers/wayfire/wf-config.nix
-+++ b/pkgs/applications/window-managers/wayfire/wf-config.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wf-config";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "WayfireWM";
-     repo = "wf-config";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5HejuluCTsRsnHuaMCTnCPkbFvT/IcLkfNGjnXnZjJ0=";
-+    hash = "sha256-WcGt6yl2LpLnAOVtiCyMyWsoMAUMG1MYhvW/m2DDMX4=";
-   };
- 
-   nativeBuildInputs = [
+Nasm can run on those platforms but the output from nasm itself only works on x86 platforms
