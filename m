@@ -1,15 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 139.0.7258.127 -> 139.0.7258.154
-Date: Wed, 27 Aug 2025 15:07:32 +0000
-Message-ID: <437538.merged.1756307252@nixpkgs.nixlore.dev>
-In-Reply-To: <437538@nixpkgs.nixlore.dev>
-References: <437538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] google-chrome: 139.0.7258.127 -> 139.0.7258.154
+Date: Wed, 27 Aug 2025 15:08:21 +0000
+Message-ID: <437548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437538
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d74181b4ad26c9cbd42b11520d96def78f494ff.
+Bot-based backport to `release-25.05`, triggered by a label in #437538.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437548
+base-commit: e10d88ccbb36d623014323843f10555fa026f38f
