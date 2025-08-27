@@ -1,43 +1,59 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_esr: 3.101.2 -> 3.112.1
-Date: Wed, 27 Aug 2025 02:39:28 +0000
-Message-ID: <437365.patch.b2de0f2f9c70@nixpkgs.nixlore.dev>
-In-Reply-To: <437365@nixpkgs.nixlore.dev>
-References: <437365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter335: 3.35.1 -> 3.35.2
+Date: Wed, 27 Aug 2025 02:40:50 +0000
+Message-ID: <437333.c3226549655@nixpkgs.nixlore.dev>
+In-Reply-To: <437333@nixpkgs.nixlore.dev>
+References: <437333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437365/commits/b2de0f2f9c7090f0dc1e973248a14189dd26f1d5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437333#issuecomment-3226549655
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_103.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_104.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_105.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_106.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_107.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_108.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_109.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_110.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_111.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_112.rst
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_112_1.rst
----
- pkgs/development/libraries/nss/esr.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index 63b10c220152..88b97a28d545 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "3.101.2";
--  hash = "sha256-i5K47pzQYOiD4vFHBN6VeqXEdPBOM7U1oSK0qSi2M2Y=";
-+  version = "3.112.1";
-+  hash = "sha256-NpvE/WH+oY231uDKxXJptDojfU4rNsXySpOduWszzjQ=";
-   filename = "esr.nix";
--  versionRegex = "NSS_(3)_(101)(?:_(\\d+))?_RTM";
-+  versionRegex = "NSS_(3)_(112)(?:_(\\d+))?_RTM";
- }
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437333`
+Commit: `27b23c793a053b3cb802100a15a82d714c17629c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- hover
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+- flutterPackages-source.v3_35 (flutterPackages-source.stable)
+- hover
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flutter (flutter335, flutterPackages-bin.stable, flutterPackages-bin.v3_35, flutterPackages.stable, flutterPackages.v3_35)
