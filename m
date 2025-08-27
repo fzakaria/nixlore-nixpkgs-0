@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 139.0.7258.127 -> 139.0.7258.154
-Date: Wed, 27 Aug 2025 15:52:58 +0000
-Message-ID: <437538.c3228769932@nixpkgs.nixlore.dev>
-In-Reply-To: <437538@nixpkgs.nixlore.dev>
-References: <437538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xreader: 4.2.9 -> 4.4.0
+Date: Wed, 27 Aug 2025 15:53:56 +0000
+Message-ID: <437359.merged.1756310036@nixpkgs.nixlore.dev>
+In-Reply-To: <437359@nixpkgs.nixlore.dev>
+References: <437359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437538#issuecomment-3228769932
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437359
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You two once again skipped a security release. This is a reoccurring pattern. If you two aren't up to the task, please ask around for others to join you as maintainer or mark this package as insecure.
+Merged into master as 2882c071a83fa909c4c3d171f65c71000e90f9fb.
