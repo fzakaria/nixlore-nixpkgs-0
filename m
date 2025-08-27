@@ -1,27 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tyro: 0.9.27 -> 0.9.28
-Date: Wed, 27 Aug 2025 16:34:23 +0000
-Message-ID: <437064.rc2304604111@nixpkgs.nixlore.dev>
-In-Reply-To: <437064.rc2304584271@nixpkgs.nixlore.dev>
-References: <437064@nixpkgs.nixlore.dev> <437064.rc2304584271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac: build from tarball; always enable man pages
+Date: Wed, 27 Aug 2025 16:34:50 +0000
+Message-ID: <437543.r3160719772@nixpkgs.nixlore.dev>
+In-Reply-To: <437543@nixpkgs.nixlore.dev>
+References: <437543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437064#discussion_r2304604111
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437543#pullrequestreview-3160719772
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch b/pkgs/development/python-modules/unsloth-zoo/dont-require-unsloth.patch
-> @@ -1,17 +1,17 @@
-> [...]
-> -index a629854..06014b1 100644
-> +index 2332907..2eed5e9 100644
->  --- a/unsloth_zoo/__init__.py
->  +++ b/unsloth_zoo/__init__.py
-> -@@ -17,8 +17,6 @@
-> - __version__ = "2025.5.11"
-> +@@ -64,8 +64,6 @@ pass
-> +
+Approved.
 
-Oh right sorry, this diff on a diff file is messing with my brain!
+Ultimately we have to trust upstream, xz style situation or not. We prefer the released tarball in Nixpkgs as a general rule.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
