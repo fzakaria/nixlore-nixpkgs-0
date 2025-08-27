@@ -1,39 +1,101 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "TimisRobert" <TimisRobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.14.3 -> 2025.15
-Date: Wed, 27 Aug 2025 14:14:09 +0000
-Message-ID: <437524.c3228388275@nixpkgs.nixlore.dev>
-In-Reply-To: <437524@nixpkgs.nixlore.dev>
-References: <437524@nixpkgs.nixlore.dev>
+Subject: Build failure: python313Packages.localstack-ext
+Date: Wed, 27 Aug 2025 14:15:56 +0000
+Message-ID: <437533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437524#issuecomment-3228388275
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437533
+X-GitHub-Login: TimisRobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 437524`
-Commit: `8d547ed606f176317e4420fd0cd85179463720ad`
+### Steps to reproduce
+
+nix shell nixpkgs#python313Packages.localstack-ext
+
+312 fails too
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/305915098
+
+### Relevant log output
+
+```console
+error: builder for '/nix/store/rh8pkkmwsq2bvqrjl4d2wf3qfrvl24x5-python3.13-localstack-ext-4.7.0.drv' failed with exit code 1;
+       last 25 log lines:
+       > adding 'localstack/pro/core/utils/container/plugins.py'
+       > adding 'localstack/pro/core/utils/container/registry_strategies.py.enc'
+       > adding 'localstack/pro/core/utils/libvirt/__init__.py'
+       > adding 'localstack/pro/core/utils/libvirt/configuration.py.enc'
+       > adding 'localstack/pro/core/utils/libvirt/constants.py.enc'
+       > adding 'localstack/pro/core/utils/libvirt/core.py.enc'
+       > adding 'localstack/pro/core/utils/libvirt/models.py.enc'
+       > adding 'localstack_ext-4.7.0.dist-info/METADATA'
+       > adding 'localstack_ext-4.7.0.dist-info/WHEEL'
+       > adding 'localstack_ext-4.7.0.dist-info/entry_points.txt'
+       > adding 'localstack_ext-4.7.0.dist-info/plux.json'
+       > adding 'localstack_ext-4.7.0.dist-info/top_level.txt'
+       > adding 'localstack_ext-4.7.0.dist-info/RECORD'
+       > removing build/bdist.linux-x86_64/wheel
+       > Successfully built localstack_ext-4.7.0-py3-none-any.whl
+       > Finished creating a wheel...
+       > /build/localstack_ext-4.7.0/dist /build/localstack_ext-4.7.0
+       > Unpacking to: unpacked/localstack_ext-4.7.0...OK
+       > Repacking wheel as ./localstack_ext-4.7.0-py3-none-any.whl...OK
+       > /build/localstack_ext-4.7.0
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for localstack_ext-4.7.0-py3-none-any.whl
+       >   - pyjwt not installed
+       For full logs, run:
+         nix log /nix/store/rh8pkkmwsq2bvqrjl4d2wf3qfrvl24x5-python3.13-localstack-ext-4.7.0.drv
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.43, NixOS, 25.11 (Xantusia), 25.11.20250825.3b9f00d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/r33xw4w5nmpmfac4g47h1lmrcl4qlz7k-source`
+
+### Notify maintainers
+
+
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- shader-slang
-- shader-slang.debug
-- shader-slang.dev
-- shader-slang.doc
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- shader-slang
-- shader-slang.dev
-- shader-slang.doc
+GitHub: https://github.com/NixOS/nixpkgs/issues/437533
