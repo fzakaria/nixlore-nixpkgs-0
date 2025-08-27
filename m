@@ -1,23 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildMozillaMach: use nss-esr (3.112.x) for 140esr (and older)
-Date: Wed, 27 Aug 2025 05:40:37 +0000
-Message-ID: <436130.rc2302881027@nixpkgs.nixlore.dev>
-In-Reply-To: <436130.rc2295723635@nixpkgs.nixlore.dev>
-References: <436130@nixpkgs.nixlore.dev> <436130.rc2295723635@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 06:10:55 +0000
+Message-ID: <436130.c3226866389@nixpkgs.nixlore.dev>
+In-Reply-To: <436130@nixpkgs.nixlore.dev>
+References: <436130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436130#discussion_r2302881027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436130#issuecomment-3226866389
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-> @@ -577,7 +577,7 @@ buildStdenv.mkDerivation {
->        xorg.xorgproto
->        zlib
->        (
-> -        if (lib.versionAtLeast version "129") then nss_latest else nss_esr # 3.90
-> +        if (lib.versionAtLeast version "141") then nss_latest else nss_esr # 3.90
+Configure still passes even on `thunderbird-128.unwrapped`, even though we probably don't case about 128 ESR derivates anymore.
 
-Removed.  Apparently it's difficult to keep the comment up to date.
+We'll certainly want to do _something_ on 25.05, at the very least update within 3.101.x
