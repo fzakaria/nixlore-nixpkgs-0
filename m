@@ -1,32 +1,16 @@
-From: "Krivetochka" <Krivetochka@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: i3ipc (Python)
-Date: Wed, 27 Aug 2025 15:57:51 +0000
-Message-ID: <437058.c3228791700@nixpkgs.nixlore.dev>
-In-Reply-To: <437058@nixpkgs.nixlore.dev>
-References: <437058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lsprotocol: split 2023/2025 and use 2023 by default
+Date: Wed, 27 Aug 2025 15:59:01 +0000
+Message-ID: <437306.c3228795891@nixpkgs.nixlore.dev>
+In-Reply-To: <437306@nixpkgs.nixlore.dev>
+References: <437306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437058#issuecomment-3228791700
-X-GitHub-Login: Krivetochka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437306#issuecomment-3228795891
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can try this overlay
-> ```
-> self: super: {
->   python313Packages = super.python313Packages // {
->     i3ipc = super.python313Packages.i3ipc.overrideAttrs (old: {
->       doCheck = false;
->       checkPhase = ''
->         echo "Skipping pytest in Nix build"
->       '';
->       installCheckPhase = ''
->         echo "Skipping install checks in Nix build"
->       '';
->     });
->   };
-> }
-> ```
-
-This overlay doesn't work for me. Has anyone found a working solution?
+`cmake-language-server` is hanging indefinitely, but let's tackle that in a follow-up PR.
+Thanks @kira-bruneau!
