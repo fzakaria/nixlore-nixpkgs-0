@@ -1,30 +1,29 @@
-From: "yadokani389" <yadokani389@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ultralytics: disable test_grayscale that requires network
-Date: Wed, 27 Aug 2025 14:16:14 +0000
-Message-ID: <437534.patch.839a5f97f785@nixpkgs.nixlore.dev>
-In-Reply-To: <437534@nixpkgs.nixlore.dev>
-References: <437534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
+Date: Wed, 27 Aug 2025 14:16:18 +0000
+Message-ID: <437531.rc2304076398@nixpkgs.nixlore.dev>
+In-Reply-To: <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
+References: <437531@nixpkgs.nixlore.dev> <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437534/commits/839a5f97f785fe06778e81e00ede9e2ecb94ed3f
-X-GitHub-Login: yadokani389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#discussion_r2304076398
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ultralytics/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/qemu-qmp/default.nix b/pkgs/development/python-modules/qemu-qmp/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pname = "qemu-qmp";
+> +  version = "0.0.3";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "qemu-project";
+> +    repo = "python-qemu-qmp";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-index 04048239733f..869cc9b58dc5 100644
---- a/pkgs/development/python-modules/ultralytics/default.nix
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -102,6 +102,7 @@ buildPythonPackage rec {
-     "test_yolov10"
-     "test_yoloe"
-     "test_multichannel"
-+    "test_grayscale"
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-     # Fatal Python error: Aborted
+```suggestion
+    tag = "v${version}";
+```
