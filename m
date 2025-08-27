@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop gm6k
-Date: Wed, 27 Aug 2025 10:16:33 +0000
-Message-ID: <437082.c3227614337@nixpkgs.nixlore.dev>
-In-Reply-To: <437082@nixpkgs.nixlore.dev>
-References: <437082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.92 -> 1.0.93
+Date: Wed, 27 Aug 2025 10:16:55 +0000
+Message-ID: <437414.c3227615346@nixpkgs.nixlore.dev>
+In-Reply-To: <437414@nixpkgs.nixlore.dev>
+References: <437414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3227614337
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437414#issuecomment-3227615346
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this can be closed, as @zeuner has expressed interest in continuing to be a maintainer for Nixpkgs.
+## `nixpkgs-review` result
 
-I disagree, I expect an answer to my actual question, also see https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3226438470.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-My conclusion with the *current* information is quite different: There is currently nothing to be gained from a dys-functional maintainer entry, so @zeuner could just as well be an "unlisted maintainer". Not being listed in the file does *not* stop someone from contributing.
+Command: `nixpkgs-review pr 437414`
+Commit: `2fe569a0ac53b9c0d5378c28f37566f4fc7bc0e4`
 
-> w.r.t. #437085, could @zeuner please add their GitHub information to their maintainer entry in a separate PR?
+---
+### `x86_64-linux`
 
-Once *that* happens, this PR would be redundant, yes. But given the history, this is unlikely to happen.
+  :white_check_mark: 1 package built:
+
+- claude-code
