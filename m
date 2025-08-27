@@ -1,102 +1,51 @@
-From: "neosr-project" <neosr-project@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.triton-bin: fails to find /sbin/ldconfig, torch.compile doesn't work for torch-bin as a result
-Date: Wed, 27 Aug 2025 09:13:04 +0000
-Message-ID: <426296.c3227419674@nixpkgs.nixlore.dev>
-In-Reply-To: <426296@nixpkgs.nixlore.dev>
-References: <426296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foks-server: init at 0.1.5
+Date: Wed, 27 Aug 2025 11:32:10 +0000
+Message-ID: <426432.c3227828078@nixpkgs.nixlore.dev>
+In-Reply-To: <426432@nixpkgs.nixlore.dev>
+References: <426432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/426296#issuecomment-3227419674
-X-GitHub-Login: neosr-project
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426432#issuecomment-3227828078
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue, but using `uv` on NixOS (unstable). Everything works, except for Triton (and, therefore, `torch.compile()`). This is *very* important for any user developing machine learning projects ("AI"), I'd be grateful if any nix contributor could look into it 🙏
+## `nixpkgs-review` result
 
-I have tried manually creating a symlink on `/sbin/ldconfig` (I know, not a great solution), however the same error happens:
-```nix
-    system.activationScripts.ldconfig = ''
-      mkdir -p /sbin
-      ln -sf ${pkgs.glibc.bin}/bin/ldconfig /sbin/ldconfig
-    '';
-```
-Here is my setup to reproduce. System flake:
-```nix
-{
-...
-              environment.variables = {
-                LD_PRELOAD = "/run/opengl-driver/lib/libcuda.so";
-                CUDA_PATH = "${pkgs.cudaPackages.cudatoolkit}";
-              };
-              environment.systemPackages = [ pkgs.uv ];
-              programs.nix-ld = {
-                enable = true;
-                libraries = [ pkgs.uv ];
-...
-}
-```
-pyproject.toml:
-```toml
-dependencies = [
-    "torch>=2.8",
-    "torchvision>=0.23",
-    "triton>=3.4.0; sys_platform == 'linux'",
-]
-[tool.uv.sources]
-torch = { index = "pytorch" }
-torchvision = { index = "pytorch" }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-[[tool.uv.index]]
-name = "pytorch"
-url = "https://download.pytorch.org/whl/cu129"
-explicit = true
-```
-Running the triton kernel @akamaus posted on OP leads to:
-```
-/sbin/ldconfig: Can't open cache file /nix/store/8p33is69mjdw3bi1wmi8v2zpsxir8nwd-glibc-2.40-66/etc/ld.so.cache
-: No such file or directory
-Traceback (most recent call last):
-  File "/home/anon/code/triton_kernel.py", line 32, in <module>
-    launch_kernel_230423_01()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/anon/code/triton_kernel.py", line 29, in launch_kernel_230423_01
-    kernel_230423_01[(grid, )](x, y, n, BLOCK_SIZE_N)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/runtime/jit.py", line 390, in <lambda>
-    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
-                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/runtime/jit.py", line 551, in run
-    device = driver.active.get_current_device()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/runtime/driver.py", line 30, in __getattr__
-    return getattr(self._initialize_obj(), name)
-                   ~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/runtime/driver.py", line 26, in _initialize_obj
-    self._obj = self._init_fn()
-                ~~~~~~~~~~~~~^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/runtime/driver.py", line 12, in _create_driver
-    return active_drivers[0]()
-           ~~~~~~~~~~~~~~~~~^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/backends/nvidia/driver.py", line 715, in __init__
-    self.utils = CudaUtils()  # TODO: make static
-                 ~~~~~~~~~^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/backends/nvidia/driver.py", line 65, in __init__
-    library_dirs=library_dirs(),
-                 ~~~~~~~~~~~~^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/backends/nvidia/driver.py", line 46, in library_dirs
-    return [libdevice_dir, *libcuda_dirs()]
-                            ~~~~~~~~~~~~^^
-  File "/home/anon/code/.venv/lib/python3.13/site-packages/triton/backends/nvidia/driver.py", line 25, in libcuda_dirs
-    libs = subprocess.check_output(["/sbin/ldconfig", "-p"]).decode()
-           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/anon/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 472, in check_output
-    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
-           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-               **kwargs).stdout
-               ^^^^^^^^^
-  File "/home/anon/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py", line 577, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '['/sbin/ldconfig', '-p']' returned non-zero exit status 1.
-```
+Command: `nixpkgs-review pr 426432`
+Commit: [`c75a72f3e42a52d280d13f6ec9a123e1128441e7`](https://github.com/NixOS/nixpkgs/commit/c75a72f3e42a52d280d13f6ec9a123e1128441e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c75a72f3e42a52d280d13f6ec9a123e1128441e7..pull/426432/head))
+Merge: [`01dc49a076b6570590f683ac522eb02084b897a9`](https://github.com/NixOS/nixpkgs/commit/01dc49a076b6570590f683ac522eb02084b897a9)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17265211525
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- foks-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- foks-server
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- foks-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- foks-server
