@@ -1,17 +1,15 @@
-From: "theNoof" <theNoof@users.noreply.github.com>
+From: "aeshakhzod" <aeshakhzod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: Cannot launch Minecratf (GLFW error 65542: EGL: Failed to get EGL display: Success.)
-Date: Wed, 27 Aug 2025 07:53:03 +0000
-Message-ID: <435453.c3227178889@nixpkgs.nixlore.dev>
-In-Reply-To: <435453@nixpkgs.nixlore.dev>
-References: <435453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-rinf-cli: init at 8.7.2
+Date: Wed, 27 Aug 2025 07:57:33 +0000
+Message-ID: <435230.closed.1756281453@nixpkgs.nixlore.dev>
+In-Reply-To: <435230@nixpkgs.nixlore.dev>
+References: <435230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435453#issuecomment-3227178889
-X-GitHub-Login: theNoof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435230
+X-GitHub-Login: aeshakhzod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dude put that into a gist or smthin thats a big ass code block
-
-anyway, the missing window decorations most likely mean the window doesnt get detected by gnome as a gtk window. does it have any other decorations instead?
+Closed without merging.
