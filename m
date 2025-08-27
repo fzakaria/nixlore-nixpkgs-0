@@ -1,24 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libclang: Nix commands seem to completely hang when copying path '/nix/store/...-clang-19.1.7-lib'
-Date: Wed, 27 Aug 2025 15:14:28 +0000
-Message-ID: <437522.c3228625552@nixpkgs.nixlore.dev>
-In-Reply-To: <437522@nixpkgs.nixlore.dev>
-References: <437522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipass: 1.16.0 -> 1.16.1
+Date: Wed, 27 Aug 2025 15:14:43 +0000
+Message-ID: <437549.c3228626561@nixpkgs.nixlore.dev>
+In-Reply-To: <437549@nixpkgs.nixlore.dev>
+References: <437549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437522#issuecomment-3228625552
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437549#issuecomment-3228626561
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't repro, maybe you have a connection issue?
+## `nixpkgs-review` result
 
-```
-$ nix-store --realise /nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-$ ls /nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
-lib  libexec
-```
+Command: `nixpkgs-review pr 437549`
+Commit: `6bf64691c90330901191c50fcc30cc2e76c7af1f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- multipass
