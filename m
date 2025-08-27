@@ -1,25 +1,22 @@
 From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vdirsyncer: fix test
-Date: Wed, 27 Aug 2025 08:04:33 +0000
-Message-ID: <437045.rc2303199485@nixpkgs.nixlore.dev>
-In-Reply-To: <437045.rc2301244398@nixpkgs.nixlore.dev>
-References: <437045@nixpkgs.nixlore.dev> <437045.rc2301244398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: fix build
+Date: Wed, 27 Aug 2025 08:07:39 +0000
+Message-ID: <437042.rc2303206128@nixpkgs.nixlore.dev>
+In-Reply-To: <437042.rc2302208368@nixpkgs.nixlore.dev>
+References: <437042@nixpkgs.nixlore.dev> <437042.rc2302208368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437045#discussion_r2303199485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437042#discussion_r2303206128
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-> @@ -38,6 +39,14 @@ buildPythonPackage rec {
->      hash = "sha256-5DeFH+uYXew1RGVPj5z23RCbCwP34ZlWCGYDCS/+so8=";
->    };
+> diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
+> @@ -20,6 +20,8 @@ rustPlatform.buildRustPackage rec {
 >  
-> +  patches = [
-> +    (fetchpatch {
-> +      # fix event_loop missing
-> +      url = "https://github.com/pimutils/vdirsyncer/commit/164559ad7a95ed795ce4ae8d9b287bd27704742d.patch";
+>    cargoHash = "sha256-UA+NTtZ2qffUPUmvCidnTHwFzD3WOPTlxHR2e2vKwPQ=";
+>  
+> +  patches = [ ./dummy.patch ];
 
 Done.
