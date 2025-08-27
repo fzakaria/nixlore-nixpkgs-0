@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-mbedtls: 2.8.0 -> 2.10.1
-Date: Wed, 27 Aug 2025 15:25:57 +0000
-Message-ID: <436874.merged.1756308357@nixpkgs.nixlore.dev>
-In-Reply-To: <436874@nixpkgs.nixlore.dev>
-References: <436874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Wed, 27 Aug 2025 15:32:00 +0000
+Message-ID: <436806.c3228695141@nixpkgs.nixlore.dev>
+In-Reply-To: <436806@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#issuecomment-3228695141
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9654fb4c3be34935ef5ae0af2f587cf13671270a.
+@RossSmyth 
+
+> Upstream declaring it "done" doesn't really bother me, there are many packages like that. It's not really unmaintained as the author has pushed several commits since the "final" release. If I were packaging this I would use the latest commits and not the latest release.
+
+Using the latest revision would be better then. I'd still consider opening a PR to upstream a desktop file since creating our own is not ideal. 
+
+In any case, the licensing information for the game's assets should be clarified since the GPL licensing is meant for the game's code. If we can't determine a license that allows for redistribution then `unfree` has to be set.
