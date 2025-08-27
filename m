@@ -1,15 +1,15 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "LennyPenny" <LennyPenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciinema_3: Install manpages and shell completions
-Date: Wed, 27 Aug 2025 11:04:11 +0000
-Message-ID: <437474.c3227758303@nixpkgs.nixlore.dev>
-In-Reply-To: <437474@nixpkgs.nixlore.dev>
-References: <437474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers.lenny: add github
+Date: Wed, 27 Aug 2025 11:06:47 +0000
+Message-ID: <437479.c3227765649@nixpkgs.nixlore.dev>
+In-Reply-To: <437479@nixpkgs.nixlore.dev>
+References: <437479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437474#issuecomment-3227758303
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437479#issuecomment-3227765649
+X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amalgame21 Would you like to test this?
+Hey I'll try to get to this this evening
