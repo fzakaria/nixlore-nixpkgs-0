@@ -1,27 +1,20 @@
-From: "dezash123" <dezash123@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] irsim: init at 9.7.119
-Date: Wed, 27 Aug 2025 21:44:29 +0000
-Message-ID: <437679.c3229841132@nixpkgs.nixlore.dev>
-In-Reply-To: <437679@nixpkgs.nixlore.dev>
-References: <437679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] beamPackages.elixir-ls: 0.28.1 -> 0.29.3
+Date: Wed, 27 Aug 2025 21:45:33 +0000
+Message-ID: <437684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437679#issuecomment-3229841132
-X-GitHub-Login: dezash123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #437233.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437679`
-Commit: `28c8178ca4be7d0c6034d8cc8f51d9b66ef842ed`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- irsim
+GitHub: https://github.com/NixOS/nixpkgs/pull/437684
+base-commit: 79576dca25d0e862f24c0aa467ad14c09196bfa7
