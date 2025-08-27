@@ -1,22 +1,17 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "nyankittone" <nyankittone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flac: build from tarball; always enable man pages
-Date: Wed, 27 Aug 2025 16:26:17 +0000
-Message-ID: <437543.rc2304575340@nixpkgs.nixlore.dev>
-In-Reply-To: <437543.patch.7cba1337e1f5@nixpkgs.nixlore.dev>
-References: <437543@nixpkgs.nixlore.dev> <437543.patch.7cba1337e1f5@nixpkgs.nixlore.dev>
+Subject: Re: libclang: Nix commands seem to completely hang when copying path '/nix/store/...-clang-19.1.7-lib'
+Date: Wed, 27 Aug 2025 16:26:35 +0000
+Message-ID: <437522.c3228908199@nixpkgs.nixlore.dev>
+In-Reply-To: <437522@nixpkgs.nixlore.dev>
+References: <437522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437543#discussion_r2304575340
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437522#issuecomment-3228908199
+X-GitHub-Login: nyankittone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
-> @@ -10,17 +10,17 @@
->    pkg-config,
->    stdenv,
->    versionCheckHook,
-> -  enableManpages ? buildPackages.pandoc.compiler.bootstrapAvailable,
+> Surely this can't be a Nixpkgs bug — Nix should be able to copy any path, regardless of content — so if there is an issue here it must be a Nix one.
 
-`git grep enableManpages` does not bring up any results related to this package, so it looks safe to remove again :+1:
+That's what I'd think, but for some reason it freezes on this one specific path after updating the channel. I find this very weird.
