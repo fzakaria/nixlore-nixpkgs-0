@@ -1,29 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
-Date: Wed, 27 Aug 2025 15:24:58 +0000
-Message-ID: <437531.rc2304340744@nixpkgs.nixlore.dev>
-In-Reply-To: <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
-References: <437531@nixpkgs.nixlore.dev> <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac: build from tarball; always enable man pages
+Date: Wed, 27 Aug 2025 15:25:44 +0000
+Message-ID: <437543.c3228672343@nixpkgs.nixlore.dev>
+In-Reply-To: <437543@nixpkgs.nixlore.dev>
+References: <437543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#discussion_r2304340744
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437543#issuecomment-3228672343
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qemu-qmp/default.nix b/pkgs/development/python-modules/qemu-qmp/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  setuptools,
-> +  setuptools-scm,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "qemu-qmp";
-> +  version = "0.0.3";
-> +  format = "pyproject";
-
-```suggestion
-  pyproject = true;
-```
+Avoiding rebuilds makes sense, Pandoc is a heavy dependency, but @KSJ2000 previously also [had valid reasons to build from the repository](https://github.com/NixOS/nixpkgs/pull/381219#discussion_r1952131682). I think preventing the rebuilds is worth switching back to tarballs for, but I’m curious to know if anybody has concerns.
