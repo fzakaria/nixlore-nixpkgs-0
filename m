@@ -1,75 +1,46 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixosTests.nix-upgrade: fix eval
-Date: Wed, 27 Aug 2025 17:10:32 +0000
-Message-ID: <437584.patch.f7fecd580268@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixVersions.nix_2_31: init at 2.31.0
+Date: Wed, 27 Aug 2025 17:10:33 +0000
+Message-ID: <437584.patch.42e6ff4333af@nixpkgs.nixlore.dev>
 In-Reply-To: <437584@nixpkgs.nixlore.dev>
 References: <437584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584/commits/f7fecd580268026398e9e5927e3a122e6aa6b2dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584/commits/42e6ff4333af70e7385820837a8fac96833c24e8
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix   |  5 ++++-
- nixos/tests/nix/upgrade.nix | 13 +++++++++----
- 2 files changed, 13 insertions(+), 5 deletions(-)
+Diff: https://github.com/NixOS/nix/compare/2.30.2...2.31.0
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3c6f89dcb2ae..0324587339f6 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1035,7 +1035,10 @@ in
-   nix-config = runTest ./nix-config.nix;
-   nix-ld = runTest ./nix-ld.nix;
-   nix-misc = handleTest ./nix/misc.nix { };
--  nix-upgrade = handleTest ./nix/upgrade.nix { inherit (pkgs) nixVersions; };
-+  nix-upgrade = handleTest ./nix/upgrade.nix {
-+    inherit (pkgs) nixVersions;
-+    inherit system;
-+  };
-   nix-required-mounts = runTest ./nix-required-mounts;
-   nix-serve = runTest ./nix-serve.nix;
-   nix-serve-ssh = runTest ./nix-serve-ssh.nix;
-diff --git a/nixos/tests/nix/upgrade.nix b/nixos/tests/nix/upgrade.nix
-index e4cd0cb09b8f..a014313aa53a 100644
---- a/nixos/tests/nix/upgrade.nix
-+++ b/nixos/tests/nix/upgrade.nix
-@@ -1,10 +1,15 @@
--{ pkgs, nixVersions, ... }:
-+{
-+  pkgs,
-+  nixVersions,
-+  system,
-+  ...
-+}:
- let
-   lib = pkgs.lib;
+Changelog: https://discourse.nixos.org/t/nix-2-31-0-released/68465
+---
+ pkgs/tools/package-management/nix/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 5ab965e908d0..0ce59e8467bb 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -164,6 +164,20 @@ lib.makeExtensible (
  
-   fallback-paths-external = pkgs.writeTextDir "fallback-paths.nix" ''
-     {
--      ${pkgs.system} = "${nixVersions.latest}";
-+      ${system} = "${nixVersions.latest}";
-     }'';
+       nix_2_30 = addTests "nix_2_30" self.nixComponents_2_30.nix-everything;
  
-   nixos-module = builtins.toFile "nixos-module.nix" ''
-@@ -71,7 +76,7 @@ pkgs.testers.nixosTest {
-         if not match: raise Exception("Couldn't find new version in output: " + result)
- 
-     with subtest("nix-build-with-mismatch-daemon"):
--        machine.succeed("runuser -u alice -- nix build --expr 'derivation {name =\"test\"; system = \"${pkgs.system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
-+        machine.succeed("runuser -u alice -- nix build --expr 'derivation {name =\"test\"; system = \"${system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
- 
- 
-     with subtest("remove-new-nix"):
-@@ -94,7 +99,7 @@ pkgs.testers.nixosTest {
-         if not match: raise Exception("Couldn't find new version in output: " + result)
- 
-     with subtest("nix-build-with-new-daemon"):
--        machine.succeed("runuser -u alice -- nix build --expr 'derivation {name =\"test-new\"; system = \"${pkgs.system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
-+        machine.succeed("runuser -u alice -- nix build --expr 'derivation {name =\"test-new\"; system = \"${system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
- 
-     with subtest("nix-collect-garbage-with-old-nix"):
-         machine.succeed("${nixVersions.stable}/bin/nix-collect-garbage")
++      nixComponents_2_31 = nixDependencies.callPackage ./modular/packages.nix rec {
++        version = "2.31.0";
++        inherit (self.nix_2_30.meta) maintainers teams;
++        otherSplices = generateSplicesForNixComponents "nixComponents_2_31";
++        src = fetchFromGitHub {
++          owner = "NixOS";
++          repo = "nix";
++          tag = version;
++          hash = "sha256-5JYyijH2q/uQCDIZCCyQEBsZ0VPNP2SS1wgZ4+qeIWM=";
++        };
++      };
++
++      nix_2_31 = addTests "nix_2_31" self.nixComponents_2_31.nix-everything;
++
+       nixComponents_git = nixDependencies.callPackage ./modular/packages.nix rec {
+         version = "2.31pre20250712_${lib.substring 0 8 src.rev}";
+         inherit maintainers teams;
