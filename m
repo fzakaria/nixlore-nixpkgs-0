@@ -1,25 +1,19 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tic-80: use lua5_3_compat instead of lua5_3
-Date: Wed, 27 Aug 2025 05:29:25 +0000
-Message-ID: <436931.r3158307028@nixpkgs.nixlore.dev>
-In-Reply-To: <436931@nixpkgs.nixlore.dev>
-References: <436931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: fix build
+Date: Wed, 27 Aug 2025 05:32:07 +0000
+Message-ID: <437041.c3226790865@nixpkgs.nixlore.dev>
+In-Reply-To: <437041@nixpkgs.nixlore.dev>
+References: <437041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436931#pullrequestreview-3158307028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437041#issuecomment-3226790865
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for noticing the issue and fixing the build @wrvsrx, appreciated!
 
-LGTM, thank you for noticing that incompatibility!
+I'm okay merging this first if we think #425219 will take much longer to merge (though we could cherry-pick the patch file from #425219 to reduce the chance of merge-conflict).
 
-It might be better long-run to try and only build with the vendered deps, but last time that led to SDL2 breaking and I couldn't figure out a quick fix there.
-
-I think kinda handling things on a case-by-case basis, like this PR, is probably the most pragmatic option.
-The alternative would be doing more upstream work to ensure their vendored stuff all builds in nixpkgs correctly, and keeping up with that for each breakage... which seems like a good option if anyone has time to devote to it.
-I'm not volunteering myself for it.
-
-Reviewed-by: euank <euank@users.noreply.github.com>
+If #425219 is able to land soon, I think it's fine to wait on that and avoid one merge conflict.
