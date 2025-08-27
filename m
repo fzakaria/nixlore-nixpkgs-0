@@ -1,33 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ueberzug: error: OS unsupported while attempting a build
-Date: Wed, 27 Aug 2025 00:25:31 +0000
-Message-ID: <436876.c3226251795@nixpkgs.nixlore.dev>
-In-Reply-To: <436876@nixpkgs.nixlore.dev>
-References: <436876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 4.5.1 -> 4.5.2
+Date: Wed, 27 Aug 2025 00:28:46 +0000
+Message-ID: <436994.merged.1756254526@nixpkgs.nixlore.dev>
+In-Reply-To: <436994@nixpkgs.nixlore.dev>
+References: <436994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436876#issuecomment-3226251795
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436994
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`x11Support` should probably be disabled in neofetch for Darwin (since ueberzug only builds for Linux):
-
-```
-diff --git a/pkgs/by-name/ne/neofetch/package.nix b/pkgs/by-name/ne/neofetch/package.nix
-index f4ba8f9ec05c..dd3afc2bf588 100644
---- a/pkgs/by-name/ne/neofetch/package.nix
-+++ b/pkgs/by-name/ne/neofetch/package.nix
-@@ -5,7 +5,7 @@
-   bash,
-   makeWrapper,
-   pciutils,
--  x11Support ? !stdenvNoCC.hostPlatform.isOpenBSD,
-+  x11Support ? !(stdenvNoCC.hostPlatform.isOpenBSD || stdenvNoCC.hostPlatform.isDarwin),
-   ueberzug,
-   fetchpatch,
- }:
-```
-
-Or maybe this should change to `x11Support ? stdenvNoCC.hostPlatform.isLinux`?
+Merged into master as 6f17f09df7117dfc00bf84c186325379baf8c638.
