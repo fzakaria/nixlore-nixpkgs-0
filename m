@@ -1,48 +1,27 @@
-From: "Elliot Berman" <eberman@anduril.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: gate hostPlatform extraConfig by enableCommonConfig
-Date: Wed, 27 Aug 2025 20:21:02 +0000
-Message-ID: <437656.patch.aedb07e29449@nixpkgs.nixlore.dev>
-In-Reply-To: <437656@nixpkgs.nixlore.dev>
-References: <437656@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `pkgsi686Linux.uv`
+Date: Wed, 27 Aug 2025 20:22:27 +0000
+Message-ID: <437625.c3229633287@nixpkgs.nixlore.dev>
+In-Reply-To: <437625@nixpkgs.nixlore.dev>
+References: <437625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437656/commits/aedb07e29449c4346c7249c95d38a4c56542a4cf
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437625#issuecomment-3229633287
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When enableCommonConfig is set to false, we should limit the config
-options that are implicitly enabled. extraConfig for
-aarch64-multiplatform brings in platform-specific configuration and
-limits the ability to create a trimmed down kernel configuration for a
-particular board.
----
- pkgs/os-specific/linux/kernel/generic.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Cross compiling from x86_64-linux to gnu32 confirmed working:
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 8899e7bad9d9..5f6111e5f7fa 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -38,8 +38,8 @@ let
-       # Additional make flags passed to kbuild
-       extraMakeFlags ? [ ],
- 
--      # enables the options in ./common-config.nix; if `false` then only
--      # `structuredExtraConfig` is used
-+      # enables the options in ./common-config.nix and lib/systems/platform.nix;
-+      # if `false` then only `structuredExtraConfig` is used
-       enableCommonConfig ? true
- 
-       , # kernel intermediate config overrides, as a set
-@@ -136,7 +136,8 @@ let
-         configfile.moduleStructuredConfig.intermediateNixConfig
-         # extra config in legacy string format
-         + extraConfig
--        + stdenv.hostPlatform.linux-kernel.extraConfig or "";
-+        # need the 'or ""' at the end in case enableCommonConfig = true and extraConfig is not present
-+        + lib.optionalString enableCommonConfig stdenv.hostPlatform.linux-kernel.extraConfig or "";
- 
-       structuredConfigFromPatches = map (
-         {
+```
+➜  ~ nix build github:NixOS/nixpkgs/nixos-unstable#pkgsCross.gnu32.uv
+➜  ~ ls result/bin/
+uv  uvx
+➜  ~ file result/bin/uv
+result/bin/uv: ELF 32-bit LSB pie executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /nix/store/c90q1zw975pp1cxwx1s1y4znhcn53psm-glibc-i686-unknown-linux-gnu-2.40-66/lib/ld-linux.so.2, for GNU/Linux 3.10.0, not stripped
+➜  ~ result/bin/uv --version
+uv 0.8.6
+```
+
+Building uv with a 32 bit compiler is impossible, so the right course of action would be setting `meta.broken = stdenv.buildPlatform.is32Bit;` just like the [Firefox package already does](https://github.com/NixOS/nixpkgs/blob/a0a7a1317e1868461316009bb2f52dbf3819eb0f/pkgs/applications/networking/browsers/firefox/packages/firefox.nix#L24) for example.
