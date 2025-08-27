@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vpl-gpu-rt: 25.3.1 -> 25.3.2
-Date: Wed, 27 Aug 2025 13:32:28 +0000
-Message-ID: <437523.patch.9c842bf4ee11@nixpkgs.nixlore.dev>
-In-Reply-To: <437523@nixpkgs.nixlore.dev>
-References: <437523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: require GitHub handle (documentation)
+Date: Wed, 27 Aug 2025 13:34:21 +0000
+Message-ID: <437469.rc2303954125@nixpkgs.nixlore.dev>
+In-Reply-To: <437469.patch.c09d16c0a1dc@nixpkgs.nixlore.dev>
+References: <437469@nixpkgs.nixlore.dev> <437469.patch.c09d16c0a1dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437523/commits/9c842bf4ee112320b88442a24a18af217e163fa6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437469#discussion_r2303954125
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vp/vpl-gpu-rt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -139,7 +138,7 @@ When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the followi
+>  
+>    First, make sure that the listed GitHub handle matches the author of the commit.
+>  
+> -  Then, visit the URL `https://api.github.com/users/ghost` and validate that the `id` field matches the provided `githubId`.
+> +  Then, visit the URL `https://api.github.com/user/10137` and validate that the `login` field matches the provided `github` handle.
 
-diff --git a/pkgs/by-name/vp/vpl-gpu-rt/package.nix b/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-index 4e64f985e0dc..6b4f9dcd466f 100644
---- a/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-+++ b/pkgs/by-name/vp/vpl-gpu-rt/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vpl-gpu-rt";
--  version = "25.3.1";
-+  version = "25.3.2";
- 
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     owner = "intel";
-     repo = "vpl-gpu-rt";
-     rev = "intel-onevpl-${version}";
--    hash = "sha256-BjGoBPWsw8wCDAw1z+imegzbvgRrMNUHdXkUHULC/Vs=";
-+    hash = "sha256-Xgochq1cVw9iOEmbosvo5qgiYWE7ljhffS0n5rHoi8Y=";
-   };
- 
-   nativeBuildInputs = [
+10_000%+ for this change, that is the api endpoint I've been using the past years. I had forgotten that this url was not documented/recommended.
