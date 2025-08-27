@@ -1,27 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
-Date: Wed, 27 Aug 2025 14:26:07 +0000
-Message-ID: <437531.rc2304102839@nixpkgs.nixlore.dev>
-In-Reply-To: <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
-References: <437531@nixpkgs.nixlore.dev> <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lsprotocol: split 2023/2025 and use 2023 by default
+Date: Wed, 27 Aug 2025 14:26:44 +0000
+Message-ID: <437306.rc2304104482@nixpkgs.nixlore.dev>
+In-Reply-To: <437306.rc2302347246@nixpkgs.nixlore.dev>
+References: <437306@nixpkgs.nixlore.dev> <437306.rc2302347246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#discussion_r2304102839
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437306#discussion_r2304104482
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qemu-qmp/default.nix b/pkgs/development/python-modules/qemu-qmp/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    description = "An asyncio library for communicating with QEMU Monitor Protocol (“QMP”) servers";
-> +    # no changelog, included in the README of the homepage
-> +    homepage = "https://gitlab.com/qemu-project/python-qemu-qmp";
-> +    license = lib.licenses.lgpl2Only;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8729,6 +8729,8 @@ self: super: with self; {
+>  
+>    lsprotocol = callPackage ../development/python-modules/lsprotocol { };
+>  
+> +  lsprotocol2023 = callPackage ../development/python-modules/lsprotocol/2023.nix { };
 
-why limit to linux, and only these two arches?
+Ok, I'll update it then!
