@@ -1,40 +1,38 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/69] chow-kick: fix build
-Date: Wed, 27 Aug 2025 03:56:06 +0000
-Message-ID: <437376.patch.2b46d0d02a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/69] docker-buildx: 0.26.1 -> 0.27.0
+Date: Wed, 27 Aug 2025 03:56:07 +0000
+Message-ID: <437376.patch.4798a0c6cee3@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/2b46d0d02a6a0edc24054ab5f57df22ef2cd162d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/4798a0c6cee3f5930560de5c80525422c4858585
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It wasn't building anymore because of https://github.com/NixOS/nixpkgs/pull/427813
-Remove webkit, as it seems to be unneeded: https://github.com/jatinchowdhury18/AnalogTapeModel/issues/327
 ---
- pkgs/by-name/ch/chow-kick/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/virtualization/docker/buildx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chow-kick/package.nix b/pkgs/by-name/ch/chow-kick/package.nix
-index 97a5d818f0c1..a5fc34ebfda2 100644
---- a/pkgs/by-name/ch/chow-kick/package.nix
-+++ b/pkgs/by-name/ch/chow-kick/package.nix
-@@ -33,7 +33,6 @@
-   sqlite,
-   stdenv,
-   util-linuxMinimal,
--  webkitgtk_4_0,
- }:
+diff --git a/pkgs/applications/virtualization/docker/buildx.nix b/pkgs/applications/virtualization/docker/buildx.nix
+index 9e4ff2a7111d..135f44e30add 100644
+--- a/pkgs/applications/virtualization/docker/buildx.nix
++++ b/pkgs/applications/virtualization/docker/buildx.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -82,7 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     sqlite
-     util-linuxMinimal
--    webkitgtk_4_0
-   ];
+ buildGoModule rec {
+   pname = "docker-buildx";
+-  version = "0.26.1";
++  version = "0.27.0";
  
-   cmakeFlags = [
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "buildx";
+     rev = "v${version}";
+-    hash = "sha256-+ubv/8UdejxY7u3RdgS7L18hZHohlqGu9E3L0bTAmLY=";
++    hash = "sha256-SY7pf6bHvX6tezTYpOu/pqda3IsIqaR5g7JZS+eEEZw=";
+   };
+ 
+   doCheck = false;
