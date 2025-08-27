@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucide: init at 0.541.0
-Date: Wed, 27 Aug 2025 15:02:09 +0000
-Message-ID: <436766.rc2304249692@nixpkgs.nixlore.dev>
-In-Reply-To: <436766.patch.799301ce9639@nixpkgs.nixlore.dev>
-References: <436766@nixpkgs.nixlore.dev> <436766.patch.799301ce9639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Wed, 27 Aug 2025 15:02:38 +0000
+Message-ID: <436806.c3228577655@nixpkgs.nixlore.dev>
+In-Reply-To: <436806@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436766#discussion_r2304249692
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#issuecomment-3228577655
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lucide/package.nix b/pkgs/by-name/lu/lucide/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  lib,
-> +  fetchurl,
-> +}:
-> +stdenvNoCC.mkDerivation (
-> +  finalAttrs:
-> +  let
-> +    url = "https://unpkg.com/lucide-static@${finalAttrs.version}/font/Lucide.ttf";
-> +  in
-
-I don't really understand why the extraction into the let block, but it does no harm.
+Upstream declaring it "done" doesn't really bother me, there are many packages like that. It's not really unmaintained as the author has pushed several commits since the "final" release. If I were packaging this I would use the latest commits and not the latest release.
