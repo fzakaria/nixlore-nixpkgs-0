@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuls: 0.33.3 -> 0.33.4
-Date: Wed, 27 Aug 2025 20:30:33 +0000
-Message-ID: <437509.merged.1756326633@nixpkgs.nixlore.dev>
-In-Reply-To: <437509@nixpkgs.nixlore.dev>
-References: <437509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.98.0 -> 0.99.0
+Date: Wed, 27 Aug 2025 20:30:56 +0000
+Message-ID: <437508.r3161661530@nixpkgs.nixlore.dev>
+In-Reply-To: <437508@nixpkgs.nixlore.dev>
+References: <437508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437508#pullrequestreview-3161661530
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 392cb0976ddce8045f45feb8c3e1f9f4c4266b4c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
