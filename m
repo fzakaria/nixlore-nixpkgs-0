@@ -1,53 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/69] mirrord: 3.157.2 -> 3.159.0
-Date: Wed, 27 Aug 2025 03:56:36 +0000
-Message-ID: <437376.patch.1e5b0170bb7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/69] python313Packages.letpot: 0.6.1 -> 0.6.2
+Date: Wed, 27 Aug 2025 03:56:37 +0000
+Message-ID: <437376.patch.83de0534f382@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/1e5b0170bb7a83b66d6482579c1ed988dedc87e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/83de0534f382ed81a5277f9ee2f7fecbd29b5bb5
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mirrord/manifest.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Diff: https://github.com/jpelgrom/python-letpot/compare/v0.6.1...v0.6.2
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index 10b339f96cff..f8682bf37d2d 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,21 +1,21 @@
- {
--  "version": "3.157.2",
-+  "version": "3.159.0",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.2/mirrord_linux_x86_64",
--      "hash": "sha256-H73Qrj/6BezHo/jF1rvbN2rsisbTvRUB8qyzE2OcleI="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.159.0/mirrord_linux_x86_64",
-+      "hash": "sha256-QwoilxsUmUDaYbIJLOhERbRgrrCN/M1sp4BvJsMWtOQ="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.2/mirrord_linux_aarch64",
--      "hash": "sha256-hh4JSuUVDv3Z+J97+ArgJFpsb1i+hW35SQFSps4+/FE="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.159.0/mirrord_linux_aarch64",
-+      "hash": "sha256-/4VACn2xOwDBjKca8gO2syuw6foDQNyqZCECiPNeT2M="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.2/mirrord_mac_universal",
--      "hash": "sha256-ObypSr4R+a5MrpNwyqZQjnTD1mVv9VG8OZmMMNtJzQ0="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.159.0/mirrord_mac_universal",
-+      "hash": "sha256-l/ZlUNzmp1/JBufNTbBD7yPUtHTCaU1gBOzX4GzHrq0="
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.157.2/mirrord_mac_universal",
--      "hash": "sha256-ObypSr4R+a5MrpNwyqZQjnTD1mVv9VG8OZmMMNtJzQ0="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.159.0/mirrord_mac_universal",
-+      "hash": "sha256-l/ZlUNzmp1/JBufNTbBD7yPUtHTCaU1gBOzX4GzHrq0="
-     }
-   }
- }
+Changelog: https://github.com/jpelgrom/python-letpot/releases/tag/v0.6.2
+---
+ pkgs/development/python-modules/letpot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/letpot/default.nix b/pkgs/development/python-modules/letpot/default.nix
+index c5a776479534..d6d2b03d56b5 100644
+--- a/pkgs/development/python-modules/letpot/default.nix
++++ b/pkgs/development/python-modules/letpot/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "letpot";
+-  version = "0.6.1";
++  version = "0.6.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jpelgrom";
+     repo = "python-letpot";
+     tag = "v${version}";
+-    hash = "sha256-xcuBDygUpkPzwdGGG+GLQBaMPpkrj49Y/1KKh6w9jmA=";
++    hash = "sha256-aSnh1tCHAa5nLWkt0vmEXE0Dow6A5Zb6AkbTX15F6A0=";
+   };
+ 
+   build-system = [ poetry-core ];
