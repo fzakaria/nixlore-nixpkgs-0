@@ -1,19 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.packagesFromDirectory`: restore `recurseIntoDirectory` argument
-Date: Wed, 27 Aug 2025 17:58:29 +0000
-Message-ID: <437251.c3229193867@nixpkgs.nixlore.dev>
-In-Reply-To: <437251@nixpkgs.nixlore.dev>
-References: <437251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README.md: clarify maintainer removal
+Date: Wed, 27 Aug 2025 18:09:11 +0000
+Message-ID: <437434.rc2304925731@nixpkgs.nixlore.dev>
+In-Reply-To: <437434.rc2304869850@nixpkgs.nixlore.dev>
+References: <437434@nixpkgs.nixlore.dev> <437434.rc2304869850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437251#issuecomment-3229193867
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434#discussion_r2304925731
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the interface as it is right now is quite good, exposing a `recurseIntoDirectory` function would make it harder to use. I've opened an alternative fix for the issue you described in #437426
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -36,13 +36,13 @@ If you're adding yourself as a maintainer as part of another PR (in which you be
+>  
+>  ### How to lose maintainer status
+>  
+> -Maintainers who have become inactive on a given package can be removed.
+> +Maintainers who have become inactive can be removed.
 
-Fundamentally, the thing this change is fixing is the other of the two **regressions** in #392800. It is a regression to delete an argument from a library function, especially if there is no replacement for the use case of not wanting to make a new scope for every directory. On that basis, it needs to be reverted and a more deliberate design discussed.
+I think that's the only metric that really counts, though. For example take #261671. Maintainer `tomkoid` added their maintainer handle and a single package. Their last activity was in December 2023, in #272945, where they updated the package to 1.0. This is still the latest upstream version (well, it's their own package).
 
-`recurseIntoDirectory` is a generalization of the concept of how scopes work in this function and `newScope` is a strict reduction in power if you e.g. want one directory to have a scope but not the other as it cannot be selective; perhaps that sort of behaviour should be implemented as a `default.nix` or something that overrides the behaviour per-directory to put the behaviour more local to the relevant code. Architecture wise, this function was invented for *and was contributed from* a complex Nix codebase with 16kLOC that has many requirements similar to those of nixpkgs and that codebase was broken by #392800 for two separate reasons.
+Activity-wise, they have been very inactive. But from a perspective of maintaining their package - no problem. The package is on the latest version and it still builds fine. So I don't think we have grounds for removal based on inactivity.
+
+Thus, I think the 3 months inactivity period should indeed be tied to "there was something to do, but you didn't do your job as a maintainer". Because we don't have a good story of telling people about "your build now fails", we're left with only "you were requested for review, but you didn't act on it".
