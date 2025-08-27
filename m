@@ -1,48 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-08-12 -> 0-unstable-2025-08-26
-Date: Wed, 27 Aug 2025 11:52:47 +0000
-Message-ID: <437484.c3227885334@nixpkgs.nixlore.dev>
-In-Reply-To: <437484@nixpkgs.nixlore.dev>
-References: <437484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.48.0 -> 2.49.0
+Date: Wed, 27 Aug 2025 11:53:18 +0000
+Message-ID: <437447.merged.1756295598@nixpkgs.nixlore.dev>
+In-Reply-To: <437447@nixpkgs.nixlore.dev>
+References: <437447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437484#issuecomment-3227885334
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437447
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437484`
-Commit: `e6dd01d44cfc2b6fa6b59a68bda98ec8bdaa18db`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- typescript-go
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- typescript-go
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- typescript-go
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- typescript-go
+Merged into master as 8a1999ecbe03b7a745018d35edecd1394e6cd724.
