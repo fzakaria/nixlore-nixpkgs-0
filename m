@@ -1,35 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] linux_hardened: only provide latest LTS and latest stable version
-Date: Wed, 27 Aug 2025 07:18:09 +0000
-Message-ID: <432561.c3227063864@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 09:15:56 +0000
+Message-ID: <432561.c3227428388@nixpkgs.nixlore.dev>
 In-Reply-To: <432561@nixpkgs.nixlore.dev>
 References: <432561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432561#issuecomment-3227063864
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432561#issuecomment-3227428388
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says that fd3c91597555f25b508b6d0f1b37db04b56eac48 broke the eval if `isLTS` attribute in some kernels as:
+Ah, this was me screwing up a rebase. The `lts`-flag is added here (in fact, `mainline.nix` is only called for stuff from `kernels-org.json`), I just removed the flag by accident for testing :facepalm: 
 
-```
-$ nix eval --impure --expr 'with import ./. {}; linuxKernel.kernels.linux_testing.isLTS'
-error:
-       … while evaluating the attribute 'kernels.linux_testing.isLTS'
-         at pkgs/os-specific/linux/kernel/generic.nix:336:15:
-          335|               extraMakeFlags
-          336|               isLTS
-             |               ^
-          337|               isZen
-
-       error: attribute 'lts' missing
-       at pkgs/os-specific/linux/kernel/mainline.nix:35:15:
-           34|       inherit src version;
-           35|       isLTS = thisKernel.lts;
-             |               ^
-           36|
-```
-
-Should `isLTS` be conditionally enabled based on presence of `.lts`? Or should it be `isLTS = thisKernel.lts or false;`?
+Sorry, fix will come in a minute.
