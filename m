@@ -1,15 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 139.0.7258.138-1 -> 139.0.7258.154-1
-Date: Wed, 27 Aug 2025 17:35:40 +0000
-Message-ID: <437585.merged.1756316140@nixpkgs.nixlore.dev>
-In-Reply-To: <437585@nixpkgs.nixlore.dev>
-References: <437585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: migrate to by-name
+Date: Wed, 27 Aug 2025 17:36:44 +0000
+Message-ID: <437592.rc2304823468@nixpkgs.nixlore.dev>
+In-Reply-To: <437592.rc2304817676@nixpkgs.nixlore.dev>
+References: <437592@nixpkgs.nixlore.dev> <437592.rc2304817676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437585
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437592#discussion_r2304823468
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 7c287b6c153400702aead0bfc06ed23c145dfe0d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4383,7 +4383,6 @@ with pkgs;
+>  
+>    vimwiki-markdown = python3Packages.callPackage ../tools/misc/vimwiki-markdown { };
+
+Thanks for the catch, I re-ran `nixfmt`
