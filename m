@@ -1,15 +1,15 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.langgraph
-Date: Wed, 27 Aug 2025 12:37:08 +0000
-Message-ID: <437081.c3228036274@nixpkgs.nixlore.dev>
-In-Reply-To: <437081@nixpkgs.nixlore.dev>
-References: <437081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.opower: 0.15.2 -> 0.15.3
+Date: Wed, 27 Aug 2025 12:37:22 +0000
+Message-ID: <437288.merged.1756298242@nixpkgs.nixlore.dev>
+In-Reply-To: <437288@nixpkgs.nixlore.dev>
+References: <437288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437081#issuecomment-3228036274
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this promptly 🩵. Didn't even have to roll back anything.
+Merged into master as d7dafab8df24cf26edfd42017558ba541870191b.
