@@ -1,48 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gssdp_1_6: disable manpages
-Date: Wed, 27 Aug 2025 15:17:17 +0000
-Message-ID: <437550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gssdp_1_6: disable manpages
+Date: Wed, 27 Aug 2025 15:17:18 +0000
+Message-ID: <437550.patch.35b3a97700f4@nixpkgs.nixlore.dev>
+In-Reply-To: <437550@nixpkgs.nixlore.dev>
+References: <437550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437550/commits/35b3a97700f4c84b4fffd16fc818acf7b8d82f7c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building these doesn't make sense, because the only tool they are available for - is disabled already. Building them is pointless.
+Building these doesn't make sense, because the only tool they are
+available for - is disabled already. Building them is pointless.
 
 This reduces rebuilds for pandoc / haskell-updates by up to 5k on Linux.
-
-Related: #427145
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/gssdp/1.6.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437550
-base-commit: 210c7e4d8d958a8f373a97aada2c40579cd2020d
+diff --git a/pkgs/development/libraries/gssdp/1.6.nix b/pkgs/development/libraries/gssdp/1.6.nix
+index 995f6c5a449d..1df2fa09627a 100644
+--- a/pkgs/development/libraries/gssdp/1.6.nix
++++ b/pkgs/development/libraries/gssdp/1.6.nix
+@@ -7,8 +7,6 @@
+   pkg-config,
+   gobject-introspection,
+   vala,
+-  buildPackages,
+-  enableManpages ? buildPackages.pandoc.compiler.bootstrapAvailable,
+   gi-docgen,
+   python3,
+   libsoup_3,
+@@ -44,8 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     vala
+     gi-docgen
+     python3
+-  ]
+-  ++ lib.optionals enableManpages [ buildPackages.pandoc ];
++  ];
+ 
+   buildInputs = [
+     libsoup_3
+@@ -58,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "-Dgtk_doc=true"
+     "-Dsniffer=false"
+-    (lib.mesonBool "manpages" enableManpages)
++    # This packages only has manpages for gssdp-device-sniffer, which we disabled above.
++    "-Dmanpages=false"
+   ];
+ 
+   # On Darwin: Failed to bind socket, Operation not permitted
