@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.subliminal: fix build, python3Packages.knowit: init at 0.5.11
-Date: Wed, 27 Aug 2025 04:34:20 +0000
-Message-ID: <437373.rc2302809963@nixpkgs.nixlore.dev>
-In-Reply-To: <437373.patch.272467ba0427@nixpkgs.nixlore.dev>
-References: <437373@nixpkgs.nixlore.dev> <437373.patch.272467ba0427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/69] spidermonkey_91: drop
+Date: Wed, 27 Aug 2025 04:35:05 +0000
+Message-ID: <437376.c3226706174@nixpkgs.nixlore.dev>
+In-Reply-To: <437376@nixpkgs.nixlore.dev>
+References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437373#discussion_r2302809963
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376#issuecomment-3226706174
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/knowit/default.nix b/pkgs/development/python-modules/knowit/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +
-> +  pythonImportsCheck = [
-> +    "knowit"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Know better your media files";
+> > Also, I removed the meta.broken attribute, since that only talks about versions lower than 115
+> 
+> All >= 115 requires SDK 13.3, which is not available at the time I mark darwin as broken. This is no longer the case now but you still need to make sure it builds on darwin when unmarking it as broken. I tried building 128 on this PR [using GitHub actions macos-latest](https://github.com/bobby285271/nixpkgs-test/actions/runs/17257240283/job/48971529794) and it fails.
 
-I know this is upstream's description but it would be nice if it were proper English.
+Thank you, I don't have darwin machines so I couldn't test this there, thank you for the help!
