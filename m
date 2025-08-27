@@ -1,67 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-mbedtls: 2.8.0 -> 2.10.1
-Date: Wed, 27 Aug 2025 15:04:28 +0000
-Message-ID: <436874.c3228583986@nixpkgs.nixlore.dev>
-In-Reply-To: <436874@nixpkgs.nixlore.dev>
-References: <436874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Wed, 27 Aug 2025 15:08:12 +0000
+Message-ID: <436806.rc2304272654@nixpkgs.nixlore.dev>
+In-Reply-To: <436806.patch.287485b2ce87@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev> <436806.patch.287485b2ce87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436874#issuecomment-3228583986
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2304272654
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +    downloadPage = "https://github.com/Anuken/animdustry/releases";
+> +    description = "Anime gacha rhythm game";
+> +    longDescription = ''
+> +      the anime gacha bullet hell rhythm game
+> +      created as a mindustry april 1st event
+> +    '';
+> +    license = lib.licenses.gpl3; # Listed in animdustry.nimble
+> +    platforms = lib.platforms.all;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 436874`
-Commit: [`5df7866aeab6313535bd8d844418930324a7ce49`](https://github.com/NixOS/nixpkgs/commit/5df7866aeab6313535bd8d844418930324a7ce49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5df7866aeab6313535bd8d844418930324a7ce49..pull/436874/head))
-Merge: [`bc52c9825eae0ec1703405f3f6d3b69dd940ae57`](https://github.com/NixOS/nixpkgs/commit/bc52c9825eae0ec1703405f3f6d3b69dd940ae57)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17270279725
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ledfx
-- ledfx.dist
-- python312Packages.python-mbedtls
-- python312Packages.python-mbedtls.dist
-- python313Packages.python-mbedtls
-- python313Packages.python-mbedtls.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ledfx
-- ledfx.dist
-- python312Packages.python-mbedtls
-- python312Packages.python-mbedtls.dist
-- python313Packages.python-mbedtls
-- python313Packages.python-mbedtls.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-mbedtls
-- python312Packages.python-mbedtls.dist
-- python313Packages.python-mbedtls
-- python313Packages.python-mbedtls.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-mbedtls
-- python312Packages.python-mbedtls.dist
-- python313Packages.python-mbedtls
-- python313Packages.python-mbedtls.dist
+Seems to only support windows, linux, mac, and android
