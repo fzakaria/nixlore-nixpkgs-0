@@ -1,15 +1,36 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lsprotocol: split 2023/2025 and use 2023 by default
-Date: Wed, 27 Aug 2025 12:05:56 +0000
-Message-ID: <437306.c3227920167@nixpkgs.nixlore.dev>
-In-Reply-To: <437306@nixpkgs.nixlore.dev>
-References: <437306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyfetch: wrap neowofetch in a shell script, not binary
+Date: Wed, 27 Aug 2025 12:06:18 +0000
+Message-ID: <437482.r3159498282@nixpkgs.nixlore.dev>
+In-Reply-To: <437482@nixpkgs.nixlore.dev>
+References: <437482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437306#issuecomment-3227920167
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437482#pullrequestreview-3159498282
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to just rollback the version of lsprotocol we're using to the 2023 variant, but provide the 2025 variant for future packages. `python-lsp-ruff` is the only package that will build with the 2025 variant, but I still expect it to fail at runtime with the latest update.
+Approved.
+
+LGTM, thanks for catching that!
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437482`
+Commit: `5b176f1ea921476ca6b75bada380784cc5a21a26`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hyfetch
+- hyfetch.man
+
+Reviewed-by: nullcubee <nullcubee@users.noreply.github.com>
