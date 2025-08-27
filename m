@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.solaredge-local: init at 0.2.3
-Date: Wed, 27 Aug 2025 22:37:17 +0000
-Message-ID: <437379.merged.1756334237@nixpkgs.nixlore.dev>
-In-Reply-To: <437379@nixpkgs.nixlore.dev>
-References: <437379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_21: 21.1.0-rc3 -> 21.1.0
+Date: Wed, 27 Aug 2025 23:14:09 +0000
+Message-ID: <437137.c3230056273@nixpkgs.nixlore.dev>
+In-Reply-To: <437137@nixpkgs.nixlore.dev>
+References: <437137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437379
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437137#issuecomment-3230056273
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e40a79efc82e840e7f58ab01c0d8e7ca6840883.
+> So.. I'm confused where that comes from, how it sneaks into the build.
+> 
+> Unless... something is inspecting the function args of that expression somehow?
+
+Same, I was staring at that error for 20 minutes and was confused how it pops up.
