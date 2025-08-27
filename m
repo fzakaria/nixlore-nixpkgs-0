@@ -1,51 +1,25 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4brains: init at 1.1.0
-Date: Wed, 27 Aug 2025 17:37:54 +0000
-Message-ID: <436597.c3229133227@nixpkgs.nixlore.dev>
-In-Reply-To: <436597@nixpkgs.nixlore.dev>
-References: <436597@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dprint:_Fix_build_failure_with_Rust_=E2=89=A5_1?= =?utf-8?q?.89.0?=
+Date: Wed, 27 Aug 2025 17:44:11 +0000
+Message-ID: <436967.rc2304851001@nixpkgs.nixlore.dev>
+In-Reply-To: <436967.rc2302799753@nixpkgs.nixlore.dev>
+References: <436967@nixpkgs.nixlore.dev> <436967.rc2302799753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436597#issuecomment-3229133227
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436967#discussion_r2304851001
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
+> @@ -24,7 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-Lt6CzSzppu5ULhzYN5FTCWtWK3AA4/8jRzXgQkU4Tco=";
+>    };
+>  
+> -  cargoHash = "sha256-1opQaR3vbm/DpDY5oQ1VgA4nf0nCBknxfgOSPZQbtV4=";
+> +  cargoPatches = [
+> +    # Upgrade wasmer to 6.1.0-rc.3 to fix build failure with Rust ≥ 1.89.0
+> +    ./upgrade-wasmer.patch
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 436597`
-Commit: [`48ecc0b4156a173ba6c7e4d1bf3558aee8009172`](https://github.com/NixOS/nixpkgs/commit/48ecc0b4156a173ba6c7e4d1bf3558aee8009172) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48ecc0b4156a173ba6c7e4d1bf3558aee8009172..pull/436597/head))
-Merge: [`12014978c2639c3e9baf8a649431248c0dc5d70c`](https://github.com/NixOS/nixpkgs/commit/12014978c2639c3e9baf8a649431248c0dc5d70c)
-
-Logs: https://github.com/RossSmyth/nixpkgs-review-gha/actions/runs/17270213868
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- log4brains
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- log4brains
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- log4brains
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- log4brains
+Added.
