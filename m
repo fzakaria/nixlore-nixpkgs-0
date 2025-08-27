@@ -1,17 +1,15 @@
-From: "psionic-k" <psionic-k@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: LLVM Propeller
-Date: Wed, 27 Aug 2025 07:56:10 +0000
-Message-ID: <437142.c3227187641@nixpkgs.nixlore.dev>
-In-Reply-To: <437142@nixpkgs.nixlore.dev>
-References: <437142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luci-go: drop
+Date: Wed, 27 Aug 2025 07:57:04 +0000
+Message-ID: <437435.c3227190152@nixpkgs.nixlore.dev>
+In-Reply-To: <437435@nixpkgs.nixlore.dev>
+References: <437435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437142#issuecomment-3227187641
-X-GitHub-Login: psionic-k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437435#issuecomment-3227190152
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/g/llvm-dev/c/ef3mKzAdJ7U/m/1shV64BYBAAJ
-
-This thread was more helpful than their readme.
+no downstream users https://github.com/search?type=code&q=-repo%3Anixos%2Fnixpkgs+lang%3Anix+-is%3Afork+luci-go
