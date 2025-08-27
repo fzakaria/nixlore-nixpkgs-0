@@ -1,48 +1,56 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Farid Zakaria" <farid.m.zakaria@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixVersions: increase the initial Boehm GC mark stack size
-Date: Wed, 27 Aug 2025 17:10:29 +0000
-Message-ID: <437584.patch.f6cbf3ec4025@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixVersions: use `writableTmpDirAsHomeHook` in `nix-fetchers-tests` execution environment
+Date: Wed, 27 Aug 2025 17:10:30 +0000
+Message-ID: <437584.patch.fe134e42fff5@nixpkgs.nixlore.dev>
 In-Reply-To: <437584@nixpkgs.nixlore.dev>
 References: <437584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584/commits/f6cbf3ec402538b3b383af59256f45b7a7f5c2b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584/commits/fe134e42fff55d8045270888ee65273ab966fded
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the mark stack size is too small, it greatly inhibits parallel
-marking, which is very bad for performance on multi-core systems.
-
-(cherry picked from commit 0d559f0c1301af9bd2c6751761bff6490962d0ee)
+(cherry picked from commit b21304fe4c491b871682fc292d9c31410cbb418a)
 ---
- .../tools/package-management/nix/dependencies.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../modular/src/libfetchers-tests/package.nix  | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/dependencies.nix b/pkgs/tools/package-management/nix/dependencies.nix
-index a00078939ab7..82f844f82887 100644
---- a/pkgs/tools/package-management/nix/dependencies.nix
-+++ b/pkgs/tools/package-management/nix/dependencies.nix
-@@ -8,7 +8,20 @@ regular@{
+diff --git a/pkgs/tools/package-management/nix/modular/src/libfetchers-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libfetchers-tests/package.nix
+index 132e4c1da99b..87407e9579d0 100644
+--- a/pkgs/tools/package-management/nix/modular/src/libfetchers-tests/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/libfetchers-tests/package.nix
+@@ -3,6 +3,7 @@
+   buildPackages,
+   stdenv,
+   mkMesonExecutable,
++  writableTmpDirAsHomeHook,
  
- {
-   scopeFunction = scope: {
--    boehmgc = regular.boehmgc.override { enableLargeConfig = true; };
-+    boehmgc =
-+      (regular.boehmgc.override {
-+        enableLargeConfig = true;
-+      }).overrideAttrs
-+        (attrs: {
-+          # Increase the initial mark stack size to avoid stack
-+          # overflows, since these inhibit parallel marking (see
-+          # GC_mark_some()). To check whether the mark stack is too
-+          # small, run Nix with GC_PRINT_STATS=1 and look for messages
-+          # such as `Mark stack overflow`, `No room to copy back mark
-+          # stack`, and `Grew mark stack to ... frames`.
-+          NIX_CFLAGS_COMPILE = "-DINITIAL_MARK_STACK_SIZE=1048576";
-+        });
-+
-     aws-sdk-cpp =
-       (regular.aws-sdk-cpp.override {
-         apis = [
+   nix-fetchers,
+   nix-fetchers-c,
+@@ -47,18 +48,13 @@ mkMesonExecutable (finalAttrs: {
+         runCommand "${finalAttrs.pname}-run"
+           {
+             meta.broken = !stdenv.hostPlatform.emulatorAvailable buildPackages;
++            buildInputs = [ writableTmpDirAsHomeHook ];
+           }
+-          (
+-            lib.optionalString stdenv.hostPlatform.isWindows ''
+-              export HOME="$PWD/home-dir"
+-              mkdir -p "$HOME"
+-            ''
+-            + ''
+-              export _NIX_TEST_UNIT_DATA=${resolvePath ./data}
+-              ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage}
+-              touch $out
+-            ''
+-          );
++          ''
++            export _NIX_TEST_UNIT_DATA=${resolvePath ./data}
++            ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage}
++            touch $out
++          '';
+     };
+   };
+ 
