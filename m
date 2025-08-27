@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tyro: 0.9.27 -> 0.9.28
-Date: Wed, 27 Aug 2025 19:01:19 +0000
-Message-ID: <437064.merged.1756321279@nixpkgs.nixlore.dev>
-In-Reply-To: <437064@nixpkgs.nixlore.dev>
-References: <437064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consul-alerts: fix meta description
+Date: Wed, 27 Aug 2025 19:06:37 +0000
+Message-ID: <437476.merged.1756321597@nixpkgs.nixlore.dev>
+In-Reply-To: <437476@nixpkgs.nixlore.dev>
+References: <437476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2263617fbef4708495e0747ebe5014289e34f9cc.
+Merged into master as 3c78a85e77cb610bc6274c59b222cdffce4a8bd8.
