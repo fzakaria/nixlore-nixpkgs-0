@@ -1,91 +1,53 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `pkgsi686Linux.uv`
-Date: Wed, 27 Aug 2025 19:08:55 +0000
-Message-ID: <437625@nixpkgs.nixlore.dev>
+Subject: cross-compiled nginx: HTTP/2 SSL bad header
+Date: Wed, 27 Aug 2025 19:09:13 +0000
+Message-ID: <437626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437625
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437626
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+nginx cross-compiled from x86_64-linux to aarch64-linux
 
-- Unstable (25.11)
+Good HTTP/1.1
 
-### Steps to reproduce
-
-1. Create a file named `i686-linux-uv.nix` that contains this Nix expression:
-
-    ```nix
-    # This file is dedicated to the public domain using 🅭🄍1.0:
-    # <https://creativecommons.org/publicdomain/zero/1.0>.
-    let
-      nixpkgsCommit = "33de6dfc313d6367b9785d163780eb22bc28c418";
-      nixpkgsDirectory = builtins.fetchTarball {
-        url = "https://github.com/NixOS/nixpkgs/archive/${nixpkgsCommit}.tar.gz";
-        sha256 = "158nga40nsiwn8wfihlmpa17j0r06blv4i2ap7wmk4nmbw5gamgw";
-      };
-      pkgs = import nixpkgsDirectory { };
-    in
-    pkgs.pkgsi686Linux.uv
-    ```
-1. Try to build that Nix expression by running this command:
-
-    ```bash
-    nix-build <path to i686-linux-uv.nix>
-    ```
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-```console
-I tried pasting the log here, but GitHub gave me this error: “Field can not be longer than 65536 characters”.
-
-I’ve uploaded the log here: <https://gist.github.com/Jayman2000/f9ae3ccfcca0cd0649675fed15cb3f8a>.
 ```
-### Additional context
+$ curl -sSI --http1.1 https://home.example.com
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 27 Aug 2025 14:35:33 GMT
+Content-Type: text/html
+Content-Length: 300
+Connection: keep-alive
+Vary: Accept-Encoding
+ETag: "1ksv7jz118jzcnnnz2f393pjigp7cn3r-12c"
+Accept-Ranges: bytes
+```
 
-_No response_
+Bad HTTP/2
+```
+$ curl -sSI --http2 https://home.example.com
+HTTP/2 200
+server: nginx
+date: 52anAoe1x3Wt3H4l1u0sc3.632 GMT
+content-type: text/html
+content-length: 300
+vary: Accept-Encoding
+etag: corjvsv%s9wpGpJ%%rn7v N2Ril4Zg.KGE_c"
+curl: (92) Invalid HTTP header field was received: frame type: 1, stream: 1, name: [/nn1R7cu0=3l], value: [bytes]
+```
 
-### System metadata
+The date is corrupted and there's a weird header `/nn1R7cu0=3l`
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.43, NixOS, 25.05 (Warbler), 25.05.808864.4e7667a90c16`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/ni35blvk3ig9cds6d07s6xnf8d2wrjy4-nixos-25.05/nixos`
+I found a post on some random forum in russian with the same weird header https://forum.angie.support/t/http2-http1-1/129
 
-### Notify maintainers
+The last post seems to indicate it's something to do with the binary
 
-- @bengsparks
-- @GaetanLepage
-- @Prince213
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+> Thank you very much for the tip. It was useful to look at endianness and indeed: in the binary it was shown as > LSB, but in fact it was MSB. There is such a sin behind the nginx/angie build system, there are even patches > for this moment.
+> Fixed it - it worked!
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/437625
+GitHub: https://github.com/NixOS/nixpkgs/issues/437626
