@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yices: 2.6.5 -> 2.7.0
-Date: Wed, 27 Aug 2025 13:32:58 +0000
-Message-ID: <436408.merged.1756301578@nixpkgs.nixlore.dev>
-In-Reply-To: <436408@nixpkgs.nixlore.dev>
-References: <436408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyairtable: 3.1.1 -> 3.2.0
+Date: Wed, 27 Aug 2025 13:46:46 +0000
+Message-ID: <436462.merged.1756302406@nixpkgs.nixlore.dev>
+In-Reply-To: <436462@nixpkgs.nixlore.dev>
+References: <436462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436408
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436462
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 115a144b2001269046b156aec9e2f8119cd57cf8.
+Merged into master as ce9ca9fe2226c92672fe3a1f5e6be88a3bc8d902.
