@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.240 -> 2.243
-Date: Wed, 27 Aug 2025 14:18:07 +0000
-Message-ID: <437284.c3228401890@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 14:18:18 +0000
+Message-ID: <437284.merged.1756304298@nixpkgs.nixlore.dev>
 In-Reply-To: <437284@nixpkgs.nixlore.dev>
 References: <437284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437284#issuecomment-3228401890
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437284
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 39dd3c8067b394797725d51e388a17437df6a550.
