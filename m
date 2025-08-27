@@ -1,29 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/crowdsec: init module
-Date: Wed, 27 Aug 2025 15:14:00 +0000
-Message-ID: <437310.rc2304296268@nixpkgs.nixlore.dev>
-In-Reply-To: <437310.patch.a2c6b5e6af20@nixpkgs.nixlore.dev>
-References: <437310@nixpkgs.nixlore.dev> <437310.patch.a2c6b5e6af20@nixpkgs.nixlore.dev>
+Subject: Re: libclang: Nix commands seem to completely hang when copying path '/nix/store/...-clang-19.1.7-lib'
+Date: Wed, 27 Aug 2025 15:14:28 +0000
+Message-ID: <437522.c3228625552@nixpkgs.nixlore.dev>
+In-Reply-To: <437522@nixpkgs.nixlore.dev>
+References: <437522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437310#discussion_r2304296268
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437522#issuecomment-3228625552
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -0,0 +1,959 @@
-> [...]
-> +                localParsersS01ParseDir
-> +                localParsersS02EnrichDir
-> +                localContextsDir
-> +                notificationsDir
-> +                pluginDir
-> +              ]
-> +          )
-> +          // builtins.listToAttrs (
+Can't repro, maybe you have a connection issue?
 
-I _suspect_ it may be simpler (and more robust) to use `mkMerge` in this `systemd.tmpfiles.settings` definition, instead of using `//` updates.
+```
+$ nix-store --realise /nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
 
-One case `mkMerge` handles better is when the same attrname is defined by both sides. `//` would simply shadow the LHS with the RHS's value, while `mkMerge` would merge the two definitions (or throw a sane error if that's not possible).
+$ ls /nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
+lib  libexec
+```
