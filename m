@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/iso-image: Implement the "Ventoy Compatible" protocol
-Date: Wed, 27 Aug 2025 06:45:33 +0000
-Message-ID: <435753.c3226965558@nixpkgs.nixlore.dev>
-In-Reply-To: <435753@nixpkgs.nixlore.dev>
-References: <435753@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 08:11:52 +0000
+Message-ID: <435753.rc2303215563@nixpkgs.nixlore.dev>
+In-Reply-To: <435753.rc2293740135@nixpkgs.nixlore.dev>
+References: <435753@nixpkgs.nixlore.dev> <435753.rc2293740135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753#issuecomment-3226965558
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753#discussion_r2303215563
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should also mention that, aside from users *expecting* Ventoy to work, there's also just an awful lot that *want* it to work. So there's a fairly significant usability gain for supporting it properly, considering that the alternative is detecting Ventoy and erroring out to tell them it's not supported.
+> diff --git a/pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs b/pkgs/by-name/ve/ventoy-compat-protocol/src/src/main.rs
+> @@ -0,0 +1,382 @@
+> [...]
+> +use std::io::SeekFrom;
+> +use std::io::{stdout, Write};
+> +use std::os::unix::ffi::OsStrExt;
+> +use std::os::unix::fs::symlink;
+> +use std::path::{Component, Path, PathBuf};
+> +use uuid::{uuid, Uuid};
+> +
+> +const VENTOY_UUID: Uuid = uuid!("20207777772e76656e746f792e6e6574");
+
+Yes. Not only that, this is literally `b"  www.ventoy.net"`
