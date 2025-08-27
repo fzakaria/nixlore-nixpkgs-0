@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.triton: always support ROCm
-Date: Wed, 27 Aug 2025 08:24:17 +0000
-Message-ID: <436500.c3227265827@nixpkgs.nixlore.dev>
-In-Reply-To: <436500@nixpkgs.nixlore.dev>
-References: <436500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yices: 2.6.5 -> 2.7.0
+Date: Wed, 27 Aug 2025 09:01:10 +0000
+Message-ID: <436408.r3158962927@nixpkgs.nixlore.dev>
+In-Reply-To: <436408@nixpkgs.nixlore.dev>
+References: <436408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436500#issuecomment-3227265827
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436408#pullrequestreview-3158962927
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @LunNova
+Approved.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
