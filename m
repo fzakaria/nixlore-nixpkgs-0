@@ -1,71 +1,35 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixVersions: use writableTmpDirAsHomeHook for the unit tests
-Date: Wed, 27 Aug 2025 17:10:27 +0000
-Message-ID: <437584.patch.5e7b9010cf49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixVersions: fix impurity trying to access the Nix daemon in libstore-tests
+Date: Wed, 27 Aug 2025 17:10:28 +0000
+Message-ID: <437584.patch.e1ff94f0921f@nixpkgs.nixlore.dev>
 In-Reply-To: <437584@nixpkgs.nixlore.dev>
 References: <437584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584/commits/5e7b9010cf49024bd5edec0a193acd3a7cf737bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584/commits/e1ff94f0921f808ef0a10503cbe1f93190a64557
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f29acd5bbc0505ea6a78a51e4828a22630dd0ff1)
----
- .../nix/modular/src/libflake-tests/package.nix                | 4 ++--
- .../nix/modular/src/libstore-tests/package.nix                | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+This failed on macOS:
 
-diff --git a/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix
-index f84692827536..ed1b51bda304 100644
---- a/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix
-+++ b/pkgs/tools/package-management/nix/modular/src/libflake-tests/package.nix
-@@ -3,6 +3,7 @@
-   buildPackages,
-   stdenv,
-   mkMesonExecutable,
-+  writableTmpDirAsHomeHook,
- 
-   nix-flake,
-   nix-flake-c,
-@@ -41,12 +42,11 @@ mkMesonExecutable (finalAttrs: {
-         runCommand "${finalAttrs.pname}-run"
-           {
-             meta.broken = !stdenv.hostPlatform.emulatorAvailable buildPackages;
-+            buildInputs = [ writableTmpDirAsHomeHook ];
-           }
-           (''
-             export _NIX_TEST_UNIT_DATA=${resolvePath ./data}
-             export NIX_CONFIG="extra-experimental-features = flakes"
--            export HOME="$TMPDIR/home"
--            mkdir -p "$HOME"
-             ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage}
-             touch $out
-           '');
+  nix-store-tests-run> C++ exception with description "../nix_api_store.cc:33: nix_err_code(ctx) != NIX_OK, message: error: getting status of '/nix/var/nix/daemon-socket/socket': Operation not permitted" thrown in the test body.
+
+(cherry picked from commit 778156072444fdd06812b89e86169bf45f2425df)
+---
+ .../nix/modular/src/libstore-tests/package.nix                   | 1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
-index c3dc0343dfd9..c1ab5a95d536 100644
+index c1ab5a95d536..47e3128ec1a2 100644
 --- a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
 +++ b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
-@@ -3,6 +3,7 @@
-   buildPackages,
-   stdenv,
-   mkMesonExecutable,
-+  writableTmpDirAsHomeHook,
- 
-   nix-store,
-   nix-store-c,
-@@ -62,11 +63,10 @@ mkMesonExecutable (finalAttrs: {
-         runCommand "${finalAttrs.pname}-run"
-           {
-             meta.broken = !stdenv.hostPlatform.emulatorAvailable buildPackages;
-+            buildInputs = [ writableTmpDirAsHomeHook ];
+@@ -67,6 +67,7 @@ mkMesonExecutable (finalAttrs: {
            }
            (''
              export _NIX_TEST_UNIT_DATA=${data + "/src/libstore-tests/data"}
--            export HOME="$TMPDIR/home"
--            mkdir -p "$HOME"
++            export NIX_REMOTE=$HOME/store
              ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage} \
                --gtest_filter=-${lib.concatStringsSep ":" finalAttrs.excludedTestPatterns}
              touch $out
