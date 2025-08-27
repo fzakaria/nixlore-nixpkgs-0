@@ -1,57 +1,69 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: Include overrides in package tests
-Date: Wed, 27 Aug 2025 11:12:57 +0000
-Message-ID: <437481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: Include overrides in package tests
+Date: Wed, 27 Aug 2025 11:12:58 +0000
+Message-ID: <437481.patch.3bc063ae2e32@nixpkgs.nixlore.dev>
+In-Reply-To: <437481@nixpkgs.nixlore.dev>
+References: <437481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437481/commits/3bc063ae2e321044751daa727555ebd20a2970ce
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Implements https://github.com/NixOS/nixpkgs/pull/436445#pullrequestreview-3149362411
-
-Arguably tests relating to the package set should be added by the package set, but I'm ok to only dream about such correctness for now ;)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/compression/zstd/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437481
-base-commit: 5c004ab61f5c78e46a08270a66e1e5789c7e9d37
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index ebca23a792bc..d6a28ece4163 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -25,17 +25,16 @@
+   python3Packages,
+   haskellPackages,
+   testers,
+-  zstd,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zstd";
+   version = "1.5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "zstd";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
+   };
+ 
+@@ -122,13 +121,19 @@ stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = nix-update-script { };
+     tests = {
++
++      # Reverse dependencies
++
+       inherit libarchive rocksdb arrow-cpp;
+       libzip = libzip.override { withZstd = true; };
+       curl = curl.override { zstdSupport = true; };
+       python-zstd = python3Packages.zstd;
+       haskell-zstd = haskellPackages.zstd;
+       haskell-hs-zstd = haskellPackages.hs-zstd;
+-      pkg-config = testers.hasPkgConfigModules { package = zstd; };
++
++      # Package tests (coherent with overrides)
++
++      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+     };
+   };
+ 
+@@ -151,4 +156,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ orivej ];
+     pkgConfigModules = [ "libzstd" ];
+   };
+-}
++})
