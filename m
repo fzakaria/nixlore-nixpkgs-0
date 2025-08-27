@@ -1,19 +1,23 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] artix-games-launcher: init at 2.20
-Date: Wed, 27 Aug 2025 16:12:21 +0000
-Message-ID: <437315.r3160614937@nixpkgs.nixlore.dev>
-In-Reply-To: <437315@nixpkgs.nixlore.dev>
-References: <437315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maintainers: drop various / fix github handles
+Date: Wed, 27 Aug 2025 16:14:56 +0000
+Message-ID: <437078.rc2304535288@nixpkgs.nixlore.dev>
+In-Reply-To: <437078.rc2302673687@nixpkgs.nixlore.dev>
+References: <437078@nixpkgs.nixlore.dev> <437078.rc2302673687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437315#pullrequestreview-3160614937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437078#discussion_r2304535288
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5621,7 +5616,7 @@
+>    dandellion = {
+>      email = "daniel@dodsorf.as";
+>      matrix = "@dandellion:dodsorf.as";
+> -    github = "dali99";
+> +    github = "D4ndellion";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+and now it better fits your variable :sweat_smile:
