@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fitdecode: 0.10.0 -> 0.11.0
-Date: Wed, 27 Aug 2025 20:29:21 +0000
-Message-ID: <437658.patch.d248088bb687@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fittrackee: relax deps for fitdecode
+Date: Wed, 27 Aug 2025 20:29:22 +0000
+Message-ID: <437658.patch.f7bf875d55bd@nixpkgs.nixlore.dev>
 In-Reply-To: <437658@nixpkgs.nixlore.dev>
 References: <437658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437658/commits/d248088bb687ec6db5b70f1473482c3617cbc948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437658/commits/f7bf875d55bd0e12b7e46aeea439b9176e213f7b
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fitdecode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/fittrackee/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/fitdecode/default.nix b/pkgs/development/python-modules/fitdecode/default.nix
-index 26897582c6fa..f8e45d3814c9 100644
---- a/pkgs/development/python-modules/fitdecode/default.nix
-+++ b/pkgs/development/python-modules/fitdecode/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
+index d98509391e6c..f285a78a6a35 100644
+--- a/pkgs/by-name/fi/fittrackee/package.nix
++++ b/pkgs/by-name/fi/fittrackee/package.nix
+@@ -24,6 +24,7 @@ python3Packages.buildPythonApplication rec {
  
- buildPythonPackage rec {
-   pname = "fitdecode";
--  version = "0.10.0";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "polyvertex";
-     repo = "fitdecode";
-     tag = "v${version}";
--    hash = "sha256-pW1PgJGqFL2reOYYfpGnQ4WoYFKGMNY8iQJzyHYOly8=";
-+    hash = "sha256-3NoJHPql5mVQ+h2InM8tp7LIuR2znJyaawISarr688Q=";
-   };
- 
-   build-system = [
+   pythonRelaxDeps = [
+     "authlib"
++    "fitdecode"
+     "flask"
+     "flask-limiter"
+     "flask-migrate"
