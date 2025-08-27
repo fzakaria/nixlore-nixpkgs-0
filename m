@@ -1,17 +1,42 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gitlab: 18.2.2 -> 18.3.1
-Date: Wed, 27 Aug 2025 20:32:41 +0000
-Message-ID: <436772.c3229660462@nixpkgs.nixlore.dev>
-In-Reply-To: <436772@nixpkgs.nixlore.dev>
-References: <436772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.36.04 -> 6.36.06
+Date: Wed, 27 Aug 2025 20:36:52 +0000
+Message-ID: <436912.c3229671452@nixpkgs.nixlore.dev>
+In-Reply-To: <436912@nixpkgs.nixlore.dev>
+References: <436912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436772#issuecomment-3229660462
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436912#issuecomment-3229671452
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitLab just released 18.3.1.
+## `nixpkgs-review` result
 
-https://about.gitlab.com/releases/2025/08/27/patch-release-gitlab-18-3-1-released/
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436912`
+
+---
+### `x86_64-darwin`
+
+  :x: 3 packages failed to build:
+
+- apfelgrid
+- applgrid
+- xfitter
+
+  :white_check_mark: 11 packages built:
+
+- hepmc3
+- nixpkgs-manual
+- ns-3
+- python312Packages.hepmc3
+- python312Packages.rivet
+- python312Packages.root
+- python313Packages.hepmc3
+- rivet (python313Packages.rivet)
+- python313Packages.root
+- root
+- yoda-with-root
