@@ -1,27 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuspell: build man pages in separate derivation
-Date: Wed, 27 Aug 2025 16:37:34 +0000
-Message-ID: <437567.rc2304616713@nixpkgs.nixlore.dev>
-In-Reply-To: <437567.patch.ad1e76f3ab36@nixpkgs.nixlore.dev>
-References: <437567@nixpkgs.nixlore.dev> <437567.patch.ad1e76f3ab36@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] moonlight: 1.3.26 -> 1.3.27
+Date: Wed, 27 Aug 2025 16:40:01 +0000
+Message-ID: <437575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437567#discussion_r2304616713
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
-> @@ -48,6 +42,22 @@ stdenv.mkDerivation rec {
-> [...]
-> +      sourceRoot = "${src.name}/docs";
-> +      nativeBuildInputs = [
-> +        cmake
-> +        buildPackages.pandoc
-> +      ];
-> +      cmakeFlags = [
-> +        "-DBUILD_MAN=YES"
-> +        "-DBUILD_TOOLS=YES"
+Bot-based backport to `release-25.05`, triggered by a label in #437448.
 
-This still has to be enabled?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437575
+base-commit: 700d880249e55c5dcfc96bec69b7b5fe1775468e
