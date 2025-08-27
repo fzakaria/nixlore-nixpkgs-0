@@ -1,27 +1,15 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-node: fix update script
-Date: Wed, 27 Aug 2025 20:52:34 +0000
-Message-ID: <437654.rc2305269814@nixpkgs.nixlore.dev>
-In-Reply-To: <437654.patch.75fe7dbb27b9@nixpkgs.nixlore.dev>
-References: <437654@nixpkgs.nixlore.dev> <437654.patch.75fe7dbb27b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: replace fetchFromSavannah with mirror
+Date: Wed, 27 Aug 2025 20:53:25 +0000
+Message-ID: <437637.merged.1756328005@nixpkgs.nixlore.dev>
+In-Reply-To: <437637@nixpkgs.nixlore.dev>
+References: <437637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437654#discussion_r2305269814
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437637
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radicle-node/update.sh b/pkgs/by-name/ra/radicle-node/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i bash -p coreutils gnused common-updater-scripts nix-update
-> +#!nix-shell -i bash -p coreutils gnugrep gnused common-updater-scripts nix-update
->  
-> -version=$(list-git-tags | tail -1 | sed 's|^releases/||')
-> +version=$(list-git-tags | grep -E '^releases/[0-9]+\.[0-9]+\.[0-9]+$' | sed 's|^releases/||' | sort -rV | head -1)
-
-Golf
-```suggestion
-version=$(list-git-tags | grep -oP '^releases/\K[0-9]+\.[0-9]+\.[0-9]+$' | sort -rV | head -1)
-```
+Merged into master as fd68b143d59d989a2cff3150d2b06f0cd163b7fd.
