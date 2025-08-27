@@ -1,21 +1,27 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic: fix build with rustc 1.89
-Date: Wed, 27 Aug 2025 04:51:53 +0000
-Message-ID: <437213.r3158251550@nixpkgs.nixlore.dev>
-In-Reply-To: <437213@nixpkgs.nixlore.dev>
-References: <437213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subliminal: fix build, python3Packages.knowit: init at 0.5.11
+Date: Wed, 27 Aug 2025 04:52:56 +0000
+Message-ID: <437373.rc2302828665@nixpkgs.nixlore.dev>
+In-Reply-To: <437373.rc2302809963@nixpkgs.nixlore.dev>
+References: <437373@nixpkgs.nixlore.dev> <437373.rc2302809963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437213#pullrequestreview-3158251550
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437373#discussion_r2302828665
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/knowit/default.nix b/pkgs/development/python-modules/knowit/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +
+> +  pythonImportsCheck = [
+> +    "knowit"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Know better your media files";
 
-Thank you! This is fixed upstream by [migrating from xbuf.rs to Vec](https://github.com/tectonic-typesetting/tectonic/commit/d6a402d870c1720fb63300a24b20309ba500789d), namely the whole module is removed, so we have no choice but to vendor a patch.
-
-**Update:** [builds fine](https://github.com/bryango/nix-build-action/actions/runs/17258387527/job/48974558575) & tested compilation of a nontrivial TeX document on aarch64-darwin.
-
-Reviewed-by: bryango <bryango@users.noreply.github.com>
+Changed the description to be "Extract metadata from media files"
