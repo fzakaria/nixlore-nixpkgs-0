@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciinema_3: Install manpages and shell completions
-Date: Wed, 27 Aug 2025 20:23:30 +0000
-Message-ID: <437474.merged.1756326210@nixpkgs.nixlore.dev>
-In-Reply-To: <437474@nixpkgs.nixlore.dev>
-References: <437474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.editorconfig: 0.17.0 -> 0.17.1
+Date: Wed, 27 Aug 2025 20:23:31 +0000
+Message-ID: <437454.r3161640618@nixpkgs.nixlore.dev>
+In-Reply-To: <437454@nixpkgs.nixlore.dev>
+References: <437454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437474
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437454#pullrequestreview-3161640618
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9ae4ba9b9195ed8a97ce96dd2971c58b2bef79.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
