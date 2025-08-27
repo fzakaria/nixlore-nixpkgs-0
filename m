@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/weblate: local ssh wrapper points to store path of ssh binary
-Date: Wed, 27 Aug 2025 08:31:18 +0000
-Message-ID: <437065.c3227286512@nixpkgs.nixlore.dev>
-In-Reply-To: <437065@nixpkgs.nixlore.dev>
-References: <437065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pay-respects: 0.7.8 -> 0.7.9
+Date: Wed, 27 Aug 2025 08:32:19 +0000
+Message-ID: <437347.c3227289744@nixpkgs.nixlore.dev>
+In-Reply-To: <437347@nixpkgs.nixlore.dev>
+References: <437347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437065#issuecomment-3227286512
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437347#issuecomment-3227289744
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, makes sense. So I guess just statically patching it to `/run/current-system/sw/bin/ssh` would help?
+@marcusramberg while I appreciate the merge, I was waiting some time for the other two maintainers to acknowledge this PR so I can merge it or merge it themselves using the bot.
