@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeditor: 1.4.1 -> 1.4.5; add update script
-Date: Wed, 27 Aug 2025 12:56:43 +0000
-Message-ID: <437372.rc2303853510@nixpkgs.nixlore.dev>
-In-Reply-To: <437372@nixpkgs.nixlore.dev>
-References: <437372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-homewizard-energy: 9.2.0 -> 9.3.0
+Date: Wed, 27 Aug 2025 12:56:45 +0000
+Message-ID: <437149.r3159679751@nixpkgs.nixlore.dev>
+In-Reply-To: <437149@nixpkgs.nixlore.dev>
+References: <437149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437372#discussion_r2303853510
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437149#pullrequestreview-3159679751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apkeditor/update.rb b/pkgs/by-name/ap/apkeditor/update.rb
+Approved.
 
-Why is this in ruby and not plain shellscript?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
