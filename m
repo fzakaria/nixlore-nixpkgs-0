@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypubsub: 4.0.3 -> rel_3.4.2
-Date: Wed, 27 Aug 2025 17:01:10 +0000
-Message-ID: <437582.patch.3e2a8699ef9f@nixpkgs.nixlore.dev>
-In-Reply-To: <437582@nixpkgs.nixlore.dev>
-References: <437582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuspell: build man pages in separate derivation
+Date: Wed, 27 Aug 2025 17:08:33 +0000
+Message-ID: <437567.c3229037828@nixpkgs.nixlore.dev>
+In-Reply-To: <437567@nixpkgs.nixlore.dev>
+References: <437567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437582/commits/3e2a8699ef9f69be9746220dfa6cac84092724e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437567#issuecomment-3229037828
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypubsub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Also FWIW, why _are_ we doing `passthru.man` instead of `outputs = [ "out" "man" ]`? I don't quite understand the difference here, which could definitely just be inexperience talking.
 
-diff --git a/pkgs/development/python-modules/pypubsub/default.nix b/pkgs/development/python-modules/pypubsub/default.nix
-index 2bf879624a22..6c79793f2e29 100644
---- a/pkgs/development/python-modules/pypubsub/default.nix
-+++ b/pkgs/development/python-modules/pypubsub/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "pypubsub";
--  version = "4.0.3";
-+  version = "rel_3.4.2";
-   format = "setuptools";
-   disabled = isPy27;
- 
+If we do `outputs = [ "out" "man" ]`, the man output is part of the `nuspell` derivation. That means the `nuspell` derivation has a dependency on `pandoc`. When `pandoc` is changed, `nuspell` needs to be rebuilt - and all its reverse dependencies (700).
+
+But when we do `passthru.man = ...`, then the `.man` attribute is not considered part of the package. When a downstream package depends on `nuspell` it only depends on everything *without* the man pages. Since `pandoc` is now a dependency of the derivation at `passthru.man` and *not* of `nuspell` itself, a rebuild of `pandoc` will **not** cause `nuspell` to rebuild - and thus also not the 700 reverse dependencies. It will only cause a single rebuild of `nuspell.man`, which is a separate derivation.
