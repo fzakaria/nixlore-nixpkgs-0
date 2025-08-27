@@ -1,19 +1,27 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "dflores1" <dflores1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arduino-ide: Build from source
-Date: Wed, 27 Aug 2025 16:54:34 +0000
-Message-ID: <433319.c3228993483@nixpkgs.nixlore.dev>
-In-Reply-To: <433319@nixpkgs.nixlore.dev>
-References: <433319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiqc: 1.29 -> 1.30
+Date: Wed, 27 Aug 2025 18:42:29 +0000
+Message-ID: <433130.rc2305010400@nixpkgs.nixlore.dev>
+In-Reply-To: <433130.rc2301868675@nixpkgs.nixlore.dev>
+References: <433130@nixpkgs.nixlore.dev> <433130.rc2301868675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433319#issuecomment-3228993483
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433130#discussion_r2305010400
+X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+> @@ -63,19 +65,15 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+>    optional-dependencies = {
+>      dev = with python3Packages; [
+>        pre-commit-hooks
+>        pdoc3
+>        pytest
+> -      pytest-cov
+> +      pytest-cov-stub
 
-when I initially packaged arduino-ide for nixpkgs (#272554) I actually considered building it from source. But I considered it as too complicated to do it myself.
-
-I welcome any contribution regarding building arduino-ide from source.
+I will apply and test those suggestions.
