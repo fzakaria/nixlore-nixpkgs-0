@@ -1,15 +1,23 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.unsloth 2025.8.1 -> 2025.8.9 and dependency update
-Date: Wed, 27 Aug 2025 18:42:50 +0000
-Message-ID: <437079.c3229346781@nixpkgs.nixlore.dev>
-In-Reply-To: <437079@nixpkgs.nixlore.dev>
-References: <437079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README.md: clarify maintainer removal
+Date: Wed, 27 Aug 2025 18:42:58 +0000
+Message-ID: <437434.rc2305011650@nixpkgs.nixlore.dev>
+In-Reply-To: <437434.rc2304869850@nixpkgs.nixlore.dev>
+References: <437434@nixpkgs.nixlore.dev> <437434.rc2304869850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437079#issuecomment-3229346781
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434#discussion_r2305011650
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with @GaetanLepage 's changes in the patch from https://github.com/NixOS/nixpkgs/pull/437064
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -36,13 +36,13 @@ If you're adding yourself as a maintainer as part of another PR (in which you be
+>  
+>  ### How to lose maintainer status
+>  
+> -Maintainers who have become inactive on a given package can be removed.
+> +Maintainers who have become inactive can be removed.
+
+nixpkgs has definitely helped me digging into GitHub filters 😄
