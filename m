@@ -1,23 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: require GitHub handle (documentation)
-Date: Wed, 27 Aug 2025 14:55:35 +0000
-Message-ID: <437469.rc2304224255@nixpkgs.nixlore.dev>
-In-Reply-To: <437469.rc2303954125@nixpkgs.nixlore.dev>
-References: <437469@nixpkgs.nixlore.dev> <437469.rc2303954125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: avoid CI failures on non-github maintainer records
+Date: Wed, 27 Aug 2025 14:55:46 +0000
+Message-ID: <437407.rc2304225252@nixpkgs.nixlore.dev>
+In-Reply-To: <437407.rc2303123666@nixpkgs.nixlore.dev>
+References: <437407@nixpkgs.nixlore.dev> <437407.rc2303123666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437469#discussion_r2304224255
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437407#discussion_r2304225252
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -139,7 +138,7 @@ When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the followi
->  
->    First, make sure that the listed GitHub handle matches the author of the commit.
->  
-> -  Then, visit the URL `https://api.github.com/users/ghost` and validate that the `id` field matches the provided `githubId`.
-> +  Then, visit the URL `https://api.github.com/user/10137` and validate that the `login` field matches the provided `github` handle.
+> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+> @@ -102,7 +102,7 @@ let
+>        inherit (maintainer) github;
+>        packageName = pkg.name;
+>        dueToFiles = pkg.filenames;
+> -    }) pkg.maintainers
+> +    }) (builtins.filter (maintainer: pkgs.lib.hasAttrByPath [ "github" ] maintainer) pkg.maintainers)
 
-I use the command `gh api /user/10137` and don't leave the terminal 🖥️
+Should we actually be filtering for maintainers that have _either_ `github` or `githubId`?
+
+Surely if the maintainer entry has one but not the other, CI should process that maintainer and spit out the appropriate error?
+
+```suggestion
+    }) (builtins.filter (maintainer: maintainer ? github || maintainer ? githubId) pkg.maintainers)
+```
