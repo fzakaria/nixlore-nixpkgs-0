@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keycloak: switch to finalAttrs pattern
-Date: Wed, 27 Aug 2025 07:53:04 +0000
-Message-ID: <427220.c3227178958@nixpkgs.nixlore.dev>
-In-Reply-To: <427220@nixpkgs.nixlore.dev>
-References: <427220@nixpkgs.nixlore.dev>
+Subject: Re: Merge haskell-updates into staging-next or master
+Date: Wed, 27 Aug 2025 13:41:30 +0000
+Message-ID: <427145.c3228261178@nixpkgs.nixlore.dev>
+In-Reply-To: <427145@nixpkgs.nixlore.dev>
+References: <427145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427220#issuecomment-3227178958
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427145#issuecomment-3228261178
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> I don't have experience with it, but these should be good tools for analyzing such situations: https://gitlab.com/K900/nix-drv-index/
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-427220-to-release-25.05 origin/release-25.05
-cd .worktree/backport-427220-to-release-25.05
-git switch --create backport-427220-to-release-25.05
-git cherry-pick -x 956c9fd0bf619867ad2f39f1698229ca81890a06 5fd5a18fdefb282fc7dd075226383ab262325154
-```
+Thanks for the link. I have not looked into that, yet, but I have some other numbers:
+
+A simple change to `pandoc` gives me these rebuilds: linux 15249, darwin 8449
+
+Edit: To clarify, that was a blank line in `postInstall` in the `pandoc` package. This means, these rebuilds are from the top-level `pandoc` attribute, and not via other haskell packages, where a lot of them depend on pandoc, too.
+
+Edit: The biggest chunk of these comes via:
+- `flac`: Rebuild: linux 13817, darwin 7729 
+- `gssdp_1_6`: Rebuild: linux 4822, darwin 11
+- `nuspell` and `rdma-core` together are 1k for linux, as well
