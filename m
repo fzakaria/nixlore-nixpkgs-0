@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/69] ansible-lint: 25.8.1 -> 25.8.2
-Date: Wed, 27 Aug 2025 03:56:22 +0000
-Message-ID: <437376.patch.7741401e734a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/69] nixos/tests/gotenberg: auto start chromium and libreoffice to detect failures starting them without having to convert a document
+Date: Wed, 27 Aug 2025 03:56:23 +0000
+Message-ID: <437376.patch.88b387f90d45@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/7741401e734a88a45cd0dd1c574069c1188e8d24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/88b387f90d45f8e5a51a078ae12731c3d5424c9d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ansible-lint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/gotenberg.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/an/ansible-lint/package.nix b/pkgs/by-name/an/ansible-lint/package.nix
-index 2512ae5bb914..9fe6b8583977 100644
---- a/pkgs/by-name/an/ansible-lint/package.nix
-+++ b/pkgs/by-name/an/ansible-lint/package.nix
-@@ -8,13 +8,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ansible-lint";
--  version = "25.8.1";
-+  version = "25.8.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "ansible_lint";
--    hash = "sha256-BAWePPW2ROeW4h1EUARiHR4kVOOuto0e6gpJ9lDvMhk=";
-+    hash = "sha256-Nd093RLYBjh2kVvy8GuaG4D9J6fLHKTOUcjOu4RpCSI=";
+diff --git a/nixos/tests/gotenberg.nix b/nixos/tests/gotenberg.nix
+index c640657ea872..05b326996aa6 100644
+--- a/nixos/tests/gotenberg.nix
++++ b/nixos/tests/gotenberg.nix
+@@ -7,6 +7,9 @@
+   nodes.machine = {
+     services.gotenberg = {
+       enable = true;
++      # fail the service if any of those does not come up
++      chromium.autoStart = true;
++      libreoffice.autoStart = true;
+     };
    };
  
-   postPatch = ''
