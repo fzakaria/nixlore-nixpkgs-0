@@ -1,52 +1,29 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.octopus_energy: 16.1.0 -> 16.2.0
-Date: Wed, 27 Aug 2025 19:56:53 +0000
-Message-ID: <437644.patch.25226fd860fa@nixpkgs.nixlore.dev>
-In-Reply-To: <437644@nixpkgs.nixlore.dev>
-References: <437644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cmudict: init at 1.1.1
+Date: Wed, 27 Aug 2025 19:56:58 +0000
+Message-ID: <437632.rc2305167198@nixpkgs.nixlore.dev>
+In-Reply-To: <437632.patch.5fc0353343ad@nixpkgs.nixlore.dev>
+References: <437632@nixpkgs.nixlore.dev> <437632.patch.5fc0353343ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437644/commits/25226fd860faa45141a7a78ace93e7fc991d1912
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437632#discussion_r2305167198
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BottlecapDave/HomeAssistant-OctopusEnergy/compare/v16.1.0...v16.2.0
----
- .../custom-components/octopus_energy/package.nix           | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/cmudict/default.nix b/pkgs/development/python-modules/cmudict/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "A versioned python wrapper package for The CMU Pronouncing Dictionary data files";
+> +    homepage = "https://pypi.org/project/cmudict/";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ sandarukasa ];
+> +    mainProgram = "cmudict";
 
-diff --git a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-index 621b19285a42..71dcfc1fcf91 100644
---- a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "BottlecapDave";
-   domain = "octopus_energy";
--  version = "16.1.0";
-+  version = "16.2.0";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "HomeAssistant-OctopusEnergy";
-     tag = "v${version}";
--    hash = "sha256-QQyDQQpVghapBUxUSlHjnrpi3tBEYLOdJiARnL4mYbc=";
-+    hash = "sha256-CSwf7hIVVUSewFRPszVJ1MzwLpU5IjFfTgo+oiJA4R0=";
-   };
- 
-   dependencies = [ pydantic ];
-@@ -34,10 +34,11 @@ buildHomeAssistantComponent rec {
-     "tests/integration"
-     "tests/local_integration"
- 
--    # This unit test changes Home Assistant's default time zone to Europe/London
-+    # These unit tests change Home Assistant's default time zone to Europe/London
-     # without restoring it, which fails pytest-homeassistant-custom-component's
-     # teardown
-     "tests/unit/utils/test_get_off_peak_cost.py::test_when_rates_available_and_bst_then_off_peak_cost_returned"
-+    "tests/unit/utils/test_dict_to_typed_dict.py::test_when_utc_datetime_is_present_during_bst_then_converted_to_correct_datetime"
-   ];
- 
-   passthru.updateScript = nix-update-script {
+This is not an application and it doesn't have an executable
+```suggestion
+```
