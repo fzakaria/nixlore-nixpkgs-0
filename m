@@ -1,70 +1,50 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal_1_17: init at 1.17.1
-Date: Wed, 27 Aug 2025 13:48:47 +0000
-Message-ID: <437526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal_1_17: init at 1.17.1
+Date: Wed, 27 Aug 2025 13:48:48 +0000
+Message-ID: <437526.patch.55038b891cc1@nixpkgs.nixlore.dev>
+In-Reply-To: <437526@nixpkgs.nixlore.dev>
+References: <437526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437526/commits/55038b891cc1b15ab454f9c6b7f21475b9f568b5
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/crystal-lang/crystal/blob/1.17.1/CHANGELOG.md
-- Releases
-  - https://github.com/crystal-lang/crystal/releases/tag/1.17.0
-  - https://github.com/crystal-lang/crystal/releases/tag/1.17.1
-- Exposing the `crystal_1_17` such as https://github.com/NixOS/nixpkgs/pull/437046
-- The update of the default `crystal` package has been separated from this PR.
-  This approach is also used by the go and ruby packages.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  ```console
-  > nix run .#crystal_1_17 -- eval 'puts "Hello #{41.succ}"'
-  Hello 42
-  ```
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-@david50407
-@manveru
-@peterhoeg
-@donovanglover
-
+Changelog: https://github.com/crystal-lang/crystal/blob/1.17.1/CHANGELOG.md
 ---
+ pkgs/development/compilers/crystal/default.nix | 8 ++++++++
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437526
-base-commit: 63e4bb671d9b6a71a72c30c909e0ee88c888dcae
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 43b9dd87d97c..3a575396c71b 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -328,5 +328,13 @@ rec {
+     doCheck = false;
+   };
+ 
++  crystal_1_17 = generic {
++    version = "1.17.1";
++    sha256 = "sha256-+wHhozPhpIsfQy1Lw+V48zvuWCfXzT4IC9KA1AU/DLw=";
++    binary = binaryCrystal_1_10;
++    llvmPackages = llvmPackages_18;
++    doCheck = false;
++  };
++
+   crystal = crystal_1_16;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8cb96150118c..de536168e64d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4745,6 +4745,7 @@ with pkgs;
+     crystal_1_11
+     crystal_1_14
+     crystal_1_15
++    crystal_1_17
+     crystal
+     ;
+ 
