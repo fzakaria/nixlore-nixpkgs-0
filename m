@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.sentence-transformers: disable hanging tests on darwin
-Date: Wed, 27 Aug 2025 21:59:44 +0000
-Message-ID: <436357.reopened.1756331984@nixpkgs.nixlore.dev>
-In-Reply-To: <436357@nixpkgs.nixlore.dev>
-References: <436357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mousai: 0.7.8 -> 0.7.9
+Date: Wed, 27 Aug 2025 23:36:32 +0000
+Message-ID: <436374.merged.1756337792@nixpkgs.nixlore.dev>
+In-Reply-To: <436374@nixpkgs.nixlore.dev>
+References: <436374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436357
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436374
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b282134bacb590f212787ab6e9a767129a12ebb3.
