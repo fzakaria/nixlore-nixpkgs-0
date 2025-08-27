@@ -1,27 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flac: build from tarball; always enable man pages
-Date: Wed, 27 Aug 2025 15:32:17 +0000
-Message-ID: <437543.rc2304368977@nixpkgs.nixlore.dev>
-In-Reply-To: <437543.rc2304348775@nixpkgs.nixlore.dev>
-References: <437543@nixpkgs.nixlore.dev> <437543.rc2304348775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
+Date: Wed, 27 Aug 2025 15:32:38 +0000
+Message-ID: <437085.rc2304370130@nixpkgs.nixlore.dev>
+In-Reply-To: <437085.rc2304364462@nixpkgs.nixlore.dev>
+References: <437085@nixpkgs.nixlore.dev> <437085.rc2304364462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437543#discussion_r2304368977
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#discussion_r2304370130
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
-> @@ -10,17 +10,17 @@
-> [...]
-> -    repo = "flac";
-> -    tag = finalAttrs.version;
-> -    hash = "sha256-B6XRai5UOAtY/7JXNbI3YuBgazi1Xd2ZOs6vvLq9LIs=";
-> +  # Building from tarball instead of GitHub to include pre-built manpages.
-> +  # This prevents huge numbers of rebuilds for pandoc / haskell-updates.
-> +  # It also enables manpages for platforms where pandoc is not available.
-> +  src = fetchzip {
-> +    url = "https://ftp.osuosl.org/pub/xiph/releases/flac/flac-${finalAttrs.version}.tar.xz";
+> diff --git a/lib/tests/maintainer-module.nix b/lib/tests/maintainer-module.nix
+> @@ -17,11 +17,9 @@ in
+>      };
+>      github = lib.mkOption {
+>        type = types.nullOr types.str;
 
-The redirect also works with the filename appended, so went with that.
+Or is the intent to still allow an _explicit_ `github = null` definition?
