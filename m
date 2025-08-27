@@ -1,49 +1,27 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMix: support for MIX_TARGET
-Date: Wed, 27 Aug 2025 21:55:45 +0000
-Message-ID: <437325.c3229863109@nixpkgs.nixlore.dev>
-In-Reply-To: <437325@nixpkgs.nixlore.dev>
-References: <437325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/crowdsec: init module
+Date: Wed, 27 Aug 2025 21:55:51 +0000
+Message-ID: <437310.rc2305375691@nixpkgs.nixlore.dev>
+In-Reply-To: <437310.rc2304326928@nixpkgs.nixlore.dev>
+References: <437310@nixpkgs.nixlore.dev> <437310.rc2304326928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437325#issuecomment-3229863109
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437310#discussion_r2305375691
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,959 @@
+> [...]
+> +            url: option:
+> +            builtins.addErrorContext "`${option}` requires a port to be specified, but we failed to parse a port from '${url}'" (
+> +              lib.strings.toInt (lib.last (lib.strings.splitString ":" url))
+> +            );
+> +        in
+> +        lib.mkIf cfg.openFirewall [
+> +          cfg.settings.general.prometheus.listen_port
+> +          (parsePortFromURLOption cfg.settings.general.api.server.listen_uri "config.services.crowdsec.settings.general.api.server.listen_uri")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437325`
-Commit: `6a2ab79946bf5badec5f80d13a228a54d1e31bc1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 23 packages built:
-
-- akkoma
-- beam26Packages.ex_doc
-- beam26Packages.livebook
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.livebook
-- beam28Packages.ex_doc
-- beam28Packages.livebook
-- beamMinimal26Packages.ex_doc
-- beamMinimal26Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- livebook (beamMinimal28Packages.livebook)
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- lexical
-- mobilizon
-- next-ls
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
+I'm fine with both ways.
