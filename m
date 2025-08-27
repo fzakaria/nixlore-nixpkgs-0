@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nix 2.24 removal
-Date: Wed, 27 Aug 2025 20:29:38 +0000
-Message-ID: <437039.c3229652948@nixpkgs.nixlore.dev>
-In-Reply-To: <437039@nixpkgs.nixlore.dev>
-References: <437039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitlab: 18.2.2 -> 18.3.1
+Date: Wed, 27 Aug 2025 20:32:41 +0000
+Message-ID: <436772.c3229660462@nixpkgs.nixlore.dev>
+In-Reply-To: <436772@nixpkgs.nixlore.dev>
+References: <436772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437039#issuecomment-3229652948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436772#issuecomment-3229660462
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+GitLab just released 18.3.1.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-437039-to-release-25.05 origin/release-25.05
-cd .worktree/backport-437039-to-release-25.05
-git switch --create backport-437039-to-release-25.05
-git cherry-pick -x 1b7637ff0806095b09bfd4380d435050acffd006
-```
+https://about.gitlab.com/releases/2025/08/27/patch-release-gitlab-18-3-1-released/
