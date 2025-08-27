@@ -1,17 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uv-dynamic-versioning: 0.8.2 -> 0.11.0
-Date: Wed, 27 Aug 2025 23:18:36 +0000
-Message-ID: <437701.c3230079134@nixpkgs.nixlore.dev>
-In-Reply-To: <437701@nixpkgs.nixlore.dev>
-References: <437701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmobile: set strictDeps, fix cross compilation
+Date: Wed, 27 Aug 2025 23:19:58 +0000
+Message-ID: <437700.c3230087112@nixpkgs.nixlore.dev>
+In-Reply-To: <437700@nixpkgs.nixlore.dev>
+References: <437700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437701#issuecomment-3230079134
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437700#issuecomment-3230087112
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also no longer depends on `returns`?
+## `nixpkgs-review` result
 
-Good catch. Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437700`
+Commit: `223b327fcc0775212bcc30a0bfb57c90ce5e3251`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- chatty
+
+  :white_check_mark: 12 packages built:
+
+- calls
+- calls.devdoc
+- feedbackd
+- feedbackd-device-themes
+- feedbackd.dev
+- feedbackd.devdoc
+- gmobile
+- megapixels
+- phoc
+- phosh
+- phosh-mobile-settings
+- squeekboard
