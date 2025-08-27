@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fitdecode: 0.10.0 -> 0.11.0
-Date: Wed, 27 Aug 2025 21:52:48 +0000
-Message-ID: <437611.closed.1756331568@nixpkgs.nixlore.dev>
-In-Reply-To: <437611@nixpkgs.nixlore.dev>
-References: <437611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irsim: init at 9.7.119
+Date: Wed, 27 Aug 2025 21:53:49 +0000
+Message-ID: <437679.rc2305372355@nixpkgs.nixlore.dev>
+In-Reply-To: <437679.patch.ef8e1526867e@nixpkgs.nixlore.dev>
+References: <437679@nixpkgs.nixlore.dev> <437679.patch.ef8e1526867e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437611
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437679#discussion_r2305372355
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ir/irsim/package.nix b/pkgs/by-name/ir/irsim/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  configureFlags = [
+> +    "--with-tcl=${tcl}"
+> +    "--with-tk=${tk}"
+> +  ];
+> +
+> +  NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
+
+```suggestion
+  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
+```
