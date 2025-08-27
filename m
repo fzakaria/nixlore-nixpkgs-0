@@ -1,17 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msbuild: use dotnet 8 sdk
-Date: Wed, 27 Aug 2025 13:59:52 +0000
-Message-ID: <436941.c3228335904@nixpkgs.nixlore.dev>
-In-Reply-To: <436941@nixpkgs.nixlore.dev>
-References: <436941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
+Date: Wed, 27 Aug 2025 14:15:28 +0000
+Message-ID: <436676.rc2304074136@nixpkgs.nixlore.dev>
+In-Reply-To: <436676.rc2303768254@nixpkgs.nixlore.dev>
+References: <436676@nixpkgs.nixlore.dev> <436676.rc2303768254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436941#issuecomment-3228335904
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2304074136
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> darwin build before. We should get a log from SuperSandroBot soon.
+> diff --git a/pkgs/by-name/pi/piliplus/package.nix b/pkgs/by-name/pi/piliplus/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  alsa-lib,
+> +  mpv-unwrapped,
+> +  libplacebo,
+> +}:
+> +
+> +let
+> +  version = "1.1.4.1";
+> +  rev = "288d554de9bd79ed52582d95517a3d2ea59e6e06";
 
-It builds for me locally with relaxed sandbox.
+https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2297159971
