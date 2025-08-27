@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql-shell: 8.4.5 -> 8.4.6, mysql-shell-innovation: 9.3.0 -> 9.4.0
-Date: Tue, 26 Aug 2025 16:11:35 +0000
-Message-ID: <428008.merged.1756224695@nixpkgs.nixlore.dev>
-In-Reply-To: <428008@nixpkgs.nixlore.dev>
-References: <428008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: init passthru.tests
+Date: Wed, 27 Aug 2025 02:51:43 +0000
+Message-ID: <427899.c3226564956@nixpkgs.nixlore.dev>
+In-Reply-To: <427899@nixpkgs.nixlore.dev>
+References: <427899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428008
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427899#issuecomment-3226564956
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de8df20592ec70234ce9daa21b794f3a6549936f.
+Sorry, I'm a bit overwhelmed with other PRs at the moment and cannot review this one at this time.
