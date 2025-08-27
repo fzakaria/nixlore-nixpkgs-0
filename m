@@ -1,71 +1,57 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] snapcraft: 8.10.2 -> 8.11.2
-Date: Wed, 27 Aug 2025 15:37:34 +0000
-Message-ID: <437557.patch.ca9a00feb850@nixpkgs.nixlore.dev>
-In-Reply-To: <437557@nixpkgs.nixlore.dev>
-References: <437557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: refine license
+Date: Wed, 27 Aug 2025 15:40:09 +0000
+Message-ID: <437558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437557/commits/ca9a00feb85004ba011e7468e31221d6304c4531
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437558
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snapcraft/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Nitpick, but I realized `asl20` technically isn't specific enough.
 
-diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
-index 85f086fb699b..0030b0eccb32 100644
---- a/pkgs/by-name/sn/snapcraft/package.nix
-+++ b/pkgs/by-name/sn/snapcraft/package.nix
-@@ -14,7 +14,7 @@
- 
- python312Packages.buildPythonApplication rec {
-   pname = "snapcraft";
--  version = "8.10.2";
-+  version = "8.11.2";
- 
-   pyproject = true;
- 
-@@ -22,7 +22,7 @@ python312Packages.buildPythonApplication rec {
-     owner = "canonical";
-     repo = "snapcraft";
-     tag = version;
--    hash = "sha256-klG+cT2vXo9v9tIJhJNCeGTiuV5C+oed0Vi9310PnqQ=";
-+    hash = "sha256-Rc3OSRTTpYA7WKI/WEvCdq1SQnkO91FXzQscV2b93TI=";
-   };
- 
-   patches = [
-@@ -59,7 +59,9 @@ python312Packages.buildPythonApplication rec {
-       --replace-fail 'arch_linker_path = Path(arch_config.dynamic_linker)' \
-       'return str(Path("${glibc}/lib/ld-linux-x86-64.so.2"))'
- 
--    substituteInPlace pyproject.toml --replace-fail 'gnupg' 'python-gnupg'
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'setuptools>=69.0,<80.9.0' 'setuptools' \
-+      --replace-fail 'gnupg' 'python-gnupg'
-   '';
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -113,6 +115,7 @@ python312Packages.buildPythonApplication rec {
-   pythonRelaxDeps = [
-     "click"
-     "craft-parts"
-+    "craft-providers"
-     "cryptography"
-     "docutils"
-     "jsonschema"
-@@ -175,6 +178,11 @@ python312Packages.buildPythonApplication rec {
-     "test_snap_command_fallback"
-     "test_validate_architectures_supported"
-     "test_validate_architectures_unsupported"
-+    # Disabled because we're uisng a later version of a library than
-+    # specified which changes the behaviour in a non-breaking way, apart
-+    # from when a test is looking for a specific error message
-+    "test_esm_error[core]"
-+    "test_esm_error[core18]"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "test_load_project" ];
- 
+https://github.com/bytecodealliance/wasmtime/blob/v33.0.0/LICENSE#L205-L219
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437558
+base-commit: 9654fb4c3be34935ef5ae0af2f587cf13671270a
