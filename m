@@ -1,27 +1,17 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 2.240 -> 2.243
-Date: Wed, 27 Aug 2025 14:17:20 +0000
-Message-ID: <437284.c3228399367@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 14:17:36 +0000
+Message-ID: <437284.r3160003185@nixpkgs.nixlore.dev>
 In-Reply-To: <437284@nixpkgs.nixlore.dev>
 References: <437284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437284#issuecomment-3228399367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437284#pullrequestreview-3160003185
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437284`
-Commit: `5aa6d13b350a6a4066ff3ec68891225eb9be39b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ed-odyssey-materials-helper
+Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
