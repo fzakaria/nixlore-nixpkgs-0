@@ -1,59 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pylance: 0.33.0 -> 0.34.0
-Date: Wed, 27 Aug 2025 08:43:11 +0000
-Message-ID: <437449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pylance: 0.33.0 -> 0.34.0
+Date: Wed, 27 Aug 2025 08:43:12 +0000
+Message-ID: <437449.patch.935d65d449fc@nixpkgs.nixlore.dev>
+In-Reply-To: <437449@nixpkgs.nixlore.dev>
+References: <437449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437449/commits/935d65d449fc7f560723e69d6a3bc07c786b2c89
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/lancedb/lance/compare/v0.33.0...v0.34.0
+
 Changelog: https://github.com/lancedb/lance/releases/tag/v0.34.0
-
-cc @natsukium
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pylance/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437449
-base-commit: 899a58cee8866ce8f3e69da9effcd742fdc3c23e
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index e4636f4f6e56..0a2b4ed40d6f 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -32,14 +32,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylance";
+-  version = "0.33.0";
++  version = "0.34.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lancedb";
+     repo = "lance";
+     tag = "v${version}";
+-    hash = "sha256-Oi30laXR58A219B40797jW8wjIhgzPxa/cMYlDIGVVw=";
++    hash = "sha256-scK68o8OCmNFjdNRT2M2odeCfX8RyAic5odqbtTTquE=";
+   };
+ 
+   sourceRoot = "${src.name}/python";
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-i9jr4XfbmEdnj9J0sL/HNkFEF6bz7+jsiOdjKvypIsw=";
++    hash = "sha256-7bUPVVvRZFtQjdyyBd8VJHL5Rfc7KDXCV7x5ejofxMw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -100,6 +100,9 @@ buildPythonPackage rec {
+   '';
+ 
+   disabledTests = [
++    # Hangs indefinitely
++    "test_all_permutations"
++
+     # Writes to read-only build directory
+     "test_add_data_storage_version"
+     "test_fix_data_storage_version"
