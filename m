@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.osc: 1.9.1 -> 1.19.1
-Date: Wed, 27 Aug 2025 06:39:32 +0000
-Message-ID: <437405.c3226949821@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 06:39:36 +0000
+Message-ID: <437405.c3226950057@nixpkgs.nixlore.dev>
 In-Reply-To: <437405@nixpkgs.nixlore.dev>
 References: <437405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437405#issuecomment-3226949821
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437405#issuecomment-3226950057
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@peti merge not permitted (#305350): 
+pkgs/development/python-modules/osc/default.nix is not in pkgs/by-name/
