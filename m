@@ -1,45 +1,45 @@
 From: "darkprof83" <darkprof83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] .github: Bump peter-evans/create-pull-request from 8.1.0 to 8.1.1
-Date: Wed, 27 Aug 2025 08:50:23 +0000
-Message-ID: <437452.patch.79c325a5cecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] .github: Bump actions/github-script from 8.0.0 to 9.0.0
+Date: Wed, 27 Aug 2025 08:50:24 +0000
+Message-ID: <437452.patch.ad144548340b@nixpkgs.nixlore.dev>
 In-Reply-To: <437452@nixpkgs.nixlore.dev>
 References: <437452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437452/commits/79c325a5cecf0f3d59dc1c844779cae4e20049bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437452/commits/ad144548340b75334430ee51fa5bae2fb20bd91f
 X-GitHub-Login: darkprof83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.0 to 8.1.1.
-- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
-- [Commits](https://github.com/peter-evans/create-pull-request/compare/c0f553fe549906ede9cf27b5156039d195d2ece0...5f6978faf089d4d20b00c7766989d076bb2fc7f1)
+Bumps [actions/github-script](https://github.com/actions/github-script) from 8.0.0 to 9.0.0.
+- [Release notes](https://github.com/actions/github-script/releases)
+- [Commits](https://github.com/actions/github-script/compare/v8...3a2844b7e9c422d3c10d287c895573f7108da1b3)
 
 ---
 updated-dependencies:
-- dependency-name: peter-evans/create-pull-request
-  dependency-version: 8.1.1
+- dependency-name: actions/github-script
+  dependency-version: 9.0.0
   dependency-type: direct:production
-  update-type: version-update:semver-patch
+  update-type: version-update:semver-major
 ...
 
 Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit 3a60da8896da579a1db41bd8adb6094cb270c14f)
+(cherry picked from commit c39cb78c7a5f44e2b10dfe10a995406aaebe25c2)
 ---
- .github/workflows/teams.yml | 2 +-
+ .github/workflows/check.yml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index bef56a83bc1c..880e4cafe693 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -64,7 +64,7 @@ jobs:
-           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index d246f8ad061e..bd640e5f530e 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -91,7 +91,7 @@ jobs:
+         run: gh api /rate_limit | jq
  
-       - name: Create Pull Request
--        uses: peter-evans/create-pull-request@c0f553fe549906ede9cf27b5156039d195d2ece0 # v8.1.0
-+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+       - name: Discourage manual edits to certain files
+-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
          with:
-           token: ${{ steps.app-token.outputs.token }}
-           add-paths: maintainers/github-teams.json
+           script: |
+             require('./trusted/ci/github-script/manual-file-edits.js')({
