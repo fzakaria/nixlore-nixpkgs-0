@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenlayer: 0.13.2 -> 0.13.3
-Date: Wed, 27 Aug 2025 12:24:33 +0000
-Message-ID: <437485.c3227991871@nixpkgs.nixlore.dev>
-In-Reply-To: <437485@nixpkgs.nixlore.dev>
-References: <437485@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.firecrawl-py: Build failure
+Date: Wed, 27 Aug 2025 12:24:56 +0000
+Message-ID: <437466.c3227993688@nixpkgs.nixlore.dev>
+In-Reply-To: <437466@nixpkgs.nixlore.dev>
+References: <437466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437485#issuecomment-3227991871
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437466#issuecomment-3227993688
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Can reproduce both on `x86_64-linux` and `aarch64-darwin` with `nix shell "github:NixOS/nixpkgs/nixos-unstable#python3Packages.firecrawl-py"`
+
+FYI this should've been filed as a build failure issue for `python3Packages.firecrawl-py` as opposed to a bug in `open-webui`.
