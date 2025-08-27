@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.migadu: 2025.8.14 -> 2025.8.21
-Date: Wed, 27 Aug 2025 20:43:24 +0000
-Message-ID: <437601.merged.1756327404@nixpkgs.nixlore.dev>
-In-Reply-To: <437601@nixpkgs.nixlore.dev>
-References: <437601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.panphon: update dependencies
+Date: Wed, 27 Aug 2025 20:43:26 +0000
+Message-ID: <437661.r3161690393@nixpkgs.nixlore.dev>
+In-Reply-To: <437661@nixpkgs.nixlore.dev>
+References: <437661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437601
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437661#pullrequestreview-3161690393
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5503cac570a282e63ec5317239ca3679741e5f95.
+Approved.
+
+Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>
