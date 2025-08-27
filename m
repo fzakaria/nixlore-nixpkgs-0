@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.6.22 -> 0.6.23
-Date: Wed, 27 Aug 2025 08:33:25 +0000
-Message-ID: <435834.closed.1756283605@nixpkgs.nixlore.dev>
-In-Reply-To: <435834@nixpkgs.nixlore.dev>
-References: <435834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caddy: 2.10.0 -> 2.10.2
+Date: Wed, 27 Aug 2025 08:46:53 +0000
+Message-ID: <435931.c3227334962@nixpkgs.nixlore.dev>
+In-Reply-To: <435931@nixpkgs.nixlore.dev>
+References: <435931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435834
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435931#issuecomment-3227334962
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.05`:
+- #437451
