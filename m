@@ -1,31 +1,41 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] gepetto-viewer: mark as broken
-Date: Wed, 27 Aug 2025 13:25:24 +0000
-Message-ID: <437521.patch.fcccee54d7d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python-qt: 3.6.1 -> 3.6.1-unstable-2025-11-20
+Date: Wed, 27 Aug 2025 13:25:25 +0000
+Message-ID: <437521.patch.0246b9d266d3@nixpkgs.nixlore.dev>
 In-Reply-To: <437521@nixpkgs.nixlore.dev>
 References: <437521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437521/commits/fcccee54d7d615f952c446229cd36011248beb08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437521/commits/0246b9d266d382a5b8ca22e762e2cfa8ea20866e
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It now need way more fixes than what should be done in this python-qt PR
+fix Qt6.10.1 support
 ---
- pkgs/by-name/ge/gepetto-viewer/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/python-qt/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gepetto-viewer/package.nix b/pkgs/by-name/ge/gepetto-viewer/package.nix
-index ed7eb146f06f..4484994223b6 100644
---- a/pkgs/by-name/ge/gepetto-viewer/package.nix
-+++ b/pkgs/by-name/ge/gepetto-viewer/package.nix
-@@ -121,6 +121,7 @@ let
-       maintainers = [ lib.maintainers.nim65s ];
-       mainProgram = "gepetto-gui";
-       platforms = lib.platforms.unix;
-+      broken = true;
-     };
-   });
+diff --git a/pkgs/development/libraries/python-qt/default.nix b/pkgs/development/libraries/python-qt/default.nix
+index 9c839431b407..6af856a24fcb 100644
+--- a/pkgs/development/libraries/python-qt/default.nix
++++ b/pkgs/development/libraries/python-qt/default.nix
+@@ -25,13 +25,14 @@ let
  in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "python-qt";
+-  version = "3.6.1";
++  version = "3.6.1-unstable-2025-11-20";
+ 
+   src = fetchFromGitHub {
+     owner = "MeVisLab";
+     repo = "pythonqt";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-OYFQtDGq+d32RQ0vChRKH//O9QgQPLMd1he8X3zCi+U=";
++    # tag = "v${finalAttrs.version}";
++    rev = "fd97b4b2ca5fc94a3219b002aadfbe2e8c89f59d";
++    hash = "sha256-BAuvs23VBKt6g5gpAtMUPyikL+D3sMEpch1BLICUotc=";
+   };
+ 
+   nativeBuildInputs = [
