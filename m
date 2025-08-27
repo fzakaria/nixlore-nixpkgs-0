@@ -1,17 +1,17 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tyro: 0.9.27 -> 0.9.28
-Date: Wed, 27 Aug 2025 18:33:05 +0000
-Message-ID: <437064.c3229312757@nixpkgs.nixlore.dev>
-In-Reply-To: <437064@nixpkgs.nixlore.dev>
-References: <437064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
+Date: Wed, 27 Aug 2025 18:38:24 +0000
+Message-ID: <437085.r3161316611@nixpkgs.nixlore.dev>
+In-Reply-To: <437085@nixpkgs.nixlore.dev>
+References: <437085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437064#issuecomment-3229312757
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#pullrequestreview-3161316611
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You want yours to be merged first?
+Approved.
 
-Don't wait for me, I don't have so much time to test stuff this week.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
