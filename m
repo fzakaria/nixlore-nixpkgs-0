@@ -1,58 +1,38 @@
-From: "gekoke" <gekoke@users.noreply.github.com>
+From: "Gregor Grigorjan" <gregor.grigorjan@gamesglobal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.neon: init at 0.9.0
-Date: Wed, 27 Aug 2025 08:35:29 +0000
-Message-ID: <437445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.neon: init at 0.9.0
+Date: Wed, 27 Aug 2025 08:35:30 +0000
+Message-ID: <437445.patch.8bbf11a7c160@nixpkgs.nixlore.dev>
+In-Reply-To: <437445@nixpkgs.nixlore.dev>
+References: <437445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437445/commits/8bbf11a7c16027331daf1f82910c11356ea5c805
 X-GitHub-Login: gekoke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Terraform provider for the [Neon database service](https://neon.com/).
-Source: https://github.com/kislerdm/terraform-provider-neon
-
-## Things done
-- Tested basic functionality by provisioning a Neon DB branch using `opentofu.withPlugins`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../cluster/terraform-providers/providers.json           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437445
-base-commit: feef9cf40220662f99f6177635c61642d51a70fb
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index ffae95c46000..e645a9d87ce7 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -866,6 +866,15 @@
+     "spdx": "Apache-2.0",
+     "vendorHash": null
+   },
++  "neon": {
++    "hash": "sha256-D1KWC2D4OLMUSWKzQmiZaDrATCv4SEUWwk6SK/o1U5M=",
++    "homepage": "https://registry.terraform.io/providers/kislerdm/neon",
++    "owner": "kislerdm",
++    "repo": "terraform-provider-neon",
++    "rev": "v0.9.0",
++    "spdx": "MPL-2.0",
++    "vendorHash": "sha256-8WY2iEOFOwx7zDMps5cctxzv1stRseS/OUaHkMDuBYs="
++  },
+   "netlify": {
+     "hash": "sha256-7U+hHN/6GqcbI1gX7L01YqVjlUgvdfhgpXvLF2lwbkA=",
+     "homepage": "https://registry.terraform.io/providers/AegirHealth/netlify",
