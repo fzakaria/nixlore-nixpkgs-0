@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootspec: 1.0.1 -> 1.1.0
+Subject: Re: nixos/steam: cursor theme is not passed through to steam
 Date: Wed, 27 Aug 2025 06:59:19 +0000
-Message-ID: <437139.merged.1756277959@nixpkgs.nixlore.dev>
-In-Reply-To: <437139@nixpkgs.nixlore.dev>
-References: <437139@nixpkgs.nixlore.dev>
+Message-ID: <437281.c3227006363@nixpkgs.nixlore.dev>
+In-Reply-To: <437281@nixpkgs.nixlore.dev>
+References: <437281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437139
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437281#issuecomment-3227006363
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f4cc0e0ccf007dcd117191499da26371df53543.
+https://www.reddit.com/r/NixOS/comments/1htxgly/steam_not_using_cursor_theme/
+
+Reddit thread that I found reporting issues for steam in particular is actually what led me to report, I do wonder if this is a regression somewhere
