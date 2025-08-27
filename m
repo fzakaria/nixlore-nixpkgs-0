@@ -1,28 +1,23 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] scx.full: 1.0.14 -> 1.0.15
-Date: Wed, 27 Aug 2025 10:13:49 +0000
-Message-ID: <437169.rc2303495471@nixpkgs.nixlore.dev>
-In-Reply-To: <437169.patch.fc17b15c108a@nixpkgs.nixlore.dev>
-References: <437169@nixpkgs.nixlore.dev> <437169.patch.fc17b15c108a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop gm6k
+Date: Wed, 27 Aug 2025 10:16:33 +0000
+Message-ID: <437082.c3227614337@nixpkgs.nixlore.dev>
+In-Reply-To: <437082@nixpkgs.nixlore.dev>
+References: <437082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169#discussion_r2303495471
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3227614337
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-> @@ -63,6 +44,7 @@ rustPlatform.buildRustPackage {
->      "--skip=compat::tests::test_struct_has_field"
->      "--skip=cpumask"
->      "--skip=topology"
-> +    "--skip=proc_data::tests::test_thread_operations"
+> I think this can be closed, as @zeuner has expressed interest in continuing to be a maintainer for Nixpkgs.
 
-This is needed to skip a failing test for `scxtop`:
-```
----- proc_data::tests::test_thread_operations stdout ----
+I disagree, I expect an answer to my actual question, also see https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3226438470.
 
-thread 'proc_data::tests::test_thread_operations' panicked at tools/scxtop/src/proc_data.rs:262:34:
-called `Result::unwrap()` on an `Err` value: File not found: /proc/44579/task/44656/stat
-```
+My conclusion with the *current* information is quite different: There is currently nothing to be gained from a dys-functional maintainer entry, so @zeuner could just as well be an "unlisted maintainer". Not being listed in the file does *not* stop someone from contributing.
+
+> w.r.t. #437085, could @zeuner please add their GitHub information to their maintainer entry in a separate PR?
+
+Once *that* happens, this PR would be redundant, yes. But given the history, this is unlikely to happen.
