@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sync: drop
-Date: Wed, 27 Aug 2025 13:39:40 +0000
-Message-ID: <436949.r3159847496@nixpkgs.nixlore.dev>
-In-Reply-To: <436949@nixpkgs.nixlore.dev>
-References: <436949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2025.07.8b1 -> 2025.08.3
+Date: Wed, 27 Aug 2025 13:40:09 +0000
+Message-ID: <436645.merged.1756302009@nixpkgs.nixlore.dev>
+In-Reply-To: <436645@nixpkgs.nixlore.dev>
+References: <436645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436949#pullrequestreview-3159847496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436645
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-There are more files to delete https://github.com/NixOS/nixpkgs/tree/1b7a38082c2ce73ed6ac30e4ef1a3febe89ae648/pkgs/tools/misc/docker-sync
+Merged into master as de424731e6f64226bad1b5143cd89802701e5604.
