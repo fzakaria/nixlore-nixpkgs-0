@@ -1,61 +1,43 @@
 From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] _1password-gui: 8.11.6 -> 8.11.8
-Date: Wed, 27 Aug 2025 00:26:30 +0000
-Message-ID: <437342.patch.237b761faae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] _1password-gui-beta: 8.11.8-32.BETA -> 8.11.8-39.BETA
+Date: Wed, 27 Aug 2025 00:26:31 +0000
+Message-ID: <437342.patch.f95d605add46@nixpkgs.nixlore.dev>
 In-Reply-To: <437342@nixpkgs.nixlore.dev>
 References: <437342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437342/commits/237b761faae1cf79f6c42d038857bfa26ae52a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437342/commits/f95d605add4682f8631f9443d60d7a7bfe276fad
 X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_1/_1password-gui/sources.json | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/by-name/_1/_1password-gui/sources.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
-index 1e77e1f21a86..34cc90dee2fd 100644
+index 34cc90dee2fd..d0561e04f388 100644
 --- a/pkgs/by-name/_1/_1password-gui/sources.json
 +++ b/pkgs/by-name/_1/_1password-gui/sources.json
-@@ -1,28 +1,28 @@
- {
-   "stable": {
+@@ -29,15 +29,15 @@
+   },
+   "beta": {
      "linux": {
--      "version": "8.11.6",
-+      "version": "8.11.8",
+-      "version": "8.11.8-32.BETA",
++      "version": "8.11.8-39.BETA",
        "sources": {
          "x86_64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.6.x64.tar.gz",
--          "hash": "sha256-OjyJDesweUhLHuBeLCEvNOloDZO8/D6Z1FquLyapQ4Q="
-+          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.11.8.x64.tar.gz",
-+          "hash": "sha256-gidi2lnKFxcSxi6lekWODp9TJNGofWFp72Bp30KoRfY="
+-          "url": "https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.11.8-32.BETA.x64.tar.gz",
+-          "hash": "sha256-FlJ7uXtqavcOUs/DRGCMR0ImX9mlQBYGxFzM45DByBg="
++          "url": "https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.11.8-39.BETA.x64.tar.gz",
++          "hash": "sha256-8KokDe9Vnr2lL5NileTcs+ncpqOcoRs5/N8hmrVv33U="
          },
          "aarch64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.6.arm64.tar.gz",
--          "hash": "sha256-sspmxX6xeVHvEww4D41PZTM2YftbILx06aMuDbAay74="
-+          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.11.8.arm64.tar.gz",
-+          "hash": "sha256-pZqhWd2K+5+B3eK52OZNSPh3Jx4MKBy+hAnC5tihzhM="
+-          "url": "https://downloads.1password.com/linux/tar/beta/aarch64/1password-8.11.8-32.BETA.arm64.tar.gz",
+-          "hash": "sha256-Dqy9keq6aRrFp2zKGOpV9kmI4CZQFZpf8ey9n9OKy8A="
++          "url": "https://downloads.1password.com/linux/tar/beta/aarch64/1password-8.11.8-39.BETA.arm64.tar.gz",
++          "hash": "sha256-fWLFshduzdbYgoSIeMKPd3SsbLh62O2lPFXqwqk/DTQ="
          }
        }
      },
-     "darwin": {
--      "version": "8.11.6",
-+      "version": "8.11.8",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.6-x86_64.zip",
--          "hash": "sha256-HMwb22/4Dw3M3B1nrdURSQzMGAZxsVG6t8E+MUmRmjg="
-+          "url": "https://downloads.1password.com/mac/1Password-8.11.8-x86_64.zip",
-+          "hash": "sha256-MYyWof17KLVRtnPqSICnny24f8YoXJWeGwErWFrb6C4="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.11.6-aarch64.zip",
--          "hash": "sha256-SrB4tUk2GroUOptdQlJsC9tFssYXduyLR1TqH7aU2N4="
-+          "url": "https://downloads.1password.com/mac/1Password-8.11.8-aarch64.zip",
-+          "hash": "sha256-wii983COooBCXyiV2a2MC7SKnFJLp1JashsOzT3+ZRA="
-         }
-       }
-     }
