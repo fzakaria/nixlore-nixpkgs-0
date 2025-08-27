@@ -1,30 +1,30 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wineasio: add meta.changelog
-Date: Wed, 27 Aug 2025 23:05:17 +0000
-Message-ID: <437706.patch.50b421cc527e@nixpkgs.nixlore.dev>
-In-Reply-To: <437706@nixpkgs.nixlore.dev>
-References: <437706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dicomweb-client: fix build
+Date: Wed, 27 Aug 2025 23:05:35 +0000
+Message-ID: <437699.c3230017721@nixpkgs.nixlore.dev>
+In-Reply-To: <437699@nixpkgs.nixlore.dev>
+References: <437699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437706/commits/50b421cc527eaf339b7f53f251bdd4814e68f347
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437699#issuecomment-3230017721
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wineasio/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/wineasio/package.nix b/pkgs/by-name/wi/wineasio/package.nix
-index 9d1212dc59dc..a6727bcc8f15 100644
---- a/pkgs/by-name/wi/wineasio/package.nix
-+++ b/pkgs/by-name/wi/wineasio/package.nix
-@@ -88,6 +88,7 @@ multiStdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/wineasio/wineasio";
-+    changelog = "https://github.com/wineasio/wineasio/releases/tag/${src.tag}";
-     description = "ASIO to JACK driver for WINE";
-     license = with licenses; [
-       gpl2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437699`
+Commit: `c6a32c7880208c4471c4c9d272c84eebdc9b5cdc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.dicomweb-client
+- python312Packages.dicomweb-client.dist
+- python313Packages.dicomweb-client
+- python313Packages.dicomweb-client.dist
