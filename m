@@ -1,63 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uv-dynamic-versioning: 0.8.2 -> 0.11.0
-Date: Wed, 27 Aug 2025 22:56:37 +0000
-Message-ID: <437701.patch.0bf66c63af5a@nixpkgs.nixlore.dev>
-In-Reply-To: <437701@nixpkgs.nixlore.dev>
-References: <437701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsflash: fix cross compilation
+Date: Wed, 27 Aug 2025 22:56:59 +0000
+Message-ID: <437702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437701/commits/0bf66c63af5aab5f0ed357d331184afea469dabd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437702
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/uv-dynamic-versioning/default.nix   | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+- fixes `nix-build -A pkgsCross.aarch64-multiplatform.newsflash`
 
-diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-index 32bb64e8b834..d76baa765f01 100644
---- a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-+++ b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-@@ -8,10 +8,7 @@
- 
-   # dependencies
-   dunamai,
--  eval-type-backport,
-   jinja2,
--  pydantic,
--  returns,
-   tomlkit,
- 
-   # tests
-@@ -22,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "uv-dynamic-versioning";
--  version = "0.8.2";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -31,7 +28,7 @@ buildPythonPackage rec {
-     tag = "v${version}";
-     # Tests perform mock operations on the local repo
-     leaveDotGit = true;
--    hash = "sha256-iIWghJXhs0IblO7Kgfe6lEc0F/KYF1c8/TN5tkIvXa0=";
-+    hash = "sha256-AH0ZGZYmsVub/1Vqmedgop6QRNSNOnMh5ALkBqwepUw=";
-   };
- 
-   build-system = [
-@@ -40,11 +37,8 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     dunamai
--    eval-type-backport
-     hatchling
-     jinja2
--    pydantic
--    returns
-     tomlkit
-   ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - ~[ ] [NixOS tests] in [nixos/tests].~ (none available)
+  - ~[ ] [Package tests] at `passthru.tests`.~ (none available)
+  - ~[ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~ (not applicable)
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437702
+base-commit: 77ea3ccd47cef97f9947726003d1c99d99c67369
