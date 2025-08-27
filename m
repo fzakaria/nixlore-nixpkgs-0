@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/69] spidermonkey_91: drop
-Date: Wed, 27 Aug 2025 04:27:53 +0000
-Message-ID: <437376.closed.1756268873@nixpkgs.nixlore.dev>
-In-Reply-To: <437376@nixpkgs.nixlore.dev>
-References: <437376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.solaredge-local: init at 0.2.3
+Date: Wed, 27 Aug 2025 04:28:49 +0000
+Message-ID: <437379.r3158219328@nixpkgs.nixlore.dev>
+In-Reply-To: <437379@nixpkgs.nixlore.dev>
+References: <437379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437379#pullrequestreview-3158219328
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
