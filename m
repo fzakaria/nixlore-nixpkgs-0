@@ -1,63 +1,23 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
-Date: Wed, 27 Aug 2025 14:59:40 +0000
-Message-ID: <437531.c3228566659@nixpkgs.nixlore.dev>
-In-Reply-To: <437531@nixpkgs.nixlore.dev>
-References: <437531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: avoid CI failures on non-github maintainer records
+Date: Wed, 27 Aug 2025 14:59:45 +0000
+Message-ID: <437407.rc2304240991@nixpkgs.nixlore.dev>
+In-Reply-To: <437407.rc2303123666@nixpkgs.nixlore.dev>
+References: <437407@nixpkgs.nixlore.dev> <437407.rc2303123666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#issuecomment-3228566659
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437407#discussion_r2304240991
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+> @@ -102,7 +102,7 @@ let
+>        inherit (maintainer) github;
+>        packageName = pkg.name;
+>        dueToFiles = pkg.filenames;
+> -    }) pkg.maintainers
+> +    }) (builtins.filter (maintainer: pkgs.lib.hasAttrByPath [ "github" ] maintainer) pkg.maintainers)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 437531`
-Commit: [`b5d702bbf6d1bfe7e2a3a4a6fed0848336306f99`](https://github.com/NixOS/nixpkgs/commit/b5d702bbf6d1bfe7e2a3a4a6fed0848336306f99) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5d702bbf6d1bfe7e2a3a4a6fed0848336306f99..pull/437531/head))
-Merge: [`a4098e0ee9aa6d580931f020817025c917eaad25`](https://github.com/NixOS/nixpkgs/commit/a4098e0ee9aa6d580931f020817025c917eaad25)
-
-Logs: https://github.com/brianmcgillion/nixpkgs-review-gha/actions/runs/17270279350
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.qemu-qmp
-- python312Packages.qemu-qmp.dist
-- python313Packages.qemu-qmp
-- python313Packages.qemu-qmp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.qemu-qmp
-- python312Packages.qemu-qmp.dist
-- python313Packages.qemu-qmp
-- python313Packages.qemu-qmp.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.qemu-qmp
-- python312Packages.qemu-qmp.dist
-- python313Packages.qemu-qmp
-- python313Packages.qemu-qmp.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.qemu-qmp
-- python312Packages.qemu-qmp.dist
-- python313Packages.qemu-qmp
-- python313Packages.qemu-qmp.dist
+Nope, CI won't do anything with `github`, it will *only* use `githubId`.
