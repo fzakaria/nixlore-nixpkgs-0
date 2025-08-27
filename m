@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mono{4,5}: remove
-Date: Wed, 27 Aug 2025 13:28:17 +0000
-Message-ID: <436991.r3159799636@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 13:29:19 +0000
+Message-ID: <436991.merged.1756301359@nixpkgs.nixlore.dev>
 In-Reply-To: <436991@nixpkgs.nixlore.dev>
 References: <436991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436991#pullrequestreview-3159799636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436991
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 390597d8e0dc017aaffd3af78fcc00566a5678b9.
