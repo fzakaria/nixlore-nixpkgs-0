@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Wed, 27 Aug 2025 12:52:14 +0000
-Message-ID: <436806.closed.1756299134@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 12:52:18 +0000
+Message-ID: <436806.reopened.1756299138@nixpkgs.nixlore.dev>
 In-Reply-To: <436806@nixpkgs.nixlore.dev>
 References: <436806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
