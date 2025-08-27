@@ -1,17 +1,31 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/69] spidermonkey_91: drop
-Date: Wed, 27 Aug 2025 04:24:22 +0000
-Message-ID: <437376.c3226692104@nixpkgs.nixlore.dev>
-In-Reply-To: <437376@nixpkgs.nixlore.dev>
-References: <437376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.solaredge-local: init at 0.2.3
+Date: Wed, 27 Aug 2025 04:25:45 +0000
+Message-ID: <437379.rc2302801528@nixpkgs.nixlore.dev>
+In-Reply-To: <437379.patch.038508f192f6@nixpkgs.nixlore.dev>
+References: <437379@nixpkgs.nixlore.dev> <437379.patch.038508f192f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376#issuecomment-3226692104
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437379#discussion_r2302801528
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or avoid the rebuilds by changing how the removed attrs are dropped?
+> diff --git a/pkgs/development/python-modules/uplink-protobuf/default.nix b/pkgs/development/python-modules/uplink-protobuf/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    pytestCheckHook
+> +    pytest-mock
+> +  ];
+> +
+> +  pythonImportsCheck = [ "uplink_protobuf" ];
+> +
+> +  meta = {
+> +    description = "Protocol Buffers (Protobuf) support for Uplink";
 
-Not sure what you mean, could you elaborate? I didn't think that this would change any other builds, since I made sure everything stayed in the same place so afaik the inputs should be the same between other packages. Else, I would agree that targeting staging would be better.
+```suggestion
+  meta = {
+    changelog = "https://github.com/prkumar/uplink-protobuf/releases/tag/${src.tag}";
+    description = "Protocol Buffers (Protobuf) support for Uplink";
+```
