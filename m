@@ -1,48 +1,24 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comma: Fix cross
-Date: Wed, 27 Aug 2025 18:32:44 +0000
-Message-ID: <437614.patch.78ee7afce24c@nixpkgs.nixlore.dev>
-In-Reply-To: <437614@nixpkgs.nixlore.dev>
-References: <437614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: small refactor
+Date: Wed, 27 Aug 2025 18:33:28 +0000
+Message-ID: <437595.rc2304989570@nixpkgs.nixlore.dev>
+In-Reply-To: <437595.patch.9192040894ca@nixpkgs.nixlore.dev>
+References: <437595@nixpkgs.nixlore.dev> <437595.patch.9192040894ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437614/commits/78ee7afce24c433af408124a3c29791ca98a891a
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437595#discussion_r2304989570
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/comma/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -826,8 +827,7 @@ stdenv.mkDerivation (
+>        perl
+>        pkg-config
+>      ]
+> -    # 8.0 is only compatible with nasm, and we don't want to rebuild all older ffmpeg builds at this moment.
+> -    ++ (if versionOlder version "8.0" then [ yasm ] else [ nasm ])
+> +    ++ optionals stdenv.hostPlatform.isx86 [ nasm ]
 
-diff --git a/pkgs/by-name/co/comma/package.nix b/pkgs/by-name/co/comma/package.nix
-index 779537f11180..0ea3e749541c 100644
---- a/pkgs/by-name/co/comma/package.nix
-+++ b/pkgs/by-name/co/comma/package.nix
-@@ -1,4 +1,5 @@
- {
-+  stdenv,
-   comma,
-   fetchFromGitHub,
-   installShellFiles,
-@@ -8,6 +9,7 @@
-   nix,
-   rustPlatform,
-   testers,
-+  buildPackages,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -48,8 +50,9 @@ rustPlatform.buildRustPackage rec {
-       "$out/share/comma/command-not-found.nu" \
-       "$out/share/comma/command-not-found.fish" \
-       --replace-fail "comma --ask" "$out/bin/comma --ask"
--
--    "$out/bin/comma" --mangen > comma.1
-+  ''
-+  + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
-+    ${stdenv.hostPlatform.emulator buildPackages} "$out/bin/comma" --mangen > comma.1
-     installManPage comma.1
-   '';
- 
+This is semantically different. Previously nasm was used on any platform as long as the version was greater than 8.0. Now it only uses nasm on x86. `nix eval nasm.meta.platforms` indicates that it works on many more platforms beyond x86, so why change it?
