@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpanel: 0-unstable-2025-07-24 -> 0-unstable-2025-08-19
-Date: Wed, 27 Aug 2025 08:58:31 +0000
-Message-ID: <437456.patch.b278e96aa481@nixpkgs.nixlore.dev>
-In-Reply-To: <437456@nixpkgs.nixlore.dev>
-References: <437456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
+Date: Wed, 27 Aug 2025 08:59:33 +0000
+Message-ID: <437085.r3158956927@nixpkgs.nixlore.dev>
+In-Reply-To: <437085@nixpkgs.nixlore.dev>
+References: <437085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437456/commits/b278e96aa48109fe36e359d92c572897dac732f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#pullrequestreview-3158956927
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprpanel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Actually, this should probably be changed to list the GitHub information as mandatory:
 
-diff --git a/pkgs/by-name/hy/hyprpanel/package.nix b/pkgs/by-name/hy/hyprpanel/package.nix
-index 55c2e30a6062..7df49ffeba30 100644
---- a/pkgs/by-name/hy/hyprpanel/package.nix
-+++ b/pkgs/by-name/hy/hyprpanel/package.nix
-@@ -37,7 +37,7 @@
- }:
- ags.bundle {
-   pname = "hyprpanel";
--  version = "0-unstable-2025-07-24";
-+  version = "0-unstable-2025-08-19";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -45,8 +45,8 @@ ags.bundle {
-   src = fetchFromGitHub {
-     owner = "Jas-SinghFSU";
-     repo = "HyprPanel";
--    rev = "d24afbec746ed16db9637085b2f6047a2ac491b5";
--    hash = "sha256-pTDsWVppLaWMTRAGTPonz0UZlh/Xa8iJCtCB+qk5o1g=";
-+    rev = "6385f2e15df908e0c13bed800f4b091300e5b981";
-+    hash = "sha256-ukXfV1cAsxoar0IVEO2/s3qnVEZpZf0wvqE3PIESobw=";
-   };
- 
-   # keep in sync with https://github.com/Jas-SinghFSU/HyprPanel/blob/master/flake.nix#L42
+https://github.com/NixOS/nixpkgs/blob/3d69664915d24c8942afceb49311f85b1d7f1cc3/maintainers/maintainer-list.nix#L5-L12
