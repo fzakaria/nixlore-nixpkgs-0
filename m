@@ -1,15 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lsp-tree-sitter: 0.0.17 -> 0.0.18, unbreak
-Date: Wed, 27 Aug 2025 16:05:23 +0000
-Message-ID: <435923.c3228822535@nixpkgs.nixlore.dev>
-In-Reply-To: <435923@nixpkgs.nixlore.dev>
-References: <435923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/iso-image: Implement the "Ventoy Compatible" protocol
+Date: Wed, 27 Aug 2025 16:07:36 +0000
+Message-ID: <435753.c3228835464@nixpkgs.nixlore.dev>
+In-Reply-To: <435753@nixpkgs.nixlore.dev>
+References: <435753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435923#issuecomment-3228822535
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753#issuecomment-3228835464
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to include the changes in https://github.com/NixOS/nixpkgs/pull/437306
+On Matrix, @RaitoBezarius said:
+
+> A bunch of normal people use Ventoy because they're normal people, i don't think it's in the same court as non standard AA64 boot protocols because it's a lot used by distro hoppers and x86 users
+>
+> perhaps this could serve as an experimentation, if this bitrots hard, then this is a signal for the next similar attempts
+
+I agree with this perspective, and as such I support this PR in concept.
