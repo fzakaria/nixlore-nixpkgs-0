@@ -1,36 +1,27 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton10-13 -> GE-Proton10-15
-Date: Wed, 27 Aug 2025 15:26:58 +0000
-Message-ID: <437554.patch.7d8634cea12a@nixpkgs.nixlore.dev>
-In-Reply-To: <437554@nixpkgs.nixlore.dev>
-References: <437554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac: build from tarball; always enable man pages
+Date: Wed, 27 Aug 2025 15:27:03 +0000
+Message-ID: <437543.rc2304348775@nixpkgs.nixlore.dev>
+In-Reply-To: <437543.patch.7cba1337e1f5@nixpkgs.nixlore.dev>
+References: <437543@nixpkgs.nixlore.dev> <437543.patch.7cba1337e1f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437554/commits/7d8634cea12a2727b5c05b6b3ee4b3d868ebda7e
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437543#discussion_r2304348775
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
+> @@ -10,17 +10,17 @@
+> [...]
+> -    repo = "flac";
+> -    tag = finalAttrs.version;
+> -    hash = "sha256-B6XRai5UOAtY/7JXNbI3YuBgazi1Xd2ZOs6vvLq9LIs=";
+> +  # Building from tarball instead of GitHub to include pre-built manpages.
+> +  # This prevents huge numbers of rebuilds for pandoc / haskell-updates.
+> +  # It also enables manpages for platforms where pandoc is not available.
+> +  src = fetchzip {
+> +    url = "https://ftp.osuosl.org/pub/xiph/releases/flac/flac-${finalAttrs.version}.tar.xz";
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 8e989f315667..0e73a2a7d840 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-13";
-+  version = "GE-Proton10-15";
- 
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-HjCsnPX3TwUroVj8RnQ0k6unU2Ou/E5PogRIElDWjgE=";
-+    hash = "sha256-VS9oFut8Wz2sbMwtX5tZkeusLDcZP3FOLUsQRabaZ0c=";
-   };
- 
-   dontUnpack = true;
+If we do switch back to tarballs, please use [the official](https://xiph.org/flac/download.html) `downloads.xiph.org` that we got them from previously.
