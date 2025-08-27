@@ -1,61 +1,130 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xrootd: 5.8.1 -> 5.8.4
-Date: Wed, 27 Aug 2025 23:17:18 +0000
-Message-ID: <437710.patch.02f79d8431fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.rucio: 37.7.1 -> 38.0.0
+Date: Wed, 27 Aug 2025 23:17:19 +0000
+Message-ID: <437710.patch.dc473d502039@nixpkgs.nixlore.dev>
 In-Reply-To: <437710@nixpkgs.nixlore.dev>
 References: <437710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437710/commits/02f79d8431fb433b15540b332ba3a5c9f9656241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437710/commits/dc473d50203936f0ec0c76d38385b14dd9ca4116
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: xrootd/xrootd@v5.8.1...v5.8.4
-
-Changelog: https://github.com/xrootd/xrootd/releases/tag/v5.8.4
+Changelog: https://github.com/rucio/rucio/releases/tag/38.0.0
 ---
- pkgs/by-name/xr/xrootd/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ .../python-modules/rucio/default.nix          | 33 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/xr/xrootd/package.nix b/pkgs/by-name/xr/xrootd/package.nix
-index 1abd4af15106..6efafad9a8f3 100644
---- a/pkgs/by-name/xr/xrootd/package.nix
-+++ b/pkgs/by-name/xr/xrootd/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   callPackage,
+diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
+index 7e43bc92ac3d..05eaf5eb21b0 100644
+--- a/pkgs/development/python-modules/rucio/default.nix
++++ b/pkgs/development/python-modules/rucio/default.nix
+@@ -1,11 +1,13 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
    fetchFromGitHub,
-+  fetchpatch2,
-   davix,
-   cmake,
-   gtest,
-@@ -30,16 +31,25 @@
++  pythonAtLeast,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xrootd";
--  version = "5.8.1";
-+  version = "5.8.4";
+   # build-system
++  packaging,
+   setuptools,
++  wheel,
+ 
+   # dependencies
+   alembic,
+@@ -25,50 +27,64 @@
+   python-magic,
+   redis,
+   requests,
++  rich,
+   sqlalchemy,
+   statsd,
+   stomp-py,
+   tabulate,
++  typing-extensions,
+   urllib3,
+ 
+   # tests
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
+-  pname = "rucio";
+-  version = "37.7.1";
+-  pyproject = true;
++let
++  version = "38.0.0";
  
    src = fetchFromGitHub {
-     owner = "xrootd";
-     repo = "xrootd";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-zeyg/VdzcWbMXuCE1RELiyGg9mytfpNfIa911BwqqIA=";
-+    hash = "sha256-r0wXAlm+K6TE6189QyZL/k3q5IKlouSBKWzWXz1Tws4=";
+     owner = "rucio";
+     repo = "rucio";
+     tag = version;
+-    hash = "sha256-PZ6g/ILs1ed+lxcH2GyV1YJyJqLgYb5/xQ31OXiXnBU=";
++    hash = "sha256-/uA1PfP5K/Z22QcqQKez70dQJ4lTOLiQHQwEi1mkLPo=";
    };
- 
-+  patches = [
-+    # Downgrade -Wnull-dereference from error to warning
-+    # Should be removed in the release after next
-+    (fetchpatch2 {
-+      url = "https://github.com/xrootd/xrootd/commit/135b33b9631891219889fcaad449a4efb5e77d95.patch";
-+      hash = "sha256-t6Cy2XWp3B+sbMBxLhsh3WjQlXg4Tb7fF+rGGgYollU=";
-+    })
-+  ];
++in
++buildPythonPackage {
++  pname = "rucio";
++  inherit version src;
++  pyproject = true;
 +
-   postPatch = ''
-     patchShebangs genversion.sh
-     substituteInPlace cmake/XRootDConfig.cmake.in \
++  # future-1.0.0 not supported for interpreter python3.13
++  disabled = pythonAtLeast "3.13";
+ 
+   pythonRelaxDeps = [
+     "alembic"
+     "argcomplete"
+-    "boto3"
+     "dogpile.cache"
+     "flask"
+     "geoip2"
+     "google-auth"
+     "jsonschema"
+     "oic"
++    "packaging"
+     "paramiko"
+     "prometheus_client"
+     "python-dateutil"
+     "redis"
+     "requests"
++    "rich"
+     "sqlalchemy"
+     "stomp.py"
++    "typing_extensions"
+     "urllib3"
+   ];
+ 
++  pythonRemoveDeps = [ "boto" ];
++
+   build-system = [
++    packaging
+     setuptools
++    wheel
+   ];
+ 
+   dependencies = [
+@@ -82,6 +98,7 @@ buildPythonPackage rec {
+     google-auth
+     jsonschema
+     oic
++    packaging
+     paramiko
+     prometheus-client
+     pymemcache
+@@ -89,10 +106,12 @@ buildPythonPackage rec {
+     python-magic
+     redis
+     requests
++    rich
+     sqlalchemy
+     statsd
+     stomp-py
+     tabulate
++    typing-extensions
+     urllib3
+   ];
+ 
