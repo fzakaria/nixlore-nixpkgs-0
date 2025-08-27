@@ -1,101 +1,45 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: powerline
-Date: Wed, 27 Aug 2025 20:32:25 +0000
-Message-ID: <437660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.octopus_energy: 16.1.0 -> 16.2.0
+Date: Wed, 27 Aug 2025 20:32:43 +0000
+Message-ID: <437644.c3229660549@nixpkgs.nixlore.dev>
+In-Reply-To: <437644@nixpkgs.nixlore.dev>
+References: <437644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437660
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437644#issuecomment-3229660549
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 437644`
+Commit: [`25226fd860faa45141a7a78ace93e7fc991d1912`](https://github.com/NixOS/nixpkgs/commit/25226fd860faa45141a7a78ace93e7fc991d1912) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25226fd860faa45141a7a78ace93e7fc991d1912..pull/437644/head))
+Merge: [`d5957e639ca393f43c6d9545ccb5fab6532d51ac`](https://github.com/NixOS/nixpkgs/commit/d5957e639ca393f43c6d9545ccb5fab6532d51ac)
 
-nix build .#powerline
-
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
- nix build .#powerline
-error: builder for '/nix/store/9pzslak7nadw30afwasddd36yn3wn3mi-python3.13-i3ipc-2.2.1.drv' failed with exit code 1;
-       last 25 log lines:
-       >       sock.sendall(self._pack(message_type, payload))
-       >       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >   BrokenPipeError: [Errno 32] Broken pipe
-       >
-       >   Enable tracemalloc to get traceback where the object was allocated.
-       >   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-       >     warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-       > =========================== short test summary info ============================
-       > FAILED test/aio/test_event_exceptions.py::TestEventExceptions::test_event_exceptions - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_get_bindings_modes.py::TestBindingModes::test_binding_modes - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_get_config.py::TestGetConfig::test_get_config - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_get_marks.py::TestGetMarks::test_get_marks - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_leaves.py::TestLeaves::test_workspace_leaves - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_output.py::TestOutput::test_output - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_requests.py::TestResquests::test_requests - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_restart.py::TestRestart::test_auto_reconnect - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_scratchpad.py::TestScratchpad::test_scratchpad - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_ticks.py::TestTicks::test_tick_event - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_window.py::TestWindow::test_window_event - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_window.py::TestWindow::test_detailed_window_event - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_window.py::TestWindow::test_marks - Failed: async def functions are not natively supported.
-       > FAILED test/aio/test_workspace.py::TestWorkspace::test_workspace - Failed: async def functions are not natively supported.
-       > ================== 14 failed, 10 passed, 28 warnings in 0.37s ==================
-       For full logs, run:
-         nix log /nix/store/9pzslak7nadw30afwasddd36yn3wn3mi-python3.13-i3ipc-2.2.1.drv
-error: 1 dependencies of derivation '/nix/store/zk0sqnwi5736csgipjx4baj53wivw8yg-python3.13-powerline-2.8.4.drv' failed to build
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.0, NixOS, 25.11 (Xantusia), 25.11.20250813.cab1d8d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/7pj1cg0aybcl3s0m5n4zxlscjsci1qhw-source`
-
-### Notify maintainers
-
-
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17277911206
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- home-assistant-custom-components.octopus_energy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/437660
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.octopus_energy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
