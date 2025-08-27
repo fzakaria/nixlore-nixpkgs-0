@@ -1,31 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.ropper: 1.13.10 -> 1.13.13
-Date: Wed, 27 Aug 2025 14:42:23 +0000
-Message-ID: <437537.c3228493669@nixpkgs.nixlore.dev>
-In-Reply-To: <437537@nixpkgs.nixlore.dev>
-References: <437537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README.md: clarify maintainer removal
+Date: Wed, 27 Aug 2025 14:43:44 +0000
+Message-ID: <437434.r3160129697@nixpkgs.nixlore.dev>
+In-Reply-To: <437434@nixpkgs.nixlore.dev>
+References: <437434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437537#issuecomment-3228493669
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434#pullrequestreview-3160129697
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This could also be inconvenient for downstream/out-of-tree projects that leverage `lib.maintainers`. However that shouldn't mean nixpkgs should keep inactive maintainers just in case they are used out-of-tree.
 
-Command: `nixpkgs-review pr 437537`
-Commit: `f80ee4181c800757f5663096b07481300b6b1870`
+Such projects can of course vendor the removed maintainers in their repo, when they update to a nixpkgs revision that no longer includes them in `lib.maintainers`.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+Regardless of my above musing, the new wording better describes what we actually do in practice. It isn't really an actual policy change..
 
-- gef
-- python312Packages.ropper
-- python312Packages.ropper.dist
-- python313Packages.ropper
-- python313Packages.ropper.dist
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
