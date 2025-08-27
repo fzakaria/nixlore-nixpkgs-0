@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop olifloof/oliviafloof
-Date: Wed, 27 Aug 2025 18:50:06 +0000
-Message-ID: <437599.c3229370477@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 18:53:44 +0000
+Message-ID: <437599.merged.1756320824@nixpkgs.nixlore.dev>
 In-Reply-To: <437599@nixpkgs.nixlore.dev>
 References: <437599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437599#issuecomment-3229370477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437599
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for resolving this so quickly and thank you for having contributed. Hope you will stay involved and maybe become a maintainer again in the future! :)
+Merged into master as 82c1c230467badac438bb5996e3b5835f5cdb1a8.
