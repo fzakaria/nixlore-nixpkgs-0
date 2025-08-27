@@ -1,40 +1,29 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rcu: 4.0.25 -> 4.0.26
-Date: Wed, 27 Aug 2025 15:23:22 +0000
-Message-ID: <437552.patch.ee56f797a4a4@nixpkgs.nixlore.dev>
-In-Reply-To: <437552@nixpkgs.nixlore.dev>
-References: <437552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
+Date: Wed, 27 Aug 2025 15:24:58 +0000
+Message-ID: <437531.rc2304340744@nixpkgs.nixlore.dev>
+In-Reply-To: <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
+References: <437531@nixpkgs.nixlore.dev> <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437552/commits/ee56f797a4a4d1de200cfaafc563bf01f9264ad3
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#discussion_r2304340744
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/qemu-qmp/default.nix b/pkgs/development/python-modules/qemu-qmp/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  setuptools,
+> +  setuptools-scm,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "qemu-qmp";
+> +  version = "0.0.3";
+> +  format = "pyproject";
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 2f22ce09fc63..6ce7d03ac7b9 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -23,7 +23,7 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "rcu";
--  version = "4.0.25";
-+  version = "4.0.26";
- 
-   format = "other";
- 
-@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication rec {
-     let
-       src-tarball = requireFile {
-         name = "rcu-${version}-source.tar.gz";
--        hash = "sha256-8xcYAQxUmY8beUrRYmOn5UeWibr0EUZLOG4pFfeeSdw=";
-+        hash = "sha256-yY3OFZVHxhVurfjSEeR+UUNHQdpc08jhgaDEvMWRsLA=";
-         url = "https://www.davisr.me/projects/rcu/";
-       };
-     in
+```suggestion
+  pyproject = true;
+```
