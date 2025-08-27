@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serve: init at 14.2.4, dokieli: nodePackages.serve -> serve
-Date: Wed, 27 Aug 2025 17:36:57 +0000
-Message-ID: <437493.rc2304824323@nixpkgs.nixlore.dev>
-In-Reply-To: <437493.rc2304802047@nixpkgs.nixlore.dev>
-References: <437493@nixpkgs.nixlore.dev> <437493.rc2304802047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _010editor: 16.0 -> 16.0.1
+Date: Wed, 27 Aug 2025 17:38:34 +0000
+Message-ID: <437420.r3161050104@nixpkgs.nixlore.dev>
+In-Reply-To: <437420@nixpkgs.nixlore.dev>
+References: <437420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437493#discussion_r2304824323
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437420#pullrequestreview-3161050104
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  lib,
-> +  makeWrapper,
-> +  nodejs,
-> +  pnpm,
-> +  stdenvNoCC,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
+Approved.
 
-I didn't know. Changed it back from `rec` to `finalAttrs`.
+Tested on `x86_64-linux` and it LGTM. Thanks!
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
