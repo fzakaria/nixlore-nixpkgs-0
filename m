@@ -1,17 +1,19 @@
-From: "SirenGlitch" <SirenGlitch@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_16.nvidia_x11_latest_open
-Date: Wed, 27 Aug 2025 16:53:01 +0000
-Message-ID: <429624.c3228988706@nixpkgs.nixlore.dev>
-In-Reply-To: <429624@nixpkgs.nixlore.dev>
-References: <429624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
+Date: Wed, 27 Aug 2025 17:23:00 +0000
+Message-ID: <429745.r3160966305@nixpkgs.nixlore.dev>
+In-Reply-To: <429745@nixpkgs.nixlore.dev>
+References: <429745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3228988706
-X-GitHub-Login: SirenGlitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745#pullrequestreview-3160966305
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to use the LTS kernel 6.12, so remove `boot.kernelPackages = pkgs.linuxPackages_latest`.
+Approved.
 
-Exactly what I was looking for, thank you!
+Great to see the hacks going away, thank you!
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
