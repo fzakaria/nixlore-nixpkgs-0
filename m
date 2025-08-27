@@ -1,97 +1,55 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3packages.gitingest: move GitHub organization, fix dependencies
-Date: Wed, 27 Aug 2025 19:33:10 +0000
-Message-ID: <437635.patch.3a0660802582@nixpkgs.nixlore.dev>
-In-Reply-To: <437635@nixpkgs.nixlore.dev>
-References: <437635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghmap: 1.0.3 -> 1.0.4
+Date: Wed, 27 Aug 2025 19:33:20 +0000
+Message-ID: <437628.c3229502589@nixpkgs.nixlore.dev>
+In-Reply-To: <437628@nixpkgs.nixlore.dev>
+References: <437628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437635/commits/3a0660802582024337f6dfa232b4e694d3e5cb73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437628#issuecomment-3229502589
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gitingest/default.nix      | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result for [#437628](https://github.com/NixOS/nixpkgs/pull/437628)
 
-diff --git a/pkgs/development/python-modules/gitingest/default.nix b/pkgs/development/python-modules/gitingest/default.nix
-index 48fc94d64b0e..6b51ae2fb5a9 100644
---- a/pkgs/development/python-modules/gitingest/default.nix
-+++ b/pkgs/development/python-modules/gitingest/default.nix
-@@ -5,11 +5,15 @@
- 
-   # Dependencies
-   setuptools,
-+  boto3,
-   click,
-   fastapi,
-+  loguru,
-   pathspec,
-+  prometheus-client,
-   pydantic,
-   python-dotenv,
-+  sentry-sdk,
-   slowapi,
-   starlette,
-   tiktoken,
-@@ -32,7 +36,7 @@ buildPythonPackage rec {
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "cyclotruc";
-+    owner = "coderamp-labs";
-     repo = "gitingest";
-     tag = "v${version}";
-     hash = "sha256-drsncGneZyOCC2GJbrDM+bf4QGI2luacxMhrmdk03l4=";
-@@ -43,11 +47,16 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    boto3
-     click
-     fastapi
-+    httpx
-+    loguru
-     pathspec
-+    prometheus-client
-     pydantic
-     python-dotenv
-+    sentry-sdk
-     slowapi
-     starlette
-     tiktoken
-@@ -60,7 +69,6 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    httpx
-     jinja2
-     gitMinimal
-     pytest-asyncio
-@@ -77,16 +85,22 @@ buildPythonPackage rec {
-     "test_cli_writes_file"
-     "test_clone_specific_branch"
-     "test_include_ignore_patterns"
-+    "test_ingest_summary"
-     "test_ingest_with_gitignore"
-     "test_parse_query_with_branch"
-     "test_parse_query_without_host"
-+    "test_remote_repository_analysis"
-+    "test_large_repository"
-+    "test_concurrent_requests"
-+    "test_large_file_handling"
-+    "test_repository_with_patterns"
-     "test_run_ingest_query"
-   ];
- 
-   meta = {
--    changelog = "https://github.com/cyclotruc/gitingest/releases/tag/${src.tag}";
-+    changelog = "https://github.com/coderamp-labs/gitingest/releases/tag/${src.tag}";
-     description = "Replace 'hub' with 'ingest' in any github url to get a prompt-friendly extract of a codebase";
--    homepage = "https://github.com/cyclotruc/gitingest";
-+    homepage = "https://github.com/coderamp-labs/gitingest";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ];
-     mainProgram = "gitingest";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 437628`
+Commit: [`355ea3960769515661ff9703dbd280d84c9ed69a`](https://github.com/NixOS/nixpkgs/commit/355ea3960769515661ff9703dbd280d84c9ed69a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/355ea3960769515661ff9703dbd280d84c9ed69a..pull/437628/head))
+Merge: [`f67b879ee8e9006e482d59402ae7d7bba84e58f9`](https://github.com/NixOS/nixpkgs/commit/f67b879ee8e9006e482d59402ae7d7bba84e58f9)
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/17276519195
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ghmap
+- ghmap.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ghmap
+- ghmap.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ghmap
+- ghmap.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ghmap
+- ghmap.dist
