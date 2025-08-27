@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sisco.lv2: drop
-Date: Wed, 27 Aug 2025 16:58:30 +0000
-Message-ID: <436947.rc2304690239@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 16:59:22 +0000
+Message-ID: <436947.rc2304693189@nixpkgs.nixlore.dev>
 In-Reply-To: <436947.rc2304563284@nixpkgs.nixlore.dev>
 References: <436947@nixpkgs.nixlore.dev> <436947.rc2304563284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436947#discussion_r2304690239
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436947#discussion_r2304693189
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    siproxd = throw "'siproxd' has been removed as it was unmaintained and incompatible with newer libosip versions"; # Added 2025-05-18
 > +  sisco.lv2 = throw "'sisco.lv2' has been removed at is was unmaintained and broken"; # Added 2025-08-26
 
-there were two typos, you fixed only one... sorry
+OH
