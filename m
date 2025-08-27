@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] radicle-node: use canonical release reference, add updateScript, modernize, adopt
-Date: Wed, 27 Aug 2025 19:56:36 +0000
-Message-ID: <435999.merged.1756324596@nixpkgs.nixlore.dev>
-In-Reply-To: <435999@nixpkgs.nixlore.dev>
-References: <435999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvdisaster: 0.79.10 -> 0.79.10-pl5, modernization, added myself as maintainer
+Date: Wed, 27 Aug 2025 19:58:13 +0000
+Message-ID: <435662.c3229566930@nixpkgs.nixlore.dev>
+In-Reply-To: <435662@nixpkgs.nixlore.dev>
+References: <435662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435999
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435662#issuecomment-3229566930
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 768c1b341839b4b28dc2c6cb216a00c183c03c6e.
+@SigmaSquadron friendly ping for re-review, thanks 🙏🏻
