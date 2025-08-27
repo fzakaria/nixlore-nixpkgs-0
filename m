@@ -1,15 +1,15 @@
 From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: 0.7.8 -> 0.7.9
-Date: Wed, 27 Aug 2025 07:01:23 +0000
-Message-ID: <437347.merged.1756278083@nixpkgs.nixlore.dev>
-In-Reply-To: <437347@nixpkgs.nixlore.dev>
-References: <437347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spidermonkey_91: drop
+Date: Wed, 27 Aug 2025 07:02:42 +0000
+Message-ID: <437382.c3227015519@nixpkgs.nixlore.dev>
+In-Reply-To: <437382@nixpkgs.nixlore.dev>
+References: <437382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437382#issuecomment-3227015519
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aa3fa8ec7f1be45cc7a7766aaf8f336e2b88eea.
+Looks like this breaks eval.
