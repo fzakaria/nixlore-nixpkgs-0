@@ -1,19 +1,62 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Majitelll" <Majitelll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: cursor theme is not passed through to steam
-Date: Wed, 27 Aug 2025 06:54:51 +0000
-Message-ID: <437281.c3226993089@nixpkgs.nixlore.dev>
-In-Reply-To: <437281@nixpkgs.nixlore.dev>
-References: <437281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _010editor: 16.0 -> 16.0.1
+Date: Wed, 27 Aug 2025 06:55:09 +0000
+Message-ID: <437420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437281#issuecomment-3226993089
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437420
+X-GitHub-Login: Majitelll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steam is the only one I've found, I suppose it could potentially be fhs related?
+Changelog :
+Fixed in the Check Sum dialog, the Ignore Byte Ranges checkbox was not visible.
+Fixed a problem on Linux systems starting Wayland on certain Linux systems.
+Fixed holding down shift and page down could cause the cursor to go off the end of the screen in some cases.
+Fixed a bug drawing struct outlining on the last line of the hex editor.
+Fixed a problem on Linux with the i3 window manager when drawing shadows.
+Fixed a race condition running multiple templates at the same that contain a size function.
+Added a warning to the installer about not supporting Windows versions before Window 10.
 
-it's not xwayland's fault, otherwise it'd be way more apps affected. (and for one, Spotify which I force to use xwayland behaves just fine, and two, I'm almost positive that this occurs in the xorg session of gnome too, I can double check when I'm back at my PC if you like) 
+## Things done
 
-I can try to bisect the issue as well
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437420
+base-commit: f7570e0dc7cbf28c45a71011d332598c8524f94a
