@@ -1,17 +1,27 @@
 From: "nyankittone" <nyankittone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libclang: Nix commands seem to completely hang when copying path '/nix/store/...-clang-19.1.7-lib'
-Date: Wed, 27 Aug 2025 16:26:35 +0000
-Message-ID: <437522.c3228908199@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 16:28:02 +0000
+Message-ID: <437522.c3228912732@nixpkgs.nixlore.dev>
 In-Reply-To: <437522@nixpkgs.nixlore.dev>
 References: <437522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437522#issuecomment-3228908199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437522#issuecomment-3228912732
 X-GitHub-Login: nyankittone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Surely this can't be a Nixpkgs bug — Nix should be able to copy any path, regardless of content — so if there is an issue here it must be a Nix one.
+> Can't repro, maybe you have a connection issue?
+> 
+> ```
+> $ nix-store --realise /nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
+> warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+> /nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
+> 
+> $ ls /nix/store/nh4ir1ylpnirrvp5jqddf4p072c7kf02-clang-19.1.7-lib
+> lib  libexec
+> ```
 
-That's what I'd think, but for some reason it freezes on this one specific path after updating the channel. I find this very weird.
+
+I'm away from my PC right now, so I can't test if there's a connection problem. Though I'm unsure how it'd be caused by that since everything else other than this one path seems to copy fine?
