@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kumactl: 2.11.4 -> 2.11.5
-Date: Wed, 27 Aug 2025 09:30:15 +0000
-Message-ID: <437461.patch.c374b808bb16@nixpkgs.nixlore.dev>
-In-Reply-To: <437461@nixpkgs.nixlore.dev>
-References: <437461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spidermonkey_91: drop
+Date: Wed, 27 Aug 2025 09:32:48 +0000
+Message-ID: <437382.c3227478695@nixpkgs.nixlore.dev>
+In-Reply-To: <437382@nixpkgs.nixlore.dev>
+References: <437382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437461/commits/c374b808bb16798b348c25acfcb5914f79be8c81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437382#issuecomment-3227478695
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Restarted the tests since 4acde7282a63863a21f297da0f0db4c643deac58 is now in staging. The new failure:
 
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 240ff2e5333b..a73d2e14838c 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -16,17 +16,17 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.11.4";
-+  version = "2.11.5";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     tag = version;
--    hash = "sha256-vYZLcY2z4gqf/DmYUEatTd2QJzb53rIXpX/w4hnRWps=";
-+    hash = "sha256-gNojkBMdTbBLnN5Xpbpm7chLfCT+7S8mJTilEABuVis=";
-   };
- 
--  vendorHash = "sha256-ycHaNTtoPeY+DJef1L+3WRtlBLbRedDaCb/49aaN1So=";
-+  vendorHash = "sha256-Sy67XRPob++DH+pKFY5lZOfc3f1MaP3nI1znnvjYB+M=";
- 
-   # no test files
-   doCheck = false;
+https://github.com/user-attachments/assets/6b253333-3b34-4a72-8312-ededfe0eb5ab
+
+(As one of the maintainers of this package, I won't mind keeping `meta.broken` untouched if nobody actually needs this on darwin :shrug:)
