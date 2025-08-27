@@ -1,15 +1,20 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: remove `jnsgruk` as a maintainer
-Date: Wed, 27 Aug 2025 16:08:18 +0000
-Message-ID: <437565.merged.1756310898@nixpkgs.nixlore.dev>
-In-Reply-To: <437565@nixpkgs.nixlore.dev>
-References: <437565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] google-chrome: remove `jnsgruk` as a maintainer
+Date: Wed, 27 Aug 2025 16:08:56 +0000
+Message-ID: <437566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437565
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e98f11bd5c96ddcce8f1fadbecb28050949b6620.
+Bot-based backport to `release-25.05`, triggered by a label in #437565.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437566
+base-commit: 707c93e9df2bbca626be2f1b1bea39caeea2686d
