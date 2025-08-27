@@ -1,55 +1,53 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serve: init at 14.2.4, dokieli: nodePackages.serve -> serve
-Date: Wed, 27 Aug 2025 12:42:05 +0000
-Message-ID: <437493.c3228056014@nixpkgs.nixlore.dev>
-In-Reply-To: <437493@nixpkgs.nixlore.dev>
-References: <437493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.postgrest: fix build; 13.04 -> 13.0.5
+Date: Wed, 27 Aug 2025 12:42:27 +0000
+Message-ID: <437501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437493#issuecomment-3228056014
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437501
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`text-builder` had a major release v1, with many breaking changes. We already pin an older version of `hasql`, which is not going to be updated anymore, thus pinning older versions of `text-builder` as well.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+text-builder 0.6.10 needs text-builder-dev < 0.4, so pinning that as well.
 
-Command: `nixpkgs-review pr 437493`
-Commit: [`3149ae7f6c17d578bc8d39fce7375a87f6759fad`](https://github.com/NixOS/nixpkgs/commit/3149ae7f6c17d578bc8d39fce7375a87f6759fad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3149ae7f6c17d578bc8d39fce7375a87f6759fad..pull/437493/head))
-Merge: [`154e7a559df33f7958c8c8895d10c2450069b035`](https://github.com/NixOS/nixpkgs/commit/154e7a559df33f7958c8c8895d10c2450069b035)
+The build for `pkgsStatic` is failing due to a failure of `postgresql` / `libpq` in `pkgsStatic`. This is unlikely to be fixed soon, so out of scope for here.
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17266511595
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 2 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- dokieli
-- serve
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dokieli
-- serve
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- dokieli
-- serve
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = false)
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dokieli
-- serve
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437501
+base-commit: 662072f58565c3cd795339c19a3cb511a7fa8041
