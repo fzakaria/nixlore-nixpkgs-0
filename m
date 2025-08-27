@@ -1,23 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/iso-image: Implement the "Ventoy Compatible" protocol
-Date: Wed, 27 Aug 2025 03:51:52 +0000
-Message-ID: <435753.c3226649141@nixpkgs.nixlore.dev>
-In-Reply-To: <435753@nixpkgs.nixlore.dev>
-References: <435753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchNextcloudApp: add sha512
+Date: Wed, 27 Aug 2025 05:55:39 +0000
+Message-ID: <435930.c3226827411@nixpkgs.nixlore.dev>
+In-Reply-To: <435930@nixpkgs.nixlore.dev>
+References: <435930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435753#issuecomment-3226649141
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435930#issuecomment-3226827411
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I generally agree with all the drawbacks that @emilazy mentioned. I do think it's trouble to support nonstandard boot protocols, the `/dev/mem` scan is silly, and any implication that we endorse Ventoy is problematic. However.
+> Almost there. When I see the tests passing I'll merge.
 
-> We’ve never signalled any official support for Ventoy and it’s well‐known that it often breaks the NixOS ISO.
+@philiptaron I did the last changes you asked. When I try to build the package locally, it am receiving an error from default.nix url parameter, that I did not touch at all...
 
-This *isn't* well known. Known by those of us who deal with the ISO a lot, sure. But even among NixOS contributors, I don't think it's well known that Ventoy's normal operating mode is a terrible hack that often doesn't work with NixOS. And people often assume the problem is NixOS, not Ventoy.
-
-I also think the maintenance cost of this in the future will be very close to zero. I don't anticipate this protocol changing at all. As soon as this implementation gets in the way of any forward progress in NixOS, I'll be the first to remove it and replace it with something that informs the user that the ISO is not Ventoy compatible. But I don't see that happening. The only thing that it *might* get in the way of is the distant concept of replacing the BIOS boot loader with a UEFI shim implementation, but even in that case we could simply not support Ventoy+BIOS.
-
-So while I fully agree with *what* the drawbacks of this approach are, I don't think the *magnitude* of those drawbacks is very large at all. Meanwhile, this very popular tool actively causes new users to think that NixOS is broken, which is a problem that to me seems greater in magnitude.
+```
+nix-build -A fetchNextcloudApp.tests
+error: cannot evaluate a function that has an argument without a value ('url')
+       Nix attempted to evaluate a function as a top level expression; in
+       this case it must have its arguments supplied either by default
+       values, or passed explicitly with '--arg' or '--argstr'. See
+       https://nixos.org/manual/nix/stable/language/constructs.html#functions.
+       at /home/static/workspace_sd/nixpkgs/pkgs/build-support/fetchnextcloudapp/default.nix:9:3:
+            8| {
+            9|   url,
+             |   ^
+           10|   hash ? "",
+```
