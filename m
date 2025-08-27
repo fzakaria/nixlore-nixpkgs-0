@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lsprotocol: split 2023/2025 and use 2023 by default
-Date: Wed, 27 Aug 2025 14:24:44 +0000
-Message-ID: <437306.r3160029128@nixpkgs.nixlore.dev>
-In-Reply-To: <437306@nixpkgs.nixlore.dev>
-References: <437306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
+Date: Wed, 27 Aug 2025 14:24:52 +0000
+Message-ID: <437531.rc2304099467@nixpkgs.nixlore.dev>
+In-Reply-To: <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
+References: <437531@nixpkgs.nixlore.dev> <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437306#pullrequestreview-3160029128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#discussion_r2304099467
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+> diff --git a/pkgs/development/python-modules/qemu-qmp/default.nix b/pkgs/development/python-modules/qemu-qmp/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    setuptools
+> +    setuptools-scm
+> +  ];
+> +
+> +  pythonImportsCheck = [ "qemu.qmp" ];
+> +
+> +  meta = {
+> +    description = "An asyncio library for communicating with QEMU Monitor Protocol (“QMP”) servers";
+
+```suggestion
+    description = "Asyncio library for communicating with QEMU Monitor Protocol (“QMP”) servers";
+```
+No articles allowed in the beginning of `meta.description`
