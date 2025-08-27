@@ -1,71 +1,44 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchNextcloudApp: add sha512
-Date: Wed, 27 Aug 2025 15:43:30 +0000
-Message-ID: <435930.rc2304411318@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 15:44:55 +0000
+Message-ID: <435930.rc2304416267@nixpkgs.nixlore.dev>
 In-Reply-To: <435930.patch.49548431d7d7@nixpkgs.nixlore.dev>
 References: <435930@nixpkgs.nixlore.dev> <435930.patch.49548431d7d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435930#discussion_r2304411318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435930#discussion_r2304416267
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
+> diff --git a/pkgs/build-support/fetchnextcloudapp/tests.nix b/pkgs/build-support/fetchnextcloudapp/tests.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  });
+> +  simple-sha256 = testers.invalidateFetcherByDrvHash (fetchNextcloudApp {
+> +    appName = "phonetrack";
+> +    appVersion = "0.8.2";
+> +    license = "agpl3Plus";
+> +    sha256 = "7c4252186e0ff8e0b97fc3d30131eeadd51bd2f9cc6aa321eb0c1c541f9572c0";
+> +    url = "https://github.com/julien-nc/phonetrack/releases/download/v0.8.2/phonetrack-0.8.2.tar.gz";
+> +  });
 
-In order to solve the testing issues, this build helper has to be rewritten like this:
+`invalidateFetcherByDrvHash` takes in the argument which will be passed to the build helper.
 
-```nix
-{
-  fetchurl,
-  fetchzip,
-  applyPatches,
-  lib,
-  ...
-}:
-{
-  name ?
-    if appName == null || appVersion == null then null else "nextcloud-app-${appName}-${appVersion}",
-  url,
-  hash ? "",
-  sha256 ? "",
-  sha512 ? "",
-  appName ? null,
-  appVersion ? null,
-  license,
-  patches ? [ ],
-  description ? null,
-  longDescription ? description,
-  homepage ? null,
-  maintainers ? [ ],
-  teams ? [ ],
-  unpack ? false, # whether to use fetchzip rather than fetchurl
-}:
-applyPatches {
-  ${if name == null then null else "name"} = name;
-  inherit patches;
-
-  src = (if unpack then fetchzip else fetchurl) {
-    inherit url;
-    ${if hash == "" then null else "hash"} = hash;
-    ${if sha256 == "" then null else "sha256"} = sha256;
-    ${if sha512 == "" then null else "sha512"} = sha512;
-
-    meta = {
-      license = lib.licenses.${license};
-      ${if description == null then null else "description"} = description;
-      ${if longDescription == null then null else "longDescription"} = longDescription;
-      ${if homepage == null then null else "homepage"} = homepage;
-      inherit maintainers teams;
-    };
+```suggestion
+  simple-sha512 = testers.invalidateFetcherByDrvHash fetchNextcloudApp {
+    appName = "phonetrack";
+    appVersion = "0.8.2";
+    license = "agpl3Plus";
+    sha512 = "f67902d1b48def9a244383a39d7bec95bb4215054963a9751f99dae9bd2f2740c02d2ef97b3b76d69a36fa95f8a9374dd049440b195f4dad2f0c4bca645de228";
+    url = "https://github.com/julien-nc/phonetrack/releases/download/v0.8.2/phonetrack-0.8.2.tar.gz";
   };
-
-  prePatch = ''
-    if [ ! -f ./appinfo/info.xml ]; then
-      echo "appinfo/info.xml doesn't exist in $out, aborting!"
-      exit 1
-    fi
-  '';
-}
+  simple-sha256 = testers.invalidateFetcherByDrvHash fetchNextcloudApp {
+    appName = "phonetrack";
+    appVersion = "0.8.2";
+    license = "agpl3Plus";
+    sha256 = "7c4252186e0ff8e0b97fc3d30131eeadd51bd2f9cc6aa321eb0c1c541f9572c0";
+    url = "https://github.com/julien-nc/phonetrack/releases/download/v0.8.2/phonetrack-0.8.2.tar.gz";
+  };
 ```
