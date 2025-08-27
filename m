@@ -1,21 +1,26 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luci-go: 0-unstable-2024-10-31 -> 0-unstable-2025-08-26
-Date: Wed, 27 Aug 2025 21:43:26 +0000
-Message-ID: <437389.c3229838818@nixpkgs.nixlore.dev>
-In-Reply-To: <437389@nixpkgs.nixlore.dev>
-References: <437389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.llvmlite: 0.44.0 -> 0.45.0rc1; python313Packages.numba: 0.61.2 -> 0.62.0rc1
+Date: Wed, 27 Aug 2025 21:43:37 +0000
+Message-ID: <437152.c3229839192@nixpkgs.nixlore.dev>
+In-Reply-To: <437152@nixpkgs.nixlore.dev>
+References: <437152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437389#issuecomment-3229838818
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437152#issuecomment-3229839192
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See [#437082 (comment)](https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3226920887). I think it makes more sense to drop the package, if it's only intended to be used as a dependency, but no other package depends on it. It could be re-introduced together with the first package using it.
+Sent [a PR](https://github.com/librosa/librosa/pull/1977) upstream to `librosa` and patched here for now.
 
-I already pushed it because I assumed that being already in the repo would lead to build failures being detected early, thus the dependency being ready for git `master` when other packages follow.
+Remaining regressions:
 
-Seems like I was wrong, as found by https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3226562410
+```
+✔  python3.12-pymatgen-2025.6.14  2025-08-27  https://hydra.nixos.org/build/306078269
+✔  python3.12-scanpy-1.11.4  2025-08-25  https://hydra.nixos.org/build/306009391
+✔  python3.12-sumo-2.3.12  2025-08-27  https://hydra.nixos.org/build/306078407
+✔  python3.13-scanpy-1.11.4  2025-08-25  https://hydra.nixos.org/build/306010085
+```
 
-Still, I think it's better to fix the infrastructure so maintainers get notified of build failures, rather than dropping the package. It contains `cipd`, which seems to be pulled as a binary blob by `nixpkgs` currently due to the perceived lack of a `nixpkgs` build. Thus clarifying the description in the hope the usefulness gets more obvious.
+These are all downstream of `scanpy`.
