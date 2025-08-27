@@ -1,27 +1,21 @@
-From: "janTatesa" <janTatesa@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucide: init at 0.541.0
-Date: Wed, 27 Aug 2025 16:33:12 +0000
-Message-ID: <436766.rc2304599975@nixpkgs.nixlore.dev>
-In-Reply-To: <436766.rc2304249692@nixpkgs.nixlore.dev>
-References: <436766@nixpkgs.nixlore.dev> <436766.rc2304249692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ofxclient: drop
+Date: Wed, 27 Aug 2025 16:34:38 +0000
+Message-ID: <436948.c3228932403@nixpkgs.nixlore.dev>
+In-Reply-To: <436948@nixpkgs.nixlore.dev>
+References: <436948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436766#discussion_r2304599975
-X-GitHub-Login: janTatesa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436948#issuecomment-3228932403
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lucide/package.nix b/pkgs/by-name/lu/lucide/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  lib,
-> +  fetchurl,
-> +}:
-> +stdenvNoCC.mkDerivation (
-> +  finalAttrs:
-> +  let
-> +    url = "https://unpkg.com/lucide-static@${finalAttrs.version}/font/Lucide.ttf";
-> +  in
+i guess cc @emilazy who did the last update to `ledger-autosync` and @eamsden who is the listed maintainer. https://github.com/egh/ledger-autosync/issues/141 is also related, with emily saying in https://github.com/NixOS/nixpkgs/pull/327239:
 
-Forgot to remove it
+> hopefully downstreams will catch up in time
+
+Well, it is a year and seemingly nothing happened, not a single commit in `ledger-autosync` upstream... Now what?
+
+I'd be happy to drop, but more insight would be appreciated.
