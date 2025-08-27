@@ -1,15 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anyrun: 0-unstable-2025-08-18 -> 25.9.0.pre-release.1-unstable-2025-08-19
-Date: Wed, 27 Aug 2025 13:39:28 +0000
-Message-ID: <437491.merged.1756301968@nixpkgs.nixlore.dev>
-In-Reply-To: <437491@nixpkgs.nixlore.dev>
-References: <437491@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: anyrun
+Date: Wed, 27 Aug 2025 13:39:29 +0000
+Message-ID: <437276.closed.1756301969@nixpkgs.nixlore.dev>
+In-Reply-To: <437276@nixpkgs.nixlore.dev>
+References: <437276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437276
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827f86b6d391a7a88550e9958139204568cdaf06.
+Closed.
