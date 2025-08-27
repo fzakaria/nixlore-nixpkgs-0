@@ -1,52 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-heuristic-gc: bump to nix 2.30
-Date: Wed, 27 Aug 2025 20:03:04 +0000
-Message-ID: <437035.c3229579187@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 20:09:55 +0000
+Message-ID: <437035.merged.1756325395@nixpkgs.nixlore.dev>
 In-Reply-To: <437035@nixpkgs.nixlore.dev>
 References: <437035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437035#issuecomment-3229579187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437035
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437035`
-Commit: `192675ff856711703a4874cddb8a26663a62d15b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-heuristic-gc
-- nix-heuristic-gc.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-heuristic-gc
-- nix-heuristic-gc.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nix-heuristic-gc
-- nix-heuristic-gc.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nix-heuristic-gc
-- nix-heuristic-gc.dist
+Merged into master as b97e88588fdf0cca1d5acb90d087e4391e24b617.
