@@ -1,17 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.x690: 1.0.0 -> 1.0.0post1
-Date: Wed, 27 Aug 2025 13:17:04 +0000
-Message-ID: <436923.r3159757298@nixpkgs.nixlore.dev>
-In-Reply-To: <436923@nixpkgs.nixlore.dev>
-References: <436923@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: git-branchless (Rust)
+Date: Wed, 27 Aug 2025 13:22:47 +0000
+Message-ID: <437051.c3228195361@nixpkgs.nixlore.dev>
+In-Reply-To: <437051@nixpkgs.nixlore.dev>
+References: <437051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436923#pullrequestreview-3159757298
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437051#issuecomment-3228195361
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Turns out it's actually easier to patch it downstream (than upstream) as Nixpkgs vendors dependencies before actually compiling. A tentative fix:
+- #437517
