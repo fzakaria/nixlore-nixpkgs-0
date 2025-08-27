@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: 2.23.6 -> 2.24.0
-Date: Wed, 27 Aug 2025 08:41:56 +0000
-Message-ID: <436981.c3227318124@nixpkgs.nixlore.dev>
-In-Reply-To: <436981@nixpkgs.nixlore.dev>
-References: <436981@nixpkgs.nixlore.dev>
+Subject: Re: xkeyboard-config: option `fkeys:basic_13-24` does not work
+Date: Wed, 27 Aug 2025 09:09:41 +0000
+Message-ID: <436730.c3227409096@nixpkgs.nixlore.dev>
+In-Reply-To: <436730@nixpkgs.nixlore.dev>
+References: <436730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436981#issuecomment-3227318124
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436730#issuecomment-3227409096
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Oh, it works! Thanks
+
+Then it is probably the hardware. I found out that it is a cheap copycat, so I am waiting for a refund
