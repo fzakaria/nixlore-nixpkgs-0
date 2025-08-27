@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solax_modbus: 2025.07.8b1 -> 2025.08.3
-Date: Wed, 27 Aug 2025 13:40:09 +0000
-Message-ID: <436645.merged.1756302009@nixpkgs.nixlore.dev>
-In-Reply-To: <436645@nixpkgs.nixlore.dev>
-References: <436645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nitpick: drop
+Date: Wed, 27 Aug 2025 13:40:14 +0000
+Message-ID: <436909.r3159849586@nixpkgs.nixlore.dev>
+In-Reply-To: <436909@nixpkgs.nixlore.dev>
+References: <436909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436645
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436909#pullrequestreview-3159849586
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de424731e6f64226bad1b5143cd89802701e5604.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
