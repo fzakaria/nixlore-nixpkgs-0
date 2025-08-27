@@ -1,15 +1,27 @@
-From: "harvidsen" <harvidsen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.oracledb
-Date: Wed, 27 Aug 2025 13:09:23 +0000
-Message-ID: <437487.c3228146210@nixpkgs.nixlore.dev>
-In-Reply-To: <437487@nixpkgs.nixlore.dev>
-References: <437487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-08-19 -> 2025-08-27
+Date: Wed, 27 Aug 2025 13:10:46 +0000
+Message-ID: <437506.c3228152147@nixpkgs.nixlore.dev>
+In-Reply-To: <437506@nixpkgs.nixlore.dev>
+References: <437506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437487#issuecomment-3228146210
-X-GitHub-Login: harvidsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437506#issuecomment-3228152147
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed in 6499992bd3498d95d5493a5913a091b769e2cfc8 by @pyrox0 🥇 Can confirm the build works on master now 👍
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437506`
+Commit: `28308359752fbc3b0516d56b7b6f09731a3ee875`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
