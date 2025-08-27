@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: require GitHub handle (documentation)
-Date: Wed, 27 Aug 2025 13:36:50 +0000
-Message-ID: <437469.r3159824341@nixpkgs.nixlore.dev>
-In-Reply-To: <437469@nixpkgs.nixlore.dev>
-References: <437469@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.oracledb
+Date: Wed, 27 Aug 2025 13:38:15 +0000
+Message-ID: <437487.c3228250375@nixpkgs.nixlore.dev>
+In-Reply-To: <437487@nixpkgs.nixlore.dev>
+References: <437487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437469#pullrequestreview-3159824341
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437487#issuecomment-3228250375
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Thanks. Linking the PR to create the reference for posterity: https://github.com/NixOS/nixpkgs/pull/436494
