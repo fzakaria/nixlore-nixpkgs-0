@@ -1,41 +1,51 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vuls: 0.33.3 -> 0.33.4
-Date: Wed, 27 Aug 2025 13:03:54 +0000
-Message-ID: <437509.patch.64139fbd4b24@nixpkgs.nixlore.dev>
-In-Reply-To: <437509@nixpkgs.nixlore.dev>
-References: <437509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeditor: 1.4.1 -> 1.4.5; add update script
+Date: Wed, 27 Aug 2025 13:04:32 +0000
+Message-ID: <437372.c3228129263@nixpkgs.nixlore.dev>
+In-Reply-To: <437372@nixpkgs.nixlore.dev>
+References: <437372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437509/commits/64139fbd4b248e5a5c91beac027a5d90c33cd5bf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437372#issuecomment-3228129263
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/future-architect/vuls/compare/v0.33.3...v0.33.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/future-architect/vuls/blob/refs/tags/v0.33.4/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 437372`
+Commit: [`36adb66c89240d70519b6c0cc98b81a4d4d50857`](https://github.com/NixOS/nixpkgs/commit/36adb66c89240d70519b6c0cc98b81a4d4d50857) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36adb66c89240d70519b6c0cc98b81a4d4d50857..pull/437372/head))
+Merge: [`0688c3f74f2dd8b0e9a64dbde150fc9d3508f4d1`](https://github.com/NixOS/nixpkgs/commit/0688c3f74f2dd8b0e9a64dbde150fc9d3508f4d1)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17267323240
+
 ---
- pkgs/by-name/vu/vuls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/vu/vuls/package.nix b/pkgs/by-name/vu/vuls/package.nix
-index 1c23853533f7..963b6eb1c17e 100644
---- a/pkgs/by-name/vu/vuls/package.nix
-+++ b/pkgs/by-name/vu/vuls/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGo124Module rec {
-   pname = "vuls";
--  version = "0.33.3";
-+  version = "0.33.4";
- 
-   src = fetchFromGitHub {
-     owner = "future-architect";
-     repo = "vuls";
-     tag = "v${version}";
--    hash = "sha256-sIsdXtvMoVi72eHGuJqGQz9dAb9OqAyYvbDT55dnJb8=";
-+    hash = "sha256-FPI62wuDcriNMCPkzEZXSlfpCwpQhw0QiZUAJ4OFgic=";
-     fetchSubmodules = true;
-   };
- 
+  :white_check_mark: 1 package built:
+
+- apkeditor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apkeditor
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- apkeditor
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- apkeditor
