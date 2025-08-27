@@ -1,13 +1,13 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: fix tests
-Date: Wed, 27 Aug 2025 20:49:24 +0000
-Message-ID: <437666.c3229702412@nixpkgs.nixlore.dev>
-In-Reply-To: <437666@nixpkgs.nixlore.dev>
-References: <437666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbom-tool: 4.1.0 -> 4.1.2
+Date: Wed, 27 Aug 2025 20:50:02 +0000
+Message-ID: <437629.c3229703898@nixpkgs.nixlore.dev>
+In-Reply-To: <437629@nixpkgs.nixlore.dev>
+References: <437629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437666#issuecomment-3229702412
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437629#issuecomment-3229703898
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 437666`
-Commit: `30b1371c96f0c070157caa6202f4de0f8570551f`
+Command: `nixpkgs-review pr 437629`
+Commit: `5b33931290890391db659ea418102a135135d1fb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
+- sbom-tool
