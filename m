@@ -1,39 +1,66 @@
-From: "Sam Pointon" <sampointon@gmail.com>
+From: "amuttsch" <amuttsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: enable limit-on-update/delete
-Date: Wed, 27 Aug 2025 13:23:46 +0000
-Message-ID: <437519.patch.4d58f8e4351a@nixpkgs.nixlore.dev>
-In-Reply-To: <437519@nixpkgs.nixlore.dev>
-References: <437519@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_healthchecks_3.9_=E2=86=92_3.11?=
+Date: Wed, 27 Aug 2025 13:23:51 +0000
+Message-ID: <437520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437519/commits/4d58f8e4351afaaeb6d8ad2cd6bb4586f04d3359
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437520
+X-GitHub-Login: amuttsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Limit-on-update/delete is useful for, amongst other things, bounding the
-amount of work done in a single SQL statement. It is not enabled by
-upstream by default, but Debian does enable it.
+### Nixpkgs version
 
-Because the parser generator doesn't receive NIX_CFLAGS_COMPILE, the
-setting has to go through the --enable-update-limit configure flag.
-Maybe in the future, if this derivation moves to e.g. CFLAGS, this
-feature enablement can be made uniform with the others.
+- Unstable (25.11)
+
+### Package name
+
+healthchecks
+
+### Upstream version
+
+3.11
+
+### Nixpkgs version
+
+3.9
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Version 3.9 depended on [python313Packages.fido2](https://search.nixos.org/packages?channel=unstable&query=fido2) version 1.2, which got updated to 2.0. This introduced a breaking change that prevents healthchecks 3.9 from starting:
+
+```
+AttributeError: module 'fido2.features' has no attribute 'webauthn_json_mapping'
+```
+
+Version 3.11 fixes this and depends on fido2 version 2.0
+
+### Notify maintainers
+
+@phaer 
+
 ---
- pkgs/development/libraries/sqlite/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index f8722d6cd3d1..54b4ef4557f2 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -83,6 +83,8 @@ stdenv.mkDerivation rec {
-     "--includedir=${placeholder "dev"}/include"
-     "--libdir=${placeholder "out"}/lib"
-     (if stdenv.hostPlatform.isStatic then "--disable-tcl" else "--with-tcl=${lib.getLib tcl}/lib")
-+    # Enabling limit-on-update/delete by adding -DSQLITE_ENABLE_UPDATE_DELETE_LIMIT to NIX_CFLAGS_COMPILE does not work: the lemon parser generator (built early in buildPhase) doesn't receive the flag when it's invoked, as it's not been wrapped with Nix magic.
-+    "--enable-update-limit"
-   ]
-   ++ lib.optional (!interactive) "--disable-readline"
-   # autosetup only looks up readline.h in predefined set of directories.
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437520
