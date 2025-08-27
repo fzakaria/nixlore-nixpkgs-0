@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xkeyboard-config: option `fkeys:basic_13-24` does not work
-Date: Wed, 27 Aug 2025 09:09:41 +0000
-Message-ID: <436730.c3227409096@nixpkgs.nixlore.dev>
-In-Reply-To: <436730@nixpkgs.nixlore.dev>
-References: <436730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.visualstudiotoolsforunity.vstuc: 1.1.2 -> 1.1.3
+Date: Wed, 27 Aug 2025 10:07:55 +0000
+Message-ID: <436953.c3227588683@nixpkgs.nixlore.dev>
+In-Reply-To: <436953@nixpkgs.nixlore.dev>
+References: <436953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436730#issuecomment-3227409096
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436953#issuecomment-3227588683
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it works! Thanks
-
-Then it is probably the hardware. I found out that it is a cheap copycat, so I am waiting for a refund
+@NixOS/nixpkgs-merge-bot merge
