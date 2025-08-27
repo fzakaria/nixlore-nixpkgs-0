@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.26.1 -> 0.27.0
-Date: Wed, 27 Aug 2025 01:09:26 +0000
-Message-ID: <435290.merged.1756256966@nixpkgs.nixlore.dev>
-In-Reply-To: <435290@nixpkgs.nixlore.dev>
-References: <435290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: bump elisp packages
+Date: Wed, 27 Aug 2025 01:15:27 +0000
+Message-ID: <435408.c3226362848@nixpkgs.nixlore.dev>
+In-Reply-To: <435408@nixpkgs.nixlore.dev>
+References: <435408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435290
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435408#issuecomment-3226362848
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c202d26483c5ccf3cb95e0053163facde9f047e.
+Some fixed have been made by upstreams so I did another bump.
