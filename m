@@ -1,61 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_immich_1.138.1_=E2=86=92_1.140.1?=
-Date: Wed, 27 Aug 2025 02:28:49 +0000
-Message-ID: <436076.c3226532927@nixpkgs.nixlore.dev>
-In-Reply-To: <436076@nixpkgs.nixlore.dev>
-References: <436076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach: use nss-esr (3.112.x) for 140esr (and older)
+Date: Wed, 27 Aug 2025 05:40:37 +0000
+Message-ID: <436130.rc2302881027@nixpkgs.nixlore.dev>
+In-Reply-To: <436130.rc2295723635@nixpkgs.nixlore.dev>
+References: <436130@nixpkgs.nixlore.dev> <436130.rc2295723635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436076#issuecomment-3226532927
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436130#discussion_r2302881027
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's how to build immich-web:
-```nix
-stdenv.mkDerivation rec {
-  pname = "immich-web";
-  version = "1.139.4";
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+> @@ -577,7 +577,7 @@ buildStdenv.mkDerivation {
+>        xorg.xorgproto
+>        zlib
+>        (
+> -        if (lib.versionAtLeast version "129") then nss_latest else nss_esr # 3.90
+> +        if (lib.versionAtLeast version "141") then nss_latest else nss_esr # 3.90
 
-  src = fetchFromGitHub {
-    owner = "immich-app";
-    repo = "immich";
-    tag = "v${version}";
-    hash = "sha256-xPrEWKbvC9o/093+PVqchZDehnZUQLVxsFhmdBzGrW0=";
-  };
-
-  pnpmDeps = pnpm_10.fetchDeps {
-    pname = "immich";
-    inherit version src;
-    fetcherVersion = 2;
-    hash = "sha256-DIcUKuU+ToRh/kSLcs4ZEHy7zhFir2nlbRx+/kMagrA=";
-  };
-
-  nativeBuildInputs = [
-    nodejs
-    pnpm_10
-    pnpm_10.configHook
-  ];
-
-  buildPhase = ''
-    runHook preBuild
-
-    pnpm --filter @immich/sdk build
-    pnpm --filter immich-web build
-
-    runHook postBuild
-  '';
-
-  installPhase = ''
-    runHook preInstall
-
-    cd web
-    cp -r build $out
-
-    runHook postInstall
-  '';
-}
-```
-We used to set `env.npm_config_build_from_source = "true"` but I don't see an equivalent option for pnpm (c.f. https://github.com/orgs/pnpm/discussions/5665). Any ideas?
-We can maybe keep using the `npmBuildHook` if we copy around the sdk etc. but pnpm workspaces only work with pnpm.
+Removed.  Apparently it's difficult to keep the comment up to date.
