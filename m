@@ -1,17 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
-Date: Wed, 27 Aug 2025 08:59:33 +0000
-Message-ID: <437085.r3158956927@nixpkgs.nixlore.dev>
-In-Reply-To: <437085@nixpkgs.nixlore.dev>
-References: <437085@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: unityhub-fhs-env causes font rendering issues
+Date: Wed, 27 Aug 2025 09:01:14 +0000
+Message-ID: <437455.c3227380889@nixpkgs.nixlore.dev>
+In-Reply-To: <437455@nixpkgs.nixlore.dev>
+References: <437455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#pullrequestreview-3158956927
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437455#issuecomment-3227380889
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, this should probably be changed to list the GitHub information as mandatory:
+I can confirm that the issue is a regression caused by https://github.com/NixOS/nixpkgs/commit/c278dfd3e770e97bc5448be9dd253cff9c3455cf
 
-https://github.com/NixOS/nixpkgs/blob/3d69664915d24c8942afceb49311f85b1d7f1cc3/maintainers/maintainer-list.nix#L5-L12
+Removing those packages from the fhs env resolves the issue
