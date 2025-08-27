@@ -1,15 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ofxclient: drop
-Date: Wed, 27 Aug 2025 16:20:44 +0000
-Message-ID: <436948.c3228887940@nixpkgs.nixlore.dev>
-In-Reply-To: <436948@nixpkgs.nixlore.dev>
-References: <436948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sisco.lv2: drop
+Date: Wed, 27 Aug 2025 16:23:33 +0000
+Message-ID: <436947.rc2304563284@nixpkgs.nixlore.dev>
+In-Reply-To: <436947.patch.0d2ad193e62c@nixpkgs.nixlore.dev>
+References: <436947@nixpkgs.nixlore.dev> <436947.patch.0d2ad193e62c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436948#issuecomment-3228887940
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436947#discussion_r2304563284
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordGrimmauld I meant is it worth to drop `ledger-autosync` to get `ofxclient` dropped, I dont know how much `ledget-autosync` may be used
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2105,6 +2105,7 @@ mapAliases {
+>    silc_server = throw "'silc_server' has been removed because it is unmaintained"; # Added 2025-05-12
+>    silc_client = throw "'silc_client' has been removed because it is unmaintained"; # Added 2025-05-12
+>    siproxd = throw "'siproxd' has been removed as it was unmaintained and incompatible with newer libosip versions"; # Added 2025-05-18
+> +  sisco.lv2 = throw "'sisco.lv2' has been removed at is was unmaintained and broken"; # Added 2025-08-26
+
+```suggestion
+  sisco.lv2 = throw "'sisco.lv2' has been removed as it was unmaintained and broken"; # Added 2025-08-26
+```
+typo?
