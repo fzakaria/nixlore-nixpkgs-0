@@ -1,46 +1,45 @@
-From: "K900" <me@0upti.me>
+From: "Zebreus" <zebreus@zebre.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] bcachefs-tools: 1.37.1 -> 1.37.2
-Date: Wed, 27 Aug 2025 08:49:58 +0000
-Message-ID: <437452.patch.4357306f8a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] bcachefs-tools: 1.37.2 -> 1.37.3
+Date: Wed, 27 Aug 2025 08:49:59 +0000
+Message-ID: <437452.patch.7863003a3600@nixpkgs.nixlore.dev>
 In-Reply-To: <437452@nixpkgs.nixlore.dev>
 References: <437452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437452/commits/4357306f8a494c3075fe872ef9e8f52ba3f6cdab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437452/commits/7863003a360063c96d694b76b89e8c9144bae539
 X-GitHub-Login: darkprof83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/koverstreet/bcachefs-tools/compare/v1.37.1...v1.37.2
-(cherry picked from commit 333ffeb214de35874611f1bf7277467835e019d6)
+(cherry picked from commit b51ded454776e40350811f867b064f8d341e6f59)
 ---
  pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index cd0e5ccdf6c0..ae7d54d1fb08 100644
+index ae7d54d1fb08..7e0844ea90a3 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
 @@ -29,18 +29,18 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "bcachefs-tools";
--  version = "1.37.1";
-+  version = "1.37.2";
+-  version = "1.37.2";
++  version = "1.37.3";
  
    src = fetchFromGitHub {
      owner = "koverstreet";
      repo = "bcachefs-tools";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-6w7Ig6wJKmWxkS730CZKFkEqefIQDJI+OJHPPJ3aPEk=";
-+    hash = "sha256-q0/WRO52KZr/7ogZ+xb3UxpBB3Y63Ti1mwkDwypP2iw=";
+-    hash = "sha256-q0/WRO52KZr/7ogZ+xb3UxpBB3Y63Ti1mwkDwypP2iw=";
++    hash = "sha256-cFqjht3mNzvvd9itIkc271iYfb2sfezWtC98jz0vD+I=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
      inherit (finalAttrs) src;
--    hash = "sha256-mNexPIDeUwJYKsM8Hzeh5opfLk9Wf4bHRlwUZLnLAKo=";
-+    hash = "sha256-UqpznSuuSXCzoNovOrLhWcuiOtkyY9iM2Uu0g9J7ZZE=";
+-    hash = "sha256-UqpznSuuSXCzoNovOrLhWcuiOtkyY9iM2Uu0g9J7ZZE=";
++    hash = "sha256-ivJntxMIx8R2ytCr1ja2pQIXqjkQ12w9OhVh5YWsFFM=";
    };
  
    postPatch = ''
