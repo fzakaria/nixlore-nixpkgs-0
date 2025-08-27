@@ -1,88 +1,30 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/69] python3Packages.kivy: Small improvements
-Date: Wed, 27 Aug 2025 03:56:30 +0000
-Message-ID: <437376.patch.7e34e7d6db43@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/69] nixos/gotenberg: allow another syscall which caused a coredump while doing further testing
+Date: Wed, 27 Aug 2025 03:56:31 +0000
+Message-ID: <437376.patch.cb12d1512442@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/7e34e7d6db43268ee3982b8951d71efa2b6a58e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/cb12d1512442e1acf979ced0f59e83b07eb00117
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Get guaranteed-correct output of mtdev with library file via lib.getLib
-- Move all environment variables into env attrset
-- Drop meta-wide "with lib"
 ---
- .../python-modules/kivy/default.nix           | 40 ++++++++++---------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+ nixos/modules/services/misc/gotenberg.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
-index 84488c615402..3eff452ef759 100644
---- a/pkgs/development/python-modules/kivy/default.nix
-+++ b/pkgs/development/python-modules/kivy/default.nix
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-   ''
-   + lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace kivy/lib/mtdev.py \
--      --replace-fail "LoadLibrary('libmtdev.so.1')" "LoadLibrary('${mtdev}/lib/libmtdev.so.1')"
-+      --replace-fail "LoadLibrary('libmtdev.so.1')" "LoadLibrary('${lib.getLib mtdev}/lib/libmtdev.so.1')"
-   '';
+diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
+index de8c7805673c..e9a6388b970b 100644
+--- a/nixos/modules/services/misc/gotenberg.nix
++++ b/nixos/modules/services/misc/gotenberg.nix
+@@ -342,6 +342,7 @@ in
+           "@system-service"
+           "@chown"
+           "@pkey" # required by chromium or it crashes
++          "mincore"
+         ];
+         SystemCallArchitectures = "native";
  
-   build-system = [
-@@ -95,20 +95,24 @@ buildPythonPackage rec {
-     filetype
-   ];
- 
--  KIVY_NO_CONFIG = 1;
--  KIVY_NO_ARGS = 1;
--  KIVY_NO_FILELOG = 1;
--  # prefer pkg-config over hardcoded framework paths
--  USE_OSX_FRAMEWORKS = 0;
--  # work around python distutils compiling C++ with $CC (see issue #26709)
--  env.NIX_CFLAGS_COMPILE = toString (
--    lib.optionals stdenv.cc.isGNU [
--      "-Wno-error=incompatible-pointer-types"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
--    ]
--  );
-+  env = {
-+    KIVY_NO_CONFIG = 1;
-+    KIVY_NO_ARGS = 1;
-+    KIVY_NO_FILELOG = 1;
-+
-+    # prefer pkg-config over hardcoded framework paths
-+    USE_OSX_FRAMEWORKS = 0;
-+
-+    # work around python distutils compiling C++ with $CC (see issue #26709)
-+    NIX_CFLAGS_COMPILE = toString (
-+      lib.optionals stdenv.cc.isGNU [
-+        "-Wno-error=incompatible-pointer-types"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+        "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
-+      ]
-+    );
-+  };
- 
-   /*
-     We cannot run tests as Kivy tries to import itself before being fully
-@@ -117,11 +121,11 @@ buildPythonPackage rec {
-   doCheck = false;
-   pythonImportsCheck = [ "kivy" ];
- 
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/kivy/kivy/releases/tag/${src.tag}";
-     description = "Library for rapid development of hardware-accelerated multitouch applications";
-     homepage = "https://github.com/kivy/kivy";
--    license = licenses.mit;
--    maintainers = with maintainers; [ risson ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ risson ];
-   };
- }
