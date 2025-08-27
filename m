@@ -1,10 +1,12 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
-Date: Wed, 27 Aug 2025 14:07:07 +0000
-Message-ID: <437531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qemu-qmp: init at 0.0.3
+Date: Wed, 27 Aug 2025 14:07:08 +0000
+Message-ID: <437531.patch.7aa0280e7e0f@nixpkgs.nixlore.dev>
+In-Reply-To: <437531@nixpkgs.nixlore.dev>
+References: <437531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531/commits/7aa0280e7e0f96eadf2f33810ad48ec409b6960f
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,68 @@ Content-Transfer-Encoding: 8bit
 
 Package for interactive communications with QEMU.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
 ---
+ .../python-modules/qemu-qmp/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qemu-qmp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437531
-base-commit: 9654fb4c3be34935ef5ae0af2f587cf13671270a
+diff --git a/pkgs/development/python-modules/qemu-qmp/default.nix b/pkgs/development/python-modules/qemu-qmp/default.nix
+new file mode 100644
+index 000000000000..48fe24d08612
+--- /dev/null
++++ b/pkgs/development/python-modules/qemu-qmp/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitLab,
++  setuptools,
++  setuptools-scm,
++}:
++
++buildPythonPackage rec {
++  pname = "qemu-qmp";
++  version = "0.0.3";
++  pyproject = true;
++
++  src = fetchFromGitLab {
++    owner = "qemu-project";
++    repo = "python-qemu-qmp";
++    tag = "v${version}";
++    hash = "sha256-NOtBea81hv+swJyx8Mv2MIqoK4/K5vyMiN12hhDEpJY=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  pythonImportsCheck = [ "qemu.qmp" ];
++
++  meta = {
++    description = "Asyncio library for communicating with QEMU Monitor Protocol (“QMP”) servers";
++    # no changelog, included in the README of the homepage
++    homepage = "https://gitlab.com/qemu-project/python-qemu-qmp";
++    license = with lib.licenses; [
++      lgpl2Plus
++      gpl2Only
++    ];
++
++    maintainers = with lib.maintainers; [ brianmcgillion ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a96dff3fb2c4..5c14aa555ada 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15333,6 +15333,8 @@ self: super: with self; {
+ 
+   qemu = callPackage ../development/python-modules/qemu { qemu = pkgs.qemu; };
+ 
++  qemu-qmp = callPackage ../development/python-modules/qemu-qmp { };
++
+   qgrid = callPackage ../development/python-modules/qgrid { };
+ 
+   qiling = callPackage ../development/python-modules/qiling { };
