@@ -1,21 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4brains: init at 1.1.0
-Date: Wed, 27 Aug 2025 14:45:27 +0000
-Message-ID: <436597.r3160141310@nixpkgs.nixlore.dev>
-In-Reply-To: <436597@nixpkgs.nixlore.dev>
-References: <436597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
+Date: Wed, 27 Aug 2025 14:47:08 +0000
+Message-ID: <436676.rc2304188837@nixpkgs.nixlore.dev>
+In-Reply-To: <436676.rc2303794842@nixpkgs.nixlore.dev>
+References: <436676@nixpkgs.nixlore.dev> <436676.rc2303794842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436597#pullrequestreview-3160141310
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2304188837
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/piliplus/pubspec.lock.json b/pkgs/by-name/pi/piliplus/pubspec.lock.json
 
-Nice, this looks really good now. Works on my computer (x64 Linux)
-https://github.com/user-attachments/assets/8aa9347e-3c11-4867-9f57-fec95cff5b81
-https://github.com/user-attachments/assets/d7eab0d5-b7ba-43eb-afaf-066520ca6875
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+I think it is worth discussing and working on with more people. We should open a tracking issue dedicated for this problem like that `Cargo.lock` issue instead of discussing it here.
