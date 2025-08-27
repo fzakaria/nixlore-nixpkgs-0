@@ -1,52 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] snapcraft: 8.10.2 -> 8.11.2
-Date: Wed, 27 Aug 2025 18:33:38 +0000
-Message-ID: <437557.c3229314985@nixpkgs.nixlore.dev>
-In-Reply-To: <437557@nixpkgs.nixlore.dev>
-References: <437557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-shared-session-scope: fix compatibility with pytest-xdist 3.7.0
+Date: Wed, 27 Aug 2025 18:33:58 +0000
+Message-ID: <437613.r3161301003@nixpkgs.nixlore.dev>
+In-Reply-To: <437613@nixpkgs.nixlore.dev>
+References: <437613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437557#issuecomment-3229314985
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437613#pullrequestreview-3161301003
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437557`
-Commit: `7774e4198206cddc7b6ad4bc3d91c10fb865a870`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-archives
-- python312Packages.craft-archives.dist
-- python312Packages.craft-grammar
-- python312Packages.craft-grammar.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python312Packages.craft-providers
-- python312Packages.craft-providers.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-archives
-- python313Packages.craft-archives.dist
-- python313Packages.craft-grammar
-- python313Packages.craft-grammar.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- python313Packages.craft-providers
-- python313Packages.craft-providers.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
