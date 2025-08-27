@@ -1,27 +1,51 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
-Date: Wed, 27 Aug 2025 14:15:28 +0000
-Message-ID: <436676.rc2304074136@nixpkgs.nixlore.dev>
-In-Reply-To: <436676.rc2303768254@nixpkgs.nixlore.dev>
-References: <436676@nixpkgs.nixlore.dev> <436676.rc2303768254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-desktop: 2025.7.0 -> 2025.8.1
+Date: Wed, 27 Aug 2025 14:21:00 +0000
+Message-ID: <436873.c3228412932@nixpkgs.nixlore.dev>
+In-Reply-To: <436873@nixpkgs.nixlore.dev>
+References: <436873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2304074136
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436873#issuecomment-3228412932
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/piliplus/package.nix b/pkgs/by-name/pi/piliplus/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  alsa-lib,
-> +  mpv-unwrapped,
-> +  libplacebo,
-> +}:
-> +
-> +let
-> +  version = "1.1.4.1";
-> +  rev = "288d554de9bd79ed52582d95517a3d2ea59e6e06";
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/pull/436676#discussion_r2297159971
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 436873`
+Commit: [`72be82be05ca64b49923bbc193a457f358b26353`](https://github.com/NixOS/nixpkgs/commit/72be82be05ca64b49923bbc193a457f358b26353) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72be82be05ca64b49923bbc193a457f358b26353..pull/436873/head))
+Merge: [`6d41042b85e53ec2be747ce57cee53b088f70b48`](https://github.com/NixOS/nixpkgs/commit/6d41042b85e53ec2be747ce57cee53b088f70b48)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17268622008
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
