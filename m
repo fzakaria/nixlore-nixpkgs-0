@@ -1,31 +1,22 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Wed, 27 Aug 2025 14:05:28 +0000
-Message-ID: <427944.c3228355612@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 14:08:24 +0000
+Message-ID: <427944.r3159965068@nixpkgs.nixlore.dev>
 In-Reply-To: <427944@nixpkgs.nixlore.dev>
 References: <427944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#issuecomment-3228355612
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#pullrequestreview-3159965068
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating gfx9 section of default targets list to:
-
-```
-      "9-generic" # will handle all Vega variants
-      # "900" # MI25, Vega 56/64
-      # "902" # Vega 8
-      # "909" # Renoir Vega APU
-      # "90c" # Renoir Vega APU
-      # Past this point cards need their own kernels for perf despite gfx9-generic compat
-      "906" # MI50/60, Radeon VII - adds dot product & mixed precision FMA ops
-      "908" # MI100 - adds MFMA (matrix fused multiply-add) ops
-      "90a" # MI210/MI250 - additional MFMA variants
-      # "9-4-generic" - since only 942 is valid for 6.4 target it directly
-      # 940/1 - never released publicly, maybe HPE cray specific MI3xx?
-      "942" # MI300A/X, MI325X
-      # "950" #  MI350X TODO: Expected in ROCm 7.x
-```
+The PR's base branch is set to `staging`, but 106 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 8a1999ecbe03b7a745018d35edecd1394e6cd724 63e4bb671d9b6a71a72c30c909e0ee88c888dcae
+  git push --force-with-lease
+  ```
