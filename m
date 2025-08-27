@@ -1,15 +1,27 @@
-From: "Jaakkonen" <Jaakkonen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: PDM
-Date: Wed, 27 Aug 2025 15:32:10 +0000
-Message-ID: <437510.c3228695690@nixpkgs.nixlore.dev>
-In-Reply-To: <437510@nixpkgs.nixlore.dev>
-References: <437510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flac: build from tarball; always enable man pages
+Date: Wed, 27 Aug 2025 15:32:17 +0000
+Message-ID: <437543.rc2304368977@nixpkgs.nixlore.dev>
+In-Reply-To: <437543.rc2304348775@nixpkgs.nixlore.dev>
+References: <437543@nixpkgs.nixlore.dev> <437543.rc2304348775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437510#issuecomment-3228695690
-X-GitHub-Login: Jaakkonen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437543#discussion_r2304368977
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created https://github.com/NixOS/nixpkgs/pull/437553 for this
+> diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
+> @@ -10,17 +10,17 @@
+> [...]
+> -    repo = "flac";
+> -    tag = finalAttrs.version;
+> -    hash = "sha256-B6XRai5UOAtY/7JXNbI3YuBgazi1Xd2ZOs6vvLq9LIs=";
+> +  # Building from tarball instead of GitHub to include pre-built manpages.
+> +  # This prevents huge numbers of rebuilds for pandoc / haskell-updates.
+> +  # It also enables manpages for platforms where pandoc is not available.
+> +  src = fetchzip {
+> +    url = "https://ftp.osuosl.org/pub/xiph/releases/flac/flac-${finalAttrs.version}.tar.xz";
+
+The redirect also works with the filename appended, so went with that.
