@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.13-azure-multiapi-storage
-Date: Wed, 27 Aug 2025 07:18:08 +0000
-Message-ID: <437044.c3227063764@nixpkgs.nixlore.dev>
-In-Reply-To: <437044@nixpkgs.nixlore.dev>
-References: <437044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.toList: fix typo in docs
+Date: Wed, 27 Aug 2025 07:37:41 +0000
+Message-ID: <436837.r3158714610@nixpkgs.nixlore.dev>
+In-Reply-To: <436837@nixpkgs.nixlore.dev>
+References: <436837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437044#issuecomment-3227063764
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436837#pullrequestreview-3158714610
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to open an issue, I'm not working on this right now.
+Approved.
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
