@@ -1,40 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xml2rfc: 3.30.0 -> 3.30.1
-Date: Wed, 27 Aug 2025 11:49:58 +0000
-Message-ID: <437486.patch.bacc1d0f7768@nixpkgs.nixlore.dev>
-In-Reply-To: <437486@nixpkgs.nixlore.dev>
-References: <437486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.48.0 -> 2.49.0
+Date: Wed, 27 Aug 2025 11:50:58 +0000
+Message-ID: <437447.c3227880416@nixpkgs.nixlore.dev>
+In-Reply-To: <437447@nixpkgs.nixlore.dev>
+References: <437447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437486/commits/bacc1d0f77686be79464b917d204ad869b14bbe9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437447#issuecomment-3227880416
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
-index bfe2b0aafe27..6eda5ed586e1 100644
---- a/pkgs/development/python-modules/xml2rfc/default.nix
-+++ b/pkgs/development/python-modules/xml2rfc/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "xml2rfc";
--  version = "3.30.0";
-+  version = "3.30.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "ietf-tools";
-     repo = "xml2rfc";
-     tag = "v${version}";
--    hash = "sha256-cadhcrYHneFA33UNy0nnEi7bk2UupXhp85pxNqAb8t4=";
-+    hash = "sha256-QnsAm4ezDUBv/ogYIBn2FBUaYZlPNFgVrtbeGAAzwcs=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437447`
+Commit: `8337fead5e0b4852fe4c7d14128427d314a56547`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
