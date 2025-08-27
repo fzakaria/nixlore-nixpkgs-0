@@ -1,15 +1,52 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: backport a triton 2.4 support patch
-Date: Wed, 27 Aug 2025 19:44:03 +0000
-Message-ID: <436960.closed.1756323843@nixpkgs.nixlore.dev>
-In-Reply-To: <436960@nixpkgs.nixlore.dev>
-References: <436960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-heuristic-gc: bump to nix 2.30
+Date: Wed, 27 Aug 2025 20:03:04 +0000
+Message-ID: <437035.c3229579187@nixpkgs.nixlore.dev>
+In-Reply-To: <437035@nixpkgs.nixlore.dev>
+References: <437035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436960
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437035#issuecomment-3229579187
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437035`
+Commit: `192675ff856711703a4874cddb8a26663a62d15b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
