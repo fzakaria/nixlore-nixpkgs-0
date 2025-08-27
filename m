@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers/README.md: clarify maintainer removal
-Date: Wed, 27 Aug 2025 18:55:49 +0000
-Message-ID: <437434.rc2305041625@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 19:01:01 +0000
+Message-ID: <437434.rc2305053186@nixpkgs.nixlore.dev>
 In-Reply-To: <437434.rc2304869850@nixpkgs.nixlore.dev>
 References: <437434@nixpkgs.nixlore.dev> <437434.rc2304869850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434#discussion_r2305041625
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434#discussion_r2305053186
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -Maintainers who have become inactive on a given package can be removed.
 > +Maintainers who have become inactive can be removed.
 
-> I would rather like to move _away_ from "build failures as issues", because that just creates a ton of issues already.
-
-I second that. It's also incredibly prone to getting a huge number of duplicate issues with hacky workarounds on a per-package basis when often there is some more core change that's needed.
+What would be a alternative, sending a email to the maintainers?
