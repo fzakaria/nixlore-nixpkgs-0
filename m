@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyshp: 3.0.0 -> 3.0.1
-Date: Wed, 27 Aug 2025 12:03:03 +0000
-Message-ID: <437490.patch.5d32ace785cc@nixpkgs.nixlore.dev>
-In-Reply-To: <437490@nixpkgs.nixlore.dev>
-References: <437490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lsprotocol: split 2023/2025 and use 2023 by default
+Date: Wed, 27 Aug 2025 12:05:56 +0000
+Message-ID: <437306.c3227920167@nixpkgs.nixlore.dev>
+In-Reply-To: <437306@nixpkgs.nixlore.dev>
+References: <437306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437490/commits/5d32ace785cc338e4e7d831a989721b95c41764f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437306#issuecomment-3227920167
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyshp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyshp/default.nix b/pkgs/development/python-modules/pyshp/default.nix
-index 7811afc42edd..239113899107 100644
---- a/pkgs/development/python-modules/pyshp/default.nix
-+++ b/pkgs/development/python-modules/pyshp/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyshp";
--  version = "3.0.0";
-+  version = "3.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "GeospatialPython";
-     repo = "pyshp";
-     tag = version;
--    hash = "sha256-bN6n/cHuhoJPP2N9hcaPY87QgLNDSNdjHkpmyjO/+70=";
-+    hash = "sha256-/ziHRjMwzQe3rnMZW9FTT0fyFDPWSv+Tm+tNG67t4gE=";
-   };
- 
-   build-system = [ hatchling ];
+I decided to just rollback the version of lsprotocol we're using to the 2023 variant, but provide the 2025 variant for future packages. `python-lsp-ruff` is the only package that will build with the 2025 variant, but I still expect it to fail at runtime with the latest update.
