@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghmap: 1.0.3 -> 1.0.4
-Date: Wed, 27 Aug 2025 20:40:22 +0000
-Message-ID: <437628.merged.1756327222@nixpkgs.nixlore.dev>
-In-Reply-To: <437628@nixpkgs.nixlore.dev>
-References: <437628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.9.5 -> 1.9.6
+Date: Wed, 27 Aug 2025 20:40:36 +0000
+Message-ID: <437640.c3229681056@nixpkgs.nixlore.dev>
+In-Reply-To: <437640@nixpkgs.nixlore.dev>
+References: <437640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437628
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437640#issuecomment-3229681056
+X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2bae4da762b76f3680e9cc0031993f9b0be609b.
+@NixOS/nixpkgs-merge-bot merge
