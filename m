@@ -1,28 +1,39 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal_1_17: init at 1.17.1
-Date: Wed, 27 Aug 2025 14:11:18 +0000
-Message-ID: <437526.rc2304062664@nixpkgs.nixlore.dev>
-In-Reply-To: <437526.rc2304022147@nixpkgs.nixlore.dev>
-References: <437526@nixpkgs.nixlore.dev> <437526.rc2304022147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.14.3 -> 2025.15
+Date: Wed, 27 Aug 2025 14:14:09 +0000
+Message-ID: <437524.c3228388275@nixpkgs.nixlore.dev>
+In-Reply-To: <437524@nixpkgs.nixlore.dev>
+References: <437524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437526#discussion_r2304062664
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437524#issuecomment-3228388275
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -328,5 +328,13 @@ rec {
->      doCheck = false;
->    };
->  
-> +  crystal_1_17 = generic {
-> +    version = "1.17.1";
-> +    sha256 = "sha256-+wHhozPhpIsfQy1Lw+V48zvuWCfXzT4IC9KA1AU/DLw=";
-> +    binary = binaryCrystal_1_10;
-> +    llvmPackages = llvmPackages_18;
+## `nixpkgs-review` result
 
-Thank you for the input. I chose LLVM 18 because I saw [an upstream commit](https://github.com/crystal-lang/crystal/commit/c2d1a017368bde7cd84db910a69a36cfd7cbfbae#diff-e53dfbfffe62ae3c0b411b3938ccffa9fb6a2ecc565f55785ef8daa756631a6bR22) that seemed to depend on older versions(11 -> 18 -> 11).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-However, it would be great if a newer version works too. 👍
+Command: `nixpkgs-review pr 437524`
+Commit: `8d547ed606f176317e4420fd0cd85179463720ad`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- shader-slang
+- shader-slang.debug
+- shader-slang.dev
+- shader-slang.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- shader-slang
+- shader-slang.dev
+- shader-slang.doc
