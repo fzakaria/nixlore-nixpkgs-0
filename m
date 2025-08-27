@@ -1,55 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/69] mdcat: fix compilation
-Date: Wed, 27 Aug 2025 03:56:32 +0000
-Message-ID: <437376.patch.e02dbaf60588@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/69] python3Packages.bluecurrent-api: 1.2.4 -> 1.3.1
+Date: Wed, 27 Aug 2025 03:56:33 +0000
+Message-ID: <437376.patch.66acc8301e53@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/e02dbaf605886eea0bc1eebcda25f273f4da8932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/66acc8301e53b20e2f33c6c72377d97687154757
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/mdcat/default.nix     |  4 ++++
- pkgs/tools/text/mdcat/fix-clippy.diff | 14 ++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/tools/text/mdcat/fix-clippy.diff
+ pkgs/development/python-modules/bluecurrent-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index c58582acda4f..dda3a3977cc4 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -22,6 +22,10 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-j6BFXx5cyjE3+fo1gGKlqpsxrm3i9HfQ9tJGNNjjLwo=";
+diff --git a/pkgs/development/python-modules/bluecurrent-api/default.nix b/pkgs/development/python-modules/bluecurrent-api/default.nix
+index dc42e6e2266d..33e250cbe4cd 100644
+--- a/pkgs/development/python-modules/bluecurrent-api/default.nix
++++ b/pkgs/development/python-modules/bluecurrent-api/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bluecurrent-api";
+-  version = "1.2.4";
++  version = "1.3.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "bluecurrent";
+     repo = "HomeAssistantAPI";
+     tag = "v${version}";
+-    hash = "sha256-NirWs06CkiSE3HPomQwBmX+XFhBxsM6ffE72mvlfxoY=";
++    hash = "sha256-PX0pD7X0o7OVtlz4Q5KuDBH83jtTaIdMnuLvAMTP8+U=";
    };
  
-+  patches = [
-+    ./fix-clippy.diff
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     asciidoctor
-diff --git a/pkgs/tools/text/mdcat/fix-clippy.diff b/pkgs/tools/text/mdcat/fix-clippy.diff
-new file mode 100644
-index 000000000000..d54b75ffd581
---- /dev/null
-+++ b/pkgs/tools/text/mdcat/fix-clippy.diff
-@@ -0,0 +1,14 @@
-+diff --git a/pulldown-cmark-mdcat/src/terminal/osc.rs b/pulldown-cmark-mdcat/src/terminal/osc.rs
-+index 8fa2db6..dc2a2da 100644
-+--- a/pulldown-cmark-mdcat/src/terminal/osc.rs
-++++ b/pulldown-cmark-mdcat/src/terminal/osc.rs
-+@@ -20,9 +20,6 @@ pub fn write_osc<W: Write + ?Sized>(writer: &mut W, command: &str) -> Result<()>
-+     Ok(())
-+ }
-+ 
-+-#[derive(Debug, PartialEq, Eq, Copy, Clone)]
-+-pub struct Osc8Links;
-+-
-+ /// Whether the given `url` needs to get an explicit host.
-+ ///
-+ /// [OSC 8] links require that `file://` URLs give an explicit hostname, as
+   build-system = [ setuptools ];
