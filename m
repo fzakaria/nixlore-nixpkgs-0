@@ -1,12 +1,12 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/69] chow-tape-model: fix build
-Date: Wed, 27 Aug 2025 03:56:05 +0000
-Message-ID: <437376.patch.8e4573ca7e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/69] chow-kick: fix build
+Date: Wed, 27 Aug 2025 03:56:06 +0000
+Message-ID: <437376.patch.2b46d0d02a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/8e4573ca7e6f4fd82600de7245003d4f1401a875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/2b46d0d02a6a0edc24054ab5f57df22ef2cd162d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +15,26 @@ Content-Transfer-Encoding: 8bit
 It wasn't building anymore because of https://github.com/NixOS/nixpkgs/pull/427813
 Remove webkit, as it seems to be unneeded: https://github.com/jatinchowdhury18/AnalogTapeModel/issues/327
 ---
- pkgs/by-name/ch/chow-tape-model/package.nix | 2 --
+ pkgs/by-name/ch/chow-kick/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chow-tape-model/package.nix b/pkgs/by-name/ch/chow-tape-model/package.nix
-index b9f5a5eb3a3a..b3a80202c92c 100644
---- a/pkgs/by-name/ch/chow-tape-model/package.nix
-+++ b/pkgs/by-name/ch/chow-tape-model/package.nix
+diff --git a/pkgs/by-name/ch/chow-kick/package.nix b/pkgs/by-name/ch/chow-kick/package.nix
+index 97a5d818f0c1..a5fc34ebfda2 100644
+--- a/pkgs/by-name/ch/chow-kick/package.nix
++++ b/pkgs/by-name/ch/chow-kick/package.nix
 @@ -33,7 +33,6 @@
-   python3,
    sqlite,
    stdenv,
+   util-linuxMinimal,
 -  webkitgtk_4_0,
  }:
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "chow-tape-model";
-@@ -87,7 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
-     pcre2
+@@ -82,7 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
      python3
      sqlite
+     util-linuxMinimal
 -    webkitgtk_4_0
    ];
  
-   # Link-time-optimization fails without these
+   cmakeFlags = [
