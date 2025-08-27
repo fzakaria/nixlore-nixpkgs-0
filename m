@@ -1,17 +1,19 @@
-From: "dflores1" <dflores1@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiqc: 1.29 -> 1.30
-Date: Wed, 27 Aug 2025 13:12:03 +0000
-Message-ID: <433130.c3228157611@nixpkgs.nixlore.dev>
-In-Reply-To: <433130@nixpkgs.nixlore.dev>
-References: <433130@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: Build from source
+Date: Wed, 27 Aug 2025 16:54:34 +0000
+Message-ID: <433319.c3228993483@nixpkgs.nixlore.dev>
+In-Reply-To: <433319@nixpkgs.nixlore.dev>
+References: <433319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433130#issuecomment-3228157611
-X-GitHub-Login: dflores1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433319#issuecomment-3228993483
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> would you be interested in becoming a maintainer for this package? it's okay to decline :)
+Hi,
 
-Yes, sure. I'd gladly be.
+when I initially packaged arduino-ide for nixpkgs (#272554) I actually considered building it from source. But I considered it as too complicated to do it myself.
+
+I welcome any contribution regarding building arduino-ide from source.
