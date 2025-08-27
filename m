@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dooit
-Date: Wed, 27 Aug 2025 23:37:19 +0000
-Message-ID: <437272.closed.1756337839@nixpkgs.nixlore.dev>
-In-Reply-To: <437272@nixpkgs.nixlore.dev>
-References: <437272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.33.0 -> 0.34.0
+Date: Wed, 27 Aug 2025 23:55:23 +0000
+Message-ID: <437449.r3162251940@nixpkgs.nixlore.dev>
+In-Reply-To: <437449@nixpkgs.nixlore.dev>
+References: <437449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437272
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437449#pullrequestreview-3162251940
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
