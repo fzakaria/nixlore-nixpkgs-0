@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulseaudio-dlna: unstable-2021-11-09 -> 0.6.4.1
-Date: Wed, 27 Aug 2025 17:42:59 +0000
-Message-ID: <437600.patch.9f0e2eee40aa@nixpkgs.nixlore.dev>
-In-Reply-To: <437600@nixpkgs.nixlore.dev>
-References: <437600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: 0-unstable-2025-07-28 -> 0-unstable-2025-08-21
+Date: Wed, 27 Aug 2025 17:43:15 +0000
+Message-ID: <437573.r3161073807@nixpkgs.nixlore.dev>
+In-Reply-To: <437573@nixpkgs.nixlore.dev>
+References: <437573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437600/commits/9f0e2eee40aa7dc7d70f29c5db73ff34af1b3830
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437573#pullrequestreview-3161073807
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulseaudio-dlna/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/pu/pulseaudio-dlna/package.nix b/pkgs/by-name/pu/pulseaudio-dlna/package.nix
-index f8fc1118d21b..313963f4771c 100644
---- a/pkgs/by-name/pu/pulseaudio-dlna/package.nix
-+++ b/pkgs/by-name/pu/pulseaudio-dlna/package.nix
-@@ -19,7 +19,7 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "pulseaudio-dlna";
--  version = "unstable-2021-11-09";
-+  version = "0.6.4.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
