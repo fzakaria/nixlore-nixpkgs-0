@@ -1,32 +1,38 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Wed, 27 Aug 2025 04:12:29 +0000
-Message-ID: <437380.patch.c2dfd4997e36@nixpkgs.nixlore.dev>
-In-Reply-To: <437380@nixpkgs.nixlore.dev>
-References: <437380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.solaredge-local: init at 0.2.3
+Date: Wed, 27 Aug 2025 04:13:24 +0000
+Message-ID: <437379.c3226678123@nixpkgs.nixlore.dev>
+In-Reply-To: <437379@nixpkgs.nixlore.dev>
+References: <437379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437380/commits/c2dfd4997e36ca6583341a07824b4eef03ca292e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437379#issuecomment-3226678123
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d6731d9505f9..c15e43825ff7 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5861,7 +5861,8 @@
-       ];
-     "tapsaff" =
-       ps: with ps; [
--      ]; # missing inputs: tapsaff
-+        tapsaff
-+      ];
-     "tasmota" =
-       ps: with ps; [
-         aiohasupervisor
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437379`
+Commit: `4723be9c37230e15c0915d77c1c0b367fe7964e0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.solaredge-local
+- python312Packages.solaredge-local.dist
+- python312Packages.uplink
+- python312Packages.uplink-protobuf
+- python312Packages.uplink-protobuf.dist
+- python312Packages.uplink.dist
+- python313Packages.solaredge-local
+- python313Packages.solaredge-local.dist
+- python313Packages.uplink
+- python313Packages.uplink-protobuf
+- python313Packages.uplink-protobuf.dist
+- python313Packages.uplink.dist
