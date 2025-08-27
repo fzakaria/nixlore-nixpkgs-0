@@ -1,15 +1,15 @@
-From: "tuurep" <tuurep@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivify: init at 0.8.2
-Date: Wed, 27 Aug 2025 15:36:22 +0000
-Message-ID: <437546.c3228710141@nixpkgs.nixlore.dev>
-In-Reply-To: <437546@nixpkgs.nixlore.dev>
-References: <437546@nixpkgs.nixlore.dev>
+Subject: Re: libclang: Nix commands seem to completely hang when copying path '/nix/store/...-clang-19.1.7-lib'
+Date: Wed, 27 Aug 2025 15:37:07 +0000
+Message-ID: <437522.c3228712618@nixpkgs.nixlore.dev>
+In-Reply-To: <437522@nixpkgs.nixlore.dev>
+References: <437522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437546#issuecomment-3228710141
-X-GitHub-Login: tuurep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437522#issuecomment-3228712618
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Love to see this! We should probably add a mention in the Readme if this gets merged, right? In https://github.com/jannis-baum/Vivify/?tab=readme-ov-file#packaged
+Surely this can't be a Nixpkgs bug — Nix should be able to copy any path, regardless of content — so if there is an issue here it must be a Nix one.
