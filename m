@@ -1,38 +1,49 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hypridle: 0.1.6 -> 0.1.7
-Date: Wed, 27 Aug 2025 10:49:17 +0000
-Message-ID: <437472.patch.d60b44744b40@nixpkgs.nixlore.dev>
-In-Reply-To: <437472@nixpkgs.nixlore.dev>
-References: <437472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.live-preview-nvim: init at 2025-08-17
+Date: Wed, 27 Aug 2025 10:50:30 +0000
+Message-ID: <437462.c3227697187@nixpkgs.nixlore.dev>
+In-Reply-To: <437462@nixpkgs.nixlore.dev>
+References: <437462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437472/commits/d60b44744b400688fb1456b3d37bf50b594114e9
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437462#issuecomment-3227697187
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hypridle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hypridle/package.nix b/pkgs/by-name/hy/hypridle/package.nix
-index 61dceae40db7..30e1d2cd3e2f 100644
---- a/pkgs/by-name/hy/hypridle/package.nix
-+++ b/pkgs/by-name/hy/hypridle/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hypridle";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hypridle";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-uChAGmceKS9F9jqs1xb58BLTVZLF+sFU00MWDEVfYLg=";
-+    hash = "sha256-YzRWE3rCnsY0WDRJcn4KvyWUoe+5zdkUYNIaHGP9BZ4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 437462 -p vimPlugins.live-preview-nvim`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17264492012
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.live-preview-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.live-preview-nvim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.live-preview-nvim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.live-preview-nvim
