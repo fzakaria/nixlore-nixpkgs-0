@@ -1,24 +1,77 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMix: support for MIX_TARGET
-Date: Wed, 27 Aug 2025 21:13:14 +0000
-Message-ID: <437325.rc2305309891@nixpkgs.nixlore.dev>
-In-Reply-To: <437325.rc2304926942@nixpkgs.nixlore.dev>
-References: <437325@nixpkgs.nixlore.dev> <437325.rc2304926942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.unsloth 2025.8.1 -> 2025.8.9 and dependency update
+Date: Wed, 27 Aug 2025 21:18:50 +0000
+Message-ID: <437079.c3229772430@nixpkgs.nixlore.dev>
+In-Reply-To: <437079@nixpkgs.nixlore.dev>
+References: <437079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437325#discussion_r2305309891
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437079#issuecomment-3229772430
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-> @@ -51,6 +52,8 @@ let
->          inherit version src;
->  
->          MIX_ENV = mixEnv;
-> +        MIX_TARGET = mixTarget;
+## `nixpkgs-review` result
 
-No, none that I can think of.  MIX_TARGET is treated just like MIX_ENV as far as I can tell.  If MIX_TARGET is unset, then `Mix.target()` returns `:host`.  `MIX_TARGET=host mix compile` for example builds in the same directory as a bare `mix compile`.  Only non-default targets get prefixed, i.e. setting `MIX_TARGET=host` only uses `_build/prod` never `_build/host_prod` 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I think the "MIX_TARGET" and "host" naming from mix is maybe a little confusing here.  As I've learned it really doesn't have anything to do with cross compilation per-say, it's really just another config variable. "client" and "server" configs would map to MIX_TARGET's potentially for instance, even if both were x86-64.
+Command: `nixpkgs-review pr 437079`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17278750933
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.cut-cross-entropy
+- python312Packages.cut-cross-entropy.dist
+- python312Packages.trl
+- python312Packages.trl.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python313Packages.cut-cross-entropy
+- python313Packages.cut-cross-entropy.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.cut-cross-entropy
+- python312Packages.cut-cross-entropy.dist
+- python312Packages.trl
+- python312Packages.trl.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python313Packages.cut-cross-entropy
+- python313Packages.cut-cross-entropy.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.trl
+- python312Packages.trl.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.trl
+- python312Packages.trl.dist
+- python313Packages.trl
+- python313Packages.trl.dist
