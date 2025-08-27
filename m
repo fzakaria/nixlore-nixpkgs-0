@@ -1,23 +1,59 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuspell: build man pages in separate derivation
-Date: Wed, 27 Aug 2025 17:13:11 +0000
-Message-ID: <437567.c3229052384@nixpkgs.nixlore.dev>
-In-Reply-To: <437567@nixpkgs.nixlore.dev>
-References: <437567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lyra: 1.6.1 -> 1.7.0
+Date: Wed, 27 Aug 2025 17:14:29 +0000
+Message-ID: <437586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437567#issuecomment-3229052384
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437586
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 1. Abusing the fact that nothing actually checks whether an attribute is an output or a passthru attribute is pretty hacky and we shouldn't be relying on this, I think. It _is_ pretty neat, but again, not something we should be doing in Nixpkgs, I feel.
-> 
-> Alternatively, we could work towards making sure that it will always work with either output _or_ passthru.
+This PR upgrade lyra and fix compilation error caused by this update.
 
-I can't find any reason why it would not work. There is not much stuff doing things with the man outputs, I think. We do have `getMan` which is `getOutput "man"` - but this happily returns a passthru derivation :).
+Close https://github.com/NixOS/nixpkgs/pull/431858.
 
-> 2\. The other question is, of course, whether this is “enough” to justify splitting up a package into multiple parts.
+@wegank .
 
-I think this is essentially the *only* justification for every split package, right? Like all "componentized builds" have that single goal - to simplify dependency chains, which comes with reducing rebuilds.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437586
+base-commit: 32b26ec5cc90242233963821090c781747d2c58a
