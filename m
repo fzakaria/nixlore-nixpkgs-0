@@ -1,40 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/69] nixos/gotenberg: fix typos
-Date: Wed, 27 Aug 2025 03:56:26 +0000
-Message-ID: <437376.patch.9f09125d21e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/69] nixos/paperless: update link
+Date: Wed, 27 Aug 2025 03:56:27 +0000
+Message-ID: <437376.patch.53fb369dfaaf@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/9f09125d21e21cac053f8d0ab6b923a424d9f9d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/53fb369dfaaf670bcc137d8eda6c06ee8e3ed664
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gotenberg.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/paperless.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
-index ed4549b03436..de8c7805673c 100644
---- a/nixos/modules/services/misc/gotenberg.nix
-+++ b/nixos/modules/services/misc/gotenberg.nix
-@@ -115,7 +115,7 @@ in
-         autoStart = mkOption {
-           type = types.bool;
-           default = false;
--          description = "Automatically start chromium when Gotenberg starts. If false, Chromium will start on the first conversion request that uses it.";
-+          description = "Automatically start Chromium when Gotenberg starts. If false, Chromium will start on the first conversion request that uses it.";
-         };
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 4a54e637507a..78b427021408 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -598,7 +598,7 @@ in
  
-         disableJavascript = mkOption {
-@@ -172,7 +172,7 @@ in
-         autoStart = mkOption {
-           type = types.bool;
-           default = false;
--          description = "Automatically start LibreOffice when Gotenberg starts. If false, Chromium will start on the first conversion request that uses it.";
-+          description = "Automatically start LibreOffice when Gotenberg starts. If false, LibreOffice will start on the first conversion request that uses it.";
+         services.gotenberg = lib.mkIf cfg.configureTika {
+           enable = true;
+-          # https://github.com/paperless-ngx/paperless-ngx/blob/v2.15.3/docker/compose/docker-compose.sqlite-tika.yml#L64-L69
++          # https://github.com/paperless-ngx/paperless-ngx/blob/v2.18.2/docker/compose/docker-compose.sqlite-tika.yml#L60-L65
+           chromium.disableJavascript = true;
+           extraArgs = [ "--chromium-allow-list=file:///tmp/.*" ];
          };
- 
-         disableRoutes = mkOption {
