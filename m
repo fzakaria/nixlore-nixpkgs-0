@@ -1,28 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: replace fetchFromSavannah with mirror
-Date: Wed, 27 Aug 2025 19:46:32 +0000
-Message-ID: <437637.rc2305146417@nixpkgs.nixlore.dev>
-In-Reply-To: <437637.patch.4a2ad8134b8b@nixpkgs.nixlore.dev>
-References: <437637@nixpkgs.nixlore.dev> <437637.patch.4a2ad8134b8b@nixpkgs.nixlore.dev>
+Subject: [update request] retroarch: build against Qt6
+Date: Wed, 27 Aug 2025 19:46:38 +0000
+Message-ID: <437639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437637#discussion_r2305146417
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437639
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -199,11 +200,14 @@ mkDerivation (finalAttrs: {
->      ];
->  
->    postPatch = lib.concatStringsSep "\n" [
-> +    (lib.optionalString srcRepo ''
-> +      rm -fr .git
-> +    '')
+Qt5 is increasingly unmaintained. Retroarch allows building against Qt6 since version 1.20.0, see the [changelog](https://github.com/libretro/RetroArch/blob/5a29ee2c8fd0bf8e19eabd433c88646234ebc8bb/CHANGES.md?plain=1#L295). See also the initial Qt6 migration PR: https://github.com/libretro/RetroArch/pull/17167.
 
-Since this is all inside of `lib.concatStringsSep "\n"`, can do:
+In nixpkgs, we still build against qt5, see https://github.com/NixOS/nixpkgs/blob/3b9f00d7a7bf68acd4c4abb9d43695afb04e03a5/pkgs/by-name/re/retroarch-bare/package.nix#L86
 
-```suggestion
-    (lib.optionalString srcRepo "rm -fr .git")
-```
+Imo we should try to do this update soon-ish. After https://github.com/NixOS/nixpkgs/pull/430298, `retroarch` is now the largest remaining consumer of Qt5, and it does have a clear upgrade path.
+
+cc retroarch maintainers: @matthewbauer @kolbycrouch @aanderse @edwtjo @hrdinka @thiagokokada @aanderse @edwtjo @hrdinka @thiagokokada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437639
