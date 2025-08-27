@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xml2rfc: 3.30.0 -> 3.30.1
-Date: Wed, 27 Aug 2025 20:33:55 +0000
-Message-ID: <437486.merged.1756326835@nixpkgs.nixlore.dev>
-In-Reply-To: <437486@nixpkgs.nixlore.dev>
-References: <437486@nixpkgs.nixlore.dev>
+Subject: Re: python313Packages.pygls: fails to import on nixos
+Date: Wed, 27 Aug 2025 20:43:37 +0000
+Message-ID: <437182.c3229688715@nixpkgs.nixlore.dev>
+In-Reply-To: <437182@nixpkgs.nixlore.dev>
+References: <437182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437486
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437182#issuecomment-3229688715
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30baf2b7f91165285980d9115f7c67036efd5520.
+That fixes it. Thank you.
