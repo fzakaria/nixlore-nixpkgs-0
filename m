@@ -1,55 +1,54 @@
-From: "gwmma" <gwmma@users.noreply.github.com>
+From: "geb" <geb@geb.company>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calcurse: 4.8.1 -> 4.8.2
-Date: Wed, 27 Aug 2025 20:36:11 +0000
-Message-ID: <437663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calcurse: 4.8.1 -> 4.8.2
+Date: Wed, 27 Aug 2025 20:36:12 +0000
+Message-ID: <437663.patch.713e8b46a96d@nixpkgs.nixlore.dev>
+In-Reply-To: <437663@nixpkgs.nixlore.dev>
+References: <437663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437663/commits/713e8b46a96d808a9b694c2a48a8b9342f3462bb
 X-GitHub-Login: gwmma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.calcurse.org/files/changes.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/calcurse/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437663
-base-commit: 30baf2b7f91165285980d9115f7c67036efd5520
+diff --git a/pkgs/by-name/ca/calcurse/package.nix b/pkgs/by-name/ca/calcurse/package.nix
+index 944b7c5ef7f7..83f775b36165 100644
+--- a/pkgs/by-name/ca/calcurse/package.nix
++++ b/pkgs/by-name/ca/calcurse/package.nix
+@@ -7,15 +7,16 @@
+   python3,
+   python3Packages,
+   makeWrapper,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "calcurse";
+-  version = "4.8.1";
++  version = "4.8.2";
+ 
+   src = fetchurl {
+     url = "https://calcurse.org/files/${pname}-${version}.tar.gz";
+-    hash = "sha256-2GuzcBT9abjYPMuQSsl5xrjd9Z7j28gPWidFJeTVgwo=";
++    hash = "sha256-qjakNHUuTG34bOG7eyI+BBr8m9zgVqvTwuZTidQS6HI=";
+   };
+ 
+   buildInputs = [
+@@ -24,7 +25,10 @@ stdenv.mkDerivation rec {
+     python3
+     python3Packages.wrapPython
+   ];
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++  ];
+ 
+   postInstall = ''
+     patchShebangs .
