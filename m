@@ -1,17 +1,22 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.18.7 -> 2.19.1
-Date: Wed, 27 Aug 2025 00:09:42 +0000
-Message-ID: <435368.c3226197465@nixpkgs.nixlore.dev>
-In-Reply-To: <435368@nixpkgs.nixlore.dev>
-References: <435368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] virtualbox: 7.1.12 -> 7.2.0
+Date: Wed, 27 Aug 2025 01:05:56 +0000
+Message-ID: <435491.rc2302532747@nixpkgs.nixlore.dev>
+In-Reply-To: <435491.patch.769479a61039@nixpkgs.nixlore.dev>
+References: <435491@nixpkgs.nixlore.dev> <435491.patch.769479a61039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435368#issuecomment-3226197465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435491#discussion_r2302532747
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ansible-runner is currently building on the main branch, would favor waiting for an update/fix for that but leaving the decision up to you.
+> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+> @@ -266,7 +266,6 @@ stdenv.mkDerivation (finalAttrs: {
+>        ./qt-dependency-paths.patch
+>        # https://github.com/NixOS/nixpkgs/issues/123851
+>        ./fix-audio-driver-loading.patch
+> -      ./fix-graphics-driver-loading.patch
 
-Plese let me know if you prefer for this update to be merged as is
+If this file isn't used anywhere else please also delete it from the tree (`git rm [file]`)
