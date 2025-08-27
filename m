@@ -1,31 +1,44 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/69] nixos/paperless: update link
-Date: Wed, 27 Aug 2025 03:56:27 +0000
-Message-ID: <437376.patch.53fb369dfaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/69] obsidian: 1.9.10 -> 1.9.12
+Date: Wed, 27 Aug 2025 03:56:28 +0000
+Message-ID: <437376.patch.659468bd3f8f@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/53fb369dfaaf670bcc137d8eda6c06ee8e3ed664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/659468bd3f8f612a9adec2d18276c4a96787f32f
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://obsidian.md/changelog/2025-08-26-desktop-v1.9.12/
 ---
- nixos/modules/services/misc/paperless.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ob/obsidian/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 4a54e637507a..78b427021408 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -598,7 +598,7 @@ in
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index 4f82de5b0250..37e78f8e87de 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -12,7 +12,7 @@
+ }:
+ let
+   pname = "obsidian";
+-  version = "1.9.10";
++  version = "1.9.12";
+   appname = "Obsidian";
+   meta = with lib; {
+     description = "Powerful knowledge base that works on top of a local folder of plain text Markdown files";
+@@ -36,9 +36,9 @@ let
+     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
+     hash =
+       if stdenv.hostPlatform.isDarwin then
+-        "sha256-tUT50nGF2rua5Wm1nqwO4I83u8o+BwwrapIbxgaAi1Y="
++        "sha256-HIcnOY/Fn/3zJTKiLxzPKbvug/wf1nc3lG2zyep68Nw="
+       else
+-        "sha256-5d9x92Nu8dzAGCnTeYHmv5XQN6aWxRemRyjC6wN6lDQ=";
++        "sha256-qS4M9gvCs3B2kOlImH/ddm0zjsVa4Zrhu2VEBKYNuMo=";
+   };
  
-         services.gotenberg = lib.mkIf cfg.configureTika {
-           enable = true;
--          # https://github.com/paperless-ngx/paperless-ngx/blob/v2.15.3/docker/compose/docker-compose.sqlite-tika.yml#L64-L69
-+          # https://github.com/paperless-ngx/paperless-ngx/blob/v2.18.2/docker/compose/docker-compose.sqlite-tika.yml#L60-L65
-           chromium.disableJavascript = true;
-           extraArgs = [ "--chromium-allow-list=file:///tmp/.*" ];
-         };
+   icon = fetchurl {
