@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.14.3 -> 2025.15
-Date: Wed, 27 Aug 2025 13:43:12 +0000
-Message-ID: <437524.c3228267697@nixpkgs.nixlore.dev>
-In-Reply-To: <437524@nixpkgs.nixlore.dev>
-References: <437524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2025-08-22 -> 0-unstable-2025-08-27
+Date: Wed, 27 Aug 2025 13:44:18 +0000
+Message-ID: <437504.merged.1756302258@nixpkgs.nixlore.dev>
+In-Reply-To: <437504@nixpkgs.nixlore.dev>
+References: <437504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437524#issuecomment-3228267697
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437504
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As Slang implements the Language Server Protocol, tight version coupling shouldn't be required I think? If they do tend to be released at the same time, I don't have any issue with updating them in the same PR (but still separate commits) though.
+Merged into master as 9fe935961a53416de9fab43d3b3bb9842a1fb1a4.
