@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.wasmcert: release 2.2.0
-Date: Wed, 27 Aug 2025 14:48:40 +0000
-Message-ID: <437061.merged.1756306120@nixpkgs.nixlore.dev>
-In-Reply-To: <437061@nixpkgs.nixlore.dev>
-References: <437061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.86.4 -> 1.86.5
+Date: Wed, 27 Aug 2025 14:49:00 +0000
+Message-ID: <437536.c3228522523@nixpkgs.nixlore.dev>
+In-Reply-To: <437536@nixpkgs.nixlore.dev>
+References: <437536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437061
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437536#issuecomment-3228522523
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f4701a54bdd5c384016b0ac7cde8c5177f7c0b9.
+The test failure is a red herring, or maybe a dead canary. It reproduces on `master` with the current tailscale. Seems like this is a kernel regression.
+
+- https://lkml.org/lkml/2025/8/22/1885
+- https://lore.kernel.org/all/20250821105806.1453833-1-wangzijie1@honor.com/T/#u
