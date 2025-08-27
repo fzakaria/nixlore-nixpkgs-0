@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mailchecker: 6.0.17 -> 6.0.18
-Date: Wed, 27 Aug 2025 02:01:22 +0000
-Message-ID: <437361.patch.be5fe39ed1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <437361@nixpkgs.nixlore.dev>
-References: <437361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.llvmlite: 0.44.0 -> 0.45.0rc1; python313Packages.numba: 0.61.2 -> 0.62.0rc1
+Date: Wed, 27 Aug 2025 02:05:40 +0000
+Message-ID: <437152.c3226496558@nixpkgs.nixlore.dev>
+In-Reply-To: <437152@nixpkgs.nixlore.dev>
+References: <437152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437361/commits/be5fe39ed1fe2c278ddce474b64700f29859714a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437152#issuecomment-3226496558
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index 96650858ffbc..0b14e1b6686c 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "6.0.17";
-+  version = "6.0.18";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FHIFsBltIe1BMiN9hzP99uig9mq68hQ0p5D9C8utClw=";
-+    hash = "sha256-xX6Vr7hEi4o1OQjKUUrVEKZIOppbA+4hlN1XrV1vEnk=";
-   };
- 
-   build-system = [ setuptools ];
+`librosa` regression is real.
