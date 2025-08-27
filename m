@@ -1,44 +1,46 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/69] obsidian: 1.9.10 -> 1.9.12
-Date: Wed, 27 Aug 2025 03:56:28 +0000
-Message-ID: <437376.patch.659468bd3f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/69] python3Packages.kivy: Fix FTBFS
+Date: Wed, 27 Aug 2025 03:56:29 +0000
+Message-ID: <437376.patch.d8380109635e@nixpkgs.nixlore.dev>
 In-Reply-To: <437376@nixpkgs.nixlore.dev>
 References: <437376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/659468bd3f8f612a9adec2d18276c4a96787f32f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437376/commits/d8380109635e612ca5e023969ee19dda6b5393eb
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://obsidian.md/changelog/2025-08-26-desktop-v1.9.12/
 ---
- pkgs/by-name/ob/obsidian/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/kivy/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index 4f82de5b0250..37e78f8e87de 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -12,7 +12,7 @@
- }:
- let
-   pname = "obsidian";
--  version = "1.9.10";
-+  version = "1.9.12";
-   appname = "Obsidian";
-   meta = with lib; {
-     description = "Powerful knowledge base that works on top of a local folder of plain text Markdown files";
-@@ -36,9 +36,9 @@ let
-     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
-     hash =
-       if stdenv.hostPlatform.isDarwin then
--        "sha256-tUT50nGF2rua5Wm1nqwO4I83u8o+BwwrapIbxgaAi1Y="
-+        "sha256-HIcnOY/Fn/3zJTKiLxzPKbvug/wf1nc3lG2zyep68Nw="
-       else
--        "sha256-5d9x92Nu8dzAGCnTeYHmv5XQN6aWxRemRyjC6wN6lDQ=";
-+        "sha256-qS4M9gvCs3B2kOlImH/ddm0zjsVa4Zrhu2VEBKYNuMo=";
+diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+index a0a9bbcd36be..84488c615402 100644
+--- a/pkgs/development/python-modules/kivy/default.nix
++++ b/pkgs/development/python-modules/kivy/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pkg-config,
+   cython,
+   docutils,
+@@ -34,6 +35,15 @@ buildPythonPackage rec {
+     hash = "sha256-q8BoF/pUTW2GMKBhNsqWDBto5+nASanWifS9AcNRc8Q=";
    };
  
-   icon = fetchurl {
++  patches = [
++    # Fix compat with newer Cython
++    (fetchpatch {
++      name = "0001-kivy-Remove-old-Python-2-long.patch";
++      url = "https://github.com/kivy/kivy/commit/5a1b27d7d3bdee6cedb55440bfae9c4e66fb3c68.patch";
++      hash = "sha256-GDNYL8dC1Rh4KJ8oPiIjegOJGzRQ1CsgWQeAvx9+Rc8=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "setuptools~=69.2.0" "setuptools" \
