@@ -1,22 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] scx.full: 1.0.14 -> 1.0.15
-Date: Wed, 27 Aug 2025 10:10:38 +0000
-Message-ID: <437169.rc2303488297@nixpkgs.nixlore.dev>
-In-Reply-To: <437169.rc2301489110@nixpkgs.nixlore.dev>
-References: <437169@nixpkgs.nixlore.dev> <437169.rc2301489110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README.md: clarify maintainer removal
+Date: Wed, 27 Aug 2025 10:12:24 +0000
+Message-ID: <437434.c3227602859@nixpkgs.nixlore.dev>
+In-Reply-To: <437434@nixpkgs.nixlore.dev>
+References: <437434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169#discussion_r2303488297
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434#issuecomment-3227602859
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-> @@ -47,7 +47,6 @@ rustPlatform.buildRustPackage {
->        "-C link-args=-lelf"
->        "-C link-args=-lz"
->        "-C link-args=-lzstd"
-> -      "-L ${scx.cscheds.dev}/libbpf/src"
+> While my feelings are conflicted regarding the current common practice of removing people from `maintainer-list.nix`
 
-Looks good with `libbpf` vendored with cargo, thanks!
+Could you elaborate? I'd like to understand more.
