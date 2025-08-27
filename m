@@ -1,59 +1,47 @@
-From: "npulidomateo" <npulidomateo@users.noreply.github.com>
+From: "Nico Pulido-Mateo" <13149442+npulidomateo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typora: 1.10.8 -> 1.11.5
-Date: Wed, 27 Aug 2025 20:38:27 +0000
-Message-ID: <437664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typora: 1.10.8 -> 1.11.5
+Date: Wed, 27 Aug 2025 20:38:28 +0000
+Message-ID: <437664.patch.52253dea447c@nixpkgs.nixlore.dev>
+In-Reply-To: <437664@nixpkgs.nixlore.dev>
+References: <437664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437664/commits/52253dea447ce5f73d55f367b53b1fb4727c35a8
 X-GitHub-Login: npulidomateo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of Changes
-
-Update from 1.10.8 to 1.11.5
-
-The details for this update are described [here](https://support.typora.io/What's-New-1.11/)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ty/typora/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437664
-base-commit: 627da2426ad7c9f0e85ab3b003d025c0b84ad603
+diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
+index b09e6039f341..9cf0bde5ae6c 100644
+--- a/pkgs/by-name/ty/typora/package.nix
++++ b/pkgs/by-name/ty/typora/package.nix
+@@ -22,13 +22,13 @@
+ 
+ let
+   pname = "typora";
+-  version = "1.10.8";
++  version = "1.11.5";
+   src = fetchurl {
+     urls = [
+       "https://download.typora.io/linux/typora_${version}_amd64.deb"
+       "https://downloads.typoraio.cn/linux/typora_${version}_amd64.deb"
+     ];
+-    hash = "sha256-7auxTtdVafvM2fIpQVvEey1Q6eLVG3mLdjdZXcqSE/Q=";
++    hash = "sha256-CpUF8pRLzR3RzFD85Cobbmo3BInaeCee0NWKsmelPGs=";
+   };
+ 
+   typoraBase = stdenv.mkDerivation {
+@@ -133,7 +133,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
+-    description = "Markdown editor, a markdown reader";
++    description = "A minimal Markdown editor and reader.";
+     homepage = "https://typora.io/";
+     license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [ npulidomateo ];
