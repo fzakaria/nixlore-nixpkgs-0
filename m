@@ -1,57 +1,35 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <qlpth+github@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vivify: init at 0.8.2
-Date: Wed, 27 Aug 2025 15:04:22 +0000
-Message-ID: <437546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add skohtv
+Date: Wed, 27 Aug 2025 15:04:23 +0000
+Message-ID: <437546.patch.5b06c2ecd632@nixpkgs.nixlore.dev>
+In-Reply-To: <437546@nixpkgs.nixlore.dev>
+References: <437546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437546/commits/5b06c2ecd632a78eb1e9b82cee8c2ffd1c5cf986
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-[Vivify](https://github.com/jannis-baum/Vivify) is a live markdown viewer in the browser.
-The build process seems slightly different on `darwin` and I don't have the hardware to test it, so for now `platforms = platforms.linux`.
-And cheers to @tuurep who maintains the [AUR package](https://aur.archlinux.org/packages/vivify) and figured out the `dontStrip = true` https://github.com/jannis-baum/Vivify/issues/52#issuecomment-1839186782.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437546
-base-commit: e98f11bd5c96ddcce8f1fadbecb28050949b6620
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 833dd48c26dd..59c419bc9c3d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23823,6 +23823,12 @@
+     githubId = 617130;
+     keys = [ { fingerprint = "C4F7 46C7 B560 38D8 210F  0288 5877 DEE9 7428 557F"; } ];
+   };
++  skohtv = {
++    name = "Skoh";
++    email = "contact@skoh.dev";
++    github = "skohtv";
++    githubId = 101289702;
++  };
+   skovati = {
+     github = "skovati";
+     githubId = 49844593;
