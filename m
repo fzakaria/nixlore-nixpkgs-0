@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Xyz00777" <Xyz00777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapidfuzz-cpp: 3.3.2 -> 3.3.3
-Date: Wed, 27 Aug 2025 21:20:19 +0000
-Message-ID: <437560.merged.1756329619@nixpkgs.nixlore.dev>
-In-Reply-To: <437560@nixpkgs.nixlore.dev>
-References: <437560@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: powerline
+Date: Wed, 27 Aug 2025 21:21:24 +0000
+Message-ID: <437660.c3229778167@nixpkgs.nixlore.dev>
+In-Reply-To: <437660@nixpkgs.nixlore.dev>
+References: <437660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437560
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437660#issuecomment-3229778167
+X-GitHub-Login: Xyz00777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abfab2b0a2c1afb00acf03310c535f8a23db94f9.
+broken in "nixpkgs-unstable", "nixos-unstable-small" and "nixos-unstable" channels
