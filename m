@@ -1,34 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.5.13 -> 0.5.28
-Date: Wed, 27 Aug 2025 13:25:07 +0000
-Message-ID: <437514.c3228203856@nixpkgs.nixlore.dev>
-In-Reply-To: <437514@nixpkgs.nixlore.dev>
-References: <437514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/crowdsec: init module
+Date: Wed, 27 Aug 2025 13:25:10 +0000
+Message-ID: <437310.rc2303925762@nixpkgs.nixlore.dev>
+In-Reply-To: <437310.rc2303807048@nixpkgs.nixlore.dev>
+References: <437310@nixpkgs.nixlore.dev> <437310.rc2303807048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437514#issuecomment-3228203856
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437310#discussion_r2303925762
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,961 @@
+> [...]
+> +        set -euo pipefail
+> +        # cscli needs crowdsec on it's path in order to be able to run `cscli explain`
+> +        export PATH="$PATH:${lib.makeBinPath [ cfg.package ]}"
+> +                sudo=exec
+> +        if [ "$USER" != "${cfg.user}" ]; then
+> +          ${
+> +            if config.security.sudo.enable then
+> +              "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user}"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437514`
-Commit: `e212b514bb9a52af8f507687412afb39643b07fb`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+Good catch! Thanks!
