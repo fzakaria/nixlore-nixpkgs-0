@@ -1,41 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gupnp_1_6: 1.6.8 -> 1.6.9
-Date: Wed, 27 Aug 2025 07:51:35 +0000
-Message-ID: <437433.patch.6851eb6418e5@nixpkgs.nixlore.dev>
-In-Reply-To: <437433@nixpkgs.nixlore.dev>
-References: <437433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/README.md: clarify maintainer removal
+Date: Wed, 27 Aug 2025 07:52:33 +0000
+Message-ID: <437434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437433/commits/6851eb6418e5172bc79a2e30f1b513bf3dfaf916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 802afd0c794d8a59eb2f5665f07f06aaf4cd04ae)
----
- pkgs/development/libraries/gupnp/1.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The wording on how to lose maintainer status implied that this was per package. While this is true, we also follow the same procedure for entirely inactive maintainers, dropping them from all packages, including their maintainer handle.
 
-diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
-index 408305542cf5..0aeca4241ccc 100644
---- a/pkgs/development/libraries/gupnp/1.6.nix
-+++ b/pkgs/development/libraries/gupnp/1.6.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gupnp";
--  version = "1.6.8";
-+  version = "1.6.9";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor finalAttrs.version}/gupnp-${finalAttrs.version}.tar.xz";
--    hash = "sha256-cKADzr1oV3KT+z5q9J/5AiA7+HaLL8XWUd3B8PoeEek=";
-+    hash = "sha256-Lttu42E1WOYvU4c1NoruJxUbfgnU4uLFFgaDPagBhps=";
-   };
- 
-   depsBuildBuild = [
+I'm a friend of making things shorter, this should leave enough room for interpretation of both.
+
+Came up in https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3226916678.
+
+Do we need to make it clearer or is that OK?
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437434
+base-commit: 33de6dfc313d6367b9785d163780eb22bc28c418
