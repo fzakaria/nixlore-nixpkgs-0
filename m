@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micronaut: 4.9.2 -> 4.9.3
-Date: Wed, 27 Aug 2025 14:53:26 +0000
-Message-ID: <437541.patch.e99bd2260a89@nixpkgs.nixlore.dev>
-In-Reply-To: <437541@nixpkgs.nixlore.dev>
-References: <437541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: require GitHub handle (documentation)
+Date: Wed, 27 Aug 2025 14:55:35 +0000
+Message-ID: <437469.rc2304224255@nixpkgs.nixlore.dev>
+In-Reply-To: <437469.rc2303954125@nixpkgs.nixlore.dev>
+References: <437469@nixpkgs.nixlore.dev> <437469.rc2303954125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437541/commits/e99bd2260a8918e134b211764f018a7b720fe6a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437469#discussion_r2304224255
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/micronaut/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -139,7 +138,7 @@ When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the followi
+>  
+>    First, make sure that the listed GitHub handle matches the author of the commit.
+>  
+> -  Then, visit the URL `https://api.github.com/users/ghost` and validate that the `id` field matches the provided `githubId`.
+> +  Then, visit the URL `https://api.github.com/user/10137` and validate that the `login` field matches the provided `github` handle.
 
-diff --git a/pkgs/by-name/mi/micronaut/package.nix b/pkgs/by-name/mi/micronaut/package.nix
-index 879d54c5336c..b41b4f3b7a0c 100644
---- a/pkgs/by-name/mi/micronaut/package.nix
-+++ b/pkgs/by-name/mi/micronaut/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "4.9.2";
-+  version = "4.9.3";
- 
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
--    sha256 = "sha256-9TWTihFiEdpGduj14FYQI1SWTlIh6eexwLvVucXMHdY=";
-+    sha256 = "sha256-y4ktyf/ydkL20k8ifgQfHJqZ2NhhNzPM0qWgEjbnZnI=";
-   };
- 
-   nativeBuildInputs = [
+I use the command `gh api /user/10137` and don't leave the terminal 🖥️
