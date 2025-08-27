@@ -1,23 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maintainers: drop various / fix github handles
-Date: Wed, 27 Aug 2025 16:14:56 +0000
-Message-ID: <437078.rc2304535288@nixpkgs.nixlore.dev>
-In-Reply-To: <437078.rc2302673687@nixpkgs.nixlore.dev>
-References: <437078@nixpkgs.nixlore.dev> <437078.rc2302673687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pinecone-client: fix build failure
+Date: Wed, 27 Aug 2025 16:16:02 +0000
+Message-ID: <437499.merged.1756311362@nixpkgs.nixlore.dev>
+In-Reply-To: <437499@nixpkgs.nixlore.dev>
+References: <437499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437078#discussion_r2304535288
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437499
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5621,7 +5616,7 @@
->    dandellion = {
->      email = "daniel@dodsorf.as";
->      matrix = "@dandellion:dodsorf.as";
-> -    github = "dali99";
-> +    github = "D4ndellion";
-
-and now it better fits your variable :sweat_smile:
+Merged into master as ada6ea1f80615f680df5d1ba00f6a2ecffb06e9c.
