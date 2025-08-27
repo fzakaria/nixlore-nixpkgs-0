@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] virglrenderer: refactor; add myself as maintainer
-Date: Wed, 27 Aug 2025 03:20:48 +0000
-Message-ID: <432171.rc2302738668@nixpkgs.nixlore.dev>
-In-Reply-To: <432171.rc2301860497@nixpkgs.nixlore.dev>
-References: <432171@nixpkgs.nixlore.dev> <432171.rc2301860497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.wgsl-analyzer.wgsl-analyzer: 0.10.178 -> 0.11.39
+Date: Wed, 27 Aug 2025 04:34:57 +0000
+Message-ID: <432553.c3226706014@nixpkgs.nixlore.dev>
+In-Reply-To: <432553@nixpkgs.nixlore.dev>
+References: <432553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432171#discussion_r2302738668
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432553#issuecomment-3226706014
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/virglrenderer/package.nix b/pkgs/by-name/vi/virglrenderer/package.nix
-> @@ -34,36 +34,43 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    mesonFlags = [
->      (lib.mesonBool "video" vaapiSupport)
->      (lib.mesonBool "venus" vulkanSupport)
-> -  ]
-> -  ++ lib.optionals nativeContextSupport [
-> -    (lib.mesonOption "drm-renderers" "amdgpu-experimental,msm")
-> +    (lib.mesonOption "drm-renderers" (
-
-Unfortunate side effect but yes it was intentional.
+@timon-schelling You can merge your pr, I'm also updating the lsp here #437367
