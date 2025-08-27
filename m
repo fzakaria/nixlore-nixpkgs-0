@@ -1,29 +1,78 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cmudict: init at 1.1.1
-Date: Wed, 27 Aug 2025 19:56:58 +0000
-Message-ID: <437632.rc2305167198@nixpkgs.nixlore.dev>
-In-Reply-To: <437632.patch.5fc0353343ad@nixpkgs.nixlore.dev>
-References: <437632@nixpkgs.nixlore.dev> <437632.patch.5fc0353343ad@nixpkgs.nixlore.dev>
+Subject: flutter: missing `sourceProvenance` metadata
+Date: Wed, 27 Aug 2025 19:58:51 +0000
+Message-ID: <437645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437632#discussion_r2305167198
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437645
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cmudict/default.nix b/pkgs/development/python-modules/cmudict/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "A versioned python wrapper package for The CMU Pronouncing Dictionary data files";
-> +    homepage = "https://pypi.org/project/cmudict/";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ sandarukasa ];
-> +    mainProgram = "cmudict";
+### Nixpkgs version
 
-This is not an application and it doesn't have an executable
-```suggestion
+- Unstable (25.11)
+
+### Describe the bug
+
+`flutter` seems to use externally-retrieved binary code at some point (e.g., but not limited to https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/flutter/engine/tools.nix#L16). Still, there is no indication of this in `meta.sourceProvenance`.
+
+The source provenance should be indicated in the appropriate places so it can be taken into account in environments restricted with respect to the software supply chain.
+
+### Steps to reproduce
+
+Metadata issue, thus not applicable.
+
+### Expected behaviour
+
+binary native code being built from source, or being indicated in `meta.sourceProvenance`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
 ```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.0-8-amd64, Ubuntu, 20.04.6 LTS (Focal Fossa), nobuild`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/nixpkgs`
+
+
+### Notify maintainers
+
+Will do.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437645
