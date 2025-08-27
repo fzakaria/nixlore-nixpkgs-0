@@ -1,58 +1,84 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] wlcs: 1.7.0 -> 1.8.1
-Date: Wed, 27 Aug 2025 14:58:30 +0000
-Message-ID: <437542.patch.776a05d88ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] miracle-wm: 0.6.2 -> 0.6.2-unstable-2025-08-27
+Date: Wed, 27 Aug 2025 14:58:31 +0000
+Message-ID: <437542.patch.b864ff41124b@nixpkgs.nixlore.dev>
 In-Reply-To: <437542@nixpkgs.nixlore.dev>
 References: <437542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437542/commits/776a05d88ab936a455d8a43f209504e3dacece69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437542/commits/b864ff41124b918abc6ccca054cc5ae8859280fe
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for Mir 2.22.0
+Fixes compatibility with Mir 2.22.0
 ---
- pkgs/by-name/wl/wlcs/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/by-name/mi/miracle-wm/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/wl/wlcs/package.nix b/pkgs/by-name/wl/wlcs/package.nix
-index 6a81ca9b25e2..4420c05405d0 100644
---- a/pkgs/by-name/wl/wlcs/package.nix
-+++ b/pkgs/by-name/wl/wlcs/package.nix
-@@ -3,7 +3,6 @@
+diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
+index f3428589e621..46f672a3e11f 100644
+--- a/pkgs/by-name/mi/miracle-wm/package.nix
++++ b/pkgs/by-name/mi/miracle-wm/package.nix
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
-   gitUpdater,
    fetchFromGitHub,
--  fetchpatch,
-   testers,
+-  gitUpdater,
++  unstableGitUpdater,
+   nixosTests,
+   boost,
    cmake,
-   pkg-config,
-@@ -15,24 +14,15 @@
+@@ -31,20 +31,19 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "wlcs";
--  version = "1.7.0";
-+  version = "1.8.1";
+   pname = "miracle-wm";
+-  version = "0.6.2";
++  version = "0.6.2-unstable-2025-08-27";
  
    src = fetchFromGitHub {
-     owner = "MirServer";
-     repo = "wlcs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-BQPRymkbGu4YvTYXTaTMuyP5fHpqMWI4xPwjDRHZNEQ=";
-+    hash = "sha256-W4/a7neFcaqdPIAWDk5TcIuIWZ76rC7xCk3beJVqE/E=";
+     owner = "miracle-wm-org";
+     repo = "miracle-wm";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-zUqW21gZC7J/E0cld11N6OyclpgKCh4F7m/soBi3N1E=";
++    rev = "0a55a023adf511b042f922aeba666744805be988";
++    hash = "sha256-yf7knY1tNFeCwePsfTAMAxIma+ZeZUvqpMJe7ABahEw=";
    };
  
--  patches = [
--    # Remove when version > 1.7.0
--    (fetchpatch {
--      name = "0001-wlcs-Fix-GCC14-compat.patch";
--      url = "https://github.com/canonical/wlcs/commit/5c812e560052e2cbff4c6d26439935020ddee52f.patch";
--      hash = "sha256-8YrVKhgpTYZi8n4dZ4pRWJoAcZtr9eaFMv0NNV7/kWU=";
--    })
--  ];
--
-   strictDeps = true;
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail 'DESTINATION /usr/lib' 'DESTINATION ''${CMAKE_INSTALL_LIBDIR}' \
+       --replace-fail '-march=native' '# -march=native' \
+-      --replace-fail '-flto' '# -flto'
+   ''
+   + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
+     substituteInPlace CMakeLists.txt \
+@@ -89,7 +88,9 @@ stdenv.mkDerivation (finalAttrs: {
+   checkInputs = [ gtest ];
  
-   nativeBuildInputs = [
+   cmakeFlags = [
++    (lib.cmakeBool "ENABLE_LTO" true)
+     (lib.cmakeBool "SYSTEMD_INTEGRATION" true)
++    (lib.cmakeBool "END_TO_END_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+@@ -97,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
+   checkPhase = ''
+     runHook preCheck
+ 
++    export XDG_RUNTIME_DIR=$TMP
++
+     ./tests/miracle-wm-tests
+ 
+     runHook postCheck
+@@ -115,7 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    updateScript = gitUpdater { rev-prefix = "v"; };
++    updateScript = unstableGitUpdater { tagPrefix = "v"; };
+     providedSessions = [ "miracle-wm" ];
+     tests.vm = nixosTests.miracle-wm;
+   };
