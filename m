@@ -1,27 +1,35 @@
-From: "Ch1keen" <Ch1keen@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Wed, 27 Aug 2025 03:25:33 +0000
-Message-ID: <432957.c3226615070@nixpkgs.nixlore.dev>
-In-Reply-To: <432957@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] linux_hardened: only provide latest LTS and latest stable version
+Date: Wed, 27 Aug 2025 07:18:09 +0000
+Message-ID: <432561.c3227063864@nixpkgs.nixlore.dev>
+In-Reply-To: <432561@nixpkgs.nixlore.dev>
+References: <432561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#issuecomment-3226615070
-X-GitHub-Login: Ch1keen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432561#issuecomment-3227063864
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bisect says that fd3c91597555f25b508b6d0f1b37db04b56eac48 broke the eval if `isLTS` attribute in some kernels as:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+$ nix eval --impure --expr 'with import ./. {}; linuxKernel.kernels.linux_testing.isLTS'
+error:
+       … while evaluating the attribute 'kernels.linux_testing.isLTS'
+         at pkgs/os-specific/linux/kernel/generic.nix:336:15:
+          335|               extraMakeFlags
+          336|               isLTS
+             |               ^
+          337|               isZen
 
-Command: `nixpkgs-review pr 432957 --package ruby.withPackages --package php.buildEnv --package perl.buildEnv`
-Commit: `96447557740c410d0c1077f4e0043e5d169dbec3`
+       error: attribute 'lts' missing
+       at pkgs/os-specific/linux/kernel/mainline.nix:35:15:
+           34|       inherit src version;
+           35|       isLTS = thisKernel.lts;
+             |               ^
+           36|
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- perl.buildEnv
+Should `isLTS` be conditionally enabled based on presence of `.lts`? Or should it be `isLTS = thisKernel.lts or false;`?
