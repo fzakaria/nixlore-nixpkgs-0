@@ -1,23 +1,27 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.torch: 2.7.1 -> 2.8.0
-Date: Wed, 27 Aug 2025 19:13:07 +0000
-Message-ID: <431973.c3229445898@nixpkgs.nixlore.dev>
-In-Reply-To: <431973@nixpkgs.nixlore.dev>
-References: <431973@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 19:20:27 +0000
+Message-ID: <431973.rc2305097571@nixpkgs.nixlore.dev>
+In-Reply-To: <431973.patch.ab2d7e401689@nixpkgs.nixlore.dev>
+References: <431973@nixpkgs.nixlore.dev> <431973.patch.ab2d7e401689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431973#issuecomment-3229445898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431973#discussion_r2305097571
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCm needs the following fixes:
+> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+> @@ -334,20 +348,18 @@ buildPythonPackage rec {
+> [...]
+>        --replace-fail "\''$ENV{ROCM_SOURCE_DIR}" "${rocmtoolkit_joined}"
+>  
+>      # Strangely, this is never set in cmake
+>      substituteInPlace cmake/public/LoadHIP.cmake \
+> -      --replace "set(ROCM_PATH \$ENV{ROCM_PATH})" \
+> +      --replace-fail \
+> +        "set(ROCM_PATH \$ENV{ROCM_PATH})" \
+>          "set(ROCM_PATH \$ENV{ROCM_PATH})''\nset(ROCM_VERSION ${lib.concatStrings (lib.intersperse "0" (lib.splitVersion rocmPackages.clr.version))})"
 
-- add `rocm-smi` to `rocmtoolkit_joined`
-  - this new dep was introduced in https://github.com/pytorch/pytorch/pull/150580
-- remove substitutions for `caffe2/CMakeLists.txt`
-  - broken paths removed upstream yay!
-- add `--replace-fail "find_package(rocm-core CONFIG)" ""` for `cmake/public/LoadHIP.cmake`
-  - find_package for rocm-core crashes on ROCm 6.3, but it's ok not to find it. let it fall back to hip_version without crashing by removing it.
-  - hopefully temporary, I will try to remove this during the rocmPackages 6.3 -> 6.4 bump
+Missing \ at eol
