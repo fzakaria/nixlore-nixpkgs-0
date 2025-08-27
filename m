@@ -1,34 +1,44 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] packages-config.nix: don't index stuff thats not getting evaled
-Date: Wed, 27 Aug 2025 00:20:08 +0000
-Message-ID: <434501.rc2302463307@nixpkgs.nixlore.dev>
-In-Reply-To: <434501.rc2280937949@nixpkgs.nixlore.dev>
-References: <434501@nixpkgs.nixlore.dev> <434501.rc2280937949@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 00:28:44 +0000
+Message-ID: <434501.rc2302473644@nixpkgs.nixlore.dev>
+In-Reply-To: <434501.rc2280939107@nixpkgs.nixlore.dev>
+References: <434501@nixpkgs.nixlore.dev> <434501.rc2280939107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#discussion_r2302463307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434501#discussion_r2302473644
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3514,9 +3514,9 @@ with pkgs;
->  
->    importNpmLock = callPackages ../build-support/node/import-npm-lock { };
->  
-> -  nodePackages_latest = dontRecurseIntoAttrs nodejs_latest.pkgs;
-> +  nodePackages_latest = recurseIntoAttrs nodejs_latest.pkgs;
->  
-> -  nodePackages = dontRecurseIntoAttrs nodejs.pkgs;
+> diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+> @@ -10,10 +10,6 @@
+>      super:
+>      with super;
+>      lib.mapAttrs (_: set: recurseIntoAttrs set) {
+> -      # emacsPackages is an alias for emacs.pkgs
+> -      # Re-introduce emacsPackages here so that emacs.pkgs can be searched.
+> -      emacsPackages = emacs.pkgs;
+> -
 
-> > I suppose we could disable the builds for R since those packages tend to compile very quickly
+> But `emacs.pkgs` is an attribute on a derivation, so won't be recursed into either. That means the emacs packages are not showing up anywhere this way.
 > 
-> So maybe, build-wise, adding R packages wouldn't be that much of a problem.
+> Also consider:
+> 
+> ```
+> nix-repl> emacsPackages.recurseForDerivations
+> error: attribute 'recurseForDerivations' missing
+>        at «string»:1:1:
+>             1| emacsPackages.recurseForDerivations
+>              | ^
+> ```
 
-For hydra.nixos.org, it seems build time of each packages affects much less the throughput than the number of packages to build.  In other words, many small packages are much harder than a few large packages for hydra.nixos.org.
+First, we want to keep `emacsPackages` as a deprecated alias of `emacs.pkgs` and remove `emacsPackages` in the future. 
 
-This is our experience for `emacsPackages`.  `emacsPackages` are 6k (for one platform) small packages.  Building them takes 30 minutes on my desktop.  However, due to its large number, we were kindly [asked][1] by the infra team [to][2] target staging.  (I totally support infra team's request and I am sorry we added some extra work for them.  I mention these only to help the discussion here: estimating the potential influence of this PR.)
+Second, we want `emacsPackages` (`emacs.pkgs` actually) to be shown on search.  And they actually [are](https://github.com/NixOS/nixpkgs/blob/5ece7f4bdc8fba611bb0bee554c9fd7505b66024/pkgs/applications/editors/emacs/make-emacs.nix#L486) shown on search now.
 
-[1]: https://github.com/NixOS/nixpkgs/pull/188110#issuecomment-1227421839
-[2]: https://github.com/NixOS/nixpkgs/pull/272785
+```
+nix-repl> emacs.pkgs.recurseForDerivations
+true
+```
