@@ -1,46 +1,43 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xnviewmp: add updateScript
-Date: Thu, 28 Aug 2025 08:25:46 +0000
-Message-ID: <437835.patch.b3f5e47229f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xnviewmp: 1.9.0 -> 1.9.3
+Date: Thu, 28 Aug 2025 08:25:47 +0000
+Message-ID: <437835.patch.e2b52d9f2ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <437835@nixpkgs.nixlore.dev>
 References: <437835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437835/commits/b3f5e47229f7a79bbc4c6d935fa164f546eaf77d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437835/commits/e2b52d9f2ad5ddf61ce44e26c30958385363ee0c
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://www.xnview.com/mantisbt/changelog_page.php
 ---
- pkgs/by-name/xn/xnviewmp/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/xn/xnviewmp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/xn/xnviewmp/package.nix b/pkgs/by-name/xn/xnviewmp/package.nix
-index 612f859a3b94..6a9f862f991b 100644
+index 6a9f862f991b..e0c53a0a50bc 100644
 --- a/pkgs/by-name/xn/xnviewmp/package.nix
 +++ b/pkgs/by-name/xn/xnviewmp/package.nix
-@@ -6,6 +6,8 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   imagemagick,
-+  writeShellScript,
-+  nix-update,
- }:
- let
-   icon =
-@@ -53,6 +55,14 @@ appimageTools.wrapType2 rec {
-     install -m 444 -D ${icon} $out/share/icons/hicolor/512x512/apps/xnviewmp.png
-   '';
+@@ -20,16 +20,16 @@ let
+         };
+       }
+       ''
+-        convert $src $out
++        magick $src -resize 512x512 $out
+       '';
+ in
+ appimageTools.wrapType2 rec {
+   pname = "xnviewmp";
+-  version = "1.9.0";
++  version = "1.9.3";
  
-+  passthru = {
-+    inherit src;
-+    updateScript = writeShellScript "update-xnviewmp" ''
-+      latestVersion=$(curl --fail --silent "http://www.xnview.com/update.txt" | awk -F= '/\[XnViewMP\]/{getline; if($1=="version") print $2}')
-+      ${lib.getExe nix-update} xnviewmp --version $latestVersion
-+    '';
-+  };
-+
-   meta = {
-     description = "Efficient multimedia viewer, browser and converter";
-     changelog = "https://www.xnview.com/mantisbt/changelog_page.php";
+   src = fetchurl {
+     url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.17-x86_64.AppImage";
+-    hash = "sha256-lj6yLxg6VsNq4/3nZG8QuYYL+N+XRlpaN1Lmi307b8Q=";
++    hash = "sha256-Aai88JrjStkUVYCb1up662jyqBo+vmj+nu/i2vBe8XI=";
+   };
+ 
+   nativeBuildInputs = [
