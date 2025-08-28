@@ -1,38 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vectorcode: 0.7.7 -> 0.7.14
-Date: Thu, 28 Aug 2025 00:00:23 +0000
-Message-ID: <436054.c3230209036@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 00:34:35 +0000
+Message-ID: <436054.r3162453133@nixpkgs.nixlore.dev>
 In-Reply-To: <436054@nixpkgs.nixlore.dev>
 References: <436054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436054#issuecomment-3230209036
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436054#pullrequestreview-3162453133
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 436054`
-Commit: `4d19aa3302fc8b5a5fe3d6c3195e8f71dd70af13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+I don't remember needing `wheel` in any other packages, why here?
