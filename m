@@ -1,18 +1,27 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 3.3.13 -> 3.4.6
-Date: Thu, 28 Aug 2025 14:57:46 +0000
-Message-ID: <436033.c3233846517@nixpkgs.nixlore.dev>
-In-Reply-To: <436033@nixpkgs.nixlore.dev>
-References: <436033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafanaPlugins.grafana-sentry-datasource: init at 2.2.1
+Date: Thu, 28 Aug 2025 15:35:03 +0000
+Message-ID: <435972.c3234001190@nixpkgs.nixlore.dev>
+In-Reply-To: <435972@nixpkgs.nixlore.dev>
+References: <435972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436033#issuecomment-3233846517
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435972#issuecomment-3234001190
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like v3.4.6 was supposed to be a pre-release/beta, it was changed after. Downgrading the app does not work[^1], so no point in reverting. 3.4 should get a stable release in a few days anyway[^2].
+## `nixpkgs-review` result
 
-[^1]: https://github.com/laurent22/joplin/issues/13036#issuecomment-3218183053
-[^2]: https://joplinapp.org/help/about/release_cycle/
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435972`
+Commit: `d70cd3cde64a21e86b85603b3eff784e9d9ec351`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.grafana-sentry-datasource
