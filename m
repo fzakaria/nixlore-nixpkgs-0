@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tideways-daemon: 1.9.48 -> 1.9.52
-Date: Thu, 28 Aug 2025 10:04:46 +0000
-Message-ID: <437832.merged.1756375486@nixpkgs.nixlore.dev>
-In-Reply-To: <437832@nixpkgs.nixlore.dev>
-References: <437832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stripe: 12.4.0 -> 12.5.0
+Date: Thu, 28 Aug 2025 10:05:17 +0000
+Message-ID: <437790.r3164171373@nixpkgs.nixlore.dev>
+In-Reply-To: <437790@nixpkgs.nixlore.dev>
+References: <437790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437832
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437790#pullrequestreview-3164171373
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9668ba113133ad141e68d21c537be0d7f5177e30.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
