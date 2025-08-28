@@ -1,27 +1,57 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anubis: add support for a dedicated RuntimeDirectory per instance
-Date: Thu, 28 Aug 2025 19:07:12 +0000
-Message-ID: <437667.rc2308302918@nixpkgs.nixlore.dev>
-In-Reply-To: <437667.rc2305318351@nixpkgs.nixlore.dev>
-References: <437667@nixpkgs.nixlore.dev> <437667.rc2305318351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-on-whales: remove unused dependencies
+Date: Thu, 28 Aug 2025 19:08:51 +0000
+Message-ID: <437995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437667#discussion_r2308302918
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437995
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
-> @@ -276,20 +293,7 @@ in
-> [...]
-> -                ]
-> -              )
-> -            then
-> -              "anubis"
-> -            else
-> -              null;
-> -
-> +          RuntimeDirectory = settingsToRuntimeDirectory instance.settings;
+Since 2024-10-13, `typer`, `tqdm`, and `requests` are no longer required [1]. Removing them reduces the closure size of python-on-whales. This drops most of tkinter's reverse dependencies, and may even make it not be a mass-rebuild.
 
-Yep! I think it would be a good idea to do this check, maybe also check if they start with the same directory if `/run/anubis` and `/run/anubis/foo` interact weirdly. In that case, the defaults will error out with multiple instances; I think it might be a good opportunity to add a general assertion forbidding the use of the default `/run/anubis` at all, instructing users to migrate to separately named runtime directories, and saying that in 25.11 (26.04? depends) the default behavior will be changed to use named directories.
+[1] https://github.com/gabrieldemarmiesse/python-on-whales/pull/633
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437995
+base-commit: 254e2173bf5faad558e06ae10865c2acd0b2c463
