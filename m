@@ -1,69 +1,83 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.freud: small formatting changes
-Date: Thu, 28 Aug 2025 03:29:39 +0000
-Message-ID: <437765.patch.0cd00aa2e4d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3.pkgs.parsnip: init at 0.4.0
+Date: Thu, 28 Aug 2025 03:29:40 +0000
+Message-ID: <437765.patch.f1f6b55f1921@nixpkgs.nixlore.dev>
 In-Reply-To: <437765@nixpkgs.nixlore.dev>
 References: <437765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437765/commits/0cd00aa2e4d2a4a36eb2316b59bad197e0d73b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437765/commits/f1f6b55f192152809a8a0e991cc63c5871f49cc0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/freud/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ .../python-modules/parsnip/default.nix        | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parsnip/default.nix
 
-diff --git a/pkgs/development/python-modules/freud/default.nix b/pkgs/development/python-modules/freud/default.nix
-index 711bb3d025c7..31d68996bfbf 100644
---- a/pkgs/development/python-modules/freud/default.nix
-+++ b/pkgs/development/python-modules/freud/default.nix
-@@ -3,15 +3,23 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
+diff --git a/pkgs/development/python-modules/parsnip/default.nix b/pkgs/development/python-modules/parsnip/default.nix
+new file mode 100644
+index 000000000000..e9dcf670fbeb
+--- /dev/null
++++ b/pkgs/development/python-modules/parsnip/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++  more-itertools,
++  numpy,
++}:
 +
-+  # build-system
-   cmake,
-   cython,
-   oldest-supported-numpy,
-   scikit-build,
-   setuptools,
++buildPythonPackage rec {
++  pname = "parsnip";
++  version = "0.4.0";
++  pyproject = true;
 +
-+  # buildInputs
-   tbb,
++  src = fetchFromGitHub {
++    owner = "glotzerlab";
++    repo = "parsnip";
++    rev = "v${version}";
++    hash = "sha256-Nac0afep7+HkpSBpqClHpPFSc8H3g8l4q067RQe5K54=";
++  };
 +
-+  # dependencies
-   numpy,
-   rowan,
-   scipy,
-+
-+  # tests
-   pytestCheckHook,
-   python,
-   gsd,
-@@ -50,7 +58,7 @@ buildPythonPackage rec {
-     touch extern/{voro++,fsph,Eigen}/.git
-   '';
- 
--  nativeBuildInputs = [
 +  build-system = [
-     cmake
-     cython
-     oldest-supported-numpy
-@@ -58,9 +66,11 @@ buildPythonPackage rec {
-     setuptools
-   ];
-   dontUseCmakeConfigure = true;
--  buildInputs = [ tbb ];
-+  buildInputs = [
-+    tbb
++    setuptools
++    wheel
 +  ];
- 
--  propagatedBuildInputs = [
++
 +  dependencies = [
-     numpy
-     rowan
-     scipy
++    more-itertools
++    numpy
++  ];
++
++  pythonImportsCheck = [
++    "parsnip"
++  ];
++
++  meta = {
++    description = "Lightweight, performant library for parsing CIF files in Python";
++    homepage = "https://github.com/glotzerlab/parsnip";
++    changelog = "https://github.com/glotzerlab/parsnip/blob/${src.rev}/changelog.rst";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9ebff811a85c..a33c0c0c43a4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11320,6 +11320,8 @@ self: super: with self; {
+ 
+   parsley = callPackage ../development/python-modules/parsley { };
+ 
++  parsnip = callPackage ../development/python-modules/parsnip { };
++
+   parso = callPackage ../development/python-modules/parso { };
+ 
+   parsy = callPackage ../development/python-modules/parsy { };
