@@ -1,20 +1,26 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: fix update script's indentation
-Date: Thu, 28 Aug 2025 18:15:17 +0000
-Message-ID: <437227.c3234483824@nixpkgs.nixlore.dev>
-In-Reply-To: <437227@nixpkgs.nixlore.dev>
-References: <437227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwdsphinx: init at 2.0.3
+Date: Thu, 28 Aug 2025 18:16:05 +0000
+Message-ID: <437378.rc2308195445@nixpkgs.nixlore.dev>
+In-Reply-To: <437378.rc2306892463@nixpkgs.nixlore.dev>
+References: <437378@nixpkgs.nixlore.dev> <437378.rc2306892463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437227#issuecomment-3234483824
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437378#discussion_r2308195445
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pw/pwdsphinx/package.nix b/pkgs/by-name/pw/pwdsphinx/package.nix
+> @@ -0,0 +1,54 @@
+> +{
+> +  lib,
+> +  python3Packages,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "pwdsphinx";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437227`
-Commit: `a75f042e3a8447072d7a49009dfa4a3a6e11ba7e`
+`$out/share/doc` probably, kinda like what BSPWM does with its example `bspwmrc` and `sxhkdrc` files (`$out/share/doc/bspwm/examples`)
