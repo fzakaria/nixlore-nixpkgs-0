@@ -1,19 +1,17 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal_1_17: init at 1.17.1
-Date: Thu, 28 Aug 2025 20:07:50 +0000
-Message-ID: <437526.r3166343768@nixpkgs.nixlore.dev>
-In-Reply-To: <437526@nixpkgs.nixlore.dev>
-References: <437526@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_healthchecks_3.9_=E2=86=92_3.11?=
+Date: Thu, 28 Aug 2025 20:12:29 +0000
+Message-ID: <437520.c3234805971@nixpkgs.nixlore.dev>
+In-Reply-To: <437520@nixpkgs.nixlore.dev>
+References: <437520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437526#pullrequestreview-3166343768
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437520#issuecomment-3234805971
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/pull/438013
 
-Working well!
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Here's a PR. Tests are failing because of manage.py. Do you maybe want to look into this @amuttsch? I am not running healthchecks myself anymore :D
