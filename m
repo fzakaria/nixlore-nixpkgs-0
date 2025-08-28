@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmsquic: 2.5.3 -> 2.5.4
-Date: Thu, 28 Aug 2025 03:09:55 +0000
-Message-ID: <437760.patch.d2fe4abe7690@nixpkgs.nixlore.dev>
-In-Reply-To: <437760@nixpkgs.nixlore.dev>
-References: <437760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_yarp_2.3.70.2_=E2=86=92_3.12.1?=
+Date: Thu, 28 Aug 2025 03:11:52 +0000
+Message-ID: <437761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437760/commits/d2fe4abe76905be104113b53641aa50a6bbcb4fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmsquic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
-index c0e2eaac6ff7..0b57f55611a6 100644
---- a/pkgs/by-name/li/libmsquic/package.nix
-+++ b/pkgs/by-name/li/libmsquic/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmsquic";
--  version = "2.5.3";
-+  version = "2.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "msquic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rL4uKcPx3IUzBDp8uGW2VprVyYuTD5p73WbdW+ebSGg=";
-+    hash = "sha256-si9g67j/A6sbsCWWxs2YhZpXhx34GpxWNOFnWtaqnEQ=";
-     fetchSubmodules = true;
-   };
- 
+- Unstable (25.11)
+
+### Package name
+
+yarp
+
+### Upstream version
+
+3.12.1
+
+### Nixpkgs version
+
+2.3.70.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+a similar pull request: https://github.com/NixOS/nixpkgs/pull/420816
+
+### Notify maintainers
+
+@nico202
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437761
