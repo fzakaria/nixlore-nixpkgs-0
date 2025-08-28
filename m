@@ -1,88 +1,58 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipamjfont: init at 006.01
-Date: Thu, 28 Aug 2025 18:42:56 +0000
-Message-ID: <437989.patch.a4f7a0696c88@nixpkgs.nixlore.dev>
-In-Reply-To: <437989@nixpkgs.nixlore.dev>
-References: <437989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcloud: 1.14.14 -> 1.14.15
+Date: Thu, 28 Aug 2025 18:45:24 +0000
+Message-ID: <437990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437989/commits/a4f7a0696c881e145726bf02a262c4f5001d3422
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437990
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipamjfont/package.nix | 63 +++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ip/ipamjfont/package.nix
+Changelog: https://www.pcloud.com/release-notes/linux.html
 
-diff --git a/pkgs/by-name/ip/ipamjfont/package.nix b/pkgs/by-name/ip/ipamjfont/package.nix
-new file mode 100644
-index 000000000000..1f11aa4f7df0
---- /dev/null
-+++ b/pkgs/by-name/ip/ipamjfont/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  writeShellApplication,
-+  curl,
-+  gnugrep,
-+  common-updater-scripts,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "ipamjfont";
-+  version = "006.01";
-+
-+  src =
-+    let
-+      suffix = lib.strings.replaceString "." "" finalAttrs.version;
-+    in
-+    fetchzip {
-+      url = "https://dforest.watch.impress.co.jp/library/i/ipamjfont/10750/ipamjm${suffix}.zip";
-+      hash = "sha256-Rft8hmxm3D4hOaLaSYDfD14oarDIHUQkMZX+/ZDD4m0=";
-+      stripRoot = false;
-+    };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm444 *.ttf -t "$out/share/fonts/truetype/"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = lib.getExe (writeShellApplication {
-+      name = "${finalAttrs.pname}-updater";
-+
-+      runtimeInputs = [
-+        curl
-+        gnugrep
-+        common-updater-scripts
-+      ];
-+
-+      text = ''
-+        suffix="$(
-+          curl --fail --silent 'https://forest.watch.impress.co.jp/library/software/ipamjfont/download_10750.html' | \
-+            grep --perl-regexp --only-matching 'meta.+?ipamjm\K[0-9]+'
-+        )"
-+        version="''${suffix:0:3}.''${suffix:3:2}"
-+        update-source-version '${finalAttrs.pname}' "$version" --ignore-same-version --print-changes
-+      '';
-+    });
-+  };
-+
-+  meta = {
-+    description = "Japanese Mincho font implementing IVS compliant with Hanyo-Denshi collection";
-+    downloadPage = "https://forest.watch.impress.co.jp/library/software/ipamjfont/";
-+    homepage = "https://moji.or.jp/mojikiban/font/";
-+    license = lib.licenses.ipa;
-+    maintainers = with lib.maintainers; [
-+      kachick
-+    ];
-+  };
-+})
+- 1.14.15 (28/08/2025)
+  - New WolfSSL implementation for better performance.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437990
+base-commit: a28903eb1a3cb9365a914b061d27ba7bfbd56fbe
