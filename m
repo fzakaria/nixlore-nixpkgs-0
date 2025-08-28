@@ -1,55 +1,47 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtwebengine: revert commit that breaks graphics acceleration on Mesa 25.2
-Date: Thu, 28 Aug 2025 09:53:41 +0000
-Message-ID: <437858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtwebengine: revert commit that breaks graphics acceleration on Mesa 25.2
+Date: Thu, 28 Aug 2025 09:53:42 +0000
+Message-ID: <437858.patch.5cfa0482b151@nixpkgs.nixlore.dev>
+In-Reply-To: <437858@nixpkgs.nixlore.dev>
+References: <437858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437858/commits/5cfa0482b151b0f0579d72ed9517d59902016aaa
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../libraries/qt-6/modules/qtwebengine/default.nix    | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437858
-base-commit: b4d7d83861f69b7c8bb73a5d289c4463033ba1a1
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+index 7ac7d6f43876..43c7aea86f15 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+@@ -64,6 +64,8 @@
+   bootstrap_cmds,
+   cctools,
+   xcbuild,
++
++  fetchpatch,
+ }:
+ 
+ qtModule {
+@@ -110,6 +112,15 @@ qtModule {
+ 
+     # Reproducibility QTBUG-136068
+     ./gn-object-sorted.patch
++
++    # Revert "Create EGLImage with eglCreateDRMImageMESA() for exporting dma_buf"
++    # Mesa 25.2 dropped eglCreateDRMImageMESA, so this no longer works.
++    # There are better ways to do this, but this is the easy fix for now.
++    (fetchpatch {
++      url = "https://invent.kde.org/qt/qt/qtwebengine/-/commit/ddcd30454aa6338d898c9d20c8feb48f36632e16.diff";
++      revert = true;
++      hash = "sha256-ht7C3GIEaPtmMGLzQKOtMqE9sLKdqqYCgi/W6b430YU=";
++    })
+   ];
+ 
+   postPatch = ''
