@@ -1,65 +1,17 @@
-From: "puzzlewolf" <nixos@nora.pink>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.reqif: fix runtime dependency, minor cleanup
-Date: Thu, 28 Aug 2025 11:58:27 +0000
-Message-ID: <437894.patch.fff977b945d8@nixpkgs.nixlore.dev>
-In-Reply-To: <437894@nixpkgs.nixlore.dev>
-References: <437894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: fix script shebangs
+Date: Thu, 28 Aug 2025 12:00:12 +0000
+Message-ID: <437892.r3164560005@nixpkgs.nixlore.dev>
+In-Reply-To: <437892@nixpkgs.nixlore.dev>
+References: <437892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437894/commits/fff977b945d817c19ed41d1529eb5fe65e4be4dc
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437892#pullrequestreview-3164560005
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reqif/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/reqif/default.nix b/pkgs/development/python-modules/reqif/default.nix
-index b45ca4d2bad6..0e6424ab85e7 100644
---- a/pkgs/development/python-modules/reqif/default.nix
-+++ b/pkgs/development/python-modules/reqif/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  beautifulsoup4,
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-@@ -8,7 +7,6 @@
-   lxml,
-   pytestCheckHook,
-   python,
--  pythonOlder,
-   xmlschema,
- }:
- 
-@@ -17,8 +15,6 @@ buildPythonPackage rec {
-   version = "0.0.46";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "strictdoc-project";
-     repo = "reqif";
-@@ -32,15 +28,15 @@ buildPythonPackage rec {
-       "\"${placeholder "out"}/${python.sitePackages}/reqif\""
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [
--    beautifulsoup4
-+  dependencies = with python.pkgs; [
-     lxml
-     jinja2
-     xmlschema
-+    openpyxl
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+Reviewed-by: hehongbo <hehongbo@users.noreply.github.com>
