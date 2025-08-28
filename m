@@ -1,27 +1,19 @@
-From: "siddarthkay" <siddarthkay@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbeautify: 2.27.0 -> 3.1.1
-Date: Thu, 28 Aug 2025 10:54:24 +0000
-Message-ID: <437876.rc2307033856@nixpkgs.nixlore.dev>
-In-Reply-To: <437876.rc2307010507@nixpkgs.nixlore.dev>
-References: <437876@nixpkgs.nixlore.dev> <437876.rc2307010507@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimPlugins.fzf-lua
+Date: Thu, 28 Aug 2025 10:55:52 +0000
+Message-ID: <437688.c3233004176@nixpkgs.nixlore.dev>
+In-Reply-To: <437688@nixpkgs.nixlore.dev>
+References: <437688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437876#discussion_r2307033856
-X-GitHub-Login: siddarthkay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437688#issuecomment-3233004176
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-> @@ -2,42 +2,101 @@
-> [...]
-> +    broken = stdenv.hostPlatform.isLinux && (lib.versionOlder swift.version "6.0");
->      description = "Little beautifier tool for xcodebuild";
->      homepage = "https://github.com/cpisciotta/xcbeautify";
->      license = lib.licenses.mit;
-> -    platforms = lib.platforms.darwin;
-> +    platforms = [
-> +      "aarch64-darwin"
-> +      "x86_64-linux"
+> I've seen this consistently on `aarch64` and not on `x86_64`.
 
-it shouldnt work on linux because the purpose of `xcbeautify` is to beautify objective-c output from `xcodebuild` , I don't think objective-c works on any other platform other than `darwin`.
+Can you override the package to disable checks and see if the plugin actually works on `aarch64-linux`? If not, perhaps we should open an issue upstream and mark it as broken.
+
+The upstream CI won't run on ubuntu-arm because it's missing fzf and it looks like apt doesn't install it.
