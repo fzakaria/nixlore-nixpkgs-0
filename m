@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tensorflow: 2.19.0 -> 2.20.0
-Date: Thu, 28 Aug 2025 13:19:43 +0000
-Message-ID: <436579.c3233480381@nixpkgs.nixlore.dev>
-In-Reply-To: <436579@nixpkgs.nixlore.dev>
-References: <436579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roddhjav-apparmor-rules: 0-unstable-2025-08-15 -> 0-unstable-2025-08-25
+Date: Thu, 28 Aug 2025 15:07:05 +0000
+Message-ID: <436706.merged.1756393625@nixpkgs.nixlore.dev>
+In-Reply-To: <436706@nixpkgs.nixlore.dev>
+References: <436706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436579#issuecomment-3233480381
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436706
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `tf-keras` has not been updated to be compatible with `tensorflow` 2.20.0.
-People have asked about it (https://github.com/keras-team/tf-keras/issues/857) but there is still no news from the devs.
-Maybe we should just mark it as broken for the time being.
+Merged into master as 552b8013b3273d6a0c781750285f967dfdcac46b.
