@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: add test patch from upstream and re-enable tests
-Date: Thu, 28 Aug 2025 06:37:28 +0000
-Message-ID: <437805.merged.1756363048@nixpkgs.nixlore.dev>
-In-Reply-To: <437805@nixpkgs.nixlore.dev>
-References: <437805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.py-air-control: 2.1.0 -> 2.3.0
+Date: Thu, 28 Aug 2025 06:37:45 +0000
+Message-ID: <437782.r3163423924@nixpkgs.nixlore.dev>
+In-Reply-To: <437782@nixpkgs.nixlore.dev>
+References: <437782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437805
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437782#pullrequestreview-3163423924
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa74b975970a382155b21fbcfaa6da8a508c9e3a.
+Approved.
+
+Reviewed-by: urbas <urbas@users.noreply.github.com>
