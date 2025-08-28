@@ -1,17 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fractal: 12 -> 12.1
-Date: Thu, 28 Aug 2025 01:47:15 +0000
-Message-ID: <437547.r3162708208@nixpkgs.nixlore.dev>
-In-Reply-To: <437547@nixpkgs.nixlore.dev>
-References: <437547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serve: init at 14.2.4, dokieli: nodePackages.serve -> serve
+Date: Thu, 28 Aug 2025 01:47:36 +0000
+Message-ID: <437493.rc2305896977@nixpkgs.nixlore.dev>
+In-Reply-To: <437493.patch.0834814d77c6@nixpkgs.nixlore.dev>
+References: <437493@nixpkgs.nixlore.dev> <437493.patch.0834814d77c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437547#pullrequestreview-3162708208
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437493#discussion_r2305896977
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +    makeWrapper ${lib.getExe nodejs} $out/bin/serve \
+> +      --add-flags "$out/lib/serve/main.js"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+Does that work with `pnpm.fetchDeps`?
