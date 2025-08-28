@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.apache-beam: 2.66.0 -> 2.67.0
-Date: Thu, 28 Aug 2025 09:07:49 +0000
-Message-ID: <437683.rc2306762012@nixpkgs.nixlore.dev>
-In-Reply-To: <437683.rc2305973247@nixpkgs.nixlore.dev>
-References: <437683@nixpkgs.nixlore.dev> <437683.rc2305973247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildArmTrustedFirmware: use lib.extendMkDerivation
+Date: Thu, 28 Aug 2025 09:08:07 +0000
+Message-ID: <437813.rc2306762724@nixpkgs.nixlore.dev>
+In-Reply-To: <437813.patch.1898fb4be4cc@nixpkgs.nixlore.dev>
+References: <437813@nixpkgs.nixlore.dev> <437813.patch.1898fb4be4cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437683#discussion_r2306762012
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437813#discussion_r2306762724
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-> @@ -62,16 +63,31 @@
+> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+> @@ -1,134 +1,17 @@
 > [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "distlib==0.3.7" "distlib" \
-> +      --replace-fail "yapf==0.43.0" "yapf" \
-> +      --replace-fail "grpcio-tools==1.62.1" "grpcio-tools" \
-> +      --replace-fail "grpcio-tools==1.71.0" "grpcio-tools" \
-> +      --replace-fail "mypy-protobuf==3.5.0" "mypy-protobuf" \
+> -  inherit buildArmTrustedFirmware;
+> -
+>    armTrustedFirmwareTools = buildArmTrustedFirmware {
+> -    # Normally, arm-trusted-firmware builds the build tools for buildPlatform
+> -    # using CC_FOR_BUILD (or as it calls it HOSTCC). Since want to build them
+> -    # for the hostPlatform here, we trick it by overriding the HOSTCC setting
+> -    # and, to be safe, remove CC_FOR_BUILD from the environment.
+> -    depsBuildBuild = [ ];
 
-Had to handle `numpy`'s `<2.3.0`, but it worked for the rest.
+For the record, I don't understand what about this PR allows this to be removed. Out of curiosity, I did check out this PR and confirmed that adding/removing this line has no effect on the value of `nix eval .#armTrustedFirmwareTools`, so it seems to work.
