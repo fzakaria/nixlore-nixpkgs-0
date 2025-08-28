@@ -1,19 +1,25 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.90.0 -> 1.91.0
-Date: Thu, 28 Aug 2025 14:25:59 +0000
-Message-ID: <437803.c3233722376@nixpkgs.nixlore.dev>
-In-Reply-To: <437803@nixpkgs.nixlore.dev>
-References: <437803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] root: make rootcint and genreflex available again
+Date: Thu, 28 Aug 2025 14:26:01 +0000
+Message-ID: <437927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437803#issuecomment-3233722376
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437927
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@lelgenio merge failed:
-```
-200 Pull request Pull request is in unstable status: {'data': {'enablePullRequestAutoMerge': None}, 'errors': [{'type': 'UNPROCESSABLE', 'path': ['enablePullRequestAutoMerge'], 'locations': [{'line': 3, 'column': 5}], 'message': 'Pull request Pull request is in unstable status'}]}
-```
+The mechanism to install these binaries as hard links to `rootcling` was quite fragile. This commit suggests to just build them as separate CMake targets instead.
+
+This fixes the compilation of `applgrid`, `apfelgrid`, and `xfitter` reported in https://github.com/NixOS/nixpkgs/pull/424032#discussion_r2305727437
+
+
+FYI @veprbl
+
+Upstream commit to ROOT:
+  * https://github.com/root-project/root/pull/19769
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437927
+base-commit: a8b3f3cec67b596096ccdfcc5ae67e92c7ad1f9a
