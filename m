@@ -1,27 +1,31 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "AnthonyEnr1quez" <AnthonyEnr1quez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Wed, 27 Aug 2025 17:50:51 +0000
-Message-ID: <434028.rc2304875667@nixpkgs.nixlore.dev>
-In-Reply-To: <434028.rc2304812890@nixpkgs.nixlore.dev>
-References: <434028@nixpkgs.nixlore.dev> <434028.rc2304812890@nixpkgs.nixlore.dev>
+Subject: Re: go 1.25: Build of software fails with linking issues on macOS 15.6
+Date: Thu, 28 Aug 2025 02:52:02 +0000
+Message-ID: <433688.c3231551949@nixpkgs.nixlore.dev>
+In-Reply-To: <433688@nixpkgs.nixlore.dev>
+References: <433688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2304875667
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433688#issuecomment-3231551949
+X-GitHub-Login: AnthonyEnr1quez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
-> @@ -46,24 +52,50 @@ runCommand "${rustc-unwrapped.pname}-wrapper-${rustc-unwrapped.version}"
-> [...]
-> +          lib.remove "out" package.outputs
-> +        )}
-> +      ''
-> +    else if flavor == "clippy" then
-> +      ''
-> +        mkdir -p $out/bin
-> +        prog=${package}/bin/clippy-driver extraFlagsVar=NIX_CLIPPY_DRIVERFLAGS \
-> +            substituteAll ${./clippy-wrapper.sh} $out/bin/clippy-driver
+I was finally able to get this to work.
 
-It needs the sysroot argument after the user provided arguments, not before and I wasn't sure what would be the best way to do that with the existing rustc wrapper.
+The main issue for me was running go build inside a nix devshell with the c compiler (`pkgs.mkShell`).
+
+The default darwin sdk version is 11.3 ([ref](https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-troubleshooting-darwin-defaults))
+
+Based on the go library [commit](https://go-review.googlesource.com/c/go/+/654376) adding the dependency to `SecTrustCopyCertificateChain` for darwin, the minimum sdk version would be `apple-sdk_12`.
+
+Adding the following to my shell definition did the trick.
+
+```nix
+pkgs.mkShell {
+  buildInputs = [
+    pkgs.apple-sdk_15
+  ];
+};
+```
