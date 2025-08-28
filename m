@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/99] cudaPackages.libnvtiff: init at 0.5.1
-Date: Thu, 28 Aug 2025 00:23:49 +0000
-Message-ID: <437723.patch.3b17f672d26d@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/99] cudaPackages.cutlass: init at 3.9.2
+Date: Thu, 28 Aug 2025 00:23:50 +0000
+Message-ID: <437723.patch.53f599e35cf0@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/3b17f672d26d9b28e08c992ba259af322ab25b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/53f599e35cf0d9cd0aba461b243021ddce78418c
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,189 +14,245 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../_cuda/manifests/nvtiff/README.md          |  5 +
- .../manifests/nvtiff/redistrib_0.5.1.json     | 96 +++++++++++++++++++
- .../cuda-modules/packages/libnvtiff.nix       | 22 +++++
- pkgs/top-level/cuda-packages.nix              |  4 +
- 4 files changed, 127 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json
- create mode 100644 pkgs/development/cuda-modules/packages/libnvtiff.nix
+ .../cuda-modules/packages/cutlass.nix         | 232 ++++++++++++++++++
+ 1 file changed, 232 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/packages/cutlass.nix
 
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md
+diff --git a/pkgs/development/cuda-modules/packages/cutlass.nix b/pkgs/development/cuda-modules/packages/cutlass.nix
 new file mode 100644
-index 000000000000..cda290cb2c4d
+index 000000000000..e9dfaa84f786
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md
-@@ -0,0 +1,5 @@
-+# nvtiff
-+
-+Link: <https://developer.download.nvidia.com/compute/nvtiff/redist/>
-+
-+Requirements: <https://docs.nvidia.com/cuda/nvtiff/releasenotes.html>
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json
-new file mode 100644
-index 000000000000..03e84ce292d4
---- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json
-@@ -0,0 +1,96 @@
++++ b/pkgs/development/cuda-modules/packages/cutlass.nix
+@@ -0,0 +1,232 @@
 +{
-+    "release_date": "2025-08-05",
-+    "release_label": "0.5.1",
-+    "release_product": "nvtiff",
-+    "libnvtiff": {
-+        "name": "NVIDIA nvTIFF",
-+        "license": "nvTIFF",
-+        "license_path": "libnvtiff/LICENSE.txt",
-+        "version": "0.5.1.75",
-+        "linux-x86_64": {
-+            "cuda11": {
-+                "relative_path": "libnvtiff/linux-x86_64/libnvtiff-linux-x86_64-0.5.1.75_cuda11-archive.tar.xz",
-+                "sha256": "5adabfe9c4eac59916bfc464b7325866da99752ade30bbc3ddd3cd9c852f69e7",
-+                "md5": "93e04a669a8dd4ff696950bac5e77e7d",
-+                "size": "1332668"
-+            },
-+            "cuda12": {
-+                "relative_path": "libnvtiff/linux-x86_64/libnvtiff-linux-x86_64-0.5.1.75_cuda12-archive.tar.xz",
-+                "sha256": "1f97778f92c938f5174fda74a913370d4ff200d77809570cecdafcd8aaff84b6",
-+                "md5": "1c8508be2791abbd5d78f059bbc3a2be",
-+                "size": "1922764"
-+            },
-+            "cuda13": {
-+                "relative_path": "libnvtiff/linux-x86_64/libnvtiff-linux-x86_64-0.5.1.75_cuda13-archive.tar.xz",
-+                "sha256": "5d63be4128daf28676ae01a81d2e69f828d2e7eda332c039079ff57b42915d20",
-+                "md5": "0aa016e6e9d70866dae1367ee5d8731a",
-+                "size": "1498124"
-+            }
-+        },
-+        "cuda_variant": [
-+            "11",
-+            "12",
-+            "13"
-+        ],
-+        "linux-sbsa": {
-+            "cuda11": {
-+                "relative_path": "libnvtiff/linux-sbsa/libnvtiff-linux-sbsa-0.5.1.75_cuda11-archive.tar.xz",
-+                "sha256": "9274e74f58c2d85d13089ba3be3e3464c2cb34d2332c9f7a96ec42765bf2b034",
-+                "md5": "e174a596cf84862ca903f79a2db356c2",
-+                "size": "1236416"
-+            },
-+            "cuda12": {
-+                "relative_path": "libnvtiff/linux-sbsa/libnvtiff-linux-sbsa-0.5.1.75_cuda12-archive.tar.xz",
-+                "sha256": "d20309617df0bca6b373dfa33bac99703993a0e3759af70d2691d3b829df4d33",
-+                "md5": "1a25761b4bfeb2ff7016114701d132b6",
-+                "size": "1829060"
-+            },
-+            "cuda13": {
-+                "relative_path": "libnvtiff/linux-sbsa/libnvtiff-linux-sbsa-0.5.1.75_cuda13-archive.tar.xz",
-+                "sha256": "415c507443c026db501bd58d49428d6378f7d5e02e371f8f05d9cbe421565a90",
-+                "md5": "6fb9797d1cef94e17c0ed8c82e9b8bc8",
-+                "size": "1559296"
-+            }
-+        },
-+        "windows-x86_64": {
-+            "cuda11": {
-+                "relative_path": "libnvtiff/windows-x86_64/libnvtiff-windows-x86_64-0.5.1.75_cuda11-archive.zip",
-+                "sha256": "c140fb7c0cb40c8796cdc7f3cf604a7fbb85e5b6e0e3315d9c269cfa19caa46a",
-+                "md5": "1747419ee8df0434010a89014757065d",
-+                "size": "1157130"
-+            },
-+            "cuda12": {
-+                "relative_path": "libnvtiff/windows-x86_64/libnvtiff-windows-x86_64-0.5.1.75_cuda12-archive.zip",
-+                "sha256": "a3db5d37c61845d97aa5f1c1a93f9885239741c169a4c577f1f93293dd139a0d",
-+                "md5": "861f76739d7632b9ccf60f9bde2c2b36",
-+                "size": "1805927"
-+            },
-+            "cuda13": {
-+                "relative_path": "libnvtiff/windows-x86_64/libnvtiff-windows-x86_64-0.5.1.75_cuda13-archive.zip",
-+                "sha256": "0e75603c23eed4df4d04d8ddd08bc106df9a4423596f32d238fbf7bb623280b1",
-+                "md5": "83c07811a9ebcc9aaa3e8d296f018f4a",
-+                "size": "1178242"
-+            }
-+        },
-+        "linux-aarch64": {
-+            "cuda11": {
-+                "relative_path": "libnvtiff/linux-aarch64/libnvtiff-linux-aarch64-0.5.1.75_cuda11-archive.tar.xz",
-+                "sha256": "ef8f2f8472959be63e895997c0b13892db4e3c6bf3d06a4752c8e9292531c55a",
-+                "md5": "ee0034f50b9c348ce64c7358ebc16ea5",
-+                "size": "979744"
-+            },
-+            "cuda12": {
-+                "relative_path": "libnvtiff/linux-aarch64/libnvtiff-linux-aarch64-0.5.1.75_cuda12-archive.tar.xz",
-+                "sha256": "7d37821154aca7846695ccf12369eeb8c0f263d58b6dfb43e23bd12f4c114ef0",
-+                "md5": "0491eaec9a956a42a4450b546cc113d4",
-+                "size": "1279516"
-+            },
-+            "cuda13": {
-+                "relative_path": "libnvtiff/linux-aarch64/libnvtiff-linux-aarch64-0.5.1.75_cuda13-archive.tar.xz",
-+                "sha256": "8d1b07af6d8b68776d6a6533b4c33134af01d5cb6a0d9c5bcc7a866559de600a",
-+                "md5": "94e8fbcbeca5b26e177b3c9c71f18214",
-+                "size": "1104224"
-+            }
-+        }
-+    }
-+}
-diff --git a/pkgs/development/cuda-modules/packages/libnvtiff.nix b/pkgs/development/cuda-modules/packages/libnvtiff.nix
-new file mode 100644
-index 000000000000..e3623eb3b47d
---- /dev/null
-+++ b/pkgs/development/cuda-modules/packages/libnvtiff.nix
-@@ -0,0 +1,22 @@
-+{ buildRedist }:
-+buildRedist {
-+  redistName = "nvtiff";
-+  pname = "libnvtiff";
++  _cuda,
++  addDriverRunpath,
++  backendStdenv,
++  cmake,
++  cuda_cudart,
++  cuda_nvcc,
++  cuda_nvrtc,
++  cudaNamePrefix,
++  cudnn,
++  fetchFromGitHub,
++  flags,
++  gtest,
++  lib,
++  libcublas,
++  libcurand,
++  ninja,
++  python3Packages,
++  # Options
++  pythonSupport ? true,
++  enableF16C ? false,
++  enableTools ? false,
++  # passthru.updateScript
++  gitUpdater,
++}:
++let
++  inherit (_cuda.lib) _mkMetaBadPlatforms;
++  inherit (lib) licenses maintainers teams;
++  inherit (lib.asserts) assertMsg;
++  inherit (lib.attrsets) getBin;
++  inherit (lib.lists) all optionals;
++  inherit (lib.strings)
++    cmakeBool
++    cmakeFeature
++    optionalString
++    versionAtLeast
++    ;
++  inherit (lib.trivial) flip;
++in
++# TODO: Tests.
++assert assertMsg (!enableTools) "enableTools is not yet implemented";
++backendStdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  strictDeps = true;
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+    "include"
-+    "lib"
-+    "static"
++  # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
++  name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
++  pname = "cutlass";
++  version = "3.9.2";
++
++  src = fetchFromGitHub {
++    owner = "NVIDIA";
++    repo = "cutlass";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-teziPNA9csYvhkG5t2ht8W8x5+1YGGbHm8VKx4JoxgI=";
++  };
++
++  # TODO: As a header-only library, we should make sure we have an `include` directory or similar which is not a
++  # superset of the `out` (`bin`) or `dev` outputs (whih is what the multiple-outputs setup hook does by default).
++  outputs = [ "out" ] ++ optionals pythonSupport [ "dist" ];
++
++  nativeBuildInputs = [
++    cuda_nvcc
++    cmake
++    ninja
++    python3Packages.python # Python is always required
++  ]
++  ++ optionals pythonSupport (
++    with python3Packages;
++    [
++      build
++      pythonOutputDistHook
++      setuptools
++    ]
++  );
++
++  postPatch =
++    # Prepend some commands to the CUDA.cmake file so it can find the CUDA libraries using CMake's FindCUDAToolkit
++    # module. These target names are used throughout the project; I (@connorbaker) did not choose them.
++    ''
++      nixLog "patching CUDA.cmake to use FindCUDAToolkit"
++      mv ./CUDA.cmake ./_CUDA_Append.cmake
++      cat > ./_CUDA_Prepend.cmake <<'EOF'
++      find_package(CUDAToolkit REQUIRED)
++      foreach(_target cudart cuda_driver nvrtc)
++        if (NOT TARGET CUDA::''${_target})
++          message(FATAL_ERROR "''${_target} Not Found")
++        endif()
++        message(STATUS "''${_target} library: ''${CUDA_''${_target}_LIBRARY}")
++        add_library(''${_target} ALIAS CUDA::''${_target})
++      endforeach()
++      EOF
++      cat ./_CUDA_Prepend.cmake ./_CUDA_Append.cmake > ./CUDA.cmake
++    ''
++    # Patch cutlass to use the provided NVCC.
++    # '_CUDA_INSTALL_PATH = os.getenv("CUDA_INSTALL_PATH", _cuda_install_path_from_nvcc())' \
++    # '_CUDA_INSTALL_PATH = "${getBin cuda_nvcc}"'
++    + ''
++      nixLog "patching python bindings to make cuda_install_path fail"
++      substituteInPlace ./python/cutlass/__init__.py \
++        --replace-fail \
++          'def cuda_install_path():' \
++      '
++      def cuda_install_path():
++          raise RuntimeException("not supported with Nixpkgs CUDA packaging")
++      '
++    ''
++    # Patch the python bindings to use environment variables set by Nixpkgs.
++    # https://github.com/NVIDIA/cutlass/blob/e94e888df3551224738bfa505787b515eae8352f/python/cutlass/backend/compiler.py#L80
++    # https://github.com/NVIDIA/cutlass/blob/e94e888df3551224738bfa505787b515eae8352f/python/cutlass/backend/compiler.py#L81
++    # https://github.com/NVIDIA/cutlass/blob/e94e888df3551224738bfa505787b515eae8352f/python/cutlass/backend/compiler.py#L317
++    # https://github.com/NVIDIA/cutlass/blob/e94e888df3551224738bfa505787b515eae8352f/python/cutlass/backend/compiler.py#L319
++    # https://github.com/NVIDIA/cutlass/blob/e94e888df3551224738bfa505787b515eae8352f/python/cutlass/backend/compiler.py#L344
++    # https://github.com/NVIDIA/cutlass/blob/e94e888df3551224738bfa505787b515eae8352f/python/cutlass/backend/compiler.py#L360
++    + ''
++      nixLog "patching python bindings to use environment variables"
++      substituteInPlace ./python/cutlass/backend/compiler.py \
++        --replace-fail \
++          'self.include_paths = include_paths' \
++          'self.include_paths = include_paths + [root + "/include" for root in os.getenv("CUDAToolkit_ROOT").split(";")]' \
++        --replace-fail \
++          'self.flags = flags' \
++          'self.flags = flags + ["-L" + root + "/lib" for root in os.getenv("CUDAToolkit_ROOT").split(";")]' \
++        --replace-fail \
++          "\''${cuda_install_path}/bin/nvcc" \
++          '${getBin cuda_nvcc}/bin/nvcc' \
++        --replace-fail \
++          '"cuda_install_path": cuda_install_path(),' \
++          "" \
++        --replace-fail \
++          'f"{cuda_install_path()}/bin/nvcc"' \
++          '"${getBin cuda_nvcc}/bin/nvcc"' \
++        --replace-fail \
++          'cuda_install_path() + "/include",' \
++          ""
++    '';
++
++  enableParallelBuilding = true;
++
++  buildInputs = [
++    cuda_cudart
++    cuda_nvrtc
++    libcurand
++  ]
++  ++ optionals enableTools [
++    cudnn
++    libcublas
 +  ];
 +
-+  meta = {
-+    description = "Accelerates TIFF encode/decode on NVIDIA GPUs";
-+    longDescription = ''
-+      nvTIFF is a GPU accelerated TIFF(Tagged Image File Format) encode/decode library built on the CUDA platform.
-+    '';
-+    homepage = "https://docs.nvidia.com/cuda/nvtiff";
-+    changelog = "https://docs.nvidia.com/cuda/nvtiff/releasenotes.html";
++  cmakeFlags = [
++    (cmakeFeature "CUTLASS_NVCC_ARCHS" flags.cmakeCudaArchitecturesString)
++    (cmakeBool "CUTLASS_ENABLE_EXAMPLES" false)
++
++    # Tests.
++    (cmakeBool "CUTLASS_ENABLE_TESTS" finalAttrs.doCheck)
++    (cmakeBool "CUTLASS_ENABLE_GTEST_UNIT_TESTS" finalAttrs.doCheck)
++    (cmakeBool "CUTLASS_USE_SYSTEM_GOOGLETEST" true)
++
++    # NOTE: Both CUDNN and CUBLAS can be used by the examples and the profiler. Since they are large dependencies, they
++    #       are disabled by default.
++    (cmakeBool "CUTLASS_ENABLE_TOOLS" enableTools)
++    (cmakeBool "CUTLASS_ENABLE_CUBLAS" enableTools)
++    (cmakeBool "CUTLASS_ENABLE_CUDNN" enableTools)
++
++    # NOTE: Requires x86_64 and hardware support.
++    (cmakeBool "CUTLASS_ENABLE_F16C" enableF16C)
++
++    # TODO: Unity builds are supposed to reduce build time, but this seems to just reduce the number of tasks
++    # generated?
++    # NOTE: Good explanation of unity builds:
++    #       https://www.methodpark.de/blog/how-to-speed-up-clang-tidy-with-unity-builds.
++    (cmakeBool "CUTLASS_UNITY_BUILD_ENABLED" false)
++  ];
++
++  postBuild = lib.optionalString pythonSupport ''
++    pushd "$NIX_BUILD_TOP/$sourceRoot"
++    nixLog "building Python wheel"
++    pyproject-build \
++      --no-isolation \
++      --outdir "$NIX_BUILD_TOP/$sourceRoot/''${cmakeBuildDir:?}/dist/" \
++      --wheel
++    popd >/dev/null
++  '';
++
++  doCheck = false;
++
++  checkInputs = [ gtest ];
++
++  # NOTE: Because the test cases immediately create and try to run the binaries, we don't have an opportunity
++  # to patch them with autoAddDriverRunpath. To get around this, we add the driver runpath to the environment.
++  # TODO: This would break Jetson when using cuda_compat, as it must come first.
++  preCheck = optionalString finalAttrs.doCheck ''
++    export LD_LIBRARY_PATH="$(readlink -mnv "${addDriverRunpath.driverLink}/lib")"
++  '';
++
++  # This is *not* a derivation you want to build on a small machine.
++  requiredSystemFeatures = optionals finalAttrs.doCheck [
++    "big-parallel"
++    "cuda"
++  ];
++
++  passthru = {
++    updateScript = gitUpdater {
++      inherit (finalAttrs) pname version;
++      rev-prefix = "v";
++    };
++    # TODO:
++    # tests.test = cutlass.overrideAttrs { doCheck = true; };
++
++    # Include required architectures in compatibility check.
++    # https://github.com/NVIDIA/cutlass/tree/main?tab=readme-ov-file#compatibility
++    platformAssertions = [
++      {
++        message = "all capabilities are >= 7.0 (${builtins.toJSON flags.cudaCapabilities})";
++        assertion = all (flip versionAtLeast "7.0") flags.cudaCapabilities;
++      }
++    ];
 +  };
-+}
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index f4aed78c5a9d..b89cfe1670c0 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -37,6 +37,7 @@ in
-       nvcomp = "5.0.0.6";
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-+      nvtiff = "0.5.1";
-       tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
-@@ -55,6 +56,7 @@ in
-       nvcomp = "5.0.0.6";
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-+      nvtiff = "0.5.1";
-       tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
-@@ -73,6 +75,7 @@ in
-       nvcomp = "5.0.0.6";
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-+      nvtiff = "0.5.1";
-       tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
-@@ -91,6 +94,7 @@ in
-       nvcomp = "5.0.0.6";
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-+      nvtiff = "0.5.1";
-       tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
++
++  meta = {
++    description = "CUDA Templates for Linear Algebra Subroutines";
++    homepage = "https://github.com/NVIDIA/cutlass";
++    license = licenses.asl20;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    badPlatforms = _mkMetaBadPlatforms (!(config.inHydra or false)) finalAttrs;
++    maintainers = [ maintainers.connorbaker ];
++    teams = [ teams.cuda ];
++  };
++})
