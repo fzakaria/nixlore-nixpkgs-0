@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ionoscloud: 6.1.12 -> 6.1.13
-Date: Thu, 28 Aug 2025 19:49:41 +0000
-Message-ID: <437910.merged.1756410581@nixpkgs.nixlore.dev>
-In-Reply-To: <437910@nixpkgs.nixlore.dev>
-References: <437910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] Nextcloud August updates
+Date: Thu, 28 Aug 2025 19:49:54 +0000
+Message-ID: <437977.r3166289868@nixpkgs.nixlore.dev>
+In-Reply-To: <437977@nixpkgs.nixlore.dev>
+References: <437977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437910
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437977#pullrequestreview-3166289868
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7682e2dd45306ad6a8f97f3f89e63f48bc785ab4.
+Approved.
+
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
