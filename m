@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.8.6 -> 0.9.1
-Date: Thu, 28 Aug 2025 10:40:55 +0000
-Message-ID: <437880.patch.8e09120de4c7@nixpkgs.nixlore.dev>
-In-Reply-To: <437880@nixpkgs.nixlore.dev>
-References: <437880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 5.0.0 -> 5.0.1
+Date: Thu, 28 Aug 2025 10:41:15 +0000
+Message-ID: <437868.c3232960507@nixpkgs.nixlore.dev>
+In-Reply-To: <437868@nixpkgs.nixlore.dev>
+References: <437868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437880/commits/8e09120de4c7ddf5d0f456ef2f9f7f1903a2742f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437868#issuecomment-3232960507
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 48d0f4a3b684..8a54772c43b7 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.8.6";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z5bGAmMPZlLk5gXnl+aozeGEIbMsa554PWSVXtG6bHs=";
-+    hash = "sha256-Kp1s9c1GCvz5aCbjjIHtIxhbgOgrWFG2TUg6bDSm3ZA=";
-   };
- 
--  cargoHash = "sha256-g8nIM54uHdDIfnZ2JV93ILVKkrMqKlia64pEwZ8/CzQ=";
-+  cargoHash = "sha256-Fvstze4YfBcbBQiVXjxtPo+h6GGcfmiCNuvtfviyP2o=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437868`
+Commit: `58a95e1c78920123cc01a3384ece6f6d6ee7f98e`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.alexa_devices
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aioamazondevices
+- python312Packages.aioamazondevices.dist
+- python313Packages.aioamazondevices
+- python313Packages.aioamazondevices.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.alexa_devices
+<pre>ERROR tests/components/alexa_devices/test_sensor.py::test_all_entities - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotConnect] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotRetrieveData] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotAuthenticate] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_sensor.py::test_offline_device - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-86-FAHRENHEIT-30.0-\xb0C] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-22.5-CELSIUS-22.5-\xb0C] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[illuminance-800-None-800-lx] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_services.py::test_setup_services - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_services.py::test_send_sound_service - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_services.py::test_send_text_service - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_services.py::test_invalid_parameters[chimes_bells-fake_device_id-invalid_device_id-translation_placeholders0] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_services.py::test_invalid_parameters[wrong_sound_name-echo_test_device_id-invalid_sound_value-translation_placeholders1] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_services.py::test_config_entry_not_loaded - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_switch.py::test_all_entities - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_switch.py::test_switch_dnd - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_switch.py::test_offline_device - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotConnect-cannot_connect_with_error-CannotConnect()] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotRetrieveData-cannot_retrieve_data_with_error-CannotRetrieveData()] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
+============================== 41 errors in 2.21s ==============================</pre>
