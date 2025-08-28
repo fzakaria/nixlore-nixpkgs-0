@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rmrl: 0.2.1-unstable-2023-06-01 -> 0.2.1
-Date: Thu, 28 Aug 2025 19:59:09 +0000
-Message-ID: <438009.patch.793a0f954c03@nixpkgs.nixlore.dev>
-In-Reply-To: <438009@nixpkgs.nixlore.dev>
-References: <438009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] hopper: 5.18.0 -> 5.19.4
+Date: Thu, 28 Aug 2025 20:04:44 +0000
+Message-ID: <438010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438009/commits/793a0f954c03961d0b3a9691df80b94f47727150
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rmrl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #434494.
 
-diff --git a/pkgs/development/python-modules/rmrl/default.nix b/pkgs/development/python-modules/rmrl/default.nix
-index 25ab4201ffbf..b35fa142dd82 100644
---- a/pkgs/development/python-modules/rmrl/default.nix
-+++ b/pkgs/development/python-modules/rmrl/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage {
-   pname = "rmrl";
--  version = "0.2.1-unstable-2023-06-01";
-+  version = "0.2.1";
- 
-   disabled = pythonOlder "3.10";
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438010
+base-commit: 066df87055cc52af72979cd8773b22604a448c85
