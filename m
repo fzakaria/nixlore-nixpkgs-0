@@ -1,15 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: warn for passthru.overrideModAttrs lost after overriding
-Date: Thu, 28 Aug 2025 19:11:41 +0000
-Message-ID: <434546.c3234644581@nixpkgs.nixlore.dev>
-In-Reply-To: <434546@nixpkgs.nixlore.dev>
-References: <434546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hopper: 5.18.0 -> 5.19.4
+Date: Thu, 28 Aug 2025 20:04:45 +0000
+Message-ID: <434494.c3234784115@nixpkgs.nixlore.dev>
+In-Reply-To: <434494@nixpkgs.nixlore.dev>
+References: <434494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434546#issuecomment-3234644581
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434494#issuecomment-3234784115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Warning message updated to include position information.
+Successfully created backport PR for `release-25.05`:
+- #438010
