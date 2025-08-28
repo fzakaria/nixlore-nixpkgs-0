@@ -1,23 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.mkDerivation: delay stdenv.cc checks
-Date: Thu, 28 Aug 2025 11:54:03 +0000
-Message-ID: <437867.rc2307174584@nixpkgs.nixlore.dev>
-In-Reply-To: <437867.rc2307094189@nixpkgs.nixlore.dev>
-References: <437867@nixpkgs.nixlore.dev> <437867.rc2307094189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] radicle-node: fix update script
+Date: Thu, 28 Aug 2025 11:55:32 +0000
+Message-ID: <437891.merged.1756382132@nixpkgs.nixlore.dev>
+In-Reply-To: <437891@nixpkgs.nixlore.dev>
+References: <437891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437867#discussion_r2307174584
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437891
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
-> @@ -77,6 +86,13 @@ lib.makeOverridable (
->  
->          # don't set filesystem flags that require root
->          NO_FSCHG = "yes";
-> +
-> +        HAVE_LLVM = lib.optionalString stdenv'.cc.isClang or false (
-
-Fine with me
+Merged into release-25.05 as 89629da57e5bdbfbeb676fdb202e5652dff61057.
