@@ -1,21 +1,31 @@
-From: "amuttsch" <amuttsch@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_healthchecks_3.9_=E2=86=92_3.11?=
-Date: Thu, 28 Aug 2025 21:45:17 +0000
-Message-ID: <437520.c3235030486@nixpkgs.nixlore.dev>
-In-Reply-To: <437520@nixpkgs.nixlore.dev>
-References: <437520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.85.0 -> 1.86.0
+Date: Thu, 28 Aug 2025 21:45:53 +0000
+Message-ID: <437090.r3166635141@nixpkgs.nixlore.dev>
+In-Reply-To: <437090@nixpkgs.nixlore.dev>
+References: <437090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437520#issuecomment-3235030486
-X-GitHub-Login: amuttsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437090#pullrequestreview-3166635141
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool thanks!
+Approved.
 
-I had a look and I managed to checkout, build and run the tests for the updated version of healthcheck. I got an error for the `subtest: Manage script works`, but I can't figure out what is wrong. The test itself looks good, when I build healthcheck locally the shell works fine too. Unfortunately, the test doesn't seem to log anything useful.
+## `nixpkgs-review` result
 
-How can I install the new version on my system to figure out what the issue is or debug the test itself?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm not quite sure, but maybe `healthchecks-manage` has to be build and updated as well?
+Command: `nixpkgs-review pr 437090`
+Commit: `18ad113a13a0d3cc1a37cca0ff1c74c1da7756db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- komikku
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
