@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorcode: 0.7.7 -> 0.7.14
-Date: Thu, 28 Aug 2025 09:01:09 +0000
-Message-ID: <436054.c3232603150@nixpkgs.nixlore.dev>
-In-Reply-To: <436054@nixpkgs.nixlore.dev>
-References: <436054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-kms: skip bulk updates
+Date: Thu, 28 Aug 2025 12:52:11 +0000
+Message-ID: <435709.merged.1756385531@nixpkgs.nixlore.dev>
+In-Reply-To: <435709@nixpkgs.nixlore.dev>
+References: <435709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436054#issuecomment-3232603150
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435709
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't remember needing `wheel` in any other packages, why here?
-
-Me neither, but without relaxing it I get:
-```
-Checking runtime dependencies for vectorcode-0.7.14-py3-none-any.whl
-  - wheel<0.46.0 not satisfied by version 0.46.1
-```
-Now, you are right about the fact that it is useless to explicitly add it to `dependencies`. The "relaxing" is enough.
+Merged into master as 8544177927c175e15d30e2e8972a47597a82d04d.
