@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serve: init at 14.2.4, dokieli: nodePackages.serve -> serve
-Date: Thu, 28 Aug 2025 01:47:36 +0000
-Message-ID: <437493.rc2305896977@nixpkgs.nixlore.dev>
-In-Reply-To: <437493.patch.0834814d77c6@nixpkgs.nixlore.dev>
-References: <437493@nixpkgs.nixlore.dev> <437493.patch.0834814d77c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 12 -> 12.1
+Date: Thu, 28 Aug 2025 02:00:45 +0000
+Message-ID: <437547.merged.1756346445@nixpkgs.nixlore.dev>
+In-Reply-To: <437547@nixpkgs.nixlore.dev>
+References: <437547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437493#discussion_r2305896977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437547
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +    makeWrapper ${lib.getExe nodejs} $out/bin/serve \
-> +      --add-flags "$out/lib/serve/main.js"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-Does that work with `pnpm.fetchDeps`?
+Merged into master as 1d9087877a6b0767057d55afa4c36159bdb8b917.
