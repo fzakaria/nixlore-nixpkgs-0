@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/99] cudaPackages.libcusparse_lt: 0.7.1 -> 0.8.1
-Date: Thu, 28 Aug 2025 00:23:39 +0000
-Message-ID: <437723.patch.31dc7efe56b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/99] cudaPackages.libcutensor: 2.2.0 -> 2.3.1
+Date: Thu, 28 Aug 2025 00:23:40 +0000
+Message-ID: <437723.patch.d1f4bcd03f89@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/31dc7efe56b49655d4d25b7fff3ab314ed82886b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/d1f4bcd03f899dd57ed7636720d358c17addcf1f
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,81 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../manifests/cusparselt/redistrib_0.7.1.json | 35 ---------
- .../manifests/cusparselt/redistrib_0.8.1.json | 71 +++++++++++++++++++
- pkgs/top-level/cuda-packages.nix              |  6 +-
- 3 files changed, 74 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.7.1.json
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.8.1.json
+ .../manifests/cutensor/redistrib_2.2.0.json   | 29 ----------
+ .../manifests/cutensor/redistrib_2.3.1.json   | 57 +++++++++++++++++++
+ pkgs/top-level/cuda-packages.nix              |  8 +--
+ 3 files changed, 61 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.2.0.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.3.1.json
 
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.7.1.json b/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.7.1.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.2.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.2.0.json
 deleted file mode 100644
-index b9609bd4532a..000000000000
---- a/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.7.1.json
+index fa14d26a4d48..000000000000
+--- a/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.2.0.json
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,29 +0,0 @@
 -{
--    "release_date": "2025-02-25",
--    "release_label": "0.7.1",
--    "release_product": "cusparselt",
--    "libcusparse_lt": {
--        "name": "NVIDIA cuSPARSELt",
--        "license": "cuSPARSELt",
--        "license_path": "libcusparse_lt/LICENSE.txt",
--        "version": "0.7.1.0",
+-    "release_date": "2025-03-13",
+-    "release_label": "2.2.0",
+-    "release_product": "cutensor",
+-    "libcutensor": {
+-        "name": "NVIDIA cuTENSOR",
+-        "license": "cuTensor",
+-        "license_path": "libcutensor/LICENSE.txt",
+-        "version": "2.2.0.0",
 -        "linux-x86_64": {
--            "relative_path": "libcusparse_lt/linux-x86_64/libcusparse_lt-linux-x86_64-0.7.1.0-archive.tar.xz",
--            "sha256": "a0d885837887c73e466a31b4e86aaae2b7d0cc9c5de0d40921dbe2a15dbd6a88",
--            "md5": "b2e5f3c9b9d69e1e0b55b16de33fdc6e",
--            "size": "353151840"
+-            "relative_path": "libcutensor/linux-x86_64/libcutensor-linux-x86_64-2.2.0.0-archive.tar.xz",
+-            "sha256": "db76dcbe997615ef8bc1e04c385e9a1e2016430afee7d6a242663baf17108dbf",
+-            "md5": "48d7be41aa46cc1eb75b6603495a245e",
+-            "size": "703852896"
 -        },
 -        "linux-sbsa": {
--            "relative_path": "libcusparse_lt/linux-sbsa/libcusparse_lt-linux-sbsa-0.7.1.0-archive.tar.xz",
--            "sha256": "4a131d0a54728e53ba536b50bb65380603456f1656e7df8ee52e285618a0b57c",
--            "md5": "612a712c7da6e801ee773687e99af87e",
--            "size": "352406784"
+-            "relative_path": "libcutensor/linux-sbsa/libcutensor-linux-sbsa-2.2.0.0-archive.tar.xz",
+-            "sha256": "484791c8967a4137c544304e7d475b1cd753d9aad5d835ae6794f68087b1175a",
+-            "md5": "dc0032e78d875068424010abf1aef6f0",
+-            "size": "694257044"
 -        },
 -        "windows-x86_64": {
--            "relative_path": "libcusparse_lt/windows-x86_64/libcusparse_lt-windows-x86_64-0.7.1.0-archive.zip",
--            "sha256": "004bcb1b700c24ca8d60a8ddd2124640f61138a6c29914d2afaa0bfa0d0e3cf2",
--            "md5": "a1d8df8dc8ff4b3bd0e859f992f8f392",
--            "size": "268594665"
--        },
--        "linux-aarch64": {
--            "relative_path": "libcusparse_lt/linux-aarch64/libcusparse_lt-linux-aarch64-0.7.1.0-archive.tar.xz",
--            "sha256": "d3b0a660fd552e0bd9a4491b15299d968674833483d5f164cfea35e70646136c",
--            "md5": "54e3f3b28c94118991ce54ec38f531fb",
--            "size": "5494380"
+-            "relative_path": "libcutensor/windows-x86_64/libcutensor-windows-x86_64-2.2.0.0-archive.zip",
+-            "sha256": "b1f5c7b399f8124ccf70e4df751e43757b7727e1028ec04a27a4a63efff06885",
+-            "md5": "db4563d3ee67f3bf6af4db31d326917d",
+-            "size": "1288139786"
 -        }
 -    }
 -}
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.8.1.json b/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.8.1.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.3.1.json b/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.3.1.json
 new file mode 100644
-index 000000000000..c0e38e6acec8
+index 000000000000..2a00c57e23b0
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.8.1.json
-@@ -0,0 +1,71 @@
++++ b/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.3.1.json
+@@ -0,0 +1,57 @@
 +{
 +    "release_date": "2025-09-04",
-+    "release_label": "0.8.1",
-+    "release_product": "cusparselt",
-+    "libcusparse_lt": {
-+        "name": "NVIDIA cuSPARSELt",
-+        "license": "cuSPARSELt",
-+        "license_path": "libcusparse_lt/LICENSE.txt",
-+        "version": "0.8.1.1",
++    "release_label": "2.3.1",
++    "release_product": "cutensor",
++    "libcutensor": {
++        "name": "NVIDIA cuTENSOR",
++        "license": "cuTensor",
++        "license_path": "libcutensor/LICENSE.txt",
++        "version": "2.3.1.0",
 +        "linux-x86_64": {
 +            "cuda12": {
-+                "relative_path": "libcusparse_lt/linux-x86_64/libcusparse_lt-linux-x86_64-0.8.1.1_cuda12-archive.tar.xz",
-+                "sha256": "b34272e683e9f798435af05dc124657d1444cd0e13802c3d2f3152e31cd898a3",
-+                "md5": "8e6d6454a2ac514c592f18fe7e77f84c",
-+                "size": "311599728"
++                "relative_path": "libcutensor/linux-x86_64/libcutensor-linux-x86_64-2.3.1.0_cuda12-archive.tar.xz",
++                "sha256": "b1d7ad37b24cd66a446ae76ac33bd5125aa58007a604cb64fc9c014a8d685940",
++                "md5": "061f0d50d4642431d284bdd8ad9c45a4",
++                "size": "428900080"
 +            },
 +            "cuda13": {
-+                "relative_path": "libcusparse_lt/linux-x86_64/libcusparse_lt-linux-x86_64-0.8.1.1_cuda13-archive.tar.xz",
-+                "sha256": "82dd3e5ebc199a27011f58857a80cd825e77bba634ab2286ba3d4e13115db89a",
-+                "md5": "90e40a8bffe304d14578eb8f2173dee1",
-+                "size": "317355908"
++                "relative_path": "libcutensor/linux-x86_64/libcutensor-linux-x86_64-2.3.1.0_cuda13-archive.tar.xz",
++                "sha256": "9cb1125f7de01ca319b5c72edeb7169b679b72beacc90354fb18a14056e24372",
++                "md5": "e94ea98ca6e88961a39d52da1c9470c7",
++                "size": "386539432"
 +            }
 +        },
 +        "cuda_variant": [
@@ -97,76 +91,71 @@ index 000000000000..c0e38e6acec8
 +        ],
 +        "linux-sbsa": {
 +            "cuda12": {
-+                "relative_path": "libcusparse_lt/linux-sbsa/libcusparse_lt-linux-sbsa-0.8.1.1_cuda12-archive.tar.xz",
-+                "sha256": "e87c2e1a8615aa588864915a05c42309869c96d4046b07a50a7a729af2c1ff22",
-+                "md5": "504742ec72d48e75954d1a31e30aebcb",
-+                "size": "310432728"
++                "relative_path": "libcutensor/linux-sbsa/libcutensor-linux-sbsa-2.3.1.0_cuda12-archive.tar.xz",
++                "sha256": "f3763cdc7b03ca08e348efb6faa35d461537390ce7d059e279e415b33dad8291",
++                "md5": "048b99ec5a968df2dd2a3f6bd26d6f63",
++                "size": "427395404"
 +            },
 +            "cuda13": {
-+                "relative_path": "libcusparse_lt/linux-sbsa/libcusparse_lt-linux-sbsa-0.8.1.1_cuda13-archive.tar.xz",
-+                "sha256": "d3ce9fb25961540291c6dc6c7292a1ea7cb886590bf896fdc2564cb2a261a3de",
-+                "md5": "032ce0fc1decdca18652ce3fcf05b14e",
-+                "size": "425143780"
++                "relative_path": "libcutensor/linux-sbsa/libcutensor-linux-sbsa-2.3.1.0_cuda13-archive.tar.xz",
++                "sha256": "2e4c24bd1621dac7497ca9edf90bfc5dbdcc38490dafd35821066f96f2934aef",
++                "md5": "05e13cda907130e2f77cf86bba05fa11",
++                "size": "385157096"
 +            }
 +        },
 +        "windows-x86_64": {
 +            "cuda12": {
-+                "relative_path": "libcusparse_lt/windows-x86_64/libcusparse_lt-windows-x86_64-0.8.1.1_cuda12-archive.zip",
-+                "sha256": "1a1a4be5c2da47e242d3fbab35b66077916aeb2b8175bc6a0a6691e11972951c",
-+                "md5": "78f5c274b42ff56b1b74427d89372a14",
-+                "size": "223735080"
++                "relative_path": "libcutensor/windows-x86_64/libcutensor-windows-x86_64-2.3.1.0_cuda12-archive.zip",
++                "sha256": "8df4c1b856c40e72f41d5b92efee5729bf11f00a0e1e3afd546b0d35a360a6cb",
++                "md5": "3aae5e991b780b9c484a4f77883c84f8",
++                "size": "218109706"
 +            },
 +            "cuda13": {
-+                "relative_path": "libcusparse_lt/windows-x86_64/libcusparse_lt-windows-x86_64-0.8.1.1_cuda13-archive.zip",
-+                "sha256": "d83c3a9c34df98aa999e6a64278a36eb837b411af593d41fe74746a2915e379d",
-+                "md5": "ece8942a85c1706547da6c11ed4e48b2",
-+                "size": "156765306"
-+            }
-+        },
-+        "linux-aarch64": {
-+            "cuda12": {
-+                "relative_path": "libcusparse_lt/linux-aarch64/libcusparse_lt-linux-aarch64-0.8.1.1_cuda12-archive.tar.xz",
-+                "sha256": "5426a897c73a9b98a83c4e132d15abc63dc4a00f7e38266e7b82c42cd58a01e1",
-+                "md5": "fffc61b32112a6c09046bfb3300c840f",
-+                "size": "127531168"
-+            },
-+            "cuda13": {
-+                "relative_path": "libcusparse_lt/linux-aarch64/libcusparse_lt-linux-aarch64-0.8.1.1_cuda13-archive.tar.xz",
-+                "sha256": "0fcf5808f66c71f755b4a73af2e955292e4334fec6a851eea1ac2e20878602b7",
-+                "md5": "eb6eb4a96f82ff42e0be38f8486fb5d7",
-+                "size": "124707896"
++                "relative_path": "libcutensor/windows-x86_64/libcutensor-windows-x86_64-2.3.1.0_cuda13-archive.zip",
++                "sha256": "8f933694164e310183fffa9cf27d4db43b6edb0fff53b5aa0ab23e705807ac12",
++                "md5": "d4a958abf9ba2f10234364a37302e1ee",
++                "size": "150006958"
 +            }
 +        }
 +    }
 +}
 diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index ffae58dc2322..7c46438bd2ba 100644
+index 7c46438bd2ba..8ca8bbca41c3 100644
 --- a/pkgs/top-level/cuda-packages.nix
 +++ b/pkgs/top-level/cuda-packages.nix
-@@ -37,7 +37,7 @@ in
-     manifests = selectManifests {
+@@ -28,7 +28,7 @@ in
+       cuda = "12.6.3";
+       cudnn = "9.13.0";
+       cusparselt = "0.6.3";
+-      cutensor = "2.2.0";
++      cutensor = "2.3.1";
+       tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
+     };
+   };
+@@ -38,7 +38,7 @@ in
        cuda = "12.8.1";
        cudnn = "9.13.0";
--      cusparselt = "0.7.1";
-+      cusparselt = "0.8.1";
-       cutensor = "2.2.0";
+       cusparselt = "0.8.1";
+-      cutensor = "2.2.0";
++      cutensor = "2.3.1";
        tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
      };
-@@ -47,7 +47,7 @@ in
-     manifests = selectManifests {
+   };
+@@ -48,7 +48,7 @@ in
        cuda = "12.9.1";
        cudnn = "9.13.0";
--      cusparselt = "0.7.1";
-+      cusparselt = "0.8.1";
-       cutensor = "2.2.0";
+       cusparselt = "0.8.1";
+-      cutensor = "2.2.0";
++      cutensor = "2.3.1";
        tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
      };
-@@ -57,7 +57,7 @@ in
-     manifests = selectManifests {
+   };
+@@ -58,7 +58,7 @@ in
        cuda = "13.0.2";
        cudnn = "9.13.0";
--      cusparselt = "0.7.1";
-+      cusparselt = "0.8.1";
-       cutensor = "2.2.0";
+       cusparselt = "0.8.1";
+-      cutensor = "2.2.0";
++      cutensor = "2.3.1";
        tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
      };
+   };
