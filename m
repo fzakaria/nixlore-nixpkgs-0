@@ -1,15 +1,45 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_037/100]_[Backport_release-25.05]_ci:_remove_python-upda?= =?utf-8?q?tes_from_development_b=E2=80=A6?=
-Date: Thu, 28 Aug 2025 15:41:05 +0000
-Message-ID: <437952.patch.a9dace47eabb@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] devenv: 1.8.1 -> 1.8.2
+Date: Thu, 28 Aug 2025 15:41:06 +0000
+Message-ID: <437952.patch.8fe975d50f4c@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/a9dace47eabbf0c572af059a1f735d3655cfe8b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/8fe975d50f4c91ac0e476f1dbc9dcb4d96c247c3
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a9dace47eabbf0c572af059a1f735d3655cfe8b9 is a merge and has no patch of its own.]
+(cherry picked from commit 0167f996fd9a87a82e3fcf0ae732889e3676fee5)
+---
+ pkgs/by-name/de/devenv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index 03b67dee3e2b..b50a71452fe2 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -30,7 +30,7 @@ let
+         __intentionallyOverridingVersion = true;
+       });
+ 
+-  version = "1.8.1";
++  version = "1.8.2";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "devenv";
+@@ -40,10 +40,10 @@ rustPlatform.buildRustPackage {
+     owner = "cachix";
+     repo = "devenv";
+     tag = "v${version}";
+-    hash = "sha256-YsSFlVWUu4RSYnObqcBJ4Mr3bJVVhuFhaQAktHytBAI=";
++    hash = "sha256-j1IujIUZFdKKv33ldsptrcbe0avAX725SYhGtNrGJcI=";
+   };
+ 
+-  cargoHash = "sha256-zJorGAsp5k5oBuXogYqEPVexcNsYCeiTmrQqySd1AGs=";
++  cargoHash = "sha256-NNfqmdnDIKmp1upkBwJMp+VirSYsUXJNgGbAzcHs8LY=";
+ 
+   buildAndTestSubdir = "devenv";
+ 
