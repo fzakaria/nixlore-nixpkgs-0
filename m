@@ -1,15 +1,15 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ghostty: Failed to create an EGL display
-Date: Thu, 28 Aug 2025 19:01:00 +0000
-Message-ID: <437888.c3234617016@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 19:01:10 +0000
+Message-ID: <437888.closed.1756407670@nixpkgs.nixlore.dev>
 In-Reply-To: <437888@nixpkgs.nixlore.dev>
 References: <437888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437888#issuecomment-3234617016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437888
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also in-progress documentation that will be released alongside the 1.2 release. For now please see https://website-git-push-ylvskxortoqq-ghostty.vercel.app/docs/help/gtk-opengl-context
+Closed as not planned.
