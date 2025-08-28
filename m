@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland-per-window-layout: 2.15 -> 2.16
-Date: Thu, 28 Aug 2025 12:48:11 +0000
-Message-ID: <437904.patch.5af045390a0e@nixpkgs.nixlore.dev>
-In-Reply-To: <437904@nixpkgs.nixlore.dev>
-References: <437904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: add a shebang to the stats comparison script
+Date: Thu, 28 Aug 2025 12:49:50 +0000
+Message-ID: <437697.c3233374732@nixpkgs.nixlore.dev>
+In-Reply-To: <437697@nixpkgs.nixlore.dev>
+References: <437697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437904/commits/5af045390a0e884aa57280b63ddd20502fea43cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437697#issuecomment-3233374732
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprland-per-window-layout/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Is this something of hypothetical or actual value? Aka, why would you try to run this script isolated? You will need to set up the before / after folders correctly to make any sense of it - but once you do, it would be very easy to just run `nix-build ci -A eval.compare ...` with the right arguments. This has a lot better interface, because you need to pass these folders as arguments, while the script expects them as environment variables.
 
-diff --git a/pkgs/by-name/hy/hyprland-per-window-layout/package.nix b/pkgs/by-name/hy/hyprland-per-window-layout/package.nix
-index 125fa25458c4..8e9d881222dc 100644
---- a/pkgs/by-name/hy/hyprland-per-window-layout/package.nix
-+++ b/pkgs/by-name/hy/hyprland-per-window-layout/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hyprland-per-window-layout";
--  version = "2.15";
-+  version = "2.16";
- 
-   src = fetchFromGitHub {
-     owner = "coffebar";
-     repo = "hyprland-per-window-layout";
-     rev = version;
--    hash = "sha256-SOT2nrk2JKTzKE1QNhjAY9zjyG5z5nYFz7RJRrS3Tsk=";
-+    hash = "sha256-+1gmLNWuV5DhXjC6aRD1rHIOpX+OCX1Ak45pi+ixIFw=";
-   };
- 
--  cargoHash = "sha256-VzxO5xn864gnMR62iszTNwz1tU7A59dhQspsla90aRs=";
-+  cargoHash = "sha256-k8YNGqKw5MPHdXye8loqGkexY75jjkJSnzaWmye945I=";
- 
-   meta = with lib; {
-     description = "Per window keyboard layout (language) for Hyprland wayland compositor";
+Yes, I was trying to run this script directly in order to gather locally changes to #431756. I am running it directly because I found the `combinedDir` parameter irritating to satisfy.
+
+Here's the workflow. I'd love to hear the better version and what I'm doing that's ... dumb. 🧠
+
+1. On the baseline version, run `nix-build ci/ -A eval.full --outlink baseline`. This directory contains both `before` and `after` subdirectories, but they're the same.
+2. I make some changes, doing a quick test to see that I haven't changed the outpath (supposed to be pure refactor)
+3. On the new version, run `nix-build ci/ -A eval.full --outlink experiment-1-no-optional` (or whatever the experiment is)
+4. Compare with `BEFORE_DIR=baseline/before AFTER_DIR=experiment-1-no-optional/after ci/eval/compare/cmp-stats.py > experiment-1-no-optional/results.md`
+5. Observe that file in the terminal with `frogmouth experiment-1-no-optional/results.md`.
+
+I do that on a loop, making new experiment directories in the worktree but leaving the baseline.
