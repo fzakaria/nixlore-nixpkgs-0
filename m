@@ -1,25 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] font-adobe-{100dpi,75dpi,utopia-{100dpi,75dpi,type1}}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Thu, 28 Aug 2025 07:03:40 +0000
-Message-ID: <437110.rc2306419015@nixpkgs.nixlore.dev>
-In-Reply-To: <437110.rc2304523792@nixpkgs.nixlore.dev>
-References: <437110@nixpkgs.nixlore.dev> <437110.rc2304523792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.ropper: 1.13.10 -> 1.13.13
+Date: Thu, 28 Aug 2025 07:04:31 +0000
+Message-ID: <437537.merged.1756364671@nixpkgs.nixlore.dev>
+In-Reply-To: <437537@nixpkgs.nixlore.dev>
+References: <437537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437110#discussion_r2306419015
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437537
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -64,6 +64,11 @@ lib.mapAttrs mkLicense (
->        free = false;
->      };
->  
-> +    adobeUtopia = {
-> +      fullName = "Adobe Utopia Font License";
-> +      spdxId = "Adobe-Utopia";
-> +    };
-
-Fedora allows it FWIW
+Merged into master as 6748cb6e755b6010334446a82f6819cb4a078f2d.
