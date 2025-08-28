@@ -1,71 +1,69 @@
 From: "Nova Hahn" <mail@novahahn.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] brscan4: Wrap brsaneconfig4 correctly in preload
-Date: Thu, 28 Aug 2025 12:35:51 +0000
-Message-ID: <437901.patch.ac7282c3f043@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] brscan4: Patch RPATH and add missing dependency for brsaneconfig4
+Date: Thu, 28 Aug 2025 12:35:52 +0000
+Message-ID: <437901.patch.8ae8786cab31@nixpkgs.nixlore.dev>
 In-Reply-To: <437901@nixpkgs.nixlore.dev>
 References: <437901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437901/commits/ac7282c3f043347e4da5c88c5e33b2eac0ebffc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437901/commits/8ae8786cab31087ea523e13bb74726ff1e5b7709
 X-GitHub-Login: novahahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes to preload.c:
-- wrap execve
-- update path brsaneconfig4 expects its helper executables
+`brsaneconfig4` -q should work now
 ---
- pkgs/by-name/br/brscan4/package.nix |  2 +-
- pkgs/by-name/br/brscan4/preload.c   | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/br/brscan4/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/br/brscan4/package.nix b/pkgs/by-name/br/brscan4/package.nix
-index 009232d7b969..13410f5de668 100644
+index 13410f5de668..fbd7a5d92e85 100644
 --- a/pkgs/by-name/br/brscan4/package.nix
 +++ b/pkgs/by-name/br/brscan4/package.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-     done
-     popd > /dev/null
+@@ -3,17 +3,13 @@
+   lib,
+   fetchurl,
+   callPackage,
++  autoPatchelfHook,
+   patchelf,
+   makeWrapper,
++  avahi,
+   libusb-compat-0_1,
+ }:
+ let
+-  myPatchElf = file: ''
+-    patchelf --set-interpreter \
+-      ${stdenv.cc.libc}/lib/ld-linux${lib.optionalString stdenv.hostPlatform.is64bit "-x86-64"}.so.2 \
+-      ${file}
+-  '';
+-
+   udevRules = callPackage ./udev_rules_type1.nix { };
  
--    # Generate an LD_PRELOAD wrapper to redirect execvp(), open() and open64()
-+    # Generate an LD_PRELOAD wrapper to redirect various system
-     # calls to `/opt/brother/scanner/brscan4`.
-     preload=$out/libexec/brother/scanner/brscan4/libpreload.so
-     mkdir -p $(dirname $preload)
-diff --git a/pkgs/by-name/br/brscan4/preload.c b/pkgs/by-name/br/brscan4/preload.c
-index 016162770934..4c97367676ad 100644
---- a/pkgs/by-name/br/brscan4/preload.c
-+++ b/pkgs/by-name/br/brscan4/preload.c
-@@ -1,5 +1,5 @@
--/* Brgen4 search for configuration under `/etc/opt/brother/scanner/brscan4`. This
--   LD_PRELOAD library intercepts execvp(), open and open64 calls to redirect them to
-+/* Brgen4 search for configuration under `/opt/brother/scanner/brscan4`. This
-+   LD_PRELOAD library intercepts various calls to redirect them to
-    the corresponding location in $out. Also support specifying an alternate
-    file name for `brsanenetdevice4.cfg` which otherwise is invariable
-    created at `/etc/opt/brother/scanner/brscan4`*/
-@@ -16,7 +16,7 @@
- #include <string.h>
- #include <dirent.h>
+ in
+@@ -39,16 +35,22 @@ stdenv.mkDerivation rec {
+   '';
  
--char origDir [] = "/etc/opt/brother/scanner/brscan4";
-+char origDir [] = "/opt/brother/scanner/brscan4";
- char realDir [] = OUT "/opt/brother/scanner/brscan4";
+   nativeBuildInputs = [
++    autoPatchelfHook
+     makeWrapper
+     patchelf
+     udevRules
+   ];
+-  buildInputs = [ libusb-compat-0_1 ];
++  buildInputs = [
++    avahi
++    libusb-compat-0_1
++  ];
+   dontBuild = true;
  
- char devCfgFileNameEnvVar [] = "BRSANENETDEVICE4_CFG_FILENAME";
-@@ -98,11 +98,11 @@ const char* rewriteSystemCall(const char* command, char* buf, unsigned maxBuf)
-     return result;
- }
+-  postPatch = ''
+-    ${myPatchElf "opt/brother/scanner/brscan4/brsaneconfig4"}
++  # Avoid dependency on X11 and legacy GTK. It doesn't look like brscan_gnetconfig, which
++  # links against GTK, is ever even called.
++  autoPatchelfIgnoreMissingDeps = [ "libgtk-x11-2.0.so.0" ];
  
--int execvp(const char * path, char * const argv[])
-+int execve(const char *path, char *const argv[], char *const envp[])
- {
--    int (*_execvp) (const char *, char * const argv[]) = dlsym(RTLD_NEXT, "execvp");
-+    int (*_execve) (const char *, char *const argv[], char *const envp[]) = dlsym(RTLD_NEXT, "execve");
-     char buf[PATH_MAX];
--    return _execvp(rewrite(path, buf), argv);
-+    return _execve(rewrite(path, buf), argv, envp);
- }
- 
- 
++  postPatch = ''
+     RPATH=${libusb-compat-0_1.out}/lib
+     for a in usr/lib64/sane/*.so*; do
+       if ! test -L $a; then
