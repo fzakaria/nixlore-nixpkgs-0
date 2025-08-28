@@ -1,49 +1,26 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warp-plus: 1.2.6 -> 1.2.6-unstable-2025-08-13
+Subject: Re: [PATCH 0/4] python3Packages.optuna: 4.4.0 -> 4.5.0
 Date: Thu, 28 Aug 2025 12:56:32 +0000
-Message-ID: <437862.c3233396336@nixpkgs.nixlore.dev>
-In-Reply-To: <437862@nixpkgs.nixlore.dev>
-References: <437862@nixpkgs.nixlore.dev>
+Message-ID: <437881.c3233396308@nixpkgs.nixlore.dev>
+In-Reply-To: <437881@nixpkgs.nixlore.dev>
+References: <437881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437862#issuecomment-3233396336
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437881#issuecomment-3233396308
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This is super weird. When building `python312Packages.beetcamp`, I get the following:
+> 
+> ```
+> Executing pythonRuntimeDepsCheck
+> Checking runtime dependencies for beetcamp-0.22.0-py3-none-any.whl
+>   - beets not installed
+> ```
+> 
+> while `beets` is in `dependencies`. Even weirder, `python313Packages.beetcamp` works just fine...
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 437862`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/17296277296
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- warp-plus
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- warp-plus
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- warp-plus
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- warp-plus
+Ok, `beets` is actually not under `pythonPackages` but a regular package which takes `python3Packages` as input. So it's only providing files for `python313`.
+I fixed it by overriding `python3Packages` with `self` in `top-level/python-packages.nix`.
