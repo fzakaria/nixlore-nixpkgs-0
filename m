@@ -1,56 +1,42 @@
-From: "mesalon" <mesalon@users.noreply.github.com>
+From: "mesalon" <mesalondwas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-unity: init at 22aa4a9
-Date: Thu, 28 Aug 2025 03:33:57 +0000
-Message-ID: <437767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-unity: Init at 21.08.2025
+Date: Thu, 28 Aug 2025 03:33:58 +0000
+Message-ID: <437767.patch.182a9442f753@nixpkgs.nixlore.dev>
+In-Reply-To: <437767@nixpkgs.nixlore.dev>
+References: <437767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437767/commits/182a9442f753761b1fed0f3922b38034aea9bded
 X-GitHub-Login: mesalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `nvim-unity` plugin, which provides support for setting Neovim as the default editor in the Unity engine.
-https://github.com/apyra/nvim-unity
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437767
-base-commit: c3e5d9f86b3f5678d0d8c9f0b9f081ab1ccdbe05
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 08bad542161d..546b31401694 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11712,6 +11712,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  nvim-unity = buildVimPlugin {
++    pname = "nvim-unity";
++    version = "2025-08-21";
++    src = fetchFromGitHub {
++      owner = "mesalon";
++      repo = "nvim-unity";
++      rev = "b10b791c09d35f7c6b3ecd2b0facb5ac9006dc50";
++      sha256 = "sha256-gVL+jCSUxEPALFmYXlOtTU5OjsXoxwSN3B91l6jfAm0=";
++    };
++    meta.homepage = "https://github.com/apyra/nvim-unity";
++    meta.hydraPlatforms = [ ];
++  };
++
+   nvim-various-textobjs = buildVimPlugin {
+     pname = "nvim-various-textobjs";
+     version = "2025-08-11";
