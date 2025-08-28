@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecm: fix build via `-enable-gmp-cflags=false`
-Date: Thu, 28 Aug 2025 18:54:14 +0000
-Message-ID: <437237.c3234598686@nixpkgs.nixlore.dev>
-In-Reply-To: <437237@nixpkgs.nixlore.dev>
-References: <437237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: avoid CI failures on non-github maintainer records
+Date: Thu, 28 Aug 2025 18:59:35 +0000
+Message-ID: <437407.c3234613361@nixpkgs.nixlore.dev>
+In-Reply-To: <437407@nixpkgs.nixlore.dev>
+References: <437407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437237#issuecomment-3234598686
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437407#issuecomment-3234613361
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+With https://github.com/NixOS/nixpkgs/pull/437469 merged and https://github.com/NixOS/nixpkgs/pull/437085 heavily approved, just awaiting green CI, `github` and `githubId` are required attributes.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5810
+I think we can consider this PR superseded by https://github.com/NixOS/nixpkgs/pull/437085?
