@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 5.0.0 -> 5.0.1
-Date: Thu, 28 Aug 2025 10:41:15 +0000
-Message-ID: <437868.c3232960507@nixpkgs.nixlore.dev>
-In-Reply-To: <437868@nixpkgs.nixlore.dev>
-References: <437868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbeautify: 2.27.0 -> 3.1.1
+Date: Thu, 28 Aug 2025 10:41:42 +0000
+Message-ID: <437876.c3232961800@nixpkgs.nixlore.dev>
+In-Reply-To: <437876@nixpkgs.nixlore.dev>
+References: <437876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437868#issuecomment-3232960507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437876#issuecomment-3232961800
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,45 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 437868`
-Commit: `58a95e1c78920123cc01a3384ece6f6d6ee7f98e`
+Command: `nixpkgs-review pr 437876`
+Commit: `2194748f59b5c2cd48e3b43e134160ca9e03416d`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- home-assistant-component-tests.alexa_devices
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.aioamazondevices
-- python312Packages.aioamazondevices.dist
-- python313Packages.aioamazondevices
-- python313Packages.aioamazondevices.dist
+- xcbeautify
 
 ---
+### `x86_64-darwin`
 
-Error logs: `x86_64-linux`
+  :white_check_mark: 1 package built:
 
-home-assistant-component-tests.alexa_devices
-<pre>ERROR tests/components/alexa_devices/test_sensor.py::test_all_entities - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotConnect] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotRetrieveData] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotAuthenticate] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_sensor.py::test_offline_device - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-86-FAHRENHEIT-30.0-\xb0C] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-22.5-CELSIUS-22.5-\xb0C] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[illuminance-800-None-800-lx] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_services.py::test_setup_services - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_services.py::test_send_sound_service - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_services.py::test_send_text_service - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_services.py::test_invalid_parameters[chimes_bells-fake_device_id-invalid_device_id-translation_placeholders0] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_services.py::test_invalid_parameters[wrong_sound_name-echo_test_device_id-invalid_sound_value-translation_placeholders1] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_services.py::test_config_entry_not_loaded - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_switch.py::test_all_entities - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_switch.py::test_switch_dnd - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_switch.py::test_offline_device - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotConnect-cannot_connect_with_error-CannotConnect()] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotRetrieveData-cannot_retrieve_data_with_error-CannotRetrieveData()] - TypeError: AmazonDevice.__init__() got an unexpected keyword argument 'devi...
-============================== 41 errors in 2.21s ==============================</pre>
+- xcbeautify
