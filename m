@@ -1,51 +1,44 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] radicle-node: use versionCheckHook
-Date: Thu, 28 Aug 2025 15:41:17 +0000
-Message-ID: <437952.patch.9824e0313144@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] radicle-node: add updateScript
+Date: Thu, 28 Aug 2025 15:41:18 +0000
+Message-ID: <437952.patch.f745d6e1fd13@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/9824e0313144715874dc433e8f7f349ac105ac78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/f745d6e1fd1369d5aaacea9c023b8132688b8b2e
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65c6af38ef2520b476759e5e74c3d926fdd7d3c0)
+(cherry picked from commit 3f62d854f851f72be6f845d01544574cd48b589f)
 ---
- pkgs/by-name/ra/radicle-node/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/ra/radicle-node/package.nix | 1 +
+ pkgs/by-name/ra/radicle-node/update.sh   | 5 +++++
+ 2 files changed, 6 insertions(+)
+ create mode 100755 pkgs/by-name/ra/radicle-node/update.sh
 
 diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 618a2a26b3d4..d0ceb0c3f885 100644
+index d0ceb0c3f885..26ec78f79c5d 100644
 --- a/pkgs/by-name/ra/radicle-node/package.nix
 +++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -16,6 +16,7 @@
-   stdenv,
-   testers,
-   xdg-utils,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -84,6 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -105,6 +105,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      done
    '';
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/rad";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-   postFixup = ''
-     for program in $out/bin/* ;
-     do
-@@ -104,7 +110,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
++  passthru.updateScript = ./update.sh;
+   passthru.tests =
+     let
        package = radicle-node;
-     in
-     {
--      version = testers.testVersion { inherit package; };
-       basic =
-         runCommand "${package.name}-basic-test"
-           {
+diff --git a/pkgs/by-name/ra/radicle-node/update.sh b/pkgs/by-name/ra/radicle-node/update.sh
+new file mode 100755
+index 000000000000..b1a79b18da55
+--- /dev/null
++++ b/pkgs/by-name/ra/radicle-node/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils gnused common-updater-scripts nix-update
++
++version=$(list-git-tags | tail -1 | sed 's|^releases/||')
++nix-update --version="$version" radicle-node
