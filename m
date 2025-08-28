@@ -1,53 +1,55 @@
-From: "mesalon" <mesalon@users.noreply.github.com>
+From: "mesalon" <mesalondwas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-unity: init at 2025-08-22
-Date: Thu, 28 Aug 2025 23:35:02 +0000
-Message-ID: <438066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-unity: init at 2025-08-22
+Date: Thu, 28 Aug 2025 23:35:03 +0000
+Message-ID: <438066.patch.cf837ae068c1@nixpkgs.nixlore.dev>
+In-Reply-To: <438066@nixpkgs.nixlore.dev>
+References: <438066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438066/commits/cf837ae068c1ea31c28ade94fa320484c44485be
 X-GitHub-Login: mesalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438066
-base-commit: 91c760659928e2538c0d2f339c7ff255d1538285
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1815d565762d..2d2916fe020e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11738,6 +11738,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  nvim-unity = buildVimPlugin {
++    pname = "nvim-unity";
++    version = "2025-08-22";
++    src = fetchFromGitHub {
++      owner = "apyra";
++      repo = "nvim-unity";
++      rev = "22aa4a977bbe4a9cd2c09617f43744eda76fb315";
++      sha256 = "0hxpj6nh6w73mz29p4jpfapfc4nrmsnpcrw2cyggcrblfmm844f8";
++    };
++    meta.homepage = "https://github.com/apyra/nvim-unity/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   nvim-various-textobjs = buildVimPlugin {
+     pname = "nvim-various-textobjs";
+     version = "2025-08-19";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 68358bfffc45..350505fb2cf5 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -901,6 +901,7 @@ https://github.com/windwp/nvim-ts-autotag/,,
+ https://github.com/joosepalviste/nvim-ts-context-commentstring/,,
+ https://github.com/kevinhwang91/nvim-ufo/,HEAD,
+ https://github.com/samjwill/nvim-unception/,HEAD,
++https://github.com/apyra/nvim-unity/,HEAD,
+ https://github.com/chrisgrieser/nvim-various-textobjs/,HEAD,
+ https://github.com/yioneko/nvim-vtsls/,HEAD,
+ https://github.com/AckslD/nvim-whichkey-setup.lua/,,
