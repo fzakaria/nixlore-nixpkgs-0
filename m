@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 18.2.2 -> 18.2.5
-Date: Thu, 28 Aug 2025 20:43:27 +0000
-Message-ID: <437844.c3234883097@nixpkgs.nixlore.dev>
-In-Reply-To: <437844@nixpkgs.nixlore.dev>
-References: <437844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kb-python: init at 0.30.1
+Date: Thu, 28 Aug 2025 20:43:52 +0000
+Message-ID: <438016.rc2308503939@nixpkgs.nixlore.dev>
+In-Reply-To: <438016.patch.799ffd88780a@nixpkgs.nixlore.dev>
+References: <438016@nixpkgs.nixlore.dev> <438016.patch.799ffd88780a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437844#issuecomment-3234883097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016#discussion_r2308503939
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #438022
+> diff --git a/pkgs/development/python-modules/pyseq-align/default.nix b/pkgs/development/python-modules/pyseq-align/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cython
+> +    setuptools
+> +  ];
+> +
+> +  doCheck = false; # TODO re-enable test if possible
+
+```suggestion
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
+```
