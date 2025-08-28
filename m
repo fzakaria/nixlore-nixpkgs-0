@@ -1,17 +1,15 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.firecrawl-py: Build failure
-Date: Thu, 28 Aug 2025 04:32:47 +0000
-Message-ID: <437466.c3231840784@nixpkgs.nixlore.dev>
-In-Reply-To: <437466@nixpkgs.nixlore.dev>
-References: <437466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.7.9 -> 1.7.10
+Date: Thu, 28 Aug 2025 04:45:16 +0000
+Message-ID: <437185.c3231863800@nixpkgs.nixlore.dev>
+In-Reply-To: <437185@nixpkgs.nixlore.dev>
+References: <437185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437466#issuecomment-3231840784
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437185#issuecomment-3231863800
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Other PRs that are needed to fix `open-webui`: [#437499](https://github.com/NixOS/nixpkgs/pull/437499), [#437465](https://github.com/NixOS/nixpkgs/pull/437465), [#436494](https://github.com/NixOS/nixpkgs/pull/436494)
-
-#437778 also needed.
+@NixOS/nixpkgs-merge-bot merge
