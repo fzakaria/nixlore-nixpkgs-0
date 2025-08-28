@@ -1,47 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] revive: 1.11.0 -> 1.12.0
-Date: Thu, 28 Aug 2025 14:31:43 +0000
-Message-ID: <437931.patch.194c7cabd2ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] revive: fix vendorHash mismatch on darwin
+Date: Thu, 28 Aug 2025 14:31:44 +0000
+Message-ID: <437931.patch.62c7d4866edb@nixpkgs.nixlore.dev>
 In-Reply-To: <437931@nixpkgs.nixlore.dev>
 References: <437931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437931/commits/194c7cabd2adc36553ee46a508c5bb107a25c69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437931/commits/62c7d4866edb53d27273d2deef857662ef2084bb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/re/revive/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/revive/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/re/revive/package.nix b/pkgs/by-name/re/revive/package.nix
-index f2f56b8e946e..8d16be723f79 100644
+index 8d16be723f79..7d220ff3ad35 100644
 --- a/pkgs/by-name/re/revive/package.nix
 +++ b/pkgs/by-name/re/revive/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "revive";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "mgechev";
-     repo = "revive";
-     tag = "v${version}";
--    hash = "sha256-89BlSc2tgxAJUGZM951fF+0H+SOsl0+xz/G18neRZxI=";
-+    hash = "sha256-tgHBDuzkBEt5EP3iiNHXHAQZu0jN/eKk/gW04uswL/U=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -24,7 +24,7 @@ buildGoModule rec {
+@@ -24,7 +24,8 @@ buildGoModule rec {
        rm -rf $out/.git
      '';
    };
--  vendorHash = "sha256-ZxTBGcGSRWlYFBz0+5wR/9d8p7lvjJjyId5VNIVW9rQ=";
-+  vendorHash = "sha256-0MMkIXhZbL6fCYxsIXUenMYVwu9i4KvxxMUh5QjfoN0=";
+-  vendorHash = "sha256-0MMkIXhZbL6fCYxsIXUenMYVwu9i4KvxxMUh5QjfoN0=";
++  proxyVendor = true;
++  vendorHash = "sha256-SCZvPVPf0HSS3BLlp+BK53PGupmHXFYsOk7WT5WXXxU=";
  
    ldflags = [
      "-s"
