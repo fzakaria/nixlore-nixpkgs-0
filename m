@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/99] pkgs/top-level/cuda-packages.nix: tidy using _cuda.lib.selectManifests
-Date: Thu, 28 Aug 2025 00:24:48 +0000
-Message-ID: <437723.patch.c11ffb0642c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/99] _cuda.db.bootstrap.cudaCapabilityToInfo: add 3.5, 3.7, and 7.2, and fix Orin minCudaMajorMinorVersion
+Date: Thu, 28 Aug 2025 00:24:49 +0000
+Message-ID: <437723.patch.16b39269d8e0@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/c11ffb0642c1157dde12cc388ff9cd0b5c6368b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/16b39269d8e0d47ae8a6da6bebc0e1d15d539be5
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,99 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/top-level/cuda-packages.nix | 46 ++++++++++++++++++++------------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+ .../cuda-modules/_cuda/db/bootstrap/cuda.nix  | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index 6623c5b43b4f..3c90f71ed35e 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -5,10 +5,17 @@
-   lib,
- }:
- let
--  selectManifests = lib.mapAttrs (name: version: _cuda.manifests.${name}.${version});
-+  mkCudaPackages =
-+    manifestVersions:
-+    callPackage ../development/cuda-modules {
-+      manifests = _cuda.lib.selectManifests manifestVersions;
-+    };
+diff --git a/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix b/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix
+index b90884d7eed8..4157dc9ddf65 100644
+--- a/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix
++++ b/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix
+@@ -100,6 +100,22 @@
+         }
+       )
+       {
++        # Tesla K40
++        "3.5" = {
++          archName = "Kepler";
++          minCudaMajorMinorVersion = "10.0";
++          dontDefaultAfterCudaMajorMinorVersion = "11.0";
++          maxCudaMajorMinorVersion = "11.8";
++        };
++
++        # Tesla K80
++        "3.7" = {
++          archName = "Kepler";
++          minCudaMajorMinorVersion = "10.0";
++          dontDefaultAfterCudaMajorMinorVersion = "11.0";
++          maxCudaMajorMinorVersion = "11.8";
++        };
++
+         # Tesla/Quadro M series
+         "5.0" = {
+           archName = "Maxwell";
+@@ -147,6 +163,16 @@
+           dontDefaultAfterCudaMajorMinorVersion = "12.5";
+         };
  
--  cudaPackages_12_6 = callPackage ../development/cuda-modules {
--    manifests = selectManifests {
-+  cudaPackages_12_6 =
-+    let
-+      inherit (cudaPackages_12_6.backendStdenv) hasJetsonCudaCapability;
-+    in
-+    mkCudaPackages {
-       cublasmp = "0.6.0";
-       cuda = "12.6.3";
-       cudnn = "9.13.0";
-@@ -22,12 +29,14 @@ let
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if cudaPackages_12_6.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
--  };
++        # Jetson AGX Xavier, Drive AGX Pegasus, Xavier NX
++        "7.2" = {
++          archName = "Volta";
++          minCudaMajorMinorVersion = "10.0";
++          # Note: without `cuda_compat`, maxCudaMajorMinorVersion is 11.8
++          # https://docs.nvidia.com/cuda/cuda-for-tegra-appnote/index.html#deployment-considerations-for-cuda-upgrade-package
++          maxCudaMajorMinorVersion = "12.2";
++          isJetson = true;
++        };
++
+         # GTX/RTX Turing – GTX 1660 Ti, RTX 2060, RTX 2070, RTX 2080, Titan RTX, Quadro RTX 4000,
+         # Quadro RTX 5000, Quadro RTX 6000, Quadro RTX 8000, Quadro T1000/T2000, Tesla T4
+         "7.5" = {
+@@ -171,7 +197,7 @@
+         # Tegra T234 (Jetson Orin)
+         "8.7" = {
+           archName = "Ampere";
+-          minCudaMajorMinorVersion = "11.5";
++          minCudaMajorMinorVersion = "11.4";
+           isJetson = true;
+         };
  
--  cudaPackages_12_8 = callPackage ../development/cuda-modules {
--    manifests = selectManifests {
-+  cudaPackages_12_8 =
-+    let
-+      inherit (cudaPackages_12_8.backendStdenv) hasJetsonCudaCapability;
-+    in
-+    mkCudaPackages {
-       cublasmp = "0.6.0";
-       cuda = "12.8.1";
-       cudnn = "9.13.0";
-@@ -41,12 +50,14 @@ let
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if cudaPackages_12_8.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
--  };
- 
--  cudaPackages_12_9 = callPackage ../development/cuda-modules {
--    manifests = selectManifests {
-+  cudaPackages_12_9 =
-+    let
-+      inherit (cudaPackages_12_9.backendStdenv) hasJetsonCudaCapability;
-+    in
-+    mkCudaPackages {
-       cublasmp = "0.6.0";
-       cuda = "12.9.1";
-       cudnn = "9.13.0";
-@@ -60,12 +71,14 @@ let
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if cudaPackages_12_9.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
--  };
- 
--  cudaPackages_13_0 = callPackage ../development/cuda-modules {
--    manifests = selectManifests {
-+  cudaPackages_13_0 =
-+    let
-+      inherit (cudaPackages_13_0.backendStdenv) hasJetsonCudaCapability;
-+    in
-+    mkCudaPackages {
-       cublasmp = "0.6.0";
-       cuda = "13.0.2";
-       cudnn = "9.13.0";
-@@ -79,9 +92,8 @@ let
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if cudaPackages_13_0.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
--  };
- in
- {
-   inherit
