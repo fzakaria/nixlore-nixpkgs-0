@@ -1,46 +1,40 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] warp-terminal: 0.2025.08.13.08.12.stable_02 -> 0.2025.08.20.08.11.stable_03
-Date: Thu, 28 Aug 2025 15:42:03 +0000
-Message-ID: <437952.patch.a456165572c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] waydroid: 1.5.2 -> 1.5.4
+Date: Thu, 28 Aug 2025 15:42:04 +0000
+Message-ID: <437952.patch.9972f436d9b2@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/a456165572c75e3ad89821ae2a2dd6e3e6455e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/9972f436d9b23cf0ad0102152d9b8a6eb9053c29
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.warp.dev/getting-started/changelog#id-2025.08.20-v0.2025.08.20.08.11
-
-(cherry picked from commit e6ae63f4383d4437930deb293655c1c948e91ec4)
+(cherry picked from commit 2c899485e2fd678dc462694d0158d3cbf2f35b63)
 ---
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/wa/waydroid/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index d6a1d7141aaf..004077f05d14 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-B9Qhh+1vvisdpE9XYQRbJ87Ilo4Qmy9Uvd7Zn4+TLxg=",
--    "version": "0.2025.08.13.08.12.stable_02"
-+    "hash": "sha256-qfhEXZbsqLhS1yTWwjbcUwUW5/3mIe2sC+GT6NG9bmY=",
-+    "version": "0.2025.08.20.08.11.stable_03"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-x87HElhBSrh00LiCcKX9AnWiROVN4SEZTqu7D1R72LI=",
--    "version": "0.2025.08.13.08.12.stable_02"
-+    "hash": "sha256-8aU5tFqqoD8yABQ2F5axqpD1ppL1FQyu5cY9MBEWgME=",
-+    "version": "0.2025.08.20.08.11.stable_03"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-+lv8dpx5fi12rhG258zSj0att/vTi7DidKCYlUCIbvo=",
--    "version": "0.2025.08.13.08.12.stable_02"
-+    "hash": "sha256-xFAMoRQJ1Qpuun+VRmmj8DnJaIk+/48zwyIUO9xl6io=",
-+    "version": "0.2025.08.20.08.11.stable_03"
-   }
- }
+diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
+index 446c15d1bf83..7c69c637fe9c 100644
+--- a/pkgs/by-name/wa/waydroid/package.nix
++++ b/pkgs/by-name/wa/waydroid/package.nix
+@@ -21,14 +21,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "waydroid";
+-  version = "1.5.2";
++  version = "1.5.4";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "waydroid";
+     repo = "waydroid";
+     tag = version;
+-    hash = "sha256-wDLnkHcVdHqjaR1Sfu+bhfZO2nfHadG3LgJtYJw6bsQ=";
++    hash = "sha256-K4uJ9MVmr5+7O1em1yUJXZj6H8bpfm2ZAE2uqgiyDBQ=";
+   };
+ 
+   patches = [
