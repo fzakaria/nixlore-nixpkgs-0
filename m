@@ -1,15 +1,27 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux
-Date: Thu, 28 Aug 2025 17:07:40 +0000
-Message-ID: <437788.c3234282715@nixpkgs.nixlore.dev>
-In-Reply-To: <437788@nixpkgs.nixlore.dev>
-References: <437788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.240 -> 2.243
+Date: Thu, 28 Aug 2025 17:09:45 +0000
+Message-ID: <437959.c3234289721@nixpkgs.nixlore.dev>
+In-Reply-To: <437959@nixpkgs.nixlore.dev>
+References: <437959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437788#issuecomment-3234282715
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437959#issuecomment-3234289721
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Well, I've already sent #420959 🤷‍♂️)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437959`
+Commit: `83f3975285de67d0fa451def22116944a79760eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
