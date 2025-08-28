@@ -1,26 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/eval: allow local comparison with rebuilds
-Date: Thu, 28 Aug 2025 15:55:36 +0000
-Message-ID: <437934.rc2307860013@nixpkgs.nixlore.dev>
-In-Reply-To: <437934.rc2307773840@nixpkgs.nixlore.dev>
-References: <437934@nixpkgs.nixlore.dev> <437934.rc2307773840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] ed-odyssey-materials-helper: 2.240 -> 2.243
+Date: Thu, 28 Aug 2025 15:55:47 +0000
+Message-ID: <437959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#discussion_r2307860013
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-> @@ -240,29 +240,44 @@ let
->  
->    compare = callPackage ./compare { };
->  
-> +  all =
+Bot-based backport to `release-25.05`, triggered by a label in #437284.
 
-> you can also use it to just check eval on all platforms.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Yes, and I call that finding the eval baseline! 🙂 ... aka, what's happening with eval on `master` or `HEAD` or whatever.
-
-`singleSystem` seems eminently cuttable in a world with `quickTest`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437959
+base-commit: 89629da57e5bdbfbeb676fdb202e5652dff61057
