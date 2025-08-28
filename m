@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/99] cudaPackages: remove generic-builder
-Date: Thu, 28 Aug 2025 00:23:34 +0000
-Message-ID: <437723.patch.5d39671a430b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/99] cudaPackages.buildRedist: init
+Date: Thu, 28 Aug 2025 00:23:35 +0000
+Message-ID: <437723.patch.3ad342b28e77@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/5d39671a430bb92e62c612433c09ecdfdea44051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/3ad342b28e77b93e768c1be116723ace1ce9d70b
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,507 +14,675 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../generic-builders/manifest.nix             | 356 ------------------
- .../generic-builders/multiplex.nix            | 130 -------
- 2 files changed, 486 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/generic-builders/manifest.nix
- delete mode 100644 pkgs/development/cuda-modules/generic-builders/multiplex.nix
+ .../buildRedist/buildRedistHook.bash          | 174 +++++++
+ .../cuda-modules/buildRedist/default.nix      | 480 ++++++++++++++++++
+ 2 files changed, 654 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
+ create mode 100644 pkgs/development/cuda-modules/buildRedist/default.nix
 
-diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-deleted file mode 100644
-index 7f346df79809..000000000000
---- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
-+++ /dev/null
-@@ -1,356 +0,0 @@
--{
--  # General callPackage-supplied arguments
--  autoAddDriverRunpath,
--  autoAddCudaCompatRunpath,
--  autoPatchelfHook,
--  backendStdenv,
--  callPackage,
--  _cuda,
--  fetchurl,
--  lib,
--  markForCudatoolkitRootHook,
--  flags,
--  stdenv,
--  # Builder-specific arguments
--  # Short package name (e.g., "cuda_cccl")
--  # pname : String
--  pname,
--  # Common name (e.g., "cutensor" or "cudnn") -- used in the URL.
--  # Also known as the Redistributable Name.
--  # redistName : String,
--  redistName,
--  # If libPath is non-null, it must be a subdirectory of `lib`.
--  # The contents of `libPath` will be moved to the root of `lib`.
--  libPath ? null,
--  # See ./modules/generic/manifests/redistrib/release.nix
--  redistribRelease,
--  # See ./modules/generic/manifests/feature/release.nix
--  featureRelease,
--  cudaMajorMinorVersion,
--}:
--let
--  inherit (lib)
--    attrsets
--    lists
--    strings
--    trivial
--    licenses
--    teams
--    sourceTypes
--    ;
--
--  inherit (stdenv) hostPlatform;
--
--  # Last step before returning control to `callPackage` (adds the `.override` method)
--  # we'll apply (`overrideAttrs`) necessary package-specific "fixup" functions.
--  # Order is significant.
--  maybeFixup = _cuda.fixups.${pname} or null;
--  fixup = if maybeFixup != null then callPackage maybeFixup { } else { };
--
--  # Get the redist systems for which package provides distributables.
--  # These are used by meta.platforms.
--  supportedRedistSystems = builtins.attrNames featureRelease;
--  # redistSystem :: String
--  # The redistSystem is the name of the system for which the redistributable is built.
--  # It is `"unsupported"` if the redistributable is not supported on the target system.
--  redistSystem = _cuda.lib.getRedistSystem backendStdenv.hasJetsonCudaCapability hostPlatform.system;
--
--  sourceMatchesHost = lib.elem hostPlatform.system (_cuda.lib.getNixSystems redistSystem);
--in
--(backendStdenv.mkDerivation (finalAttrs: {
--  # NOTE: Even though there's no actual buildPhase going on here, the derivations of the
--  # redistributables are sensitive to the compiler flags provided to stdenv. The patchelf package
--  # is sensitive to the compiler flags provided to stdenv, and we depend on it. As such, we are
--  # also sensitive to the compiler flags provided to stdenv.
--  inherit pname;
--  inherit (redistribRelease) version;
--
--  # Don't force serialization to string for structured attributes, like outputToPatterns
--  # and brokenConditions.
--  # Avoids "set cannot be coerced to string" errors.
--  __structuredAttrs = true;
--
--  # Keep better track of dependencies.
--  strictDeps = true;
--
--  # NOTE: Outputs are evaluated jointly with meta, so in the case that this is an unsupported platform,
--  # we still need to provide a list of outputs.
--  outputs =
--    let
--      # Checks whether the redistributable provides an output.
--      hasOutput =
--        output:
--        attrsets.attrByPath [
--          redistSystem
--          "outputs"
--          output
--        ] false featureRelease;
--      # Order is important here so we use a list.
--      possibleOutputs = [
--        "bin"
--        "lib"
--        "static"
--        "dev"
--        "doc"
--        "sample"
--        "python"
--      ];
--      # Filter out outputs that don't exist in the redistributable.
--      # NOTE: In the case the redistributable isn't supported on the target platform,
--      # we will have `outputs = [ "out" ] ++ possibleOutputs`. This is of note because platforms which
--      # aren't supported would otherwise have evaluation errors when trying to access outputs other than `out`.
--      # The alternative would be to have `outputs = [ "out" ]` when`redistSystem = "unsupported"`, but that would
--      # require adding guards throughout the entirety of the CUDA package set to ensure `cudaSupport` is true --
--      # recall that OfBorg will evaluate packages marked as broken and that `cudaPackages` will be evaluated with
--      # `cudaSupport = false`!
--      additionalOutputs =
--        if redistSystem == "unsupported" then
--          possibleOutputs
--        else
--          builtins.filter hasOutput possibleOutputs;
--      # The out output is special -- it's the default output and we always include it.
--      outputs = [ "out" ] ++ additionalOutputs;
--    in
--    outputs;
--
--  # Traversed in the order of the outputs specified in outputs;
--  # entries are skipped if they don't exist in outputs.
--  outputToPatterns = {
--    bin = [ "bin" ];
--    dev = [
--      "share/pkgconfig"
--      "**/*.pc"
--      "**/*.cmake"
--    ];
--    lib = [
--      "lib"
--      "lib64"
--    ];
--    static = [ "**/*.a" ];
--    sample = [ "samples" ];
--    python = [ "**/*.whl" ];
--  };
--
--  # Useful for introspecting why something went wrong. Maps descriptions of why the derivation would be marked as
--  # broken on have badPlatforms include the current platform.
--
--  # brokenConditions :: AttrSet Bool
--  # Sets `meta.broken = true` if any of the conditions are true.
--  # Example: Broken on a specific version of CUDA or when a dependency has a specific version.
--  brokenConditions = {
--    # Unclear how this is handled by Nix internals.
--    "Duplicate entries in outputs" = finalAttrs.outputs != lists.unique finalAttrs.outputs;
--    # Typically this results in the static output being empty, as all libraries are moved
--    # back to the lib output.
--    "lib output follows static output" =
--      let
--        libIndex = lists.findFirstIndex (x: x == "lib") null finalAttrs.outputs;
--        staticIndex = lists.findFirstIndex (x: x == "static") null finalAttrs.outputs;
--      in
--      libIndex != null && staticIndex != null && libIndex > staticIndex;
--  };
--
--  # badPlatformsConditions :: AttrSet Bool
--  # Sets `meta.badPlatforms = meta.platforms` if any of the conditions are true.
--  # Example: Broken on a specific architecture when some condition is met (like targeting Jetson).
--  badPlatformsConditions = {
--    "No source" = !sourceMatchesHost;
--  };
--
--  # src :: Optional Derivation
--  # If redistSystem doesn't exist in redistribRelease, return null.
--  src = trivial.mapNullable (
--    { relative_path, sha256, ... }:
--    fetchurl {
--      url = "https://developer.download.nvidia.com/compute/${redistName}/redist/${relative_path}";
--      inherit sha256;
--    }
--  ) (redistribRelease.${redistSystem} or null);
--
--  postPatch =
--    # Pkg-config's setup hook expects configuration files in $out/share/pkgconfig
--    ''
--      for path in pkg-config pkgconfig; do
--        [[ -d "$path" ]] || continue
--        mkdir -p share/pkgconfig
--        mv "$path"/* share/pkgconfig/
--        rmdir "$path"
--      done
--    ''
--    # Rewrite FHS paths with store paths
--    # NOTE: output* fall back to out if the corresponding output isn't defined.
--    + ''
--      for pc in share/pkgconfig/*.pc; do
--        sed -i \
--          -e "s|^cudaroot\s*=.*\$|cudaroot=''${!outputDev}|" \
--          -e "s|^libdir\s*=.*/lib\$|libdir=''${!outputLib}/lib|" \
--          -e "s|^includedir\s*=.*/include\$|includedir=''${!outputDev}/include|" \
--          "$pc"
--      done
--    ''
--    # Generate unversioned names.
--    # E.g. cuda-11.8.pc -> cuda.pc
--    + ''
--      for pc in share/pkgconfig/*-"$majorMinorVersion.pc"; do
--        ln -s "$(basename "$pc")" "''${pc%-$majorMinorVersion.pc}".pc
--      done
--    '';
--
--  env.majorMinorVersion = cudaMajorMinorVersion;
--
--  # We do need some other phases, like configurePhase, so the multiple-output setup hook works.
--  dontBuild = true;
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    # This hook will make sure libcuda can be found
--    # in typically /lib/opengl-driver by adding that
--    # directory to the rpath of all ELF binaries.
--    # Check e.g. with `patchelf --print-rpath path/to/my/binary
--    autoAddDriverRunpath
--    markForCudatoolkitRootHook
--  ]
--  # autoAddCudaCompatRunpath depends on cuda_compat and would cause
--  # infinite recursion if applied to `cuda_compat` itself (beside the fact
--  # that it doesn't make sense in the first place)
--  ++ lib.optionals (pname != "cuda_compat" && flags.isJetsonBuild) [
--    # autoAddCudaCompatRunpath must appear AFTER autoAddDriverRunpath.
--    # See its documentation in ./setup-hooks/extension.nix.
--    autoAddCudaCompatRunpath
--  ];
--
--  buildInputs = [
--    # autoPatchelfHook will search for a libstdc++ and we're giving it
--    # one that is compatible with the rest of nixpkgs, even when
--    # nvcc forces us to use an older gcc
--    # NB: We don't actually know if this is the right thing to do
--    (lib.getLib stdenv.cc.cc)
--  ];
--
--  # Picked up by autoPatchelf
--  # Needed e.g. for libnvrtc to locate (dlopen) libnvrtc-builtins
--  appendRunpaths = [ "$ORIGIN" ];
--
--  # NOTE: We don't need to check for dev or doc, because those outputs are handled by
--  # the multiple-outputs setup hook.
--  # NOTE: moveToOutput operates on all outputs:
--  # https://github.com/NixOS/nixpkgs/blob/2920b6fc16a9ed5d51429e94238b28306ceda79e/pkgs/build-support/setup-hooks/multiple-outputs.sh#L105-L107
--  installPhase =
--    let
--      mkMoveToOutputCommand =
--        output:
--        let
--          template = pattern: ''moveToOutput "${pattern}" "${"$" + output}"'';
--          patterns = finalAttrs.outputToPatterns.${output} or [ ];
--        in
--        strings.concatMapStringsSep "\n" template patterns;
--    in
--    # Pre-install hook
--    ''
--      runHook preInstall
--    ''
--    # Handle the existence of libPath, which requires us to re-arrange the lib directory
--    + strings.optionalString (libPath != null) ''
--      full_lib_path="lib/${libPath}"
--      if [[ ! -d "$full_lib_path" ]]; then
--        echo "${finalAttrs.pname}: '$full_lib_path' does not exist, only found:" >&2
--        find lib/ -mindepth 1 -maxdepth 1 >&2
--        echo "This release might not support your CUDA version" >&2
--        exit 1
--      fi
--      echo "Making libPath '$full_lib_path' the root of lib" >&2
--      mv "$full_lib_path" lib_new
--      rm -r lib
--      mv lib_new lib
--    ''
--    # Create the primary output, out, and move the other outputs into it.
--    + ''
--      mkdir -p "$out"
--      mv * "$out"
--    ''
--    # Move the outputs into their respective outputs.
--    + strings.concatMapStringsSep "\n" mkMoveToOutputCommand (builtins.tail finalAttrs.outputs)
--    # Add a newline to the end of the installPhase, so that the post-install hook doesn't
--    # get concatenated with the last moveToOutput command.
--    + "\n"
--    # Post-install hook
--    + ''
--      runHook postInstall
--    '';
--
--  doInstallCheck = true;
--  allowFHSReferences = true; # TODO: Default to `false`
--  postInstallCheck = ''
--    echo "Executing postInstallCheck"
--
--    if [[ -z "''${allowFHSReferences-}" ]]; then
--      mapfile -t outputPaths < <(for o in $(getAllOutputNames); do echo "''${!o}"; done)
--      if grep --max-count=5 --recursive --exclude=LICENSE /usr/ "''${outputPaths[@]}"; then
--        echo "Detected references to /usr" >&2
--        exit 1
--      fi
--    fi
--  '';
--
--  # libcuda needs to be resolved during runtime
--  autoPatchelfIgnoreMissingDeps = [
--    "libcuda.so"
--    "libcuda.so.*"
--  ];
--
--  # _multioutPropagateDev() currently expects a space-separated string rather than an array
--  preFixup = ''
--    export propagatedBuildOutputs="''${propagatedBuildOutputs[@]}"
--  '';
--
--  # Propagate all outputs, including `static`
--  propagatedBuildOutputs = builtins.filter (x: x != "dev") finalAttrs.outputs;
--
--  # Kept in case overrides assume postPhases have already been defined
--  postPhases = [ "postPatchelf" ];
--  postPatchelf = ''
--    true
--  '';
--
--  passthru = {
--    # Provide access to the release information for fixup functions.
--    inherit redistribRelease featureRelease;
--    # Make the CUDA-patched stdenv available
--    stdenv = backendStdenv;
--  };
--
--  meta = {
--    description = "${redistribRelease.name}. By downloading and using the packages you accept the terms and conditions of the ${finalAttrs.meta.license.shortName}";
--    sourceProvenance = [ sourceTypes.binaryNativeCode ];
--    broken = lists.any trivial.id (attrsets.attrValues finalAttrs.brokenConditions);
--    platforms = trivial.pipe supportedRedistSystems [
--      # Map each redist system to the equivalent nix systems.
--      (lib.concatMap _cuda.lib.getNixSystems)
--      # Take all the unique values.
--      lib.unique
--      # Sort the list.
--      lib.naturalSort
--    ];
--    badPlatforms =
--      let
--        isBadPlatform = lists.any trivial.id (attrsets.attrValues finalAttrs.badPlatformsConditions);
--      in
--      lists.optionals isBadPlatform finalAttrs.meta.platforms;
--    license =
--      if redistName == "cuda" then
--        # Add the package-specific license.
--        let
--          licensePath =
--            if redistribRelease.license_path != null then
--              redistribRelease.license_path
--            else
--              "${pname}/LICENSE.txt";
--          url = "https://developer.download.nvidia.com/compute/cuda/redist/${licensePath}";
--        in
--        lib.licenses.nvidiaCudaRedist // { inherit url; }
--      else
--        licenses.unfree;
--    teams = [ teams.cuda ];
--  };
--})).overrideAttrs
--  fixup
-diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
-deleted file mode 100644
-index 3085ae3e4610..000000000000
---- a/pkgs/development/cuda-modules/generic-builders/multiplex.nix
-+++ /dev/null
-@@ -1,130 +0,0 @@
--{
--  lib,
--  cudaLib,
--  cudaMajorMinorVersion,
--  redistSystem,
--  stdenv,
--  # Builder-specific arguments
--  # Short package name (e.g., "cuda_cccl")
--  # pname : String
--  pname,
--  # Common name (e.g., "cutensor" or "cudnn") -- used in the URL.
--  # Also known as the Redistributable Name.
--  # redistName : String,
--  redistName,
--  # releasesModule :: Path
--  # A path to a module which provides a `releases` attribute
--  releasesModule,
--  # shims :: Path
--  # A path to a module which provides a `shims` attribute
--  # The redistribRelease is only used in ./manifest.nix for the package version
--  # and the package description (which NVIDIA's manifest calls the "name").
--  # It's also used for fetching the source, but we override that since we can't
--  # re-use that portion of the functionality (different URLs, etc.).
--  # The featureRelease is used to populate meta.platforms (by way of looking at the attribute names), determine the
--  # outputs of the package, and provide additional package-specific constraints (e.g., min/max supported CUDA versions,
--  # required versions of other packages, etc.).
--  # shimFn :: {package, redistSystem} -> AttrSet
--  shimsFn ? (throw "shimsFn must be provided"),
--}:
--let
--  evaluatedModules = lib.modules.evalModules {
--    modules = [
--      ../modules
--      releasesModule
--    ];
--  };
--
--  # NOTE: Important types:
--  # - Releases: ../modules/${pname}/releases/releases.nix
--  # - Package: ../modules/${pname}/releases/package.nix
--
--  # Check whether a package supports our CUDA version.
--  # satisfiesCudaVersion :: Package -> Bool
--  satisfiesCudaVersion =
--    package:
--    lib.versionAtLeast cudaMajorMinorVersion package.minCudaVersion
--    && lib.versionAtLeast package.maxCudaVersion cudaMajorMinorVersion;
--
--  # FIXME: do this at the module system level
--  propagatePlatforms = lib.mapAttrs (redistSystem: lib.map (p: { inherit redistSystem; } // p));
--
--  # Releases for all platforms and all CUDA versions.
--  allReleases = propagatePlatforms evaluatedModules.config.${pname}.releases;
--
--  # Releases for all platforms and our CUDA version.
--  allReleases' = lib.mapAttrs (_: lib.filter satisfiesCudaVersion) allReleases;
--
--  # Packages for all platforms and our CUDA versions.
--  allPackages = lib.concatLists (lib.attrValues allReleases');
--
--  packageOlder = p1: p2: lib.versionOlder p1.version p2.version;
--  packageSupportedPlatform = p: p.redistSystem == redistSystem;
--
--  # Compute versioned attribute name to be used in this package set
--  # Patch version changes should not break the build, so we only use major and minor
--  # computeName :: Package -> String
--  computeName = { version, ... }: cudaLib.mkVersionedName pname (lib.versions.majorMinor version);
--
--  # The newest package for each major-minor version, with newest first.
--  # newestPackages :: List Package
--  newestPackages =
--    let
--      newestForEachMajorMinorVersion = lib.foldl' (
--        newestPackages: package:
--        let
--          majorMinorVersion = lib.versions.majorMinor package.version;
--          existingPackage = newestPackages.${majorMinorVersion} or null;
--        in
--        newestPackages
--        // {
--          ${majorMinorVersion} =
--            # Only keep the existing package if it is newer than the one we are considering or it is supported on the
--            # current platform and the one we are considering is not.
--            if
--              existingPackage != null
--              && (
--                packageOlder package existingPackage
--                || (!packageSupportedPlatform package && packageSupportedPlatform existingPackage)
--              )
--            then
--              existingPackage
--            else
--              package;
--        }
--      ) { } allPackages;
--    in
--    # Sort the packages by version so the newest is first.
--    # NOTE: builtins.sort requires a strict weak ordering, so we must use versionOlder rather than versionAtLeast.
--    # See https://github.com/NixOS/nixpkgs/commit/9fd753ea84e5035b357a275324e7fd7ccfb1fc77.
--    lib.sort (lib.flip packageOlder) (lib.attrValues newestForEachMajorMinorVersion);
--
--  extension =
--    final: _:
--    let
--      # Builds our package into derivation and wraps it in a nameValuePair, where the name is the versioned name
--      # of the package.
--      buildPackage =
--        package:
--        let
--          shims = final.callPackage shimsFn { inherit package redistSystem; };
--          name = computeName package;
--          drv = final.callPackage ./manifest.nix {
--            inherit pname redistName;
--            inherit (shims) redistribRelease featureRelease;
--          };
--        in
--        lib.nameValuePair name drv;
--
--      # versionedDerivations :: AttrSet Derivation
--      versionedDerivations = builtins.listToAttrs (lib.map buildPackage newestPackages);
--
--      defaultDerivation = {
--        ${pname} = (buildPackage (lib.head newestPackages)).value;
--      };
--    in
--    # NOTE: Must condition on the length of newestPackages to avoid non-total function lib.head aborting if
--    # newestPackages is empty.
--    lib.optionalAttrs (lib.length newestPackages > 0) (versionedDerivations // defaultDerivation);
--in
--extension
+diff --git a/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash b/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
+new file mode 100644
+index 000000000000..6ca8f3d19dcc
+--- /dev/null
++++ b/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
+@@ -0,0 +1,174 @@
++# shellcheck shell=bash
++
++if [[ -n ${strictDeps:-} && ${hostOffset:-0} -ne -1 ]]; then
++  nixLog "skipping sourcing buildRedistHook.bash (hostOffset=${hostOffset:-0}) (targetOffset=${targetOffset:-0})"
++  return 0
++fi
++nixLog "sourcing buildRedistHook.bash (hostOffset=${hostOffset:-0}) (targetOffset=${targetOffset:-0})"
++
++buildRedistHookRegistration() {
++  postUnpackHooks+=(unpackCudaLibSubdir)
++  nixLog "added unpackCudaLibSubdir to postUnpackHooks"
++
++  postUnpackHooks+=(unpackCudaPkgConfigDirs)
++  nixLog "added unpackCudaPkgConfigDirs to postUnpackHooks"
++
++  prePatchHooks+=(patchCudaPkgConfig)
++  nixLog "added patchCudaPkgConfig to prePatchHooks"
++
++  if [[ -z ${allowFHSReferences-} ]]; then
++    postInstallCheckHooks+=(checkCudaFhsRefs)
++    nixLog "added checkCudaFhsRefs to postInstallCheckHooks"
++  fi
++
++  postInstallCheckHooks+=(checkCudaNonEmptyOutputs)
++  nixLog "added checkCudaNonEmptyOutputs to postInstallCheckHooks"
++
++  preFixupHooks+=(fixupPropagatedBuildOutputsForMultipleOutputs)
++  nixLog "added fixupPropagatedBuildOutputsForMultipleOutputs to preFixupHooks"
++
++  postFixupHooks+=(fixupCudaPropagatedBuildOutputsToOut)
++  nixLog "added fixupCudaPropagatedBuildOutputsToOut to postFixupHooks"
++}
++
++buildRedistHookRegistration
++
++unpackCudaLibSubdir() {
++  local -r cudaLibDir="${NIX_BUILD_TOP:?}/${sourceRoot:?}/lib"
++  local -r versionedCudaLibDir="$cudaLibDir/${cudaMajorVersion:?}"
++
++  if [[ ! -d $versionedCudaLibDir ]]; then
++    return 0
++  fi
++
++  nixLog "found versioned CUDA lib dir: $versionedCudaLibDir"
++
++  mv \
++    --verbose \
++    --no-clobber \
++    "$versionedCudaLibDir" \
++    "${cudaLibDir}-new"
++  rm --verbose --recursive "$cudaLibDir" || {
++    nixErrorLog "could not delete $cudaLibDir: $(ls -laR "$cudaLibDir")"
++    exit 1
++  }
++  mv \
++    --verbose \
++    --no-clobber \
++    "${cudaLibDir}-new" \
++    "$cudaLibDir"
++
++  return 0
++}
++
++# Pkg-config's setup hook expects configuration files in $out/share/pkgconfig
++unpackCudaPkgConfigDirs() {
++  local path
++  local -r pkgConfigDir="${NIX_BUILD_TOP:?}/${sourceRoot:?}/share/pkgconfig"
++
++  for path in "${NIX_BUILD_TOP:?}/${sourceRoot:?}"/{pkg-config,pkgconfig}; do
++    [[ -d $path ]] || continue
++    mkdir -p "$pkgConfigDir"
++    mv \
++      --verbose \
++      --no-clobber \
++      --target-directory "$pkgConfigDir" \
++      "$path"/*
++    rm --recursive --dir "$path" || {
++      nixErrorLog "$path contains non-empty directories: $(ls -laR "$path")"
++      exit 1
++    }
++  done
++
++  return 0
++}
++
++patchCudaPkgConfig() {
++  local pc
++
++  for pc in "${NIX_BUILD_TOP:?}/${sourceRoot:?}"/share/pkgconfig/*.pc; do
++    nixLog "patching $pc"
++    sed -i \
++      -e "s|^cudaroot\s*=.*\$|cudaroot=${!outputDev:?}|" \
++      -e "s|^libdir\s*=.*/lib\$|libdir=${!outputLib:?}/lib|" \
++      -e "s|^includedir\s*=.*/include\$|includedir=${!outputInclude:?}/include|" \
++      "$pc"
++  done
++
++  for pc in "${NIX_BUILD_TOP:?}/${sourceRoot:?}"/share/pkgconfig/*-"${cudaMajorMinorVersion:?}.pc"; do
++    nixLog "creating unversioned symlink for $pc"
++    ln -s "$(basename "$pc")" "${pc%-"${cudaMajorMinorVersion:?}".pc}".pc
++  done
++
++  return 0
++}
++
++checkCudaFhsRefs() {
++  nixLog "checking for FHS references..."
++  local -a outputPaths=()
++  local firstMatches
++
++  mapfile -t outputPaths < <(for o in $(getAllOutputNames); do echo "${!o}"; done)
++  firstMatches="$(grep --max-count=5 --recursive --exclude=LICENSE /usr/ "${outputPaths[@]}")" || true
++  if [[ -n $firstMatches ]]; then
++    nixErrorLog "detected references to /usr: $firstMatches"
++    exit 1
++  fi
++
++  return 0
++}
++
++checkCudaNonEmptyOutputs() {
++  local output
++  local dirs
++  local -a failingOutputs=()
++
++  for output in $(getAllOutputNames); do
++    [[ ${!output:?} == "out" || ${!output:?} == "${!outputDev:?}" ]] && continue
++    dirs="$(find "${!output:?}" -mindepth 1 -maxdepth 1)" || true
++    if [[ -z $dirs || $dirs == "${!output:?}/nix-support" ]]; then
++      failingOutputs+=("$output")
++    fi
++  done
++
++  if ((${#failingOutputs[@]})); then
++    nixErrorLog "detected empty (excluding nix-support) outputs: ${failingOutputs[*]}"
++    nixErrorLog "this typically indicates a failure in packaging or moveToOutput ordering"
++    exit 1
++  fi
++
++  return 0
++}
++
++# TODO(@connorbaker): https://github.com/NixOS/nixpkgs/issues/323126.
++# _multioutPropagateDev() currently expects a space-separated string rather than an array.
++# NOTE: Because _multioutPropagateDev is a postFixup hook, we correct it in preFixup.
++fixupPropagatedBuildOutputsForMultipleOutputs() {
++  nixLog "converting propagatedBuildOutputs to a space-separated string"
++  # shellcheck disable=SC2124
++  export propagatedBuildOutputs="${propagatedBuildOutputs[@]}"
++  return 0
++}
++
++# The multiple outputs setup hook only propagates build outputs to dev.
++# We want to propagate them to out as well, in case the user interpolates
++# the package into a string -- in such a case, the dev output is not selected
++# and no propagation occurs.
++# NOTE: This must run in postFixup because fixupPhase nukes the propagated dependency files.
++fixupCudaPropagatedBuildOutputsToOut() {
++  local output
++
++  # The `out` output should largely be empty save for nix-support/propagated-build-inputs.
++  # In effect, this allows us to make `out` depend on all the other components.
++  # NOTE: It may have been deleted if it was empty, which is why we must recreate it.
++  mkdir -p "${out:?}/nix-support"
++
++  # NOTE: We must use printWords to ensure the output is a single line.
++  for output in $propagatedBuildOutputs; do
++    # Propagate the other components to the out output
++    nixLog "adding ${!output:?} to propagatedBuildInputs of ${out:?}"
++    printWords "${!output:?}" >>"${out:?}/nix-support/propagated-build-inputs"
++  done
++
++  return 0
++}
+diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
+new file mode 100644
+index 000000000000..847830e17641
+--- /dev/null
++++ b/pkgs/development/cuda-modules/buildRedist/default.nix
+@@ -0,0 +1,480 @@
++# NOTE: buildRedist should never take manifests or fixups as callPackage-provided arguments,
++# since we want to provide the flexibility to call it directly with a different fixup or manifest.
++{
++  _cuda,
++  autoAddCudaCompatRunpath,
++  autoAddDriverRunpath,
++  autoPatchelfHook,
++  backendStdenv,
++  config,
++  cudaMajorMinorVersion,
++  cudaMajorVersion,
++  cudaNamePrefix,
++  fetchurl,
++  flags,
++  lib,
++  manifests,
++  markForCudatoolkitRootHook,
++  setupCudaHook,
++  srcOnly,
++  stdenv,
++}:
++let
++  inherit (backendStdenv) hostRedistSystem;
++  inherit (_cuda.lib) getNixSystems _mkCudaVariant mkRedistUrl;
++  inherit (lib.attrsets)
++    foldlAttrs
++    hasAttr
++    isAttrs
++    attrNames
++    optionalAttrs
++    ;
++  inherit (lib.customisation) extendMkDerivation;
++  inherit (lib.lists)
++    naturalSort
++    concatMap
++    unique
++    ;
++  inherit (lib.trivial) mapNullable pipe;
++  inherit (_cuda.lib) _mkMetaBadPlatforms _mkMetaBroken _redistSystemIsSupported;
++  inherit (lib)
++    licenses
++    sourceTypes
++    teams
++    ;
++  inherit (lib.asserts) assertMsg;
++  inherit (lib.lists)
++    elem
++    findFirst
++    findFirstIndex
++    foldl'
++    intersectLists
++    map
++    subtractLists
++    tail
++    ;
++  inherit (lib.strings)
++    concatMapStringsSep
++    toUpper
++    stringLength
++    substring
++    ;
++  inherit (lib.trivial) flip;
++
++  mkOutputNameVar =
++    output:
++    assert assertMsg (output != "") "mkOutputNameVar: output name variable must not be empty";
++    "output" + toUpper (substring 0 1 output) + substring 1 (stringLength output - 1) output;
++
++  getSupportedReleases =
++    let
++      desiredCudaVariant = _mkCudaVariant cudaMajorVersion;
++    in
++    release:
++    # Always show preference to the "source", then "linux-all" redistSystem if they are available, as they are
++    # the most general.
++    if release ? source then
++      {
++        inherit (release) source;
++      }
++    else if release ? linux-all then
++      {
++        inherit (release) linux-all;
++      }
++    else
++      let
++        hasCudaVariants = release ? cuda_variant;
++      in
++      foldlAttrs (
++        acc: name: value:
++        acc
++        # If the value is an attribute, and when hasCudaVariants is true it has the relevant CUDA variant,
++        # then add it to the set.
++        // optionalAttrs (isAttrs value && (hasCudaVariants -> hasAttr desiredCudaVariant value)) {
++          ${name} = value.${desiredCudaVariant} or value;
++        }
++      ) { } release;
++
++  getPreferredRelease =
++    supportedReleases:
++    supportedReleases.source or supportedReleases.linux-all or supportedReleases.${hostRedistSystem}
++      or null;
++in
++extendMkDerivation {
++  constructDrv = backendStdenv.mkDerivation;
++  # These attributes are moved to passthru to avoid changing derivation hashes.
++  excludeDrvArgNames = [
++    # Core
++    "redistName"
++    "release"
++
++    # Misc
++    "brokenAssertions"
++    "platformAssertions"
++    "expectedOutputs"
++    "outputToPatterns"
++    "outputNameVarFallbacks"
++  ];
++  extendDrvArgs =
++    finalAttrs:
++    {
++      # Core
++      redistName,
++      pname,
++      release ? manifests.${finalAttrs.passthru.redistName}.${finalAttrs.pname} or null,
++
++      # Outputs
++      outputs ? [ "out" ],
++      propagatedBuildOutputs ? [ ],
++
++      # Inputs
++      nativeBuildInputs ? [ ],
++      propagatedBuildInputs ? [ ],
++      buildInputs ? [ ],
++
++      # Checking
++      doInstallCheck ? true,
++      allowFHSReferences ? false,
++
++      # Fixups
++      appendRunpaths ? [ ],
++
++      # Extra
++      passthru ? { },
++      meta ? { },
++
++      # Misc
++      brokenAssertions ? [ ],
++      platformAssertions ? [ ],
++
++      # Order is important here so we use a list.
++      expectedOutputs ? [
++        "out"
++        "doc"
++        "samples"
++        "python"
++        "bin"
++        "dev"
++        "include"
++        "lib"
++        "static"
++        "stubs"
++      ],
++
++      # Traversed in the order of the outputs speficied in outputs;
++      # entries are skipped if they don't exist in outputs.
++      # NOTE: The nil LSP gets angry if we do not parenthesize the default attrset.
++      outputToPatterns ? {
++        bin = [ "bin" ];
++        dev = [
++          "**/*.pc"
++          "**/*.cmake"
++        ];
++        include = [ "include" ];
++        lib = [
++          "lib"
++          "lib64"
++        ];
++        static = [ "**/*.a" ];
++        samples = [ "samples" ];
++        python = [ "**/*.whl" ];
++        stubs = [
++          "stubs"
++          "lib/stubs"
++        ];
++      },
++
++      # Defines a list of fallbacks for each potential output.
++      # The last fallback is the out output.
++      # Taken and modified from:
++      # https://github.com/NixOS/nixpkgs/blob/fe5e11faed6241aacf7220436088789287507494/pkgs/build-support/setup-hooks/multiple-outputs.sh#L45-L62
++      outputNameVarFallbacks ? {
++        outputBin = [ "bin" ];
++        outputDev = [ "dev" ];
++        outputDoc = [ "doc" ];
++        outputInclude = [
++          "include"
++          "dev"
++        ];
++        outputLib = [ "lib" ];
++        outputOut = [ "out" ];
++        outputPython = [ "python" ];
++        outputSamples = [ "samples" ];
++        outputStatic = [ "static" ];
++        outputStubs = [ "stubs" ];
++      },
++      ...
++    }:
++    {
++      __structuredAttrs = true;
++      strictDeps = true;
++
++      # NOTE: `release` may be null if a redistributable isn't available.
++      version = finalAttrs.passthru.release.version or "0-unsupported";
++
++      # Name should be prefixed by cudaNamePrefix to create more descriptive path names.
++      name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
++
++      # We should only have the output `out` when `src` is null.
++      # lists.intersectLists iterates over the second list, checking if the elements are in the first list.
++      # As such, the order of the output is dictated by the order of the second list.
++      outputs =
++        if finalAttrs.src == null then
++          [ "out" ]
++        else
++          intersectLists outputs finalAttrs.passthru.expectedOutputs;
++
++      # NOTE: Because the `dev` output is special in Nixpkgs -- make-derivation.nix uses it as the default if
++      # it is present -- we must ensure that it brings in the expected dependencies. For us, this means that `dev`
++      # should include `bin`, `include`, and `lib` -- `static` is notably absent because it is quite large.
++      # We do not include `stubs`, as a number of packages contain stubs for libraries they already ship with!
++      # Only a few, like cuda_cudart, actually provide stubs for libraries we're missing.
++      # As such, these packages should override propagatedBuildOutputs to add `stubs`.
++      propagatedBuildOutputs =
++        intersectLists [
++          "bin"
++          "include"
++          "lib"
++        ] finalAttrs.outputs
++        ++ propagatedBuildOutputs;
++
++      # src :: null | Derivation
++      src = mapNullable (
++        { relative_path, sha256, ... }:
++        srcOnly {
++          __structuredAttrs = true;
++          strictDeps = true;
++          stdenv = backendStdenv;
++          inherit (finalAttrs) pname version;
++          src = fetchurl {
++            url = mkRedistUrl finalAttrs.passthru.redistName relative_path;
++            inherit sha256;
++          };
++        }
++      ) (getPreferredRelease finalAttrs.passthru.supportedReleases);
++
++      # Required for the hook.
++      inherit cudaMajorMinorVersion cudaMajorVersion;
++
++      # We do need some other phases, like configurePhase, so the multiple-output setup hook works.
++      dontBuild = true;
++
++      nativeBuildInputs = [
++        ./buildRedistHook.bash
++        autoPatchelfHook
++        # This hook will make sure libcuda can be found
++        # in typically /lib/opengl-driver by adding that
++        # directory to the rpath of all ELF binaries.
++        # Check e.g. with `patchelf --print-rpath path/to/my/binary
++        autoAddDriverRunpath
++        markForCudatoolkitRootHook
++      ]
++      # autoAddCudaCompatRunpath depends on cuda_compat and would cause
++      # infinite recursion if applied to `cuda_compat` itself (beside the fact
++      # that it doesn't make sense in the first place)
++      ++ lib.optionals (finalAttrs.pname != "cuda_compat" && flags.isJetsonBuild) [
++        # autoAddCudaCompatRunpath must appear AFTER autoAddDriverRunpath.
++        # See its documentation in ./setup-hooks/extension.nix.
++        autoAddCudaCompatRunpath
++      ]
++      ++ nativeBuildInputs;
++
++      propagatedBuildInputs = [ setupCudaHook ] ++ propagatedBuildInputs;
++
++      buildInputs = [
++        # autoPatchelfHook will search for a libstdc++ and we're giving it
++        # one that is compatible with the rest of nixpkgs, even when
++        # nvcc forces us to use an older gcc
++        # NB: We don't actually know if this is the right thing to do
++        # NOTE: Not all packages actually need this, but it's easier to just add it than create overrides for nearly all
++        # of them.
++        (lib.getLib stdenv.cc.cc)
++      ]
++      ++ buildInputs;
++
++      # Picked up by autoPatchelf
++      # Needed e.g. for libnvrtc to locate (dlopen) libnvrtc-builtins
++      appendRunpaths = [ "$ORIGIN" ] ++ appendRunpaths;
++
++      # NOTE: We don't need to check for dev or doc, because those outputs are handled by
++      # the multiple-outputs setup hook.
++      # NOTE: moveToOutput operates on all outputs:
++      # https://github.com/NixOS/nixpkgs/blob/2920b6fc16a9ed5d51429e94238b28306ceda79e/pkgs/build-support/setup-hooks/multiple-outputs.sh#L105-L107
++      # NOTE: installPhase is not moved into the builder hook because we do a lot of Nix templating.
++      installPhase =
++        let
++          mkMoveToOutputCommand =
++            output:
++            let
++              template = pattern: ''
++                moveToOutput "${pattern}" "${"$" + output}"
++              '';
++              patterns = finalAttrs.passthru.outputToPatterns.${output} or [ ];
++            in
++            concatMapStringsSep "\n" template patterns;
++        in
++        # Pre-install hook
++        ''
++          runHook preInstall
++        ''
++        # Create the primary output, out, and move the other outputs into it.
++        + ''
++          mkdir -p "$out"
++          nixLog "moving tree to output out"
++          mv * "$out"
++        ''
++        # Move the outputs into their respective outputs.
++        + ''
++          ${concatMapStringsSep "\n" mkMoveToOutputCommand (tail finalAttrs.outputs)}
++        ''
++        # Post-install hook
++        + ''
++          runHook postInstall
++        '';
++
++      inherit doInstallCheck;
++      inherit allowFHSReferences;
++
++      passthru = passthru // {
++        inherit redistName release;
++
++        supportedReleases =
++          passthru.supportedReleases
++            # NOTE: `release` may be null, so we must use `lib.defaultTo`
++            or (getSupportedReleases (lib.defaultTo { } finalAttrs.passthru.release));
++
++        supportedNixSystems =
++          passthru.supportedNixSystems or (pipe finalAttrs.passthru.supportedReleases [
++            attrNames
++            (concatMap getNixSystems)
++            naturalSort
++            unique
++          ]);
++
++        supportedRedistSystems =
++          passthru.supportedRedistSystems or (naturalSort (attrNames finalAttrs.passthru.supportedReleases));
++
++        # NOTE: Downstream may expand this to include other outputs, but they must remember to set the appropriate
++        # outputNameVarFallbacks!
++        inherit expectedOutputs;
++
++        # Traversed in the order of the outputs speficied in outputs;
++        # entries are skipped if they don't exist in outputs.
++        inherit outputToPatterns;
++
++        # Defines a list of fallbacks for each potential output.
++        # The last fallback is the out output.
++        # Taken and modified from:
++        # https://github.com/NixOS/nixpkgs/blob/fe5e11faed6241aacf7220436088789287507494/pkgs/build-support/setup-hooks/multiple-outputs.sh#L45-L62
++        inherit outputNameVarFallbacks;
++
++        # brokenAssertions :: [Attrs]
++        # Used by mkMetaBroken to set `meta.broken`.
++        # Example: Broken on a specific version of CUDA or when a dependency has a specific version.
++        # NOTE: Do not use this when a broken assertion means evaluation will fail! For example, if
++        # a package is missing and is required for the build -- that should go in platformAssertions,
++        # because attempts to access attributes on the package will cause evaluation errors.
++        brokenAssertions = [
++          {
++            message = "CUDA support is enabled by config.cudaSupport";
++            assertion = config.cudaSupport;
++          }
++          {
++            message = "lib output precedes static output";
++            assertion =
++              let
++                libIndex = findFirstIndex (x: x == "lib") null finalAttrs.outputs;
++                staticIndex = findFirstIndex (x: x == "static") null finalAttrs.outputs;
++              in
++              libIndex == null || staticIndex == null || libIndex < staticIndex;
++          }
++          {
++            # NOTE: We cannot (easily) check that all expected outputs have a corresponding outputNameVar attribute in
++            # finalAttrs because of the presence of attributes which use the "output" prefix but are not outputNameVars
++            # (e.g., outputChecks and outputName).
++            message = "outputNameVarFallbacks is a super set of expectedOutputs";
++            assertion =
++              subtractLists (map mkOutputNameVar finalAttrs.passthru.expectedOutputs) (
++                attrNames finalAttrs.passthru.outputNameVarFallbacks
++              ) == [ ];
++          }
++          {
++            message = "outputToPatterns is a super set of expectedOutputs";
++            assertion =
++              subtractLists finalAttrs.passthru.expectedOutputs (attrNames finalAttrs.passthru.outputToPatterns)
++              == [ ];
++          }
++          {
++            message = "propagatedBuildOutputs is a subset of outputs";
++            assertion = subtractLists finalAttrs.outputs finalAttrs.propagatedBuildOutputs == [ ];
++          }
++        ]
++        ++ brokenAssertions;
++
++        # platformAssertions :: [Attrs]
++        # Used by mkMetaBadPlatforms to set `meta.badPlatforms`.
++        # Example: Broken on a specific system when some condition is met, like targeting Jetson or
++        # a required package missing.
++        # NOTE: Use this when a failed assertion means evaluation can fail!
++        platformAssertions =
++          let
++            isSupportedRedistSystem = _redistSystemIsSupported hostRedistSystem finalAttrs.passthru.supportedRedistSystems;
++          in
++          [
++            {
++              message = "src is null if and only if hostRedistSystem is unsupported";
++              assertion = (finalAttrs.src == null) == !isSupportedRedistSystem;
++            }
++            {
++              message = "hostRedistSystem (${hostRedistSystem}) is supported (${builtins.toJSON finalAttrs.passthru.supportedRedistSystems})";
++              assertion = isSupportedRedistSystem;
++            }
++          ]
++          ++ platformAssertions;
++      };
++
++      meta = meta // {
++        longDescription = meta.longDescription or "" + ''
++          By downloading and using this package you accept the terms and conditions of the associated license(s).
++        '';
++        sourceProvenance = meta.sourceProvenance or [ sourceTypes.binaryNativeCode ];
++        platforms = finalAttrs.passthru.supportedNixSystems;
++        broken = _mkMetaBroken (!(config.inHydra or false)) finalAttrs;
++        badPlatforms = _mkMetaBadPlatforms (!(config.inHydra or false)) finalAttrs;
++        downloadPage =
++          meta.downloadPage
++            or "https://developer.download.nvidia.com/compute/${finalAttrs.passthru.redistName}/redist/${finalAttrs.pname}";
++        # NOTE:
++        #   Every redistributable should set its own license; since that's a lot of manual work, we default to
++        #   nvidiaCudaRedist if the redistributable is from the CUDA redistributables and nvidiaCuda otherwise.
++        #   Despite calling them "redistributable" and the download URL containing "redist", a number of these
++        #   packages are not licensed such that redistribution is allowed.
++        license =
++          if meta ? license then
++            lib.toList meta.license
++          else if finalAttrs.passthru.redistName == "cuda" then
++            [ licenses.nvidiaCudaRedist ]
++          else
++            [ licenses.nvidiaCuda ];
++        teams = meta.teams or [ ] ++ [ teams.cuda ];
++      };
++    }
++    # Setup the outputNameVar variables to gracefully handle missing outputs.
++    # NOTE: We cannot use expectedOutputs from finalAttrs.passthru because we will infinitely recurse: presence of
++    # attributes in finalAttrs cannot depend on finalAttrs.
++    // foldl' (
++      acc: output:
++      let
++        outputNameVar = mkOutputNameVar output;
++      in
++      acc
++      // {
++        ${outputNameVar} =
++          findFirst (flip elem finalAttrs.outputs) "out"
++            finalAttrs.passthru.outputNameVarFallbacks.${outputNameVar};
++      }
++    ) { } expectedOutputs;
++
++  # Don't inherit any of stdenv.mkDerivation's arguments.
++  inheritFunctionArgs = false;
++}
