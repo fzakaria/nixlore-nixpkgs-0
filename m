@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-git-prompt: drop
-Date: Thu, 28 Aug 2025 02:40:28 +0000
-Message-ID: <437745.r3162867815@nixpkgs.nixlore.dev>
-In-Reply-To: <437745@nixpkgs.nixlore.dev>
-References: <437745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
+Date: Thu, 28 Aug 2025 02:42:58 +0000
+Message-ID: <437747.c3231481682@nixpkgs.nixlore.dev>
+In-Reply-To: <437747@nixpkgs.nixlore.dev>
+References: <437747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437745#pullrequestreview-3162867815
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437747#issuecomment-3231481682
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+I tried making a branch with the first commit like you suggested, and merged it before making the last commit to make sure they were in the right order. I can try this again if needed.
