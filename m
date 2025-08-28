@@ -1,38 +1,44 @@
-From: "Shaily Gupta" <shaily@mercury.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grafanaPlugins.grafana-sentry-datasource: adding maintainer
-Date: Thu, 28 Aug 2025 15:41:56 +0000
-Message-ID: <437954.patch.698145c0d733@nixpkgs.nixlore.dev>
-In-Reply-To: <437954@nixpkgs.nixlore.dev>
-References: <437954@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] warp-terminal: 0.2025.07.09.08.11.stable_01 -> 0.2025.07.23.08.12.stable_02
+Date: Thu, 28 Aug 2025 15:41:57 +0000
+Message-ID: <437952.patch.9fdcb70d71bf@nixpkgs.nixlore.dev>
+In-Reply-To: <437952@nixpkgs.nixlore.dev>
+References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437954/commits/698145c0d73342e628567833cb0b0242059510a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/9fdcb70d71bf9a9811fb5de09e383fde38d167a0
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d70cd3cde64a21e86b85603b3eff784e9d9ec351)
+(cherry picked from commit 0df4905d50197a97c699d318b8afd86aae44fde1)
 ---
- .../grafana/plugins/grafana-sentry-datasource/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-sentry-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-sentry-datasource/default.nix
-index 3b0d7a534c20..309413cb645f 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-sentry-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-sentry-datasource/default.nix
-@@ -9,10 +9,10 @@ grafanaPlugin {
-     x86_64-darwin = "sha256-yHgF+XmJXnJjfPwabs1dsrnWvssTmYpeZUXUl+gQxfM=";
-     aarch64-darwin = "sha256-ysLXSKG7q/u70NynYqKKRlYIl5rkYy0AMoza3sQSPNM=";
-   };
--  meta = with lib; {
-+  meta = {
-     description = "Integrate Sentry data into Grafana";
--    license = licenses.asl20;
--    maintainers = [ ];
--    platforms = platforms.unix;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ arianvp ];
-+    platforms = lib.platforms.unix;
-   };
+diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
+index 69be747e2ba6..b13d1af8fca2 100644
+--- a/pkgs/by-name/wa/warp-terminal/versions.json
++++ b/pkgs/by-name/wa/warp-terminal/versions.json
+@@ -1,14 +1,14 @@
+ {
+   "darwin": {
+-    "hash": "sha256-nRI0xtLFyFqqNCZjIH07Dxut4OdZMO3KHHyPeNT3XKo=",
+-    "version": "0.2025.07.09.08.11.stable_01"
++    "hash": "sha256-JAqWQ3dfk4B+CNV5knj4HCnpVu3Q5STnyriqaeLPQD0=",
++    "version": "0.2025.07.23.08.12.stable_02"
+   },
+   "linux_x86_64": {
+-    "hash": "sha256-zk3yHo3aimdmgA9bxbQrrZXXWYzNjJRB619PB/MRIG4=",
+-    "version": "0.2025.07.09.08.11.stable_01"
++    "hash": "sha256-C9p95LRS/ma5FEIq6ZQqda+dQhgbVT8dhDJIDpCilWI=",
++    "version": "0.2025.07.23.08.12.stable_02"
+   },
+   "linux_aarch64": {
+-    "hash": "sha256-b208xahTJ0e0wABB2m2M7x6CAyHKr/7uHMF/cY4LVfM=",
+-    "version": "0.2025.07.09.08.11.stable_01"
++    "hash": "sha256-KGmkuL/4I+oN99ubjtGMrEt6Ijlak9yv39LksPAo8/U=",
++    "version": "0.2025.07.23.08.12.stable_02"
+   }
  }
