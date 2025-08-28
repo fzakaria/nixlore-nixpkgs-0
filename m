@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: 0.7.8 -> 0.7.9
-Date: Thu, 28 Aug 2025 13:48:42 +0000
-Message-ID: <437347.c3233582735@nixpkgs.nixlore.dev>
-In-Reply-To: <437347@nixpkgs.nixlore.dev>
-References: <437347@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.13-pyliblo3
+Date: Thu, 28 Aug 2025 14:49:50 +0000
+Message-ID: <437077.c3233815098@nixpkgs.nixlore.dev>
+In-Reply-To: <437077@nixpkgs.nixlore.dev>
+References: <437077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437347#issuecomment-3233582735
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437077#issuecomment-3233815098
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, I'm pretty sure you don't need any of the other maintainers to merge ryantm updates through the bot.
+> I did a git bisect, this was caused by commit [7af9590](https://github.com/NixOS/nixpkgs/commit/7af959061daea89c79c1eeb8d9e95160d28fe6b6). It seems pyliblo3 is not compatible with cython 3.1.x, there's a relevant PR [gesellkammer/pyliblo3#15](https://github.com/gesellkammer/pyliblo3/pull/15), but no release including it as of yet, so nixpkgs will probably need to carry a patch for it?
+
+We could just update pyliblo to an unstable version as well right now.
