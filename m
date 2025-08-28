@@ -2,14 +2,14 @@ From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages_{20,21}.libclc: reenable
 Date: Thu, 28 Aug 2025 19:18:16 +0000
-Message-ID: <436446.c3234665718@nixpkgs.nixlore.dev>
+Message-ID: <436446.reopened.1756408696@nixpkgs.nixlore.dev>
 In-Reply-To: <436446@nixpkgs.nixlore.dev>
 References: <436446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436446#issuecomment-3234665718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436446
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might've jumped the gun there ^^'
+Reopened.
