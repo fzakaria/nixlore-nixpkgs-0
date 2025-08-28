@@ -1,43 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datafusion-cli: 49.0.0 -> 49.0.2
-Date: Thu, 28 Aug 2025 01:20:53 +0000
-Message-ID: <437739.patch.dc2fc470b33e@nixpkgs.nixlore.dev>
-In-Reply-To: <437739@nixpkgs.nixlore.dev>
-References: <437739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Cinnamon updates 2025-08-28
+Date: Thu, 28 Aug 2025 01:21:24 +0000
+Message-ID: <437740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437739/commits/dc2fc470b33ecc381f6620994617bdcec8ee53e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437740
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/datafusion-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/da/datafusion-cli/package.nix b/pkgs/by-name/da/datafusion-cli/package.nix
-index 2d7e77087aa5..cf3e13baf6e8 100644
---- a/pkgs/by-name/da/datafusion-cli/package.nix
-+++ b/pkgs/by-name/da/datafusion-cli/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "datafusion-cli";
--  version = "49.0.0";
-+  version = "49.0.2";
- 
-   src = fetchFromGitHub {
-     name = "datafusion-cli-source";
-     owner = "apache";
-     repo = "arrow-datafusion";
-     tag = finalAttrs.version;
--    hash = "sha256-kwFSFatwX0czD6Mmfk9txggptPujkbywkqHkXPIrqo8=";
-+    hash = "sha256-/vqesGd0O/oZCx2UJLrFS1EeiLu7HkhHWhvGBEIZKdQ=";
-   };
- 
--  cargoHash = "sha256-404/AZ/LeXq7/u2Nem/kKyJwXC00srCrHwuvOwGnzUg=";
-+  cargoHash = "sha256-E7RT9n7zLoRGD4eNx5Fm89NtCxl2KujxfVhAeP+56vY=";
- 
-   buildAndTestSubdir = "datafusion-cli";
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437740
+base-commit: 1eeef5daf4335ad8e8b44e2e3f826d412453651e
