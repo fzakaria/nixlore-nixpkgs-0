@@ -1,57 +1,55 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opensearch-py: fix build by cherrypicking upstream fix commit
-Date: Thu, 28 Aug 2025 04:30:41 +0000
-Message-ID: <437778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages:opensearch-py: fix build by cherrypicking upstream fix commit
+Date: Thu, 28 Aug 2025 04:30:42 +0000
+Message-ID: <437778.patch.3c91806614df@nixpkgs.nixlore.dev>
+In-Reply-To: <437778@nixpkgs.nixlore.dev>
+References: <437778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437778/commits/3c91806614df44260d1a029a834eb10ac206c1dd
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix build by cherrypicking upstream fix commit https://github.com/opensearch-project/opensearch-py/commit/2f9eeaad3f7bd38518b23a59659ccf02fff19577, which makes tests compatible with pytest-asyncio 1.x in nixpkgs-unstable.
-
-Closes https://github.com/NixOS/nixpkgs/pull/438607
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/opensearch-py/default.nix         | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437778
-base-commit: d08231a8299033c520b97ee8a320de73602f56e9
+diff --git a/pkgs/development/python-modules/opensearch-py/default.nix b/pkgs/development/python-modules/opensearch-py/default.nix
+index ec066248dde8..9da3f6d21d44 100644
+--- a/pkgs/development/python-modules/opensearch-py/default.nix
++++ b/pkgs/development/python-modules/opensearch-py/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   setuptools,
+@@ -40,6 +41,15 @@ buildPythonPackage rec {
+     hash = "sha256-IAEh+rB26Zqv7j5g2YIRZRCAtFbBngoh+w8Z4e2bY+M=";
+   };
+ 
++  patches = [
++    # Remove delete event_loop fixture to fix test with pytest-asyncio 1.x
++    (fetchpatch {
++      name = "remove-delete-event-loop-fixture.patch";
++      url = "https://github.com/opensearch-project/opensearch-py/commit/2f9eeaad3f7bd38518b23a59659ccf02fff19577.patch";
++      hash = "sha256-ljg9GiXPOokrIRS+gF+W9DnZ71AzH8WmLeb3G7rLeK8=";
++    })
++  ];
++
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [
+@@ -83,7 +93,7 @@ buildPythonPackage rec {
+     "test_basicauth_in_request_session"
+     "test_callable_in_request_session"
+   ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86) [
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Flaky tests: OSError: [Errno 48] Address already in use
+     "test_redirect_failure_when_allow_redirect_false"
+     "test_redirect_success_when_allow_redirect_true"
