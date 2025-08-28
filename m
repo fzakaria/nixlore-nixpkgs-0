@@ -1,31 +1,38 @@
-From: "Defelo" <mail@defelo.de>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] radicle-node: add defelo as maintainer
-Date: Thu, 28 Aug 2025 15:41:19 +0000
-Message-ID: <437952.patch.8081987e90f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] weechat-unwrapped: 4.7.0 -> 4.7.1
+Date: Thu, 28 Aug 2025 15:41:20 +0000
+Message-ID: <437952.patch.005d02e8209b@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/8081987e90f57d3a0af55c44393842353f9b7115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/005d02e8209b803612e624cbc1d845c95b9e5be8
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6203ba7f0b9addbfe687f241b0cae233a703298f)
+Changes: https://github.com/weechat/weechat/releases/tag/v4.7.1
+(cherry picked from commit a9c27790539be4b1aff95b41c2036856c4d8cdff)
 ---
- pkgs/by-name/ra/radicle-node/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index 26ec78f79c5d..526396400d2c 100644
---- a/pkgs/by-name/ra/radicle-node/package.nix
-+++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -170,6 +170,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       amesgen
-       lorenzleutgeb
-+      defelo
-     ];
-     mainProgram = "rad";
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index d87c8b6b7f4d..d4fb001d7887 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -104,11 +104,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
+ 
+ stdenv.mkDerivation rec {
+   pname = "weechat";
+-  version = "4.7.0";
++  version = "4.7.1";
+ 
+   src = fetchurl {
+     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
+-    hash = "sha256-RdwDlgYMhjFphoNJ7CgK8cb0rFJKpJJYDhoGXhQsLNg=";
++    hash = "sha256-6D+3HKJRxd10vZxaa9P4XcLrjs7AlV9DwH8+CRHtt9M=";
    };
+ 
+   # Why is this needed? https://github.com/weechat/weechat/issues/2031
