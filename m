@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas-stubs: 2.2.3.250308 -> 2.3.2.250827
-Date: Thu, 28 Aug 2025 10:32:42 +0000
-Message-ID: <437714.r3164266498@nixpkgs.nixlore.dev>
-In-Reply-To: <437714@nixpkgs.nixlore.dev>
-References: <437714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.mkDerivation: delay stdenv.cc checks
+Date: Thu, 28 Aug 2025 10:33:38 +0000
+Message-ID: <437867.c3232936009@nixpkgs.nixlore.dev>
+In-Reply-To: <437867@nixpkgs.nixlore.dev>
+References: <437867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437714#pullrequestreview-3164266498
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437867#issuecomment-3232936009
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437867 --package pkgsCross.x86_64-freebsd.hello`
+Commit: `694e80cad10ce6a232227f0e7b6fc77994c5a4ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsCross.x86_64-freebsd.hello
