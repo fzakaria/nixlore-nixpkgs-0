@@ -1,37 +1,42 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: Update FreePG patch comments
-Date: Thu, 28 Aug 2025 13:16:17 +0000
-Message-ID: <437909.patch.ac8430e5b12b@nixpkgs.nixlore.dev>
-In-Reply-To: <437909@nixpkgs.nixlore.dev>
-References: <437909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HACK: testing segfault in dotnetCorePackages.dotnet_10.vmr
+Date: Thu, 28 Aug 2025 13:16:31 +0000
+Message-ID: <437620.c3233469107@nixpkgs.nixlore.dev>
+In-Reply-To: <437620@nixpkgs.nixlore.dev>
+References: <437620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437909/commits/ac8430e5b12b48e1c450b9393081532e0dd97323
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437620#issuecomment-3233469107
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnupg/24.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 446ec69617f1..0012e2f9c595 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -76,7 +76,13 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals withTpm2Tss [ tpm2-tss ];
- 
--  # Maintained by Andrew Gallapher, who's involved with GPG in multiple ways: https://andrewg.com/
-+  # FreePG (https://freepg.org) is a set of commonly-used patches for GnuPG that
-+  # have not been merged upstream. It is used by Arch Linux, Debian, Fedora and
-+  # NixOS, and is maintained by Andrew Gallagher.
-+  #
-+  # The main purpose of including these patches in Nixpkgs is to maintain
-+  # compatibility with OpenPGP.
-+  #
-   freepgPatches = fetchFromGitLab {
-     domain = "gitlab.com";
-     owner = "freepg";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 437620`
+Commit: [`30e19ecf0ab94660a85f25dbd33be4625649c150`](https://github.com/NixOS/nixpkgs/commit/30e19ecf0ab94660a85f25dbd33be4625649c150) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30e19ecf0ab94660a85f25dbd33be4625649c150..pull/437620/head))
+Merge: [`8225f910655a055534135719f8418fc8acc80605`](https://github.com/NixOS/nixpkgs/commit/8225f910655a055534135719f8418fc8acc80605)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/17296842345
+
+---
+### `x86_64-linux`
+
+  :x: 7 packages failed to build:
+
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
+- roslyn-ls
+
+  :white_check_mark: 3 packages built:
+
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.debug
+- dotnetCorePackages.dotnet_10.vmr.man
