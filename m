@@ -1,27 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serve: init at 14.2.4, dokieli: nodePackages.serve -> serve
-Date: Thu, 28 Aug 2025 02:06:03 +0000
-Message-ID: <437493.rc2305940204@nixpkgs.nixlore.dev>
-In-Reply-To: <437493.rc2305896977@nixpkgs.nixlore.dev>
-References: <437493@nixpkgs.nixlore.dev> <437493.rc2305896977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
+Date: Thu, 28 Aug 2025 02:08:09 +0000
+Message-ID: <437531.r3162797625@nixpkgs.nixlore.dev>
+In-Reply-To: <437531@nixpkgs.nixlore.dev>
+References: <437531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437493#discussion_r2305940204
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437531#pullrequestreview-3162797625
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +    makeWrapper ${lib.getExe nodejs} $out/bin/serve \
-> +      --add-flags "$out/lib/serve/main.js"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
+Approved.
 
-I'll just remove it for now.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
