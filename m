@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.intake: 2.0.7 -> 2.0.8
-Date: Thu, 28 Aug 2025 17:07:17 +0000
-Message-ID: <437971.patch.fc65e0319409@nixpkgs.nixlore.dev>
-In-Reply-To: <437971@nixpkgs.nixlore.dev>
-References: <437971@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linux
+Date: Thu, 28 Aug 2025 17:07:40 +0000
+Message-ID: <437788.c3234282715@nixpkgs.nixlore.dev>
+In-Reply-To: <437788@nixpkgs.nixlore.dev>
+References: <437788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437971/commits/fc65e03194096d9c10476e0b542e11d8b83cbcb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437788#issuecomment-3234282715
+X-GitHub-Login: Al2Klimov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/intake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-index fc46c24eb25b..04101b3c90af 100644
---- a/pkgs/development/python-modules/intake/default.nix
-+++ b/pkgs/development/python-modules/intake/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "intake";
--  version = "2.0.7";
-+  version = "2.0.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "intake";
-     repo = "intake";
-     tag = version;
--    hash = "sha256-F13jbAQP3G3cKeAegM1w/t32xyC0BgL9/67aIlzA4SE=";
-+    hash = "sha256-Mjf4CKLFrIti9pFP6HTt1D/iYw0WMowLIfMdfM7Db+E=";
-   };
- 
-   nativeBuildInputs = [
+(Well, I've already sent #420959 🤷‍♂️)
