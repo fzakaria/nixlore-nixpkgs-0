@@ -1,23 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "camelpunch" <camelpunch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.vllm: 0.9.1 -> 0.10.1.1
-Date: Thu, 28 Aug 2025 10:50:53 +0000
-Message-ID: <429117.rc2307025625@nixpkgs.nixlore.dev>
-In-Reply-To: <429117.patch.5f2dd6539df6@nixpkgs.nixlore.dev>
-References: <429117@nixpkgs.nixlore.dev> <429117.patch.5f2dd6539df6@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openobserve
+Date: Thu, 28 Aug 2025 10:53:47 +0000
+Message-ID: <429262.c3232998596@nixpkgs.nixlore.dev>
+In-Reply-To: <429262@nixpkgs.nixlore.dev>
+References: <429262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429117#discussion_r2307025625
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429262#issuecomment-3232998596
+X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -478,6 +475,6 @@ buildPythonPackage rec {
->      ];
->      # ValueError: 'aimv2' is already used by a Transformers config, pick another name.
->      # Version bump ongoing in https://github.com/NixOS/nixpkgs/pull/429117
-> -    broken = true;
-> +    # broken = true;
-
-let's remove?
+Build failure for Mac is different. It gets through the build but [fails a test](https://hydra.nixos.org/build/305829155/nixlog/1).
