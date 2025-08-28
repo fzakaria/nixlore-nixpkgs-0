@@ -1,69 +1,37 @@
-From: "Defelo" <mail@defelo.de>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] radicle-tui: use fetchFromRadicle
-Date: Thu, 28 Aug 2025 15:40:40 +0000
-Message-ID: <437952.patch.04bd70460a06@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] ci/github-script/commits: fix not-cherry-picked-because regex
+Date: Thu, 28 Aug 2025 15:40:41 +0000
+Message-ID: <437952.patch.cafd0bbe8a3e@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/04bd70460a061d4b85251c298bf255e183592aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/cafd0bbe8a3ec134643bba857a2f8a20f6360ade
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 914c4f23461c546d580675742b0c5bd4f04b4796)
----
- pkgs/by-name/ra/radicle-tui/package.nix | 10 ++++++----
- pkgs/by-name/ra/radicle-tui/update.sh   |  9 +++------
- 2 files changed, 9 insertions(+), 10 deletions(-)
+This needs the multiline flags, which enables `^` and `$` to match line
+start and line end, not start and end of the whole string.
 
-diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
-index 46f954274414..0135691e39dd 100644
---- a/pkgs/by-name/ra/radicle-tui/package.nix
-+++ b/pkgs/by-name/ra/radicle-tui/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   rustPlatform,
--  fetchgit,
-+  fetchFromRadicle,
-   stdenv,
-   libiconv,
-   zlib,
-@@ -13,9 +13,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-tui";
-   version = "0.6.0";
+Not sure how this got past testing when initially merged.
+
+(cherry picked from commit 8ec348d6441a19add90ba2e98d34e6510e40703e)
+---
+ ci/github-script/commits.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
+index 41922c810a69..2e44de487b55 100644
+--- a/ci/github-script/commits.js
++++ b/ci/github-script/commits.js
+@@ -22,7 +22,7 @@ module.exports = async ({ github, context, core, dry }) => {
  
--  src = fetchgit {
--    url = "https://seed.radicle.xyz/z39mP9rQAaGmERfUMPULfPUi473tY.git";
--    rev = "refs/namespaces/z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V/refs/tags/${finalAttrs.version}";
-+  src = fetchFromRadicle {
-+    seed = "seed.radicle.xyz";
-+    repo = "z39mP9rQAaGmERfUMPULfPUi473tY";
-+    node = "z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V";
-+    tag = finalAttrs.version;
-     hash = "sha256-rz9l9GtycqZoROUI6Hn0Fv5Br0YCIrcHlEWLMP4hasQ=";
-     leaveDotGit = true;
-     postFetch = ''
-diff --git a/pkgs/by-name/ra/radicle-tui/update.sh b/pkgs/by-name/ra/radicle-tui/update.sh
-index 2f423909a9de..36a50daf217f 100755
---- a/pkgs/by-name/ra/radicle-tui/update.sh
-+++ b/pkgs/by-name/ra/radicle-tui/update.sh
-@@ -6,13 +6,10 @@ set -euo pipefail
- dirname="$(dirname "${BASH_SOURCE[0]}")"
+     async function extract({ sha, commit }) {
+       const noCherryPick = Array.from(
+-        commit.message.matchAll(/^Not-cherry-picked-because: (.*)$/g),
++        commit.message.matchAll(/^Not-cherry-picked-because: (.*)$/gm),
+       ).at(0)
  
- url=$(nix-instantiate --eval --raw -A radicle-tui.src.url)
--old_ref=$(nix-instantiate --eval --raw -A radicle-tui.src.rev)
--new_ref=$(git ls-remote "$url" 'refs/namespaces/*/refs/tags/*' | cut -f2 | tail -1)
-+old_node=$(nix-instantiate --eval --raw -A radicle-tui.src.node)
- 
--[[ "$old_ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
--old_node="${BASH_REMATCH[1]}"
--
--[[ "$new_ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
-+ref=$(git ls-remote "$url" 'refs/namespaces/*/refs/tags/*' | cut -f2 | tail -1)
-+[[ "$ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
- new_node="${BASH_REMATCH[1]}"
- version="${BASH_REMATCH[2]}"
- 
+       if (noCherryPick)
