@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.faraday-agent-parameters-types: 1.8.1 -> 1.9.1
-Date: Thu, 28 Aug 2025 01:32:16 +0000
-Message-ID: <437746.patch.5f25ea5649ef@nixpkgs.nixlore.dev>
-In-Reply-To: <437746@nixpkgs.nixlore.dev>
-References: <437746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-shared-session-scope: 0.5.0 -> 0.5.1
+Date: Thu, 28 Aug 2025 01:34:43 +0000
+Message-ID: <437742.c3230967028@nixpkgs.nixlore.dev>
+In-Reply-To: <437742@nixpkgs.nixlore.dev>
+References: <437742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437746/commits/5f25ea5649ef06519d0fd7633ab6598259f7ef68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437742#issuecomment-3230967028
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/faraday-agent-parameters-types/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-index b30decb96819..03f1d435fbce 100644
---- a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-+++ b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "faraday-agent-parameters-types";
--  version = "1.8.1";
-+  version = "1.9.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "faraday_agent_parameters_types";
-     inherit version;
--    hash = "sha256-o4N1op+beeoM0GGtcQGWNfFt6SMDohiNnOyD8lWzuk0=";
-+    hash = "sha256-PWO4wufHGIgAi1BHoM/+6ZjsUDB4oY26NsHOdNYYTJc=";
-   };
- 
-   pythonRelaxDeps = [ "validators" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437742`
+Commit: `e9a76a7bfa1986b797f306df6e53416e12007770`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
