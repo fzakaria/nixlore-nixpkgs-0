@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] timeshift: 25.07.5 -> 25.07.6
-Date: Thu, 28 Aug 2025 01:21:28 +0000
-Message-ID: <437740.patch.17e7f404a5ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] mint-l-icons: 1.7.5 -> 1.7.6
+Date: Thu, 28 Aug 2025 01:21:29 +0000
+Message-ID: <437740.patch.295675b242ab@nixpkgs.nixlore.dev>
 In-Reply-To: <437740@nixpkgs.nixlore.dev>
 References: <437740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437740/commits/17e7f404a5ab07a709a5245121f948b7b0fcc591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437740/commits/295675b242ab68176c25c36b6f91fcb94f7441fb
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/timeshift/compare/25.07.5...25.07.6
+https://github.com/linuxmint/mint-l-icons/compare/64ee205dc270b13f3816030330eed108eaa30360...b046353fa23951746e9bfa3d54f745819802649e
 ---
- pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/mint-l-icons/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-index d55d908e55ca..da3082ccd12c 100644
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
-+++ b/pkgs/applications/backup/timeshift/unwrapped.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
+index cda137268dc8..9e962a633438 100644
+--- a/pkgs/by-name/mi/mint-l-icons/package.nix
++++ b/pkgs/by-name/mi/mint-l-icons/package.nix
+@@ -10,14 +10,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "timeshift";
--  version = "25.07.5";
-+  version = "25.07.6";
+ stdenvNoCC.mkDerivation {
+   pname = "mint-l-icons";
+-  version = "1.7.5";
++  version = "1.7.6";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "timeshift";
-     rev = version;
--    hash = "sha256-AXtHs19DeSF2v5v4aBchGlsO59Z7h5OfmAaDb9SjwSc=";
-+    hash = "sha256-M3r5CUSMF2Es1EDolmZAwqj2uX76wARk5oefqdf2eYk=";
+     repo = "mint-l-icons";
+     # They don't really do tags, this is just a named commit.
+-    rev = "64ee205dc270b13f3816030330eed108eaa30360";
+-    hash = "sha256-4tavRQ1bWzVYcAAJtZ4avRHcBB+oTDhdXp6dlSGO4C8=";
++    rev = "b046353fa23951746e9bfa3d54f745819802649e";
++    hash = "sha256-b+7YgIUGD2m92lzcnoVDk4K+f80zzv1tzEfeXPKAKFc=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
