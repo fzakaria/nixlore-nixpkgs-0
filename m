@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycontrol4: 1.2.1 -> 1.5.0
-Date: Thu, 28 Aug 2025 09:31:51 +0000
-Message-ID: <437852.patch.fe2eac661a12@nixpkgs.nixlore.dev>
-In-Reply-To: <437852@nixpkgs.nixlore.dev>
-References: <437852@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_xcodes_1.6.0_=E2=86=92_1.6.2?=
+Date: Thu, 28 Aug 2025 09:33:34 +0000
+Message-ID: <437853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437852/commits/fe2eac661a126ef2f078cbdf18bfe723aa40df0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437853
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycontrol4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pycontrol4/default.nix b/pkgs/development/python-modules/pycontrol4/default.nix
-index 6b85f6ba3f18..719836899b9c 100644
---- a/pkgs/development/python-modules/pycontrol4/default.nix
-+++ b/pkgs/development/python-modules/pycontrol4/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pycontrol4";
--  version = "1.2.1";
-+  version = "1.5.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "lawtancool";
-     repo = "pyControl4";
-     tag = "v${version}";
--    hash = "sha256-0ZuztqHbrd+kMDGv3xyUYoTF/Ho+oHkycjSrKz8JABM=";
-+    hash = "sha256-r90v9vy8avvEbNKrzZgYtDS5Z5hV66Fd9fF9XJ4r7B4=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (25.11)
+
+### Package name
+
+xcodes
+
+### Upstream version
+
+1.6.2
+
+### Nixpkgs version
+
+1.6.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@0x120581f @emilytrau
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/437853
