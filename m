@@ -1,31 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradience: 0.4.1 -> 0.4.1-patch1
-Date: Thu, 28 Aug 2025 22:18:19 +0000
-Message-ID: <438058.patch.160deba6956f@nixpkgs.nixlore.dev>
-In-Reply-To: <438058@nixpkgs.nixlore.dev>
-References: <438058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] brave: 1.81.136 -> 1.81.137
+Date: Thu, 28 Aug 2025 22:30:55 +0000
+Message-ID: <438059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438058/commits/160deba6956f7a55c02f9eb89ca779e6700ad707
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438059
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gradience/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #438049.
 
-diff --git a/pkgs/by-name/gr/gradience/package.nix b/pkgs/by-name/gr/gradience/package.nix
-index d1718efec750..2b0a78e14fb3 100644
---- a/pkgs/by-name/gr/gradience/package.nix
-+++ b/pkgs/by-name/gr/gradience/package.nix
-@@ -23,7 +23,7 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "gradience";
--  version = "0.4.1";
-+  version = "0.4.1-patch1";
- 
-   src = fetchFromGitHub {
-     owner = "GradienceTeam";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438059
+base-commit: f4b116330492342f3902dcd05a48d654f52b35aa
