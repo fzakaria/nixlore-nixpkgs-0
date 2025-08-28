@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hpccm: 23.11.0 -> 25.9.0
-Date: Thu, 28 Aug 2025 15:50:01 +0000
-Message-ID: <437956.patch.b2cc97816633@nixpkgs.nixlore.dev>
-In-Reply-To: <437956@nixpkgs.nixlore.dev>
-References: <437956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/eval: allow local comparison with rebuilds
+Date: Thu, 28 Aug 2025 15:50:22 +0000
+Message-ID: <437934.rc2307847100@nixpkgs.nixlore.dev>
+In-Reply-To: <437934.rc2307773840@nixpkgs.nixlore.dev>
+References: <437934@nixpkgs.nixlore.dev> <437934.rc2307773840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437956/commits/b2cc978166330173942e334d0caa669251b0df16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#discussion_r2307847100
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hpccm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+> @@ -240,29 +240,44 @@ let
+>  
+>    compare = callPackage ./compare { };
+>  
+> +  all =
 
-diff --git a/pkgs/development/python-modules/hpccm/default.nix b/pkgs/development/python-modules/hpccm/default.nix
-index 3e51d6e57573..68d616cd6c07 100644
---- a/pkgs/development/python-modules/hpccm/default.nix
-+++ b/pkgs/development/python-modules/hpccm/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "hpccm";
--  version = "23.11.0";
-+  version = "25.9.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "NVIDIA";
-     repo = "hpc-container-maker";
-     tag = "v${version}";
--    hash = "sha256-uB2+1Nc+SgPzB5hJI1L6yD8gn0hGOkIZF6rejq4rYg8=";
-+    hash = "sha256-/R1GieioesZmVt2Dh5WmOZn8Vv4qgin2WsPI3jpZYtA=";
-   };
- 
-   build-system = [ setuptools ];
+Well it's in contrast to `singleSystem`. I can also call this `allSystems`. You don't need to use it as a baseline, you can also use it to just check eval on all platforms.
