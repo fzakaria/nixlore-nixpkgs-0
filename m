@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta: fix darwin build
-Date: Thu, 28 Aug 2025 16:12:59 +0000
-Message-ID: <437370.c3234121951@nixpkgs.nixlore.dev>
-In-Reply-To: <437370@nixpkgs.nixlore.dev>
-References: <437370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.exim: Fix failing systemd service ExecStartPre script
+Date: Thu, 28 Aug 2025 17:03:32 +0000
+Message-ID: <437138.merged.1756400612@nixpkgs.nixlore.dev>
+In-Reply-To: <437138@nixpkgs.nixlore.dev>
+References: <437138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437370#issuecomment-3234121951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437138
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #437964
+Merged into master as 593cac9f894d7d4894e0155bacbbc69e7ef552dd.
