@@ -1,26 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kb-python: init at 0.30.1
-Date: Thu, 28 Aug 2025 20:42:37 +0000
-Message-ID: <438016.rc2308501155@nixpkgs.nixlore.dev>
-In-Reply-To: <438016@nixpkgs.nixlore.dev>
-References: <438016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.2.2 -> 18.2.5
+Date: Thu, 28 Aug 2025 20:42:43 +0000
+Message-ID: <437844.c3234881447@nixpkgs.nixlore.dev>
+In-Reply-To: <437844@nixpkgs.nixlore.dev>
+References: <437844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016#discussion_r2308501155
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437844#issuecomment-3234881447
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
-> @@ -26,8 +27,8 @@ buildPythonPackage {
->    src = fetchFromGitHub {
->      owner = "pysam-developers";
->      repo = "pysam";
-> -    rev = "0eae5be21ac3ab3ac7aa770a3931e2977e37b909";
-> -    hash = "sha256-i8glYSpuCRNhNtK4i6eUrerz8daiMfY/YgDwgSuELbc=";
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+the NixOS test is also successful on `aarch64-linux`.
