@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval/compare: avoid CI failures on non-github maintainer records
-Date: Thu, 28 Aug 2025 06:35:18 +0000
-Message-ID: <437407.rc2306361104@nixpkgs.nixlore.dev>
-In-Reply-To: <437407.patch.43d5f641ee03@nixpkgs.nixlore.dev>
-References: <437407@nixpkgs.nixlore.dev> <437407.patch.43d5f641ee03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] scx.full: 1.0.14 -> 1.0.15
+Date: Thu, 28 Aug 2025 06:35:45 +0000
+Message-ID: <437169.rc2306362227@nixpkgs.nixlore.dev>
+In-Reply-To: <437169.patch.fc17b15c108a@nixpkgs.nixlore.dev>
+References: <437169@nixpkgs.nixlore.dev> <437169.patch.fc17b15c108a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437407#discussion_r2306361104
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437169#discussion_r2306362227
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-> @@ -95,14 +95,20 @@ let
->  
->    attrsWithModifiedFiles = builtins.filter (pkg: anyMatchingFiles pkg.filenames) attrsWithFilenames;
->  
-> +  # TODO: create ping lists for other contacts once non-GitHub ping
-> +  #  implementations get merged
+> diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+> @@ -37,18 +30,6 @@ rustPlatform.buildRustPackage {
+> [...]
+> -      "-I${scx.cscheds.dev}/libbpf/include/uapi"
+> -      "-I${scx.cscheds.dev}/libbpf/include/linux"
+> -    ];
+> -    RUSTFLAGS = lib.concatStringsSep " " [
+> -      "-C relocation-model=pic"
+> -      "-C link-args=-lelf"
+> -      "-C link-args=-lz"
+> -      "-C link-args=-lzstd"
 
-I won't accept this TODO.
+These (except the libbpf linking flag) should be kept I think.
