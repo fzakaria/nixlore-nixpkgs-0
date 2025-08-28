@@ -1,15 +1,27 @@
-From: "ktechmidas" <ktechmidas@users.noreply.github.com>
+From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lug-helper: 4.1 -> 4.2
-Date: Thu, 28 Aug 2025 11:55:53 +0000
-Message-ID: <428570.c3233198472@nixpkgs.nixlore.dev>
-In-Reply-To: <428570@nixpkgs.nixlore.dev>
-References: <428570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonicradio: init at 0.7.4
+Date: Thu, 28 Aug 2025 13:39:11 +0000
+Message-ID: <428849.c3233547830@nixpkgs.nixlore.dev>
+In-Reply-To: <428849@nixpkgs.nixlore.dev>
+References: <428849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428570#issuecomment-3233198472
-X-GitHub-Login: ktechmidas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428849#issuecomment-3233547830
+X-GitHub-Login: alexandrutocar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LovingMelody Seems we're now on 4.4 and the bot hasn't picked it up for weeks, any chance we can get it updated?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428849`
+Commit: `3ee9c6410590657c16c5b3c2bb0e5cef926b0bd7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sonicradio
