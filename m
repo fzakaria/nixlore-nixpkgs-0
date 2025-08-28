@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci/eval: allow local comparison with rebuilds
-Date: Thu, 28 Aug 2025 15:47:50 +0000
-Message-ID: <437934.rc2307840566@nixpkgs.nixlore.dev>
-In-Reply-To: <437934.rc2307758647@nixpkgs.nixlore.dev>
-References: <437934@nixpkgs.nixlore.dev> <437934.rc2307758647@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 15:48:49 +0000
+Message-ID: <437934.rc2307842994@nixpkgs.nixlore.dev>
+In-Reply-To: <437934.rc2307768315@nixpkgs.nixlore.dev>
+References: <437934@nixpkgs.nixlore.dev> <437934.rc2307768315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#discussion_r2307840566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#discussion_r2307842994
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/ci/eval/README.md b/ci/eval/README.md
 > @@ -2,25 +2,46 @@
 > [...]
-> +  nix-build ci -A eval.singleSystem
-> +  ```
-> +
-> +- Run eval for all supported systems:
-> +  ```
-> +  nix-build ci -A eval.all \
-> +    --max-jobs 4 \
-> +    --cores 2
+> -- `chunkSize`: The number of attributes that are evaluated simultaneously on a single core.
+> +- `--arg chunkSize`: The number of attributes that are evaluated simultaneously on a single core.
+>    Lowering this decreases memory usage at the cost of increased evaluation time.
+>    If this is too high, there won't be enough chunks to process them in parallel, and will also increase evaluation time.
+> -- `evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
+> +  The default is 5000.
+> +  Example: `--arg chunkSize 10000`
+> +- `--arg evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
 
-I do agree with that change, yes. I always run `nix-build ci -A eval.all` plain, which means I get maxxed out at the 4 jobs and 32 cores. 21 chunks in parallel is quite fast.
-
-But I have no idea how that works on machines with less memory..
+I was half-way into it (before your comment!) and then thought "nah, this is probably more relevant for those working *on* CI, not *with* CI". But not sure...
