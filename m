@@ -1,15 +1,22 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_m1n1:_1.4.21_=E2=86=92_1.5.0;_add_check_phase;_?= =?utf-8?q?add_branding?=
-Date: Thu, 28 Aug 2025 22:10:01 +0000
-Message-ID: <430738.merged.1756419001@nixpkgs.nixlore.dev>
-In-Reply-To: <430738@nixpkgs.nixlore.dev>
-References: <430738@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_stdenv.mkDerivation:_support_mainProgram_as_a_t?= =?utf-8?q?op=E2=80=90level_attribute?=
+Date: Thu, 28 Aug 2025 23:20:03 +0000
+Message-ID: <430810.rc2308761174@nixpkgs.nixlore.dev>
+In-Reply-To: <430810.patch.8e872ab26723@nixpkgs.nixlore.dev>
+References: <430810@nixpkgs.nixlore.dev> <430810.patch.8e872ab26723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430738
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430810#discussion_r2308761174
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4066d84dbf184765ff3646557b40b8825f0127de.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -605,6 +605,14 @@ let
+>        ]
+>        ++ optional (hasOutput "man") "man";
+>      }
+> +    // optionalAttrs (attrs ? mainProgram) {
+
+We should pull the same trick as https://github.com/NixOS/nixpkgs/pull/430969 here too.
