@@ -1,31 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buck2: Refactor to be dynamic, clean-up
-Date: Thu, 28 Aug 2025 19:28:13 +0000
-Message-ID: <437985.rc2308343379@nixpkgs.nixlore.dev>
-In-Reply-To: <437985.patch.a9022a9cd608@nixpkgs.nixlore.dev>
-References: <437985@nixpkgs.nixlore.dev> <437985.patch.a9022a9cd608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycontrol4: 1.2.1 -> 1.5.0
+Date: Thu, 28 Aug 2025 19:28:20 +0000
+Message-ID: <437852.r3166228252@nixpkgs.nixlore.dev>
+In-Reply-To: <437852@nixpkgs.nixlore.dev>
+References: <437852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437985#discussion_r2308343379
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437852#pullrequestreview-3166228252
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/buck2/package.nix b/pkgs/by-name/bu/buck2/package.nix
-> @@ -42,128 +43,105 @@ let
-> [...]
-> -    installShellCompletion --cmd buck2 \
-> -      --bash <( $out/bin/buck2 completion bash ) \
-> -      --fish <( $out/bin/buck2 completion fish ) \
-> -      --zsh <( $out/bin/buck2 completion zsh )
-> -  '';
-> +
-> +  # Have to put this at a weird stage because if it is put in
-> +  # postInstal, preFixup, or postFixup, autoPatchelf wouldn't
+Approved.
 
-```suggestion
-  # postInstall, preFixup, or postFixup, autoPatchelf wouldn't
-```
-
-typo
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
