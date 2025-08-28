@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: Apply hardening options
-Date: Thu, 28 Aug 2025 02:03:56 +0000
-Message-ID: <435751.c3231173911@nixpkgs.nixlore.dev>
-In-Reply-To: <435751@nixpkgs.nixlore.dev>
-References: <435751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crush: 0.6.1 -> 0.7.4
+Date: Thu, 28 Aug 2025 02:53:45 +0000
+Message-ID: <435690.c3231561741@nixpkgs.nixlore.dev>
+In-Reply-To: <435690@nixpkgs.nixlore.dev>
+References: <435690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435751#issuecomment-3231173911
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435690#issuecomment-3231561741
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test jenkins
+https://github.com/charmbracelet/crush/releases/tag/v0.7.2 released
