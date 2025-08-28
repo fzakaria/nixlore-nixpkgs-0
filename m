@@ -1,31 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "dezash123" <dezash123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: unpin rapidfuzz version
-Date: Thu, 28 Aug 2025 09:54:49 +0000
-Message-ID: <437861.patch.f24637f047b1@nixpkgs.nixlore.dev>
-In-Reply-To: <437861@nixpkgs.nixlore.dev>
-References: <437861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irsim: init at 9.7.119
+Date: Thu, 28 Aug 2025 09:56:17 +0000
+Message-ID: <437679.c3232809226@nixpkgs.nixlore.dev>
+In-Reply-To: <437679@nixpkgs.nixlore.dev>
+References: <437679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437861/commits/f24637f047b1f5f1a31bba17c501531968d7a9db
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437679#issuecomment-3232809226
+X-GitHub-Login: dezash123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken in #437560
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 80143f6e9599..3d3c8a0afdd1 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -169,6 +169,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "django-allauth"
-+    "rapidfuzz"
-     "redis"
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437679`
+Commit: `ef8e1526867e46551264412536526be97576e064`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- irsim
