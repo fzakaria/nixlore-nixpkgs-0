@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] font-micro-misc: refactor, move to pkgs/by-name and rename from xorg.fontmicromisc
-Date: Thu, 28 Aug 2025 20:16:20 +0000
-Message-ID: <438017.patch.ce9e0b565a3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] font-misc-cyrillic: refactor, move to pkgs/by-name and rename from xorg.fontmisccyrillic
+Date: Thu, 28 Aug 2025 20:16:21 +0000
+Message-ID: <438017.patch.62e6b67dd0d7@nixpkgs.nixlore.dev>
 In-Reply-To: <438017@nixpkgs.nixlore.dev>
 References: <438017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438017/commits/ce9e0b565a3a4db63f015bf605134efddba2d4b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438017/commits/62e6b67dd0d7165ba3a9abaeee06c1182db4b75c
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ relevant changes:
 
 the package output doesn't change
 ---
- pkgs/by-name/fo/font-micro-misc/package.nix   | 45 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 42 +----------------
+ .../by-name/fo/font-misc-cyrillic/package.nix | 51 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 42 +--------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 4 files changed, 49 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-micro-misc/package.nix
+ 4 files changed, 55 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/fo/font-misc-cyrillic/package.nix
 
-diff --git a/pkgs/by-name/fo/font-micro-misc/package.nix b/pkgs/by-name/fo/font-micro-misc/package.nix
+diff --git a/pkgs/by-name/fo/font-misc-cyrillic/package.nix b/pkgs/by-name/fo/font-misc-cyrillic/package.nix
 new file mode 100644
-index 000000000000..411250811322
+index 000000000000..2fa83f37b94f
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-micro-misc/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/fo/font-misc-cyrillic/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  stdenv,
@@ -39,12 +39,12 @@ index 000000000000..411250811322
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-micro-misc";
++  pname = "font-misc-cyrillic";
 +  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/font-micro-misc-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-LuC51r166Emv8b2C76tEobazaPu14R0S/38BWj32+UM=";
++    url = "mirror://xorg/individual/font/font-misc-cyrillic-${finalAttrs.version}.tar.xz";
++    hash = "sha256-dgIaf1MGQAGRSlf9CO+uV/draPCiTcqKsbJFR07o6ZM=";
 +  };
 +
 +  strictDeps = true;
@@ -68,39 +68,45 @@ index 000000000000..411250811322
 +  };
 +
 +  meta = {
-+    description = "Micro pcf font";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/micro-misc";
-+    license = lib.licenses.publicDomain;
++    description = "Misc Cyrillic pcf fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/misc-cyrillic";
++    license = with lib.licenses; [
++      publicDomain
++      cronyx
++      # misc free
++      # "May be distributed and modified without restrictions."
++      free
++    ];
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 4154351c639f..e1b3a438d733 100644
+index e1b3a438d733..adb118f47a1d 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -13,6 +13,7 @@
-   font-cronyx-cyrillic,
+@@ -14,6 +14,7 @@
    font-encodings,
    font-isas-misc,
-+  font-micro-misc,
+   font-micro-misc,
++  font-misc-cyrillic,
    font-mutt-misc,
    font-util,
    gccmakedep,
-@@ -144,6 +145,7 @@ self: with self; {
-   fontbhtype1 = font-bh-type1;
+@@ -146,6 +147,7 @@ self: with self; {
    fontcronyxcyrillic = font-cronyx-cyrillic;
    fontisasmisc = font-isas-misc;
-+  fontmicromisc = font-micro-misc;
+   fontmicromisc = font-micro-misc;
++  fontmisccyrillic = font-misc-cyrillic;
    fontmuttmisc = font-mutt-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
-@@ -874,46 +876,6 @@ self: with self; {
+@@ -876,46 +878,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fontmicromisc = callPackage (
+-  fontmisccyrillic = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -111,12 +117,12 @@ index 4154351c639f..e1b3a438d733 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "font-micro-misc";
+-      pname = "font-misc-cyrillic";
 -      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/font-micro-misc-1.0.4.tar.xz";
--        sha256 = "0hzryqyml0bzzw91vqdmzdlb7dm18jmyz0mxy6plks3sppbbkq1f";
+-        url = "mirror://xorg/individual/font/font-misc-cyrillic-1.0.4.tar.xz";
+-        sha256 = "14z9x174fidjn65clkd2y1l6pxspmvphizap9a8h2h06adzil0kn";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -140,37 +146,37 @@ index 4154351c639f..e1b3a438d733 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontmisccyrillic = callPackage (
+   fontmiscethiopic = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 8981b126406f..a9e5e1faaeaf 100755
+index a9e5e1faaeaf..bd0b91424f51 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -329,6 +329,7 @@ print OUT <<EOF;
-   font-cronyx-cyrillic,
+@@ -330,6 +330,7 @@ print OUT <<EOF;
    font-encodings,
    font-isas-misc,
-+  font-micro-misc,
+   font-micro-misc,
++  font-misc-cyrillic,
    font-mutt-misc,
    font-util,
    gccmakedep,
-@@ -460,6 +461,7 @@ self: with self; {
-   fontbhtype1 = font-bh-type1;
+@@ -462,6 +463,7 @@ self: with self; {
    fontcronyxcyrillic = font-cronyx-cyrillic;
    fontisasmisc = font-isas-misc;
-+  fontmicromisc = font-micro-misc;
+   fontmicromisc = font-micro-misc;
++  fontmisccyrillic = font-misc-cyrillic;
    fontmuttmisc = font-mutt-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 709cc1c5d8a4..8b7d81e134f1 100644
+index 8b7d81e134f1..ade9956c0439 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -102,7 +102,6 @@ mirror://xorg/individual/font/font-daewoo-misc-1.0.4.tar.xz
  mirror://xorg/individual/font/font-dec-misc-1.0.4.tar.xz
  mirror://xorg/individual/font/font-ibm-type1-1.0.4.tar.xz
  mirror://xorg/individual/font/font-jis-misc-1.0.4.tar.xz
--mirror://xorg/individual/font/font-micro-misc-1.0.4.tar.xz
- mirror://xorg/individual/font/font-misc-cyrillic-1.0.4.tar.xz
+-mirror://xorg/individual/font/font-misc-cyrillic-1.0.4.tar.xz
  mirror://xorg/individual/font/font-misc-ethiopic-1.0.5.tar.xz
  mirror://xorg/individual/font/font-misc-meltho-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-misc-misc-1.1.3.tar.xz
