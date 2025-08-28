@@ -1,90 +1,35 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] linux-rt: set isLTS
-Date: Thu, 28 Aug 2025 15:41:45 +0000
-Message-ID: <437952.patch.959a1bef3c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] linux-rpi*: set isLTS
+Date: Thu, 28 Aug 2025 15:41:46 +0000
+Message-ID: <437952.patch.3ecacf46f192@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/959a1bef3c752f2492df02f618e168fb761b56cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/3ecacf46f1924b866212611642480271610c2825
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are all LTS kernels
+These are based on 6.6.y
 
-(cherry picked from commit 1170dcdc89b2c640c449d215e8ba42fdb1b0e63b)
-(cherry picked from commit eb28e9287c61f057800fe189c5c74303a911cfa3)
+(cherry picked from commit d44a5499d71bd03603377ea1b7905ee6ac746be6)
+(cherry picked from commit fa336d0e0d39f61fff7fae5984bf77d1b63ac454)
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 1 +
- pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 2 ++
- pkgs/os-specific/linux/kernel/linux-rt-5.4.nix  | 2 ++
- pkgs/os-specific/linux/kernel/linux-rt-6.1.nix  | 2 ++
- pkgs/os-specific/linux/kernel/linux-rt-6.6.nix  | 2 ++
- 5 files changed, 9 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index 6bc23341acad..08cc4cfce3cb 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-@@ -40,6 +40,7 @@ buildLinux (
-       in
-       [ rt-patch ] ++ kernelPatches;
- 
-+    isLTS = true;
-     structuredExtraConfig =
-       with lib.kernel;
-       {
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-index 0db95f0059c7..49c0f89f8a2b 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-@@ -57,6 +57,8 @@ buildLinux (
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index 61dfec4f1a31..5cbcd1ac4515 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -44,6 +44,8 @@ lib.overrideDerivation
        }
-       // structuredExtraConfig;
+       // (args.features or { });
  
-+    isLTS = true;
++      isLTS = true;
 +
-     extraMeta = extraMeta // {
-       inherit branch;
-     };
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-index a621d24576fd..5c95493379da 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
-@@ -50,6 +50,8 @@ buildLinux (
-       }
-       // structuredExtraConfig;
- 
-+    isLTS = true;
-+
-     extraMeta = extraMeta // {
-       inherit branch;
-     };
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-index 6c6459e8b14e..f27de5421729 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
-@@ -60,6 +60,8 @@ buildLinux (
-     extraMeta = extraMeta // {
-       inherit branch;
-     };
-+
-+    isLTS = true;
-   }
-   // argsOverride
- )
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-index 5a877d6c32fb..037fb34519e1 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-@@ -60,6 +60,8 @@ buildLinux (
-     extraMeta = extraMeta // {
-       inherit branch;
-     };
-+
-+    isLTS = true;
-   }
-   // argsOverride
- )
+       extraMeta =
+         if (rpiVersion < 3) then
+           {
