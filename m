@@ -1,33 +1,39 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: 22.18.0 -> 22.19.0
-Date: Thu, 28 Aug 2025 21:23:20 +0000
-Message-ID: <438035.patch.0a1836ce8346@nixpkgs.nixlore.dev>
-In-Reply-To: <438035@nixpkgs.nixlore.dev>
-References: <438035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juce: build Projucer and add projucerHook
+Date: Thu, 28 Aug 2025 21:25:18 +0000
+Message-ID: <438027.c3234987411@nixpkgs.nixlore.dev>
+In-Reply-To: <438027@nixpkgs.nixlore.dev>
+References: <438027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438035/commits/0a1836ce8346c3408f3d44c093ff359b794e485b
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438027#issuecomment-3234987411
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 4300e2963713..19440edf6a8d 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -17,8 +17,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.18.0";
--  sha256 = "120e0f74419097a9fafae1fd80b9de7791a587e6f1c48c22b193239ccd0f7084";
-+  version = "22.19.0";
-+  sha256 = "0272acfce50ce9ad060288321b1092719a7f19966f81419835410c59c09daa46";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438027`
+
+Logs: https://github.com/bandithedoge/nixpkgs-review-gha/actions/runs/17308078484
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- juce
+- nixpkgs-manual
+- ysfx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- juce
+- nixpkgs-manual
+- ysfx
