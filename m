@@ -1,15 +1,20 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CGISimple: 1.280 -> 1.282
-Date: Thu, 28 Aug 2025 21:04:47 +0000
-Message-ID: <438025.merged.1756415087@nixpkgs.nixlore.dev>
-In-Reply-To: <438025@nixpkgs.nixlore.dev>
-References: <438025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] perlPackages.CGISimple: 1.280 -> 1.282
+Date: Thu, 28 Aug 2025 21:05:29 +0000
+Message-ID: <438029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438025
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438029
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04da2daaf3303d3fb2ccb196008f207829bdca35.
+Bot-based backport to `release-25.05`, triggered by a label in #438025.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438029
+base-commit: 38e76a3eb961be1d07bac422d17a7c04815f8da9
