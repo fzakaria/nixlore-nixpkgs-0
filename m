@@ -1,37 +1,89 @@
-From: "Denilson dos Santos Ebling" <d.ebling8@gmail.com>
+From: "Petr Portnov" <mrjarviscraft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] maintainers: add debling
-Date: Thu, 28 Aug 2025 15:41:50 +0000
-Message-ID: <437952.patch.5a205cb1dc1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] jol: init at 0.17
+Date: Thu, 28 Aug 2025 15:41:51 +0000
+Message-ID: <437952.patch.b93bc7e2aba7@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/5a205cb1dc1fd302073b700927ddf35c973e36d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/b93bc7e2aba77b4dcb50422e78bc38ea7a3d7ca0
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3e81a31ae7c8ddd3019639d960fca599403e7417)
+Co-authored-by: Denilson S. Ebling <d.ebling8@gmail.com>
+(cherry picked from commit 1b83b39faa7b89c553b64777be7238800adb9806)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/jo/jol/package.nix | 62 +++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/jo/jol/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c1e5bbdb24a2..1e96d75e1aeb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5877,6 +5877,13 @@
-     githubId = 30749142;
-     keys = [ { fingerprint = "4E35 F2E5 2132 D654 E815  A672 DB2C BC24 2868 6000"; } ];
-   };
-+  debling = {
-+    name = "Denilson S. Ebling";
-+    email = "d.ebling8@gmail.com";
-+    github = "debling";
-+    githubId = 32403873;
-+    keys = [ { fingerprint = "3EDD 9C88 B0F2 58F8 C25F  5D2C CCBC 8AA1 AF06 2142"; } ];
+diff --git a/pkgs/by-name/jo/jol/package.nix b/pkgs/by-name/jo/jol/package.nix
+new file mode 100644
+index 000000000000..b486d4fcfebf
+--- /dev/null
++++ b/pkgs/by-name/jo/jol/package.nix
+@@ -0,0 +1,62 @@
++{
++  maven,
++  lib,
++  fetchFromGitHub,
++  jre_minimal,
++  makeWrapper,
++  nix-update-script,
++}:
++maven.buildMavenPackage rec {
++  pname = "jol";
++  version = "0.17";
++
++  src = fetchFromGitHub {
++    owner = "OpenJDK";
++    repo = "jol";
++    tag = version;
++    hash = "sha256-ZJFuY2QYB8eUS3y3VRMGGwklCS93HHVkNe/dhyIx0SY=";
 +  };
-   declan = {
-     name = "Declan Rixon";
-     email = "declan.fraser.rixon@gmail.com";
++
++  mvnHash = "sha256-yQfiHlAZZgINGAYVlK5JflWX3d8Axtv1Ke89S7x86G4=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postPatch = ''
++    substituteInPlace jol-cli/src/main/java/org/openjdk/jol/Main.java \
++      --replace-fail 'Usage: jol-cli.jar' 'Usage: jol-cli'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 jol-cli/target/jol-cli.jar $out/share/jol-cli/jol-cli.jar
++    makeWrapper ${lib.getExe' jre_minimal "java"} $out/bin/jol-cli \
++      --add-flags "-jar $out/share/jol-cli/jol-cli.jar"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Java Object Layout (JOL)";
++    longDescription = ''
++      JOL (Java Object Layout) is the tiny toolbox to analyze object layout in JVMs.
++      These tools are using Unsafe, JVMTI, and Serviceability Agent (SA) heavily to decode the actual object layout, footprint, and references.
++      This makes JOL much more accurate than other tools relying on heap dumps, specification assumptions, etc.
++    '';
++    homepage = "https://openjdk.org/projects/code-tools/jol/";
++    changelog = "https://github.com/openjdk/jol/releases/tag/${version}";
++    license = lib.licenses.gpl2ClasspathPlus;
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryBytecode
++    ];
++    mainProgram = "jol-cli";
++    maintainers = with lib.maintainers; [
++      debling
++      progrm_jarvis
++    ];
++    inherit (jre_minimal.meta) platforms;
++  };
++}
