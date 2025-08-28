@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tapsaff: init at 0.2.1
-Date: Thu, 28 Aug 2025 19:59:34 +0000
-Message-ID: <437380.merged.1756411174@nixpkgs.nixlore.dev>
-In-Reply-To: <437380@nixpkgs.nixlore.dev>
-References: <437380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal_1_17: init at 1.17.1
+Date: Thu, 28 Aug 2025 20:07:50 +0000
+Message-ID: <437526.r3166343768@nixpkgs.nixlore.dev>
+In-Reply-To: <437526@nixpkgs.nixlore.dev>
+References: <437526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437380
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437526#pullrequestreview-3166343768
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9485c96a63c23a3a55fa7a249dbdc06bcd6590e1.
+Approved.
+
+Working well!
+
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
