@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/99] slurm: fixup usage of NVML
-Date: Thu, 28 Aug 2025 00:23:29 +0000
-Message-ID: <437723.patch.2e0c9f61315c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/99] _cuda.lib.licenses: init
+Date: Thu, 28 Aug 2025 00:23:30 +0000
+Message-ID: <437723.patch.4f81b9b642e5@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/2e0c9f61315c03889e8222f96bcb05a686d988cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/4f81b9b642e5ebdef6514c26b65c1f5f3f414e5a
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,83 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/by-name/sl/slurm/package.nix | 6 +++---
- pkgs/top-level/all-packages.nix   | 4 ----
- 2 files changed, 3 insertions(+), 7 deletions(-)
+ .../cuda-modules/_cuda/lib/default.nix        |  3 +
+ .../cuda-modules/_cuda/lib/licenses.nix       | 55 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/_cuda/lib/licenses.nix
 
-diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-index 1ed22d4730d0..596916865a11 100644
---- a/pkgs/by-name/sl/slurm/package.nix
-+++ b/pkgs/by-name/sl/slurm/package.nix
-@@ -34,7 +34,7 @@
-   # enable internal X11 support via libssh2
-   enableX11 ? true,
-   enableNVML ? config.cudaSupport,
--  nvml,
-+  cudaPackages,
- }:
+diff --git a/pkgs/development/cuda-modules/_cuda/lib/default.nix b/pkgs/development/cuda-modules/_cuda/lib/default.nix
+index b2fe9838de61..f227e66864f2 100644
+--- a/pkgs/development/cuda-modules/_cuda/lib/default.nix
++++ b/pkgs/development/cuda-modules/_cuda/lib/default.nix
+@@ -18,6 +18,9 @@
+     allowUnfreeCudaPredicate
+     ;
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -110,8 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals enableNVML [
-     (runCommand "collect-nvml" { } ''
-       mkdir $out
--      ln -s ${lib.getDev nvml}/include $out/include
--      ln -s ${lib.getLib nvml}/lib/stubs $out/lib
-+      ln -s ${lib.getOutput "include" cudaPackages.cuda_nvml_dev}/include $out/include
-+      ln -s ${lib.getOutput "stubs" cudaPackages.cuda_nvml_dev}/lib/stubs $out/lib
-     '')
-   ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b11818e8562..cfe063b4fb6e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6852,10 +6852,6 @@ with pkgs;
- 
-   sloc = nodePackages.sloc;
- 
--  slurm = callPackage ../by-name/sl/slurm/package.nix {
--    nvml = cudaPackages.cuda_nvml_dev;
--  };
--
-   speedtest-cli = with python3Packages; toPythonApplication speedtest-cli;
- 
-   splint = callPackage ../development/tools/analysis/splint {
++  # See ./licenses.nix for documentation.
++  licenses = import ./licenses.nix;
++
+   # See ./meta.nix for documentation.
+   inherit (import ./meta.nix { inherit _cuda lib; })
+     _mkMetaBadPlatforms
+diff --git a/pkgs/development/cuda-modules/_cuda/lib/licenses.nix b/pkgs/development/cuda-modules/_cuda/lib/licenses.nix
+new file mode 100644
+index 000000000000..68b5ec7cc32a
+--- /dev/null
++++ b/pkgs/development/cuda-modules/_cuda/lib/licenses.nix
+@@ -0,0 +1,55 @@
++{
++  cudnn = {
++    shortName = "cuDNN EULA";
++    fullName = "cuDNN SUPPLEMENT TO SOFTWARE LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS";
++    url = "https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/eula.html";
++    free = false;
++    redistributable = false;
++  };
++
++  cusparse_lt = {
++    shortName = "cuSPARSELt EULA";
++    fullName = "cuSPARSELt SUPPLEMENT TO SOFTWARE LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS";
++    url = "https://docs.nvidia.com/cuda/cusparselt/license.html";
++    free = false;
++    redistributable = false;
++  };
++
++  cutensor = {
++    shortName = "cuTENSOR EULA";
++    fullName = "cuTENSOR SUPPLEMENT TO SOFTWARE LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS";
++    url = "https://docs.nvidia.com/cuda/cutensor/latest/license.html";
++    free = false;
++    redistributable = false;
++  };
++
++  tensorrt = {
++    shortName = "TensorRT EULA";
++    fullName = "TensorRT SUPPLEMENT TO SOFTWARE LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS";
++    url = "https://docs.nvidia.com/deeplearning/tensorrt/latest/reference/sla.html";
++    free = false;
++    redistributable = false;
++  };
++
++  math_sdk_sla = {
++    shortName = "NVIDIA Math SDK SLA";
++    fullName = "LICENSE AGREEMENT FOR NVIDIA MATH LIBRARIES SOFTWARE DEVELOPMENT KITS";
++    url = "https://developer.download.nvidia.com/compute/mathdx/License.txt";
++    free = false;
++    redistributable = false;
++  };
++
++  # "license": "CUDA Toolkit",
++  # "license": "NVIDIA Driver",
++  # "license": "NVIDIA Proprietary",
++  # "license": "NVIDIA",
++  # "license": "NVIDIA SLA",
++  # "license": "cuDSS library",
++  # "license": "cuQuantum",
++  # "license": "libcusolvermp library",
++  # "license": "NPP PLUS library",
++  # "license": "nvCOMP library",
++  # "license": "nvJPEG 2K",
++  # "license": "NVPL",
++  # "license": "nvTIFF",
++}
