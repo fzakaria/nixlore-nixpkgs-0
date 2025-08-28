@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 3.10.3 -> 3.11
-Date: Thu, 28 Aug 2025 07:22:50 +0000
-Message-ID: <437729.c3232261384@nixpkgs.nixlore.dev>
-In-Reply-To: <437729@nixpkgs.nixlore.dev>
-References: <437729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] why3: 1.8.0 -> 1.8.1
+Date: Thu, 28 Aug 2025 07:24:01 +0000
+Message-ID: <437818.c3232265066@nixpkgs.nixlore.dev>
+In-Reply-To: <437818@nixpkgs.nixlore.dev>
+References: <437818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437729#issuecomment-3232261384
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437818#issuecomment-3232265066
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird merge not permitted (#305350): 
-pkgs/applications/graphics/feh/default.nix is not in pkgs/by-name/
+@ofborg build easycrypt
