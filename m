@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Nextcloud August updates
-Date: Thu, 28 Aug 2025 17:37:36 +0000
-Message-ID: <434760.merged.1756402656@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 17:38:16 +0000
+Message-ID: <434760.c3234379381@nixpkgs.nixlore.dev>
 In-Reply-To: <434760@nixpkgs.nixlore.dev>
 References: <434760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434760
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434760#issuecomment-3234379381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20ad6609be0b13f9ac7d423fde31545f4fb85e8.
+Successfully created backport PR for `release-25.05`:
+- #437977
