@@ -1,33 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermostLatest: 10.11.1 -> 10.11.2
-Date: Thu, 28 Aug 2025 14:54:34 +0000
-Message-ID: <437937.patch.5309a6ecce2b@nixpkgs.nixlore.dev>
-In-Reply-To: <437937@nixpkgs.nixlore.dev>
-References: <437937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/eval: allow local comparison with rebuilds
+Date: Thu, 28 Aug 2025 14:55:13 +0000
+Message-ID: <437934.c3233835777@nixpkgs.nixlore.dev>
+In-Reply-To: <437934@nixpkgs.nixlore.dev>
+References: <437934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437937/commits/5309a6ecce2bdaae1045faf913fcdcf6b113d061
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#issuecomment-3233835777
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermostLatest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah, it's that readlink stuff again. So currently, you'd need to do this:
 
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 21467244b2a9..cdf9b2a73fc6 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -11,8 +11,8 @@ mattermost.override {
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
-     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
--    version = "10.11.1";
--    srcHash = "sha256-iWznWqnsPDcq9hZqnPHCxqsOJESolVWDC6413hitFpk=";
-+    version = "10.11.2";
-+    srcHash = "sha256-lqMdH7jvnO6Z+dP+DHbxeM4iHU6EoJ3/bx8t/oJau0Q=";
-     vendorHash = "sha256-Lqa463LLy41aaRbrtJFclfOj55vLjK4pWFAFLzX3TJE=";
-     npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
-     lockfileOverlay = ''
+```
+nix-build ci -A eval.full --arg baseline $(readlink ./baseline)
+```
+
+on the second step. Maybe we should fix this once and for all - but I have no idea where the `./baseline` symlink is not followed properly...
