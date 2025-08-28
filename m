@@ -1,44 +1,31 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] radicle-node: add updateScript
-Date: Thu, 28 Aug 2025 05:04:01 +0000
-Message-ID: <437784.patch.f745d6e1fd13@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] radicle-node: add defelo as maintainer
+Date: Thu, 28 Aug 2025 05:04:02 +0000
+Message-ID: <437784.patch.8081987e90f5@nixpkgs.nixlore.dev>
 In-Reply-To: <437784@nixpkgs.nixlore.dev>
 References: <437784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/f745d6e1fd1369d5aaacea9c023b8132688b8b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/8081987e90f57d3a0af55c44393842353f9b7115
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f62d854f851f72be6f845d01544574cd48b589f)
+(cherry picked from commit 6203ba7f0b9addbfe687f241b0cae233a703298f)
 ---
  pkgs/by-name/ra/radicle-node/package.nix | 1 +
- pkgs/by-name/ra/radicle-node/update.sh   | 5 +++++
- 2 files changed, 6 insertions(+)
- create mode 100755 pkgs/by-name/ra/radicle-node/update.sh
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index d0ceb0c3f885..26ec78f79c5d 100644
+index 26ec78f79c5d..526396400d2c 100644
 --- a/pkgs/by-name/ra/radicle-node/package.nix
 +++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -105,6 +105,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     done
-   '';
- 
-+  passthru.updateScript = ./update.sh;
-   passthru.tests =
-     let
-       package = radicle-node;
-diff --git a/pkgs/by-name/ra/radicle-node/update.sh b/pkgs/by-name/ra/radicle-node/update.sh
-new file mode 100755
-index 000000000000..b1a79b18da55
---- /dev/null
-+++ b/pkgs/by-name/ra/radicle-node/update.sh
-@@ -0,0 +1,5 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p coreutils gnused common-updater-scripts nix-update
-+
-+version=$(list-git-tags | tail -1 | sed 's|^releases/||')
-+nix-update --version="$version" radicle-node
+@@ -170,6 +170,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       amesgen
+       lorenzleutgeb
++      defelo
+     ];
+     mainProgram = "rad";
+   };
