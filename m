@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 86/99] cudaPackages.cuda_cccl: restrict to a single output to fix libnvshmem build
-Date: Thu, 28 Aug 2025 00:24:46 +0000
-Message-ID: <437723.patch.2811ae30af1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 87/99] _cuda.lib.selectManifests: init
+Date: Thu, 28 Aug 2025 00:24:47 +0000
+Message-ID: <437723.patch.bd217ed50dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/2811ae30af1d3ed1566f804a6fe0c18be7eae269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/bd217ed50dc6775ee47a4cffe103d5e9c2f359cd
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/development/cuda-modules/packages/cuda_cccl.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../cuda-modules/_cuda/lib/default.nix        |  1 +
+ .../cuda-modules/_cuda/lib/redist.nix         | 30 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/packages/cuda_cccl.nix b/pkgs/development/cuda-modules/packages/cuda_cccl.nix
-index 481970c39884..c4f39f875dd9 100644
---- a/pkgs/development/cuda-modules/packages/cuda_cccl.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda_cccl.nix
-@@ -7,11 +7,12 @@ buildRedist {
-   redistName = "cuda";
-   pname = "cuda_cccl";
+diff --git a/pkgs/development/cuda-modules/_cuda/lib/default.nix b/pkgs/development/cuda-modules/_cuda/lib/default.nix
+index 3aa3aab7dafb..376abcd27f7b 100644
+--- a/pkgs/development/cuda-modules/_cuda/lib/default.nix
++++ b/pkgs/development/cuda-modules/_cuda/lib/default.nix
+@@ -33,6 +33,7 @@
+     getNixSystems
+     getRedistSystem
+     mkRedistUrl
++    selectManifests
+     ;
  
--  outputs = [
--    "out"
--    "dev"
--    "include"
--  ];
-+  # Restrict header-only packages to a single output.
-+  # Also, when using multiple outputs (i.e., `out`, `dev`, and `include`), something isn't being patched correctly,
-+  # so libnvshmem fails to build, complaining about being unable to find the thrust include directory. This is likely
-+  # because the `dev` output contains the CMake configuration and is written to assume it will share a parent
-+  # directory with the include directory rather than be in a separate output.
-+  outputs = [ "out" ];
- 
-   prePatch = lib.optionalString (cudaAtLeast "13.0") ''
-     nixLog "removing top-level $PWD/include/nv directory"
+   # See ./strings.nix for documentation.
+diff --git a/pkgs/development/cuda-modules/_cuda/lib/redist.nix b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
+index 613c10d88c32..3138097c1694 100644
+--- a/pkgs/development/cuda-modules/_cuda/lib/redist.nix
++++ b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
+@@ -237,4 +237,34 @@
+       )
+       ++ [ relativePath ]
+     );
++
++  /**
++    Function which accepts an attribute set mapping redistributable name to version and retrieves the corresponding
++    collection of manifests from `_cuda.manifests`. Additionally, the version provided is used to populate the
++    `release_label` field in the corresponding manifest if it is missing.
++
++    It is an error to provide a redistributable name and version for which there is no corresponding manifest.
++
++    # Type
++
++    ```
++    selectManifests :: (versions :: AttrSet RedistName Version) -> AttrSet RedistName Manifest
++    ```
++
++    # Inputs
++
++    `versions`
++
++    : An attribute set mapping redistributable name to manifest version
++  */
++  selectManifests = lib.mapAttrs (
++    name: version:
++    let
++      manifest = _cuda.manifests.${name}.${version};
++    in
++    manifest
++    // {
++      release_label = manifest.release_label or version;
++    }
++  );
+ }
