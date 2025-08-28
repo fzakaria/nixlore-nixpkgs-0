@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nextcloud August updates
-Date: Thu, 28 Aug 2025 02:11:51 +0000
-Message-ID: <434760.c3231243925@nixpkgs.nixlore.dev>
-In-Reply-To: <434760@nixpkgs.nixlore.dev>
-References: <434760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Thu, 28 Aug 2025 04:15:03 +0000
+Message-ID: <434941.rc2306120097@nixpkgs.nixlore.dev>
+In-Reply-To: <434941.rc2296827650@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev> <434941.rc2296827650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434760#issuecomment-3231243925
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#discussion_r2306120097
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nextcloud
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -96,10 +96,11 @@
+> [...]
+>    withXwidgets ?
+> -    !stdenv.hostPlatform.isDarwin
+> -    && !noGui
+> -    && (withGTK3 || withPgtk)
+> -    && (lib.versionOlder version "30"), # XXX: upstream bug 66068 precludes newer versions of webkit2gtk (https://lists.gnu.org/archive/html/bug-gnu-emacs/2024-09/msg00695.html)
+> +    !noGui
+> +    && (withGTK3 || withPgtk || withNS || variant == "macport")
+> +    && (stdenv.hostPlatform.isDarwin || lib.versionOlder version "30"),
+
+@tani thanks for elaborating. Wouldn't you achieve your second condition by just specifying `lib.versionOlder version "30"`?
