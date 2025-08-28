@@ -1,74 +1,117 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: stremio
-Date: Thu, 28 Aug 2025 18:57:39 +0000
-Message-ID: <437992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sparklines: Switch to pyproject and switch license GPLv3+ -> MIT
+Date: Thu, 28 Aug 2025 18:57:46 +0000
+Message-ID: <437984.c3234608824@nixpkgs.nixlore.dev>
+In-Reply-To: <437984@nixpkgs.nixlore.dev>
+References: <437984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437984#issuecomment-3234608824
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 437984`
+Commit: [`9710ae9ec27c05c8a0f63438bdce1b09a678a8de`](https://github.com/NixOS/nixpkgs/commit/9710ae9ec27c05c8a0f63438bdce1b09a678a8de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9710ae9ec27c05c8a0f63438bdce1b09a678a8de..pull/437984/head))
+Merge: [`0c7e70d607e2456b1fe6c5f1bf4f00182f9c16c9`](https://github.com/NixOS/nixpkgs/commit/0c7e70d607e2456b1fe6c5f1bf4f00182f9c16c9)
 
-Install stremio
-Note that the build fails due to an insecurity warning in qtwebengine
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/17304708211
 
-### Can Hydra reproduce this build failure?
+Download packages from cache:
 
-No, Hydra cannot reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/292016169
-
-### Relevant log output
-
-```console
-N/A
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-437984-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/lrl9gr5c9b8vlivzxrh6x8s2pn42ggmg-python3.12-sparklines-0.7.0 \
+  /nix/store/jw11xf9jc8rs0mz3lnr42d6ayrhlcjnb-python3.12-sparklines-0.7.0-dist \
+  /nix/store/j9x2qg9prrd8qbj2vzbl3arybbx8mc3l-python3.13-sparklines-0.7.0 \
+  /nix/store/30mrgq74wnn1gr9rk221n4kjjvm4czvl-python3.13-sparklines-0.7.0-dist
 ```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-437984-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/hb95nhrb9q6qliw4llcrb7myqw1nm1y5-python3.12-sparklines-0.7.0 \
+  /nix/store/jld70435lmvjjb70mmdrl44whm8qknp7-python3.12-sparklines-0.7.0-dist \
+  /nix/store/pzcb4av5b8pa9crbm6hdsbhrrrhcnz4s-python3.13-sparklines-0.7.0 \
+  /nix/store/59izvri237g67jlxmcvhj0mc6x4gkli2-python3.13-sparklines-0.7.0-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-437984-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/cl0vrn1z837lvxys4sy092nk63m7yjkw-python3.12-sparklines-0.7.0 \
+  /nix/store/fykky21m00bmypxfv0w8qb871mww60mr-python3.12-sparklines-0.7.0-dist \
+  /nix/store/ykihz0g99pikx6gcz3lqa0gnkxfdy199-python3.13-sparklines-0.7.0 \
+  /nix/store/02hjl2gvfl0lbgmxfwcsqsvwzq90czf7-python3.13-sparklines-0.7.0-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-437984-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/qa4nqwhcaci50rs5252c261znmy8d3zn-python3.12-sparklines-0.7.0 \
+  /nix/store/nwgfxb0vrmvr38gxfx2kp23ki4fj7ifm-python3.12-sparklines-0.7.0-dist \
+  /nix/store/3zgl9lpd92733n2jv95cis3vy2ssb9jp-python3.13-sparklines-0.7.0 \
+  /nix/store/kfi3cnb0chr8245b2k65vhij833k1gsz-python3.13-sparklines-0.7.0-dist
+```
+---
+### `x86_64-linux`
 
-### Additional context
+  :white_check_mark: 4 packages built:
 
-https://github.com/NixOS/nixpkgs/pull/435067
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.43, NixOS, 25.11 (Xantusia), 25.11.20250827.8a6d542`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/r6g8ksyz42q28va8qjd021fwlxs010xw-source`
-
-
-### Notify maintainers
-
-
-@griffi-gh
+- python312Packages.sparklines
+- python312Packages.sparklines.dist
+- python313Packages.sparklines
+- python313Packages.sparklines.dist
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python312Packages.sparklines
+- python312Packages.sparklines.dist
+- python313Packages.sparklines
+- python313Packages.sparklines.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/437992
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sparklines
+- python312Packages.sparklines.dist
+- python313Packages.sparklines
+- python313Packages.sparklines.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sparklines
+- python312Packages.sparklines.dist
+- python313Packages.sparklines
+- python313Packages.sparklines.dist
