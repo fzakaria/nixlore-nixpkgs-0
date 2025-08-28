@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ezjfc" <Ezjfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncspot: 1.3.0 -> 1.3.1
-Date: Thu, 28 Aug 2025 21:47:46 +0000
-Message-ID: <436861.c3235037365@nixpkgs.nixlore.dev>
-In-Reply-To: <436861@nixpkgs.nixlore.dev>
-References: <436861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
+Date: Thu, 28 Aug 2025 21:49:41 +0000
+Message-ID: <436806.c3235043161@nixpkgs.nixlore.dev>
+In-Reply-To: <436806@nixpkgs.nixlore.dev>
+References: <436806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436861#issuecomment-3235037365
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#issuecomment-3235043161
+X-GitHub-Login: Ezjfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #438048
+> I also would recommend getting CI green.
+
+It seems like the errors are caused by the Nim lock files. I will attempt to workaround this by turning them into `writeText` derivations.
