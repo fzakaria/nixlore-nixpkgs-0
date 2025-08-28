@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python-qt: disable vulnerable Qt5 webengine by default, add Qt6 support, clean, adopt
-Date: Thu, 28 Aug 2025 08:43:41 +0000
-Message-ID: <437521.c3232536688@nixpkgs.nixlore.dev>
-In-Reply-To: <437521@nixpkgs.nixlore.dev>
-References: <437521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.7.9 -> 1.7.10
+Date: Thu, 28 Aug 2025 08:45:08 +0000
+Message-ID: <437185.c3232545216@nixpkgs.nixlore.dev>
+In-Reply-To: <437185@nixpkgs.nixlore.dev>
+References: <437185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437521#issuecomment-3232536688
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437185#issuecomment-3232545216
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @hlolli @LordGrimmauld
+@savyajha please try again
