@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/99] onnxruntime: properly condition ncclSupport
-Date: Thu, 28 Aug 2025 00:23:22 +0000
-Message-ID: <437723.patch.d70f62973b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/99] python3Packages.torch: fix condition and usage of static NCCL
+Date: Thu, 28 Aug 2025 00:23:23 +0000
+Message-ID: <437723.patch.494a8d96a84e@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/d70f62973b03bd7eaa168d7dc0b4988a5ca4eac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/494a8d96a84eab7f3e1a249b2455c6d5a123d158
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/by-name/on/onnxruntime/package.nix               | 11 +++--------
- .../python-modules/onnxruntime/default.nix            |  2 ++
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/torch/source/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index dcbea042fe7d..05ecb2453419 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -23,7 +23,7 @@
-   darwinMinVersionHook,
-   pythonSupport ? true,
-   cudaSupport ? config.cudaSupport,
--  ncclSupport ? config.cudaSupport,
-+  ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available,
-   withFullProtobuf ? false,
-   cudaPackages ? { },
- }@inputs:
-@@ -154,12 +154,7 @@ effectiveStdenv.mkDerivation rec {
-       cudnn # cudnn.h
-       cuda_cudart
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index 61caaf420b57..436ff8ac3b1a 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -24,7 +24,7 @@
+   magma-hip,
+   magma-cuda-static,
+   # Use the system NCCL as long as we're targeting CUDA on a supported platform.
+-  useSystemNccl ? (cudaSupport && !cudaPackages.nccl.meta.unsupported || rocmSupport),
++  useSystemNccl ? (cudaSupport && cudaPackages.nccl.meta.available || rocmSupport),
+   MPISupport ? false,
+   mpi,
+   buildDocs ? false,
+@@ -580,7 +580,8 @@ buildPythonPackage rec {
+     ++ lists.optionals (cudaPackages ? cudnn) [ cudnn ]
+     ++ lists.optionals useSystemNccl [
+       # Some platforms do not support NCCL (i.e., Jetson)
+-      nccl # Provides nccl.h AND a static copy of NCCL!
++      (lib.getDev nccl) # Provides nccl.h
++      (lib.getOutput "static" nccl) # Provides static library
      ]
--    ++ lib.optionals (cudaSupport && ncclSupport) (
--      with cudaPackages;
--      [
--        nccl
--      ]
--    )
-+    ++ lib.optionals ncclSupport [ nccl ]
-   )
-   ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [
-     (darwinMinVersionHook "13.3")
-@@ -270,7 +265,7 @@ effectiveStdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    inherit cudaSupport cudaPackages; # for the python module
-+    inherit cudaSupport cudaPackages ncclSupport; # for the python module
-     inherit protobuf;
-     tests = lib.optionalAttrs pythonSupport {
-       python = python3Packages.onnxruntime;
-diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
-index dbd2db24232b..4d2ed826d456 100644
---- a/pkgs/development/python-modules/onnxruntime/default.nix
-+++ b/pkgs/development/python-modules/onnxruntime/default.nix
-@@ -68,6 +68,8 @@ buildPythonPackage {
-       libcufft # libcufft.so.XX
-       cudnn # libcudnn.soXX
-       cuda_cudart # libcudart.so.XX
-+    ]
-+    ++ lib.optionals onnxruntime.passthru.ncclSupport [
-       nccl # libnccl.so.XX
-     ]
-   );
+     ++ [
+       cuda_profiler_api # <cuda_profiler_api.h>
