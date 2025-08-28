@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telethon: 1.37.0 -> 1.40.0
-Date: Thu, 28 Aug 2025 07:48:08 +0000
-Message-ID: <436737.c3232341728@nixpkgs.nixlore.dev>
-In-Reply-To: <436737@nixpkgs.nixlore.dev>
-References: <436737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] jenkins: 2.516.1 -> 2.516.2
+Date: Thu, 28 Aug 2025 07:53:03 +0000
+Message-ID: <436695.merged.1756367583@nixpkgs.nixlore.dev>
+In-Reply-To: <436695@nixpkgs.nixlore.dev>
+References: <436695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436737#issuecomment-3232341728
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436695
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda it's squashed
+Merged into release-25.05 as 1989145a49270ac78f00dd3fc874f7a5bbf088bf.
