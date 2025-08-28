@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/99] cuda-packages.nix: re-use backendStdenv.hasJetsonCudaCapability
-Date: Thu, 28 Aug 2025 00:24:06 +0000
-Message-ID: <437723.patch.5b43c7a49778@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/99] _cuda.lib.getRedistSystem: refactor for CUDA 13 support
+Date: Thu, 28 Aug 2025 00:24:07 +0000
+Message-ID: <437723.patch.d637c4036495@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/5b43c7a49778f0552e78c4fca0cf440f96ea9ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/d637c4036495e2fc0e158614658f690ad183ff46
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,78 +14,117 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/top-level/cuda-packages.nix | 32 +++++++++++++-------------------
- 1 file changed, 13 insertions(+), 19 deletions(-)
+ .../cuda-modules/_cuda/lib/redist.nix         | 70 +++++++++++++++----
+ 1 file changed, 57 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index 933dcc49ae30..6623c5b43b4f 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -5,22 +5,8 @@
-   lib,
- }:
- let
--  # NOTE: Because manifests are used to add redistributables to the package set,
--  # we cannot have values depend on the package set itself, or we run into infinite recursion.
--
--  # Since Jetson capabilities are never built by default, we can check if any of them were requested
--  # through final.config.cudaCapabilities and use that to determine if we should change some manifest versions.
--  # Copied from backendStdenv.
--  hasJetsonCudaCapability =
--    let
--      jetsonCudaCapabilities = lib.filter (
--        cudaCapability: _cuda.db.cudaCapabilityToInfo.${cudaCapability}.isJetson
--      ) _cuda.db.allSortedCudaCapabilities;
--    in
--    lib.intersectLists jetsonCudaCapabilities (config.cudaCapabilities or [ ]) != [ ];
-   selectManifests = lib.mapAttrs (name: version: _cuda.manifests.${name}.${version});
--in
--{
+diff --git a/pkgs/development/cuda-modules/_cuda/lib/redist.nix b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
+index a7053dc582c4..613c10d88c32 100644
+--- a/pkgs/development/cuda-modules/_cuda/lib/redist.nix
++++ b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
+@@ -111,26 +111,39 @@
+   /**
+     Maps a Nix system to a NVIDIA redistributable system.
+ 
+-    NOTE: We swap out the default `linux-sbsa` redist (for server-grade ARM chips) with the `linux-aarch64` redist
+-    (which is for Jetson devices) if we're building any Jetson devices. Since both are based on aarch64, we can only
+-    have one or the other, otherwise there's an ambiguity as to which should be used.
++    NOTE: Certain Nix systems can map to multiple NVIDIA redistributable systems. In particular, ARM systems can map to
++    either `linux-sbsa` (for server-grade ARM chips) or `linux-aarch64` (for Jetson devices). Complicating matters
++    further, as of CUDA 13.0, Jetson Thor devices use `linux-sbsa` instead of `linux-aarch64`. (It is unknown whether
++    NVIDIA plans to make the Orin series use `linux-sbsa` as well for the CUDA 13.0 release.)
+ 
+     NOTE: This function *will* be called by unsupported systems because `cudaPackages` is evaluated on all systems. As
+     such, we need to handle unsupported systems gracefully.
+ 
++    NOTE: This function does not check whether the provided CUDA capabilities are valid for the given CUDA version.
++    The heavy validation work to ensure consistency of CUDA capabilities is performed by backendStdenv.
 +
-   cudaPackages_12_6 = callPackage ../development/cuda-modules {
-     manifests = selectManifests {
-       cublasmp = "0.6.0";
-@@ -36,7 +22,7 @@ in
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if cudaPackages_12_6.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
+     # Type
  
-@@ -55,7 +41,7 @@ in
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if cudaPackages_12_8.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
+     ```
+-    getRedistSystem :: (hasJetsonCudaCapability :: Bool) -> (nixSystem :: String) -> String
++    getRedistSystem ::
++      { cudaCapabilities :: List String
++      , cudaMajorMinorVersion :: String
++      , system :: String
++      }
++      -> String
+     ```
  
-@@ -74,7 +60,7 @@ in
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if cudaPackages_12_9.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
+     # Inputs
  
-@@ -93,7 +79,15 @@ in
-       nvjpeg2000 = "0.9.0";
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
--      tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-+      tensorrt = if cudaPackages_13_0.backendStdenv.hasJetsonCudaCapability then "10.7.0" else "10.9.0";
-     };
-   };
-+in
-+{
-+  inherit
-+    cudaPackages_12_6
-+    cudaPackages_12_8
-+    cudaPackages_12_9
-+    cudaPackages_13_0
-+    ;
- }
+-    `hasJetsonCudaCapability`
++    `cudaCapabilities`
++
++    : The list of CUDA capabilities to build GPU code for
+ 
+-    : If configured for a Jetson device
++    `cudaMajorMinorVersion`
+ 
+-    `nixSystem`
++    : The major and minor version of CUDA (e.g. "12.6")
++
++    `system`
+ 
+     : The Nix system
+ 
+@@ -140,22 +153,53 @@
+     ## `cudaLib.getRedistSystem` usage examples
+ 
+     ```nix
+-    getRedistSystem true "aarch64-linux"
++    getRedistSystem {
++      cudaCapabilities = [ "8.7" ];
++      cudaMajorMinorVersion = "12.6";
++      system = "aarch64-linux";
++    }
+     => "linux-aarch64"
+     ```
+ 
+     ```nix
+-    getRedistSystem false "aarch64-linux"
++    getRedistSystem {
++      cudaCapabilities = [ "11.0" ];
++      cudaMajorMinorVersion = "13.0";
++      system = "aarch64-linux";
++    }
++    => "linux-sbsa"
++    ```
++
++    ```nix
++    getRedistSystem {
++      cudaCapabilities = [ "8.0" "8.9" ];
++      cudaMajorMinorVersion = "12.6";
++      system = "aarch64-linux";
++    }
+     => "linux-sbsa"
+     ```
+     :::
+   */
+   getRedistSystem =
+-    hasJetsonCudaCapability: nixSystem:
+-    if nixSystem == "x86_64-linux" then
++    {
++      cudaCapabilities,
++      cudaMajorMinorVersion,
++      system,
++    }:
++    if system == "x86_64-linux" then
+       "linux-x86_64"
+-    else if nixSystem == "aarch64-linux" then
+-      if hasJetsonCudaCapability then "linux-aarch64" else "linux-sbsa"
++    else if system == "aarch64-linux" then
++      # If all the Jetson devices are at least 10.1 (Thor, CUDA 12.9; CUDA 13.0 and later use 11.0 for Thor), then
++      # we've got SBSA.
++      if
++        lib.all (
++          cap: _cuda.db.cudaCapabilityToInfo.${cap}.isJetson -> lib.versionAtLeast cap "10.1"
++        ) cudaCapabilities
++      then
++        "linux-sbsa"
++      # Otherwise we've got some Jetson devices older than Thor and need to use linux-aarch64.
++      else
++        "linux-aarch64"
+     else
+       "unsupported";
+ 
