@@ -1,17 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cuda: 12.x -> 13
-Date: Thu, 28 Aug 2025 17:44:14 +0000
-Message-ID: <437943.c3234398383@nixpkgs.nixlore.dev>
-In-Reply-To: <437943@nixpkgs.nixlore.dev>
-References: <437943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlife: drop
+Date: Thu, 28 Aug 2025 17:44:26 +0000
+Message-ID: <437838.c3234398901@nixpkgs.nixlore.dev>
+In-Reply-To: <437838@nixpkgs.nixlore.dev>
+References: <437838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437943#issuecomment-3234398383
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437838#issuecomment-3234398901
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like `crt/host_config.h` can't be found, because it's located in `cuda_crt` now (in 13.0.0).
+I don’t think the lack of upstream activity alone is a sufficient reason to drop a package especially if it works properly and doesn’t create additional maintenance burden.
 
-Any idea how to about exposing that include path to `cuda_cudart`?
+There are many packages in nixpkgs that have seen no upstream releases for years, including python packages that are still useful today! I have collected a list of over 250 of them dating from 2020 (>5y) all the way to 2016 !
