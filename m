@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/99] cudaPackages.buildRedist: init
-Date: Thu, 28 Aug 2025 00:23:35 +0000
-Message-ID: <437723.patch.3ad342b28e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/99] cudaPackages: build redists from manifests
+Date: Thu, 28 Aug 2025 00:23:36 +0000
+Message-ID: <437723.patch.29ce05361722@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/3ad342b28e77b93e768c1be116723ace1ce9d70b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/29ce0536172258b788030698d1b9f06736fbf23e
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,675 +14,388 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../buildRedist/buildRedistHook.bash          | 174 +++++++
- .../cuda-modules/buildRedist/default.nix      | 480 ++++++++++++++++++
- 2 files changed, 654 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
- create mode 100644 pkgs/development/cuda-modules/buildRedist/default.nix
+ pkgs/development/cuda-modules/README.md       |   57 +-
+ .../cuda-modules/_cuda/db/bootstrap/nvcc.nix  |    2 +-
+ .../cuda-modules/_cuda/default.nix            |    8 +-
+ .../cuda-modules/_cuda/fixups/cuda_compat.nix |   12 -
+ .../cuda-modules/_cuda/fixups/cuda_cudart.nix |   37 -
+ .../_cuda/fixups/cuda_demo_suite.nix          |   18 -
+ .../cuda-modules/_cuda/fixups/cuda_gdb.nix    |   35 -
+ .../cuda-modules/_cuda/fixups/cuda_nvcc.nix   |   62 -
+ .../cuda-modules/_cuda/fixups/cuda_nvprof.nix |    1 -
+ .../_cuda/fixups/cuda_sanitizer_api.nix       |    1 -
+ .../cuda-modules/_cuda/fixups/cudnn.nix       |   75 -
+ .../cuda-modules/_cuda/fixups/default.nix     |   11 -
+ .../_cuda/fixups/driver_assistant.nix         |    5 -
+ .../_cuda/fixups/fabricmanager.nix            |    1 -
+ .../cuda-modules/_cuda/fixups/imex.nix        |    1 -
+ .../cuda-modules/_cuda/fixups/libcufile.nix   |   12 -
+ .../cuda-modules/_cuda/fixups/libcusolver.nix |   19 -
+ .../cuda-modules/_cuda/fixups/libcusparse.nix |   12 -
+ .../_cuda/fixups/libcusparse_lt.nix           |   23 -
+ .../cuda-modules/_cuda/fixups/libcutensor.nix |   23 -
+ .../_cuda/fixups/nsight_compute.nix           |   86 -
+ .../_cuda/fixups/nsight_systems.nix           |  136 --
+ .../_cuda/fixups/nvidia_driver.nix            |    5 -
+ .../cuda-modules/_cuda/fixups/tensorrt.nix    |  127 --
+ .../_cuda/manifests/cuda/README.md            |    5 +
+ .../manifests/cuda/redistrib_12.6.3.json      | 1037 +++++++++++
+ .../manifests/cuda/redistrib_12.8.1.json      | 1061 ++++++++++++
+ .../manifests/cuda/redistrib_12.9.1.json      | 1151 +++++++++++++
+ .../_cuda/manifests/cudnn/README.md           |    8 +
+ .../manifests/cudnn/redistrib_8.9.5.json      |  139 ++
+ .../manifests/cudnn/redistrib_8.9.7.json      |  123 ++
+ .../manifests/cudnn/redistrib_9.8.0.json      |   77 +
+ .../_cuda/manifests/cusparselt/README.md      |    7 +
+ .../manifests/cusparselt/redistrib_0.6.3.json |   35 +
+ .../manifests/cusparselt/redistrib_0.7.1.json |   35 +
+ .../_cuda/manifests/cutensor/README.md        |    5 +
+ .../manifests/cutensor/redistrib_2.2.0.json   |   29 +
+ .../cuda-modules/_cuda/manifests/default.nix  |   19 +
+ .../_cuda/manifests/tensorrt/README.md        |   30 +
+ .../_cuda/manifests/tensorrt/helper.sh        |  130 ++
+ .../manifests/tensorrt/redistrib_10.7.0.json  |   37 +
+ .../manifests/tensorrt/redistrib_10.9.0.json  |   29 +
+ pkgs/development/cuda-modules/aliases.nix     |    4 +
+ .../cuda-library-samples/extension.nix        |   16 -
+ .../cuda-library-samples/generic.nix          |  137 --
+ .../cuda-modules/cuda/extension.nix           |   70 -
+ .../cuda/manifests/feature_12.6.3.json        | 1386 ---------------
+ .../cuda/manifests/feature_12.8.1.json        | 1410 ---------------
+ .../cuda/manifests/feature_12.9.1.json        | 1520 -----------------
+ .../cuda/manifests/redistrib_12.6.3.json      | 1037 -----------
+ .../cuda/manifests/redistrib_12.8.1.json      | 1061 ------------
+ .../cuda/manifests/redistrib_12.9.1.json      | 1151 -------------
+ .../cudatoolkit/redist-wrapper.nix            |   80 -
+ .../cuda-modules/cudnn/releases.nix           |  112 --
+ pkgs/development/cuda-modules/cudnn/shims.nix |   21 -
+ .../cuda-modules/cusparselt/extension.nix     |   96 --
+ .../cusparselt/manifests/feature_0.7.1.json   |   44 -
+ .../cusparselt/manifests/redistrib_0.7.1.json |   35 -
+ .../cuda-modules/cutensor/extension.nix       |  124 --
+ .../cutensor/manifests/feature_2.0.2.json     |   44 -
+ .../cutensor/manifests/feature_2.1.0.json     |   34 -
+ .../cutensor/manifests/redistrib_2.0.2.json   |   35 -
+ .../cutensor/manifests/redistrib_2.1.0.json   |   29 -
+ pkgs/development/cuda-modules/default.nix     |  152 ++
+ .../cuda-modules/packages/README.md           |   19 +
+ .../cuda-modules/packages/backendStdenv.nix   |  102 +-
+ .../cuda-modules/packages/cuda-samples.nix    |  220 +++
+ .../cuda-modules/packages/cuda_cccl.nix       |   34 +
+ .../cuda-modules/packages/cuda_compat.nix     |   20 +
+ .../cuda-modules/packages/cuda_crt.nix        |   27 +
+ .../cuda-modules/packages/cuda_cudart.nix     |   98 ++
+ .../cuda-modules/packages/cuda_cuobjdump.nix  |   17 +
+ .../cuda-modules/packages/cuda_cupti.nix      |   30 +
+ .../cuda-modules/packages/cuda_cuxxfilt.nix   |   21 +
+ .../cuda-modules/packages/cuda_demo_suite.nix |   33 +
+ .../packages/cuda_documentation.nix           |   14 +
+ .../cuda-modules/packages/cuda_gdb.nix        |   71 +
+ .../cuda-modules/packages/cuda_nsight.nix     |   19 +
+ .../cuda-modules/packages/cuda_nvcc.nix       |  175 ++
+ .../cuda-modules/packages/cuda_nvdisasm.nix   |   18 +
+ .../cuda-modules/packages/cuda_nvml_dev.nix   |   47 +
+ .../cuda-modules/packages/cuda_nvprof.nix     |   36 +
+ .../cuda-modules/packages/cuda_nvprune.nix    |   15 +
+ .../cuda-modules/packages/cuda_nvrtc.nix      |   25 +
+ .../cuda-modules/packages/cuda_nvtx.nix       |   23 +
+ .../cuda-modules/packages/cuda_nvvp.nix       |   18 +
+ .../cuda-modules/packages/cuda_opencl.nix     |   22 +
+ .../packages/cuda_profiler_api.nix            |   13 +
+ .../packages/cuda_sandbox_dev.nix             |    6 +
+ .../packages/cuda_sanitizer_api.nix           |   18 +
+ .../cuda-modules/packages/cudatoolkit.nix     |   81 +
+ .../packages/cudnn-frontend/package.nix       |   20 +-
+ .../cuda-modules/packages/cudnn.nix           |   77 +
+ .../cuda-modules/packages/cudnn_8_9.nix       |   14 +
+ .../packages/driver_assistant.nix             |   14 +
+ .../cuda-modules/packages/fabricmanager.nix   |   19 +
+ .../cuda-modules/packages/imex.nix            |   16 +
+ .../cuda-modules/packages/libcublas.nix       |   22 +
+ .../cuda-modules/packages/libcudla.nix        |   21 +
+ .../cuda-modules/packages/libcufft.nix        |   19 +
+ .../cuda-modules/packages/libcufile.nix       |   32 +
+ .../cuda-modules/packages/libcurand.nix       |   24 +
+ .../cuda-modules/packages/libcusolver.nix     |   36 +
+ .../cuda-modules/packages/libcusparse.nix     |   26 +
+ .../cuda-modules/packages/libcusparse_lt.nix  |   38 +
+ .../cuda-modules/packages/libcutensor.nix     |   42 +
+ .../cuda-modules/packages/libnpp.nix          |   23 +
+ .../cuda-modules/packages/libnvfatbin.nix     |   12 +
+ .../cuda-modules/packages/libnvidia_nscq.nix  |   12 +
+ .../cuda-modules/packages/libnvjitlink.nix    |   19 +
+ .../cuda-modules/packages/libnvjpeg.nix       |   23 +
+ .../cuda-modules/packages/libnvsdm.nix        |   16 +
+ .../cuda-modules/packages/libnvvm.nix         |   25 +
+ .../cuda-modules/packages/nccl-tests.nix      |   89 +-
+ .../cuda-modules/packages/nccl.nix            |   92 +-
+ .../cuda-modules/packages/nsight_compute.nix  |  103 ++
+ .../cuda-modules/packages/nsight_systems.nix  |  147 ++
+ .../cuda-modules/packages/nvidia_driver.nix   |   14 +
+ .../cuda-modules/packages/nvidia_fs.nix       |   19 +
+ .../cuda-modules/packages/saxpy/package.nix   |   41 +-
+ .../cuda-modules/packages/tensorrt.nix        |  161 ++
+ .../packages/tests/cuda-library-samples.nix   |  122 ++
+ .../cuda-modules/packages/tests/flags.nix     |   79 +
+ .../tests/opencv-and-torch/package.nix        |  122 ++
+ .../cuda-modules/tensorrt/releases.nix        |   50 -
+ .../cuda-modules/tensorrt/shims.nix           |   24 -
+ pkgs/development/cuda-modules/tests/flags.nix |   79 -
+ .../tests/opencv-and-torch/default.nix        |   81 -
+ pkgs/top-level/all-packages.nix               |   11 +-
+ pkgs/top-level/cuda-packages.nix              |  261 +--
+ 130 files changed, 6847 insertions(+), 9744 deletions(-)
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cuda_compat.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cuda_demo_suite.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cuda_gdb.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cuda_nvcc.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cuda_nvprof.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cuda_sanitizer_api.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/cudnn.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/default.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/driver_assistant.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/fabricmanager.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/imex.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/libcufile.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/libcusolver.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/libcusparse.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/libcusparse_lt.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/libcutensor.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/nsight_compute.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/nvidia_driver.nix
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cuda/README.md
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.6.3.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.8.1.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.9.1.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_8.9.5.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_8.9.7.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_9.8.0.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cusparselt/README.md
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.6.3.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.7.1.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cutensor/README.md
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.2.0.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/default.nix
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
+ create mode 100755 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/helper.sh
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.7.0.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.9.0.json
+ delete mode 100644 pkgs/development/cuda-modules/cuda-library-samples/extension.nix
+ delete mode 100644 pkgs/development/cuda-modules/cuda-library-samples/generic.nix
+ delete mode 100644 pkgs/development/cuda-modules/cuda/extension.nix
+ delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_12.6.3.json
+ delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_12.8.1.json
+ delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/feature_12.9.1.json
+ delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_12.6.3.json
+ delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_12.8.1.json
+ delete mode 100644 pkgs/development/cuda-modules/cuda/manifests/redistrib_12.9.1.json
+ delete mode 100644 pkgs/development/cuda-modules/cudatoolkit/redist-wrapper.nix
+ delete mode 100644 pkgs/development/cuda-modules/cudnn/releases.nix
+ delete mode 100644 pkgs/development/cuda-modules/cudnn/shims.nix
+ delete mode 100644 pkgs/development/cuda-modules/cusparselt/extension.nix
+ delete mode 100644 pkgs/development/cuda-modules/cusparselt/manifests/feature_0.7.1.json
+ delete mode 100644 pkgs/development/cuda-modules/cusparselt/manifests/redistrib_0.7.1.json
+ delete mode 100644 pkgs/development/cuda-modules/cutensor/extension.nix
+ delete mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.2.json
+ delete mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_2.1.0.json
+ delete mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json
+ delete mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.1.0.json
+ create mode 100644 pkgs/development/cuda-modules/default.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/README.md
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda-samples.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_cccl.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_compat.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_crt.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_cudart.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_cuobjdump.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_cupti.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_cuxxfilt.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_demo_suite.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_documentation.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_gdb.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nsight.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvdisasm.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvml_dev.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvprof.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvprune.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvrtc.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvtx.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_nvvp.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_opencl.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_profiler_api.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_sandbox_dev.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cuda_sanitizer_api.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cudatoolkit.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cudnn.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/cudnn_8_9.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/driver_assistant.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/fabricmanager.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/imex.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcublas.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcudla.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcufft.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcufile.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcurand.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcusolver.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcusparse.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcusparse_lt.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libcutensor.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libnpp.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvfatbin.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvidia_nscq.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvjitlink.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvjpeg.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvsdm.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvvm.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/nsight_compute.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/nsight_systems.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/nvidia_driver.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/nvidia_fs.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/tensorrt.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/tests/cuda-library-samples.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/tests/flags.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/tests/opencv-and-torch/package.nix
+ delete mode 100644 pkgs/development/cuda-modules/tensorrt/releases.nix
+ delete mode 100644 pkgs/development/cuda-modules/tensorrt/shims.nix
+ delete mode 100644 pkgs/development/cuda-modules/tests/flags.nix
+ delete mode 100644 pkgs/development/cuda-modules/tests/opencv-and-torch/default.nix
 
-diff --git a/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash b/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
-new file mode 100644
-index 000000000000..6ca8f3d19dcc
---- /dev/null
-+++ b/pkgs/development/cuda-modules/buildRedist/buildRedistHook.bash
-@@ -0,0 +1,174 @@
-+# shellcheck shell=bash
-+
-+if [[ -n ${strictDeps:-} && ${hostOffset:-0} -ne -1 ]]; then
-+  nixLog "skipping sourcing buildRedistHook.bash (hostOffset=${hostOffset:-0}) (targetOffset=${targetOffset:-0})"
-+  return 0
-+fi
-+nixLog "sourcing buildRedistHook.bash (hostOffset=${hostOffset:-0}) (targetOffset=${targetOffset:-0})"
-+
-+buildRedistHookRegistration() {
-+  postUnpackHooks+=(unpackCudaLibSubdir)
-+  nixLog "added unpackCudaLibSubdir to postUnpackHooks"
-+
-+  postUnpackHooks+=(unpackCudaPkgConfigDirs)
-+  nixLog "added unpackCudaPkgConfigDirs to postUnpackHooks"
-+
-+  prePatchHooks+=(patchCudaPkgConfig)
-+  nixLog "added patchCudaPkgConfig to prePatchHooks"
-+
-+  if [[ -z ${allowFHSReferences-} ]]; then
-+    postInstallCheckHooks+=(checkCudaFhsRefs)
-+    nixLog "added checkCudaFhsRefs to postInstallCheckHooks"
-+  fi
-+
-+  postInstallCheckHooks+=(checkCudaNonEmptyOutputs)
-+  nixLog "added checkCudaNonEmptyOutputs to postInstallCheckHooks"
-+
-+  preFixupHooks+=(fixupPropagatedBuildOutputsForMultipleOutputs)
-+  nixLog "added fixupPropagatedBuildOutputsForMultipleOutputs to preFixupHooks"
-+
-+  postFixupHooks+=(fixupCudaPropagatedBuildOutputsToOut)
-+  nixLog "added fixupCudaPropagatedBuildOutputsToOut to postFixupHooks"
-+}
-+
-+buildRedistHookRegistration
-+
-+unpackCudaLibSubdir() {
-+  local -r cudaLibDir="${NIX_BUILD_TOP:?}/${sourceRoot:?}/lib"
-+  local -r versionedCudaLibDir="$cudaLibDir/${cudaMajorVersion:?}"
-+
-+  if [[ ! -d $versionedCudaLibDir ]]; then
-+    return 0
-+  fi
-+
-+  nixLog "found versioned CUDA lib dir: $versionedCudaLibDir"
-+
-+  mv \
-+    --verbose \
-+    --no-clobber \
-+    "$versionedCudaLibDir" \
-+    "${cudaLibDir}-new"
-+  rm --verbose --recursive "$cudaLibDir" || {
-+    nixErrorLog "could not delete $cudaLibDir: $(ls -laR "$cudaLibDir")"
-+    exit 1
-+  }
-+  mv \
-+    --verbose \
-+    --no-clobber \
-+    "${cudaLibDir}-new" \
-+    "$cudaLibDir"
-+
-+  return 0
-+}
-+
-+# Pkg-config's setup hook expects configuration files in $out/share/pkgconfig
-+unpackCudaPkgConfigDirs() {
-+  local path
-+  local -r pkgConfigDir="${NIX_BUILD_TOP:?}/${sourceRoot:?}/share/pkgconfig"
-+
-+  for path in "${NIX_BUILD_TOP:?}/${sourceRoot:?}"/{pkg-config,pkgconfig}; do
-+    [[ -d $path ]] || continue
-+    mkdir -p "$pkgConfigDir"
-+    mv \
-+      --verbose \
-+      --no-clobber \
-+      --target-directory "$pkgConfigDir" \
-+      "$path"/*
-+    rm --recursive --dir "$path" || {
-+      nixErrorLog "$path contains non-empty directories: $(ls -laR "$path")"
-+      exit 1
-+    }
-+  done
-+
-+  return 0
-+}
-+
-+patchCudaPkgConfig() {
-+  local pc
-+
-+  for pc in "${NIX_BUILD_TOP:?}/${sourceRoot:?}"/share/pkgconfig/*.pc; do
-+    nixLog "patching $pc"
-+    sed -i \
-+      -e "s|^cudaroot\s*=.*\$|cudaroot=${!outputDev:?}|" \
-+      -e "s|^libdir\s*=.*/lib\$|libdir=${!outputLib:?}/lib|" \
-+      -e "s|^includedir\s*=.*/include\$|includedir=${!outputInclude:?}/include|" \
-+      "$pc"
-+  done
-+
-+  for pc in "${NIX_BUILD_TOP:?}/${sourceRoot:?}"/share/pkgconfig/*-"${cudaMajorMinorVersion:?}.pc"; do
-+    nixLog "creating unversioned symlink for $pc"
-+    ln -s "$(basename "$pc")" "${pc%-"${cudaMajorMinorVersion:?}".pc}".pc
-+  done
-+
-+  return 0
-+}
-+
-+checkCudaFhsRefs() {
-+  nixLog "checking for FHS references..."
-+  local -a outputPaths=()
-+  local firstMatches
-+
-+  mapfile -t outputPaths < <(for o in $(getAllOutputNames); do echo "${!o}"; done)
-+  firstMatches="$(grep --max-count=5 --recursive --exclude=LICENSE /usr/ "${outputPaths[@]}")" || true
-+  if [[ -n $firstMatches ]]; then
-+    nixErrorLog "detected references to /usr: $firstMatches"
-+    exit 1
-+  fi
-+
-+  return 0
-+}
-+
-+checkCudaNonEmptyOutputs() {
-+  local output
-+  local dirs
-+  local -a failingOutputs=()
-+
-+  for output in $(getAllOutputNames); do
-+    [[ ${!output:?} == "out" || ${!output:?} == "${!outputDev:?}" ]] && continue
-+    dirs="$(find "${!output:?}" -mindepth 1 -maxdepth 1)" || true
-+    if [[ -z $dirs || $dirs == "${!output:?}/nix-support" ]]; then
-+      failingOutputs+=("$output")
-+    fi
-+  done
-+
-+  if ((${#failingOutputs[@]})); then
-+    nixErrorLog "detected empty (excluding nix-support) outputs: ${failingOutputs[*]}"
-+    nixErrorLog "this typically indicates a failure in packaging or moveToOutput ordering"
-+    exit 1
-+  fi
-+
-+  return 0
-+}
-+
-+# TODO(@connorbaker): https://github.com/NixOS/nixpkgs/issues/323126.
-+# _multioutPropagateDev() currently expects a space-separated string rather than an array.
-+# NOTE: Because _multioutPropagateDev is a postFixup hook, we correct it in preFixup.
-+fixupPropagatedBuildOutputsForMultipleOutputs() {
-+  nixLog "converting propagatedBuildOutputs to a space-separated string"
-+  # shellcheck disable=SC2124
-+  export propagatedBuildOutputs="${propagatedBuildOutputs[@]}"
-+  return 0
-+}
-+
-+# The multiple outputs setup hook only propagates build outputs to dev.
-+# We want to propagate them to out as well, in case the user interpolates
-+# the package into a string -- in such a case, the dev output is not selected
-+# and no propagation occurs.
-+# NOTE: This must run in postFixup because fixupPhase nukes the propagated dependency files.
-+fixupCudaPropagatedBuildOutputsToOut() {
-+  local output
-+
-+  # The `out` output should largely be empty save for nix-support/propagated-build-inputs.
-+  # In effect, this allows us to make `out` depend on all the other components.
-+  # NOTE: It may have been deleted if it was empty, which is why we must recreate it.
-+  mkdir -p "${out:?}/nix-support"
-+
-+  # NOTE: We must use printWords to ensure the output is a single line.
-+  for output in $propagatedBuildOutputs; do
-+    # Propagate the other components to the out output
-+    nixLog "adding ${!output:?} to propagatedBuildInputs of ${out:?}"
-+    printWords "${!output:?}" >>"${out:?}/nix-support/propagated-build-inputs"
-+  done
-+
-+  return 0
-+}
-diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
-new file mode 100644
-index 000000000000..847830e17641
---- /dev/null
-+++ b/pkgs/development/cuda-modules/buildRedist/default.nix
-@@ -0,0 +1,480 @@
-+# NOTE: buildRedist should never take manifests or fixups as callPackage-provided arguments,
-+# since we want to provide the flexibility to call it directly with a different fixup or manifest.
-+{
-+  _cuda,
-+  autoAddCudaCompatRunpath,
-+  autoAddDriverRunpath,
-+  autoPatchelfHook,
-+  backendStdenv,
-+  config,
-+  cudaMajorMinorVersion,
-+  cudaMajorVersion,
-+  cudaNamePrefix,
-+  fetchurl,
-+  flags,
-+  lib,
-+  manifests,
-+  markForCudatoolkitRootHook,
-+  setupCudaHook,
-+  srcOnly,
-+  stdenv,
-+}:
-+let
-+  inherit (backendStdenv) hostRedistSystem;
-+  inherit (_cuda.lib) getNixSystems _mkCudaVariant mkRedistUrl;
-+  inherit (lib.attrsets)
-+    foldlAttrs
-+    hasAttr
-+    isAttrs
-+    attrNames
-+    optionalAttrs
-+    ;
-+  inherit (lib.customisation) extendMkDerivation;
-+  inherit (lib.lists)
-+    naturalSort
-+    concatMap
-+    unique
-+    ;
-+  inherit (lib.trivial) mapNullable pipe;
-+  inherit (_cuda.lib) _mkMetaBadPlatforms _mkMetaBroken _redistSystemIsSupported;
-+  inherit (lib)
-+    licenses
-+    sourceTypes
-+    teams
-+    ;
-+  inherit (lib.asserts) assertMsg;
-+  inherit (lib.lists)
-+    elem
-+    findFirst
-+    findFirstIndex
-+    foldl'
-+    intersectLists
-+    map
-+    subtractLists
-+    tail
-+    ;
-+  inherit (lib.strings)
-+    concatMapStringsSep
-+    toUpper
-+    stringLength
-+    substring
-+    ;
-+  inherit (lib.trivial) flip;
-+
-+  mkOutputNameVar =
-+    output:
-+    assert assertMsg (output != "") "mkOutputNameVar: output name variable must not be empty";
-+    "output" + toUpper (substring 0 1 output) + substring 1 (stringLength output - 1) output;
-+
-+  getSupportedReleases =
-+    let
-+      desiredCudaVariant = _mkCudaVariant cudaMajorVersion;
-+    in
-+    release:
-+    # Always show preference to the "source", then "linux-all" redistSystem if they are available, as they are
-+    # the most general.
-+    if release ? source then
-+      {
-+        inherit (release) source;
-+      }
-+    else if release ? linux-all then
-+      {
-+        inherit (release) linux-all;
-+      }
-+    else
-+      let
-+        hasCudaVariants = release ? cuda_variant;
-+      in
-+      foldlAttrs (
-+        acc: name: value:
-+        acc
-+        # If the value is an attribute, and when hasCudaVariants is true it has the relevant CUDA variant,
-+        # then add it to the set.
-+        // optionalAttrs (isAttrs value && (hasCudaVariants -> hasAttr desiredCudaVariant value)) {
-+          ${name} = value.${desiredCudaVariant} or value;
-+        }
-+      ) { } release;
-+
-+  getPreferredRelease =
-+    supportedReleases:
-+    supportedReleases.source or supportedReleases.linux-all or supportedReleases.${hostRedistSystem}
-+      or null;
-+in
-+extendMkDerivation {
-+  constructDrv = backendStdenv.mkDerivation;
-+  # These attributes are moved to passthru to avoid changing derivation hashes.
-+  excludeDrvArgNames = [
-+    # Core
-+    "redistName"
-+    "release"
-+
-+    # Misc
-+    "brokenAssertions"
-+    "platformAssertions"
-+    "expectedOutputs"
-+    "outputToPatterns"
-+    "outputNameVarFallbacks"
-+  ];
-+  extendDrvArgs =
-+    finalAttrs:
-+    {
-+      # Core
-+      redistName,
-+      pname,
-+      release ? manifests.${finalAttrs.passthru.redistName}.${finalAttrs.pname} or null,
-+
-+      # Outputs
-+      outputs ? [ "out" ],
-+      propagatedBuildOutputs ? [ ],
-+
-+      # Inputs
-+      nativeBuildInputs ? [ ],
-+      propagatedBuildInputs ? [ ],
-+      buildInputs ? [ ],
-+
-+      # Checking
-+      doInstallCheck ? true,
-+      allowFHSReferences ? false,
-+
-+      # Fixups
-+      appendRunpaths ? [ ],
-+
-+      # Extra
-+      passthru ? { },
-+      meta ? { },
-+
-+      # Misc
-+      brokenAssertions ? [ ],
-+      platformAssertions ? [ ],
-+
-+      # Order is important here so we use a list.
-+      expectedOutputs ? [
-+        "out"
-+        "doc"
-+        "samples"
-+        "python"
-+        "bin"
-+        "dev"
-+        "include"
-+        "lib"
-+        "static"
-+        "stubs"
-+      ],
-+
-+      # Traversed in the order of the outputs speficied in outputs;
-+      # entries are skipped if they don't exist in outputs.
-+      # NOTE: The nil LSP gets angry if we do not parenthesize the default attrset.
-+      outputToPatterns ? {
-+        bin = [ "bin" ];
-+        dev = [
-+          "**/*.pc"
-+          "**/*.cmake"
-+        ];
-+        include = [ "include" ];
-+        lib = [
-+          "lib"
-+          "lib64"
-+        ];
-+        static = [ "**/*.a" ];
-+        samples = [ "samples" ];
-+        python = [ "**/*.whl" ];
-+        stubs = [
-+          "stubs"
-+          "lib/stubs"
-+        ];
-+      },
-+
-+      # Defines a list of fallbacks for each potential output.
-+      # The last fallback is the out output.
-+      # Taken and modified from:
-+      # https://github.com/NixOS/nixpkgs/blob/fe5e11faed6241aacf7220436088789287507494/pkgs/build-support/setup-hooks/multiple-outputs.sh#L45-L62
-+      outputNameVarFallbacks ? {
-+        outputBin = [ "bin" ];
-+        outputDev = [ "dev" ];
-+        outputDoc = [ "doc" ];
-+        outputInclude = [
-+          "include"
-+          "dev"
-+        ];
-+        outputLib = [ "lib" ];
-+        outputOut = [ "out" ];
-+        outputPython = [ "python" ];
-+        outputSamples = [ "samples" ];
-+        outputStatic = [ "static" ];
-+        outputStubs = [ "stubs" ];
-+      },
-+      ...
-+    }:
-+    {
-+      __structuredAttrs = true;
-+      strictDeps = true;
-+
-+      # NOTE: `release` may be null if a redistributable isn't available.
-+      version = finalAttrs.passthru.release.version or "0-unsupported";
-+
-+      # Name should be prefixed by cudaNamePrefix to create more descriptive path names.
-+      name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-+
-+      # We should only have the output `out` when `src` is null.
-+      # lists.intersectLists iterates over the second list, checking if the elements are in the first list.
-+      # As such, the order of the output is dictated by the order of the second list.
-+      outputs =
-+        if finalAttrs.src == null then
-+          [ "out" ]
-+        else
-+          intersectLists outputs finalAttrs.passthru.expectedOutputs;
-+
-+      # NOTE: Because the `dev` output is special in Nixpkgs -- make-derivation.nix uses it as the default if
-+      # it is present -- we must ensure that it brings in the expected dependencies. For us, this means that `dev`
-+      # should include `bin`, `include`, and `lib` -- `static` is notably absent because it is quite large.
-+      # We do not include `stubs`, as a number of packages contain stubs for libraries they already ship with!
-+      # Only a few, like cuda_cudart, actually provide stubs for libraries we're missing.
-+      # As such, these packages should override propagatedBuildOutputs to add `stubs`.
-+      propagatedBuildOutputs =
-+        intersectLists [
-+          "bin"
-+          "include"
-+          "lib"
-+        ] finalAttrs.outputs
-+        ++ propagatedBuildOutputs;
-+
-+      # src :: null | Derivation
-+      src = mapNullable (
-+        { relative_path, sha256, ... }:
-+        srcOnly {
-+          __structuredAttrs = true;
-+          strictDeps = true;
-+          stdenv = backendStdenv;
-+          inherit (finalAttrs) pname version;
-+          src = fetchurl {
-+            url = mkRedistUrl finalAttrs.passthru.redistName relative_path;
-+            inherit sha256;
-+          };
-+        }
-+      ) (getPreferredRelease finalAttrs.passthru.supportedReleases);
-+
-+      # Required for the hook.
-+      inherit cudaMajorMinorVersion cudaMajorVersion;
-+
-+      # We do need some other phases, like configurePhase, so the multiple-output setup hook works.
-+      dontBuild = true;
-+
-+      nativeBuildInputs = [
-+        ./buildRedistHook.bash
-+        autoPatchelfHook
-+        # This hook will make sure libcuda can be found
-+        # in typically /lib/opengl-driver by adding that
-+        # directory to the rpath of all ELF binaries.
-+        # Check e.g. with `patchelf --print-rpath path/to/my/binary
-+        autoAddDriverRunpath
-+        markForCudatoolkitRootHook
-+      ]
-+      # autoAddCudaCompatRunpath depends on cuda_compat and would cause
-+      # infinite recursion if applied to `cuda_compat` itself (beside the fact
-+      # that it doesn't make sense in the first place)
-+      ++ lib.optionals (finalAttrs.pname != "cuda_compat" && flags.isJetsonBuild) [
-+        # autoAddCudaCompatRunpath must appear AFTER autoAddDriverRunpath.
-+        # See its documentation in ./setup-hooks/extension.nix.
-+        autoAddCudaCompatRunpath
-+      ]
-+      ++ nativeBuildInputs;
-+
-+      propagatedBuildInputs = [ setupCudaHook ] ++ propagatedBuildInputs;
-+
-+      buildInputs = [
-+        # autoPatchelfHook will search for a libstdc++ and we're giving it
-+        # one that is compatible with the rest of nixpkgs, even when
-+        # nvcc forces us to use an older gcc
-+        # NB: We don't actually know if this is the right thing to do
-+        # NOTE: Not all packages actually need this, but it's easier to just add it than create overrides for nearly all
-+        # of them.
-+        (lib.getLib stdenv.cc.cc)
-+      ]
-+      ++ buildInputs;
-+
-+      # Picked up by autoPatchelf
-+      # Needed e.g. for libnvrtc to locate (dlopen) libnvrtc-builtins
-+      appendRunpaths = [ "$ORIGIN" ] ++ appendRunpaths;
-+
-+      # NOTE: We don't need to check for dev or doc, because those outputs are handled by
-+      # the multiple-outputs setup hook.
-+      # NOTE: moveToOutput operates on all outputs:
-+      # https://github.com/NixOS/nixpkgs/blob/2920b6fc16a9ed5d51429e94238b28306ceda79e/pkgs/build-support/setup-hooks/multiple-outputs.sh#L105-L107
-+      # NOTE: installPhase is not moved into the builder hook because we do a lot of Nix templating.
-+      installPhase =
-+        let
-+          mkMoveToOutputCommand =
-+            output:
-+            let
-+              template = pattern: ''
-+                moveToOutput "${pattern}" "${"$" + output}"
-+              '';
-+              patterns = finalAttrs.passthru.outputToPatterns.${output} or [ ];
-+            in
-+            concatMapStringsSep "\n" template patterns;
-+        in
-+        # Pre-install hook
-+        ''
-+          runHook preInstall
-+        ''
-+        # Create the primary output, out, and move the other outputs into it.
-+        + ''
-+          mkdir -p "$out"
-+          nixLog "moving tree to output out"
-+          mv * "$out"
-+        ''
-+        # Move the outputs into their respective outputs.
-+        + ''
-+          ${concatMapStringsSep "\n" mkMoveToOutputCommand (tail finalAttrs.outputs)}
-+        ''
-+        # Post-install hook
-+        + ''
-+          runHook postInstall
-+        '';
-+
-+      inherit doInstallCheck;
-+      inherit allowFHSReferences;
-+
-+      passthru = passthru // {
-+        inherit redistName release;
-+
-+        supportedReleases =
-+          passthru.supportedReleases
-+            # NOTE: `release` may be null, so we must use `lib.defaultTo`
-+            or (getSupportedReleases (lib.defaultTo { } finalAttrs.passthru.release));
-+
-+        supportedNixSystems =
-+          passthru.supportedNixSystems or (pipe finalAttrs.passthru.supportedReleases [
-+            attrNames
-+            (concatMap getNixSystems)
-+            naturalSort
-+            unique
-+          ]);
-+
-+        supportedRedistSystems =
-+          passthru.supportedRedistSystems or (naturalSort (attrNames finalAttrs.passthru.supportedReleases));
-+
-+        # NOTE: Downstream may expand this to include other outputs, but they must remember to set the appropriate
-+        # outputNameVarFallbacks!
-+        inherit expectedOutputs;
-+
-+        # Traversed in the order of the outputs speficied in outputs;
-+        # entries are skipped if they don't exist in outputs.
-+        inherit outputToPatterns;
-+
-+        # Defines a list of fallbacks for each potential output.
-+        # The last fallback is the out output.
-+        # Taken and modified from:
-+        # https://github.com/NixOS/nixpkgs/blob/fe5e11faed6241aacf7220436088789287507494/pkgs/build-support/setup-hooks/multiple-outputs.sh#L45-L62
-+        inherit outputNameVarFallbacks;
-+
-+        # brokenAssertions :: [Attrs]
-+        # Used by mkMetaBroken to set `meta.broken`.
-+        # Example: Broken on a specific version of CUDA or when a dependency has a specific version.
-+        # NOTE: Do not use this when a broken assertion means evaluation will fail! For example, if
-+        # a package is missing and is required for the build -- that should go in platformAssertions,
-+        # because attempts to access attributes on the package will cause evaluation errors.
-+        brokenAssertions = [
-+          {
-+            message = "CUDA support is enabled by config.cudaSupport";
-+            assertion = config.cudaSupport;
-+          }
-+          {
-+            message = "lib output precedes static output";
-+            assertion =
-+              let
-+                libIndex = findFirstIndex (x: x == "lib") null finalAttrs.outputs;
-+                staticIndex = findFirstIndex (x: x == "static") null finalAttrs.outputs;
-+              in
-+              libIndex == null || staticIndex == null || libIndex < staticIndex;
-+          }
-+          {
-+            # NOTE: We cannot (easily) check that all expected outputs have a corresponding outputNameVar attribute in
-+            # finalAttrs because of the presence of attributes which use the "output" prefix but are not outputNameVars
-+            # (e.g., outputChecks and outputName).
-+            message = "outputNameVarFallbacks is a super set of expectedOutputs";
-+            assertion =
-+              subtractLists (map mkOutputNameVar finalAttrs.passthru.expectedOutputs) (
-+                attrNames finalAttrs.passthru.outputNameVarFallbacks
-+              ) == [ ];
-+          }
-+          {
-+            message = "outputToPatterns is a super set of expectedOutputs";
-+            assertion =
-+              subtractLists finalAttrs.passthru.expectedOutputs (attrNames finalAttrs.passthru.outputToPatterns)
-+              == [ ];
-+          }
-+          {
-+            message = "propagatedBuildOutputs is a subset of outputs";
-+            assertion = subtractLists finalAttrs.outputs finalAttrs.propagatedBuildOutputs == [ ];
-+          }
-+        ]
-+        ++ brokenAssertions;
-+
-+        # platformAssertions :: [Attrs]
-+        # Used by mkMetaBadPlatforms to set `meta.badPlatforms`.
-+        # Example: Broken on a specific system when some condition is met, like targeting Jetson or
-+        # a required package missing.
-+        # NOTE: Use this when a failed assertion means evaluation can fail!
-+        platformAssertions =
-+          let
-+            isSupportedRedistSystem = _redistSystemIsSupported hostRedistSystem finalAttrs.passthru.supportedRedistSystems;
-+          in
-+          [
-+            {
-+              message = "src is null if and only if hostRedistSystem is unsupported";
-+              assertion = (finalAttrs.src == null) == !isSupportedRedistSystem;
-+            }
-+            {
-+              message = "hostRedistSystem (${hostRedistSystem}) is supported (${builtins.toJSON finalAttrs.passthru.supportedRedistSystems})";
-+              assertion = isSupportedRedistSystem;
-+            }
-+          ]
-+          ++ platformAssertions;
-+      };
-+
-+      meta = meta // {
-+        longDescription = meta.longDescription or "" + ''
-+          By downloading and using this package you accept the terms and conditions of the associated license(s).
-+        '';
-+        sourceProvenance = meta.sourceProvenance or [ sourceTypes.binaryNativeCode ];
-+        platforms = finalAttrs.passthru.supportedNixSystems;
-+        broken = _mkMetaBroken (!(config.inHydra or false)) finalAttrs;
-+        badPlatforms = _mkMetaBadPlatforms (!(config.inHydra or false)) finalAttrs;
-+        downloadPage =
-+          meta.downloadPage
-+            or "https://developer.download.nvidia.com/compute/${finalAttrs.passthru.redistName}/redist/${finalAttrs.pname}";
-+        # NOTE:
-+        #   Every redistributable should set its own license; since that's a lot of manual work, we default to
-+        #   nvidiaCudaRedist if the redistributable is from the CUDA redistributables and nvidiaCuda otherwise.
-+        #   Despite calling them "redistributable" and the download URL containing "redist", a number of these
-+        #   packages are not licensed such that redistribution is allowed.
-+        license =
-+          if meta ? license then
-+            lib.toList meta.license
-+          else if finalAttrs.passthru.redistName == "cuda" then
-+            [ licenses.nvidiaCudaRedist ]
-+          else
-+            [ licenses.nvidiaCuda ];
-+        teams = meta.teams or [ ] ++ [ teams.cuda ];
-+      };
-+    }
-+    # Setup the outputNameVar variables to gracefully handle missing outputs.
-+    # NOTE: We cannot use expectedOutputs from finalAttrs.passthru because we will infinitely recurse: presence of
-+    # attributes in finalAttrs cannot depend on finalAttrs.
-+    // foldl' (
-+      acc: output:
-+      let
-+        outputNameVar = mkOutputNameVar output;
-+      in
-+      acc
-+      // {
-+        ${outputNameVar} =
-+          findFirst (flip elem finalAttrs.outputs) "out"
-+            finalAttrs.passthru.outputNameVarFallbacks.${outputNameVar};
-+      }
-+    ) { } expectedOutputs;
-+
-+  # Don't inherit any of stdenv.mkDerivation's arguments.
-+  inheritFunctionArgs = false;
-+}
+[nixlore: this patch is 644726 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/db/bootstrap/nvcc.nix b/pkgs/development/cuda-modules/_cuda/db/bootstrap/nvcc.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/default.nix b/pkgs/development/cuda-modules/_cuda/default.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_compat.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_compat.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_cudart.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_demo_suite.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_demo_suite.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_gdb.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_gdb.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_nvcc.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_nvcc.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_nvprof.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_nvprof.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cuda_sanitizer_api.nix b/pkgs/development/cuda-modules/_cuda/fixups/cuda_sanitizer_api.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/cudnn.nix b/pkgs/development/cuda-modules/_cuda/fixups/cudnn.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/default.nix b/pkgs/development/cuda-modules/_cuda/fixups/default.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/driver_assistant.nix b/pkgs/development/cuda-modules/_cuda/fixups/driver_assistant.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/fabricmanager.nix b/pkgs/development/cuda-modules/_cuda/fixups/fabricmanager.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/imex.nix b/pkgs/development/cuda-modules/_cuda/fixups/imex.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcufile.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcufile.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcusolver.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcusolver.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcusparse.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcusparse.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcusparse_lt.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcusparse_lt.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/libcutensor.nix b/pkgs/development/cuda-modules/_cuda/fixups/libcutensor.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/nsight_compute.nix b/pkgs/development/cuda-modules/_cuda/fixups/nsight_compute.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix b/pkgs/development/cuda-modules/_cuda/fixups/nsight_systems.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/nvidia_driver.nix b/pkgs/development/cuda-modules/_cuda/fixups/nvidia_driver.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix b/pkgs/development/cuda-modules/_cuda/fixups/tensorrt.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cuda/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cuda/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.6.3.json b/pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.6.3.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.8.1.json b/pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.8.1.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.9.1.json b/pkgs/development/cuda-modules/_cuda/manifests/cuda/redistrib_12.9.1.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_8.9.5.json b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_8.9.5.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_8.9.7.json b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_8.9.7.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_9.8.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_9.8.0.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.6.3.json b/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.6.3.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.7.1.json b/pkgs/development/cuda-modules/_cuda/manifests/cusparselt/redistrib_0.7.1.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cutensor/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cutensor/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.2.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cutensor/redistrib_2.2.0.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/default.nix b/pkgs/development/cuda-modules/_cuda/manifests/default.nix
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/helper.sh b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/helper.sh
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.7.0.json b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.7.0.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.9.0.json b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.9.0.json
+diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
+diff --git a/pkgs/development/cuda-modules/cuda-library-samples/extension.nix b/pkgs/development/cuda-modules/cuda-library-samples/extension.nix
+diff --git a/pkgs/development/cuda-modules/cuda-library-samples/generic.nix b/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
+diff --git a/pkgs/development/cuda-modules/cuda/extension.nix b/pkgs/development/cuda-modules/cuda/extension.nix
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.6.3.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.6.3.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.8.1.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.8.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/feature_12.9.1.json b/pkgs/development/cuda-modules/cuda/manifests/feature_12.9.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.6.3.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.6.3.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.8.1.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.8.1.json
+diff --git a/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.9.1.json b/pkgs/development/cuda-modules/cuda/manifests/redistrib_12.9.1.json
+diff --git a/pkgs/development/cuda-modules/cudatoolkit/redist-wrapper.nix b/pkgs/development/cuda-modules/cudatoolkit/redist-wrapper.nix
+diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
+diff --git a/pkgs/development/cuda-modules/cudnn/shims.nix b/pkgs/development/cuda-modules/cudnn/shims.nix
+diff --git a/pkgs/development/cuda-modules/cusparselt/extension.nix b/pkgs/development/cuda-modules/cusparselt/extension.nix
+diff --git a/pkgs/development/cuda-modules/cusparselt/manifests/feature_0.7.1.json b/pkgs/development/cuda-modules/cusparselt/manifests/feature_0.7.1.json
+diff --git a/pkgs/development/cuda-modules/cusparselt/manifests/redistrib_0.7.1.json b/pkgs/development/cuda-modules/cusparselt/manifests/redistrib_0.7.1.json
+diff --git a/pkgs/development/cuda-modules/cutensor/extension.nix b/pkgs/development/cuda-modules/cutensor/extension.nix
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.2.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.2.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_2.1.0.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_2.1.0.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.1.0.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.1.0.json
+diff --git a/pkgs/development/cuda-modules/default.nix b/pkgs/development/cuda-modules/default.nix
+diff --git a/pkgs/development/cuda-modules/packages/README.md b/pkgs/development/cuda-modules/packages/README.md
+diff --git a/pkgs/development/cuda-modules/packages/backendStdenv.nix b/pkgs/development/cuda-modules/packages/backendStdenv.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda-samples.nix b/pkgs/development/cuda-modules/packages/cuda-samples.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cccl.nix b/pkgs/development/cuda-modules/packages/cuda_cccl.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_compat.nix b/pkgs/development/cuda-modules/packages/cuda_compat.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_crt.nix b/pkgs/development/cuda-modules/packages/cuda_crt.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cudart.nix b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cuobjdump.nix b/pkgs/development/cuda-modules/packages/cuda_cuobjdump.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cupti.nix b/pkgs/development/cuda-modules/packages/cuda_cupti.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cuxxfilt.nix b/pkgs/development/cuda-modules/packages/cuda_cuxxfilt.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_demo_suite.nix b/pkgs/development/cuda-modules/packages/cuda_demo_suite.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_documentation.nix b/pkgs/development/cuda-modules/packages/cuda_documentation.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_gdb.nix b/pkgs/development/cuda-modules/packages/cuda_gdb.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nsight.nix b/pkgs/development/cuda-modules/packages/cuda_nsight.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvdisasm.nix b/pkgs/development/cuda-modules/packages/cuda_nvdisasm.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvml_dev.nix b/pkgs/development/cuda-modules/packages/cuda_nvml_dev.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvprof.nix b/pkgs/development/cuda-modules/packages/cuda_nvprof.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvprune.nix b/pkgs/development/cuda-modules/packages/cuda_nvprune.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvrtc.nix b/pkgs/development/cuda-modules/packages/cuda_nvrtc.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvtx.nix b/pkgs/development/cuda-modules/packages/cuda_nvtx.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvvp.nix b/pkgs/development/cuda-modules/packages/cuda_nvvp.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_opencl.nix b/pkgs/development/cuda-modules/packages/cuda_opencl.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_profiler_api.nix b/pkgs/development/cuda-modules/packages/cuda_profiler_api.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_sandbox_dev.nix b/pkgs/development/cuda-modules/packages/cuda_sandbox_dev.nix
+diff --git a/pkgs/development/cuda-modules/packages/cuda_sanitizer_api.nix b/pkgs/development/cuda-modules/packages/cuda_sanitizer_api.nix
+diff --git a/pkgs/development/cuda-modules/packages/cudatoolkit.nix b/pkgs/development/cuda-modules/packages/cudatoolkit.nix
+diff --git a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
+diff --git a/pkgs/development/cuda-modules/packages/cudnn.nix b/pkgs/development/cuda-modules/packages/cudnn.nix
+diff --git a/pkgs/development/cuda-modules/packages/cudnn_8_9.nix b/pkgs/development/cuda-modules/packages/cudnn_8_9.nix
+diff --git a/pkgs/development/cuda-modules/packages/driver_assistant.nix b/pkgs/development/cuda-modules/packages/driver_assistant.nix
+diff --git a/pkgs/development/cuda-modules/packages/fabricmanager.nix b/pkgs/development/cuda-modules/packages/fabricmanager.nix
+diff --git a/pkgs/development/cuda-modules/packages/imex.nix b/pkgs/development/cuda-modules/packages/imex.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcublas.nix b/pkgs/development/cuda-modules/packages/libcublas.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcudla.nix b/pkgs/development/cuda-modules/packages/libcudla.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcufft.nix b/pkgs/development/cuda-modules/packages/libcufft.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcufile.nix b/pkgs/development/cuda-modules/packages/libcufile.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcurand.nix b/pkgs/development/cuda-modules/packages/libcurand.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcusolver.nix b/pkgs/development/cuda-modules/packages/libcusolver.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcusparse.nix b/pkgs/development/cuda-modules/packages/libcusparse.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcusparse_lt.nix b/pkgs/development/cuda-modules/packages/libcusparse_lt.nix
+diff --git a/pkgs/development/cuda-modules/packages/libcutensor.nix b/pkgs/development/cuda-modules/packages/libcutensor.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnpp.nix b/pkgs/development/cuda-modules/packages/libnpp.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnvfatbin.nix b/pkgs/development/cuda-modules/packages/libnvfatbin.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnvidia_nscq.nix b/pkgs/development/cuda-modules/packages/libnvidia_nscq.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnvjitlink.nix b/pkgs/development/cuda-modules/packages/libnvjitlink.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnvjpeg.nix b/pkgs/development/cuda-modules/packages/libnvjpeg.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnvsdm.nix b/pkgs/development/cuda-modules/packages/libnvsdm.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnvvm.nix b/pkgs/development/cuda-modules/packages/libnvvm.nix
+diff --git a/pkgs/development/cuda-modules/packages/nccl-tests.nix b/pkgs/development/cuda-modules/packages/nccl-tests.nix
+diff --git a/pkgs/development/cuda-modules/packages/nccl.nix b/pkgs/development/cuda-modules/packages/nccl.nix
+diff --git a/pkgs/development/cuda-modules/packages/nsight_compute.nix b/pkgs/development/cuda-modules/packages/nsight_compute.nix
+diff --git a/pkgs/development/cuda-modules/packages/nsight_systems.nix b/pkgs/development/cuda-modules/packages/nsight_systems.nix
+diff --git a/pkgs/development/cuda-modules/packages/nvidia_driver.nix b/pkgs/development/cuda-modules/packages/nvidia_driver.nix
+diff --git a/pkgs/development/cuda-modules/packages/nvidia_fs.nix b/pkgs/development/cuda-modules/packages/nvidia_fs.nix
+diff --git a/pkgs/development/cuda-modules/packages/saxpy/package.nix b/pkgs/development/cuda-modules/packages/saxpy/package.nix
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt.nix b/pkgs/development/cuda-modules/packages/tensorrt.nix
+diff --git a/pkgs/development/cuda-modules/packages/tests/cuda-library-samples.nix b/pkgs/development/cuda-modules/packages/tests/cuda-library-samples.nix
+diff --git a/pkgs/development/cuda-modules/packages/tests/flags.nix b/pkgs/development/cuda-modules/packages/tests/flags.nix
+diff --git a/pkgs/development/cuda-modules/packages/tests/opencv-and-torch/package.nix b/pkgs/development/cuda-modules/packages/tests/opencv-and-torch/package.nix
+diff --git a/pkgs/development/cuda-modules/tensorrt/releases.nix b/pkgs/development/cuda-modules/tensorrt/releases.nix
+diff --git a/pkgs/development/cuda-modules/tensorrt/shims.nix b/pkgs/development/cuda-modules/tensorrt/shims.nix
+diff --git a/pkgs/development/cuda-modules/tests/flags.nix b/pkgs/development/cuda-modules/tests/flags.nix
+diff --git a/pkgs/development/cuda-modules/tests/opencv-and-torch/default.nix b/pkgs/development/cuda-modules/tests/opencv-and-torch/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/29ce0536172258b788030698d1b9f06736fbf23e.patch
