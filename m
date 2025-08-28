@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_immich_1.138.1_=E2=86=92_1.140.1?=
-Date: Thu, 28 Aug 2025 03:32:30 +0000
-Message-ID: <436076.c3231701071@nixpkgs.nixlore.dev>
-In-Reply-To: <436076@nixpkgs.nixlore.dev>
-References: <436076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm-gps-map: fix build
+Date: Thu, 28 Aug 2025 08:42:57 +0000
+Message-ID: <436257.c3232533053@nixpkgs.nixlore.dev>
+In-Reply-To: <436257@nixpkgs.nixlore.dev>
+References: <436257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436076#issuecomment-3231701071
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436257#issuecomment-3232533053
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you have a branch you are working on? Would be curious how far it gets
+> Sorry for reopening, but what caused this? The inputs remained the same, so did something change in the way packages are built? (I did the previous change to this package and am wondering if this breakage was foreseeable.)
 
-What I posted above builds just fine but I want to build from source.
+Haven't looked too deeply into but I generally think it's a good idea to regenerate configure scripts, in Debian it's even a policy - because we build "from source" and have the option to apply patches to autoconf/automake if needed and also get new fixed versions for m4 macros.
