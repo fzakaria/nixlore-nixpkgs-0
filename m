@@ -1,33 +1,29 @@
-From: "K900" <me@0upti.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux_5_4: 5.4.296 -> 5.4.297
-Date: Thu, 28 Aug 2025 15:47:49 +0000
-Message-ID: <437955.patch.9b25238d7dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <437955@nixpkgs.nixlore.dev>
-References: <437955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/eval: allow local comparison with rebuilds
+Date: Thu, 28 Aug 2025 15:47:50 +0000
+Message-ID: <437934.rc2307840566@nixpkgs.nixlore.dev>
+In-Reply-To: <437934.rc2307758647@nixpkgs.nixlore.dev>
+References: <437934@nixpkgs.nixlore.dev> <437934.rc2307758647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437955/commits/9b25238d7dd8eb13aa6773ae4672df4921c4564c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#discussion_r2307840566
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/eval/README.md b/ci/eval/README.md
+> @@ -2,25 +2,46 @@
+> [...]
+> +  nix-build ci -A eval.singleSystem
+> +  ```
+> +
+> +- Run eval for all supported systems:
+> +  ```
+> +  nix-build ci -A eval.all \
+> +    --max-jobs 4 \
+> +    --cores 2
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 88411908d42f..7234a4bf12a1 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "5.4": {
--        "version": "5.4.296",
--        "hash": "sha256:0fm73yqzbzclh2achcj8arpg428d412k2wgmlfmyy6xzb1762qrx",
-+        "version": "5.4.297",
-+        "hash": "sha256:0hd8x32xgvj4qnc6cls0q21zfgvxxfz7xhbwgl48hxfggbmgq37i",
-         "lts": true
-     },
-     "6.6": {
+I do agree with that change, yes. I always run `nix-build ci -A eval.all` plain, which means I get maxxed out at the 4 jobs and 32 cores. 21 chunks in parallel is quite fast.
+
+But I have no idea how that works on machines with less memory..
