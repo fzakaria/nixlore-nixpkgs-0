@@ -1,55 +1,104 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yle-dl: 20250316 -> 20250730
-Date: Thu, 28 Aug 2025 02:16:58 +0000
-Message-ID: <437751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yle-dl: 20250316 -> 20250730
+Date: Thu, 28 Aug 2025 02:16:59 +0000
+Message-ID: <437751.patch.a46e7cb612d2@nixpkgs.nixlore.dev>
+In-Reply-To: <437751@nixpkgs.nixlore.dev>
+References: <437751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437751/commits/a46e7cb612d2f128429da528893b79c45493c5b5
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/aajanki/yle-dl/blob/releases/20250730/ChangeLog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/yl/yle-dl/package.nix | 51 ++++++++++++++----------------
+ 1 file changed, 23 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437751
-base-commit: b5b29894534fb81805afd13216ad2ed3af569721
+diff --git a/pkgs/by-name/yl/yle-dl/package.nix b/pkgs/by-name/yl/yle-dl/package.nix
+index d2b258ae75f1..0856afcfc7f2 100644
+--- a/pkgs/by-name/yl/yle-dl/package.nix
++++ b/pkgs/by-name/yl/yle-dl/package.nix
+@@ -1,57 +1,52 @@
+ {
+   lib,
+-  fetchFromGitHub,
+-  rtmpdump,
+-  php,
+-  wget,
+   python3Packages,
++  fetchFromGitHub,
+   ffmpeg,
+-  testers,
+-  yle-dl,
++  wget,
++  versionCheckHook,
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
+-  pname = "yle-dl";
+-  version = "20250316";
++let
++  version = "20250730";
+ 
+   src = fetchFromGitHub {
+     owner = "aajanki";
+     repo = "yle-dl";
+-    rev = "releases/${version}";
+-    hash = "sha256-8cJVaoZRKAR/mkRebpgMfwOWIdDySS8q6Dc2kanr4SE=";
++    tag = "releases/${version}";
++    hash = "sha256-85Dj+r6heusvT3+y3SNYBBa5h/tje0G4XHmfJpCwkMY=";
+   };
+-
++in
++python3Packages.buildPythonApplication {
++  pname = "yle-dl";
++  inherit version src;
+   pyproject = true;
+ 
+-  propagatedBuildInputs = with python3Packages; [
+-    attrs
++  build-system = with python3Packages; [ flit-core ];
++
++  dependencies = with python3Packages; [
+     configargparse
+-    ffmpeg
+-    future
+     lxml
+     requests
+   ];
+-  buildInputs = with python3Packages; [
+-    flit-core
+-  ];
++
+   pythonPath = [
+-    rtmpdump
+-    php
+     wget
++    ffmpeg
+   ];
+ 
+-  doCheck = false; # tests require network access
+-  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
++  nativeCheckInputs = [
++    versionCheckHook
++    # tests require network access
++    # python3Packages.pytestCheckHook
++  ];
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = yle-dl;
+-    command = "yle-dl -h";
+-  };
++  versionCheckProgramArg = "--version";
+ 
+   meta = {
+     description = "Downloads videos from Yle (Finnish Broadcasting Company) servers";
+     homepage = "https://aajanki.github.io/yle-dl/";
+-    changelog = "https://github.com/aajanki/yle-dl/blob/${version}/ChangeLog";
++    changelog = "https://github.com/aajanki/yle-dl/blob/${src.tag}/ChangeLog";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ dezgeg ];
+     platforms = lib.platforms.unix;
