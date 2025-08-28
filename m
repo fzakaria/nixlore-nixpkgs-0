@@ -1,59 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.optuna: 4.4.0 -> 4.5.0
-Date: Thu, 28 Aug 2025 10:50:19 +0000
-Message-ID: <437881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.optuna: 4.4.0 -> 4.5.0
+Date: Thu, 28 Aug 2025 10:50:20 +0000
+Message-ID: <437881.patch.3311f2a5cc67@nixpkgs.nixlore.dev>
+In-Reply-To: <437881@nixpkgs.nixlore.dev>
+References: <437881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437881/commits/3311f2a5cc6737b6050e2d935269d4fa4a830677
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/optuna/optuna/compare/v4.4.0...v4.5.0
+
 Changelog: https://github.com/optuna/optuna/releases/tag/v4.5.0
-
-cc @natsukium
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/optuna/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437881
-base-commit: 6bd1d83f39ed4a5e2f7932da8f00226e0f2a5368
+diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
+index 7bc6f58ee068..a7407fdec887 100644
+--- a/pkgs/development/python-modules/optuna/default.nix
++++ b/pkgs/development/python-modules/optuna/default.nix
+@@ -43,14 +43,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "optuna";
+-  version = "4.4.0";
++  version = "4.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "optuna";
+     repo = "optuna";
+     tag = "v${version}";
+-    hash = "sha256-S9F9xni1cnmIbWu5n7BFvUCvQmBP3iBYS1ntg6vQ8ZQ=";
++    hash = "sha256-qaCOpqKRepm/a1Nh98PV6RcRkadLK5E429pn1zaWQDA=";
+   };
+ 
+   build-system = [
+@@ -138,6 +138,8 @@ buildPythonPackage rec {
+     "test_visualizations_with_single_objectives"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   pythonImportsCheck = [ "optuna" ];
+ 
+   meta = {
