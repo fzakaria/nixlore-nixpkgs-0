@@ -1,47 +1,30 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python313Packages.flametree: modernize
-Date: Thu, 28 Aug 2025 10:31:17 +0000
-Message-ID: <437875.patch.d5559d26609f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python313Packages.flametree: add changelog to meta
+Date: Thu, 28 Aug 2025 10:31:18 +0000
+Message-ID: <437875.patch.ff75c009c7b8@nixpkgs.nixlore.dev>
 In-Reply-To: <437875@nixpkgs.nixlore.dev>
 References: <437875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437875/commits/d5559d26609f15ed8c8546252e26ec02082d759f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437875/commits/ff75c009c7b8bfc4583121f6d333c2f598c8b74e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flametree/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/flametree/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/flametree/default.nix b/pkgs/development/python-modules/flametree/default.nix
-index 8070c91bc66e..106d424c9bcc 100644
+index 106d424c9bcc..292659ba3f15 100644
 --- a/pkgs/development/python-modules/flametree/default.nix
 +++ b/pkgs/development/python-modules/flametree/default.nix
-@@ -6,13 +6,14 @@
-   matplotlib,
-   pandas,
-   pytestCheckHook,
-+  setuptools,
-   weasyprint,
- }:
- 
- buildPythonPackage rec {
-   pname = "flametree";
-   version = "0.2.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Edinburgh-Genome-Foundry";
-@@ -21,6 +22,8 @@ buildPythonPackage rec {
-     hash = "sha256-5vtDfGmSX5niMXLnMqmafhq6D1gxhxVS3xbOAvQs3Po=";
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python file and zip operations made easy";
+     homepage = "https://github.com/Edinburgh-Genome-Foundry/Flametree";
++    changelog = "https://github.com/Edinburgh-Genome-Foundry/Flametree/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ prusnak ];
    };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
-     matplotlib
-     pandas
