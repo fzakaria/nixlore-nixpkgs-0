@@ -1,74 +1,69 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] radicle-httpd: use fetchFromRadicle
-Date: Thu, 28 Aug 2025 05:03:22 +0000
-Message-ID: <437784.patch.8ebf0ecc5319@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] radicle-tui: use fetchFromRadicle
+Date: Thu, 28 Aug 2025 05:03:23 +0000
+Message-ID: <437784.patch.04bd70460a06@nixpkgs.nixlore.dev>
 In-Reply-To: <437784@nixpkgs.nixlore.dev>
 References: <437784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/8ebf0ecc5319de54412242fe346b5f729ecc6409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/04bd70460a061d4b85251c298bf255e183592aa8
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ddbbb16715d268ff003ab7b11821cd04bb0b4e2)
+(cherry picked from commit 914c4f23461c546d580675742b0c5bd4f04b4796)
 ---
- pkgs/by-name/ra/radicle-explorer/package.nix |  5 ++---
- pkgs/by-name/ra/radicle-httpd/package.nix    | 12 +++++++-----
- 2 files changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/ra/radicle-tui/package.nix | 10 ++++++----
+ pkgs/by-name/ra/radicle-tui/update.sh   |  9 +++------
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 30eb045a1bff..15686e7c5a94 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -1,7 +1,6 @@
+diff --git a/pkgs/by-name/ra/radicle-tui/package.nix b/pkgs/by-name/ra/radicle-tui/package.nix
+index 46f954274414..0135691e39dd 100644
+--- a/pkgs/by-name/ra/radicle-tui/package.nix
++++ b/pkgs/by-name/ra/radicle-tui/package.nix
+@@ -1,7 +1,7 @@
  {
-   radicle-httpd,
-   fetchFromGitHub,
--  fetchgit,
    lib,
-   buildNpmPackage,
-   writeText,
-@@ -75,9 +74,9 @@ lib.fix (
-       # same repo. For this reason we pin the sources to each other, but due to
-       # radicle-httpd using a more limited sparse checkout we need to carry a
-       # separate hash.
--      src = fetchgit {
--        inherit (radicle-httpd.src) url rev;
-+      src = radicle-httpd.src.override {
-         hash = "sha256-1OhZ0x21NlZIiTPCRpvdUsx5UmeLecTjVzH8DWllPr8=";
-+        sparseCheckout = [ ];
-       };
- 
-       postPatch = ''
-diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
-index d4067fff8029..7ff24edcab0d 100644
---- a/pkgs/by-name/ra/radicle-httpd/package.nix
-+++ b/pkgs/by-name/ra/radicle-httpd/package.nix
-@@ -1,6 +1,6 @@
- {
-   asciidoctor,
+   rustPlatform,
 -  fetchgit,
 +  fetchFromRadicle,
-   git,
-   installShellFiles,
-   lib,
-@@ -16,11 +16,13 @@ rustPlatform.buildRustPackage rec {
-   env.RADICLE_VERSION = version;
+   stdenv,
+   libiconv,
+   zlib,
+@@ -13,9 +13,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-tui";
+   version = "0.6.0";
  
-   # You must update the radicle-explorer source hash when changing this.
 -  src = fetchgit {
--    url = "https://seed.radicle.xyz/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git";
--    rev = "refs/namespaces/z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM/refs/tags/v${version}";
--    hash = "sha256-9rJH4ECqOJ9wnYxCbEFHXo3PlhbPdeOnF+Pf1MzX25c=";
+-    url = "https://seed.radicle.xyz/z39mP9rQAaGmERfUMPULfPUi473tY.git";
+-    rev = "refs/namespaces/z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V/refs/tags/${finalAttrs.version}";
 +  src = fetchFromRadicle {
 +    seed = "seed.radicle.xyz";
-+    repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
-+    node = "z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM";
-+    tag = "v${version}";
-     sparseCheckout = [ "radicle-httpd" ];
-+    hash = "sha256-9rJH4ECqOJ9wnYxCbEFHXo3PlhbPdeOnF+Pf1MzX25c=";
-   };
++    repo = "z39mP9rQAaGmERfUMPULfPUi473tY";
++    node = "z6MkswQE8gwZw924amKatxnNCXA55BMupMmRg7LvJuim2C1V";
++    tag = finalAttrs.version;
+     hash = "sha256-rz9l9GtycqZoROUI6Hn0Fv5Br0YCIrcHlEWLMP4hasQ=";
+     leaveDotGit = true;
+     postFetch = ''
+diff --git a/pkgs/by-name/ra/radicle-tui/update.sh b/pkgs/by-name/ra/radicle-tui/update.sh
+index 2f423909a9de..36a50daf217f 100755
+--- a/pkgs/by-name/ra/radicle-tui/update.sh
++++ b/pkgs/by-name/ra/radicle-tui/update.sh
+@@ -6,13 +6,10 @@ set -euo pipefail
+ dirname="$(dirname "${BASH_SOURCE[0]}")"
  
-   sourceRoot = "${src.name}/radicle-httpd";
+ url=$(nix-instantiate --eval --raw -A radicle-tui.src.url)
+-old_ref=$(nix-instantiate --eval --raw -A radicle-tui.src.rev)
+-new_ref=$(git ls-remote "$url" 'refs/namespaces/*/refs/tags/*' | cut -f2 | tail -1)
++old_node=$(nix-instantiate --eval --raw -A radicle-tui.src.node)
+ 
+-[[ "$old_ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
+-old_node="${BASH_REMATCH[1]}"
+-
+-[[ "$new_ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
++ref=$(git ls-remote "$url" 'refs/namespaces/*/refs/tags/*' | cut -f2 | tail -1)
++[[ "$ref" =~ ^refs/namespaces/([^/]+)/refs/tags/([^/]+)$ ]]
+ new_node="${BASH_REMATCH[1]}"
+ version="${BASH_REMATCH[2]}"
+ 
