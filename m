@@ -1,35 +1,15 @@
-From: "Atemu" <git@atemu.net>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] linux-rpi*: set isLTS
-Date: Thu, 28 Aug 2025 15:41:46 +0000
-Message-ID: <437952.patch.3ecacf46f192@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] [Backport release-25.05] yt-dlp: 2025.08.20 -> 2025.08.22 (#436208)
+Date: Thu, 28 Aug 2025 15:41:47 +0000
+Message-ID: <437952.patch.8812200d3791@nixpkgs.nixlore.dev>
 In-Reply-To: <437952@nixpkgs.nixlore.dev>
 References: <437952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/3ecacf46f1924b866212611642480271610c2825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/8812200d3791ca9fb661e18f9a2eb6d603666016
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are based on 6.6.y
-
-(cherry picked from commit d44a5499d71bd03603377ea1b7905ee6ac746be6)
-(cherry picked from commit fa336d0e0d39f61fff7fae5984bf77d1b63ac454)
----
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index 61dfec4f1a31..5cbcd1ac4515 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -44,6 +44,8 @@ lib.overrideDerivation
-       }
-       // (args.features or { });
- 
-+      isLTS = true;
-+
-       extraMeta =
-         if (rpiVersion < 3) then
-           {
+[nixlore: commit 8812200d3791ca9fb661e18f9a2eb6d603666016 is a merge and has no patch of its own.]
