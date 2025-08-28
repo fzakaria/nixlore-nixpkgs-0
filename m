@@ -1,57 +1,74 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xc: 0.8.5 -> 0.8.6
-Date: Thu, 28 Aug 2025 20:07:35 +0000
-Message-ID: <438011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xc: 0.8.5 -> 0.8.6
+Date: Thu, 28 Aug 2025 20:07:36 +0000
+Message-ID: <438011.patch.0fcf86e24dd3@nixpkgs.nixlore.dev>
+In-Reply-To: <438011@nixpkgs.nixlore.dev>
+References: <438011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438011/commits/0fcf86e24dd3e3ed6034f352e88c0e2112a03b2c
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/joerdav/xc/releases/tag/v0.8.6
-
-https://github.com/joerdav/xc/compare/v0.8.5...v0.8.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xc/xc/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438011
-base-commit: 819fa6d2c9c5534a0d8a739353691ab9d8487aa4
+diff --git a/pkgs/by-name/xc/xc/package.nix b/pkgs/by-name/xc/xc/package.nix
+index d38e8070f544..0fd8c4647601 100644
+--- a/pkgs/by-name/xc/xc/package.nix
++++ b/pkgs/by-name/xc/xc/package.nix
+@@ -6,26 +6,31 @@
+   versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "xc";
+-  version = "0.8.5";
++  version = "0.8.6";
+ 
+   src = fetchFromGitHub {
+     owner = "joerdav";
+     repo = "xc";
+-    tag = "v${version}";
+-    sha256 = "sha256-eaFHK7VsfLSgSJehv4urxq8qMPT+zzs2tRypz4q+MLc=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Q17ldwHp1Wp/u0BkUZiA1pRJaFpo/5iDW011k9qkIEA=";
+   };
+ 
+   vendorHash = "sha256-EbIuktQ2rExa2DawyCamTrKRC1yXXMleRB8/pcKFY5c=";
+ 
++  subPackages = [ "cmd/xc" ];
++
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=main.version=${version}"
++    "-X=main.version=${finalAttrs.version}"
+   ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
++
++  versionCheckProgramArg = "-version";
++
+   doInstallCheck = true;
+   postInstallCheck = ''
+     cp ${./example.md} example.md
+@@ -42,11 +47,11 @@ buildGoModule rec {
+     description = "Markdown defined task runner";
+     mainProgram = "xc";
+     homepage = "https://xcfile.dev/";
+-    changelog = "https://github.com/joerdav/xc/releases/tag/${src.tag}";
++    changelog = "https://github.com/joerdav/xc/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       figsoda
+       joerdav
+     ];
+   };
+-}
++})
