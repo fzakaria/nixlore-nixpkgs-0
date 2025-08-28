@@ -1,55 +1,49 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mealie: add openFirewall option
-Date: Thu, 28 Aug 2025 19:27:26 +0000
-Message-ID: <438001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mealie: add openFirewall option
+Date: Thu, 28 Aug 2025 19:27:27 +0000
+Message-ID: <438001.patch.0fc899c7fcc5@nixpkgs.nixlore.dev>
+In-Reply-To: <438001@nixpkgs.nixlore.dev>
+References: <438001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438001/commits/0fc899c7fcc5180a6fecd5d1f1c9b804bce0045d
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like many other modules in NixOS, the openFirewall option is an easy to use option, that let's you open the port for the service in the firewall.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Like many other modules in NixOS, the openFirewall option is an easy to
+use option, that let's you open the port for the service in the
+firewall.
 ---
+ nixos/modules/services/web-apps/mealie.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438001
-base-commit: 563bfc7b1d0eddb6a75f8d0abc73a1d9f37f6857
+diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+index e692865cb6c2..eef7b0607ffb 100644
+--- a/nixos/modules/services/web-apps/mealie.nix
++++ b/nixos/modules/services/web-apps/mealie.nix
+@@ -26,6 +26,14 @@ in
+       description = "Port on which to serve the Mealie service.";
+     };
+ 
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to open the port in the firewall.
++      '';
++    };
++
+     settings = lib.mkOption {
+       type = with lib.types; attrsOf anything;
+       default = { };
+@@ -103,6 +111,8 @@ in
+       };
+     };
+ 
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
++
+     services.mealie.settings = lib.mkIf cfg.database.createLocally {
+       DB_ENGINE = "postgres";
+       POSTGRES_URL_OVERRIDE = "postgresql://mealie:@/mealie?host=/run/postgresql";
