@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhanko-certvalidator: 0.26.5 -> 0.26.8
-Date: Thu, 28 Aug 2025 19:35:31 +0000
-Message-ID: <437939.merged.1756409731@nixpkgs.nixlore.dev>
-In-Reply-To: <437939@nixpkgs.nixlore.dev>
-References: <437939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.0.25 -> 1.0.26
+Date: Thu, 28 Aug 2025 19:36:24 +0000
+Message-ID: <437923.r3166253068@nixpkgs.nixlore.dev>
+In-Reply-To: <437923@nixpkgs.nixlore.dev>
+References: <437923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437923#pullrequestreview-3166253068
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38d57e13728ccf87a0101c776cfb099dc1739464.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
