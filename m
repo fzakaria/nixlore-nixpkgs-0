@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux
-Date: Thu, 28 Aug 2025 05:48:33 +0000
-Message-ID: <437788.c3231986726@nixpkgs.nixlore.dev>
-In-Reply-To: <437788@nixpkgs.nixlore.dev>
-References: <437788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cmudict: init at 1.1.1
+Date: Thu, 28 Aug 2025 05:55:18 +0000
+Message-ID: <437632.r3163267532@nixpkgs.nixlore.dev>
+In-Reply-To: <437632@nixpkgs.nixlore.dev>
+References: <437632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437788#issuecomment-3231986726
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437632#pullrequestreview-3163267532
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for i686 at this point is extremely best effort, I would not expect this to work consistently or at all.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
