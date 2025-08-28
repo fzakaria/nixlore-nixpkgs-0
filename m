@@ -1,31 +1,34 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] font-cronyx-cyrillic: refactor, move to pkgs/by-name and rename from xorg.fontcronyxcyrillic
-Date: Thu, 28 Aug 2025 20:16:18 +0000
-Message-ID: <438017.patch.5e23f445e5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] font-isas-misc: refactor, move to pkgs/by-name and rename from xorg.fontisasmisc
+Date: Thu, 28 Aug 2025 20:16:19 +0000
+Message-ID: <438017.patch.191109e0d90e@nixpkgs.nixlore.dev>
 In-Reply-To: <438017@nixpkgs.nixlore.dev>
 References: <438017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438017/commits/5e23f445e5d81021389cdae7449e143cd3811a5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438017/commits/191109e0d90ec68854a894499607ba1bd6945e9d
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this doesn't change the output of the package
+relevant changes:
+- remove some unneeded deps and configureFlags
+
+the package output doesn't change
 ---
- .../fo/font-cronyx-cyrillic/package.nix       | 45 +++++++++++++++++++
+ pkgs/by-name/fo/font-isas-misc/package.nix    | 45 +++++++++++++++++++
  pkgs/servers/x11/xorg/default.nix             | 42 +----------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
  4 files changed, 49 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-cronyx-cyrillic/package.nix
+ create mode 100644 pkgs/by-name/fo/font-isas-misc/package.nix
 
-diff --git a/pkgs/by-name/fo/font-cronyx-cyrillic/package.nix b/pkgs/by-name/fo/font-cronyx-cyrillic/package.nix
+diff --git a/pkgs/by-name/fo/font-isas-misc/package.nix b/pkgs/by-name/fo/font-isas-misc/package.nix
 new file mode 100644
-index 000000000000..449f10bc3ae1
+index 000000000000..e098e7d3857d
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-cronyx-cyrillic/package.nix
++++ b/pkgs/by-name/fo/font-isas-misc/package.nix
 @@ -0,0 +1,45 @@
 +{
 +  lib,
@@ -36,12 +39,12 @@ index 000000000000..449f10bc3ae1
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-cronyx-cyrillic";
++  pname = "font-isas-misc";
 +  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/font-cronyx-cyrillic-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-3AeBzg3L/9v2quGgAXOhNAP5Kw3pJbylqeEX5OLWt4k=";
++    url = "mirror://xorg/individual/font/font-isas-misc-${finalAttrs.version}.tar.xz";
++    hash = "sha256-R+WVu+baREufb8qiZTmrx7oZieI6+mzcSeIuSEzEOPw=";
 +  };
 +
 +  strictDeps = true;
@@ -65,39 +68,39 @@ index 000000000000..449f10bc3ae1
 +  };
 +
 +  meta = {
-+    description = "Cronyx pcf fonts";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/cronyx-cyrillic";
-+    license = lib.licenses.cronyx;
++    description = "Isas Fangsong ti & Song ti pcf fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/isas-misc";
++    license = lib.licenses.hpnd;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index c03863a205d9..cc42b60448d2 100644
+index cc42b60448d2..4154351c639f 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -10,6 +10,7 @@
-   font-alias,
-   font-bh-ttf,
+@@ -12,6 +12,7 @@
    font-bh-type1,
-+  font-cronyx-cyrillic,
+   font-cronyx-cyrillic,
    font-encodings,
++  font-isas-misc,
    font-mutt-misc,
    font-util,
-@@ -140,6 +141,7 @@ self: with self; {
-   fontalias = font-alias;
+   gccmakedep,
+@@ -142,6 +143,7 @@ self: with self; {
    fontbhttf = font-bh-ttf;
    fontbhtype1 = font-bh-type1;
-+  fontcronyxcyrillic = font-cronyx-cyrillic;
+   fontcronyxcyrillic = font-cronyx-cyrillic;
++  fontisasmisc = font-isas-misc;
    fontmuttmisc = font-mutt-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
-@@ -672,46 +674,6 @@ self: with self; {
+@@ -832,46 +834,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fontcronyxcyrillic = callPackage (
+-  fontisasmisc = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -108,12 +111,12 @@ index c03863a205d9..cc42b60448d2 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "font-cronyx-cyrillic";
+-      pname = "font-isas-misc";
 -      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/font-cronyx-cyrillic-1.0.4.tar.xz";
--        sha256 = "12dpsvif85z1m6jvq9g91lmzj0rll5rh3871mbvdpzyb1p7821yw";
+-        url = "mirror://xorg/individual/font/font-isas-misc-1.0.4.tar.xz";
+-        sha256 = "1z1qqi64hbp297f6ryiswa4ikfn7mcwnb8nadyglni6swsxrbra7";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -137,37 +140,37 @@ index c03863a205d9..cc42b60448d2 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontcursormisc = callPackage (
+   fontjismisc = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9975b4053e15..d44ac181bb5d 100755
+index d44ac181bb5d..8981b126406f 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -326,6 +326,7 @@ print OUT <<EOF;
-   font-alias,
-   font-bh-ttf,
+@@ -328,6 +328,7 @@ print OUT <<EOF;
    font-bh-type1,
-+  font-cronyx-cyrillic,
+   font-cronyx-cyrillic,
    font-encodings,
++  font-isas-misc,
    font-mutt-misc,
    font-util,
-@@ -456,6 +457,7 @@ self: with self; {
-   fontalias = font-alias;
+   gccmakedep,
+@@ -458,6 +459,7 @@ self: with self; {
    fontbhttf = font-bh-ttf;
    fontbhtype1 = font-bh-type1;
-+  fontcronyxcyrillic = font-cronyx-cyrillic;
+   fontcronyxcyrillic = font-cronyx-cyrillic;
++  fontisasmisc = font-isas-misc;
    fontmuttmisc = font-mutt-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index b9f495cf71f5..242e07503291 100644
+index 242e07503291..709cc1c5d8a4 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -97,7 +97,6 @@ mirror://xorg/individual/font/font-bitstream-75dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bitstream-100dpi-1.0.4.tar.xz
- mirror://xorg/individual/font/font-bitstream-speedo-1.0.2.tar.gz
- mirror://xorg/individual/font/font-bitstream-type1-1.0.4.tar.xz
--mirror://xorg/individual/font/font-cronyx-cyrillic-1.0.4.tar.xz
- mirror://xorg/individual/font/font-cursor-misc-1.0.4.tar.xz
+@@ -101,7 +101,6 @@ mirror://xorg/individual/font/font-cursor-misc-1.0.4.tar.xz
  mirror://xorg/individual/font/font-daewoo-misc-1.0.4.tar.xz
  mirror://xorg/individual/font/font-dec-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-ibm-type1-1.0.4.tar.xz
+-mirror://xorg/individual/font/font-isas-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-jis-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-micro-misc-1.0.4.tar.xz
+ mirror://xorg/individual/font/font-misc-cyrillic-1.0.4.tar.xz
