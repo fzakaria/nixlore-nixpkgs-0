@@ -1,17 +1,16 @@
-From: "themadbit" <themadbit@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptpad: 2025.3.0 -> 2025.6.0
-Date: Thu, 28 Aug 2025 09:11:37 +0000
-Message-ID: <434721.c3232636911@nixpkgs.nixlore.dev>
-In-Reply-To: <434721@nixpkgs.nixlore.dev>
-References: <434721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Thu, 28 Aug 2025 11:08:18 +0000
+Message-ID: <434941.c3233051920@nixpkgs.nixlore.dev>
+In-Reply-To: <434941@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434721#issuecomment-3232636911
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#issuecomment-3233051920
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @martinetd 
-
-I have addressed most of the comments. What do you reckon should be the next steps and maybe implementation notes to get this merged? :)
+Yes. The idea is, precisely, build Emacs with no graphical dependencies besides good old terminal.
+This `noGui` flag is a generalization of `emacs-nox` flavor, given that Emacs supports other window toolkits (MS Windows, Mac and even BeOS), and arguably no one expects to, say, run emacs-nox in Haiku and ends with a graphical interface.
