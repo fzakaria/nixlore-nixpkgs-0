@@ -1,59 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.23 -> 0.11.24
-Date: Thu, 28 Aug 2025 21:07:03 +0000
-Message-ID: <438030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.orbax-checkpoint: 0.11.23 -> 0.11.24
+Date: Thu, 28 Aug 2025 21:07:04 +0000
+Message-ID: <438030.patch.4516f8e8066c@nixpkgs.nixlore.dev>
+In-Reply-To: <438030@nixpkgs.nixlore.dev>
+References: <438030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438030/commits/4516f8e8066ca5ae6b8fb20c56858596e7a3fd2d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/google/orbax/compare/v0.11.23...v0.11.24
+
 Changelog: https://github.com/google/orbax/blob/v0.11.24/checkpoint/CHANGELOG.md
-
-cc @fabaff
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/orbax-checkpoint/default.nix           | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438030
-base-commit: 64aedcda0d44d90f941c38574f404c5ebb8196a9
+diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+index 3cd50a43bd36..39ab30636369 100644
+--- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
++++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+@@ -36,14 +36,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "orbax-checkpoint";
+-  version = "0.11.23";
++  version = "0.11.24";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "orbax";
+     tag = "v${version}";
+-    hash = "sha256-bP6gkHxbWraXCjnSPntYKFCU0qjT9trXwnrP9pI/93k=";
++    hash = "sha256-B01m7jnmkxe2/VHhi+U0XDCwPornTi34v8cY/BBpftg=";
+   };
+ 
+   sourceRoot = "${src.name}/checkpoint";
+@@ -107,6 +107,10 @@ buildPythonPackage rec {
+     # https://github.com/google/orbax/issues/1580
+     "orbax/checkpoint/experimental/emergency/"
+ 
++    # E   FileNotFoundError: [Errno 2] No such file or directory:
++    # '/build/absl_testing/DefaultSnapshotTest/runTest/root/path/to/source/data.txt'
++    "orbax/checkpoint/_src/path/snapshot/snapshot_test.py"
++
+     # Circular dependency flax
+     "orbax/checkpoint/_src/metadata/empty_values_test.py"
+     "orbax/checkpoint/_src/metadata/tree_rich_types_test.py"
