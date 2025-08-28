@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorcode: 0.7.7 -> 0.7.14
-Date: Thu, 28 Aug 2025 00:34:35 +0000
-Message-ID: <436054.r3162453133@nixpkgs.nixlore.dev>
-In-Reply-To: <436054@nixpkgs.nixlore.dev>
-References: <436054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins: Apply hardening options
+Date: Thu, 28 Aug 2025 02:03:56 +0000
+Message-ID: <435751.c3231173911@nixpkgs.nixlore.dev>
+In-Reply-To: <435751@nixpkgs.nixlore.dev>
+References: <435751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436054#pullrequestreview-3162453133
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435751#issuecomment-3231173911
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't remember needing `wheel` in any other packages, why here?
+@ofborg test jenkins
