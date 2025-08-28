@@ -1,27 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xrootd: 5.8.1 -> 5.8.4
-Date: Thu, 28 Aug 2025 05:38:06 +0000
-Message-ID: <437710.rc2306233588@nixpkgs.nixlore.dev>
-In-Reply-To: <437710.patch.dc473d502039@nixpkgs.nixlore.dev>
-References: <437710@nixpkgs.nixlore.dev> <437710.patch.dc473d502039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.2.1 -> 3.3.0
+Date: Thu, 28 Aug 2025 05:44:11 +0000
+Message-ID: <437716.r3163247241@nixpkgs.nixlore.dev>
+In-Reply-To: <437716@nixpkgs.nixlore.dev>
+References: <437716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437710#discussion_r2306233588
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437716#pullrequestreview-3163247241
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
-> @@ -25,50 +27,64 @@
-> [...]
->      tag = version;
-> -    hash = "sha256-PZ6g/ILs1ed+lxcH2GyV1YJyJqLgYb5/xQ31OXiXnBU=";
-> +    hash = "sha256-/uA1PfP5K/Z22QcqQKez70dQJ4lTOLiQHQwEi1mkLPo=";
->    };
-> +in
-> +buildPythonPackage {
-> +  pname = "rucio";
-> +  inherit version src;
+Approved.
 
-Why revert from using `rec`?
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
