@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 3.3.13 -> 3.4.6
-Date: Thu, 28 Aug 2025 17:32:03 +0000
-Message-ID: <436033.c3234352466@nixpkgs.nixlore.dev>
-In-Reply-To: <436033@nixpkgs.nixlore.dev>
-References: <436033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rfk101py: init at 0.0.1
+Date: Thu, 28 Aug 2025 20:05:21 +0000
+Message-ID: <435800.merged.1756411521@nixpkgs.nixlore.dev>
+In-Reply-To: <435800@nixpkgs.nixlore.dev>
+References: <435800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436033#issuecomment-3234352466
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435800
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I missed that they relabeled 3.4.6 from a release to a pre-release, sorry about that!
+Merged into master as c1a807fcc606d7d527dc1849c9603a8f7dd229f6.
