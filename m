@@ -1,50 +1,172 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cypress: 14.5.4 -> 15.19.0
-Date: Thu, 28 Aug 2025 12:05:36 +0000
-Message-ID: <437895.patch.e949f19015a9@nixpkgs.nixlore.dev>
-In-Reply-To: <437895@nixpkgs.nixlore.dev>
-References: <437895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrootd: 5.8.1 -> 5.8.4
+Date: Thu, 28 Aug 2025 12:09:11 +0000
+Message-ID: <437710.c3233243682@nixpkgs.nixlore.dev>
+In-Reply-To: <437710@nixpkgs.nixlore.dev>
+References: <437710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437895/commits/e949f19015a9981dfcffa1961a34a32d7b4475e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437710#issuecomment-3233243682
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cypress/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cy/cypress/package.nix b/pkgs/by-name/cy/cypress/package.nix
-index 8673e221f023..9d614b677e0b 100644
---- a/pkgs/by-name/cy/cypress/package.nix
-+++ b/pkgs/by-name/cy/cypress/package.nix
-@@ -19,15 +19,15 @@ let
-   availableBinaries = {
-     x86_64-linux = {
-       platform = "linux-x64";
--      hash = "sha256-oCTpVD7W1NHWD0nJBrgtmWZZozbcJeAfr7mn/JjqdcM=";
-+      hash = "sha256-RkuHmZWKQOQKERQ/b86oIYF8QAd90tanzkREtKoj7eM=";
-     };
-     aarch64-linux = {
-       platform = "linux-arm64";
--      hash = "sha256-MIUVhWkfKN5056jhHN31h4dBcTHJI0iX+I2RbkNI80I=";
-+      hash = "sha256-me1xSE0Laa+3cfQ5Vx17pZZ8z3BtUU9SnOYWcuA26R4=";
-     };
-     aarch64-darwin = {
-       platform = "darwin-arm64";
--      hash = "sha256-8qvMsC+tRKK12jC2r1A54kS/PZ6q+sErvLvTkse6Kn4=";
-+      hash = "sha256-3ZPSwjLFUG8QaIsj7XgvwrA4TTXm3StGdSTd3qg0TJ4=";
-     };
-   };
-   inherit (stdenv.hostPlatform) system;
-@@ -37,7 +37,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cypress";
--  version = "14.5.4";
-+  version = "15.19.0";
- 
-   src = fetchzip {
-     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437710`
+Commit: `dc473d50203936f0ec0c76d38385b14dd9ca4116`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- apfelgrid
+- applgrid
+- herwig
+- xfitter
+
+  :white_check_mark: 40 packages built:
+
+- gfal2
+- gfal2-util (python313Packages.gfal2-util)
+- gfal2-util.dist (python313Packages.gfal2-util.dist)
+- hepmc3
+- ns-3
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+- python312Packages.hepmc3
+- python312Packages.rivet
+- python312Packages.root
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- python313Packages.fsspec-xrootd
+- python313Packages.fsspec-xrootd.dist
+- python313Packages.gfal2-python
+- python313Packages.gfal2-python.dist
+- python313Packages.hepmc3
+- rivet (python313Packages.rivet)
+- python313Packages.root
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- python313Packages.xrootd
+- python313Packages.xrootd.dist
+- root
+- root.debug
+- thepeg
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root
+
+---
+### `aarch64-darwin`
+
+  :x: 3 packages failed to build:
+
+- apfelgrid
+- applgrid
+- xfitter
+
+  :white_check_mark: 37 packages built:
+
+- gfal2
+- gfal2-util (python313Packages.gfal2-util)
+- gfal2-util.dist (python313Packages.gfal2-util.dist)
+- hepmc3
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+- python312Packages.hepmc3
+- python312Packages.rivet
+- python312Packages.root
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- python313Packages.fsspec-xrootd
+- python313Packages.fsspec-xrootd.dist
+- python313Packages.gfal2-python
+- python313Packages.gfal2-python.dist
+- python313Packages.hepmc3
+- rivet (python313Packages.rivet)
+- python313Packages.root
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- python313Packages.xrootd
+- python313Packages.xrootd.dist
+- root
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root
+
+---
+### `x86_64-darwin`
+
+  :x: 3 packages failed to build:
+
+- apfelgrid
+- applgrid
+- xfitter
+
+  :white_check_mark: 38 packages built:
+
+- gfal2
+- gfal2-util (python313Packages.gfal2-util)
+- gfal2-util.dist (python313Packages.gfal2-util.dist)
+- hepmc3
+- ns-3
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+- python312Packages.hepmc3
+- python312Packages.rivet
+- python312Packages.root
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- python313Packages.fsspec-xrootd
+- python313Packages.fsspec-xrootd.dist
+- python313Packages.gfal2-python
+- python313Packages.gfal2-python.dist
+- python313Packages.hepmc3
+- rivet (python313Packages.rivet)
+- python313Packages.root
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- python313Packages.xrootd
+- python313Packages.xrootd.dist
+- root
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root
