@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-policy-agent: 1.7.1 -> 1.8.0
-Date: Thu, 28 Aug 2025 17:59:07 +0000
-Message-ID: <437982.patch.36ac3d918606@nixpkgs.nixlore.dev>
-In-Reply-To: <437982@nixpkgs.nixlore.dev>
-References: <437982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuspell: build man pages in separate derivation
+Date: Thu, 28 Aug 2025 17:59:41 +0000
+Message-ID: <437567.c3234439063@nixpkgs.nixlore.dev>
+In-Reply-To: <437567@nixpkgs.nixlore.dev>
+References: <437567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437982/commits/36ac3d918606c4d8289f3f4820ab3299d86e2c61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437567#issuecomment-3234439063
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-policy-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I agree this is a bit dirty, but if it actually works it might be quite nice. In fact now I am fantasizing about converting the .doc output and .bin outputs of all haskellPackages into separate derivations. 😆
 
-diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
-index 5d64c5f081af..6b72eced3727 100644
---- a/pkgs/by-name/op/open-policy-agent/package.nix
-+++ b/pkgs/by-name/op/open-policy-agent/package.nix
-@@ -14,13 +14,13 @@ assert
- 
- buildGoModule (finalAttrs: {
-   pname = "open-policy-agent";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FFJiw2OE5mTFyjOdMoau8Ix8Q+id5hIpCeQaUua1IKg=";
-+    hash = "sha256-U8LP85Qpl6G1O2UcmlXxOTohPUts0IcmTLWNYOHrTlY=";
-   };
- 
-   vendorHash = null;
+This is definitely one of those things that works 100% exactly as it should (provides an "output" for linking `.man` as needed, exposes a top-level attribute for caching via hydra), but it's going through an attribute that nobody would ever have thought to use. I'm okay with this getting merged, but now I kind of wonder if maybe there could be a change to `mkDerivation` to allow `outputs` to work exactly like this, but without needing to use `passthru`.
