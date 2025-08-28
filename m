@@ -1,15 +1,15 @@
-From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aider-chat: ImportError: cannot import name '_imaging' from 'PIL'
-Date: Thu, 28 Aug 2025 09:44:20 +0000
-Message-ID: <437839.c3232762712@nixpkgs.nixlore.dev>
-In-Reply-To: <437839@nixpkgs.nixlore.dev>
-References: <437839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.124.0 -> 2.126.0
+Date: Thu, 28 Aug 2025 09:46:51 +0000
+Message-ID: <437736.merged.1756374411@nixpkgs.nixlore.dev>
+In-Reply-To: <437736@nixpkgs.nixlore.dev>
+References: <437736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437839#issuecomment-3232762712
-X-GitHub-Login: alexanderkjeldaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437736
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue seems to be related to aider-chat using the pillow package version for python 3.13 instead of for python 3.12
+Merged into master as b0bf8a2a873d0787846849ff85c56e8c44f360e9.
