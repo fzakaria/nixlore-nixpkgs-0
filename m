@@ -1,19 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet{,-gtk}: move to by-name
-Date: Thu, 28 Aug 2025 01:49:37 +0000
-Message-ID: <437648.r3162718246@nixpkgs.nixlore.dev>
-In-Reply-To: <437648@nixpkgs.nixlore.dev>
-References: <437648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
+Date: Thu, 28 Aug 2025 01:49:41 +0000
+Message-ID: <437747.c3231075030@nixpkgs.nixlore.dev>
+In-Reply-To: <437747@nixpkgs.nixlore.dev>
+References: <437747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437648#pullrequestreview-3162718246
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437747#issuecomment-3231075030
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Please add `backport release-25.05` label.
