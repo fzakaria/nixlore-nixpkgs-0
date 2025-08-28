@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] font-adobe-{100dpi,75dpi,utopia-{100dpi,75dpi,type1}}: refactor, move to pkgs/by-name & rename from xorg namespace
-Date: Thu, 28 Aug 2025 13:21:32 +0000
-Message-ID: <437110.merged.1756387292@nixpkgs.nixlore.dev>
-In-Reply-To: <437110@nixpkgs.nixlore.dev>
-References: <437110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMix: support for MIX_TARGET
+Date: Thu, 28 Aug 2025 13:32:44 +0000
+Message-ID: <437325.rc2307435545@nixpkgs.nixlore.dev>
+In-Reply-To: <437325.patch.6a2ab79946bf@nixpkgs.nixlore.dev>
+References: <437325@nixpkgs.nixlore.dev> <437325.patch.6a2ab79946bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437110
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437325#discussion_r2307435545
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9ef0609cf31fccaeb2811d939929bba677231e99.
+> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+> @@ -51,6 +52,8 @@ let
+>          inherit version src;
+>  
+>          MIX_ENV = mixEnv;
+> +        MIX_TARGET = mixTarget;
+> +        MIX_BUILD_PREFIX = (if mixTarget == "host" then "" else "${mixTarget}_") + "${mixEnv}";
+
+```suggestion
+        MIX_BUILD_PREFIX = (lib.optionalString (mixTarget != "host") "${mixTarget}_") + "${mixEnv}";
+```
+
+A bit too much of a nit to block on, but this is an alternative here.
