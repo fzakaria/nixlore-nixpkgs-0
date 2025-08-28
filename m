@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pokete: 0.9.1 -> 0.9.2
-Date: Thu, 28 Aug 2025 11:22:59 +0000
-Message-ID: <437886.patch.06c1afdd3c10@nixpkgs.nixlore.dev>
-In-Reply-To: <437886@nixpkgs.nixlore.dev>
-References: <437886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.mkDerivation: delay stdenv.cc checks
+Date: Thu, 28 Aug 2025 11:27:41 +0000
+Message-ID: <437867.rc2307115495@nixpkgs.nixlore.dev>
+In-Reply-To: <437867.rc2307094189@nixpkgs.nixlore.dev>
+References: <437867@nixpkgs.nixlore.dev> <437867.rc2307094189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437886/commits/06c1afdd3c101b08c265d041dcc542229eaf5255
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437867#discussion_r2307115495
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pokete/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
+> @@ -77,6 +86,13 @@ lib.makeOverridable (
+>  
+>          # don't set filesystem flags that require root
+>          NO_FSCHG = "yes";
+> +
+> +        HAVE_LLVM = lib.optionalString stdenv'.cc.isClang or false (
 
-diff --git a/pkgs/by-name/po/pokete/package.nix b/pkgs/by-name/po/pokete/package.nix
-index 20ab91317222..1a72ecf8fee2 100644
---- a/pkgs/by-name/po/pokete/package.nix
-+++ b/pkgs/by-name/po/pokete/package.nix
-@@ -9,7 +9,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pokete";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   format = "other";
- 
-@@ -17,7 +17,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "lxgr-linux";
-     repo = "pokete";
-     tag = version;
--    sha256 = "sha256-T18908Einsgful8hYMVHl0cL4sIYFvhpy0MbLIcVhxs=";
-+    sha256 = "sha256-8GQWAymDRQLKQvUnaWAy69Cb+7h5RKd3opkwrUn0Ya4=";
-   };
- 
-   pythonPath = with python3.pkgs; [
+I don't really like adding extra parens — I'd rather somebody be surprised and learn something about how Nix works that will help them in future, especially since there's not really any other plausible reading in this case.
