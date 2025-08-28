@@ -1,27 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/eval: allow local comparison with rebuilds
-Date: Thu, 28 Aug 2025 15:53:54 +0000
-Message-ID: <437934.rc2307855564@nixpkgs.nixlore.dev>
-In-Reply-To: <437934.rc2307768315@nixpkgs.nixlore.dev>
-References: <437934@nixpkgs.nixlore.dev> <437934.rc2307768315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.05] Kernel updates for 2025-08-28
+Date: Thu, 28 Aug 2025 15:54:23 +0000
+Message-ID: <437957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#discussion_r2307855564
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/README.md b/ci/eval/README.md
-> @@ -2,25 +2,46 @@
-> [...]
-> -- `chunkSize`: The number of attributes that are evaluated simultaneously on a single core.
-> +- `--arg chunkSize`: The number of attributes that are evaluated simultaneously on a single core.
->    Lowering this decreases memory usage at the cost of increased evaluation time.
->    If this is too high, there won't be enough chunks to process them in parallel, and will also increase evaluation time.
-> -- `evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
-> +  The default is 5000.
-> +  Example: `--arg chunkSize 10000`
-> +- `--arg evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
+Bot-based backport to `release-25.05`, triggered by a label in #437955.
 
-It might be the same set of folks. 😬
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437957
+base-commit: 89629da57e5bdbfbeb676fdb202e5652dff61057
