@@ -1,16 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types: introduce a `fileset` type
-Date: Thu, 28 Aug 2025 16:59:06 +0000
-Message-ID: <428293.c3234259988@nixpkgs.nixlore.dev>
-In-Reply-To: <428293@nixpkgs.nixlore.dev>
-References: <428293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: add archiveReproducibilityWorkaround option
+Date: Thu, 28 Aug 2025 23:12:23 +0000
+Message-ID: <428377.c3235210314@nixpkgs.nixlore.dev>
+In-Reply-To: <428377@nixpkgs.nixlore.dev>
+References: <428377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428293#issuecomment-3234259988
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428377#issuecomment-3235210314
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but could you squash/amend the commits so that the `lib.fileset` commits have the right formatting from the get go, and `lib.types.fileset` is in one commit?
-(If that's a hassle, I guess re-committing with `git add --patch` might be an option, as they seem not to overlap?)
+I'm just scared of this PR in general. `export-subst` is pretty cursed. Archives which depend on it are cursed.
+
+I would prefer (in general) that these sorts of features are turned off at some high level, and then when that choice to opt out becomes a problem, we make a specific fetcher for the specific problem at hand. That causes me much less fear.
