@@ -1,93 +1,97 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pyseq-align: init at v1.0.2
-Date: Thu, 28 Aug 2025 20:15:31 +0000
-Message-ID: <438016.patch.799ffd88780a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.ngs-tools: init at 1.8.6
+Date: Thu, 28 Aug 2025 20:15:32 +0000
+Message-ID: <438016.patch.05f4f5c0a91c@nixpkgs.nixlore.dev>
 In-Reply-To: <438016@nixpkgs.nixlore.dev>
 References: <438016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016/commits/799ffd88780a850d909ff75a28b6fff6eead2413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016/commits/05f4f5c0a91c6bc637099563abfff522435bce5d
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyseq-align/default.nix    | 54 +++++++++++++++++++
+ .../python-modules/ngs-tools/default.nix      | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyseq-align/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ngs-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/pyseq-align/default.nix b/pkgs/development/python-modules/pyseq-align/default.nix
+diff --git a/pkgs/development/python-modules/ngs-tools/default.nix b/pkgs/development/python-modules/ngs-tools/default.nix
 new file mode 100644
-index 000000000000..33ace70fbc8c
+index 000000000000..d802ed425237
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyseq-align/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/ngs-tools/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  cython,
-+  libdeflate,
 +  setuptools,
 +  pytestCheckHook,
++  joblib,
++  numba,
++  numpy,
++  pysam,
++  shortuuid,
++  tqdm,
++  typing-extensions,
++  pyseq-align,
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyseq-align";
-+  version = "1.0.2";
++  pname = "ngs-tools";
++  version = "1.8.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
++    repo = "ngs-tools";
 +    owner = "Lioscro";
-+    repo = "pyseq-align";
 +    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-r7d/HmN3JPQgQiRzRJMFdSGspGWDvmnEM7EPPt1ecbQ=";
++    hash = "sha256-w0BQtLcoBvoIzfwRG1YWgviFrQAj1w8Katx5SSrqbps=";
 +  };
 +
 +  build-system = [
-+    cython
 +    setuptools
 +  ];
 +
-+  pythonImportsCheck = "pyseq_align";
++  pythonImportsCheck = "ngs_tools";
 +
-+  preCheck = ''
-+    rm pyseq_align/__init__.py
-+  '';
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  dependencies = [
++    joblib
++    numba
++    numpy
++    pysam
++    shortuuid
++    tqdm
++    typing-extensions
++    pyseq-align
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python interface for the seq-align C library";
-+    longDescription = ''
-+      Seq-align is an implementations of optimal local (Smith-Waterman) and
-+      global (Needleman-Wunsch) alignment algorithms. pyseq-align wraps these,
-+      which enables efficient bioinformatics sequence alignment in Python.
-+    '';
-+    downloadPage = "https://github.com/Lioscro/pyseq-align";
-+    homepage = "https://pysam.readthedocs.io";
++    description = "Reusable tools for working with next-generation sequencing (NGS) data";
++    downloadPage = "https://github.com/Lioscro/ngs-tools";
++    homepage = "https://ngs-tools.readthedocs.io";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.kupac ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d08f34e023de..fa3f5683d8f8 100644
+index fa3f5683d8f8..04a499dfc8d6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14909,6 +14909,8 @@ self: super: with self; {
+@@ -11022,6 +11022,8 @@ self: super: with self; {
  
-   pysenz = callPackage ../development/python-modules/pysenz { };
+   nglview = callPackage ../development/python-modules/nglview { };
  
-+  pyseq-align = callPackage ../development/python-modules/pyseq-align { };
++  ngs-tools = callPackage ../development/python-modules/ngs-tools { };
 +
-   pysequoia = callPackage ../development/python-modules/pysequoia { };
+   nh3 = callPackage ../development/python-modules/nh3 { };
  
-   pyserial = callPackage ../development/python-modules/pyserial { };
+   nhc = callPackage ../development/python-modules/nhc { };
