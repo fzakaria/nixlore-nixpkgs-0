@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] why3: 1.8.0 -> 1.8.1
-Date: Thu, 28 Aug 2025 07:13:35 +0000
-Message-ID: <437818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] why3: 1.8.0 -> 1.8.1
+Date: Thu, 28 Aug 2025 07:13:36 +0000
+Message-ID: <437818.patch.2c2d940b0739@nixpkgs.nixlore.dev>
+In-Reply-To: <437818@nixpkgs.nixlore.dev>
+References: <437818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437818/commits/2c2d940b073962d3d1cd55503fd8f490837c9a9d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #415726.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f9e8eace8a018040cec58ebc2a8df912b8eef259)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/437818
-base-commit: 4d4006c39d04985f138e2929d220936ca6350dcb
+ pkgs/applications/science/logic/why3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index 93cff7b35fde..141bdcb9c306 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -8,7 +8,7 @@
+   rubber,
+   hevea,
+   emacs,
+-  version ? "1.8.0",
++  version ? "1.8.1",
+   ideSupport ? true,
+   wrapGAppsHook3,
+ }:
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     url = "https://why3.gitlabpages.inria.fr/releases/${pname}-${version}.tar.gz";
+     hash =
+       {
+-        "1.8.0" = "sha256-gDe4OI0AuoYmJSCg/SMRQYcgelX/SM28ClQfKhnw88E=";
++        "1.8.1" = "sha256-RSj89bP8ZBdTQM7x5cpJTsk55SIXlc2SXMQj6Q1GFW8=";
+         "1.7.2" = "sha256-VaSG/FiO2MDdSSFXGJJrIylQx0LPwtT8AF7TpPVZhCQ=";
+         "1.6.0" = "sha256-hFvM6kHScaCtcHCc6Vezl9CR7BFbiKPoTEh7kj0ZJxw=";
+       }
