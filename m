@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.3.0 -> 2.5.1
-Date: Thu, 28 Aug 2025 16:57:57 +0000
-Message-ID: <437970.patch.ee21851d0e89@nixpkgs.nixlore.dev>
-In-Reply-To: <437970@nixpkgs.nixlore.dev>
-References: <437970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alistral: build with all features
+Date: Thu, 28 Aug 2025 17:02:23 +0000
+Message-ID: <437898.r3165736595@nixpkgs.nixlore.dev>
+In-Reply-To: <437898@nixpkgs.nixlore.dev>
+References: <437898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437970/commits/ee21851d0e89f12bfac3707b3c5818f5ee140a79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437898#pullrequestreview-3165736595
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index bf4264e540b4..c1fc05d023a9 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.3.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-wbkjLPaQFfAQmWtWVZ5U6PslaO7XvuuvU1yjlgaiKwQ=";
-+    hash = "sha256-yjMhWP/AtjFKhbvSR4RzYD6vedc+OgqPU7bTWrNqtmo=";
-   };
- 
--  npmDepsHash = "sha256-OesAv8y2FWWJsNS4ms/B65cbJ7jEwnuQLVUb8zm1oSQ=";
-+  npmDepsHash = "sha256-wnr1MO0DN+2rKjmM75V3m1oOVczfDslOtULn/tLbRzM=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Thanks for taking notice and fixing it for nixpkgs.
+
+> I added myself as a maintainer as I will try to update it when I do an alistral release, but if I don't know how to fix the build, I won't do anything
+
+That's fine, do as much as you want and can. I regularly check if the packages I maintain are out of date and will update them, including fixing build issues. Also, feel free to ping/message me if you have any issues.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
