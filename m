@@ -1,31 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowbar: unstable-2020-04-23 -> 4.2
-Date: Thu, 28 Aug 2025 04:35:44 +0000
-Message-ID: <437781.patch.3aa427fe4469@nixpkgs.nixlore.dev>
-In-Reply-To: <437781@nixpkgs.nixlore.dev>
-References: <437781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opensearch-py: fix build by cherrypicking upstream fix commit
+Date: Thu, 28 Aug 2025 04:39:22 +0000
+Message-ID: <437778.c3231853114@nixpkgs.nixlore.dev>
+In-Reply-To: <437778@nixpkgs.nixlore.dev>
+References: <437778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437781/commits/3aa427fe44691b5d6c24907845a6e7133f014ae2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437778#issuecomment-3231853114
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crowbar/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crowbar/package.nix b/pkgs/by-name/cr/crowbar/package.nix
-index a70ad5032a5f..b5f69eae723f 100644
---- a/pkgs/by-name/cr/crowbar/package.nix
-+++ b/pkgs/by-name/cr/crowbar/package.nix
-@@ -10,7 +10,7 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "crowbar";
--  version = "unstable-2020-04-23";
-+  version = "4.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437778`
+Commit: `fc07cb429368eb276b15ff17a61889512214f2fd`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- parsedmarc
+- parsedmarc.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python313Packages.awswrangler
+- python313Packages.awswrangler.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.opensearch-py
+- python312Packages.opensearch-py.dist
+- python313Packages.opensearch-py
+- python313Packages.opensearch-py.dist
