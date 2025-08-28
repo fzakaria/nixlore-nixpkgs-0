@@ -1,27 +1,42 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/eval: allow local comparison with rebuilds
-Date: Thu, 28 Aug 2025 15:51:41 +0000
-Message-ID: <437934.rc2307850353@nixpkgs.nixlore.dev>
-In-Reply-To: <437934.rc2307817916@nixpkgs.nixlore.dev>
-References: <437934@nixpkgs.nixlore.dev> <437934.rc2307817916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.primer3: add distutils
+Date: Thu, 28 Aug 2025 15:52:48 +0000
+Message-ID: <437875.c3234058137@nixpkgs.nixlore.dev>
+In-Reply-To: <437875@nixpkgs.nixlore.dev>
+References: <437875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437934#discussion_r2307850353
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437875#issuecomment-3234058137
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/README.md b/ci/eval/README.md
-> @@ -2,25 +2,46 @@
-> [...]
->  Note that 16GB memory is the recommended minimum, while with less than 8GB memory evaluation time suffers greatly.
-> +
-> +## Local eval with rebuilds / comparison
-> +
-> +To compare two commits locally, first run the following on the baseline commit:
-> +
-> +```
-> +BASELINE=$(nix-build ci -A eval.all --no-out-link)
+## `nixpkgs-review` result
 
-True. But it's also used above, in the second one of the "basic" commands. And there it doesn't make sense at all.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437875`
+Commit: `d4728a0a68aba2a233882cb9a347f86074dcb406`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.dnachisel
+- python312Packages.dnachisel.dist
+- python312Packages.flametree
+- python312Packages.flametree.dist
+- python312Packages.primer3
+- python312Packages.primer3.dist
+- python312Packages.python-codon-tables
+- python312Packages.python-codon-tables.dist
+- python313Packages.dnachisel
+- python313Packages.dnachisel.dist
+- python313Packages.flametree
+- python313Packages.flametree.dist
+- python313Packages.primer3
+- python313Packages.primer3.dist
+- python313Packages.python-codon-tables
+- python313Packages.python-codon-tables.dist
