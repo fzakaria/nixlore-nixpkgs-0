@@ -1,47 +1,101 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 11.69.0 -> 11.69.1
-Date: Thu, 28 Aug 2025 10:30:58 +0000
-Message-ID: <437874.patch.fd76b4ecfd64@nixpkgs.nixlore.dev>
-In-Reply-To: <437874@nixpkgs.nixlore.dev>
-References: <437874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] warp-plus: 1.2.6 -> 1.2.6-unstable-2025-08-13
+Date: Thu, 28 Aug 2025 10:31:04 +0000
+Message-ID: <437862.c3232928123@nixpkgs.nixlore.dev>
+In-Reply-To: <437862@nixpkgs.nixlore.dev>
+References: <437862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437874/commits/fd76b4ecfd6415f9f72ddf12d17067fa8ba88165
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437862#issuecomment-3232928123
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/v11.69.0...v11.69.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.69.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 437862`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/17292939759
+
 ---
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 85062aa39359..0d293831d966 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "11.69.0";
-+  version = "11.69.1";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-oMGkGZH6k5E/8/WyMOqoB5oQskKd1FZbyQJ9XS+f/G0=";
-+    hash = "sha256-MphCAmM49ThVYRWsw46LLqDP9OJ9tgHzDFmlBjzIjA8=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-7/DjNBpecs65VwaEXnnPunx9phpzSH9p/+Y82XRWJjo=";
-+  vendorHash = "sha256-pSgUt+Gv425YQrMpKZb7lncK/9hY7pxtCt/Drouea/M=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warp-plus
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- warp-plus
+
+---
+
+Error logs: `x86_64-darwin`
+
+warp-plus
+<pre>Building subPackage ./wireguard/device
+Building subPackage ./wireguard/ipc
+Building subPackage ./wireguard/ipc/namedpipe
+package github.com/bepass-org/warp-plus/wireguard/ipc/namedpipe: build constraints exclude all Go files in /nix/build/nix-build-warp-plus-1.2.6-unstable-2025-08-13.drv-3704-3223261407/source/wireguard/ipc/namedpipe
+Building subPackage ./wireguard/ratelimiter
+Building subPackage ./wireguard/replay
+Building subPackage ./wireguard/rwcancel
+Building subPackage ./wireguard/tai64n
+Building subPackage ./wireguard/tun
+Building subPackage ./wireguard/tun/netstack
+Building subPackage ./wireguard/tun/tuntest
+Building subPackage ./wiresocks
+buildPhase completed in 3 minutes 55 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+--- FAIL: TestStdNetBindReceiveFuncAfterClose (0.01s)
+    bind_std_test.go:15: listen udp4 :0: bind: operation not permitted
+FAIL
+FAIL	github.com/bepass-org/warp-plus/wireguard/conn	0.439s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- warp-plus
+
+---
+
+Error logs: `aarch64-darwin`
+
+warp-plus
+<pre>Building subPackage ./wireguard/device
+Building subPackage ./wireguard/ipc
+Building subPackage ./wireguard/ipc/namedpipe
+package github.com/bepass-org/warp-plus/wireguard/ipc/namedpipe: build constraints exclude all Go files in /nix/build/nix-build-warp-plus-1.2.6-unstable-2025-08-13.drv-3163-2633451539/source/wireguard/ipc/namedpipe
+Building subPackage ./wireguard/ratelimiter
+Building subPackage ./wireguard/replay
+Building subPackage ./wireguard/rwcancel
+Building subPackage ./wireguard/tai64n
+Building subPackage ./wireguard/tun
+Building subPackage ./wireguard/tun/netstack
+Building subPackage ./wireguard/tun/tuntest
+Building subPackage ./wiresocks
+buildPhase completed in 57 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+--- FAIL: TestStdNetBindReceiveFuncAfterClose (0.00s)
+    bind_std_test.go:15: listen udp4 :0: bind: operation not permitted
+FAIL
+FAIL	github.com/bepass-org/warp-plus/wireguard/conn	0.007s
+FAIL</pre>
