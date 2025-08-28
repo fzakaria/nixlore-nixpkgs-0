@@ -1,54 +1,31 @@
-From: "Justin Hill" <justin@so.dang.cool>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] findup: 1.1.2 -> 1.1.3
+Subject: [PATCH 1/1] spidermonkey_128: 128.5.0 -> 128.14.0
 Date: Thu, 28 Aug 2025 15:41:11 +0000
-Message-ID: <437952.patch.336086ca1b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <437952@nixpkgs.nixlore.dev>
-References: <437952@nixpkgs.nixlore.dev>
+Message-ID: <437953.patch.f34480c1adab@nixpkgs.nixlore.dev>
+In-Reply-To: <437953@nixpkgs.nixlore.dev>
+References: <437953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437952/commits/336086ca1b1b33dbee6a0d17bb7627504c0615c3
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437953/commits/f34480c1adab47d82c1223c1d4552fa06b8c12a5
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 081c0f35c213ad443c8b7ae7fdfc1e9656cf7f79)
+https://github.com/mozilla-firefox/firefox/commits/FIREFOX_128_14_0esr_RELEASE/js/src/build
+https://github.com/mozilla-firefox/firefox/commits/FIREFOX_128_14_0esr_RELEASE/build
 ---
- pkgs/by-name/fi/findup/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/interpreters/spidermonkey/128.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fi/findup/package.nix b/pkgs/by-name/fi/findup/package.nix
-index 1be7ec2b1a05..41e60f6df5ad 100644
---- a/pkgs/by-name/fi/findup/package.nix
-+++ b/pkgs/by-name/fi/findup/package.nix
-@@ -3,26 +3,24 @@
-   stdenv,
-   fetchFromGitHub,
-   testers,
--  zig,
-+  zig_0_14,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "findup";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "booniepepper";
-     repo = "findup";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EjfKNIYJBXjlKFNV4dJpOaXCfB5PUdeMjl4k1jFRfG0=";
-+    hash = "sha256-ZrwEOWoXo1RnujroQDGAv4vqRD0ZSyzo8MEnIbHFrY4=";
-   };
- 
--  nativeBuildInputs = [ zig.hook ];
-+  nativeBuildInputs = [ zig_0_14.hook ];
- 
-   passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
- 
-   meta = {
--    # Doesn't support zig 0.12 or newer, last commit was 2 years ago.
--    broken = lib.versionAtLeast zig.version "0.12";
-     homepage = "https://github.com/booniepepper/findup";
-     description = "Search parent directories for sentinel files";
-     license = lib.licenses.mit;
+diff --git a/pkgs/development/interpreters/spidermonkey/128.nix b/pkgs/development/interpreters/spidermonkey/128.nix
+index bbf122857d13..eb4054945281 100644
+--- a/pkgs/development/interpreters/spidermonkey/128.nix
++++ b/pkgs/development/interpreters/spidermonkey/128.nix
+@@ -1,4 +1,4 @@
+ import ./common.nix {
+-  version = "128.5.0";
+-  hash = "sha512-/yDxj5LF6c0dnq98OM7GG8qy3KjdKBdRm3ErwfdgtcbikCEqzzKJFSdk5RMOAWJpULfs2TJ7LFh7JKJGWRr9Zw==";
++  version = "128.14.0";
++  hash = "sha512-o88mfoK29auLZJemKxL4Wvt4/K72sSxD73lWTOgnDTMnqHM2jOSPwBjkb+9eBzOcB7mklKX/bCKoQJn5Ofap3g==";
+ }
