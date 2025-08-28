@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/99] cudaPackages.libnvjpeg_2k: init at 0.9.0
-Date: Thu, 28 Aug 2025 00:23:48 +0000
-Message-ID: <437723.patch.36a8a15416e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/99] cudaPackages.libnvtiff: init at 0.5.1
+Date: Thu, 28 Aug 2025 00:23:49 +0000
+Message-ID: <437723.patch.3b17f672d26d@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/36a8a15416e918d8bee6a963c622a5b7dfc38a9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/3b17f672d26d9b28e08c992ba259af322ab25b24
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,77 +14,138 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../_cuda/manifests/nvjpeg2000/README.md      |  5 +++
- .../manifests/nvjpeg2000/redistrib_0.9.0.json | 35 +++++++++++++++++++
- .../cuda-modules/packages/libnvjpeg_2k.nix    | 22 ++++++++++++
- pkgs/top-level/cuda-packages.nix              |  4 +++
- 4 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/README.md
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/redistrib_0.9.0.json
- create mode 100644 pkgs/development/cuda-modules/packages/libnvjpeg_2k.nix
+ .../_cuda/manifests/nvtiff/README.md          |  5 +
+ .../manifests/nvtiff/redistrib_0.5.1.json     | 96 +++++++++++++++++++
+ .../cuda-modules/packages/libnvtiff.nix       | 22 +++++
+ pkgs/top-level/cuda-packages.nix              |  4 +
+ 4 files changed, 127 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvtiff.nix
 
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/README.md b/pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/README.md
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md
 new file mode 100644
-index 000000000000..5e5a9300ff9a
+index 000000000000..cda290cb2c4d
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/README.md
++++ b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/README.md
 @@ -0,0 +1,5 @@
-+# nvjpeg2000
++# nvtiff
 +
-+Link: <https://developer.download.nvidia.com/compute/nvjpeg2000/redist/>
++Link: <https://developer.download.nvidia.com/compute/nvtiff/redist/>
 +
-+Requirements: <https://docs.nvidia.com/cuda/nvjpeg2000/userguide.html#platforms-supported>
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/redistrib_0.9.0.json b/pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/redistrib_0.9.0.json
++Requirements: <https://docs.nvidia.com/cuda/nvtiff/releasenotes.html>
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json
 new file mode 100644
-index 000000000000..a611460cba67
+index 000000000000..03e84ce292d4
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/nvjpeg2000/redistrib_0.9.0.json
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/cuda-modules/_cuda/manifests/nvtiff/redistrib_0.5.1.json
+@@ -0,0 +1,96 @@
 +{
 +    "release_date": "2025-08-05",
-+    "release_label": "0.9.0",
-+    "release_product": "nvjpeg2000",
-+    "libnvjpeg_2k": {
-+        "name": "NVIDIA nvJPEG 2000",
-+        "license": "nvJPEG 2K",
-+        "license_path": "libnvjpeg_2k/LICENSE.txt",
-+        "version": "0.9.0.43",
++    "release_label": "0.5.1",
++    "release_product": "nvtiff",
++    "libnvtiff": {
++        "name": "NVIDIA nvTIFF",
++        "license": "nvTIFF",
++        "license_path": "libnvtiff/LICENSE.txt",
++        "version": "0.5.1.75",
 +        "linux-x86_64": {
-+            "relative_path": "libnvjpeg_2k/linux-x86_64/libnvjpeg_2k-linux-x86_64-0.9.0.43-archive.tar.xz",
-+            "sha256": "1d26f62a7141e81c604342a610deb8ad8d10e1c08cb59598881dc201e59f21a3",
-+            "md5": "88e231d23f60bfc0effc871ccf465b3a",
-+            "size": "15407304"
++            "cuda11": {
++                "relative_path": "libnvtiff/linux-x86_64/libnvtiff-linux-x86_64-0.5.1.75_cuda11-archive.tar.xz",
++                "sha256": "5adabfe9c4eac59916bfc464b7325866da99752ade30bbc3ddd3cd9c852f69e7",
++                "md5": "93e04a669a8dd4ff696950bac5e77e7d",
++                "size": "1332668"
++            },
++            "cuda12": {
++                "relative_path": "libnvtiff/linux-x86_64/libnvtiff-linux-x86_64-0.5.1.75_cuda12-archive.tar.xz",
++                "sha256": "1f97778f92c938f5174fda74a913370d4ff200d77809570cecdafcd8aaff84b6",
++                "md5": "1c8508be2791abbd5d78f059bbc3a2be",
++                "size": "1922764"
++            },
++            "cuda13": {
++                "relative_path": "libnvtiff/linux-x86_64/libnvtiff-linux-x86_64-0.5.1.75_cuda13-archive.tar.xz",
++                "sha256": "5d63be4128daf28676ae01a81d2e69f828d2e7eda332c039079ff57b42915d20",
++                "md5": "0aa016e6e9d70866dae1367ee5d8731a",
++                "size": "1498124"
++            }
 +        },
++        "cuda_variant": [
++            "11",
++            "12",
++            "13"
++        ],
 +        "linux-sbsa": {
-+            "relative_path": "libnvjpeg_2k/linux-sbsa/libnvjpeg_2k-linux-sbsa-0.9.0.43-archive.tar.xz",
-+            "sha256": "03e37b8e0f2d67a1ee376e6ac54fa9d62284bbdbf9edf90ea7d0a05b4c45bce1",
-+            "md5": "1b6b06ec71a67e1a70b15e379cd8c9ca",
-+            "size": "15432332"
++            "cuda11": {
++                "relative_path": "libnvtiff/linux-sbsa/libnvtiff-linux-sbsa-0.5.1.75_cuda11-archive.tar.xz",
++                "sha256": "9274e74f58c2d85d13089ba3be3e3464c2cb34d2332c9f7a96ec42765bf2b034",
++                "md5": "e174a596cf84862ca903f79a2db356c2",
++                "size": "1236416"
++            },
++            "cuda12": {
++                "relative_path": "libnvtiff/linux-sbsa/libnvtiff-linux-sbsa-0.5.1.75_cuda12-archive.tar.xz",
++                "sha256": "d20309617df0bca6b373dfa33bac99703993a0e3759af70d2691d3b829df4d33",
++                "md5": "1a25761b4bfeb2ff7016114701d132b6",
++                "size": "1829060"
++            },
++            "cuda13": {
++                "relative_path": "libnvtiff/linux-sbsa/libnvtiff-linux-sbsa-0.5.1.75_cuda13-archive.tar.xz",
++                "sha256": "415c507443c026db501bd58d49428d6378f7d5e02e371f8f05d9cbe421565a90",
++                "md5": "6fb9797d1cef94e17c0ed8c82e9b8bc8",
++                "size": "1559296"
++            }
 +        },
 +        "windows-x86_64": {
-+            "relative_path": "libnvjpeg_2k/windows-x86_64/libnvjpeg_2k-windows-x86_64-0.9.0.43-archive.zip",
-+            "sha256": "272d409945cd1c00beaa7f5d4c8197139aa32394358ea76d83f2cd2b51faf0c7",
-+            "md5": "6828d19ce79b943705e22d5cd4dbe6c4",
-+            "size": "14206962"
++            "cuda11": {
++                "relative_path": "libnvtiff/windows-x86_64/libnvtiff-windows-x86_64-0.5.1.75_cuda11-archive.zip",
++                "sha256": "c140fb7c0cb40c8796cdc7f3cf604a7fbb85e5b6e0e3315d9c269cfa19caa46a",
++                "md5": "1747419ee8df0434010a89014757065d",
++                "size": "1157130"
++            },
++            "cuda12": {
++                "relative_path": "libnvtiff/windows-x86_64/libnvtiff-windows-x86_64-0.5.1.75_cuda12-archive.zip",
++                "sha256": "a3db5d37c61845d97aa5f1c1a93f9885239741c169a4c577f1f93293dd139a0d",
++                "md5": "861f76739d7632b9ccf60f9bde2c2b36",
++                "size": "1805927"
++            },
++            "cuda13": {
++                "relative_path": "libnvtiff/windows-x86_64/libnvtiff-windows-x86_64-0.5.1.75_cuda13-archive.zip",
++                "sha256": "0e75603c23eed4df4d04d8ddd08bc106df9a4423596f32d238fbf7bb623280b1",
++                "md5": "83c07811a9ebcc9aaa3e8d296f018f4a",
++                "size": "1178242"
++            }
 +        },
 +        "linux-aarch64": {
-+            "relative_path": "libnvjpeg_2k/linux-aarch64/libnvjpeg_2k-linux-aarch64-0.9.0.43-archive.tar.xz",
-+            "sha256": "b2285c1da026bd189e837800da2a26cb75ce45ccb23ea7e6ee65114b3dcee66c",
-+            "md5": "608ef4eb15da8fda26b5b649c340855d",
-+            "size": "5384888"
++            "cuda11": {
++                "relative_path": "libnvtiff/linux-aarch64/libnvtiff-linux-aarch64-0.5.1.75_cuda11-archive.tar.xz",
++                "sha256": "ef8f2f8472959be63e895997c0b13892db4e3c6bf3d06a4752c8e9292531c55a",
++                "md5": "ee0034f50b9c348ce64c7358ebc16ea5",
++                "size": "979744"
++            },
++            "cuda12": {
++                "relative_path": "libnvtiff/linux-aarch64/libnvtiff-linux-aarch64-0.5.1.75_cuda12-archive.tar.xz",
++                "sha256": "7d37821154aca7846695ccf12369eeb8c0f263d58b6dfb43e23bd12f4c114ef0",
++                "md5": "0491eaec9a956a42a4450b546cc113d4",
++                "size": "1279516"
++            },
++            "cuda13": {
++                "relative_path": "libnvtiff/linux-aarch64/libnvtiff-linux-aarch64-0.5.1.75_cuda13-archive.tar.xz",
++                "sha256": "8d1b07af6d8b68776d6a6533b4c33134af01d5cb6a0d9c5bcc7a866559de600a",
++                "md5": "94e8fbcbeca5b26e177b3c9c71f18214",
++                "size": "1104224"
++            }
 +        }
 +    }
 +}
-diff --git a/pkgs/development/cuda-modules/packages/libnvjpeg_2k.nix b/pkgs/development/cuda-modules/packages/libnvjpeg_2k.nix
+diff --git a/pkgs/development/cuda-modules/packages/libnvtiff.nix b/pkgs/development/cuda-modules/packages/libnvtiff.nix
 new file mode 100644
-index 000000000000..b9250be6248b
+index 000000000000..e3623eb3b47d
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/packages/libnvjpeg_2k.nix
++++ b/pkgs/development/cuda-modules/packages/libnvtiff.nix
 @@ -0,0 +1,22 @@
 +{ buildRedist }:
 +buildRedist {
-+  redistName = "nvjpeg2000";
-+  pname = "libnvjpeg_2k";
++  redistName = "nvtiff";
++  pname = "libnvtiff";
 +
 +  outputs = [
 +    "out"
@@ -95,47 +156,47 @@ index 000000000000..b9250be6248b
 +  ];
 +
 +  meta = {
-+    description = "Accelerates the decoding and encoding of JPEG2000 images on NVIDIA GPUs";
++    description = "Accelerates TIFF encode/decode on NVIDIA GPUs";
 +    longDescription = ''
-+      The nvJPEG2000 library accelerates the decoding and encoding of JPEG2000 images on NVIDIA GPUs.
++      nvTIFF is a GPU accelerated TIFF(Tagged Image File Format) encode/decode library built on the CUDA platform.
 +    '';
-+    homepage = "https://docs.nvidia.com/cuda/nvjpeg2000";
-+    changelog = "https://docs.nvidia.com/cuda/nvjpeg2000/releasenotes.html";
++    homepage = "https://docs.nvidia.com/cuda/nvtiff";
++    changelog = "https://docs.nvidia.com/cuda/nvtiff/releasenotes.html";
 +  };
 +}
 diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index 296ccba3c0b9..f4aed78c5a9d 100644
+index f4aed78c5a9d..b89cfe1670c0 100644
 --- a/pkgs/top-level/cuda-packages.nix
 +++ b/pkgs/top-level/cuda-packages.nix
-@@ -35,6 +35,7 @@ in
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
+@@ -37,6 +37,7 @@ in
        nvcomp = "5.0.0.6";
-+      nvjpeg2000 = "0.9.0";
+       nvjpeg2000 = "0.9.0";
        nvpl = "25.5";
++      nvtiff = "0.5.1";
        tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
      };
-@@ -52,6 +53,7 @@ in
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
+   };
+@@ -55,6 +56,7 @@ in
        nvcomp = "5.0.0.6";
-+      nvjpeg2000 = "0.9.0";
+       nvjpeg2000 = "0.9.0";
        nvpl = "25.5";
++      nvtiff = "0.5.1";
        tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
      };
-@@ -69,6 +71,7 @@ in
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
+   };
+@@ -73,6 +75,7 @@ in
        nvcomp = "5.0.0.6";
-+      nvjpeg2000 = "0.9.0";
+       nvjpeg2000 = "0.9.0";
        nvpl = "25.5";
++      nvtiff = "0.5.1";
        tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
      };
-@@ -86,6 +89,7 @@ in
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
+   };
+@@ -91,6 +94,7 @@ in
        nvcomp = "5.0.0.6";
-+      nvjpeg2000 = "0.9.0";
+       nvjpeg2000 = "0.9.0";
        nvpl = "25.5";
++      nvtiff = "0.5.1";
        tensorrt = if hasJetsonCudaCapability then "10.7.0" else "10.9.0";
      };
+   };
