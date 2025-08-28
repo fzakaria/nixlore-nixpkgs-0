@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 85/99] cudaPackages.setupCudaHook: format with shfmt and lint with ShellCheck
-Date: Thu, 28 Aug 2025 00:24:45 +0000
-Message-ID: <437723.patch.8d50fc5800a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 86/99] cudaPackages.cuda_cccl: restrict to a single output to fix libnvshmem build
+Date: Thu, 28 Aug 2025 00:24:46 +0000
+Message-ID: <437723.patch.2811ae30af1d@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/8d50fc5800a929addc033e9b117cc794d42267c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/2811ae30af1d3ed1566f804a6fe0c18be7eae269
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,226 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../packages/setupCudaHook/setup-cuda-hook.sh | 173 +++++++++---------
- 1 file changed, 87 insertions(+), 86 deletions(-)
+ pkgs/development/cuda-modules/packages/cuda_cccl.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/setupCudaHook/setup-cuda-hook.sh b/pkgs/development/cuda-modules/packages/setupCudaHook/setup-cuda-hook.sh
-index 95d1cee2c14a..1b0e6bf9c868 100644
---- a/pkgs/development/cuda-modules/packages/setupCudaHook/setup-cuda-hook.sh
-+++ b/pkgs/development/cuda-modules/packages/setupCudaHook/setup-cuda-hook.sh
-@@ -1,128 +1,129 @@
- # shellcheck shell=bash
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cccl.nix b/pkgs/development/cuda-modules/packages/cuda_cccl.nix
+index 481970c39884..c4f39f875dd9 100644
+--- a/pkgs/development/cuda-modules/packages/cuda_cccl.nix
++++ b/pkgs/development/cuda-modules/packages/cuda_cccl.nix
+@@ -7,11 +7,12 @@ buildRedist {
+   redistName = "cuda";
+   pname = "cuda_cccl";
  
- # Only run the hook from nativeBuildInputs
--(( "$hostOffset" == -1 && "$targetOffset" == 0)) || return 0
-+# shellcheck disable=SC2154
-+(("$hostOffset" == -1 && "$targetOffset" == 0)) || return 0
+-  outputs = [
+-    "out"
+-    "dev"
+-    "include"
+-  ];
++  # Restrict header-only packages to a single output.
++  # Also, when using multiple outputs (i.e., `out`, `dev`, and `include`), something isn't being patched correctly,
++  # so libnvshmem fails to build, complaining about being unable to find the thrust include directory. This is likely
++  # because the `dev` output contains the CMake configuration and is written to assume it will share a parent
++  # directory with the include directory rather than be in a separate output.
++  outputs = [ "out" ];
  
- guard=Sourcing
- reason=
- 
- [[ -n ${cudaSetupHookOnce-} ]] && guard=Skipping && reason=" because the hook has been propagated more than once"
- 
--if (( "${NIX_DEBUG:-0}" >= 1 )) ; then
--    echo "$guard hostOffset=$hostOffset targetOffset=$targetOffset setup-cuda-hook$reason" >&2
-+if (("${NIX_DEBUG:-0}" >= 1)); then
-+  echo "$guard hostOffset=$hostOffset targetOffset=$targetOffset setup-cuda-hook$reason" >&2
- else
--    echo "$guard setup-cuda-hook$reason" >&2
-+  echo "$guard setup-cuda-hook$reason" >&2
- fi
- 
--[[ "$guard" = Sourcing ]] || return 0
-+[[ $guard == Sourcing ]] || return 0
- 
- declare -g cudaSetupHookOnce=1
- declare -Ag cudaHostPathsSeen=()
- declare -Ag cudaOutputToPath=()
- 
- extendcudaHostPathsSeen() {
--    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "extendcudaHostPathsSeen $1" >&2
-+  (("${NIX_DEBUG:-0}" >= 1)) && echo "extendcudaHostPathsSeen $1" >&2
- 
--    local markerPath="$1/nix-support/include-in-cudatoolkit-root"
--    [[ ! -f "${markerPath}" ]] && return 0
--    [[ -v cudaHostPathsSeen[$1] ]] && return 0
-+  local markerPath="$1/nix-support/include-in-cudatoolkit-root"
-+  [[ ! -f ${markerPath} ]] && return 0
-+  [[ -v cudaHostPathsSeen[$1] ]] && return 0
- 
--    cudaHostPathsSeen["$1"]=1
-+  cudaHostPathsSeen["$1"]=1
- 
--    # E.g. cuda_cudart-lib
--    local cudaOutputName
--    # Fail gracefully if the file is empty.
--    # One reason the file may be empty: the package was built with strictDeps set, but the current build does not have
--    # strictDeps set.
--    read -r cudaOutputName < "$markerPath" || return 0
-+  # E.g. cuda_cudart-lib
-+  local cudaOutputName
-+  # Fail gracefully if the file is empty.
-+  # One reason the file may be empty: the package was built with strictDeps set, but the current build does not have
-+  # strictDeps set.
-+  read -r cudaOutputName <"$markerPath" || return 0
- 
--    [[ -z "$cudaOutputName" ]] && return 0
-+  [[ -z $cudaOutputName ]] && return 0
- 
--    local oldPath="${cudaOutputToPath[$cudaOutputName]-}"
--    [[ -n "$oldPath" ]] && echo "extendcudaHostPathsSeen: warning: overwriting $cudaOutputName from $oldPath to $1" >&2
--    cudaOutputToPath["$cudaOutputName"]="$1"
-+  local oldPath="${cudaOutputToPath[$cudaOutputName]-}"
-+  [[ -n $oldPath ]] && echo "extendcudaHostPathsSeen: warning: overwriting $cudaOutputName from $oldPath to $1" >&2
-+  cudaOutputToPath["$cudaOutputName"]="$1"
- }
- addEnvHooks "$targetOffset" extendcudaHostPathsSeen
- 
- setupCUDAToolkit_ROOT() {
--    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "setupCUDAToolkit_ROOT: cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
--
--    for path in "${!cudaHostPathsSeen[@]}" ; do
--        addToSearchPathWithCustomDelimiter ";" CUDAToolkit_ROOT "$path"
--        if [[ -d "$path/include" ]] ; then
--            addToSearchPathWithCustomDelimiter ";" CUDAToolkit_INCLUDE_DIR "$path/include"
--        fi
--    done
--
--    # Use array form so semicolon-separated lists are passed safely.
--    if [[ -n "${CUDAToolkit_INCLUDE_DIR-}" ]]; then
--        cmakeFlagsArray+=("-DCUDAToolkit_INCLUDE_DIR=${CUDAToolkit_INCLUDE_DIR}")
--    fi
--    if [[ -n "${CUDAToolkit_ROOT-}" ]]; then
--        cmakeFlagsArray+=("-DCUDAToolkit_ROOT=${CUDAToolkit_ROOT}")
-+  (("${NIX_DEBUG:-0}" >= 1)) && echo "setupCUDAToolkit_ROOT: cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
-+
-+  for path in "${!cudaHostPathsSeen[@]}"; do
-+    addToSearchPathWithCustomDelimiter ";" CUDAToolkit_ROOT "$path"
-+    if [[ -d "$path/include" ]]; then
-+      addToSearchPathWithCustomDelimiter ";" CUDAToolkit_INCLUDE_DIR "$path/include"
-     fi
-+  done
-+
-+  # Use array form so semicolon-separated lists are passed safely.
-+  if [[ -n ${CUDAToolkit_INCLUDE_DIR-} ]]; then
-+    cmakeFlagsArray+=("-DCUDAToolkit_INCLUDE_DIR=${CUDAToolkit_INCLUDE_DIR}")
-+  fi
-+  if [[ -n ${CUDAToolkit_ROOT-} ]]; then
-+    cmakeFlagsArray+=("-DCUDAToolkit_ROOT=${CUDAToolkit_ROOT}")
-+  fi
- }
- preConfigureHooks+=(setupCUDAToolkit_ROOT)
- 
- setupCUDAToolkitCompilers() {
--    echo Executing setupCUDAToolkitCompilers >&2
--
--    if [[ -n "${dontSetupCUDAToolkitCompilers-}" ]] ; then
--        return 0
--    fi
--
--    # Point NVCC at a compatible compiler
--
--    # For CMake-based projects:
--    # https://cmake.org/cmake/help/latest/module/FindCUDA.html#input-variables
--    # https://cmake.org/cmake/help/latest/envvar/CUDAHOSTCXX.html
--    # https://cmake.org/cmake/help/latest/variable/CMAKE_CUDA_HOST_COMPILER.html
--
--    appendToVar cmakeFlags "-DCUDA_HOST_COMPILER=@ccFullPath@"
--    appendToVar cmakeFlags "-DCMAKE_CUDA_HOST_COMPILER=@ccFullPath@"
--
--    # For non-CMake projects:
--    # We prepend --compiler-bindir to nvcc flags.
--    # Downstream packages can override these, because NVCC
--    # uses the last --compiler-bindir it gets on the command line.
--    # FIXME: this results in "incompatible redefinition" warnings.
--    # https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#compiler-bindir-directory-ccbin
--    if [ -z "${CUDAHOSTCXX-}" ]; then
--      export CUDAHOSTCXX="@ccFullPath@";
--    fi
--
--    appendToVar NVCC_PREPEND_FLAGS "--compiler-bindir=@ccRoot@/bin"
--
--    # NOTE: We set -Xfatbin=-compress-all, which reduces the size of the compiled
--    #   binaries. If binaries grow over 2GB, they will fail to link. This is a problem for us, as
--    #   the default set of CUDA capabilities we build can regularly cause this to occur (for
--    #   example, with Magma).
--    #
--    # @SomeoneSerge: original comment was made by @ConnorBaker in .../cudatoolkit/common.nix
--    if [[ -z "${dontCompressFatbin-}" ]]; then
--        appendToVar NVCC_PREPEND_FLAGS "-Xfatbin=-compress-all"
--    fi
-+  echo Executing setupCUDAToolkitCompilers >&2
-+
-+  if [[ -n ${dontSetupCUDAToolkitCompilers-} ]]; then
-+    return 0
-+  fi
-+
-+  # Point NVCC at a compatible compiler
-+
-+  # For CMake-based projects:
-+  # https://cmake.org/cmake/help/latest/module/FindCUDA.html#input-variables
-+  # https://cmake.org/cmake/help/latest/envvar/CUDAHOSTCXX.html
-+  # https://cmake.org/cmake/help/latest/variable/CMAKE_CUDA_HOST_COMPILER.html
-+
-+  appendToVar cmakeFlags "-DCUDA_HOST_COMPILER=@ccFullPath@"
-+  appendToVar cmakeFlags "-DCMAKE_CUDA_HOST_COMPILER=@ccFullPath@"
-+
-+  # For non-CMake projects:
-+  # We prepend --compiler-bindir to nvcc flags.
-+  # Downstream packages can override these, because NVCC
-+  # uses the last --compiler-bindir it gets on the command line.
-+  # FIXME: this results in "incompatible redefinition" warnings.
-+  # https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#compiler-bindir-directory-ccbin
-+  if [ -z "${CUDAHOSTCXX-}" ]; then
-+    export CUDAHOSTCXX="@ccFullPath@"
-+  fi
-+
-+  appendToVar NVCC_PREPEND_FLAGS "--compiler-bindir=@ccRoot@/bin"
-+
-+  # NOTE: We set -Xfatbin=-compress-all, which reduces the size of the compiled
-+  #   binaries. If binaries grow over 2GB, they will fail to link. This is a problem for us, as
-+  #   the default set of CUDA capabilities we build can regularly cause this to occur (for
-+  #   example, with Magma).
-+  #
-+  # @SomeoneSerge: original comment was made by @ConnorBaker in .../cudatoolkit/common.nix
-+  if [[ -z ${dontCompressFatbin-} ]]; then
-+    appendToVar NVCC_PREPEND_FLAGS "-Xfatbin=-compress-all"
-+  fi
- }
- preConfigureHooks+=(setupCUDAToolkitCompilers)
- 
- propagateCudaLibraries() {
--    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "propagateCudaLibraries: cudaPropagateToOutput=$cudaPropagateToOutput cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
-+  (("${NIX_DEBUG:-0}" >= 1)) && echo "propagateCudaLibraries: cudaPropagateToOutput=$cudaPropagateToOutput cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
- 
--    [[ -z "${cudaPropagateToOutput-}" ]] && return 0
-+  [[ -z ${cudaPropagateToOutput-} ]] && return 0
- 
--    mkdir -p "${!cudaPropagateToOutput}/nix-support"
--    # One'd expect this should be propagated-bulid-build-deps, but that doesn't seem to work
--    echo "@setupCudaHook@" >> "${!cudaPropagateToOutput}/nix-support/propagated-native-build-inputs"
-+  mkdir -p "${!cudaPropagateToOutput}/nix-support"
-+  # One'd expect this should be propagated-bulid-build-deps, but that doesn't seem to work
-+  echo "@setupCudaHook@" >>"${!cudaPropagateToOutput}/nix-support/propagated-native-build-inputs"
- 
--    local propagatedBuildInputs=( "${!cudaHostPathsSeen[@]}" )
--    for output in $(getAllOutputNames) ; do
--        if [[ ! "$output" = "$cudaPropagateToOutput" ]] ; then
--            appendToVar propagatedBuildInputs "${!output}"
--        fi
--        break
--    done
-+  local propagatedBuildInputs=("${!cudaHostPathsSeen[@]}")
-+  for output in $(getAllOutputNames); do
-+    if [[ $output != "$cudaPropagateToOutput" ]]; then
-+      appendToVar propagatedBuildInputs "${!output}"
-+    fi
-+    break
-+  done
- 
--    # One'd expect this should be propagated-host-host-deps, but that doesn't seem to work
--    printWords "${propagatedBuildInputs[@]}" >> "${!cudaPropagateToOutput}/nix-support/propagated-build-inputs"
-+  # One'd expect this should be propagated-host-host-deps, but that doesn't seem to work
-+  printWords "${propagatedBuildInputs[@]}" >>"${!cudaPropagateToOutput}/nix-support/propagated-build-inputs"
- }
- postFixupHooks+=(propagateCudaLibraries)
+   prePatch = lib.optionalString (cudaAtLeast "13.0") ''
+     nixLog "removing top-level $PWD/include/nv directory"
