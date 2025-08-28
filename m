@@ -1,15 +1,17 @@
-From: "xavwe" <xavwe@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibrePlugins.epubmerge: init at 3.2.0
-Date: Thu, 28 Aug 2025 09:55:04 +0000
-Message-ID: <435104.c3232804073@nixpkgs.nixlore.dev>
-In-Reply-To: <435104@nixpkgs.nixlore.dev>
-References: <435104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: add philiptaron as maintainer
+Date: Thu, 28 Aug 2025 12:59:07 +0000
+Message-ID: <435405.c3233405202@nixpkgs.nixlore.dev>
+In-Reply-To: <435405@nixpkgs.nixlore.dev>
+References: <435405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435104#issuecomment-3232804073
-X-GitHub-Login: xavwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435405#issuecomment-3233405202
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I have changed it...
+Perhaps (some of) you'd like to look into this failure?
+https://hydra.nixos.org/build/305467264
+contained in PR https://github.com/NixOS/nixpkgs/pull/436107
