@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.7.9 -> 1.7.10
-Date: Thu, 28 Aug 2025 08:45:08 +0000
-Message-ID: <437185.c3232545216@nixpkgs.nixlore.dev>
-In-Reply-To: <437185@nixpkgs.nixlore.dev>
-References: <437185@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: darktable
+Date: Thu, 28 Aug 2025 08:45:16 +0000
+Message-ID: <437429.c3232545837@nixpkgs.nixlore.dev>
+In-Reply-To: <437429@nixpkgs.nixlore.dev>
+References: <437429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437185#issuecomment-3232545216
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437429#issuecomment-3232545837
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@savyajha please try again
+Was fixed for me by: https://github.com/NixOS/nixpkgs/pull/436257
