@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-datacatalog: use gitUpdater due to monorepo
-Date: Thu, 28 Aug 2025 18:01:52 +0000
-Message-ID: <434581.rc2308164400@nixpkgs.nixlore.dev>
-In-Reply-To: <434581.rc2308159201@nixpkgs.nixlore.dev>
-References: <434581@nixpkgs.nixlore.dev> <434581.rc2308159201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Thu, 28 Aug 2025 18:49:03 +0000
+Message-ID: <434941.rc2308267325@nixpkgs.nixlore.dev>
+In-Reply-To: <434941.rc2296827650@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev> <434941.rc2296827650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434581#discussion_r2308164400
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#discussion_r2308267325
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/quash b/quash
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -96,10 +96,11 @@
+> [...]
+>    withXwidgets ?
+> -    !stdenv.hostPlatform.isDarwin
+> -    && !noGui
+> -    && (withGTK3 || withPgtk)
+> -    && (lib.versionOlder version "30"), # XXX: upstream bug 66068 precludes newer versions of webkit2gtk (https://lists.gnu.org/archive/html/bug-gnu-emacs/2024-09/msg00695.html)
+> +    !noGui
+> +    && (withGTK3 || withPgtk || withNS || variant == "macport")
+> +    && (stdenv.hostPlatform.isDarwin || lib.versionOlder version "30"),
 
-That was an accident which I thought I removed.
+@tani thanks for clarifying. Looks weird though, but I wouldn't have an alternative to achieve the same.
