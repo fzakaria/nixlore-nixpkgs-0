@@ -1,42 +1,51 @@
-From: "FlameFlag" <57304299+FlameFlag@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] yt-dlp: 2025.08.20 -> 2025.08.22
-Date: Thu, 28 Aug 2025 05:04:21 +0000
-Message-ID: <437784.patch.7a6f8fa680be@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] linux: fix backwards-compat of structuredExtraConfig vs extraStructuredConfig
+Date: Thu, 28 Aug 2025 05:04:22 +0000
+Message-ID: <437784.patch.267f471e940e@nixpkgs.nixlore.dev>
 In-Reply-To: <437784@nixpkgs.nixlore.dev>
 References: <437784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/7a6f8fa680be7871060a9541e22ba4ba48cb66e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/267f471e940e60fef1fd760e277df8a5d33020bc
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.08.22
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.08.20...2025.08.22
-(cherry picked from commit 7e9ba753e1414376d34f1faecb6d1dc239eeb79a)
+Follow-up on #431115: the change from extraStructuredConfig
+to structuredExtraConfig is breaking. This patch accepts both variants
+(but not at the same time) and gives an eval-time warning about the
+hard-rename in unstable/25.11.
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/generic.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 3974372a9d36..803a3cbce898 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -19,14 +19,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.08.20";
-+  version = "2025.08.22";
-   pyproject = true;
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 050ce72b5f4b..97c6e88e7b3f 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -137,10 +137,23 @@ let
+       structuredConfigFromPatches = map (
+         {
+           structuredExtraConfig ? { },
++          extraStructuredConfig ? { },
+           ...
+         }:
+         {
+-          settings = structuredExtraConfig;
++          settings =
++            if extraStructuredConfig != { } then
++              assert lib.assertMsg (structuredExtraConfig == { }) ''
++                Using both `extraStructuredConfig` & `structuredExtraConfig` for a single kernel
++                patch is not supported!
++              '';
++              lib.warn ''
++                Passing `extraStructuredConfig` to the Linux kernel build
++                (e.g. via `boot.kernelPatches` in NixOS) is deprecated and will fail at
++                evaluation in 25.11. Use `structuredExtraConfig` instead.
++              '' extraStructuredConfig
++            else
++              structuredExtraConfig;
+         }
+       ) kernelPatches;
  
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-FeIoV7Ya+tGCMvUUXmPrs4MN52zwqrcpzJ6Arh4V450=";
-+    hash = "sha256-58Qj+Bt4GEGgWpqAuMVemixm5AUcqS+e2Sajoeun8KY=";
-   };
- 
-   postPatch = ''
