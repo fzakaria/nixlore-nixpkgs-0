@@ -1,15 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.37.8 -> 3.37.9
-Date: Thu, 28 Aug 2025 21:34:49 +0000
-Message-ID: <437969.merged.1756416889@nixpkgs.nixlore.dev>
-In-Reply-To: <437969@nixpkgs.nixlore.dev>
-References: <437969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] sydbox: 3.37.8 -> 3.37.9
+Date: Thu, 28 Aug 2025 21:35:28 +0000
+Message-ID: <438041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437969
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d55ffd2ad22f6934c4700b8a45b5aa4c25ef428.
+Bot-based backport to `release-25.05`, triggered by a label in #437969.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438041
+base-commit: 4ff5fb99d1fcb625f6d4c87cf16d676e4495f307
