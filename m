@@ -1,15 +1,28 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yaziPlugins.recycle-bin: init at 1.0.0
-Date: Thu, 28 Aug 2025 01:49:41 +0000
-Message-ID: <437747.c3231075030@nixpkgs.nixlore.dev>
-In-Reply-To: <437747@nixpkgs.nixlore.dev>
-References: <437747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkkc: drop
+Date: Thu, 28 Aug 2025 01:49:55 +0000
+Message-ID: <437721.rc2305902442@nixpkgs.nixlore.dev>
+In-Reply-To: <437721.patch.84aad828626d@nixpkgs.nixlore.dev>
+References: <437721@nixpkgs.nixlore.dev> <437721.patch.84aad828626d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437747#issuecomment-3231075030
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437721#discussion_r2305902442
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `backport release-25.05` label.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1165,6 +1165,7 @@ mapAliases {
+>    ibniz = throw "ibniz has been removed because it fails to compile and the source url is dead"; # Added 2025-04-07
+>    ib-tws = throw "ib-tws has been removed from nixpkgs as it was broken"; # Added 2024-07-15
+>    ib-controller = throw "ib-controller has been removed from nixpkgs as it was broken"; # Added 2024-07-15
+> +  ibus-kkc = throw "ibus-kkc has been removed as it depending on libkkc which was removed"; # added 2025-08-28
+
+Shouldn't this be
+
+```suggestion
+  kkc = throw "ibus-kkc has been removed as it depending on libkkc which was removed"; # added 2025-08-28
+```
+
+since `all-packages.nix` had it exposed as `kkc`?
