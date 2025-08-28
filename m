@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "siddarthkay" <siddarthkay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.mkDerivation: delay stdenv.cc checks
-Date: Thu, 28 Aug 2025 10:41:45 +0000
-Message-ID: <437867.c3232961968@nixpkgs.nixlore.dev>
-In-Reply-To: <437867@nixpkgs.nixlore.dev>
-References: <437867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbeautify: 2.27.0 -> 3.1.1
+Date: Thu, 28 Aug 2025 10:44:03 +0000
+Message-ID: <437876.rc2307010507@nixpkgs.nixlore.dev>
+In-Reply-To: <437876.patch.bb35f63447c6@nixpkgs.nixlore.dev>
+References: <437876@nixpkgs.nixlore.dev> <437876.patch.bb35f63447c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437867#issuecomment-3232961968
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437876#discussion_r2307010507
+X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> though that could be fixed by the old ugly `(if ... then "HAVE_LLVM" else null) = `).
+> diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
+> @@ -2,42 +2,101 @@
+> [...]
+> +    broken = stdenv.hostPlatform.isLinux && (lib.versionOlder swift.version "6.0");
+>      description = "Little beautifier tool for xcodebuild";
+>      homepage = "https://github.com/cpisciotta/xcbeautify";
+>      license = lib.licenses.mit;
+> -    platforms = lib.platforms.darwin;
+> +    platforms = [
+> +      "aarch64-darwin"
+> +      "x86_64-linux"
 
-I actually tried that and it still infinite recursed, presumably because the evaluator still doesn't know which attribute is being set at the point at which it has to evaluate the condition.
+are you sure xcbeautify works on linux now?
