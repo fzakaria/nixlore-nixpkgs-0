@@ -1,104 +1,92 @@
-From: "Louis Bailleau" <louis13.bailleau@gmail.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] microsoft-edge: 139.0.3405.104 -> 139.0.3405.111
-Date: Thu, 28 Aug 2025 05:04:16 +0000
-Message-ID: <437784.patch.f03a7ad45f6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] jre: fix missing `meta`, simplify the expression
+Date: Thu, 28 Aug 2025 05:04:17 +0000
+Message-ID: <437784.patch.c49861a97976@nixpkgs.nixlore.dev>
 In-Reply-To: <437784@nixpkgs.nixlore.dev>
 References: <437784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/f03a7ad45f6bc6f49f3aec679ff4a24ab5173442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784/commits/c49861a97976b8807b12b9a690557274b95a254e
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 474f47c12326f52338c0e226b3c5f5aad72717c6)
+(cherry picked from commit 73661d9fb41c06ea7399eeb08972bf9792997b0b)
 ---
- pkgs/by-name/mi/microsoft-edge/package.nix | 20 ++------------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+ pkgs/development/compilers/openjdk/jre.nix | 55 ++++++++++++----------
+ 1 file changed, 30 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 5a0971829d4b..2361333a8112 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -6,7 +6,6 @@
-   patchelf,
-   bintools,
-   dpkg,
--
-   # Linked dynamic libraries.
-   alsa-lib,
-   at-spi2-atk,
-@@ -47,20 +46,15 @@
-   pipewire,
-   vulkan-loader,
-   wayland, # ozone/wayland
--
-   # Command line programs
-   coreutils,
--
-   # command line arguments which are always set e.g "--disable-gpu"
-   commandLineArgs ? "",
--
-   # Will crash without.
-   systemd,
--
-   # Loaded at runtime.
-   libexif,
-   pciutils,
--
-   # Additional dependencies according to other distros.
-   ## Ubuntu
-   curl,
-@@ -79,34 +73,25 @@
-   ## Gentoo
-   bzip2,
-   libcap,
--
-   # Necessary for USB audio devices.
-   libpulseaudio,
-   pulseSupport ? true,
--
-   adwaita-icon-theme,
-   gsettings-desktop-schemas,
--
-   # For video acceleration via VA-API (--enable-features=VaapiVideoDecoder)
-   libva,
-   libvaSupport ? true,
--
-   # For Vulkan support (--enable-features=Vulkan)
-   addDriverRunpath,
--
-   # For QT support
-   qt6,
--
-   # Edge AAD sync
-   cacert,
-   libsecret,
--
-   # Edge Specific
-   libuuid,
+diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
+index 2370774cef29..9e9498f4d6dc 100644
+--- a/pkgs/development/compilers/openjdk/jre.nix
++++ b/pkgs/development/compilers/openjdk/jre.nix
+@@ -7,38 +7,43 @@
+   modules ? [ "java.base" ],
  }:
--
- let
--
-   opusWithCustomModes = libopus.override { withCustomModes = true; };
  
-   deps = [
-@@ -175,14 +160,13 @@ let
-   ++ lib.optionals pulseSupport [ libpulseaudio ]
-   ++ lib.optionals libvaSupport [ libva ];
- in
--
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "139.0.3405.102";
-+  version = "139.0.3405.111";
+-let
+-  jre = stdenv.mkDerivation {
+-    pname = "${jdk.pname}-minimal-jre";
+-    version = jdk.version;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "${jdk.pname}-minimal-jre";
++  version = jdk.version;
  
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-rY6Q3sMIAGX/ZKOVvwSl6cxq24SB1PiCn7b1pMXMeps=";
-+    hash = "sha256-1hsvzvaVCDSWGEpqMjsrz7V9Ra+PtoZ//lSXSlmS3FI=";
+-    nativeBuildInputs = [ jdkOnBuild ];
+-    buildInputs = [ jdk ];
+-    strictDeps = true;
++  nativeBuildInputs = [ jdkOnBuild ];
++  buildInputs = [ jdk ];
++  strictDeps = true;
+ 
+-    dontUnpack = true;
++  dontUnpack = true;
+ 
+-    # Strip more heavily than the default '-S', since if you're
+-    # using this derivation you probably care about this.
+-    stripDebugFlags = [ "--strip-unneeded" ];
++  # Strip more heavily than the default '-S', since if you're
++  # using this derivation you probably care about this.
++  stripDebugFlags = [ "--strip-unneeded" ];
+ 
+-    buildPhase = ''
+-      runHook preBuild
++  buildPhase = ''
++    runHook preBuild
+ 
+-      jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
++    jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
+ 
+-      runHook postBuild
+-    '';
++    runHook postBuild
++  '';
+ 
+-    dontInstall = true;
++  dontInstall = true;
+ 
+-    passthru = {
+-      home = "${jre}";
+-      tests = {
+-        jre_minimal-hello = callPackage ./tests/test_jre_minimal.nix { };
+-        jre_minimal-hello-logging = callPackage ./tests/test_jre_minimal_with_logging.nix { };
+-      };
++  passthru = {
++    home = "${finalAttrs.finalPackage}";
++    tests = {
++      jre_minimal-hello = callPackage ./tests/test_jre_minimal.nix { };
++      jre_minimal-hello-logging = callPackage ./tests/test_jre_minimal_with_logging.nix { };
+     };
    };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+-in
+-jre
++
++  meta = jdk.meta // {
++    description = "Minimal JRE for OpenJDK ${jdk.version}";
++    longDescription = ''
++      This is a minimal JRE built from OpenJDK, containing only the specified modules.
++      It is suitable for running Java applications that do not require the full JDK.
++    '';
++  };
++})
