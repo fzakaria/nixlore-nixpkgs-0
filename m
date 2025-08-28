@@ -1,38 +1,58 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nftables: 1.1.4 -> 1.1.5
-Date: Thu, 28 Aug 2025 06:05:25 +0000
-Message-ID: <437793.patch.dba6dca44d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <437793@nixpkgs.nixlore.dev>
-References: <437793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valkey: set upper limit for parallelism in test-suite
+Date: Thu, 28 Aug 2025 06:06:40 +0000
+Message-ID: <437794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437793/commits/dba6dca44d4b771f32f6cf55cd5e171b271174d5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437794
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.netfilter.org/projects/nftables/files/changes-nftables-1.1.5.txt
----
- pkgs/os-specific/linux/nftables/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/431768 failed to get backported
+should help to solve https://github.com/NixOS/nixpkgs/issues/387010
 
-diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
-index f260c8edc33b..be0d953504cc 100644
---- a/pkgs/os-specific/linux/nftables/default.nix
-+++ b/pkgs/os-specific/linux/nftables/default.nix
-@@ -26,12 +26,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.1.4";
-+  version = "1.1.5";
-   pname = "nftables";
- 
-   src = fetchurl {
-     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.xz";
--    hash = "sha256-NETwASrwRyOZ7q6Jp1i5xtxfMR9sZ6SJiPoWAPxLrIY=";
-+    hash = "sha256-Ha8Q8yLhT9kKAXU4qvLANNfMHrHMQY3tR0RdcU6haNQ=";
-   };
- 
-   patches = [
+-> https://github.com/NixOS/nixpkgs/pull/431768#issuecomment-3219697949
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437794
+base-commit: 44b2f89a63e7fb5a0163a6b0fd0734efe1507e45
