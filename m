@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kea: 3.0.0 -> 3.0.1
-Date: Thu, 28 Aug 2025 09:49:40 +0000
-Message-ID: <437855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kea: 3.0.0 -> 3.0.1
+Date: Thu, 28 Aug 2025 09:49:41 +0000
+Message-ID: <437855.patch.0fc168863a88@nixpkgs.nixlore.dev>
+In-Reply-To: <437855@nixpkgs.nixlore.dev>
+References: <437855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437855/commits/0fc168863a88c9fd0a14c87f4ddc5158bb21949a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,44 +15,26 @@ Content-Transfer-Encoding: 8bit
 https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.1
 https://kb.isc.org/docs/cve-2025-40779
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2025-40779
 ---
+ pkgs/by-name/ke/kea/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437855
-base-commit: b0bf8a2a873d0787846849ff85c56e8c44f360e9
+diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
+index f31dfb6f12b9..43ca2558e173 100644
+--- a/pkgs/by-name/ke/kea/package.nix
++++ b/pkgs/by-name/ke/kea/package.nix
+@@ -29,11 +29,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kea";
+-  version = "3.0.0"; # only even minor versions are stable
++  version = "3.0.1"; # only even minor versions are stable
+ 
+   src = fetchurl {
+     url = "https://ftp.isc.org/isc/kea/${finalAttrs.version}/kea-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-v5Y9HhCVHYxXDGBCr8zyfHCdReA4E70mOde7HPxP7nY=";
++    hash = "sha256-7IT+xLt/a50VqC51Wlcek0jrTW+8Yrs/bxKWzXokxWY=";
+   };
+ 
+   patches = [
