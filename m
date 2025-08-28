@@ -1,55 +1,45 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spot: fix cross compilation
-Date: Thu, 28 Aug 2025 00:23:12 +0000
-Message-ID: <437722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spot: fix cross compilation
+Date: Thu, 28 Aug 2025 00:23:13 +0000
+Message-ID: <437722.patch.09558b2d4b0e@nixpkgs.nixlore.dev>
+In-Reply-To: <437722@nixpkgs.nixlore.dev>
+References: <437722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437722/commits/09558b2d4b0e5fb74fc5c40b4c6cb0b7e72f7d00
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fixes `nix-build -A pkgsCross.aarch64-multiplatform.spot`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - ~[ ] [NixOS tests] in [nixos/tests].~ (none available)
-  - ~[ ] [Package tests] at `passthru.tests`.~ (none available)
-  - ~[ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~ (not applicable)
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/spot/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/437722
-base-commit: a7ac439026d7ad107b622334629e67b9e3dd019a
+diff --git a/pkgs/by-name/sp/spot/package.nix b/pkgs/by-name/sp/spot/package.nix
+index 630682bce77c..9133809ac988 100644
+--- a/pkgs/by-name/sp/spot/package.nix
++++ b/pkgs/by-name/sp/spot/package.nix
+@@ -40,6 +40,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-731aD+yJkyrNMmYtgKYzXIAyLegDBzTT2XqZs5usXiI=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/meson.build --replace-fail \
++      "cargo_output = 'src' / rust_target / meson.project_name()" \
++      "cargo_output = 'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name()"
++  '';
++
+   nativeBuildInputs = [
+     appstream-glib
+     blueprint-compiler
+@@ -71,6 +77,9 @@ stdenv.mkDerivation rec {
+   # https://github.com/xou816/spot/issues/313
+   mesonBuildType = "release";
+ 
++  # For https://github.com/xou816/spot/blob/21ee601f655caa4ca9cae1033a27459fe6289318/src/meson.build#L122
++  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
++
+   passthru = {
+     updateScript = nix-update-script { };
+   };
