@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.opensimplex: 0.4.3 -> 0.4.5
-Date: Thu, 28 Aug 2025 21:32:24 +0000
-Message-ID: <438037.patch.55d4a165dff3@nixpkgs.nixlore.dev>
-In-Reply-To: <438037@nixpkgs.nixlore.dev>
-References: <438037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spot: fix cross compilation
+Date: Thu, 28 Aug 2025 21:32:48 +0000
+Message-ID: <437722.r3166606250@nixpkgs.nixlore.dev>
+In-Reply-To: <437722@nixpkgs.nixlore.dev>
+References: <437722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438037/commits/55d4a165dff3ef9e827f76b6faa49fcf7cf7a1f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437722#pullrequestreview-3166606250
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/opensimplex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/opensimplex/default.nix b/pkgs/development/python-modules/opensimplex/default.nix
-index 488f44902587..4ba6ade2be18 100644
---- a/pkgs/development/python-modules/opensimplex/default.nix
-+++ b/pkgs/development/python-modules/opensimplex/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "opensimplex";
--  version = "0.4.3";
-+  version = "0.4.5";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "lmas";
-     repo = "opensimplex";
-     rev = "v${version}";
--    sha256 = "C/MTKTHjxMsOgzuXvokw039Kv6N/PgBoOqKleWPLpw0=";
-+    sha256 = "sha256-pxPak0H6Rh9KwhIsrnMvBFm1uF5XKb4B3H9cN6DM0g4=";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+Thanks!
+
+```console
+> nix build -f . pkgsCross.aarch64-multiplatform.spot --print-out-paths
+/nix/store/g9xbv33frij9fm2827sx81bdsw6zbd9n-spot-aarch64-unknown-linux-gnu-0.5.0
+```
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
