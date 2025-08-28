@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/99] cudaPackages.tests.redists-installed: some packages may have dependents which are unavailable
-Date: Thu, 28 Aug 2025 00:24:42 +0000
-Message-ID: <437723.patch.68aefe6693d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/99] cudaPackages.autoAddCudaCompatRunpath: format with shfmt and lint with ShellCheck
+Date: Thu, 28 Aug 2025 00:24:43 +0000
+Message-ID: <437723.patch.4d389fba1f05@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/68aefe6693d4b4f00323ccc8b1dd9a1cddeca6eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/4d389fba1f05fed5c7f8d6fe52563617d53bbcd0
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../cuda-modules/packages/tests/redists-installed.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ .../autoAddCudaCompatRunpath/auto-add-cuda-compat-runpath.sh   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/tests/redists-installed.nix b/pkgs/development/cuda-modules/packages/tests/redists-installed.nix
-index 5ef1cde8ae31..84c25c6b9f0e 100644
---- a/pkgs/development/cuda-modules/packages/tests/redists-installed.nix
-+++ b/pkgs/development/cuda-modules/packages/tests/redists-installed.nix
-@@ -10,7 +10,16 @@
- let
-   # redists-unpacked has already found all the names of the redistributables
-   availableRedistsForPlatform = lib.filterAttrs (
--    _: value: value.meta.available or false
-+    _: value:
-+    let
-+      canInstantiate =
-+        (builtins.tryEval (
-+          builtins.deepSeq ((value.drvPath or null) != null) ((value.drvPath or null) != null)
-+        )).value;
-+    in
-+    lib.warnIfNot canInstantiate
-+      "Package ${value.name} is unavailable and will not be included in redists-installed"
-+      canInstantiate
-   ) tests.redists-unpacked.passthru.redistsForPlatform;
+diff --git a/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/auto-add-cuda-compat-runpath.sh b/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/auto-add-cuda-compat-runpath.sh
+index d4b37cce05a7..000c911887a5 100644
+--- a/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/auto-add-cuda-compat-runpath.sh
++++ b/pkgs/development/cuda-modules/packages/autoAddCudaCompatRunpath/auto-add-cuda-compat-runpath.sh
+@@ -3,6 +3,7 @@
+ # coming from the cuda_compat package by adding it to the RUNPATH.
+ echo "Sourcing auto-add-cuda-compat-runpath-hook"
  
-   mkOutputs =
++# shellcheck disable=SC2157
+ if [[ -z "@libcudaPath@" ]]; then
+   echo "auto-add-cuda-compat-runpath-hook: cuda_compat not available, skipping hook"
+   return
+@@ -18,7 +19,7 @@ addCudaCompatRunpath() {
+   elif [[ $# -gt 1 ]]; then
+     nixLog "too many arguments" >&2
+     exit 1
+-  elif [[ "$1" == "" ]]; then
++  elif [[ $1 == "" ]]; then
+     nixLog "empty library path" >&2
+     exit 1
+   else
