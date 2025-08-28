@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-extensions.kaiju: 250709 -> 250828
-Date: Thu, 28 Aug 2025 15:29:49 +0000
-Message-ID: <437951.patch.8385d72700e2@nixpkgs.nixlore.dev>
-In-Reply-To: <437951@nixpkgs.nixlore.dev>
-References: <437951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-08-26 -> 0-unstable-2025-08-27
+Date: Thu, 28 Aug 2025 15:30:33 +0000
+Message-ID: <437687.c3233986367@nixpkgs.nixlore.dev>
+In-Reply-To: <437687@nixpkgs.nixlore.dev>
+References: <437687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437951/commits/8385d72700e2368b01974f3f50010ca06948a0db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437687#issuecomment-3233986367
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/extensions/kaiju/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-index 6a9113e37f49..c01f642bf279 100644
---- a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-@@ -26,13 +26,13 @@ let
- 
-   self = buildGhidraExtension (finalAttrs: {
-     pname = "kaiju";
--    version = "250709";
-+    version = "250828";
- 
-     src = fetchFromGitHub {
-       owner = "CERTCC";
-       repo = "kaiju";
-       rev = finalAttrs.version;
--      hash = "sha256-xt/h0HeFCk4s1GIr3wKegGCGIUxMPFfyKKJ9o/WId/E=";
-+      hash = "sha256-edsQIBoOTY+WxVBtH1bbM7TZZHhA0jgVb2iJKC66iVM=";
-     };
- 
-     buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437687`
+Commit: `0649762bee556130d0c2933ef184cca6a4599d21`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- models-dev
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- models-dev
+- opencode
