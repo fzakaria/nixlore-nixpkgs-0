@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-asset: use gitUpdater
-Date: Wed, 27 Aug 2025 22:35:47 +0000
-Message-ID: <434277.merged.1756334147@nixpkgs.nixlore.dev>
-In-Reply-To: <434277@nixpkgs.nixlore.dev>
-References: <434277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: 9.5.2 -> 9.6.0
+Date: Thu, 28 Aug 2025 05:38:08 +0000
+Message-ID: <434161.c3231967369@nixpkgs.nixlore.dev>
+In-Reply-To: <434161@nixpkgs.nixlore.dev>
+References: <434161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434277
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434161#issuecomment-3231967369
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a22cc9ce0af32e5b3d52c8671cd265908f8606b8.
+Oh no, this broke the `.override { enableAll = true; }` build again which I need. I've opened #437787.
