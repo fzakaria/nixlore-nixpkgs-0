@@ -1,33 +1,35 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] linux_6_6: 6.6.102 -> 6.6.103
-Date: Thu, 28 Aug 2025 15:47:45 +0000
-Message-ID: <437955.patch.7df9103278c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] linux_6_1: 6.1.148 -> 6.1.149
+Date: Thu, 28 Aug 2025 15:47:46 +0000
+Message-ID: <437955.patch.2f0303107bec@nixpkgs.nixlore.dev>
 In-Reply-To: <437955@nixpkgs.nixlore.dev>
 References: <437955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437955/commits/7df9103278c0c1cfcf5edb5473fc4b132c5d2db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437955/commits/2f0303107becab26bfa1099eb370900445ecfe2a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index a538c73fafdf..783501d9b216 100644
+index 783501d9b216..bd5f8d708d9b 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
+@@ -5,9 +5,9 @@
+         "lts": false
      },
-     "6.6": {
--        "version": "6.6.102",
--        "hash": "sha256:0p6yjifwyrqlppn40isgxb0b5vqmljggmnp7w75vlc2c6fvzxll0",
-+        "version": "6.6.103",
-+        "hash": "sha256:13mi8blsw0gps586qbvh7ga5r9pv9jld4fkbp9vaaaz6qcwdv26j",
-         "lts": true
+     "6.1": {
+-        "version": "6.1.148",
+-        "hash": "sha256:18c024bqqc3srzv2gva55p95yghjc6x3p3f54v3hziki4wx3v86r",
+-        "lts": false
++        "version": "6.1.149",
++        "hash": "sha256:0fdyfxw80zhkwh29m5v7xfmbyks5wi6isdq6bv96cn4ssfw0dsf4",
++        "lts": true
      },
-     "6.12": {
+     "5.15": {
+         "version": "5.15.189",
