@@ -1,38 +1,59 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/99] actiona: consume opencv CXX components when available
-Date: Thu, 28 Aug 2025 00:23:28 +0000
-Message-ID: <437723.patch.6f0ca9e8afd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/99] slurm: fixup usage of NVML
+Date: Thu, 28 Aug 2025 00:23:29 +0000
+Message-ID: <437723.patch.2e0c9f61315c@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/6f0ca9e8afd4924db9faa073f497c31e5ea9d06d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/2e0c9f61315c03889e8222f96bcb05a686d988cd
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not default to `.dev` or any other output because `make-derivation.nix` needs to be able to select the `.dev` output,
-and specifying an output prevents it from doing so.
-
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/by-name/ac/actiona/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/sl/slurm/package.nix | 6 +++---
+ pkgs/top-level/all-packages.nix   | 4 ----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ac/actiona/package.nix b/pkgs/by-name/ac/actiona/package.nix
-index 0e022282ced7..b1c68d2a4c00 100644
---- a/pkgs/by-name/ac/actiona/package.nix
-+++ b/pkgs/by-name/ac/actiona/package.nix
-@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     bluez
-     libnotify
--    opencv
-+    # NOTE: Specifically not using lib.getOutput here because it would select the out output of opencv, which changes
-+    # semantics since make-derivation uses lib.getDev on the dependency arrays, which won't touch derivations with
-+    # specified outputs.
-+    (opencv.cxxdev or opencv)
-     qt6.qtbase
-     qt6.qtmultimedia
-     qt6.qttools
+diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
+index 1ed22d4730d0..596916865a11 100644
+--- a/pkgs/by-name/sl/slurm/package.nix
++++ b/pkgs/by-name/sl/slurm/package.nix
+@@ -34,7 +34,7 @@
+   # enable internal X11 support via libssh2
+   enableX11 ? true,
+   enableNVML ? config.cudaSupport,
+-  nvml,
++  cudaPackages,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -110,8 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals enableNVML [
+     (runCommand "collect-nvml" { } ''
+       mkdir $out
+-      ln -s ${lib.getDev nvml}/include $out/include
+-      ln -s ${lib.getLib nvml}/lib/stubs $out/lib
++      ln -s ${lib.getOutput "include" cudaPackages.cuda_nvml_dev}/include $out/include
++      ln -s ${lib.getOutput "stubs" cudaPackages.cuda_nvml_dev}/lib/stubs $out/lib
+     '')
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b11818e8562..cfe063b4fb6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6852,10 +6852,6 @@ with pkgs;
+ 
+   sloc = nodePackages.sloc;
+ 
+-  slurm = callPackage ../by-name/sl/slurm/package.nix {
+-    nvml = cudaPackages.cuda_nvml_dev;
+-  };
+-
+   speedtest-cli = with python3Packages; toPythonApplication speedtest-cli;
+ 
+   splint = callPackage ../development/tools/analysis/splint {
