@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-{cli,gui}: 0.18.4.1 -> 0.18.4.2
-Date: Thu, 28 Aug 2025 09:21:03 +0000
-Message-ID: <437724.c3232668653@nixpkgs.nixlore.dev>
-In-Reply-To: <437724@nixpkgs.nixlore.dev>
-References: <437724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.10.3 -> 3.11
+Date: Thu, 28 Aug 2025 09:21:09 +0000
+Message-ID: <437729.merged.1756372869@nixpkgs.nixlore.dev>
+In-Reply-To: <437729@nixpkgs.nixlore.dev>
+References: <437729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437724#issuecomment-3232668653
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437729
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #437847
+Merged into master as 93ac06b2e93988cdfb442182d0bb4f6b97789b22.
