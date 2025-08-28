@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/99] _cuda.lib.getRedistSystem: refactor for CUDA 13 support
-Date: Thu, 28 Aug 2025 00:24:07 +0000
-Message-ID: <437723.patch.d637c4036495@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/99] cudaPackages.backendStdenv: clean up assertions for CUDA 13
+Date: Thu, 28 Aug 2025 00:24:08 +0000
+Message-ID: <437723.patch.75d424e1c845@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/d637c4036495e2fc0e158614658f690ad183ff46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/75d424e1c845044b261784fdb98604e78489234e
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,117 +14,158 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- .../cuda-modules/_cuda/lib/redist.nix         | 70 +++++++++++++++----
- 1 file changed, 57 insertions(+), 13 deletions(-)
+ .../cuda-modules/packages/backendStdenv.nix   | 85 +++++++++++++------
+ 1 file changed, 57 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/_cuda/lib/redist.nix b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
-index a7053dc582c4..613c10d88c32 100644
---- a/pkgs/development/cuda-modules/_cuda/lib/redist.nix
-+++ b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
-@@ -111,26 +111,39 @@
-   /**
-     Maps a Nix system to a NVIDIA redistributable system.
+diff --git a/pkgs/development/cuda-modules/packages/backendStdenv.nix b/pkgs/development/cuda-modules/packages/backendStdenv.nix
+index 3ad59dabeb86..c7b0dbd549a5 100644
+--- a/pkgs/development/cuda-modules/packages/backendStdenv.nix
++++ b/pkgs/development/cuda-modules/packages/backendStdenv.nix
+@@ -24,16 +24,16 @@ let
+   inherit (_cuda.lib)
+     _cudaCapabilityIsDefault
+     _cudaCapabilityIsSupported
+-    _evaluateAssertions
++    _mkFailedAssertionsString
+     getRedistSystem
+     mkVersionedName
+     ;
+   inherit (lib)
+-    addErrorContext
+     assertMsg
+     extendDerivation
+     filter
+     findFirst
++    flip
+     intersectLists
+     pipe
+     range
+@@ -41,6 +41,7 @@ let
+     subtractLists
+     toIntBase10
+     versionAtLeast
++    versionOlder
+     ;
+   inherit (lib.versions) major;
  
--    NOTE: We swap out the default `linux-sbsa` redist (for server-grade ARM chips) with the `linux-aarch64` redist
--    (which is for Jetson devices) if we're building any Jetson devices. Since both are based on aarch64, we can only
--    have one or the other, otherwise there's an ambiguity as to which should be used.
-+    NOTE: Certain Nix systems can map to multiple NVIDIA redistributable systems. In particular, ARM systems can map to
-+    either `linux-sbsa` (for server-grade ARM chips) or `linux-aarch64` (for Jetson devices). Complicating matters
-+    further, as of CUDA 13.0, Jetson Thor devices use `linux-sbsa` instead of `linux-aarch64`. (It is unknown whether
-+    NVIDIA plans to make the Orin series use `linux-sbsa` as well for the CUDA 13.0 release.)
+@@ -68,7 +69,11 @@ let
+     hostNixSystem = stdenv.hostPlatform.system;
  
-     NOTE: This function *will* be called by unsupported systems because `cudaPackages` is evaluated on all systems. As
-     such, we need to handle unsupported systems gracefully.
+     # The Nix system of the host platform for the CUDA redistributable.
+-    hostRedistSystem = getRedistSystem passthruExtra.hasJetsonCudaCapability stdenv.hostPlatform.system;
++    hostRedistSystem = getRedistSystem {
++      inherit (passthruExtra) cudaCapabilities;
++      inherit cudaMajorMinorVersion;
++      inherit (stdenv.hostPlatform) system;
++    };
  
-+    NOTE: This function does not check whether the provided CUDA capabilities are valid for the given CUDA version.
-+    The heavy validation work to ensure consistency of CUDA capabilities is performed by backendStdenv.
+     # Sets whether packages should be built with forward compatibility.
+     # TODO(@connorbaker): If the requested CUDA capabilities are not supported by the current CUDA version,
+@@ -117,53 +122,74 @@ let
+ 
+   assertions =
+     let
+-      # Jetson devices cannot be targeted by the same binaries which target non-Jetson devices. While
++      # Jetson devices (pre-Thor) cannot be targeted by the same binaries which target non-Jetson devices. While
+       # NVIDIA provides both `linux-aarch64` and `linux-sbsa` packages, which both target `aarch64`,
+       # they are built with different settings and cannot be mixed.
+-      jetsonMesssagePrefix = "Jetson CUDA capabilities (${toJSON passthruExtra.requestedJetsonCudaCapabilities})";
++      preThorJetsonCudaCapabilities = filter (flip versionOlder "10.1") passthruExtra.requestedJetsonCudaCapabilities;
++      postThorJetsonCudaCapabilities = filter (flip versionAtLeast "10.1") passthruExtra.requestedJetsonCudaCapabilities;
+ 
+       # Remove all known capabilities from the user's list to find unrecognized capabilities.
+       unrecognizedCudaCapabilities = subtractLists allSortedCudaCapabilities passthruExtra.cudaCapabilities;
+ 
+-      # Remove all supported capabilities from the user's list to find unsupported capabilities.
+-      unsupportedCudaCapabilities = subtractLists passthruExtra.supportedCudaCapabilities passthruExtra.cudaCapabilities;
++      # Capabilities which are too old for this CUDA version.
++      tooOldCudaCapabilities = filter (
++        cap:
++        let
++          # This can be null!
++          maybeMax = cudaCapabilityToInfo.${cap}.maxCudaMajorMinorVersion;
++        in
++        maybeMax != null && lib.versionOlder maybeMax cudaMajorMinorVersion
++      ) passthruExtra.cudaCapabilities;
 +
-     # Type
- 
-     ```
--    getRedistSystem :: (hasJetsonCudaCapability :: Bool) -> (nixSystem :: String) -> String
-+    getRedistSystem ::
-+      { cudaCapabilities :: List String
-+      , cudaMajorMinorVersion :: String
-+      , system :: String
++      # Capabilities which are too new for this CUDA version.
++      tooNewCudaCapabilities = filter (
++        cap: lib.versionOlder cudaMajorMinorVersion cudaCapabilityToInfo.${cap}.minCudaMajorMinorVersion
++      ) passthruExtra.cudaCapabilities;
+     in
+     [
+       {
+-        message = "Unrecognized CUDA capabilities: ${toJSON unrecognizedCudaCapabilities}";
++        message = "Requested unrecognized CUDA capabilities: ${toJSON unrecognizedCudaCapabilities}";
+         assertion = unrecognizedCudaCapabilities == [ ];
+       }
+       {
+-        message = "Unsupported CUDA capabilities: ${toJSON unsupportedCudaCapabilities}";
+-        assertion = unsupportedCudaCapabilities == [ ];
++        message = "Requested CUDA capabilities which are too old for CUDA ${cudaMajorMinorVersion}: ${toJSON tooOldCudaCapabilities}";
++        assertion = tooOldCudaCapabilities == [ ];
 +      }
-+      -> String
-     ```
++      {
++        message = "Requested CUDA capabilities which are too new for CUDA ${cudaMajorMinorVersion}: ${toJSON tooNewCudaCapabilities}";
++        assertion = tooNewCudaCapabilities == [ ];
+       }
+       {
+         message =
+-          "${jetsonMesssagePrefix} require hostPlatform (currently ${passthruExtra.hostNixSystem}) "
+-          + "to be aarch64-linux";
++          "Requested Jetson CUDA capabilities (${toJSON passthruExtra.requestedJetsonCudaCapabilities}) require "
++          + "hostPlatform (${passthruExtra.hostNixSystem}) to be aarch64-linux";
+         assertion = passthruExtra.hasJetsonCudaCapability -> passthruExtra.hostNixSystem == "aarch64-linux";
+       }
+       {
+         message =
+-          let
+-            # Find the capabilities which are not Jetson capabilities.
+-            requestedNonJetsonCudaCapabilities = subtractLists (
+-              passthruExtra.requestedJetsonCudaCapabilities
+-              ++ passthruExtra.requestedArchitectureSpecificCudaCapabilities
+-              ++ passthruExtra.requestedFamilySpecificCudaCapabilities
+-            ) passthruExtra.cudaCapabilities;
+-          in
+-          "${jetsonMesssagePrefix} cannot be specified with non-Jetson capabilities "
+-          + "(${toJSON requestedNonJetsonCudaCapabilities})";
++          "Requested pre-Thor (10.1) Jetson CUDA capabilities (${toJSON preThorJetsonCudaCapabilities}) cannot be "
++          + "specified with other capabilities (${toJSON (subtractLists preThorJetsonCudaCapabilities passthruExtra.cudaCapabilities)})";
++        assertion =
++          # If there are preThorJetsonCudaCapabilities, they must be the only requested capabilities.
++          preThorJetsonCudaCapabilities != [ ]
++          -> preThorJetsonCudaCapabilities == passthruExtra.cudaCapabilities;
++      }
++      {
++        message =
++          "Requested pre-Thor (10.1) Jetson CUDA capabilities (${toJSON preThorJetsonCudaCapabilities}) require "
++          + "computed NVIDIA hostRedistSystem (${passthruExtra.hostRedistSystem}) to be linux-aarch64";
+         assertion =
+-          passthruExtra.hasJetsonCudaCapability
+-          -> passthruExtra.requestedJetsonCudaCapabilities == passthruExtra.cudaCapabilities;
++          preThorJetsonCudaCapabilities != [ ] -> passthruExtra.hostRedistSystem == "linux-aarch64";
++      }
++      {
++        message =
++          "Requested post-Thor (10.1) Jetson CUDA capabilities (${toJSON postThorJetsonCudaCapabilities}) require "
++          + "computed NVIDIA hostRedistSystem (${passthruExtra.hostRedistSystem}) to be linux-sbsa";
++        assertion = postThorJetsonCudaCapabilities != [ ] -> passthruExtra.hostRedistSystem == "linux-sbsa";
+       }
+     ];
  
-     # Inputs
+-  assertCondition = addErrorContext "while evaluating ${mkVersionedName "cudaPackages" cudaMajorMinorVersion}.backendStdenv" (
+-    _evaluateAssertions assertions
+-  );
++  failedAssertionsString = _mkFailedAssertionsString assertions;
  
--    `hasJetsonCudaCapability`
-+    `cudaCapabilities`
-+
-+    : The list of CUDA capabilities to build GPU code for
- 
--    : If configured for a Jetson device
-+    `cudaMajorMinorVersion`
- 
--    `nixSystem`
-+    : The major and minor version of CUDA (e.g. "12.6")
-+
-+    `system`
- 
-     : The Nix system
- 
-@@ -140,22 +153,53 @@
-     ## `cudaLib.getRedistSystem` usage examples
- 
-     ```nix
--    getRedistSystem true "aarch64-linux"
-+    getRedistSystem {
-+      cudaCapabilities = [ "8.7" ];
-+      cudaMajorMinorVersion = "12.6";
-+      system = "aarch64-linux";
-+    }
-     => "linux-aarch64"
-     ```
- 
-     ```nix
--    getRedistSystem false "aarch64-linux"
-+    getRedistSystem {
-+      cudaCapabilities = [ "11.0" ];
-+      cudaMajorMinorVersion = "13.0";
-+      system = "aarch64-linux";
-+    }
-+    => "linux-sbsa"
-+    ```
-+
-+    ```nix
-+    getRedistSystem {
-+      cudaCapabilities = [ "8.0" "8.9" ];
-+      cudaMajorMinorVersion = "12.6";
-+      system = "aarch64-linux";
-+    }
-     => "linux-sbsa"
-     ```
-     :::
-   */
-   getRedistSystem =
--    hasJetsonCudaCapability: nixSystem:
--    if nixSystem == "x86_64-linux" then
-+    {
-+      cudaCapabilities,
-+      cudaMajorMinorVersion,
-+      system,
-+    }:
-+    if system == "x86_64-linux" then
-       "linux-x86_64"
--    else if nixSystem == "aarch64-linux" then
--      if hasJetsonCudaCapability then "linux-aarch64" else "linux-sbsa"
-+    else if system == "aarch64-linux" then
-+      # If all the Jetson devices are at least 10.1 (Thor, CUDA 12.9; CUDA 13.0 and later use 11.0 for Thor), then
-+      # we've got SBSA.
-+      if
-+        lib.all (
-+          cap: _cuda.db.cudaCapabilityToInfo.${cap}.isJetson -> lib.versionAtLeast cap "10.1"
-+        ) cudaCapabilities
-+      then
-+        "linux-sbsa"
-+      # Otherwise we've got some Jetson devices older than Thor and need to use linux-aarch64.
-+      else
-+        "linux-aarch64"
-     else
-       "unsupported";
- 
+   # TODO(@connorbaker): Seems like `stdenvAdapters.useLibsFrom` breaks clangStdenv's ability to find header files.
+   # To reproduce: use `nix shell .#cudaPackages_12_6.backendClangStdenv.cc` since CUDA 12.6 supports at most Clang
+@@ -239,4 +265,7 @@ let
+       stdenvAdapters.useLibsFrom stdenv maybeHostStdenv;
+ in
+ # TODO: Consider testing whether we in fact use the newer libstdc++
+-extendDerivation assertCondition passthruExtra backendStdenv
++# NOTE: The assertion message we get from `extendDerivation` is not at all helpful. Instead, we use assertMsg.
++assert assertMsg (failedAssertionsString == "")
++  "${mkVersionedName "cudaPackages" cudaMajorMinorVersion}.backendStdenv has failed assertions:${failedAssertionsString}";
++extendDerivation true passthruExtra backendStdenv
