@@ -1,31 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.contexttimer: unstable-2024-09-05 -> 0.3.3
-Date: Thu, 28 Aug 2025 03:38:30 +0000
-Message-ID: <437769.patch.3c47d0ddb5a7@nixpkgs.nixlore.dev>
-In-Reply-To: <437769@nixpkgs.nixlore.dev>
-References: <437769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.recycle-bin: init at 1.0.0-unstable-2025-08-20
+Date: Thu, 28 Aug 2025 03:39:41 +0000
+Message-ID: <437759.c3231719914@nixpkgs.nixlore.dev>
+In-Reply-To: <437759@nixpkgs.nixlore.dev>
+References: <437759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437769/commits/3c47d0ddb5a728c1751c5bcf5b7dee1728ee97a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437759#issuecomment-3231719914
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/contexttimer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/contexttimer/default.nix b/pkgs/development/python-modules/contexttimer/default.nix
-index 987339bc9922..0a8e6be72de0 100644
---- a/pkgs/development/python-modules/contexttimer/default.nix
-+++ b/pkgs/development/python-modules/contexttimer/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage {
-   pname = "contexttimer";
--  version = "unstable-2024-09-05";
-+  version = "0.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437759`
+Commit: `e0bba73a3ad1b019b9f56a5c8c86465b088c6d9e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.recycle-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.recycle-bin
