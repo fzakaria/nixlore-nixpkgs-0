@@ -1,16 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyinterp: init at 2025.8.1
+Subject: [PATCH 0/2] [Backport release-25.05] ncspot: 1.3.0 -> 1.3.1
 Date: Thu, 28 Aug 2025 21:47:45 +0000
-Message-ID: <437926.r3166634966@nixpkgs.nixlore.dev>
-In-Reply-To: <437926@nixpkgs.nixlore.dev>
-References: <437926@nixpkgs.nixlore.dev>
+Message-ID: <438048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437926#pullrequestreview-3166634966
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438048
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good overall. I made a few minor comments.
-Also, let's maybe conditionally skip the tests failing on `aarch64-linux`.
+Bot-based backport to `release-25.05`, triggered by a label in #436861.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438048
+base-commit: f4b116330492342f3902dcd05a48d654f52b35aa
