@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feh: 3.10.3 -> 3.11
-Date: Thu, 28 Aug 2025 08:34:59 +0000
-Message-ID: <437729.reopened.1756370099@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 08:36:54 +0000
+Message-ID: <437729.c3232509164@nixpkgs.nixlore.dev>
 In-Reply-To: <437729@nixpkgs.nixlore.dev>
 References: <437729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437729#issuecomment-3232509164
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Rebased, please try again @gepbird
