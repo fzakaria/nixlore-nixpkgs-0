@@ -1,27 +1,31 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildArmTrustedFirmware: use lib.extendMkDerivation
-Date: Thu, 28 Aug 2025 09:08:07 +0000
-Message-ID: <437813.rc2306762724@nixpkgs.nixlore.dev>
-In-Reply-To: <437813.patch.1898fb4be4cc@nixpkgs.nixlore.dev>
-References: <437813@nixpkgs.nixlore.dev> <437813.patch.1898fb4be4cc@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 09:11:26 +0000
+Message-ID: <437813.r3163898769@nixpkgs.nixlore.dev>
+In-Reply-To: <437813@nixpkgs.nixlore.dev>
+References: <437813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437813#discussion_r2306762724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437813#pullrequestreview-3163898769
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
-> @@ -1,134 +1,17 @@
-> [...]
-> -  inherit buildArmTrustedFirmware;
-> -
->    armTrustedFirmwareTools = buildArmTrustedFirmware {
-> -    # Normally, arm-trusted-firmware builds the build tools for buildPlatform
-> -    # using CC_FOR_BUILD (or as it calls it HOSTCC). Since want to build them
-> -    # for the hostPlatform here, we trick it by overriding the HOSTCC setting
-> -    # and, to be safe, remove CC_FOR_BUILD from the environment.
-> -    depsBuildBuild = [ ];
+LGTM, but I see that this PR does affect the eval of `armTrustedFirmware` (perhaps others as well). Is that expected?
 
-For the record, I don't understand what about this PR allows this to be removed. Out of curiosity, I did check out this PR and confirmed that adding/removing this line has no effect on the value of `nix eval .#armTrustedFirmwareTools`, so it seems to work.
+## Before:
+
+```console
+$ git checkout a88ed001fb0c
+$ nix eval .#armTrustedFirmwareTools
+«derivation /nix/store/bwm64z9yhlwmld676mr0vdv9f4mss0hy-arm-trusted-firmware-2.13.0.drv»
+```
+
+## After:
+
+```console
+$ git checkout 91c6331190207e815ed83e3890db52e4fc788a1e
+$ nix eval .#armTrustedFirmwareTools
+«derivation /nix/store/pkrpqpa88b1rgv2661rnhki2bjj0m8g4-arm-trusted-firmware-2.13.0.drv»
+```
