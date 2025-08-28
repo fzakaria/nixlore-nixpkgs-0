@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch: upgrade from qt5 to qt6
-Date: Thu, 28 Aug 2025 22:33:33 +0000
-Message-ID: <438042.c3235142663@nixpkgs.nixlore.dev>
-In-Reply-To: <438042@nixpkgs.nixlore.dev>
-References: <438042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpt4all: 3.9.0 -> 3.10.0
+Date: Thu, 28 Aug 2025 22:34:58 +0000
+Message-ID: <438036.r3166747847@nixpkgs.nixlore.dev>
+In-Reply-To: <438036@nixpkgs.nixlore.dev>
+References: <438036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438042#issuecomment-3235142663
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438036#pullrequestreview-3166747847
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So game loading does seem to work here, but aiui qt is only used for the actual retroarch gui as posted by @thiagokokada , not actually the games themselves. So this shouldn't really have changed at all. Changes look trivial enough. Thank you for tackling this. I am not super familiar with retroarch, happy it was this straight-forward :)
+Approved.
 
-Yes, this GUI is kind useless to be honest and I think most people don't even know it exists. I think it would be a good thing to move it to an option instead, but I will not block this PR for this change.
+Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>
