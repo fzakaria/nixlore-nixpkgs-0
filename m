@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.optuna: 4.4.0 -> 4.5.0
-Date: Thu, 28 Aug 2025 13:10:27 +0000
-Message-ID: <437881.merged.1756386627@nixpkgs.nixlore.dev>
-In-Reply-To: <437881@nixpkgs.nixlore.dev>
-References: <437881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.3 -> 1.12.4
+Date: Thu, 28 Aug 2025 13:12:52 +0000
+Message-ID: <437834.c3233456564@nixpkgs.nixlore.dev>
+In-Reply-To: <437834@nixpkgs.nixlore.dev>
+References: <437834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437881
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437834#issuecomment-3233456564
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc2d758971ceb17b91ac55a8a3f993f620fb0cc4.
+`sing-box.tests.sing-box` passes tests https://gist.github.com/dramforever/2b8c95184a1c06eefbc6efe7fc7aa2aa
