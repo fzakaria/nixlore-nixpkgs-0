@@ -1,17 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval/compare: avoid CI failures on non-github maintainer records
-Date: Thu, 28 Aug 2025 18:59:35 +0000
-Message-ID: <437407.c3234613361@nixpkgs.nixlore.dev>
-In-Reply-To: <437407@nixpkgs.nixlore.dev>
-References: <437407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetty: 12.0.25 -> 12.1.0
+Date: Thu, 28 Aug 2025 19:03:21 +0000
+Message-ID: <437398.r3166156788@nixpkgs.nixlore.dev>
+In-Reply-To: <437398@nixpkgs.nixlore.dev>
+References: <437398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437407#issuecomment-3234613361
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437398#pullrequestreview-3166156788
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/437469 merged and https://github.com/NixOS/nixpkgs/pull/437085 heavily approved, just awaiting green CI, `github` and `githubId` are required attributes.
+Approved.
 
-I think we can consider this PR superseded by https://github.com/NixOS/nixpkgs/pull/437085?
+LGTM.
+Tested successfully with openjdk 23.
+
+Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
