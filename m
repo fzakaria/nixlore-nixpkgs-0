@@ -1,12 +1,12 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/99] openmpi: fix CUDA paths in configureFlags
-Date: Thu, 28 Aug 2025 00:23:26 +0000
-Message-ID: <437723.patch.c331103437d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/99] suitesparse: correct CUDA_PATH
+Date: Thu, 28 Aug 2025 00:23:27 +0000
+Message-ID: <437723.patch.763abd9405bb@nixpkgs.nixlore.dev>
 In-Reply-To: <437723@nixpkgs.nixlore.dev>
 References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/c331103437d18a403886cc7b563c312b170b9ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723/commits/763abd9405bbc1460492433511c83fe21ad5c971
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
 ---
- pkgs/by-name/op/openmpi/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/suitesparse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
-index 2984c4c035d9..a437632e8d7a 100644
---- a/pkgs/by-name/op/openmpi/package.nix
-+++ b/pkgs/by-name/op/openmpi/package.nix
-@@ -123,8 +123,9 @@ stdenv.mkDerivation (finalAttrs: {
-     # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
-     # https://github.com/openucx/ucx
-     # https://www.open-mpi.org/faq/?category=buildcuda
--    (lib.withFeatureAs cudaSupport "cuda" (lib.getDev cudaPackages.cuda_cudart))
--    (lib.withFeatureAs cudaSupport "cuda-libdir" "${cudaPackages.cuda_cudart.stubs}/lib")
-+    # NOTE: Open MPI requires the header files specifically, which are in the `include` output.
-+    (lib.withFeatureAs cudaSupport "cuda" (lib.getOutput "include" cudaPackages.cuda_cudart))
-+    (lib.withFeatureAs cudaSupport "cuda-libdir" "${lib.getLib cudaPackages.cuda_cudart}/lib")
-     (lib.enableFeature cudaSupport "dlopen")
-     (lib.withFeatureAs fabricSupport "psm2" (lib.getDev libpsm2))
-     (lib.withFeatureAs fabricSupport "ofi" (lib.getDev libfabric))
+diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+index df867ee42121..bf3eeab4682e 100644
+--- a/pkgs/development/libraries/science/math/suitesparse/default.nix
++++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
+@@ -80,7 +80,7 @@ effectiveStdenv.mkDerivation rec {
+     "CFLAGS=-DBLAS64"
+   ]
+   ++ lib.optionals enableCuda [
+-    "CUDA_PATH=${cudaPackages.cuda_nvcc}"
++    "CUDA_PATH=${lib.getBin cudaPackages.cuda_nvcc}"
+     "CUDART_LIB=${lib.getLib cudaPackages.cuda_cudart}/lib/libcudart.so"
+     "CUBLAS_LIB=${lib.getLib cudaPackages.libcublas}/lib/libcublas.so"
+   ]
