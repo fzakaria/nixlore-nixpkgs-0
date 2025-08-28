@@ -1,34 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbeautify: 2.27.0 -> 3.1.1
-Date: Thu, 28 Aug 2025 10:41:42 +0000
-Message-ID: <437876.c3232961800@nixpkgs.nixlore.dev>
-In-Reply-To: <437876@nixpkgs.nixlore.dev>
-References: <437876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.mkDerivation: delay stdenv.cc checks
+Date: Thu, 28 Aug 2025 10:41:45 +0000
+Message-ID: <437867.c3232961968@nixpkgs.nixlore.dev>
+In-Reply-To: <437867@nixpkgs.nixlore.dev>
+References: <437867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437876#issuecomment-3232961800
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437867#issuecomment-3232961968
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> though that could be fixed by the old ugly `(if ... then "HAVE_LLVM" else null) = `).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437876`
-Commit: `2194748f59b5c2cd48e3b43e134160ca9e03416d`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xcbeautify
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xcbeautify
+I actually tried that and it still infinite recursed, presumably because the evaluator still doesn't know which attribute is being set at the point at which it has to evaluate the condition.
