@@ -1,32 +1,15 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.firedrake: skip bulk update
-Date: Thu, 28 Aug 2025 06:43:13 +0000
-Message-ID: <437807.patch.7a61001ecb74@nixpkgs.nixlore.dev>
-In-Reply-To: <437807@nixpkgs.nixlore.dev>
-References: <437807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comma: Fix cross
+Date: Thu, 28 Aug 2025 06:43:22 +0000
+Message-ID: <437614.merged.1756363402@nixpkgs.nixlore.dev>
+In-Reply-To: <437614@nixpkgs.nixlore.dev>
+References: <437614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437807/commits/7a61001ecb7410f83dcd6985a511a8b176e08fc3
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437614
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/firedrake/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
-index b223e632552c..d46edecae34f 100644
---- a/pkgs/development/python-modules/firedrake/default.nix
-+++ b/pkgs/development/python-modules/firedrake/default.nix
-@@ -170,6 +170,9 @@ buildPythonPackage rec {
-   '';
- 
-   passthru = {
-+    # python updater script sets the wrong tag
-+    skipBulkUpdate = true;
-+
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-       mpich = firedrake.override {
-         petsc4py = petsc4py.override { mpi = mpich; };
+Merged into master as a88ed001fb0c854f495e7296c012aefcc25fbbb0.
