@@ -1,30 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.duckduckgo-search: fix
-Date: Thu, 28 Aug 2025 10:03:12 +0000
-Message-ID: <437859.c3232831380@nixpkgs.nixlore.dev>
-In-Reply-To: <437859@nixpkgs.nixlore.dev>
-References: <437859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-vector-stores-chroma: 0.5.0 -> 0.5.2
+Date: Thu, 28 Aug 2025 10:04:14 +0000
+Message-ID: <437837.r3164167411@nixpkgs.nixlore.dev>
+In-Reply-To: <437837@nixpkgs.nixlore.dev>
+References: <437837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437859#issuecomment-3232831380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437837#pullrequestreview-3164167411
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 437859`
-Commit: `a30076d5de66bb7ae5f7994664be85027608b8b7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.duckduckgo-search
-- python312Packages.duckduckgo-search.dist
-- python313Packages.duckduckgo-search
-- python313Packages.duckduckgo-search.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
