@@ -1,42 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-review: 3.4.0 -> 3.5.0
-Date: Fri, 29 Aug 2025 14:02:27 +0000
-Message-ID: <438273.patch.4444f0ed7a76@nixpkgs.nixlore.dev>
-In-Reply-To: <438273@nixpkgs.nixlore.dev>
-References: <438273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 9.3.45 -> 9.4.19
+Date: Fri, 29 Aug 2025 14:03:18 +0000
+Message-ID: <438076.r3168861905@nixpkgs.nixlore.dev>
+In-Reply-To: <438076@nixpkgs.nixlore.dev>
+References: <438076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438273/commits/4444f0ed7a7680e3353f4f226325f81e8541860c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438076#pullrequestreview-3168861905
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nixpkgs-review/compare/3.4.0...3.5.0
+Approved.
 
-Changelog: https://github.com/Mic92/nixpkgs-review/releases/tag/3.5.0
----
- pkgs/by-name/ni/nixpkgs-review/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package builds, [release notes](https://community.ui.com/releases/UniFi-Network-Application-9-4-19/6396efa7-0955-4733-a524-f028994f5f50) don't mention any particular breaking changes.
 
-diff --git a/pkgs/by-name/ni/nixpkgs-review/package.nix b/pkgs/by-name/ni/nixpkgs-review/package.nix
-index cf4712af5579..12612ae23871 100644
---- a/pkgs/by-name/ni/nixpkgs-review/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-review/package.nix
-@@ -22,14 +22,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nixpkgs-review";
--  version = "3.4.0";
-+  version = "3.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixpkgs-review";
-     tag = version;
--    hash = "sha256-qVGaIq05vJA5HmCauASvMiUUg+58v4GOp6NMY9fIGLo=";
-+    hash = "sha256-OKNKcfjnZ5ZFR7WbHs3rSWnbn4vLDH0RH/OgsDNXCwA=";
-   };
- 
-   build-system = [
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
