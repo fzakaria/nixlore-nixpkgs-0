@@ -1,58 +1,86 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lidarr: 2.12.4.4658 -> 2.13.3.4711
-Date: Fri, 29 Aug 2025 16:04:16 +0000
-Message-ID: <438299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lidarr: fix update script
+Date: Fri, 29 Aug 2025 16:04:17 +0000
+Message-ID: <438299.patch.98ed16e0b254@nixpkgs.nixlore.dev>
+In-Reply-To: <438299@nixpkgs.nixlore.dev>
+References: <438299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438299/commits/98ed16e0b254502ad1e720999920fe7e56575361
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **lidarr: fix update script**
-- **lidarr: 2.12.4.4658 -> 2.13.3.4711**
-
-https://github.com/Lidarr/Lidarr/releases/tag/v2.13.3.4711
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/lidarr/update.sh | 48 +++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438299
-base-commit: 4ad201572966638c9bfa5912b9e21e3b4423c13b
+diff --git a/pkgs/by-name/li/lidarr/update.sh b/pkgs/by-name/li/lidarr/update.sh
+index a0712f299113..c8cbca5bc089 100755
+--- a/pkgs/by-name/li/lidarr/update.sh
++++ b/pkgs/by-name/li/lidarr/update.sh
+@@ -1,43 +1,35 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i bash -p curl gnused nix-prefetch jq
+ 
+-set -e
++set -euo pipefail
+ 
+-dirname="$(dirname "$0")"
++dirname="$(dirname "$(readlink -f "$0")")"
+ 
+-updateHash()
+-{
+-    version=$1
+-    arch=$2
+-    os=$3
+-
+-    hashKey="${arch}-${os}_hash"
++updateHash() {
++    local version arch os
++    version="$1"
++    arch="$2"
++    os="$3"
+ 
++    local url hash sriHash
+     url="https://github.com/Lidarr/Lidarr/releases/download/v$version/Lidarr.master.$version.$os-core-$arch.tar.gz"
+-    hash=$(nix-prefetch-url --type sha256 $url)
+-    sriHash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $hash)"
++    hash="$(nix-prefetch-url --type sha256 "$url")"
++    sriHash="$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$hash")"
+ 
+-    sed -i "s|$hashKey = \"[a-zA-Z0-9\/+-=]*\";|$hashKey = \"$sriHash\";|g" "$dirname/default.nix"
++    local hashKey="${arch}-${os}_hash"
++    sed -i "s|$hashKey = \"[a-zA-Z0-9\/+-=]*\";|$hashKey = \"$sriHash\";|g" "$dirname/package.nix"
+ }
+ 
+-updateVersion()
+-{
+-    sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/default.nix"
++updateVersion() {
++    sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/package.nix"
+ }
+ 
+-currentVersion=$(cd $dirname && nix eval --raw -f ../../.. lidarr.version)
+-
+ latestTag=$(curl https://api.github.com/repos/Lidarr/Lidarr/releases/latest | jq -r ".tag_name")
+-latestVersion="$(expr $latestTag : 'v\(.*\)')"
+-
+-if [[ "$currentVersion" == "$latestVersion" ]]; then
+-    echo "Lidarr is up-to-date: ${currentVersion}"
+-    exit 0
+-fi
++latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
+ 
+-updateVersion $latestVersion
++updateVersion "$latestVersion"
+ 
+-updateHash $latestVersion x64 linux
+-updateHash $latestVersion arm64 linux
+-updateHash $latestVersion x64 osx
+-updateHash $latestVersion arm64 osx
++updateHash "$latestVersion" x64 linux
++updateHash "$latestVersion" arm64 linux
++updateHash "$latestVersion" x64 osx
++updateHash "$latestVersion" arm64 osx
