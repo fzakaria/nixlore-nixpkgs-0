@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Full: obsolete and remove
-Date: Fri, 29 Aug 2025 00:34:25 +0000
-Message-ID: <433833.c3235346812@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 01:49:38 +0000
+Message-ID: <433833.closed.1756432178@nixpkgs.nixlore.dev>
 In-Reply-To: <433833@nixpkgs.nixlore.dev>
 References: <433833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433833#issuecomment-3235346812
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/94
+Closed without merging.
