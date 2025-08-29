@@ -1,19 +1,60 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lensline-nvim: init at 2025-08-28
-Date: Fri, 29 Aug 2025 10:47:59 +0000
-Message-ID: <438181.r3168292455@nixpkgs.nixlore.dev>
-In-Reply-To: <438181@nixpkgs.nixlore.dev>
-References: <438181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "rbw: 1.13.2 -> 1.14.0"
+Date: Fri, 29 Aug 2025 10:48:04 +0000
+Message-ID: <438197.c3236606808@nixpkgs.nixlore.dev>
+In-Reply-To: <438197@nixpkgs.nixlore.dev>
+References: <438197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438181#pullrequestreview-3168292455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438197#issuecomment-3236606808
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Command: `nixpkgs-review pr 438197`
+Commit: `606f051b8ec2a39bfbdbe04cb0f36a67fcb9f370`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- rbw
+- rofi-rbw
+- rofi-rbw-wayland
+- rofi-rbw-wayland.dist
+- rofi-rbw-x11
+- rofi-rbw-x11.dist
+- rofi-rbw.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- rbw
+- rofi-rbw
+- rofi-rbw-wayland
+- rofi-rbw-wayland.dist
+- rofi-rbw-x11
+- rofi-rbw-x11.dist
+- rofi-rbw.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rbw
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rbw
