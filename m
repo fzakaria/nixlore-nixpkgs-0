@@ -1,59 +1,73 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.tellcore-net: init at 0.4
-Date: Fri, 29 Aug 2025 03:21:01 +0000
-Message-ID: <438108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.tellcore-net: init at 0.4
+Date: Fri, 29 Aug 2025 03:21:02 +0000
+Message-ID: <438108.patch.430ca53b6e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <438108@nixpkgs.nixlore.dev>
+References: <438108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438108/commits/430ca53b6e6abfb089816e19e51b2d8774ef9a4f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/tellcore-net/
-- https://github.com/home-assistant-libs/tellcore-net
-- https://pypi.org/project/tellcore-py/
-- https://github.com/erijo/tellcore-py
-- https://www.home-assistant.io/integrations/tellstick/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/tellcore-net/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tellcore-net/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438108
-base-commit: ca4339610137590528a8885886a9aa55c0ba6fa5
+diff --git a/pkgs/development/python-modules/tellcore-net/default.nix b/pkgs/development/python-modules/tellcore-net/default.nix
+new file mode 100644
+index 000000000000..4e513953e9da
+--- /dev/null
++++ b/pkgs/development/python-modules/tellcore-net/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "tellcore-net";
++  version = "0.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "tellcore-net";
++    tag = version;
++    hash = "sha256-yMNAu8iSFB2UDqJR3u2XFelpGRKzi/3HyuEbrZK6v8g=";
++  };
++
++  build-system = [ setuptools ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "tellcorenet" ];
++
++  meta = {
++    description = "Python module that allows to run tellcore over TCP/IP";
++    homepage = "https://github.com/home-assistant-libs/tellcore-net";
++    changelog = "https://github.com/home-assistant-libs/tellcore-net/releases/tag/${version}";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e722cfc7ae0c..09a2c7a229a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17907,6 +17907,8 @@ self: super: with self; {
+ 
+   telfhash = callPackage ../development/python-modules/telfhash { };
+ 
++  tellcore-net = callPackage ../development/python-modules/tellcore-net { };
++
+   tellduslive = callPackage ../development/python-modules/tellduslive { };
+ 
+   temescal = callPackage ../development/python-modules/temescal { };
