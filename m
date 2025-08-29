@@ -1,55 +1,116 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x11basic: drop
-Date: Fri, 29 Aug 2025 02:29:46 +0000
-Message-ID: <438097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x11basic: drop
+Date: Fri, 29 Aug 2025 02:29:47 +0000
+Message-ID: <438097.patch.d61fb064efd2@nixpkgs.nixlore.dev>
+In-Reply-To: <438097@nixpkgs.nixlore.dev>
+References: <438097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438097/commits/d61fb064efd249f0faa5dd36482e245d3ada2cb0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The upstream code has not been updated for nearly three years. The latest upstream tag is 1.28-65. In nixpkgs, this package has not been updated in time, and since the maintainer first added it, they have never modified the corresponding files.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../compilers/x11basic/default.nix            | 61 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/compilers/x11basic/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438097
-base-commit: a2939a55be7684222dc652249ea33505f6927ca4
+diff --git a/pkgs/development/compilers/x11basic/default.nix b/pkgs/development/compilers/x11basic/default.nix
+deleted file mode 100644
+index e90eb300ffdc..000000000000
+--- a/pkgs/development/compilers/x11basic/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  automake,
+-  autoconf,
+-  readline,
+-  libX11,
+-  bluez,
+-  SDL2,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "X11basic";
+-  version = "1.27";
+-
+-  src = fetchFromGitHub {
+-    owner = "kollokollo";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1hpxzdqnjl1fiwgs2vrjg4kxm29c7pqwk3g1m4p5pm4x33a3d1q2";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-  ];
+-  buildInputs = [
+-    readline
+-    libX11
+-    SDL2
+-    bluez
+-  ];
+-
+-  preConfigure = "cd src;autoconf";
+-
+-  configureFlags = [
+-    "--with-bluetooth"
+-    "--with-usb"
+-    "--with-readline"
+-    "--with-sdl"
+-    "--with-x"
+-    "--enable-cryptography"
+-  ];
+-
+-  preInstall = ''
+-    touch x11basic.{eps,svg}
+-    mkdir -p $out/{bin,lib}
+-    mkdir -p $out/share/{applications,icons/hicolor/scalable/apps}
+-    cp -r ../examples $out/share/.
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://x11-basic.sourceforge.net/";
+-    description = "Basic interpreter and compiler with graphics capabilities";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ edwtjo ];
+-    platforms = platforms.unix;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 58e7cf890438..08dee74f0832 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2454,6 +2454,7 @@ mapAliases {
+ 
+   ### X ###
+ 
++  x11basic = throw "'x11basic' has been removed as it is unmaintained"; # Added 2025-08-29
+   x11idle = throw "'x11idle' has been removed as the upstream is no longer available. Please see 'xprintidle' as an alternative"; # Added 2025-03-10
+   x509-limbo = throw "'x509-limbo' has been removed from nixpkgs"; # Added 2024-10-22
+   xarchive = throw "'xarchive' has been removed due to lack of maintenance upstream. Consider using 'file-roller' instead"; # Added 2024-10-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4065cb327e2..3257257fa142 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13600,10 +13600,6 @@ with pkgs;
+ 
+   wsjtx = qt5.callPackage ../applications/radio/wsjtx { };
+ 
+-  x11basic = callPackage ../development/compilers/x11basic {
+-    autoconf = buildPackages.autoconf269;
+-  };
+-
+   x2goclient = callPackage ../applications/networking/remote/x2goclient { };
+ 
+   x2gokdriveclient = libsForQt5.callPackage ../applications/networking/remote/x2gokdriveclient { };
