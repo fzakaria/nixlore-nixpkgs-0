@@ -1,27 +1,27 @@
-From: "Ezjfc" <Ezjfc@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] animdustry: init at 1.2-unstable-2025-09-18
-Date: Thu, 28 Aug 2025 21:52:48 +0000
-Message-ID: <436806.rc2308630074@nixpkgs.nixlore.dev>
-In-Reply-To: <436806.rc2304256238@nixpkgs.nixlore.dev>
-References: <436806@nixpkgs.nixlore.dev> <436806.rc2304256238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: 0.8.0 -> 0.9.0
+Date: Fri, 29 Aug 2025 01:34:29 +0000
+Message-ID: <436743.c3235428777@nixpkgs.nixlore.dev>
+In-Reply-To: <436743@nixpkgs.nixlore.dev>
+References: <436743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436806#discussion_r2308630074
-X-GitHub-Login: Ezjfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436743#issuecomment-3235428777
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animdustry/package.nix b/pkgs/by-name/an/animdustry/package.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +  libGL,
-> +  libXxf86vm,
-> +  libpulseaudio,
-> +}:
-> +let
-> +  buildNimPackage' = buildNimPackage.override {
-> +    nim2 = nim-1_0; # Intended for Nim 1, but resolves to Nim 2 because of "nim >= 1.6.2" in animdustry.nimble
-> +  };
+## `nixpkgs-review` result
 
-Please see: https://github.com/NixOS/nixpkgs/pull/436806#issuecomment-3235014086
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436743`
+Commit: `51ea6ddc5b2c9ee6300f98b39033398d597220b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opkssh
