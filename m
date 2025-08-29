@@ -1,31 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imol-ai" <imol-ai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pprintpp: 0.4.0-unstable-2022-05-31 -> 0.3.0
-Date: Fri, 29 Aug 2025 22:53:18 +0000
-Message-ID: <438415.patch.a0cb9acff861@nixpkgs.nixlore.dev>
-In-Reply-To: <438415@nixpkgs.nixlore.dev>
-References: <438415@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_suricata_7.0.10_=E2=86=92_8.0.0?=
+Date: Fri, 29 Aug 2025 23:00:01 +0000
+Message-ID: <438416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438415/commits/a0cb9acff86132782ddd0fe66760d4df3c3796d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438416
+X-GitHub-Login: imol-ai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pprintpp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pprintpp/default.nix b/pkgs/development/python-modules/pprintpp/default.nix
-index d791e77972b9..49949b7cc5ff 100644
---- a/pkgs/development/python-modules/pprintpp/default.nix
-+++ b/pkgs/development/python-modules/pprintpp/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pprintpp";
--  version = "0.4.0-unstable-2022-05-31";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
+- Unstable (25.11)
+
+### Package name
+
+suricata
+
+### Upstream version
+
+8.0.0
+
+### Nixpkgs version
+
+7.0.10
+
+### Changelog
+
+https://github.com/OISF/suricata/releases/tag/suricata-8.0.0
+
+### Additional context
+
+Aside from missing out on all the new features, the service is now broken in its original configuration. One must disable the new modbus rules, because they aren't compatible with the 7.0.10 version.
+
+### Notify maintainers
+
+@magenbluten @felbinger 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/438416
