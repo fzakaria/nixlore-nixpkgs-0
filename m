@@ -1,32 +1,23 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arc-browser: add maintainer iedame
-Date: Fri, 29 Aug 2025 15:38:33 +0000
-Message-ID: <438295.patch.deb658cd66c9@nixpkgs.nixlore.dev>
-In-Reply-To: <438295@nixpkgs.nixlore.dev>
-References: <438295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flashinfer: 0.2.14 -> 0.3.1
+Date: Fri, 29 Aug 2025 15:42:39 +0000
+Message-ID: <438056.rc2310503824@nixpkgs.nixlore.dev>
+In-Reply-To: <438056.rc2308687916@nixpkgs.nixlore.dev>
+References: <438056@nixpkgs.nixlore.dev> <438056.rc2308687916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438295/commits/deb658cd66c9f80520b971b83dbbbd60e10856df
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438056#discussion_r2310503824
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arc-browser/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/flashinfer/default.nix b/pkgs/development/python-modules/flashinfer/default.nix
+> @@ -70,14 +70,18 @@ buildPythonPackage rec {
+>  
+>    TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" torch.cudaCapabilities;
+>  
+> +  pythonRemoveDeps = [
+> +    "cuda-python"
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index 6a1dd83f79f5..42d962995a7c 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -55,8 +55,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Arc from The Browser Company";
-     homepage = "https://arc.net/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ ];
--    knownVulnerabilities = [ "unmaintained" ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     platforms = [
-       "aarch64-darwin"
-       "x86_64-darwin"
+I have no idea. The package itself installs without error, but I did not test `vllm` yet.
