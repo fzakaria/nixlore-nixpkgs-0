@@ -1,15 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networkmanager: fix serializing an invalid `wifi.powersave=null`
-Date: Fri, 29 Aug 2025 18:57:22 +0000
-Message-ID: <438347.c3237933097@nixpkgs.nixlore.dev>
-In-Reply-To: <438347@nixpkgs.nixlore.dev>
-References: <438347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] snipe-it: 8.2.0 -> 8.2.1
+Date: Fri, 29 Aug 2025 18:59:35 +0000
+Message-ID: <438350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438347#issuecomment-3237933097
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438350
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unrelated to the PR, but since you're using NetworkManager... it's currently orphaned, consider adding yourself as a maintainer.
+Bot-based backport to `release-25.05`, triggered by a label in #428856.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438350
+base-commit: 7d825507c214f8f0f8d80e4744b0779b66baad9c
