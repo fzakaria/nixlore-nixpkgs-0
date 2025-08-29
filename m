@@ -1,17 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pprintpp: 0.4.0-unstable-2022-05-31 -> 0.3.0
-Date: Fri, 29 Aug 2025 23:30:46 +0000
-Message-ID: <438415.r3170723839@nixpkgs.nixlore.dev>
-In-Reply-To: <438415@nixpkgs.nixlore.dev>
-References: <438415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: 0.12.0 -> 0.12.1
+Date: Fri, 29 Aug 2025 23:34:14 +0000
+Message-ID: <438426.c3238711952@nixpkgs.nixlore.dev>
+In-Reply-To: <438426@nixpkgs.nixlore.dev>
+References: <438426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438415#pullrequestreview-3170723839
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438426#issuecomment-3238711952
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-That's a downgrade.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438426`
+Commit: `999819d7600d49faa06171c86a93832058939f87`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
