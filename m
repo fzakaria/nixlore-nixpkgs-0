@@ -1,27 +1,27 @@
 From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lldap-bootstrap: init 0.6.2, lldap: add ensure options
-Date: Fri, 29 Aug 2025 07:59:43 +0000
-Message-ID: <425923.rc2309469900@nixpkgs.nixlore.dev>
-In-Reply-To: <425923.rc2296791105@nixpkgs.nixlore.dev>
-References: <425923@nixpkgs.nixlore.dev> <425923.rc2296791105@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 08:00:12 +0000
+Message-ID: <425923.rc2309470931@nixpkgs.nixlore.dev>
+In-Reply-To: <425923.rc2296795427@nixpkgs.nixlore.dev>
+References: <425923@nixpkgs.nixlore.dev> <425923.rc2296795427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425923#discussion_r2309469900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425923#discussion_r2309470931
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
-> @@ -224,6 +548,28 @@ in
+> @@ -169,6 +249,198 @@ in
 > [...]
->            ${lib.getExe cfg.package} run --config-file ${format.generate "lldap_config.toml" cfg.settings}
->          '';
-> +      postStart = ''
-> +        export LLDAP_URL=http://127.0.0.1:${toString cfg.settings.http_port}
-> +        export LLDAP_ADMIN_USERNAME=${cfg.ensureAdminUsername}
-> +        export LLDAP_ADMIN_PASSWORD=${
-> +          if cfg.ensureAdminPassword != null then cfg.ensureAdminPassword else ""
-> +        }
+> +      defaultText = "config.services.lldap.settings.ldap_user_pass_file";
+> +      default = cfg.settings.ldap_user_pass_file or null;
+> +      description = ''
+> +        Path to the file containing the password of an admin user with which to connect to the LLDAP service.
+> +
+> +        By default, it is the same as the password for the default admin user 'admin'.
+> +        If using a password from another user, it must be managed manually.
+> +      '';
 
-I agree, this we shouldn't support this.
+Indeed. Moving those under `services.lldap.bootstrap` like you proposed will make it clear.
