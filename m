@@ -1,19 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] saldo: rename from banking, 0.6.0 -> 0.8.0
-Date: Fri, 29 Aug 2025 23:04:57 +0000
-Message-ID: <438417.r3170653538@nixpkgs.nixlore.dev>
-In-Reply-To: <438417@nixpkgs.nixlore.dev>
-References: <438417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus: 6.15.0 -> 6.16.0
+Date: Fri, 29 Aug 2025 23:05:04 +0000
+Message-ID: <438381.c3238618018@nixpkgs.nixlore.dev>
+In-Reply-To: <438381@nixpkgs.nixlore.dev>
+References: <438381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438417#pullrequestreview-3170653538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438381#issuecomment-3238618018
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Command: `nixpkgs-review pr 438381`
+Commit: `7b8285f0c515ece16bf7ee692203fed0d17fe618`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- incus
+- incus.agent_loader
+- incus.doc
