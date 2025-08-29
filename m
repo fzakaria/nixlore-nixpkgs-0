@@ -1,55 +1,66 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/postgresql-backup: add pgdumpAllOptions
-Date: Fri, 29 Aug 2025 20:12:49 +0000
-Message-ID: <438371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/postgresql-backup: add pgdumpAllOptions
+Date: Fri, 29 Aug 2025 20:12:50 +0000
+Message-ID: <438371.patch.82d2631e1c03@nixpkgs.nixlore.dev>
+In-Reply-To: <438371@nixpkgs.nixlore.dev>
+References: <438371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438371/commits/82d2631e1c03e7bc8507e786bdb0e34b61c0d968
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/438277
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../services/backup/postgresql-backup.nix        | 16 ++++++++++++++--
+ nixos/tests/postgresql/postgresql.nix            |  1 +
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438371
-base-commit: 041d4a3d00cde2157c1d3b1737c3c0d62551c9d6
+diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
+index b05435b4db36..fb2c90f8b2e0 100644
+--- a/nixos/modules/services/backup/postgresql-backup.nix
++++ b/nixos/modules/services/backup/postgresql-backup.nix
+@@ -124,7 +124,19 @@ in
+         type = lib.types.separatedString " ";
+         default = "-C";
+         description = ''
+-          Command line options for pg_dump or pg_dumpall.
++          Command line options for pg_dump. This options is not used if
++          `config.services.postgresqlBackup.backupAll` is enabled. Note that
++          config.services.postgresqlBackup.backupAll is also active, when no
++          databases where specified.
++        '';
++      };
++
++      pgdumpAllOptions = lib.mkOption {
++        type = lib.types.separatedString " ";
++        default = "";
++        description = ''
++          Command line options for pg_dumpall. This options is not used if
++          `config.services.postgresqlBackup.backupAll` is disabled.
+         '';
+       };
+ 
+@@ -175,7 +187,7 @@ in
+       }
+ 
+       (lib.mkIf cfg.backupAll {
+-        systemd.services.postgresqlBackup = postgresqlBackupService "all" "pg_dumpall ${cfg.pgdumpOptions}";
++        systemd.services.postgresqlBackup = postgresqlBackupService "all" "pg_dumpall ${cfg.pgdumpAllOptions}";
+       })
+ 
+       (lib.mkIf (!cfg.backupAll) {
+diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
+index a1ea9b8a9028..ce3fb640ae92 100644
+--- a/nixos/tests/postgresql/postgresql.nix
++++ b/nixos/tests/postgresql/postgresql.nix
+@@ -66,6 +66,7 @@ let
+             enable = true;
+             databases = lib.optional (!backupAll) "postgres";
+             pgdumpOptions = "--restrict-key=ABCDEFGHIJKLMNOPQRSTUVWXYZ";
++            pgdumpAllOptions = "--restrict-key=ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+           };
+         };
+ 
