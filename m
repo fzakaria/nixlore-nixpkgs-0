@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] {palemoon-bin,palemoon-gtk2-bin}: 33.8.1.2 -> 33.8.2
-Date: Fri, 29 Aug 2025 10:40:23 +0000
-Message-ID: <438026.merged.1756464023@nixpkgs.nixlore.dev>
-In-Reply-To: <438026@nixpkgs.nixlore.dev>
-References: <438026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: remove subuid/subgid ranges to fix UID allocation errors
+Date: Fri, 29 Aug 2025 10:48:48 +0000
+Message-ID: <437903.c3236608539@nixpkgs.nixlore.dev>
+In-Reply-To: <437903@nixpkgs.nixlore.dev>
+References: <437903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438026
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437903#issuecomment-3236608539
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 60dd238278f0952b8aec3a65093f6e27688a5b1e.
+Yes, repeating my question: 
+
+> What's the reason to limit it to 10000 instead of the actual max?
+
+"Magic numbers" (arbitrary values without explanation) in code are usually a code smell. And in this case, the comment doesn't appear to match the code.
