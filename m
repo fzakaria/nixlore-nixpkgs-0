@@ -1,10 +1,12 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snipe-it: 8.2.1 -> 8.3.0
-Date: Fri, 29 Aug 2025 18:31:40 +0000
-Message-ID: <438345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snipe-it: 8.2.1 -> 8.3.0
+Date: Fri, 29 Aug 2025 18:31:41 +0000
+Message-ID: <438345.patch.b1a5f2ff89ad@nixpkgs.nixlore.dev>
+In-Reply-To: <438345@nixpkgs.nixlore.dev>
+References: <438345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438345/commits/b1a5f2ff89ade5532e61611ebeadf8c739a8713f
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/grokability/snipe-it/releases/tag/v8.3.0
 Full changelog: https://github.com/grokability/snipe-it/compare/v8.2.1...v8.3.0
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438345
-base-commit: b5cbed7cff078754fc4894c55fcf5e8e34ffc339
+diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
+index 546ddca2587c..cadbb3207ce7 100644
+--- a/pkgs/by-name/sn/snipe-it/package.nix
++++ b/pkgs/by-name/sn/snipe-it/package.nix
+@@ -9,16 +9,16 @@
+ 
+ php84.buildComposerProject2 (finalAttrs: {
+   pname = "snipe-it";
+-  version = "8.2.1";
++  version = "8.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "grokability";
+     repo = "snipe-it";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-l0FiZZbzY49y2Q5WcCZwJD8YlQbBrOXJkMo7fMlSHxg=";
++    hash = "sha256-YeedBSpEzdMOPpbwqEFpVtMY4hnnN/Sb/XB1YNDnDNc=";
+   };
+ 
+-  vendorHash = "sha256-+FUEBZdGu+wC9LW2UWz1wM4PZnJdTAxZU0kRkCzgjJE=";
++  vendorHash = "sha256-32TbhVhfi8i9jwBQ2gpeb7sLmrtHQXSjlaVVdgFdaxs=";
+ 
+   postInstall = ''
+     snipe_it_out="$out/share/php/snipe-it"
