@@ -1,89 +1,144 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waylandpp: 1.0.0 -> 1.0.1
-Date: Fri, 29 Aug 2025 12:01:56 +0000
-Message-ID: <438237.patch.2557a906a5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <438237@nixpkgs.nixlore.dev>
-References: <438237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 2.0.13 -> 2.0.14
+Date: Fri, 29 Aug 2025 12:01:58 +0000
+Message-ID: <438235.c3236798348@nixpkgs.nixlore.dev>
+In-Reply-To: <438235@nixpkgs.nixlore.dev>
+References: <438235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438237/commits/2557a906a5c0618804bb9799dc0c52387b589114
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438235#issuecomment-3236798348
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/waylandpp/default.nix           | 32 ++++++-------------
- 1 file changed, 10 insertions(+), 22 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/waylandpp/default.nix b/pkgs/development/libraries/waylandpp/default.nix
-index 002ae979eccf..6d0b9dea1dd0 100644
---- a/pkgs/development/libraries/waylandpp/default.nix
-+++ b/pkgs/development/libraries/waylandpp/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   makeFontsConf,
-   pkg-config,
-@@ -16,34 +15,22 @@
-   graphviz,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "waylandpp";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "NilsBrause";
--    repo = pname;
--    rev = version;
--    hash = "sha256-Dw2RnLLyhykikHps1in+euHksO+ERbATbfmbUFOJklg=";
-+    repo = "waylandpp";
-+    tag = finalAttrs.version;
-+    hash = "sha256-vKYKUXq5lmjQcZ0rD+b2O7N1iCVnpkpKd8Z/RTI083g=";
-   };
- 
--  patches = [
--    # Pull fixes for gcc-13 compatibility:
--    #   https://github.com/NilsBrause/waylandpp/pull/71
--    # Without the change `kodi` fails to find `uint32_t` in `waylandpp`
--    # headers.
--    (fetchpatch {
--      name = "gcc-13.patch";
--      url = "https://github.com/NilsBrause/waylandpp/commit/3c441910aa25f57df2a4db55f75f5d99cea86620.patch";
--      hash = "sha256-bxHMP09zCwUKD0M63C1FqQySAN9hr+7t/DyFDRwdtCo=";
--    })
--  ];
--
-   cmakeFlags = [
--    "-DCMAKE_INSTALL_DATADIR=${placeholder "dev"}"
-+    (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" (placeholder "dev"))
-   ]
-   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DWAYLAND_SCANNERPP=${buildPackages.waylandpp}/bin/wayland-scanner++"
-+    (lib.cmakeFeature "WAYLAND_SCANNERPP" "${buildPackages.waylandpp}/bin/wayland-scanner++")
-   ];
- 
-   # Complains about not being able to find the fontconfig config file otherwise
-@@ -82,7 +69,7 @@ stdenv.mkDerivation rec {
-     export XDG_CACHE_HOME="$(mktemp -d)"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Wayland C++ binding";
-     mainProgram = "wayland-scanner++";
-     homepage = "https://github.com/NilsBrause/waylandpp/";
-@@ -91,5 +78,6 @@ stdenv.mkDerivation rec {
-       hpnd
-     ];
-     maintainers = with lib.maintainers; [ minijackson ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438235`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17323066498
+
+---
+### `x86_64-linux`
+
+  :x: 26 packages failed to build:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+---
+
+Error logs: `x86_64-linux`
+
+fwupd
+<pre>source root is source
+separate-debug-info: recording checksum of source files for debug support...
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/subprojects/passim.wrap"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/8hgz143d64fyb38bimjy6n0f0vjjrbjc-install-fwupdplugin-to-out.patch
+patching file meson.build
+Hunk #1 succeeded at 548 (offset -5 lines).
+applying patch /nix/store/jqlj7ygq8jv8js4y225hq57z9h1hnkdl-installed-tests-path.patch
+patching file data/tests/meson.build
+Hunk #1 FAILED at 105.
+1 out of 1 hunk FAILED -- saving rejects to file data/tests/meson.build.rej
+patching file meson.build
+Hunk #1 succeeded at 205 (offset 11 lines).
+Hunk #2 succeeded at 536 (offset -9 lines).
+patching file meson_options.txt
+Hunk #1 succeeded at 174 with fuzz 2 (offset -159 lines).
+patching file src/tests/host-emulate/meson.build
+Hunk #1 FAILED at 9.
+1 out of 1 hunk FAILED -- saving rejects to file src/tests/host-emulate/meson.build.rej</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 25 packages failed to build:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+---
+
+Error logs: `aarch64-linux`
+
+fwupd
+<pre>source root is source
+separate-debug-info: recording checksum of source files for debug support...
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/subprojects/passim.wrap"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/8hgz143d64fyb38bimjy6n0f0vjjrbjc-install-fwupdplugin-to-out.patch
+patching file meson.build
+Hunk #1 succeeded at 548 (offset -5 lines).
+applying patch /nix/store/jqlj7ygq8jv8js4y225hq57z9h1hnkdl-installed-tests-path.patch
+patching file data/tests/meson.build
+Hunk #1 FAILED at 105.
+1 out of 1 hunk FAILED -- saving rejects to file data/tests/meson.build.rej
+patching file meson.build
+Hunk #1 succeeded at 205 (offset 11 lines).
+Hunk #2 succeeded at 536 (offset -9 lines).
+patching file meson_options.txt
+Hunk #1 succeeded at 174 with fuzz 2 (offset -159 lines).
+patching file src/tests/host-emulate/meson.build
+Hunk #1 FAILED at 9.
+1 out of 1 hunk FAILED -- saving rejects to file src/tests/host-emulate/meson.build.rej</pre>
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
