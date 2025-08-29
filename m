@@ -1,46 +1,30 @@
 From: "mourogurt" <maxis1191@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qodeassist-plugin: add passthru test
-Date: Fri, 29 Aug 2025 17:07:57 +0000
-Message-ID: <438322.patch.8707b9b87df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qt6Packages.qodeassist-plugin: specify same platforms whitch are supported by the QtC
+Date: Fri, 29 Aug 2025 17:07:58 +0000
+Message-ID: <438322.patch.958ff5d36ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <438322@nixpkgs.nixlore.dev>
 References: <438322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322/commits/8707b9b87df55d59dc56a429ea10effb7a426efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322/commits/958ff5d36ebdd7c2a2f2db3e69b3c81ddf9f5330
 X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qodeassist-plugin/default.nix            | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/libraries/qodeassist-plugin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/qodeassist-plugin/default.nix b/pkgs/development/libraries/qodeassist-plugin/default.nix
-index edd9bf28dae0..07cad76954ed 100644
+index 07cad76954ed..489716c2dcc9 100644
 --- a/pkgs/development/libraries/qodeassist-plugin/default.nix
 +++ b/pkgs/development/libraries/qodeassist-plugin/default.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  runCommand,
-   cmake,
-   pkg-config,
-   qttools,
-@@ -50,6 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   installPhase = "mkdir -p $out; cp -R lib $out/";
- 
-+  passthru.tests = {
-+    test-version = runCommand "${finalAttrs.pname}-test" { } ''
-+      QT_QPA_PLATFORM="offscreen" ${
-+        lib.getExe (qtcreator.withPackages [ finalAttrs.finalPackage ])
-+      } --version > $out
-+      cat $out | grep 'qodeassist ${finalAttrs.version}'
-+    '';
-+  };
-+
-   meta = {
-     description = "AI-powered coding assistant plugin for Qt Creator";
-     longDescription = ''
+@@ -72,6 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/Palm1r/QodeAssist";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.zatm8 ];
+-    platforms = lib.platforms.linux;
++    platforms = qtcreator.meta.platforms;
+   };
+ })
