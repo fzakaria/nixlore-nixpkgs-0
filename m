@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.ultralytics:_disable_test=5Fgra?= =?utf-8?q?yscale_that_requires_net=E2=80=A6?=
-Date: Fri, 29 Aug 2025 04:44:06 +0000
-Message-ID: <437534.r3167342956@nixpkgs.nixlore.dev>
-In-Reply-To: <437534@nixpkgs.nixlore.dev>
-References: <437534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.1.22 -> 0.2.1
+Date: Fri, 29 Aug 2025 04:55:22 +0000
+Message-ID: <437468.c3235722445@nixpkgs.nixlore.dev>
+In-Reply-To: <437468@nixpkgs.nixlore.dev>
+References: <437468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437534#pullrequestreview-3167342956
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437468#issuecomment-3235722445
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Broke darwin...
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Crap, unfortunately I don't have Darwin to test but 0.2.2 is available, maybe it was fixed upstream, I'll raise a PR later today.
