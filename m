@@ -1,55 +1,33 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcovr: fix
-Date: Fri, 29 Aug 2025 11:35:36 +0000
-Message-ID: <438228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcovr: fix
+Date: Fri, 29 Aug 2025 11:35:37 +0000
+Message-ID: <438228.patch.71d4e501c8cd@nixpkgs.nixlore.dev>
+In-Reply-To: <438228@nixpkgs.nixlore.dev>
+References: <438228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438228/commits/71d4e501c8cde2758cbfcdf7913c956fce0bc4bd
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since [this major](https://github.com/NixOS/nixpkgs/pull/431074) update breaks the package.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gc/gcovr/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438228
-base-commit: f5a3c7990a12d84ee026862dd21bd3ddaca2a98d
+diff --git a/pkgs/by-name/gc/gcovr/package.nix b/pkgs/by-name/gc/gcovr/package.nix
+index a03238dddedd..22f796de7838 100644
+--- a/pkgs/by-name/gc/gcovr/package.nix
++++ b/pkgs/by-name/gc/gcovr/package.nix
+@@ -22,6 +22,10 @@ python3Packages.buildPythonPackage rec {
+   preBuild = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "hatchling==1.26.1" "hatchling"
++    substituteInPlace pyproject.toml \
++      --replace-fail "hatch-fancy-pypi-readme==24.1.0" "hatch-fancy-pypi-readme>=24.1.0"
++    substituteInPlace pyproject.toml \
++      --replace-fail "hatch-vcs==0.4.0" "hatch-vcs>=0.4.0"
+   '';
+ 
+   dependencies =
