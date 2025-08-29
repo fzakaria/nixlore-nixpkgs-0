@@ -1,15 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-workbench: fix build by adding zstd to buildInputs, sort deps
-Date: Fri, 29 Aug 2025 03:32:31 +0000
-Message-ID: <437322.merged.1756438351@nixpkgs.nixlore.dev>
-In-Reply-To: <437322@nixpkgs.nixlore.dev>
-References: <437322@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mysql-workbench
+Date: Fri, 29 Aug 2025 03:32:32 +0000
+Message-ID: <437274.closed.1756438352@nixpkgs.nixlore.dev>
+In-Reply-To: <437274@nixpkgs.nixlore.dev>
+References: <437274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437274
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 084a1d1a42982bb85f21efac98725b020b5c9314.
+Closed.
