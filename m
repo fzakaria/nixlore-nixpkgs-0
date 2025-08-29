@@ -1,15 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.69.0 -> 11.69.1
-Date: Fri, 29 Aug 2025 10:16:47 +0000
-Message-ID: <437874.merged.1756462607@nixpkgs.nixlore.dev>
-In-Reply-To: <437874@nixpkgs.nixlore.dev>
-References: <437874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] {palemoon-bin,palemoon-gtk2-bin}: 33.8.1.2 -> 33.8.2
+Date: Fri, 29 Aug 2025 10:40:03 +0000
+Message-ID: <438026.r3168272731@nixpkgs.nixlore.dev>
+In-Reply-To: <438026@nixpkgs.nixlore.dev>
+References: <438026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437874
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438026#pullrequestreview-3168272731
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e99960eba41ac798d8d726b46b717db99b234400.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438026`
+Commit: `28bf994c6c722f9f940b07971b111bee59d327a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- palemoon-bin
+- palemoon-gtk2-bin
+
+---
+
+Launches.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
