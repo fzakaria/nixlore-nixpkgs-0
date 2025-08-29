@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.75.0 -> 1.76.0
-Date: Fri, 29 Aug 2025 14:09:41 +0000
-Message-ID: <436116.r3168886676@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 14:09:50 +0000
+Message-ID: <436116.merged.1756476590@nixpkgs.nixlore.dev>
 In-Reply-To: <436116@nixpkgs.nixlore.dev>
 References: <436116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436116#pullrequestreview-3168886676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436116
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 334849ca9cb617ed0645c95b9d75ca5099ea8dc5.
