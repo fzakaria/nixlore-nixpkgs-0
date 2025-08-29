@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-unity: init at 2025-08-22
-Date: Fri, 29 Aug 2025 07:58:04 +0000
-Message-ID: <438066.merged.1756454284@nixpkgs.nixlore.dev>
-In-Reply-To: <438066@nixpkgs.nixlore.dev>
-References: <438066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-08-05 -> latest-unstable-2025-08-24
+Date: Fri, 29 Aug 2025 08:00:55 +0000
+Message-ID: <438160.c3236118489@nixpkgs.nixlore.dev>
+In-Reply-To: <438160@nixpkgs.nixlore.dev>
+References: <438160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438066
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438160#issuecomment-3236118489
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2c8bfb1300ebd50bac41fba58e90c62f92a14b7.
+@NixOS/nixpkgs-merge-bot merge
