@@ -1,27 +1,34 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
-Date: Fri, 29 Aug 2025 13:27:13 +0000
-Message-ID: <434609.rc2310164537@nixpkgs.nixlore.dev>
-In-Reply-To: <434609.rc2304852418@nixpkgs.nixlore.dev>
-References: <434609@nixpkgs.nixlore.dev> <434609.rc2304852418@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 13:45:04 +0000
+Message-ID: <434609.rc2310205184@nixpkgs.nixlore.dev>
+In-Reply-To: <434609.patch.f2bb8a4dfbce@nixpkgs.nixlore.dev>
+References: <434609@nixpkgs.nixlore.dev> <434609.patch.f2bb8a4dfbce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2310164537
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2310205184
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/.github/ISSUE_TEMPLATE/10_package_request.yml b/.github/ISSUE_TEMPLATE/10_package_request.yml
-> @@ -0,0 +1,31 @@
+> @@ -0,0 +1,41 @@
 > [...]
-> +              <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NixOS/nixos-artwork/refs/heads/master/logo/nixos.svg">
-> +              <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NixOS/nixos-artwork/refs/heads/master/logo/nixos-white.svg">
-> +              https://raw.githubusercontent.com/NixOS/nixos-artwork/refs/heads/master/logo/nixos.svg
-> +            </picture>
 > +           <https://nixos.org>
 > +
 > +
-> +        Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer using package requests to coordinate new package additions**.
+> +        Thank you for your interest in packaging new software in Nixpkgs.
+> +        Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer using package requests**.
+> +
+> +        As a [volunteer community][community], we are always open to new contributors.
+> +        If you wish to see this package in Nixpkgs, **we encourage you to [contribute] this package yourself, via a Pull Request**.
 
-Ah, that makes sense. I'm not sure how to phrase that explicitly, though.
+```suggestion
+        Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests via Issue**.
+
+        As a [volunteer community][community], we are always open to new contributors.
+        If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself, via Pull Request**.
+```
+
+Maybe do the issues vs pull request like this?
