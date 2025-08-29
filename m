@@ -1,64 +1,55 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tshark: 4.4.8 -> 4.4.9
-Date: Fri, 29 Aug 2025 16:43:29 +0000
-Message-ID: <438256.c3237632594@nixpkgs.nixlore.dev>
-In-Reply-To: <438256@nixpkgs.nixlore.dev>
-References: <438256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/opensnitch: various fixes
+Date: Fri, 29 Aug 2025 16:46:47 +0000
+Message-ID: <438316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438256#issuecomment-3237632594
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438316
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+fixes https://github.com/NixOS/nixpkgs/issues/419093
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 438256`
-Commit: `9cf1ae67bc774afc07437e95af3e347cc025e5dd`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- credslayer
-- credslayer.dist
-- qtwirediff
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.roborock
-
-  :white_check_mark: 28 packages built:
-
-- compactor
-- dbmonster
-- hfinger
-- hfinger.dist
-- ostinato
-- python312Packages.dissect-cobaltstrike
-- python312Packages.dissect-cobaltstrike.dist
-- python312Packages.manuf
-- python312Packages.manuf.dist
-- python312Packages.pyshark
-- python312Packages.pyshark.dist
-- python312Packages.python-roborock
-- python312Packages.python-roborock.dist
-- python313Packages.dissect-cobaltstrike
-- python313Packages.dissect-cobaltstrike.dist
-- python313Packages.manuf
-- python313Packages.manuf.dist
-- python313Packages.pyshark
-- python313Packages.pyshark.dist
-- python313Packages.python-roborock
-- python313Packages.python-roborock.dist
-- termshark
-- tshark
-- tshark.dev
-- wifite2
-- wifite2.dist
-- wireshark
-- wireshark.dev
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438316
+base-commit: 8ee0544d9565fe40a4a1467b4c853076343ec65f
