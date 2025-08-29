@@ -1,15 +1,15 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supernovas: init at 1.5.0
-Date: Fri, 29 Aug 2025 01:25:33 +0000
-Message-ID: <437400.c3235415766@nixpkgs.nixlore.dev>
-In-Reply-To: <437400@nixpkgs.nixlore.dev>
-References: <437400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.5-unstable-2025-08-17 -> 11.5-unstable-2025-08-26
+Date: Fri, 29 Aug 2025 01:45:30 +0000
+Message-ID: <437403.c3235442442@nixpkgs.nixlore.dev>
+In-Reply-To: <437403@nixpkgs.nixlore.dev>
+References: <437403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437400#issuecomment-3235415766
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437403#issuecomment-3235442442
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @Iamanaws. Just pushed the changes.
+@NixOS/nixpkgs-merge-bot merge
