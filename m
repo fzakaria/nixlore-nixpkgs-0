@@ -1,17 +1,27 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types: introduce a `fileset` type
-Date: Fri, 29 Aug 2025 11:10:09 +0000
-Message-ID: <428293.c3236673644@nixpkgs.nixlore.dev>
-In-Reply-To: <428293@nixpkgs.nixlore.dev>
-References: <428293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.12.6 -> 0.20.0
+Date: Fri, 29 Aug 2025 11:48:37 +0000
+Message-ID: <428283.c3236766180@nixpkgs.nixlore.dev>
+In-Reply-To: <428283@nixpkgs.nixlore.dev>
+References: <428283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428293#issuecomment-3236673644
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428283#issuecomment-3236766180
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, but could you squash/amend the commits so that the `lib.fileset` commits have the right formatting from the get go, and `lib.types.fileset` is in one commit?
+## `nixpkgs-review` result
 
-Thank you for taking the time to review all this! I have _almost_ done what you asked, because of one uncertainty: to be clear, I should also merge the commit that adds the fileset type and the commit that add tests for that type?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428283`
+Commit: `c495d8cf441da32f874e543de5a115ff0c08f97b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feishin
