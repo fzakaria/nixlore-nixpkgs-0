@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro-shaders-slang: 0-unstable-2025-08-14 -> 0-unstable-2025-08-26
-Date: Fri, 29 Aug 2025 00:01:35 +0000
-Message-ID: <438069.patch.c7b139fe23bd@nixpkgs.nixlore.dev>
-In-Reply-To: <438069@nixpkgs.nixlore.dev>
-References: <438069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-calculator: 8.0.0 -> 8.0.1
+Date: Fri, 29 Aug 2025 00:08:06 +0000
+Message-ID: <438070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438069/commits/c7b139fe23bdc8caca59aecb61c3490c65d4c568
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438070
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretro-shaders-slang/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/elementary/calculator/compare/8.0.0...8.0.1
 
-diff --git a/pkgs/by-name/li/libretro-shaders-slang/package.nix b/pkgs/by-name/li/libretro-shaders-slang/package.nix
-index fbb2db132742..5a904afae721 100644
---- a/pkgs/by-name/li/libretro-shaders-slang/package.nix
-+++ b/pkgs/by-name/li/libretro-shaders-slang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "libretro-shaders-slang";
--  version = "0-unstable-2025-08-14";
-+  version = "0-unstable-2025-08-26";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "slang-shaders";
--    rev = "69e3dbb8947e749156ff1f70e32c88f3c37e6793";
--    hash = "sha256-C+qO/B3Lb8vtQUV3u6ZqiVZlg2prytR+9IbTnvyQGMg=";
-+    rev = "c9303dcc4d11fe5d37db9ef9a24c8eab4087c0c3";
-+    hash = "sha256-k/th5Ze/x48mTFZxEsSWCE4STnMSFXl3I0uMVmdMSxc=";
-   };
- 
-   dontConfigure = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438070
+base-commit: 72469b39662f5fa5280885416b3752586900d3a6
