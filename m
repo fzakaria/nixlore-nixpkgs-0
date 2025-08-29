@@ -1,33 +1,34 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/68] python312Packages.mypy-boto3-sagemaker: 1.40.16 -> 1.40.19
+Subject: [PATCH 1/3] linux_xanmod: 6.12.43 -> 6.12.44
 Date: Fri, 29 Aug 2025 10:15:24 +0000
-Message-ID: <438208.patch.f7a81e670410@nixpkgs.nixlore.dev>
-In-Reply-To: <438208@nixpkgs.nixlore.dev>
-References: <438208@nixpkgs.nixlore.dev>
+Message-ID: <438209.patch.84593f0c51dd@nixpkgs.nixlore.dev>
+In-Reply-To: <438209@nixpkgs.nixlore.dev>
+References: <438209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438208/commits/f7a81e6704100ecddcc9552e23d50deb31b858a0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438209/commits/84593f0c51dd7e084475308ce0f8e28af6fde1d0
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 95834ed8ea567c60e5d5215d447bd5ab521364b6)
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index c5cdffa95412..ef6dafde2012 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1173,8 +1173,8 @@ rec {
-       "sha256-HPAyUwvfUNZl3Ts3H0evVO7UifAiiwrDPyYJ4titkqA=";
- 
-   mypy-boto3-sagemaker =
--    buildMypyBoto3Package "sagemaker" "1.40.16"
--      "sha256-EGGubyEkwJyBFZy6BPi6ozwW7EJHSZOw/8SK/FHIc64=";
-+    buildMypyBoto3Package "sagemaker" "1.40.19"
-+      "sha256-x2eOXSeFcdWJSgdMcjUPRwH56/N+BjXpCnmWMj9po/w=";
- 
-   mypy-boto3-sagemaker-a2i-runtime =
-     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.40.16"
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 9463d9d62df3..d14730c00fec 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -15,8 +15,8 @@ let
+   variants = {
+     # ./update-xanmod.sh lts
+     lts = {
+-      version = "6.12.43";
+-      hash = "sha256-Jc3VKpUaIc1nBbbCZ/jAx/kteuQBQBO6TEPlaNq8Jrk=";
++      version = "6.12.44";
++      hash = "sha256-wyT7vXrXVKYISDpm2QLKdmGCx2zQWUusYT6WzGgiiHw=";
+       isLTS = true;
+     };
+     # ./update-xanmod.sh main
