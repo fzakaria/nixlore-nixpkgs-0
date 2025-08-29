@@ -1,15 +1,34 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rime-wanxiang: custom patches don't work
-Date: Fri, 29 Aug 2025 03:04:42 +0000
-Message-ID: <437188.c3235558180@nixpkgs.nixlore.dev>
-In-Reply-To: <437188@nixpkgs.nixlore.dev>
-References: <437188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: fix build by adding zstd to buildInputs, sort deps
+Date: Fri, 29 Aug 2025 03:32:07 +0000
+Message-ID: <437322.c3235602505@nixpkgs.nixlore.dev>
+In-Reply-To: <437322@nixpkgs.nixlore.dev>
+References: <437322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437188#issuecomment-3235558180
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437322#issuecomment-3235602505
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does a deployment not work? I do see `wanxiang.schema.yaml` in the `build` subdirectory of my Rime user directory after a deployment.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437322`
+Commit: `d5779046ae349b05c0628ee4ea0acbcf8a0c6cc3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mysql-workbench
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mysql-workbench
