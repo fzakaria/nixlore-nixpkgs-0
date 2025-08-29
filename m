@@ -1,34 +1,33 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linux_xanmod: 6.12.43 -> 6.12.44
-Date: Fri, 29 Aug 2025 10:15:24 +0000
-Message-ID: <438209.patch.84593f0c51dd@nixpkgs.nixlore.dev>
-In-Reply-To: <438209@nixpkgs.nixlore.dev>
-References: <438209@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/68] python312Packages.mypy-boto3-savingsplans: 1.40.0 -> 1.40.20
+Date: Fri, 29 Aug 2025 10:15:25 +0000
+Message-ID: <438208.patch.657a8d1fc658@nixpkgs.nixlore.dev>
+In-Reply-To: <438208@nixpkgs.nixlore.dev>
+References: <438208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438209/commits/84593f0c51dd7e084475308ce0f8e28af6fde1d0
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438208/commits/657a8d1fc658cd52e9499929a25822114b98e17a
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95834ed8ea567c60e5d5215d447bd5ab521364b6)
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 9463d9d62df3..d14730c00fec 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -15,8 +15,8 @@ let
-   variants = {
-     # ./update-xanmod.sh lts
-     lts = {
--      version = "6.12.43";
--      hash = "sha256-Jc3VKpUaIc1nBbbCZ/jAx/kteuQBQBO6TEPlaNq8Jrk=";
-+      version = "6.12.44";
-+      hash = "sha256-wyT7vXrXVKYISDpm2QLKdmGCx2zQWUusYT6WzGgiiHw=";
-       isLTS = true;
-     };
-     # ./update-xanmod.sh main
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index ef6dafde2012..9aff560915a4 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -1201,8 +1201,8 @@ rec {
+       "sha256-NuIRRV2eq/OSMyeqKuZXGFfjzGQpX41Gx5Tv9l/2jOo=";
+ 
+   mypy-boto3-savingsplans =
+-    buildMypyBoto3Package "savingsplans" "1.40.0"
+-      "sha256-vQd3KGj5w2IjbtYfizG0AABF66F7z944YaR156x+YSE=";
++    buildMypyBoto3Package "savingsplans" "1.40.20"
++      "sha256-N/xsDqZvv3aARvATVE5QV8yGoj7ubCrgp2TTApcfz1g=";
+ 
+   mypy-boto3-scheduler =
+     buildMypyBoto3Package "scheduler" "1.40.0"
