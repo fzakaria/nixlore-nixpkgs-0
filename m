@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win-pvdrivers: drop
-Date: Fri, 29 Aug 2025 20:53:09 +0000
-Message-ID: <438007.c3238250096@nixpkgs.nixlore.dev>
-In-Reply-To: <438007@nixpkgs.nixlore.dev>
-References: <438007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.5 -> 2.4.1
+Date: Fri, 29 Aug 2025 20:58:09 +0000
+Message-ID: <438004.c3238259896@nixpkgs.nixlore.dev>
+In-Reply-To: <438004@nixpkgs.nixlore.dev>
+References: <438004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438007#issuecomment-3238250096
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438004#issuecomment-3238259896
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> `nitrokey` already has that dependency, so it should be available transitively and seeing how `nitrokey-app2` builds and runs fine, not sure if we actually need it here as well
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-438007-to-release-25.05 origin/release-25.05
-cd .worktree/backport-438007-to-release-25.05
-git switch --create backport-438007-to-release-25.05
-git cherry-pick -x 15e895181bc06d58268e265500b3aeb5c8444374
-```
+Never rely on transitive dependencies, `nitrokey` can drop that dependency any day and break this package. Instead of cherry-picking dependencies taking into consideration whether they are transitively propagated, it's always easier to just copy whatever is defined in upstream `pyproject.toml` from an ease of maintenance perspective.
