@@ -1,35 +1,69 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: fix subliminal, add knowit
-Date: Fri, 29 Aug 2025 22:22:57 +0000
-Message-ID: <438404.c3238423581@nixpkgs.nixlore.dev>
-In-Reply-To: <438404@nixpkgs.nixlore.dev>
-References: <438404@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pynitrokey
+Date: Fri, 29 Aug 2025 22:24:39 +0000
+Message-ID: <438287.c3238428816@nixpkgs.nixlore.dev>
+In-Reply-To: <438287@nixpkgs.nixlore.dev>
+References: <438287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438404#issuecomment-3238423581
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438287#issuecomment-3238428816
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I can confirm that building pynitrokey with all of these fulfilled:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- from unstable
+- with click overridden to be from #425929
 
-Command: `nixpkgs-review pr 438404`
-Commit: `0b06bea8fef76a2d8296ceb7fa8fd1444e546cec`
+works. The resulting overlay looks a bit, uh, non-pretty but oh well
 
----
-### `x86_64-linux`
+The entire overlay if you really want it
+```nix
+(final: prev: {
+  # see pkgs/development/interpreters/python/cpython/default.nix args
+  python3 =
+    let
+      nixpkgsFromCommit =
+        {
+          rev,
+          hash,
+        }:
+        let
+          tree = pkgs.fetchzip {
+            name = "nixpkgs-${rev}";
+            url = "https://github.com/nixos/nixpkgs/archive/${rev}.tar.gz";
+            hash = hash;
+          };
+        in
+        import tree { };
 
-  :white_check_mark: 9 packages built:
-
-- mpvScripts.autosub
-- python312Packages.knowit
-- python312Packages.knowit.dist
-- python312Packages.subliminal
-- python312Packages.subliminal.dist
-- python313Packages.knowit
-- python313Packages.knowit.dist
-- python313Packages.subliminal
-- python313Packages.subliminal.dist
+      nixpkgsPr =
+        {
+          pr,
+          hash,
+        }:
+        nixpkgsFromCommit {
+          rev = "pull/${toString pr}/head";
+          inherit hash;
+        };
+    in
+    prev.python3.override {
+      packageOverrides = (
+        pyFinal: pyPrev: {
+          pynitrokey = pyPrev.pynitrokey.override {
+            click =
+              (nixpkgsPr {
+                pr = 425929;
+                hash = "sha256-mGSaOQRMLFHMFQbMfPwiDQkVQiE25ijTV3oJUmXKn4s=";
+              }).python3Packages.click.override
+                {
+                  buildPythonPackage = pyPrev.buildPythonPackage;
+                };
+          };
+        }
+      );
+    };
+})
+```
