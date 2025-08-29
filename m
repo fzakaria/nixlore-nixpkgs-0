@@ -1,16 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: enable pie
-Date: Fri, 29 Aug 2025 05:38:25 +0000
-Message-ID: <437366.c3235786403@nixpkgs.nixlore.dev>
-In-Reply-To: <437366@nixpkgs.nixlore.dev>
-References: <437366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] thunderbird-esr: 128.x -> 140.x
+Date: Fri, 29 Aug 2025 05:45:25 +0000
+Message-ID: <437166.merged.1756446325@nixpkgs.nixlore.dev>
+In-Reply-To: <437166@nixpkgs.nixlore.dev>
+References: <437166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437366#issuecomment-3235786403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437166
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke stdenv on aarch64-linux, even though you ticked that you've tested that?  Weird.
-https://hydra.nixos.org/build/306119046
+Merged into release-25.05 as 6deac8f89cba7bf942be876b8e59c40e2dbfed10.
