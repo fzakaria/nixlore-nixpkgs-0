@@ -1,217 +1,132 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pybind11_3: init at 3.0.1
-Date: Fri, 29 Aug 2025 08:35:22 +0000
-Message-ID: <438171.patch.95f87ff90266@nixpkgs.nixlore.dev>
-In-Reply-To: <438171@nixpkgs.nixlore.dev>
-References: <438171@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.ansible-runner
+Date: Fri, 29 Aug 2025 08:38:56 +0000
+Message-ID: <438172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438171/commits/95f87ff90266d91ba587eff26e165a31fbe411a7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438172
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pybind/pybind11/compare/v2.13.6...v3.0.1
+### Nixpkgs version
 
-Changelog: https://github.com/pybind/pybind11/releases/tag/v3.0.1
+- Unstable (25.11)
 
-Co-authored-by: Doron Behar <doron.behar@gmail.com>
+### Steps to reproduce
+
+While bumping `ansible-core` in https://github.com/NixOS/nixpkgs/pull/435368 we have stumbled across a build failure for `ansible-runner` (and `ansible-kernel` that invokes `ansible-runner`).
+The failures are in the tests, can be reproduced with running `nix-build -A python312Packages.ansible-runner` on current master (b2c8bfb1300ebd50bac41fba58e90c62f92a14b7).
+hydra seems to build it happily. Why is that?
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+=================================== FAILURES ===================================
+___________________ test_output_when_given_invalid_playbook ____________________
+[gw1] linux -- Python 3.12.11 /nix/store/18l19gnl8dq75v6knghbcgkrikmpc0yv-python3-3.12.11/bin/python3.12
+
+tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_output_when_given_invalid0')
+
+    def test_output_when_given_invalid_playbook(tmp_path):
+        # As shown in the following issue:
+        #
+        #   https://github.com/ansible/ansible-runner/issues/29
+        #
+        # There was a lack of output by runner when a playbook that doesn't exist
+        # is provided.  This was fixed in this PR:
+        #
+        #   https://github.com/ansible/ansible-runner/pull/34
+        #
+        # But no test validated it.  This does that.
+        private_data_dir = str(tmp_path)
+        ex = init_runner(
+            private_data_dir=private_data_dir,
+            inventory='localhost ansible_connection=local ansible_python_interpreter="{{ ansible_playbook_python }}"',
+            envvars={"ANSIBLE_DEPRECATION_WARNINGS": "False"},
+            playbook=os.path.join(private_data_dir, 'fake_playbook.yml')
+        )
+
+        ex.run()
+        with ex.stdout as f:
+            stdout = f.read()
+>       assert "ERROR! the playbook:" in stdout
+E       AssertionError: assert 'ERROR! the playbook:' in '\x1b[0;31m[ERROR]: the playbook: /build/pytest-of-nixbld/pytest-0/popen-gw1/test_output_when_given_invalid0/fake_playbook.yml could not be found\x1b[0m\n'
+
+test/integration/test_display_callback.py:368: AssertionError
+----------------------------- Captured stdout call -----------------------------
+[ERROR]: the playbook: /build/pytest-of-nixbld/pytest-0/popen-gw1/test_output_when_given_invalid0/fake_playbook.yml could not be found
+___________________________ test_include_role_events ___________________________
+[gw1] linux -- Python 3.12.11 /nix/store/18l19gnl8dq75v6knghbcgkrikmpc0yv-python3-3.12.11/bin/python3.12
+
+project_fixtures = PosixPath('/build/pytest-of-nixbld/pytest-0/popen-gw1/test_include_role_events0/projects')
+
+    def test_include_role_events(project_fixtures):
+        r = run(
+            private_data_dir=str(project_fixtures / 'use_role'),
+            playbook='use_role.yml'
+        )
+        role_events = [event for event in r.events if event.get('event_data', {}).get('role', '') == "benthomasson.hello_role"]
+        assert 'runner_on_ok' in [event['event'] for event in role_events]
+        for event in role_events:
+            event_data = event['event_data']
+            assert not event_data.get('warning', False)  # role use should not contain warnings
+            assert 'resolved_role' not in event_data  # should not specify FQCN name if not from collection
+            if event['event'] == 'runner_on_ok':
+                assert event_data['res']['msg'] == 'Hello world!'
+            if event['event'] == 'playbook_on_task_start':
+>               assert event_data['resolved_action'] == 'ansible.builtin.debug'
+E               AssertionError: assert None == 'ansible.builtin.debug'
+
+test/integration/test_events.py:142: AssertionError
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.41, NixOS, 25.11 (Xantusia), 25.11.20250809.85dbfc7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/c39q7pww80997lz0fyqxpvsr29q6f7ld-source`
+
+```
+
+### Notify maintainers
+
+@GaetanLepage 
+
 ---
- .../python-modules/pybind11_3/default.nix     | 153 ++++++++++++++++++
- .../python-modules/pybind11_3/setup-hook.sh   |  12 ++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 167 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybind11_3/default.nix
- create mode 100644 pkgs/development/python-modules/pybind11_3/setup-hook.sh
 
-diff --git a/pkgs/development/python-modules/pybind11_3/default.nix b/pkgs/development/python-modules/pybind11_3/default.nix
-new file mode 100644
-index 000000000000..dcc0651942af
---- /dev/null
-+++ b/pkgs/development/python-modules/pybind11_3/default.nix
-@@ -0,0 +1,153 @@
-+{
-+  stdenv,
-+  lib,
-+  makeSetupHook,
-+  python,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  cmake,
-+  ninja,
-+  scikit-build-core,
-+
-+  # cmakeFlags
-+  boost,
-+  eigen,
-+
-+  # tests
-+  catch2,
-+  numpy,
-+  pytestCheckHook,
-+
-+  pytest,
-+  pybind11_3,
-+}:
-+let
-+  setupHook = makeSetupHook {
-+    name = "pybind11-setup-hook";
-+    substitutions = {
-+      out = placeholder "out";
-+      pythonInterpreter = python.pythonOnBuildForHost.interpreter;
-+      pythonIncludeDir = "${python}/include/python${python.pythonVersion}";
-+      pythonSitePackages = "${python}/${python.sitePackages}";
-+    };
-+  } ./setup-hook.sh;
-+in
-+buildPythonPackage rec {
-+  pname = "pybind11";
-+  version = "3.0.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pybind";
-+    repo = "pybind11";
-+    tag = "v${version}";
-+    hash = "sha256-ZiwNGsE1FOkhnWv/1ib1akhQ4FZvrXRCDnnBZoPp6r4=";
-+  };
-+
-+  build-system = [
-+    cmake
-+    ninja
-+    scikit-build-core
-+  ];
-+
-+  buildInputs = [
-+    boost
-+
-+    # Used only for building tests, something we do even when cross compiling
-+    catch2
-+
-+    eigen
-+  ];
-+
-+  propagatedNativeBuildInputs = [ setupHook ];
-+
-+  dontUseCmakeBuildDir = true;
-+
-+  env = {
-+    SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" [
-+      # Always build tests, because even when cross compiling building the tests
-+      # is another confirmation that everything is OK.
-+      (lib.cmakeBool "BUILD_TESTING" true)
-+
-+      # From some reason this is needed for tests
-+      (lib.cmakeBool "PYBIND11_NOPYTHON" false)
-+    ];
-+  };
-+
-+  postBuild = ''
-+    # build tests
-+    make -j $NIX_BUILD_CORES
-+  '';
-+
-+  postInstall = ''
-+    make install
-+    # Symlink the CMake-installed headers to the location expected by setuptools
-+    mkdir -p $out/include/${python.libPrefix}
-+    ln -sf $out/include/pybind11 $out/include/${python.libPrefix}/pybind11
-+  '';
-+
-+  nativeCheckInputs = [
-+    numpy
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # require dependencies not available in nixpkgs
-+    "tests/test_embed/test_trampoline.py"
-+    "tests/test_embed/test_interpreter.py"
-+    # numpy changed __repr__ output of numpy dtypes
-+    "tests/test_numpy_dtypes.py"
-+    # no need to test internal packaging
-+    "tests/extra_python_package/test_files.py"
-+    # tests that try to parse setuptools stdout
-+    "tests/extra_setuptools/test_setuphelper.py"
-+  ];
-+
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # expects KeyError, gets RuntimeError
-+    # https://github.com/pybind/pybind11/issues/4243
-+    "test_cross_module_exception_translator"
-+  ];
-+
-+  doCheck = false;
-+
-+  hardeningDisable = lib.optional stdenv.hostPlatform.isMusl "fortify";
-+
-+  passthru = {
-+    tests.pytest = buildPythonPackage {
-+      pname = "pybind11_tests";
-+      inherit version src;
-+      pyproject = true;
-+
-+      sourceRoot = "${src.name}/tests";
-+
-+      buildInputs = [
-+        pybind11_3
-+      ]
-+      ++ buildInputs;
-+
-+      inherit build-system dontUseCmakeBuildDir;
-+
-+      dependencies = [ pytest ];
-+    };
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/pybind/pybind11";
-+    changelog = "https://github.com/pybind/pybind11/blob/${src.rev}/docs/changelog.rst";
-+    description = "Seamless operability between C++11 and Python";
-+    mainProgram = "pybind11-config";
-+    longDescription = ''
-+      Pybind11 is a lightweight header-only library that exposes
-+      C++ types in Python and vice versa, mainly to create Python
-+      bindings of existing C++ code.
-+    '';
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-+      yuriaisaka
-+      dotlambda
-+    ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/pybind11_3/setup-hook.sh b/pkgs/development/python-modules/pybind11_3/setup-hook.sh
-new file mode 100644
-index 000000000000..a86eed36f1ec
---- /dev/null
-+++ b/pkgs/development/python-modules/pybind11_3/setup-hook.sh
-@@ -0,0 +1,12 @@
-+# Tell the pybind11 CMake module where to find host platform Python. This is
-+# required when cross-compiling.
-+pybind11CMakeFlags () {
-+  cmakeFlagsArray+=(
-+    '-DPYBIND11_PYTHONLIBS_OVERWRITE=OFF'
-+    '-DPYTHON_EXECUTABLE=@pythonInterpreter@'
-+    '-DPYTHON_INCLUDE_DIR=@pythonIncludeDir@'
-+    '-DPYTHON_SITE_PACKAGES=@pythonSitePackages@'
-+  )
-+}
-+
-+preConfigureHooks+=(pybind11CMakeFlags)
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ea29d7b04c7a..cadc2ec3c806 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12543,6 +12543,8 @@ self: super: with self; {
- 
-   pybind11_2 = callPackage ../development/python-modules/pybind11_2 { };
- 
-+  pybind11_3 = callPackage ../development/python-modules/pybind11_3 { };
-+
-   pybindgen = callPackage ../development/python-modules/pybindgen { };
- 
-   pyblackbird = callPackage ../development/python-modules/pyblackbird { };
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/438172
