@@ -1,30 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: provide GIT_HASH at compile time for codegen in 1.3.0
-Date: Fri, 29 Aug 2025 07:36:01 +0000
-Message-ID: <435103.rc2309413182@nixpkgs.nixlore.dev>
-In-Reply-To: <435103.rc2309409497@nixpkgs.nixlore.dev>
-References: <435103@nixpkgs.nixlore.dev> <435103.rc2309409497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.18.7 -> 2.19.1
+Date: Fri, 29 Aug 2025 08:27:10 +0000
+Message-ID: <435368.c3236189152@nixpkgs.nixlore.dev>
+In-Reply-To: <435368@nixpkgs.nixlore.dev>
+References: <435368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435103#discussion_r2309413182
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435368#issuecomment-3236189152
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-> @@ -19,7 +19,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      owner = "clockworklabs";
->      repo = "spacetimedb";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-KslKsTVhc4xz1XMkkk40tqVZnLoL9UuSPvFHvdZ5vrI=";
-> +    hash = "sha256-3wuHR/dibB/JdDBxNLdch5Mlqbq/xnm3nWojyaTY9wE=";
-> +    # required for build.rs to set GIT_HASH for compile time
-> +    leaveDotGit = true;
-
-you can instead of patching build.rs make a mock git
-```nix
-fakegit = writeShellScriptBin "git" ''
-  cat COMMIT
-'';
-```
+Thanks for having a look! Just bumped ansible-core a patch level up as they have released one in the meantime.
+Just by looking at the build failure of `ansible-runner` (and `ansible-navigator` and `ansible-kernel`), all three point to the same two failures in the tests of `ansible-runner`: `fake_playbook.yml` that cannot be found on the filesystem and an assertion that breaks.
+~I'd suggest handling those in another PR/issue as hydra is green for both.~
+Created an issue for the build failure of `ansible-runner`: https://github.com/NixOS/nixpkgs/issues/438172
