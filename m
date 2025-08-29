@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/68] python312Packages.mypy-boto3-osis: 1.40.0 -> 1.40.20
-Date: Fri, 29 Aug 2025 10:15:15 +0000
-Message-ID: <438208.patch.686a51d91b0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/68] python312Packages.mypy-boto3-personalize: 1.40.0 -> 1.40.19
+Date: Fri, 29 Aug 2025 10:15:16 +0000
+Message-ID: <438208.patch.fb0cc643198d@nixpkgs.nixlore.dev>
 In-Reply-To: <438208@nixpkgs.nixlore.dev>
 References: <438208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438208/commits/686a51d91b0fb3c0adc4347922f00d64fa319672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438208/commits/fb0cc643198d5f090bd03eb40e457e1a7bd59967
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 1a7c39929aeb..d719d74f6ddb 100644
+index d719d74f6ddb..62263cb0601f 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -989,8 +989,8 @@ rec {
-       "sha256-ow9D1wgdHpZkyZEoytfMX8HMyrJxXGw3aKnNZEIrn1U=";
+@@ -1013,8 +1013,8 @@ rec {
+       "sha256-6kAZW0V/7XXEGCQl24brFhR3utzZ0Ftg8dTUgRN40iU=";
  
-   mypy-boto3-osis =
--    buildMypyBoto3Package "osis" "1.40.0"
--      "sha256-UUCzZfdYXlF9OZkDA+BI6tK1pfTuyaAZ9CJQdRna1s8=";
-+    buildMypyBoto3Package "osis" "1.40.20"
-+      "sha256-NOiEjF4AS454fwut4kEKgiIY3gaDa1tPprtAAOpOqRI=";
+   mypy-boto3-personalize =
+-    buildMypyBoto3Package "personalize" "1.40.0"
+-      "sha256-uCJkg08AHfWeSnMQo9Y9/oGwxb6+p7kAZQbTGszv3Os=";
++    buildMypyBoto3Package "personalize" "1.40.19"
++      "sha256-2oaSBDL5PDpNwT/stf52kpEl23UAZ9Cl0y8jSq40mZI=";
  
-   mypy-boto3-outposts =
-     buildMypyBoto3Package "outposts" "1.40.0"
+   mypy-boto3-personalize-events =
+     buildMypyBoto3Package "personalize-events" "1.40.18"
