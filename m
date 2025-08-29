@@ -1,15 +1,15 @@
-From: "mmfallacy" <mmfallacy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codecompanion-nvim: update on 2025-08-29
-Date: Fri, 29 Aug 2025 15:54:28 +0000
-Message-ID: <438293.c3237505395@nixpkgs.nixlore.dev>
-In-Reply-To: <438293@nixpkgs.nixlore.dev>
-References: <438293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woof: drop
+Date: Fri, 29 Aug 2025 16:02:05 +0000
+Message-ID: <438104.c3237526187@nixpkgs.nixlore.dev>
+In-Reply-To: <438104@nixpkgs.nixlore.dev>
+References: <438104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438293#issuecomment-3237505395
-X-GitHub-Login: mmfallacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438104#issuecomment-3237526187
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Errors for `*-darwin` might be related to #436959. For `aarch64-linux`, I am not so sure. Any suggestions on how I can look more into it and verify first before the update proceeds?
+There is a ongoing pr, https://github.com/simon-budig/woof/pull/21 but i highly doubt that the owner will reply considering their latest interaction with github
