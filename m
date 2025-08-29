@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyinterp: init at 2025.8.1
-Date: Fri, 29 Aug 2025 08:52:24 +0000
-Message-ID: <437926.c3236257841@nixpkgs.nixlore.dev>
-In-Reply-To: <437926@nixpkgs.nixlore.dev>
-References: <437926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.apache-beam: 2.66.0 -> 2.67.0
+Date: Fri, 29 Aug 2025 08:52:28 +0000
+Message-ID: <437683.merged.1756457548@nixpkgs.nixlore.dev>
+In-Reply-To: <437683@nixpkgs.nixlore.dev>
+References: <437683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437926#issuecomment-3236257841
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437683
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #438175
+Merged into master as 5deebb9b0ee62a00a0d21eb8c284ef1379ce86d6.
