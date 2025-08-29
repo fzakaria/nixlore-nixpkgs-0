@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scx: add p2dq scheduler
-Date: Thu, 28 Aug 2025 20:26:44 +0000
-Message-ID: <430513.c3234840467@nixpkgs.nixlore.dev>
-In-Reply-To: <430513@nixpkgs.nixlore.dev>
-References: <430513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luanti-client: 5.12.0 -> 5.13.0
+Date: Fri, 29 Aug 2025 07:59:52 +0000
+Message-ID: <430128.c3236115899@nixpkgs.nixlore.dev>
+In-Reply-To: <430128@nixpkgs.nixlore.dev>
+References: <430128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430513#issuecomment-3234840467
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430128#issuecomment-3236115899
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Arcterus Please ping us (the maintainers of scx) when you make a PR, the bot requesting reviews misses the PRs made to modules.
+https://github.com/nix-community/nixpkgs-update/pull/488
