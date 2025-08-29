@@ -1,8 +1,8 @@
 From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: python3Packages.spdx-tools
-Date: Fri, 29 Aug 2025 07:03:26 +0000
-Message-ID: <438148.closed.1756451006@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 07:03:58 +0000
+Message-ID: <438148.reopened.1756451038@nixpkgs.nixlore.dev>
 In-Reply-To: <438148@nixpkgs.nixlore.dev>
 References: <438148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
