@@ -1,56 +1,55 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wallutils: 5.12.9 -> 5.14.2
-Date: Fri, 29 Aug 2025 13:39:12 +0000
-Message-ID: <438263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wallutils: 5.12.9 -> 5.14.2
+Date: Fri, 29 Aug 2025 13:39:13 +0000
+Message-ID: <438263.patch.b89737686c28@nixpkgs.nixlore.dev>
+In-Reply-To: <438263@nixpkgs.nixlore.dev>
+References: <438263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438263/commits/b89737686c28da7488c54b3da0d8d6d78e35beef
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xyproto/wallutils/releases/tag/v5.14.2
-https://github.com/xyproto/wallutils/compare/5.12.9...v5.14.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wa/wallutils/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438263
-base-commit: b5d48d2918c7cc3757cf644b4ad9da8c0ea725ac
+diff --git a/pkgs/by-name/wa/wallutils/package.nix b/pkgs/by-name/wa/wallutils/package.nix
+index 5bfe3bee7fd7..5328e6fb53ea 100644
+--- a/pkgs/by-name/wa/wallutils/package.nix
++++ b/pkgs/by-name/wa/wallutils/package.nix
+@@ -12,15 +12,15 @@
+   xbitmaps,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "wallutils";
+-  version = "5.12.9";
++  version = "5.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "xyproto";
+     repo = "wallutils";
+-    rev = version;
+-    hash = "sha256-kayzaNOV2xTjbMeGUJ1jMLGxcVZzYkMLr6qWlAupPKM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mcleLQIBG8L5cpA4QYZpDsBdZbJlyDx7XXwDtAV4sjU=";
+   };
+ 
+   vendorHash = null;
+@@ -68,10 +68,10 @@ buildGoModule rec {
+ 
+   meta = {
+     description = "Utilities for handling monitors, resolutions, and (timed) wallpapers";
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+     inherit (wayland.meta) platforms;
+     badPlatforms = lib.platforms.darwin;
+   };
+-}
++})
