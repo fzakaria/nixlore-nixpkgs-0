@@ -1,29 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
-Date: Fri, 29 Aug 2025 18:58:25 +0000
-Message-ID: <434609.rc2310884229@nixpkgs.nixlore.dev>
-In-Reply-To: <434609.rc2288893824@nixpkgs.nixlore.dev>
-References: <434609@nixpkgs.nixlore.dev> <434609.rc2288893824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix build of different packages with gcc-15
+Date: Fri, 29 Aug 2025 19:09:56 +0000
+Message-ID: <434728.c3237959109@nixpkgs.nixlore.dev>
+In-Reply-To: <434728@nixpkgs.nixlore.dev>
+References: <434728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2310884229
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434728#issuecomment-3237959109
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/10_package_request.yml b/.github/ISSUE_TEMPLATE/10_package_request.yml
-> @@ -0,0 +1,31 @@
-> [...]
-> +           <https://nixos.org>
-> +
-> +
-> +        Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer using package requests to coordinate new package additions**.
-> +
-> +        That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - anyone can [become a package maintainer](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)! Should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
-> +
-> +        This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://github.com/NixOS/nixpkgs/issues/425040).
-
-> Also: does GFM allow us to use our standard [one-sentence-per-line](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#one-sentence-per-line) style here? (I know sometimes GFM treats newlines as actual line-breaks, while other times it behaves like normal markdown).
-
-One sentence per line doesn't work, these line breaks are taken as is. Will put up a fix in the other PR.
+Okay, added fetchpatch instead.
