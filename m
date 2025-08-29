@@ -1,68 +1,122 @@
-From: "qzylinra" <qzylinra@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmutils: drop
-Date: Fri, 29 Aug 2025 03:12:10 +0000
-Message-ID: <438106.patch.b69c8d2999ed@nixpkgs.nixlore.dev>
-In-Reply-To: <438106@nixpkgs.nixlore.dev>
-References: <438106@nixpkgs.nixlore.dev>
+Subject: tuned: references to /usr/lib/tuned in scripts cause errors
+Date: Fri, 29 Aug 2025 03:16:51 +0000
+Message-ID: <438107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438106/commits/b69c8d2999ed6dff1e497911046acdba1ec77104
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438107
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream code hasn’t been updated in the past five years. It is also poorly maintained in nixpkgs, where it even has an incorrect pname. A GitHub search shows no active users.
----
- pkgs/by-name/mm/mmutils/package.nix | 29 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 29 deletions(-)
- delete mode 100644 pkgs/by-name/mm/mmutils/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mm/mmutils/package.nix b/pkgs/by-name/mm/mmutils/package.nix
-deleted file mode 100644
-index 7b410dc72e17..000000000000
---- a/pkgs/by-name/mm/mmutils/package.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  libxcb,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "wmutils";
--  version = "1.4.1";
--
--  src = fetchFromGitHub {
--    owner = "pockata";
--    repo = "mmutils";
--    rev = "v${version}";
--    sha256 = "08wlb278m5lr218c87yqashk7farzny51ybl5h6j60i7pbpm01ml";
--  };
--
--  buildInputs = [ libxcb ];
--
--  installFlags = [ "PREFIX=$(out)" ];
--
--  meta = with lib; {
--    description = "Set of utilities for querying xrandr monitor information";
--    homepage = "https://github.com/pockata/mmutils";
--    license = licenses.isc;
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 58e7cf890438..e3d84880d1dd 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1564,6 +1564,7 @@ mapAliases {
-   minizip2 = pkgs.minizip-ng; # Added 2022-12-28
-   miru = throw "'miru' has been removed due to lack maintenance"; # Added 2025-08-21
-   mmsd = throw "'mmsd' has been removed due to being unmaintained upstream. Consider using 'mmsd-tng' instead"; # Added 2025-06-07
-+  mmutils = throw "'mmutils' has been removed due to being unmaintained upstream"; # Added 2025-08-29
-   mod_dnssd = throw "'mod_dnssd' has been renamed to/replaced by 'apacheHttpdPackages.mod_dnssd'"; # Converted to throw 2024-10-17
-   mod_fastcgi = throw "'mod_fastcgi' has been renamed to/replaced by 'apacheHttpdPackages.mod_fastcgi'"; # Converted to throw 2024-10-17
-   mod_python = throw "'mod_python' has been renamed to/replaced by 'apacheHttpdPackages.mod_python'"; # Converted to throw 2024-10-17
+- Unstable (25.11)
+
+### Describe the bug
+
+The tuned package has refs to /usr/lib/tuned which cause errors at runtime in the tuned log.
+
+```
+result/share/bash-completion/completions/tuned-adm
+12:             COMPREPLY=( $(compgen -W "$(command find /usr/lib/tuned/profiles /etc/tuned/profiles -mindepth 1 -maxdepth 1 -type d -printf "%f\n")" -- "$cur" ) )
+
+result/lib/tuned/profiles/spindown-disk/script.sh
+3:. /usr/lib/tuned/functions
+
+result/lib/tuned/profiles/powersave/script.sh
+3:. /usr/lib/tuned/functions
+
+result/lib/python3.13/site-packages/tuned/consts.py
+26:RECOMMEND_DIRECTORIES = ["/usr/lib/tuned/recommend.d", "/etc/tuned/recommend.d"]
+50:KERNEL_UPDATE_HOOK_FILE = "/usr/lib/kernel/install.d/92-tuned.install"
+
+result/lib/tuned/profiles/cpu-partitioning/script.sh
+3:. /usr/lib/tuned/functions
+7:    mkdir -p "${TUNED_tmpdir}/usr/lib/dracut/hooks/pre-udev"
+9:    cp 00-tuned-pre-udev.sh "${TUNED_tmpdir}/usr/lib/dracut/hooks/pre-udev/"
+
+result/lib/tuned/profiles/laptop-ac-powersave/script.sh
+3:. /usr/lib/tuned/functions
+
+result/lib/tuned/profiles/realtime-virtual-host/script.sh
+3:. /usr/lib/tuned/functions
+
+result/lib/python3.13/site-packages/tuned/plugins/plugin_script.py
+28:     Bash scripts can import the [filename]`/usr/lib/tuned/functions`
+```
+
+### Steps to reproduce
+
+`rg /usr/lib/ (nix build .#tuned --print-out-paths --no-link)`
+
+or change profile to powersave using tuned-ppd and look in `/var/log/tuned/tuned.log` for errors
+
+### Expected behaviour
+
+store paths
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+1894   │ 2025-08-28 20:07:57,958 INFO     tuned.plugins.plugin_sysctl: reapplying system sysctl
+1895   │ 2025-08-28 20:07:57,958 ERROR    tuned.plugins.plugin_sysctl: Syntax error in file /etc/sysctl.d/50-default.conf, line 27
+1896   │ 2025-08-28 20:07:57,958 ERROR    tuned.plugins.plugin_sysctl: Syntax error in file /etc/sysctl.d/50-default.conf, line 32
+1897   │ 2025-08-28 20:07:57,958 ERROR    tuned.plugins.plugin_sysctl: Syntax error in file /etc/sysctl.d/50-default.conf, line 37
+1898   │ 2025-08-28 20:07:57,960 INFO     tuned.plugins.plugin_script: calling script '/nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh' with arguments '['start']'
+1899   │ 2025-08-28 20:07:57,969 ERROR    tuned.plugins.plugin_script: script '/nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh' error output: '/nix/store/a3yjpqj79
+       │ v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh: line 3: /usr/lib/tuned/functions: No such file or directory
+1900   │ /nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh: line 17: process: command not found'
+1901   │ 2025-08-28 20:07:57,969 ERROR    tuned.plugins.plugin_script: script '/nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh' returned error code: 127
+1902   │ 2025-08-28 20:07:57,969 INFO     tuned.daemon.daemon: static tuning from profile 'powersave' applied
+1903   │ 2025-08-28 20:07:59,249 INFO     tuned.daemon.daemon: stopping tuning
+1904   │ 2025-08-28 20:07:59,249 INFO     tuned.plugins.plugin_script: calling script '/nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh' with arguments '['stop', 'f
+       │ ull_rollback']'
+1905   │ 2025-08-28 20:07:59,251 ERROR    tuned.plugins.plugin_script: script '/nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh' error output: '/nix/store/a3yjpqj79
+       │ v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh: line 3: /usr/lib/tuned/functions: No such file or directory
+1906   │ /nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh: line 17: process: command not found'
+1907   │ 2025-08-28 20:07:59,252 ERROR    tuned.plugins.plugin_script: script '/nix/store/a3yjpqj79v4s1mgvaxy7z2s7y5jmv3kg-tuned-2.25.1/lib/tuned/profiles/powersave/script.sh' returned error code: 127
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.1, NixOS, 25.11 (Xantusia), 25.11`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.30.2`
+ - nixpkgs: `/nix/store/69j4kar9r8hsl7ai2pgvksdh98wb1c7f-source`
+
+### Notify maintainers
+
+@getchoo 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/438107
