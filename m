@@ -1,18 +1,43 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.18.7 -> 2.19.1
-Date: Fri, 29 Aug 2025 08:27:10 +0000
-Message-ID: <435368.c3236189152@nixpkgs.nixlore.dev>
-In-Reply-To: <435368@nixpkgs.nixlore.dev>
-References: <435368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.teleports: 1.20 -> 1.21
+Date: Fri, 29 Aug 2025 08:51:08 +0000
+Message-ID: <435534.r3167925147@nixpkgs.nixlore.dev>
+In-Reply-To: <435534@nixpkgs.nixlore.dev>
+References: <435534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435368#issuecomment-3236189152
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435534#pullrequestreview-3167925147
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for having a look! Just bumped ansible-core a patch level up as they have released one in the meantime.
-Just by looking at the build failure of `ansible-runner` (and `ansible-navigator` and `ansible-kernel`), all three point to the same two failures in the tests of `ansible-runner`: `fake_playbook.yml` that cannot be found on the filesystem and an assertion that breaks.
-~I'd suggest handling those in another PR/issue as hydra is green for both.~
-Created an issue for the build failure of `ansible-runner`: https://github.com/NixOS/nixpkgs/issues/438172
+Approved.
+
+https://gitlab.com/ubports/development/apps/teleports/-/blob/v1.21/CHANGELOG.md
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435534`
+Commit: `255017094fa6f46e3cdcb7035a12b57623815b65`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lomiri.teleports
+
+---
+
+https://github.com/user-attachments/assets/ea8dedbc-ebe7-4f1a-89e7-33ab998b9525
+
+https://github.com/user-attachments/assets/e23c9d17-995c-46bd-a081-2c578115557c
+
+LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
