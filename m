@@ -1,15 +1,34 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5.qtwebengine: mark vulnerable
-Date: Fri, 29 Aug 2025 19:51:50 +0000
-Message-ID: <435067.c3238087986@nixpkgs.nixlore.dev>
-In-Reply-To: <435067@nixpkgs.nixlore.dev>
-References: <435067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weasis: 4.6.2 -> 4.6.3; add support for aarch64-darwin and aarch64-linux
+Date: Fri, 29 Aug 2025 21:04:57 +0000
+Message-ID: <435242.c3238272900@nixpkgs.nixlore.dev>
+In-Reply-To: <435242@nixpkgs.nixlore.dev>
+References: <435242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067#issuecomment-3238087986
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435242#issuecomment-3238272900
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @azahi, I tried to search for pre-existing procedure/policy on knownVulnerabilities but couldn't find much. As such I created a new issue/thread to treat it more explicitly without mixing with this PR/specific change: https://github.com/NixOS/nixpkgs/issues/438361
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435242`
+Commit: `317c9f4bce25491d49083aa48a626bcbe734103e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- weasis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- weasis
