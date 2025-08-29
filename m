@@ -1,92 +1,39 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 2.0.13 -> 2.0.14
+Subject: [PATCH 1/1] ckbcomp: 1.240 -> 1.242
 Date: Fri, 29 Aug 2025 12:57:50 +0000
-Message-ID: <438235.c3236957678@nixpkgs.nixlore.dev>
-In-Reply-To: <438235@nixpkgs.nixlore.dev>
-References: <438235@nixpkgs.nixlore.dev>
+Message-ID: <438252.patch.5de0e19fd497@nixpkgs.nixlore.dev>
+In-Reply-To: <438252@nixpkgs.nixlore.dev>
+References: <438252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438235#issuecomment-3236957678
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438252/commits/5de0e19fd497363d375b33ea85db2d86bb512267
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 438235`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17324157762
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ck/ckbcomp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 26 packages built:
-
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- gnome-firmware
-- gnome-software
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 25 packages built:
-
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- gnome-firmware
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/by-name/ck/ckbcomp/package.nix b/pkgs/by-name/ck/ckbcomp/package.nix
+index edc90b23744a..d9dbcf03e936 100644
+--- a/pkgs/by-name/ck/ckbcomp/package.nix
++++ b/pkgs/by-name/ck/ckbcomp/package.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ckbcomp";
+-  version = "1.240";
++  version = "1.242";
+ 
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "installer-team";
+     repo = "console-setup";
+     rev = version;
+-    sha256 = "sha256-cKMgFW97B0ippQjXur8e5rrlEVo5EBoAgCCni2MY5Ys=";
++    sha256 = "sha256-5PV1Mbg7ZGQsotwnBVz8DI77Y8ULCnoTANqBLlP3YrE=";
+   };
+ 
+   buildInputs = [ perl ];
