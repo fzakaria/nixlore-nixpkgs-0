@@ -1,304 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "juodumas" <juodumas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] python312Packages.mypy-boto3-*: updates
-Date: Fri, 29 Aug 2025 10:30:03 +0000
-Message-ID: <438208.c3236559517@nixpkgs.nixlore.dev>
-In-Reply-To: <438208@nixpkgs.nixlore.dev>
-References: <438208@nixpkgs.nixlore.dev>
+Subject: incus: package update restarts all instances
+Date: Fri, 29 Aug 2025 10:30:15 +0000
+Message-ID: <438214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438208#issuecomment-3236559517
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438214
+X-GitHub-Login: juodumas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 438208`
-Commit: `f235f782daf1691b1f4f013c923830f00a971304`
+### Describe the bug
+
+When I activate a new nixos configuration that includes an incus package update, all my instances restart.
+
+### Steps to reproduce
+
+`nixos-rebuild switch` when there is an incus package update
+
+### Expected behaviour
+
+Is it possible to avoid incus service restart if there are running instances?
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.43, NixOS, 25.05 (Warbler), 25.05.20250823.b1b3291`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/x2k3b38vdbrpxsf262lpwlmpf8nggbxj-source`
+
+### Notify maintainers
+
+@aanderse @adamcstephens @jnsgruk @megheaiulian @mkg20001 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 278 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.mypy-boto3-amplifybackend
-- python312Packages.mypy-boto3-amplifybackend.dist
-- python312Packages.mypy-boto3-application-insights
-- python312Packages.mypy-boto3-application-insights.dist
-- python312Packages.mypy-boto3-applicationcostprofiler
-- python312Packages.mypy-boto3-applicationcostprofiler.dist
-- python312Packages.mypy-boto3-apprunner
-- python312Packages.mypy-boto3-apprunner.dist
-- python312Packages.mypy-boto3-autoscaling-plans
-- python312Packages.mypy-boto3-autoscaling-plans.dist
-- python312Packages.mypy-boto3-batch
-- python312Packages.mypy-boto3-batch.dist
-- python312Packages.mypy-boto3-chime
-- python312Packages.mypy-boto3-chime-sdk-identity
-- python312Packages.mypy-boto3-chime-sdk-identity.dist
-- python312Packages.mypy-boto3-chime-sdk-meetings
-- python312Packages.mypy-boto3-chime-sdk-meetings.dist
-- python312Packages.mypy-boto3-chime-sdk-voice
-- python312Packages.mypy-boto3-chime-sdk-voice.dist
-- python312Packages.mypy-boto3-chime.dist
-- python312Packages.mypy-boto3-cloud9
-- python312Packages.mypy-boto3-cloud9.dist
-- python312Packages.mypy-boto3-cloudhsmv2
-- python312Packages.mypy-boto3-cloudhsmv2.dist
-- python312Packages.mypy-boto3-cloudsearchdomain
-- python312Packages.mypy-boto3-cloudsearchdomain.dist
-- python312Packages.mypy-boto3-codedeploy
-- python312Packages.mypy-boto3-codedeploy.dist
-- python312Packages.mypy-boto3-codeguru-reviewer
-- python312Packages.mypy-boto3-codeguru-reviewer.dist
-- python312Packages.mypy-boto3-codeguruprofiler
-- python312Packages.mypy-boto3-codeguruprofiler.dist
-- python312Packages.mypy-boto3-connect
-- python312Packages.mypy-boto3-connect.dist
-- python312Packages.mypy-boto3-databrew
-- python312Packages.mypy-boto3-databrew.dist
-- python312Packages.mypy-boto3-datapipeline
-- python312Packages.mypy-boto3-datapipeline.dist
-- python312Packages.mypy-boto3-discovery
-- python312Packages.mypy-boto3-discovery.dist
-- python312Packages.mypy-boto3-ds
-- python312Packages.mypy-boto3-ds.dist
-- python312Packages.mypy-boto3-dynamodb
-- python312Packages.mypy-boto3-dynamodb.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2-instance-connect
-- python312Packages.mypy-boto3-ec2-instance-connect.dist
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-elasticache
-- python312Packages.mypy-boto3-elasticache.dist
-- python312Packages.mypy-boto3-evidently
-- python312Packages.mypy-boto3-evidently.dist
-- python312Packages.mypy-boto3-fis
-- python312Packages.mypy-boto3-fis.dist
-- python312Packages.mypy-boto3-fms
-- python312Packages.mypy-boto3-fms.dist
-- python312Packages.mypy-boto3-frauddetector
-- python312Packages.mypy-boto3-frauddetector.dist
-- python312Packages.mypy-boto3-glue
-- python312Packages.mypy-boto3-glue.dist
-- python312Packages.mypy-boto3-healthlake
-- python312Packages.mypy-boto3-healthlake.dist
-- python312Packages.mypy-boto3-inspector
-- python312Packages.mypy-boto3-inspector.dist
-- python312Packages.mypy-boto3-kinesis-video-media
-- python312Packages.mypy-boto3-kinesis-video-media.dist
-- python312Packages.mypy-boto3-kinesisvideo
-- python312Packages.mypy-boto3-kinesisvideo.dist
-- python312Packages.mypy-boto3-lakeformation
-- python312Packages.mypy-boto3-lakeformation.dist
-- python312Packages.mypy-boto3-lex-models
-- python312Packages.mypy-boto3-lex-models.dist
-- python312Packages.mypy-boto3-machinelearning
-- python312Packages.mypy-boto3-machinelearning.dist
-- python312Packages.mypy-boto3-mediastore-data
-- python312Packages.mypy-boto3-mediastore-data.dist
-- python312Packages.mypy-boto3-migrationhub-config
-- python312Packages.mypy-boto3-migrationhub-config.dist
-- python312Packages.mypy-boto3-mturk
-- python312Packages.mypy-boto3-mturk.dist
-- python312Packages.mypy-boto3-omics
-- python312Packages.mypy-boto3-omics.dist
-- python312Packages.mypy-boto3-osis
-- python312Packages.mypy-boto3-osis.dist
-- python312Packages.mypy-boto3-personalize
-- python312Packages.mypy-boto3-personalize.dist
-- python312Packages.mypy-boto3-pi
-- python312Packages.mypy-boto3-pi.dist
-- python312Packages.mypy-boto3-pinpoint-sms-voice
-- python312Packages.mypy-boto3-pinpoint-sms-voice.dist
-- python312Packages.mypy-boto3-qldb-session
-- python312Packages.mypy-boto3-qldb-session.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
-- python312Packages.mypy-boto3-redshift
-- python312Packages.mypy-boto3-redshift.dist
-- python312Packages.mypy-boto3-robomaker
-- python312Packages.mypy-boto3-robomaker.dist
-- python312Packages.mypy-boto3-route53domains
-- python312Packages.mypy-boto3-route53domains.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.mypy-boto3-savingsplans
-- python312Packages.mypy-boto3-savingsplans.dist
-- python312Packages.mypy-boto3-scheduler
-- python312Packages.mypy-boto3-scheduler.dist
-- python312Packages.mypy-boto3-schemas
-- python312Packages.mypy-boto3-schemas.dist
-- python312Packages.mypy-boto3-ses
-- python312Packages.mypy-boto3-ses.dist
-- python312Packages.mypy-boto3-snow-device-management
-- python312Packages.mypy-boto3-snow-device-management.dist
-- python312Packages.mypy-boto3-ssm-sap
-- python312Packages.mypy-boto3-ssm-sap.dist
-- python312Packages.mypy-boto3-sso
-- python312Packages.mypy-boto3-sso.dist
-- python312Packages.mypy-boto3-timestream-query
-- python312Packages.mypy-boto3-timestream-query.dist
-- python312Packages.mypy-boto3-timestream-write
-- python312Packages.mypy-boto3-timestream-write.dist
-- python312Packages.mypy-boto3-voice-id
-- python312Packages.mypy-boto3-voice-id.dist
-- python312Packages.mypy-boto3-waf
-- python312Packages.mypy-boto3-waf.dist
-- python312Packages.mypy-boto3-workdocs
-- python312Packages.mypy-boto3-workdocs.dist
-- python312Packages.mypy-boto3-workmail
-- python312Packages.mypy-boto3-workmail.dist
-- python312Packages.mypy-boto3-workmailmessageflow
-- python312Packages.mypy-boto3-workmailmessageflow.dist
-- python312Packages.mypy-boto3-xray
-- python312Packages.mypy-boto3-xray.dist
-- python312Packages.pyiceberg
-- python312Packages.pyiceberg.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-amplifybackend
-- python313Packages.mypy-boto3-amplifybackend.dist
-- python313Packages.mypy-boto3-application-insights
-- python313Packages.mypy-boto3-application-insights.dist
-- python313Packages.mypy-boto3-applicationcostprofiler
-- python313Packages.mypy-boto3-applicationcostprofiler.dist
-- python313Packages.mypy-boto3-apprunner
-- python313Packages.mypy-boto3-apprunner.dist
-- python313Packages.mypy-boto3-autoscaling-plans
-- python313Packages.mypy-boto3-autoscaling-plans.dist
-- python313Packages.mypy-boto3-batch
-- python313Packages.mypy-boto3-batch.dist
-- python313Packages.mypy-boto3-chime
-- python313Packages.mypy-boto3-chime-sdk-identity
-- python313Packages.mypy-boto3-chime-sdk-identity.dist
-- python313Packages.mypy-boto3-chime-sdk-meetings
-- python313Packages.mypy-boto3-chime-sdk-meetings.dist
-- python313Packages.mypy-boto3-chime-sdk-voice
-- python313Packages.mypy-boto3-chime-sdk-voice.dist
-- python313Packages.mypy-boto3-chime.dist
-- python313Packages.mypy-boto3-cloud9
-- python313Packages.mypy-boto3-cloud9.dist
-- python313Packages.mypy-boto3-cloudhsmv2
-- python313Packages.mypy-boto3-cloudhsmv2.dist
-- python313Packages.mypy-boto3-cloudsearchdomain
-- python313Packages.mypy-boto3-cloudsearchdomain.dist
-- python313Packages.mypy-boto3-codedeploy
-- python313Packages.mypy-boto3-codedeploy.dist
-- python313Packages.mypy-boto3-codeguru-reviewer
-- python313Packages.mypy-boto3-codeguru-reviewer.dist
-- python313Packages.mypy-boto3-codeguruprofiler
-- python313Packages.mypy-boto3-codeguruprofiler.dist
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-connect.dist
-- python313Packages.mypy-boto3-databrew
-- python313Packages.mypy-boto3-databrew.dist
-- python313Packages.mypy-boto3-datapipeline
-- python313Packages.mypy-boto3-datapipeline.dist
-- python313Packages.mypy-boto3-discovery
-- python313Packages.mypy-boto3-discovery.dist
-- python313Packages.mypy-boto3-ds
-- python313Packages.mypy-boto3-ds.dist
-- python313Packages.mypy-boto3-dynamodb
-- python313Packages.mypy-boto3-dynamodb.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2-instance-connect
-- python313Packages.mypy-boto3-ec2-instance-connect.dist
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-eks
-- python313Packages.mypy-boto3-eks.dist
-- python313Packages.mypy-boto3-elasticache
-- python313Packages.mypy-boto3-elasticache.dist
-- python313Packages.mypy-boto3-evidently
-- python313Packages.mypy-boto3-evidently.dist
-- python313Packages.mypy-boto3-fis
-- python313Packages.mypy-boto3-fis.dist
-- python313Packages.mypy-boto3-fms
-- python313Packages.mypy-boto3-fms.dist
-- python313Packages.mypy-boto3-frauddetector
-- python313Packages.mypy-boto3-frauddetector.dist
-- python313Packages.mypy-boto3-glue
-- python313Packages.mypy-boto3-glue.dist
-- python313Packages.mypy-boto3-healthlake
-- python313Packages.mypy-boto3-healthlake.dist
-- python313Packages.mypy-boto3-inspector
-- python313Packages.mypy-boto3-inspector.dist
-- python313Packages.mypy-boto3-kinesis-video-media
-- python313Packages.mypy-boto3-kinesis-video-media.dist
-- python313Packages.mypy-boto3-kinesisvideo
-- python313Packages.mypy-boto3-kinesisvideo.dist
-- python313Packages.mypy-boto3-lakeformation
-- python313Packages.mypy-boto3-lakeformation.dist
-- python313Packages.mypy-boto3-lex-models
-- python313Packages.mypy-boto3-lex-models.dist
-- python313Packages.mypy-boto3-machinelearning
-- python313Packages.mypy-boto3-machinelearning.dist
-- python313Packages.mypy-boto3-mediastore-data
-- python313Packages.mypy-boto3-mediastore-data.dist
-- python313Packages.mypy-boto3-migrationhub-config
-- python313Packages.mypy-boto3-migrationhub-config.dist
-- python313Packages.mypy-boto3-mturk
-- python313Packages.mypy-boto3-mturk.dist
-- python313Packages.mypy-boto3-omics
-- python313Packages.mypy-boto3-omics.dist
-- python313Packages.mypy-boto3-osis
-- python313Packages.mypy-boto3-osis.dist
-- python313Packages.mypy-boto3-personalize
-- python313Packages.mypy-boto3-personalize.dist
-- python313Packages.mypy-boto3-pi
-- python313Packages.mypy-boto3-pi.dist
-- python313Packages.mypy-boto3-pinpoint-sms-voice
-- python313Packages.mypy-boto3-pinpoint-sms-voice.dist
-- python313Packages.mypy-boto3-qldb-session
-- python313Packages.mypy-boto3-qldb-session.dist
-- python313Packages.mypy-boto3-rds
-- python313Packages.mypy-boto3-rds.dist
-- python313Packages.mypy-boto3-redshift
-- python313Packages.mypy-boto3-redshift.dist
-- python313Packages.mypy-boto3-robomaker
-- python313Packages.mypy-boto3-robomaker.dist
-- python313Packages.mypy-boto3-route53domains
-- python313Packages.mypy-boto3-route53domains.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.mypy-boto3-savingsplans
-- python313Packages.mypy-boto3-savingsplans.dist
-- python313Packages.mypy-boto3-scheduler
-- python313Packages.mypy-boto3-scheduler.dist
-- python313Packages.mypy-boto3-schemas
-- python313Packages.mypy-boto3-schemas.dist
-- python313Packages.mypy-boto3-ses
-- python313Packages.mypy-boto3-ses.dist
-- python313Packages.mypy-boto3-snow-device-management
-- python313Packages.mypy-boto3-snow-device-management.dist
-- python313Packages.mypy-boto3-ssm-sap
-- python313Packages.mypy-boto3-ssm-sap.dist
-- python313Packages.mypy-boto3-sso
-- python313Packages.mypy-boto3-sso.dist
-- python313Packages.mypy-boto3-timestream-query
-- python313Packages.mypy-boto3-timestream-query.dist
-- python313Packages.mypy-boto3-timestream-write
-- python313Packages.mypy-boto3-timestream-write.dist
-- python313Packages.mypy-boto3-voice-id
-- python313Packages.mypy-boto3-voice-id.dist
-- python313Packages.mypy-boto3-waf
-- python313Packages.mypy-boto3-waf.dist
-- python313Packages.mypy-boto3-workdocs
-- python313Packages.mypy-boto3-workdocs.dist
-- python313Packages.mypy-boto3-workmail
-- python313Packages.mypy-boto3-workmail.dist
-- python313Packages.mypy-boto3-workmailmessageflow
-- python313Packages.mypy-boto3-workmailmessageflow.dist
-- python313Packages.mypy-boto3-xray
-- python313Packages.mypy-boto3-xray.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/438214
