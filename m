@@ -1,56 +1,62 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] watchmate: 0.5.2-unstable-2024-08-13 -> 0.5.3
-Date: Fri, 29 Aug 2025 13:07:58 +0000
-Message-ID: <438255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] watchmate: 0.5.2-unstable-2024-08-13 -> 0.5.3
+Date: Fri, 29 Aug 2025 13:07:59 +0000
+Message-ID: <438255.patch.7ffbb3c4804c@nixpkgs.nixlore.dev>
+In-Reply-To: <438255@nixpkgs.nixlore.dev>
+References: <438255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438255/commits/7ffbb3c4804ca77863291ddb636b5dcf7a2f5ad9
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/azymohliad/watchmate/releases/tag/v0.5.3
-https://github.com/azymohliad/watchmate/compare/e05edfae94a1973110c6f40f25133d5979f485ab...v0.5.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wa/watchmate/package.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438255
-base-commit: d2e363245c607b0293a76faba5ccb05decf97ec1
+diff --git a/pkgs/by-name/wa/watchmate/package.nix b/pkgs/by-name/wa/watchmate/package.nix
+index 33bd4534d69b..f7456effc94a 100644
+--- a/pkgs/by-name/wa/watchmate/package.nix
++++ b/pkgs/by-name/wa/watchmate/package.nix
+@@ -11,21 +11,19 @@
+   wrapGAppsHook4,
+   glib,
+ }:
+-let
+-  releaseVersion = "0.5.2";
+-in
+-rustPlatform.buildRustPackage {
++
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "watchmate";
+-  version = "${releaseVersion}-unstable-2024-08-13";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "azymohliad";
+     repo = "watchmate";
+-    rev = "e05edfae94a1973110c6f40f25133d5979f485ab";
+-    hash = "sha256-fHWxn7hFx/9cnLlCHIC6hIJaLd1U3Ii9mJgTJ+Hw63M=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-quEYcJiNPqbQqSfUf8mF2M4bHb7vnW1WzvF5OflubjE=";
+   };
+ 
+-  cargoHash = "sha256-9OR0+OIUpDu37BDC1QJ0r4P/T+DtuHIStFfYT/kPXBE=";
++  cargoHash = "sha256-k9nvg5wp95OZDYyRLL7s++fJHjO6r+lZtodJLPev988=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -54,9 +52,9 @@ rustPlatform.buildRustPackage {
+     description = "PineTime smart watch companion app for Linux phone and desktop";
+     mainProgram = "watchmate";
+     homepage = "https://github.com/azymohliad/watchmate";
+-    changelog = "https://github.com/azymohliad/watchmate/raw/v${releaseVersion}/CHANGELOG.md";
++    changelog = "https://github.com/azymohliad/watchmate/raw/v${finalAttrs.version}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ chuangzhu ];
+     platforms = platforms.linux;
+   };
+-}
++})
