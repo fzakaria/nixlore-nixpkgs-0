@@ -1,15 +1,27 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrony: 4.7 -> 4.8
-Date: Fri, 29 Aug 2025 12:58:55 +0000
-Message-ID: <437731.c3236960972@nixpkgs.nixlore.dev>
-In-Reply-To: <437731@nixpkgs.nixlore.dev>
-References: <437731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kb-python: init at 0.30.1
+Date: Fri, 29 Aug 2025 13:18:10 +0000
+Message-ID: <438016.rc2310143921@nixpkgs.nixlore.dev>
+In-Reply-To: <438016.rc2309979234@nixpkgs.nixlore.dev>
+References: <438016@nixpkgs.nixlore.dev> <438016.rc2309979234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437731#issuecomment-3236960972
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016#discussion_r2310143921
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `error: SQLite database '/build/tmp.MqC3UdMrl9/db/db.sqlite' is busy` is not something to fix in this PR and would be solved by rerunning it, not sure how to retrigger it, though.
+> diff --git a/pkgs/by-name/kb/kb-python/package.nix b/pkgs/by-name/kb/kb-python/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    longDescription = ''
+> +      Kallisto | bustools is a workflow for pre-processing
+> +      single-cell RNA-seq data. Pre-processing single-cell RNA-seq involves: (1)
+> +      association of reads with their cells of origin, (2) collapsing of reads
+> +      according to unique molecular identifiers (UMIs), and (3) generation of
+> +      gene or feature counts from the reads to generate a cell x gene matrix
+> +    '';
+> +    downloadPage = ""https://github.com/pachterlab/kb_python;
+
+Yes, I've just fixed this locally. Will push soon, along with other fixes
