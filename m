@@ -1,30 +1,38 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] rocmPackages.rocminfo: set meta.mainProgram
-Date: Fri, 29 Aug 2025 22:03:43 +0000
-Message-ID: <438399.patch.6cff6c67472e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] rocmPackages.composable_kernel: provide python3 for build scripts
+Date: Fri, 29 Aug 2025 22:03:44 +0000
+Message-ID: <438399.patch.ba31436010ce@nixpkgs.nixlore.dev>
 In-Reply-To: <438399@nixpkgs.nixlore.dev>
 References: <438399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438399/commits/6cff6c67472eceab8aba80db6a9c5ae486505213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438399/commits/ba31436010ce6857ed3b7cc1e77a38f842cb56a5
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/rocminfo/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/rocm-modules/6/composable_kernel/base.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/rocm-modules/6/rocminfo/default.nix b/pkgs/development/rocm-modules/6/rocminfo/default.nix
-index 19d1f76dbbc6..3d8ad3c99043 100644
---- a/pkgs/development/rocm-modules/6/rocminfo/default.nix
-+++ b/pkgs/development/rocm-modules/6/rocminfo/default.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "ROCm Application for Reporting System Info";
-     homepage = "https://github.com/ROCm/rocminfo";
-     license = licenses.ncsa;
-+    mainProgram = "rocminfo";
-     maintainers = with maintainers; [ lovesegfault ];
-     teams = [ teams.rocm ];
-     platforms = platforms.linux;
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/base.nix b/pkgs/development/rocm-modules/6/composable_kernel/base.nix
+index 251efb63946d..6856b3378576 100644
+--- a/pkgs/development/rocm-modules/6/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/6/composable_kernel/base.nix
+@@ -8,6 +8,7 @@
+   rocm-merged-llvm,
+   clr,
+   rocminfo,
++  python3,
+   hipify,
+   gitMinimal,
+   gtest,
+@@ -69,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     clr
+     hipify
+     zstd
++    python3
+   ];
+ 
+   buildInputs = [
