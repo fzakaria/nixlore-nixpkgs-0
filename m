@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 2506a -> 2506
-Date: Fri, 29 Aug 2025 14:50:14 +0000
-Message-ID: <438239.c3237299184@nixpkgs.nixlore.dev>
-In-Reply-To: <438239@nixpkgs.nixlore.dev>
-References: <438239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.fix-whitespace: enable separate bin output
+Date: Fri, 29 Aug 2025 14:52:48 +0000
+Message-ID: <438224.closed.1756479168@nixpkgs.nixlore.dev>
+In-Reply-To: <438224@nixpkgs.nixlore.dev>
+References: <438224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438239#issuecomment-3237299184
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438224
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:)))))))))))))))))))))))
-
-https://github.com/NixOS/nixpkgs/pull/428120#issuecomment-3225727712
+Closed without merging.
