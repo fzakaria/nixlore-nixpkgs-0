@@ -1,140 +1,20 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 3.4.0 -> 3.5.0
-Date: Fri, 29 Aug 2025 14:20:58 +0000
-Message-ID: <438273.c3237206195@nixpkgs.nixlore.dev>
-In-Reply-To: <438273@nixpkgs.nixlore.dev>
-References: <438273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] outline: 0.85.1 -> 0.86.1
+Date: Fri, 29 Aug 2025 14:21:56 +0000
+Message-ID: <438282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438273#issuecomment-3237206195
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #432857.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 438273`
-Commit: `4444f0ed7a7680e3353f4f226325f81e8541860c`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- lixPackageSets.lix_2_90.nixpkgs-review
-- lixPackageSets.lix_2_90.nixpkgs-review.dist
-
-  :x: 2 packages failed to build:
-
-- kcl
-- sus-compiler
-
-  :white_check_mark: 18 packages built:
-
-- crush
-- gcalcli
-- gcalcli.dist
-- lixPackageSets.git.nixpkgs-review
-- lixPackageSets.git.nixpkgs-review.dist
-- lixPackageSets.latest.nixpkgs-review (lixPackageSets.lix_2_93.nixpkgs-review, lixPackageSets.stable.nixpkgs-review)
-- lixPackageSets.latest.nixpkgs-review.dist (lixPackageSets.lix_2_93.nixpkgs-review.dist, lixPackageSets.stable.nixpkgs-review.dist)
-- lixPackageSets.lix_2_91.nixpkgs-review
-- lixPackageSets.lix_2_91.nixpkgs-review.dist
-- lixPackageSets.lix_2_92.nixpkgs-review
-- lixPackageSets.lix_2_92.nixpkgs-review.dist
-- mdwatch
-- nix-update
-- nix-update.dist
-- nixpkgs-review
-- nixpkgs-review.dist
-- nixpkgs-reviewFull
-- nixpkgs-reviewFull.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- lixPackageSets.lix_2_90.nixpkgs-review
-- lixPackageSets.lix_2_90.nixpkgs-review.dist
-
-  :x: 2 packages failed to build:
-
-- kcl
-- sus-compiler
-
-  :white_check_mark: 18 packages built:
-
-- crush
-- gcalcli
-- gcalcli.dist
-- lixPackageSets.git.nixpkgs-review
-- lixPackageSets.git.nixpkgs-review.dist
-- lixPackageSets.latest.nixpkgs-review (lixPackageSets.lix_2_93.nixpkgs-review, lixPackageSets.stable.nixpkgs-review)
-- lixPackageSets.latest.nixpkgs-review.dist (lixPackageSets.lix_2_93.nixpkgs-review.dist, lixPackageSets.stable.nixpkgs-review.dist)
-- lixPackageSets.lix_2_91.nixpkgs-review
-- lixPackageSets.lix_2_91.nixpkgs-review.dist
-- lixPackageSets.lix_2_92.nixpkgs-review
-- lixPackageSets.lix_2_92.nixpkgs-review.dist
-- mdwatch
-- nix-update
-- nix-update.dist
-- nixpkgs-review
-- nixpkgs-review.dist
-- nixpkgs-reviewFull
-- nixpkgs-reviewFull.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-sus-compiler
-<pre>   |
-24 | pub fn wire_name_self_latency(wire: &RealWire, use_latency: bool) -> Cow<'_, str> {
-   |                                                                          +++
-
-warning: hiding a lifetime that's elided elsewhere is confusing
-   --> src/codegen/system_verilog.rs:574:34
-    |
-574 |     fn inline_constant_to_string(&self) -> Cow<str> {
-    |                                  ^^^^^     -------- the same lifetime is hidden here
-    |                                  |
-    |                                  the lifetime is elided here
-    |
-    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
-help: use `'_` for type paths
-    |
-574 |     fn inline_constant_to_string(&self) -> Cow<'_, str> {
-    |                                                +++
-
-warning: `sus_compiler` (bin "sus_compiler") generated 4 warnings
-error: could not compile `sus_compiler` (bin "sus_compiler") due to 1 previous error; 4 warnings emitted</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-sus-compiler
-<pre>   |
-24 | pub fn wire_name_self_latency(wire: &RealWire, use_latency: bool) -> Cow<'_, str> {
-   |                                                                          +++
-
-warning: hiding a lifetime that's elided elsewhere is confusing
-   --> src/codegen/system_verilog.rs:574:34
-    |
-574 |     fn inline_constant_to_string(&self) -> Cow<str> {
-    |                                  ^^^^^     -------- the same lifetime is hidden here
-    |                                  |
-    |                                  the lifetime is elided here
-    |
-    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
-help: use `'_` for type paths
-    |
-574 |     fn inline_constant_to_string(&self) -> Cow<'_, str> {
-    |                                                +++
-
-warning: `sus_compiler` (bin "sus_compiler") generated 4 warnings
-error: could not compile `sus_compiler` (bin "sus_compiler") due to 1 previous error; 4 warnings emitted</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/438282
+base-commit: df933f84437f24edd9347d7591f62b0b793608d9
