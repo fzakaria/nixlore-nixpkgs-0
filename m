@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron{-source,-bin,-chromedriver}: updates
-Date: Fri, 29 Aug 2025 12:58:07 +0000
-Message-ID: <438179.c3236958522@nixpkgs.nixlore.dev>
-In-Reply-To: <438179@nixpkgs.nixlore.dev>
-References: <438179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] grafana: 12.0.3 -> 12.0.4
+Date: Fri, 29 Aug 2025 13:00:31 +0000
+Message-ID: <438229.merged.1756472431@nixpkgs.nixlore.dev>
+In-Reply-To: <438229@nixpkgs.nixlore.dev>
+References: <438229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438179#issuecomment-3236958522
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438229
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine, tested `electron_37` on `aarch64-linux`.
+Merged into release-25.05 as 982040c8717fec07adcbd28a7a883f7a0ecc4738.
