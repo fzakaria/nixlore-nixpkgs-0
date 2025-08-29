@@ -1,31 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma-backend-sqlite: 0.2.0-unstable-2025-01-21 -> 1.1.0
-Date: Fri, 29 Aug 2025 07:49:36 +0000
-Message-ID: <438158.patch.552a1a57c687@nixpkgs.nixlore.dev>
-In-Reply-To: <438158@nixpkgs.nixlore.dev>
-References: <438158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-unity: init at 2025-08-22
+Date: Fri, 29 Aug 2025 07:50:26 +0000
+Message-ID: <438066.c3236084603@nixpkgs.nixlore.dev>
+In-Reply-To: <438066@nixpkgs.nixlore.dev>
+References: <438066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438158/commits/552a1a57c687945e4d60a12c1942edea93734295
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438066#issuecomment-3236084603
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-backend-sqlite/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
-index 917c2032b050..029ce9e5ce95 100644
---- a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysigma-backend-sqlite";
--  version = "0.2.0-unstable-2025-01-21";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438066 -p vimPlugins.nvim-unity`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17317928082
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.nvim-unity
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.nvim-unity
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.nvim-unity
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.nvim-unity
