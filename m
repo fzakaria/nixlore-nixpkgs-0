@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-escpr2: 1.2.34 -> 1.2.35
-Date: Fri, 29 Aug 2025 13:01:45 +0000
-Message-ID: <429149.merged.1756472505@nixpkgs.nixlore.dev>
-In-Reply-To: <429149@nixpkgs.nixlore.dev>
-References: <429149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] cp2k: 2025.1 -> 2025.2, switch to CMake build
+Date: Fri, 29 Aug 2025 15:09:45 +0000
+Message-ID: <429106.merged.1756480185@nixpkgs.nixlore.dev>
+In-Reply-To: <429106@nixpkgs.nixlore.dev>
+References: <429106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429149
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429106
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2e363245c607b0293a76faba5ccb05decf97ec1.
+Merged into master as 093f00376ea2af36aa7acb3db336efc7364ad53e.
