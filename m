@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.10.2 -> 7.10.5
-Date: Fri, 29 Aug 2025 15:52:29 +0000
-Message-ID: <437319.merged.1756482749@nixpkgs.nixlore.dev>
-In-Reply-To: <437319@nixpkgs.nixlore.dev>
-References: <437319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 2.36.2 -> 2.40.0
+Date: Fri, 29 Aug 2025 15:53:23 +0000
+Message-ID: <437496.c3237502845@nixpkgs.nixlore.dev>
+In-Reply-To: <437496@nixpkgs.nixlore.dev>
+References: <437496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437319
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437496#issuecomment-3237502845
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a69471df75b1fc6579abaa128a049f1980d10394.
+@NixOS/nixpkgs-merge-bot merge
