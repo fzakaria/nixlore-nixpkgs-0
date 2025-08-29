@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: build scripts_gdb
-Date: Thu, 28 Aug 2025 15:53:41 +0000
-Message-ID: <432405.merged.1756396421@nixpkgs.nixlore.dev>
-In-Reply-To: <432405@nixpkgs.nixlore.dev>
-References: <432405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Fri, 29 Aug 2025 09:30:30 +0000
+Message-ID: <432529.rc2309675981@nixpkgs.nixlore.dev>
+In-Reply-To: <432529.rc2277874944@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev> <432529.rc2277874944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432405
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2309675981
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 58e671d36e901b35dd946bfcaba1cd8578619834.
+> diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
+> @@ -63,8 +65,20 @@ let
+> [...]
+> +              "d '/var/lib/backups/nextcloud' 0750 nextcloud root - -"
+> +            ];
+> +            services.restic.backups.nextcloud = {
+> +              repository = "/var/lib/backups/nextcloud";
+> +              passwordFile = toString (pkgs.writeText "password" "password");
+> +              initialize = true;
+> +
+> +              fileBackup.consumer = config.services.nextcloud.fileBackup;
+
+> will write to these file paths
+
+It's more general, it's setting some option anywhere in the config tree.
