@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] mousai: 0.7.8 -> 0.7.9
-Date: Fri, 29 Aug 2025 00:18:48 +0000
-Message-ID: <438040.c3235323833@nixpkgs.nixlore.dev>
-In-Reply-To: <438040@nixpkgs.nixlore.dev>
-References: <438040@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_xcodegen_2.42.0_=E2=86=92_2.44.1?=
+Date: Fri, 29 Aug 2025 00:34:45 +0000
+Message-ID: <437854.c3235347229@nixpkgs.nixlore.dev>
+In-Reply-To: <437854@nixpkgs.nixlore.dev>
+References: <437854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438040#issuecomment-3235323833
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437854#issuecomment-3235347229
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mousai
+Hi! Thanks for opening this, because I'm realizing that after I did the initial investigation I kept all the information in my head and didn't write it down anywhere.
+
+[XcodeGen 2.43.0](https://github.com/yonaskolb/XcodeGen/releases/tag/2.43.0) [updates the swift-tools-version of the package to 5.9](https://github.com/yonaskolb/XcodeGen/pull/1489), and nixpkgs Swift is currently stuck at version 5.8, so we can't build versions of XcodeGen newer than 2.42 from source until Swift is bumped.
