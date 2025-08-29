@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gavink97" <gavink97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckbcomp: 1.240 -> 1.242
-Date: Fri, 29 Aug 2025 12:57:50 +0000
-Message-ID: <438252.patch.5de0e19fd497@nixpkgs.nixlore.dev>
-In-Reply-To: <438252@nixpkgs.nixlore.dev>
-References: <438252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] besley: init at 4.0-unstable-2023-01-09
+Date: Fri, 29 Aug 2025 12:58:07 +0000
+Message-ID: <438094.c3236958516@nixpkgs.nixlore.dev>
+In-Reply-To: <438094@nixpkgs.nixlore.dev>
+References: <438094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438252/commits/5de0e19fd497363d375b33ea85db2d86bb512267
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438094#issuecomment-3236958516
+X-GitHub-Login: gavink97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ck/ckbcomp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ck/ckbcomp/package.nix b/pkgs/by-name/ck/ckbcomp/package.nix
-index edc90b23744a..d9dbcf03e936 100644
---- a/pkgs/by-name/ck/ckbcomp/package.nix
-+++ b/pkgs/by-name/ck/ckbcomp/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ckbcomp";
--  version = "1.240";
-+  version = "1.242";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     rev = version;
--    sha256 = "sha256-cKMgFW97B0ippQjXur8e5rrlEVo5EBoAgCCni2MY5Ys=";
-+    sha256 = "sha256-5PV1Mbg7ZGQsotwnBVz8DI77Y8ULCnoTANqBLlP3YrE=";
-   };
- 
-   buildInputs = [ perl ];
+changed version based on feedback @acid-bong in https://github.com/NixOS/nixpkgs/pull/438125#pullrequestreview-3168452169_
