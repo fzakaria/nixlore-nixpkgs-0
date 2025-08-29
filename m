@@ -1,18 +1,24 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Fri, 29 Aug 2025 16:34:35 +0000
-Message-ID: <427944.c3237613398@nixpkgs.nixlore.dev>
-In-Reply-To: <427944@nixpkgs.nixlore.dev>
-References: <427944@nixpkgs.nixlore.dev>
+Subject: Re: Package request: uplift
+Date: Fri, 29 Aug 2025 19:39:32 +0000
+Message-ID: <427996.c3238051049@nixpkgs.nixlore.dev>
+In-Reply-To: <427996@nixpkgs.nixlore.dev>
+References: <427996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#issuecomment-3237613398
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427996#issuecomment-3238051049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Okay thx for you reply ^^ nice works !
-I'm waiting for my RX 9070XT ^^
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14
