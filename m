@@ -1,17 +1,34 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] widevine-cdm: add bearfm to maintainers
-Date: Fri, 29 Aug 2025 12:31:54 +0000
-Message-ID: <438196.c3236888986@nixpkgs.nixlore.dev>
-In-Reply-To: <438196@nixpkgs.nixlore.dev>
-References: <438196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdirsyncer: 0.19.3 -> 0.20.0
+Date: Fri, 29 Aug 2025 12:32:18 +0000
+Message-ID: <438244.c3236889983@nixpkgs.nixlore.dev>
+In-Reply-To: <438244@nixpkgs.nixlore.dev>
+References: <438244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438196#issuecomment-3236888986
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438244#issuecomment-3236889983
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jlamur @alyssais @Sigmanificient
+## `nixpkgs-review` result
 
-How did you detected that i was looking at the pr, i feel observed now :eyes:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438244`
+Commit: `ffbfbfcb8b8d09660386022f8b352a5c12e851b5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- khal
+- khal.dist
+- khal.doc
+- khal.man
+- python312Packages.vdirsyncer
+- python312Packages.vdirsyncer.dist
+- vdirsyncer (python313Packages.vdirsyncer)
+- vdirsyncer.dist (python313Packages.vdirsyncer.dist)
