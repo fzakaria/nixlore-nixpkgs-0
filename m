@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.9.1 -> 0.9.2
-Date: Fri, 29 Aug 2025 07:54:10 +0000
-Message-ID: <435584.c3236096151@nixpkgs.nixlore.dev>
-In-Reply-To: <435584@nixpkgs.nixlore.dev>
-References: <435584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvdisaster: 0.79.10 -> 0.79.10-pl5, modernization, added myself as maintainer
+Date: Fri, 29 Aug 2025 08:29:24 +0000
+Message-ID: <435662.r3167863563@nixpkgs.nixlore.dev>
+In-Reply-To: <435662@nixpkgs.nixlore.dev>
+References: <435662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435584#issuecomment-3236096151
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435662#pullrequestreview-3167863563
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-435584-to-release-25.05 origin/release-25.05
-cd .worktree/backport-435584-to-release-25.05
-git switch --create backport-435584-to-release-25.05
-git cherry-pick -x 197757abe880654f623df25c567468582a6d97ea
-```
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
