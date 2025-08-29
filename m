@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python312 packages.merge-args init
-Date: Fri, 29 Aug 2025 17:53:42 +0000
-Message-ID: <433142.r3169581013@nixpkgs.nixlore.dev>
-In-Reply-To: <433142@nixpkgs.nixlore.dev>
-References: <433142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckstation-unofficial: init at 0.1-9483
+Date: Fri, 29 Aug 2025 18:36:30 +0000
+Message-ID: <433242.c3237880116@nixpkgs.nixlore.dev>
+In-Reply-To: <433242@nixpkgs.nixlore.dev>
+References: <433242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433142#pullrequestreview-3169581013
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433242#issuecomment-3237880116
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Force pushed and rebased on main
 
-Can you cleanup the commit history, otherwise lgtm
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+- duckstation-chtdb: 2025-07-13 -> 2025-08-28
