@@ -1,72 +1,72 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tellcore-net: init at 0.4
-Date: Fri, 29 Aug 2025 03:21:02 +0000
-Message-ID: <438108.patch.430ca53b6e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tellcore-py: init at 1.1.3
+Date: Fri, 29 Aug 2025 03:21:03 +0000
+Message-ID: <438108.patch.db325c065859@nixpkgs.nixlore.dev>
 In-Reply-To: <438108@nixpkgs.nixlore.dev>
 References: <438108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438108/commits/430ca53b6e6abfb089816e19e51b2d8774ef9a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438108/commits/db325c065859b0c95fe115083a658d57a5a7cf0a
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tellcore-net/default.nix   | 34 +++++++++++++++++++
+ .../python-modules/tellcore-py/default.nix    | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/tellcore-net/default.nix
+ create mode 100644 pkgs/development/python-modules/tellcore-py/default.nix
 
-diff --git a/pkgs/development/python-modules/tellcore-net/default.nix b/pkgs/development/python-modules/tellcore-net/default.nix
+diff --git a/pkgs/development/python-modules/tellcore-py/default.nix b/pkgs/development/python-modules/tellcore-py/default.nix
 new file mode 100644
-index 000000000000..4e513953e9da
+index 000000000000..968c3d56e51a
 --- /dev/null
-+++ b/pkgs/development/python-modules/tellcore-net/default.nix
++++ b/pkgs/development/python-modules/tellcore-py/default.nix
 @@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tellcore-net";
-+  version = "0.4";
++  pname = "tellcore-py";
++  version = "1.1.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "home-assistant-libs";
-+    repo = "tellcore-net";
-+    tag = version;
-+    hash = "sha256-yMNAu8iSFB2UDqJR3u2XFelpGRKzi/3HyuEbrZK6v8g=";
++    owner = "erijo";
++    repo = "tellcore-py";
++    tag = "v${version}";
++    hash = "sha256-AcdYMzd3Ln65PZ+weSxyR+CwXmdi2A+wSE6B/4hepE0=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "tellcorenet" ];
++  pythonImportsCheck = [ "tellcore" ];
 +
 +  meta = {
-+    description = "Python module that allows to run tellcore over TCP/IP";
-+    homepage = "https://github.com/home-assistant-libs/tellcore-net";
-+    changelog = "https://github.com/home-assistant-libs/tellcore-net/releases/tag/${version}";
-+    license = lib.licenses.bsd3;
++    description = "Python wrapper for Telldus' home automation library";
++    homepage = "https://github.com/erijo/tellcore-py";
++    changelog = "https://github.com/erijo/tellcore-py/releases/tag/v${version}";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = [ lib.maintainers.jamiemagee ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e722cfc7ae0c..09a2c7a229a3 100644
+index 09a2c7a229a3..6c916ba09ced 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17907,6 +17907,8 @@ self: super: with self; {
+@@ -17909,6 +17909,8 @@ self: super: with self; {
  
-   telfhash = callPackage ../development/python-modules/telfhash { };
+   tellcore-net = callPackage ../development/python-modules/tellcore-net { };
  
-+  tellcore-net = callPackage ../development/python-modules/tellcore-net { };
++  tellcore-py = callPackage ../development/python-modules/tellcore-py { };
 +
    tellduslive = callPackage ../development/python-modules/tellduslive { };
  
