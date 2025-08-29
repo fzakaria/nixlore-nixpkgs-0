@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "bentenjamin" <bentenjamin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost189: init at 1.89.0
-Date: Fri, 29 Aug 2025 20:20:55 +0000
-Message-ID: <434269.merged.1756498855@nixpkgs.nixlore.dev>
-In-Reply-To: <434269@nixpkgs.nixlore.dev>
-References: <434269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: Fix chmod path in udev rules
+Date: Fri, 29 Aug 2025 22:01:07 +0000
+Message-ID: <434301.c3238380503@nixpkgs.nixlore.dev>
+In-Reply-To: <434301@nixpkgs.nixlore.dev>
+References: <434301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434269
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434301#issuecomment-3238380503
+X-GitHub-Login: bentenjamin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ace1a7858e9200e8f8f16d6051dcc2e0ea78301.
+Keen to see this merged, anything holding it up?
