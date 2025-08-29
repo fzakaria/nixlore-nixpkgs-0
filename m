@@ -1,53 +1,52 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libnpupnp: init at 6.2.3
-Date: Fri, 29 Aug 2025 10:16:51 +0000
-Message-ID: <438210.patch.cee868ffe114@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libupnp: init at 1.0.3
+Date: Fri, 29 Aug 2025 10:16:52 +0000
+Message-ID: <438210.patch.931797cb38ee@nixpkgs.nixlore.dev>
 In-Reply-To: <438210@nixpkgs.nixlore.dev>
 References: <438210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438210/commits/cee868ffe114d883b7d65f83318f098abc18c8de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438210/commits/931797cb38ee361ee9144d5a5071f9a56053e8f7
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libnpupnp/package.nix | 66 +++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/li/libnpupnp/package.nix
+ pkgs/by-name/li/libupnpp/package.nix | 48 ++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/li/libupnpp/package.nix
 
-diff --git a/pkgs/by-name/li/libnpupnp/package.nix b/pkgs/by-name/li/libnpupnp/package.nix
+diff --git a/pkgs/by-name/li/libupnpp/package.nix b/pkgs/by-name/li/libupnpp/package.nix
 new file mode 100644
-index 000000000000..16536e580538
+index 000000000000..15a04ddb2c68
 --- /dev/null
-+++ b/pkgs/by-name/li/libnpupnp/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/li/libupnpp/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  fetchgit,
 +  stdenv,
 +  lib,
-+  pkg-config,
 +  meson,
 +  cmake,
 +  ninja,
++  pkg-config,
++  libnpupnp,
 +  curl,
 +  expat,
-+  libmicrohttpd,
-+  nix-update-script,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libnpupnp";
-+  version = "6.2.3";
++  pname = "libupnpp";
++  version = "1.0.3";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchgit {
-+    url = "https://framagit.org/medoc92/npupnp.git";
-+    rev = "libnpupnp-v${version}";
-+    sha256 = "sha256-opgAImyJ2EdlNuM+v9NdgeekHtGOlTbz/FyJm0SWtWI=";
++    url = "https://framagit.org/medoc92/libupnpp.git";
++    rev = "libupnpp-v${version}";
++    sha256 = "sha256-duLmy9Vxh6/IAo/mZlX/VbqFQaXTpgN3nYFUMSn784E=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -55,33 +54,16 @@ index 000000000000..16536e580538
 +    cmake
 +    ninja
 +    pkg-config
-+    expat
 +  ];
 +
 +  buildInputs = [
++    libnpupnp
 +    curl
-+    libmicrohttpd
++    expat
 +  ];
 +
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
 +  meta = {
-+    description = "A C++ base UPnP library, derived from Portable UPnP, a.k.a libupnp";
-+
-+    longDescription = ''
-+      npupnp (new pupnp or not pupnp ?) is an UPnP library derived from the
-+      venerable pupnp (https://github.com/pupnp/pupnp), based on its 1.6.x
-+      branch (around 1.6.25).
-+
-+      The Linux SDK for UPnP Devices (libupnp) provides developers
-+      with an API and open source code for building control points,
-+      devices, and bridges that are compliant with Version 1.0 of the
-+      UPnP Device Architecture Specification.
-+    '';
++    description = "higher level C++ API over libnpupnp or libupnp";
 +
 +    license = "BSD-style";
 +
