@@ -1,28 +1,28 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libupnp: init at 1.0.3
-Date: Fri, 29 Aug 2025 10:16:52 +0000
-Message-ID: <438210.patch.931797cb38ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] upmpdcli: init at 1.9.17
+Date: Fri, 29 Aug 2025 10:16:53 +0000
+Message-ID: <438210.patch.be7172b965c1@nixpkgs.nixlore.dev>
 In-Reply-To: <438210@nixpkgs.nixlore.dev>
 References: <438210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438210/commits/931797cb38ee361ee9144d5a5071f9a56053e8f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438210/commits/be7172b965c1d418f682dd4b4ca95da01cae6bb0
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libupnpp/package.nix | 48 ++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/li/libupnpp/package.nix
+ pkgs/by-name/up/upmpdcli/package.nix | 82 ++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/up/upmpdcli/package.nix
 
-diff --git a/pkgs/by-name/li/libupnpp/package.nix b/pkgs/by-name/li/libupnpp/package.nix
+diff --git a/pkgs/by-name/up/upmpdcli/package.nix b/pkgs/by-name/up/upmpdcli/package.nix
 new file mode 100644
-index 000000000000..15a04ddb2c68
+index 000000000000..943f577e3e60
 --- /dev/null
-+++ b/pkgs/by-name/li/libupnpp/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/up/upmpdcli/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  fetchgit,
 +  stdenv,
@@ -31,43 +31,77 @@ index 000000000000..15a04ddb2c68
 +  cmake,
 +  ninja,
 +  pkg-config,
++  libupnpp,
 +  libnpupnp,
 +  curl,
 +  expat,
++  libmpdclient,
++  libmicrohttpd,
++  jsoncpp,
++  makeWrapper,
++  python3,
++  recoll,
 +}:
 +
++let
++  mutagen' = python3.pkgs.mutagen;
++in
++
 +stdenv.mkDerivation rec {
-+  pname = "libupnpp";
-+  version = "1.0.3";
++  pname = "upmpdcli";
++  version = "1.9.17";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchgit {
-+    url = "https://framagit.org/medoc92/libupnpp.git";
-+    rev = "libupnpp-v${version}";
-+    sha256 = "sha256-duLmy9Vxh6/IAo/mZlX/VbqFQaXTpgN3nYFUMSn784E=";
++    url = "https://framagit.org/medoc92/upmpdcli.git";
++    rev = "upmpdcli-v${version}";
++    hash = "sha256-GwQGYYI7IYrxBk7D+mHw2nUth5gkWi+nrwwASQBNlGM=";
 +  };
++
++  patchPhase = ''
++    sed -i -e "s@install_dir: '/etc'@install_dir: get_option('datadir') / 'etc'@" meson.build
++    sed -i -e 's@''${DESTDIR}@'$out'@' tools/installconfig.sh
++  '';
 +
 +  nativeBuildInputs = [
 +    meson
 +    cmake
 +    ninja
 +    pkg-config
++    python3
++    makeWrapper
 +  ];
 +
 +  buildInputs = [
++    libupnpp
 +    libnpupnp
 +    curl
 +    expat
++    libmpdclient
++    libmicrohttpd
++    jsoncpp
 +  ];
 +
++  enableParallelBuilding = true;
++
++  preInstall = ''
++    mkdir -p $out/etc
++  '';
++
++  postInstall = ''
++    patchShebangs $out
++    wrapProgram $out/share/upmpdcli/cdplugins/uprcl/uprcl-app.py \
++      --prefix PYTHONPATH : $out/share/upmpdcli/cdplugins/uprcl:$out/share/upmpdcli/cdplugins/pycommon:${recoll}/${python3.sitePackages}:${mutagen'}/${python3.sitePackages}
++  '';
++
 +  meta = {
-+    description = "higher level C++ API over libnpupnp or libupnp";
++    description = "UPnP renderer front-end for MPD";
 +
 +    license = "BSD-style";
 +
-+    homepage = "https://framagit.org/medoc92/npupnp";
++    homepage = "https://www.lesbonscomptes.com/upmpdcli";
 +    platforms = lib.platforms.unix;
 +  };
 +}
