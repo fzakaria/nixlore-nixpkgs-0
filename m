@@ -1,15 +1,15 @@
-From: "sdubey-ks" <sdubey-ks@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] keepercommander: init at 17.1.3
-Date: Fri, 29 Aug 2025 05:42:58 +0000
-Message-ID: <435507.closed.1756446178@nixpkgs.nixlore.dev>
-In-Reply-To: <435507@nixpkgs.nixlore.dev>
-References: <435507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: do not skip passing test
+Date: Fri, 29 Aug 2025 06:32:33 +0000
+Message-ID: <435424.c3235890227@nixpkgs.nixlore.dev>
+In-Reply-To: <435424@nixpkgs.nixlore.dev>
+References: <435424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435507
-X-GitHub-Login: sdubey-ks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435424#issuecomment-3235890227
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofalvai thanks for the report, I've opened https://github.com/NixOS/nixpkgs/pull/438145 to fix it
