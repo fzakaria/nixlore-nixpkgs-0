@@ -1,29 +1,17 @@
 From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Contracts RFC 189
-Date: Fri, 29 Aug 2025 09:30:30 +0000
-Message-ID: <432529.rc2309675981@nixpkgs.nixlore.dev>
-In-Reply-To: <432529.rc2277874944@nixpkgs.nixlore.dev>
-References: <432529@nixpkgs.nixlore.dev> <432529.rc2277874944@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 09:49:21 +0000
+Message-ID: <432529.c3236440982@nixpkgs.nixlore.dev>
+In-Reply-To: <432529@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#discussion_r2309675981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#issuecomment-3236440982
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
-> @@ -63,8 +65,20 @@ let
-> [...]
-> +              "d '/var/lib/backups/nextcloud' 0750 nextcloud root - -"
-> +            ];
-> +            services.restic.backups.nextcloud = {
-> +              repository = "/var/lib/backups/nextcloud";
-> +              passwordFile = toString (pkgs.writeText "password" "password");
-> +              initialize = true;
-> +
-> +              fileBackup.consumer = config.services.nextcloud.fileBackup;
+@Ericson2314 That's a good remark but TBH I'm not sure it should apply here. I don't see how having multiple instances of the same contract would be something we want. I feel (it's really a feeling) that we would actually want a singleton behavior for contracts.
 
-> will write to these file paths
-
-It's more general, it's setting some option anywhere in the config tree.
+I suppose your worry is about having multiple similar instances of a same contract? A reverse proxy or secret contract would have different names, I assume we would agree on that, and thus the modular service implementation would apply for variations of a same contract, or maybe multiple versions. I still got the feeling in this case we would want to name the contracts with unique names, like `secrets-A` or `secrets-B`.
