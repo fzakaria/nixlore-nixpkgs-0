@@ -1,48 +1,79 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openbao: 2.3.2 -> 2.4.0, add emilylange as maintainer
-Date: Fri, 29 Aug 2025 22:14:01 +0000
-Message-ID: <438405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openbao: 2.3.2 -> 2.4.0
+Date: Fri, 29 Aug 2025 22:14:02 +0000
+Message-ID: <438405.patch.ed1833e8e331@nixpkgs.nixlore.dev>
+In-Reply-To: <438405@nixpkgs.nixlore.dev>
+References: <438405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438405/commits/ed1833e8e3319bf30739437f5f83d62bdd699783
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/openbao/openbao/releases/tag/v2.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/438405
-base-commit: 92c0a34797dbe1eb63d839b5b807947732032d95
+ pkgs/by-name/op/openbao/package.nix | 18 +++---------------
+ pkgs/by-name/op/openbao/ui.nix      |  2 +-
+ 2 files changed, 4 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index 836848227e49..821a758a25f7 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   buildGoModule,
+   installShellFiles,
+   versionCheckHook,
+@@ -15,30 +14,19 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "openbao";
+-  version = "2.3.2";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openbao";
+     repo = "openbao";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-r3ZopogeRqsgaM/HEKlS6B0ipaDG/5mKUyzGET3P1e0=";
++    hash = "sha256-VJCKZYBuw6fenTqRDxvLVNMXlPuDEq43WB7TI2RNWvc=";
+   };
+ 
+-  vendorHash = "sha256-D4uZmQKe4VuSpuW8JD5NOOq7Nvx8HRXzyvgzkBhsKLQ=";
++  vendorHash = "sha256-4SWpWGWoesUCgSpgOpblkxOpPbBC/grC2S1m7R9qasY=";
+ 
+   proxyVendor = true;
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # Temporarily revert upstream raising the min go version to 1.24.6
+-      # until that go version lands from staging in master.
+-      name = "revert-Bump-to-Go-1.24.6.patch";
+-      url = "https://github.com/openbao/openbao/commit/85504045ecf2d343b74be2c1cda6c2c0b0d6acff.patch?full_index=1";
+-      revert = true;
+-      hash = "sha256-tXSnnqrNxgnJ2ya4HjLSh4e+6hdyPgKRsFsmkMNfNRU=";
+-    })
+-  ];
+-
+   subPackages = [ "." ];
+ 
+   tags = lib.optional withHsm "hsm" ++ lib.optional withUi "ui";
+diff --git a/pkgs/by-name/op/openbao/ui.nix b/pkgs/by-name/op/openbao/ui.nix
+index d104c8b979f1..31e229ae1eba 100644
+--- a/pkgs/by-name/op/openbao/ui.nix
++++ b/pkgs/by-name/op/openbao/ui.nix
+@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
+     inherit (finalAttrs) src sourceRoot;
+-    hash = "sha256-/SKQC+i8tgpYNVJIem8XDp+v7olGbRRgW25UhhLpIu8=";
++    hash = "sha256-ZG/br4r2YzPPgsysx7MBy1WtUBkar1U84nkKecZ5bvU=";
+   };
+ 
+   nativeBuildInputs = [
