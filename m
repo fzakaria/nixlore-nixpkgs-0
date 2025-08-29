@@ -1,25 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tuned: ppd support is not enabled as expected
-Date: Fri, 29 Aug 2025 17:05:07 +0000
-Message-ID: <437649.c3237680528@nixpkgs.nixlore.dev>
-In-Reply-To: <437649@nixpkgs.nixlore.dev>
-References: <437649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
+Date: Fri, 29 Aug 2025 17:28:37 +0000
+Message-ID: <437723.c3237733742@nixpkgs.nixlore.dev>
+In-Reply-To: <437723@nixpkgs.nixlore.dev>
+References: <437723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437649#issuecomment-3237680528
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-3237733742
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably needs to be one of the names in `ls $(nix build nixpkgs#tuned.out --print-out-paths --no-link)/lib/tuned/profiles`
-
-```
-accelerator-performance  balanced-battery            desktop-powersave    laptop-battery-powersave  openshift                postgresql              sap-hana            spindown-disk
-atomic-guest             cpu-partitioning            enterprise-storage   latency-performance       openshift-control-plane  powersave               sap-hana-kvm-guest  throughput-performance
-atomic-host              cpu-partitioning-powersave  hpc-compute          mssql                     openshift-node           realtime                sap-netweaver       virtual-guest
-aws                      default                     intel-sst            network-latency           optimize-serial-console  realtime-virtual-guest  server-powersave    virtual-host
-balanced                 desktop                     laptop-ac-powersave  network-throughput        oracle                   realtime-virtual-host   spectrumscale-ece
-```
-
-edit: but powersave is obviously there; nevermind
+I can't seem to build anything in this PR without allowing broken packages. I have `cudaSupport` enabled system-wide, but I keep getting a warning about an assertion failing because of needing `cudaSupport` to be enabled.
