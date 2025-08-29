@@ -1,58 +1,57 @@
-From: "Gavin Kondrath" <78187175+gavink97@users.noreply.github.com>
+From: "ronjinger" <ronjinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bodoni-moda: init at 2.4-unstable-2024-02-18
-Date: Fri, 29 Aug 2025 00:52:24 +0000
-Message-ID: <438078.patch.76b3a4643608@nixpkgs.nixlore.dev>
-In-Reply-To: <438078@nixpkgs.nixlore.dev>
-References: <438078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: Allow 9p cache to be configured
+Date: Fri, 29 Aug 2025 00:55:01 +0000
+Message-ID: <438079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438078/commits/76b3a4643608994507e97d8af9984590a9ace19a
-X-GitHub-Login: gavink97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438079
+X-GitHub-Login: ronjinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bodoni-moda/package.nix | 33 +++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/bo/bodoni-moda/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/bo/bodoni-moda/package.nix b/pkgs/by-name/bo/bodoni-moda/package.nix
-new file mode 100644
-index 000000000000..cd70f1f870b8
---- /dev/null
-+++ b/pkgs/by-name/bo/bodoni-moda/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+stdenvNoCC.mkDerivation {
-+  pname = "bodoni-moda";
-+  version = "2.4-unstable-2024-02-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "indestructible-type";
-+    repo = "Bodoni";
-+    rev = "30ce6cdc354ef179a3b72ba0f0e71826e599348c";
-+    hash = "sha256-OQi+KKBM+BrmA2pDit6dib5krrQBba5dVCBd2/G5sIM=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/fonts/truetype
-+    cp fonts/*/*.ttf $out/share/fonts/truetype
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://indestructibletype.com/Bodoni.html";
-+    description = "Bodoni Moda a modern no-compromises Bodoni family by indestructible type*";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ gavink97 ];
-+  };
-+}
+This blasted thing's been vexin' me somethin' fierce! These 9p caches oughta be rigged proper-like!
+
+Under high contention. Some store paths seem to be improperly cached inside of the VM when `cache=loose` is set. Generally this will manifest with null bytes or garbage appearing in the affected files. This change allows for users to set `cache=none` if they want slower but more correct tests or to use `cache=fscache`. Haven't tested `fscache`, but it is a valid 9p cache.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438079
+base-commit: 72469b39662f5fa5280885416b3752586900d3a6
