@@ -1,17 +1,19 @@
-From: "karantan" <karantan@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: remove subuid/subgid ranges to fix UID allocation errors
-Date: Fri, 29 Aug 2025 06:32:43 +0000
-Message-ID: <437903.c3235890873@nixpkgs.nixlore.dev>
-In-Reply-To: <437903@nixpkgs.nixlore.dev>
-References: <437903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.5 -> 2.4.1
+Date: Fri, 29 Aug 2025 06:38:09 +0000
+Message-ID: <438004.r3167553215@nixpkgs.nixlore.dev>
+In-Reply-To: <438004@nixpkgs.nixlore.dev>
+References: <438004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437903#issuecomment-3235890873
-X-GitHub-Login: karantan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438004#pullrequestreview-3167553215
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the reason to limit it to 10000 instead of the actual max?
+Approved.
 
-100x increase from what it was before. So 10k users.
+tested and works fine
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
