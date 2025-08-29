@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbill: fix build on darwin; test that binary exists
-Date: Fri, 29 Aug 2025 18:50:52 +0000
-Message-ID: <435464.merged.1756493452@nixpkgs.nixlore.dev>
-In-Reply-To: <435464@nixpkgs.nixlore.dev>
-References: <435464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: mark vulnerable
+Date: Fri, 29 Aug 2025 19:20:02 +0000
+Message-ID: <435067.c3237982199@nixpkgs.nixlore.dev>
+In-Reply-To: <435067@nixpkgs.nixlore.dev>
+References: <435067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435464
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067#issuecomment-3237982199
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62af7e20f437596187633652eb761db6ce522de1.
+Seems like this broke a few packages. The affected list was known before merge, but no maintainers were pinged. I believe this is not how it should've been handled.
