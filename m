@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.fix-whitespace: enable separate bin output
-Date: Fri, 29 Aug 2025 14:52:48 +0000
-Message-ID: <438224.closed.1756479168@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 14:52:50 +0000
+Message-ID: <438224.reopened.1756479170@nixpkgs.nixlore.dev>
 In-Reply-To: <438224@nixpkgs.nixlore.dev>
 References: <438224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
