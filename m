@@ -1,49 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.cabal2nix-unstable: override with unstable dependencies
-Date: Fri, 29 Aug 2025 15:14:52 +0000
-Message-ID: <438290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.cabal2nix-unstable: set version according to contribution guidelines
+Date: Fri, 29 Aug 2025 15:14:53 +0000
+Message-ID: <438290.patch.453d0f8eab3c@nixpkgs.nixlore.dev>
+In-Reply-To: <438290@nixpkgs.nixlore.dev>
+References: <438290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438290/commits/453d0f8eab3c0fb27968705d7f8a45328b7cc03b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experimenting with making cabal2nix emit nixfmt-ready code to avoid having to run nixfmt again.
+The contribution guidelines require an unstable version to be leading
+with a real version, or if none is available with `0-`.
 
-This made me realize that we only take `cabal2nix` from the unstable commit, but not `distribution-nixpkgs`, `language-nix` and `hackage-db`. In my case, this brought be in a dead-lock: I had changes to `distribution-nixpkgs`, which changed the formatting. I adjusted the test cases for `cabal2nix` to that new formatting. I then pulled in the new revision from my fork into `cabal2nix-unstable` in nixpkgs - but that would fail the tests, because it would run the last public release of `distribution-nixpkgs`.
-
-We should take all 4 dependencies of the `cabal2nix` repo at the same time. This fixes it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is because certain Nix operations split a package's full name into
+name and version component starting with the first section starting with
+a digit.
 ---
+ maintainers/scripts/haskell/update-cabal2nix-unstable.sh | 2 +-
+ pkgs/development/haskell-modules/cabal2nix-unstable.nix  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438290
-base-commit: a495ffb2e2c6cdb9e37986aacb47949bd7455ac7
+diff --git a/maintainers/scripts/haskell/update-cabal2nix-unstable.sh b/maintainers/scripts/haskell/update-cabal2nix-unstable.sh
+index b81592b35fc7..e083c8949b42 100755
+--- a/maintainers/scripts/haskell/update-cabal2nix-unstable.sh
++++ b/maintainers/scripts/haskell/update-cabal2nix-unstable.sh
+@@ -15,5 +15,5 @@ date="$(date "--date=$(jq -r .commit.commit.committer.date <<< "$head_info")" +%
+ # generate nix expression from cabal file, replacing the version with the commit date
+ output=pkgs/development/haskell-modules/cabal2nix-unstable.nix
+ echo '# This file defines cabal2nix-unstable, used by maintainers/scripts/haskell/regenerate-hackage-packages.sh.' > "$output"
+-cabal2nix --subpath cabal2nix "https://github.com/NixOS/cabal2nix/archive/$commit.tar.gz" | sed -e 's/version = ".*"/version = "'"unstable-$date"'"/' >> "$output"
++cabal2nix --subpath cabal2nix "https://github.com/NixOS/cabal2nix/archive/$commit.tar.gz" | sed -Ee 's/version = "(.*)"/version = "\1-unstable-'"$date"'"/' >> "$output"
+ nixfmt "$output"
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+index 15a63ec9c5c7..80e377aa2cae 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+@@ -35,7 +35,7 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "unstable-2025-08-10";
++  version = "2.20.1-unstable-2025-08-10";
+   src = fetchzip {
+     url = "https://github.com/NixOS/cabal2nix/archive/31c6db234a905bbf4e8f34c5a986f294b231de0a.tar.gz";
+     sha256 = "1ifbmcm5k8mxcpq4kscfc5ddcknawxz6a4ak30jmf0kk1lrfsikf";
