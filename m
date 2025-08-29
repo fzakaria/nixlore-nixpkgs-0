@@ -1,31 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdirsyncer: 0.19.3 -> 0.20.0
-Date: Fri, 29 Aug 2025 13:48:05 +0000
-Message-ID: <438244.rc2310212284@nixpkgs.nixlore.dev>
-In-Reply-To: <438244.patch.4e44c62c99b3@nixpkgs.nixlore.dev>
-References: <438244@nixpkgs.nixlore.dev> <438244.patch.4e44c62c99b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: 1.2.5 -> 1.2.6
+Date: Fri, 29 Aug 2025 13:48:10 +0000
+Message-ID: <438153.c3237106417@nixpkgs.nixlore.dev>
+In-Reply-To: <438153@nixpkgs.nixlore.dev>
+References: <438153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438244#discussion_r2310212284
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438153#issuecomment-3237106417
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-> @@ -29,36 +29,22 @@
->  
->  buildPythonPackage rec {
->    pname = "vdirsyncer";
-> -  version = "0.19.3";
-> +  version = "0.20.0";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.7";
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-noop, we don't have anything older than 3.10.
+Command: `nixpkgs-review pr 438153`
+Commit: `065514ab5e98d6c820b27b70c31461d09843a199`
 
-https://github.com/pimutils/vdirsyncer/blob/8803d5a0865360bc9e69d8bf7c98bc87d7ed8883/pyproject.toml#L17
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
