@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.11.0 -> 11.11.1
-Date: Fri, 29 Aug 2025 15:37:18 +0000
-Message-ID: <436452.merged.1756481838@nixpkgs.nixlore.dev>
-In-Reply-To: <436452@nixpkgs.nixlore.dev>
-References: <436452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.system76-io: install thelio-io ko file
+Date: Fri, 29 Aug 2025 18:11:58 +0000
+Message-ID: <436521.c3237828070@nixpkgs.nixlore.dev>
+In-Reply-To: <436521@nixpkgs.nixlore.dev>
+References: <436521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436452
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436521#issuecomment-3237828070
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 21e25d6ea2786ca4278f84a10801a84fde9d04a0.
+@fabianhjr is that better? If not let me know.
