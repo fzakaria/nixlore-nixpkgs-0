@@ -1,27 +1,15 @@
-From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonicradio: init at 0.7.4
-Date: Thu, 28 Aug 2025 13:39:11 +0000
-Message-ID: <428849.c3233547830@nixpkgs.nixlore.dev>
-In-Reply-To: <428849@nixpkgs.nixlore.dev>
-References: <428849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flux-local: init at 7.7.0
+Date: Fri, 29 Aug 2025 18:16:39 +0000
+Message-ID: <428662.c3237837729@nixpkgs.nixlore.dev>
+In-Reply-To: <428662@nixpkgs.nixlore.dev>
+References: <428662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428849#issuecomment-3233547830
-X-GitHub-Login: alexandrutocar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428662#issuecomment-3237837729
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 428849`
-Commit: `3ee9c6410590657c16c5b3c2bb0e5cef926b0bd7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sonicradio
+I do not actively use this package anymore through nix, so i will close this PR. If anyone else is interested in maintaining it, feel free to use the code here.
