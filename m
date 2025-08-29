@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] serie: 0.4.7 -> 0.5.0
-Date: Fri, 29 Aug 2025 20:04:23 +0000
-Message-ID: <438169.r3169996678@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 20:04:29 +0000
+Message-ID: <438169.merged.1756497869@nixpkgs.nixlore.dev>
 In-Reply-To: <438169@nixpkgs.nixlore.dev>
 References: <438169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438169#pullrequestreview-3169996678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438169
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 543d684ca0d8a587db17c0d96e6d0f04b1a74730.
