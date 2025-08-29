@@ -1,31 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/99] cudaPackages: build redists from manifests and add CUDA 13
-Date: Fri, 29 Aug 2025 22:13:32 +0000
-Message-ID: <437723.c3238404906@nixpkgs.nixlore.dev>
-In-Reply-To: <437723@nixpkgs.nixlore.dev>
-References: <437723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: 2.84.4 -> 2.85.4; gjs: 1.84.2 -> 1.85.2
+Date: Fri, 29 Aug 2025 22:40:41 +0000
+Message-ID: <437764.c3238491664@nixpkgs.nixlore.dev>
+In-Reply-To: <437764@nixpkgs.nixlore.dev>
+References: <437764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437723#issuecomment-3238404906
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437764#issuecomment-3238491664
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have an example flake you can post? Also, have you set `config.allowUnfree` to true? See https://nixos.org/manual/nixpkgs/stable/#cuda-configuring-nixpkgs-for-cuda for an example (though it uses the more specific `allowUnfreePredicate`).
+Since I was able to build this on 6067f89d09cd25856dea868d53f55fd2ce4838fc, if you cannot build this here you can probably first try reverting glib to 2.85.3 (then maybe you will need to bisect glib).
 
-With this PR, I can do
-
-```
-NIXPKGS_CONFIG=~/.config/nixpkgs/config-sm89.nix nix build --impure .#cudaPackages.saxpy
-```
-
-where `~/.config/nixpkgs/config-sm89.nix` is
-
-```nix
-{
-  allowUnfree = true;
-  cudaCapabilities = [ "8.9" ];
-  cudaSupport = true;
-}
-```
+FYI these updates are development releases and it is very [unlikely](https://github.com/NixOS/nixpkgs/pull/402663#issuecomment-2836978775) for any of the `teams.gnome.members` to review these bumps (or cherry-picks for mozjs) outside a GNOME 49 PR...
