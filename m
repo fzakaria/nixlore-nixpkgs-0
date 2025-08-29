@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
-Date: Fri, 29 Aug 2025 13:50:35 +0000
-Message-ID: <434609.r3168812530@nixpkgs.nixlore.dev>
-In-Reply-To: <434609@nixpkgs.nixlore.dev>
-References: <434609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleep: 0.0.12 -> 0.0.13
+Date: Fri, 29 Aug 2025 13:57:45 +0000
+Message-ID: <434921.r3168840051@nixpkgs.nixlore.dev>
+In-Reply-To: <434921@nixpkgs.nixlore.dev>
+References: <434921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#pullrequestreview-3168812530
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434921#pullrequestreview-3168840051
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Sorry for keeping you waiting. Looks good to me!
