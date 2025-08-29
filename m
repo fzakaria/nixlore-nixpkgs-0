@@ -1,20 +1,15 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: add the package request stub
-Date: Fri, 29 Aug 2025 14:17:54 +0000
-Message-ID: <434609.rc2310299789@nixpkgs.nixlore.dev>
-In-Reply-To: <434609.rc2310209677@nixpkgs.nixlore.dev>
-References: <434609@nixpkgs.nixlore.dev> <434609.rc2310209677@nixpkgs.nixlore.dev>
+Subject: Re: openmw-tes3mp: openmw-launcher cannot find binary & crash on loading area
+Date: Fri, 29 Aug 2025 14:22:43 +0000
+Message-ID: <434886.c3237212571@nixpkgs.nixlore.dev>
+In-Reply-To: <434886@nixpkgs.nixlore.dev>
+References: <434886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434609#discussion_r2310299789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434886#issuecomment-3237212571
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/10_package_request.yml b/.github/ISSUE_TEMPLATE/10_package_request.yml
-> @@ -0,0 +1,41 @@
-> +name: "Request: Nix Package"
-> +description: "Package requests have been deprecated. Please open a Pull Request with your desired package instead."
-
-Changed to `no longer accepted`.
+I wouldn't say the project is mature. It's behind on OpenMW releases, and no longer builds with GCC 14. Dropping it on the 0.49.0 update PR.
