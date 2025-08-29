@@ -1,59 +1,37 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "magic_rb" <richard@brezak.sk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: avoid errors when reloading when /tmp got remounted
-Date: Fri, 29 Aug 2025 16:21:50 +0000
-Message-ID: <438306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: avoid errors when reloading when /tmp got remounted
+Date: Fri, 29 Aug 2025 16:21:51 +0000
+Message-ID: <438306.patch.ca89a3126254@nixpkgs.nixlore.dev>
+In-Reply-To: <438306@nixpkgs.nixlore.dev>
+References: <438306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438306/commits/ca89a312625412f4c68200eae9c57daf6d722442
 X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When reloading the nginx service (e.g. when switching to a new generation), the reload fails when /tmp got remounted after the service had been started.  This normally shouldn't occur, but the user may remount /tmp manually.
-
-I'm honestly not sure if this change makes sense to apply specifically to Nginx. Maybe it should be applied to all reloadable units? i don't know, someone has to chip in.
-
-## Things done
-
-add `RequiresMountsFor=/tmp` to `nginx.service`
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When reloading the nginx service (e.g. when switching to a new generation), the
+reload fails when /tmp got remounted after the service had been started.  This
+normally shouldn't occur, but the user may remount /tmp manually.
 ---
+ nixos/modules/services/web-servers/nginx/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438306
-base-commit: 8ee0544d9565fe40a4a1467b4c853076343ec65f
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index a29ad656cad9..30d4c0692380 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -1509,6 +1509,11 @@ in
+       '';
+ 
+       startLimitIntervalSec = 60;
++      unitConfig = {
++        # We get errors when reloading the dbus-broker service
++        # if /tmp got remounted after this service started
++        RequiresMountsFor = [ "/tmp" ];
++      };
+       serviceConfig = {
+         ExecStart = execCommand;
+         ExecReload = [
