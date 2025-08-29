@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-brother-dcpt720dw: init at 3.5.0-1
-Date: Fri, 29 Aug 2025 03:57:04 +0000
-Message-ID: <431797.c3235633180@nixpkgs.nixlore.dev>
-In-Reply-To: <431797@nixpkgs.nixlore.dev>
-References: <431797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: 2.7.1 -> 2.8.0
+Date: Fri, 29 Aug 2025 13:36:38 +0000
+Message-ID: <431973.c3237075072@nixpkgs.nixlore.dev>
+In-Reply-To: <431973@nixpkgs.nixlore.dev>
+References: <431973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431797#issuecomment-3235633180
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431973#issuecomment-3237075072
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no idea, i'm not a merger. you can post the URL here in review request chats on Matrix or Discord (and, iirc, there's a thread on Discourse for those)
+I was able to build `python312Packages.torch` with `cudaSupport = true`!
