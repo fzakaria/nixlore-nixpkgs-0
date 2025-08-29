@@ -1,43 +1,33 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_xanmod: update script improvements
-Date: Fri, 29 Aug 2025 10:15:26 +0000
-Message-ID: <438209.patch.afd983c4084d@nixpkgs.nixlore.dev>
-In-Reply-To: <438209@nixpkgs.nixlore.dev>
-References: <438209@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/68] python312Packages.mypy-boto3-schemas: 1.40.0 -> 1.40.19
+Date: Fri, 29 Aug 2025 10:15:27 +0000
+Message-ID: <438208.patch.94983f6d9c5c@nixpkgs.nixlore.dev>
+In-Reply-To: <438208@nixpkgs.nixlore.dev>
+References: <438208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438209/commits/afd983c4084dcf08f57cfeba8357d449a14f18ac
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438208/commits/94983f6d9c5ccbb0ce8e8b056621ed4e43cb661b
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Specify nixpkgs in nix-shell for more consistency
-- Remove trailing slash in release URLs, which can mess up field slicing
-
-(cherry picked from commit 3a485334a7340b9f6bea734453b0fea1196453e7)
 ---
- pkgs/os-specific/linux/kernel/update-xanmod.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/update-xanmod.sh b/pkgs/os-specific/linux/kernel/update-xanmod.sh
-index fd786872fd3c..30ee5e32f600 100755
---- a/pkgs/os-specific/linux/kernel/update-xanmod.sh
-+++ b/pkgs/os-specific/linux/kernel/update-xanmod.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p bash nix-prefetch curl jq gawk gnused nixfmt-rfc-style
-+#!nix-shell -I nixpkgs=./. -i bash -p bash nix-prefetch curl jq gawk gnused nixfmt-rfc-style
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 3c2b68f39cef..64b7b1f9eeec 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -1209,8 +1209,8 @@ rec {
+       "sha256-kxBY1JSWS6R+YmXqAZGzqwOLQxBCyTYD3SSXavkmSsc=";
  
- set -euo pipefail
+   mypy-boto3-schemas =
+-    buildMypyBoto3Package "schemas" "1.40.0"
+-      "sha256-yCwPEwRi/DBGNQrMbOce2mTIuIRuRh227h4JOsU2kp8=";
++    buildMypyBoto3Package "schemas" "1.40.19"
++      "sha256-cNAGZVXZKDxfU1x92cBHYa2MlVFCaFTVENt3pbsYpcY=";
  
-@@ -22,6 +22,9 @@ RELEASES=$(curl --silent https://gitlab.com/api/v4/projects/xanmod%2Flinux/relea
- RELEASE_URLS=$(echo "$RELEASES" | jq '.[].assets.links.[0].name')
- 
- while IFS= read -r url; do
-+    # Remove trailing slash
-+    url="${url%/}"
-+
-     # Get variant, version and suffix from url fields:
-     #                 8         9       NF
-     #                 |         |       |
+   mypy-boto3-sdb =
+     buildMypyBoto3Package "sdb" "1.40.0"
