@@ -1,45 +1,37 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.opensearch-py: disable failing async tests
-Date: Fri, 29 Aug 2025 19:24:22 +0000
-Message-ID: <438356.patch.f8ec6da6950b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] disable test_redirect_failure_ tests for all Darwin
+Date: Fri, 29 Aug 2025 19:24:23 +0000
+Message-ID: <438356.patch.fb4a09b949b6@nixpkgs.nixlore.dev>
 In-Reply-To: <438356@nixpkgs.nixlore.dev>
 References: <438356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438356/commits/f8ec6da6950bba636ca237179ea9b3aa5e2fefa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438356/commits/fb4a09b949b692284fa3519893e8a705a69b7ef7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/opensearch-project/opensearch-py/issues/949
 ---
- pkgs/development/python-modules/opensearch-py/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/opensearch-py/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/opensearch-py/default.nix b/pkgs/development/python-modules/opensearch-py/default.nix
-index ec066248dde8..5b33d0f02ca5 100644
+index 5b33d0f02ca5..5bb1f1b43eea 100644
 --- a/pkgs/development/python-modules/opensearch-py/default.nix
 +++ b/pkgs/development/python-modules/opensearch-py/default.nix
-@@ -54,6 +54,7 @@ buildPythonPackage rec {
-   optional-dependencies.async = [ aiohttp ];
- 
-   nativeCheckInputs = [
-+    aiohttp
-     botocore
-     mock
-     pytest-asyncio
-@@ -82,6 +83,13 @@ buildPythonPackage rec {
-     # Failing tests, issue opened at https://github.com/opensearch-project/opensearch-py/issues/849
-     "test_basicauth_in_request_session"
-     "test_callable_in_request_session"
-+
-+    # Failing tests, issue opened at https://github.com/opensearch-project/opensearch-py/issues/949
-+    # fixture 'event_loop' not found
-+    "test_sniff_after_n_seconds"
-+    "test_sniff_on_start_error_if_no_sniffed_hosts"
-+    "test_sniff_on_start_waits_for_sniff_to_complete"
-+    "test_sniff_on_start_close_unlocks_async_calls"
+@@ -91,10 +91,13 @@ buildPythonPackage rec {
+     "test_sniff_on_start_waits_for_sniff_to_complete"
+     "test_sniff_on_start_close_unlocks_async_calls"
    ]
-   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86) [
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86) [
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
      # Flaky tests: OSError: [Errno 48] Address already in use
+     "test_redirect_failure_when_allow_redirect_false"
+     "test_redirect_success_when_allow_redirect_true"
++
++    # Network access
++    "test_warns_if_using_non_default_ssl_kwargs_with_ssl_context"
+   ];
+ 
+   meta = {
