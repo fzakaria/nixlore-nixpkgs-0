@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.5 -> 2.4.1
-Date: Fri, 29 Aug 2025 20:33:17 +0000
-Message-ID: <438004.c3238204612@nixpkgs.nixlore.dev>
-In-Reply-To: <438004@nixpkgs.nixlore.dev>
-References: <438004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] discord-canary: 0.0.740 -> 0.0.745
+Date: Fri, 29 Aug 2025 20:36:24 +0000
+Message-ID: <437673.merged.1756499784@nixpkgs.nixlore.dev>
+In-Reply-To: <437673@nixpkgs.nixlore.dev>
+References: <437673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438004#issuecomment-3238204612
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437673
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nitrokey` already has that dependency, so it should be available transitively and seeing how `nitrokey-app2` builds and runs fine, not sure if we actually need it here as well
+Merged into release-25.05 as e4b458c5330d2e9f4fee6f137272c66cb7ec515e.
