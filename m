@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dprint:_Fix_build_failure_with_Rust_=E2=89=A5_1?= =?utf-8?q?.89.0?=
-Date: Fri, 29 Aug 2025 20:06:57 +0000
-Message-ID: <436967.r3170005559@nixpkgs.nixlore.dev>
-In-Reply-To: <436967@nixpkgs.nixlore.dev>
-References: <436967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pandas-stubs: 2.2.3.250308 -> 2.3.0.250703-unstable-2025-08-25; fix build
+Date: Fri, 29 Aug 2025 20:59:37 +0000
+Message-ID: <436974.c3238262572@nixpkgs.nixlore.dev>
+In-Reply-To: <436974@nixpkgs.nixlore.dev>
+References: <436974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436967#pullrequestreview-3170005559
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436974#issuecomment-3238262572
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+bumped elsewhere
