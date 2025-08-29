@@ -1,17 +1,25 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: prefer `makeSearchPathOutput` over `symlinkJoin` for `separateDebugInfo`
-Date: Fri, 29 Aug 2025 15:54:48 +0000
-Message-ID: <437596.c3237506203@nixpkgs.nixlore.dev>
-In-Reply-To: <437596@nixpkgs.nixlore.dev>
-References: <437596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixVersions.nix_2_31: init at 2.31.0
+Date: Fri, 29 Aug 2025 15:55:13 +0000
+Message-ID: <437584.rc2310528268@nixpkgs.nixlore.dev>
+In-Reply-To: <437584.rc2305088406@nixpkgs.nixlore.dev>
+References: <437584@nixpkgs.nixlore.dev> <437584.rc2305088406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437596#issuecomment-3237506203
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584#discussion_r2310528268
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > It might be worth adding that trying to actually build this devShell fails with the `ncurses` build failing because I'm running into #387912. We might want to come up with a different example if that's deemed important.
+> diff --git a/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore-tests/package.nix
+> @@ -65,6 +65,8 @@ mkMesonExecutable (finalAttrs: {
+>                mkdir -p "$HOME"
+>              ''
+>              + ''
+> +              # Needed for nix_api_util_context.nix_store_get_storedir_default
+> +              export NIX_STATE_DIR=$(mktemp -d)
 
-FYI, I'm trying to address the actual issue with `ncurses` in https://github.com/NixOS/nixpkgs/pull/438291.
+> could you link the PR as well for context?
+
+Yes, it's part of https://github.com/NixOS/nix/pull/13370 (as with the other test change.)
