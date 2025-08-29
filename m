@@ -1,36 +1,34 @@
 From: "fmbearmf" <77757734+fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add bearfm
-Date: Fri, 29 Aug 2025 09:41:06 +0000
-Message-ID: <438196.patch.1a5485027b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] widevine-cdm: add bearfm to maintainers
+Date: Fri, 29 Aug 2025 09:41:07 +0000
+Message-ID: <438196.patch.e1f937e38afe@nixpkgs.nixlore.dev>
 In-Reply-To: <438196@nixpkgs.nixlore.dev>
 References: <438196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438196/commits/1a5485027b4b6a36114b62593f804355197415d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438196/commits/e1f937e38afe25f4571ac8ec598e592dab032fbc
 X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/wi/widevine-cdm/meta.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b1735ce93e59..c211026b08b2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3039,6 +3039,13 @@
-     github = "beardhatcode";
-     githubId = 662538;
-   };
-+  bearfm = {
-+    name = "Bear";
-+    github = "fmbearmf";
-+    githubId = 77757734;
-+    email = "close.line3633@fastmail.com";
-+    keys = [ { fingerprint = "FAD9F10819FA179515CD1B9FAFD359B057CEEE04"; } ];
-+  };
-   beeb = {
-     name = "Valentin Bersier";
-     email = "hi@beeb.li";
+diff --git a/pkgs/by-name/wi/widevine-cdm/meta.nix b/pkgs/by-name/wi/widevine-cdm/meta.nix
+index 0361d3ee1da5..0a2ea6f1935a 100644
+--- a/pkgs/by-name/wi/widevine-cdm/meta.nix
++++ b/pkgs/by-name/wi/widevine-cdm/meta.nix
+@@ -3,7 +3,10 @@ lib: {
+   homepage = "https://www.widevine.com";
+   sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   license = lib.licenses.unfree;
+-  maintainers = with lib.maintainers; [ jlamur ];
++  maintainers = with lib.maintainers; [
++    jlamur
++    bearfm
++  ];
+   platforms = lib.map (lib.removeSuffix ".nix") (
+     lib.filter (name: name != "meta.nix" && name != "package.nix") (
+       builtins.attrNames (builtins.readDir ./.)
