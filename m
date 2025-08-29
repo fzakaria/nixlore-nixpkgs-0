@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: fix subliminal, add knowit
-Date: Fri, 29 Aug 2025 23:34:26 +0000
-Message-ID: <438404.closed.1756510466@nixpkgs.nixlore.dev>
-In-Reply-To: <438404@nixpkgs.nixlore.dev>
-References: <438404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] wivrn: 25.6.1 -> 25.8
+Date: Fri, 29 Aug 2025 23:35:05 +0000
+Message-ID: <438430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438404
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438430
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #432804.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438430
+base-commit: 7a8b682ba711e042708aedcd641d2eca773469bf
