@@ -1,70 +1,42 @@
-From: "b-eyselein" <b-eyselein@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rocmPackages.amdsmi: couldn't import 'amdsmi related scripts'
-Date: Fri, 29 Aug 2025 09:20:51 +0000
-Message-ID: <438188@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wgnord_0.2.1_=E2=86=92_0.2.2?=
+Date: Fri, 29 Aug 2025 09:20:56 +0000
+Message-ID: <438189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438188
-X-GitHub-Login: b-eyselein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438189
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Stable (25.05)
+- Unstable (25.11)
 
-### Describe the bug
+### Package name
 
-When running `amd-smi`, there seems to be a path related import error:
+wgnord
 
-```
-Still couldn't import 'amdsmi related scripts'. Make sure it's installed in /nix/store/bfc7ybb7f034gh9p9ryprxcpldyrr7gy-amdsmi-6.3.3/libexec/amdsmi_cli/../libexec/amdsmi_cli
-```
+### Upstream version
 
-The scripts (Python files) are found in `/nix/store/bfc7ybb7f034gh9p9ryprxcpldyrr7gy-amdsmi-6.3.3/libexec/amdsmi_cli`. I don't know where the additional `/../libexec/amdsmi_cli` comes from...
+0.2.2
 
-Running rocm-smi works, though.
+### Nixpkgs version
 
-### Steps to reproduce
+0.2.1
 
-Install `rocmPackages.amdsmi` and run `amd-smi`
-
-```bash
-nix-shell -p rocmPackages.rocm-smi rocmPackages.amdsmi
-```
-
-### Expected behaviour
-
-No error should be displayed
-
-### Screenshots
+### Changelog
 
 _No response_
-
-### Relevant log output
-
-```console
-
-```
 
 ### Additional context
 
 _No response_
 
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.3, NixOS, 25.05 (Warbler), 25.05.20250826.4e7667a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `""`
- - nixpkgs: `/nix/store/7swmjsxz9m2gamk8q5m0m2byb2gq35v5-source`
-
 ### Notify maintainers
 
-
+@urandom2
 
 ---
 
@@ -73,8 +45,8 @@ _No response_
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -85,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/438188
+GitHub: https://github.com/NixOS/nixpkgs/issues/438189
