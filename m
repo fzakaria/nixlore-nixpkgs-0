@@ -1,22 +1,19 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] telepresence: remove
-Date: Fri, 29 Aug 2025 19:39:06 +0000
-Message-ID: <435787.rc2310995844@nixpkgs.nixlore.dev>
-In-Reply-To: <435787.rc2310901306@nixpkgs.nixlore.dev>
-References: <435787@nixpkgs.nixlore.dev> <435787.rc2310901306@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 19:45:46 +0000
+Message-ID: <435787.c3238069361@nixpkgs.nixlore.dev>
+In-Reply-To: <435787@nixpkgs.nixlore.dev>
+References: <435787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435787#discussion_r2310995844
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435787#issuecomment-3238069361
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2169,6 +2169,7 @@ mapAliases {
->    teleport_13 = throw "teleport 13 has been removed as it is EOL. Please upgrade to Teleport 14 or later"; # Added 2024-05-26
->    teleport_14 = throw "teleport 14 has been removed as it is EOL. Please upgrade to Teleport 15 or later"; # Added 2024-10-18
->    teleport_15 = throw "teleport 15 has been removed as it is EOL. Please upgrade to Teleport 16 or later"; # Added 2025-03-28
-> +  telepresence = throw "telepresence 1 is from 2020 and is unmaintained, consider upgrading to telepresence2."; # added 2025-08-21
+> Looks like the recent activity on the PR caused it to be [processed](https://github.com/NixOS/nixpkgs/actions/runs/17332574962/job/49211755772#step:6:42) by the GHA workflow (as I type this, no less).
 
-See https://github.com/NixOS/nixpkgs/issues/432257: I think that blowing up the runtime behaviour of people on unstable without causing them an evaluation failure first is rude. It's also rude to let people upgrade their config and not have it blow up at evaluation time. Thus the correct time to change the alias to link directly rather than error is 26.05 (yeah..).
+It should be processed at least once a day by CI. I assume the merge conflict must have been still there up until yesterday. Without activity, the label would have been removed within ~24 hours.
+
+Edit: Although I can't find any related activity on any of the files that would cause a merge conflict to go away. This looks indeed more like the label was added without an actual conflict.. in which case I wonder why CI didn't fix it earlier...
