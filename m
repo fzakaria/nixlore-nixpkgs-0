@@ -1,72 +1,46 @@
 From: "mourogurt" <maxis1191@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qtcreator: added function to compose package with plug-ins
-Date: Fri, 29 Aug 2025 17:07:56 +0000
-Message-ID: <438322.patch.08057f1c6db1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qodeassist-plugin: add passthru test
+Date: Fri, 29 Aug 2025 17:07:57 +0000
+Message-ID: <438322.patch.8707b9b87df5@nixpkgs.nixlore.dev>
 In-Reply-To: <438322@nixpkgs.nixlore.dev>
 References: <438322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322/commits/08057f1c6db1890f02d2d4152a95e159bf6b60bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438322/commits/8707b9b87df55d59dc56a429ea10effb7a426efe
 X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/qtcreator/default.nix  |  5 ++++
- .../tools/qtcreator/with-plugins.nix          | 23 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/tools/qtcreator/with-plugins.nix
+ .../libraries/qodeassist-plugin/default.nix            | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-index 603c69a4fc9f..cabba61c97cc 100644
---- a/pkgs/development/tools/qtcreator/default.nix
-+++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -27,6 +27,7 @@
-   rustc-demangle,
-   elfutils,
-   perf,
-+  callPackage,
- }:
+diff --git a/pkgs/development/libraries/qodeassist-plugin/default.nix b/pkgs/development/libraries/qodeassist-plugin/default.nix
+index edd9bf28dae0..07cad76954ed 100644
+--- a/pkgs/development/libraries/qodeassist-plugin/default.nix
++++ b/pkgs/development/libraries/qodeassist-plugin/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  runCommand,
+   cmake,
+   pkg-config,
+   qttools,
+@@ -50,6 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -104,6 +105,10 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace ''${!outputDev}/lib/cmake/QtCreator/QtCreatorConfig.cmake --replace "$out/" ""
-   '';
+   installPhase = "mkdir -p $out; cp -R lib $out/";
  
-+  passthru = {
-+    withPackages = callPackage ./with-plugins.nix { };
++  passthru.tests = {
++    test-version = runCommand "${finalAttrs.pname}-test" { } ''
++      QT_QPA_PLATFORM="offscreen" ${
++        lib.getExe (qtcreator.withPackages [ finalAttrs.finalPackage ])
++      } --version > $out
++      cat $out | grep 'qodeassist ${finalAttrs.version}'
++    '';
 +  };
 +
    meta = {
-     description = "Cross-platform IDE tailored to the needs of Qt developers";
+     description = "AI-powered coding assistant plugin for Qt Creator";
      longDescription = ''
-diff --git a/pkgs/development/tools/qtcreator/with-plugins.nix b/pkgs/development/tools/qtcreator/with-plugins.nix
-new file mode 100644
-index 000000000000..6aa7b5f7d76b
---- /dev/null
-+++ b/pkgs/development/tools/qtcreator/with-plugins.nix
-@@ -0,0 +1,23 @@
-+{
-+  pkgs,
-+  lib,
-+  qtcreator,
-+  ...
-+}:
-+f:
-+let
-+  plugins_arg = builtins.foldl' (
-+    acc: val: acc + "-pluginpath ${val.outPath}/lib/qtcreator/plugins/"
-+  ) "" f;
-+  qtcreator_runner = pkgs.writeShellScriptBin "qtcreator" ''
-+    exec ${lib.getExe qtcreator} ${plugins_arg} "$@"
-+  '';
-+in
-+pkgs.symlinkJoin {
-+  inherit (qtcreator) version meta;
-+  name = "qtcreator-with-plugins";
-+  paths = [
-+    qtcreator_runner
-+    qtcreator
-+  ];
-+}
