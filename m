@@ -1,53 +1,54 @@
-From: "starsep" <starsep@users.noreply.github.com>
+From: "Filip Czaplicki" <github@starsep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bruno: 2.9.1 -> 2.10.0
-Date: Fri, 29 Aug 2025 07:18:25 +0000
-Message-ID: <438151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bruno: 2.9.1 -> 2.10.0
+Date: Fri, 29 Aug 2025 07:18:26 +0000
+Message-ID: <438151.patch.baed36c8cccf@nixpkgs.nixlore.dev>
+In-Reply-To: <438151@nixpkgs.nixlore.dev>
+References: <438151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438151/commits/baed36c8cccfd33f3fb5ed66501e2ed423361dcb
 X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/br/bruno/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438151
-base-commit: 8ea0d1bfdc3e694ae546990fd9e3df2475959a1b
+diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+index 55a4c6d0ea86..6a234c78a395 100644
+--- a/pkgs/by-name/br/bruno/package.nix
++++ b/pkgs/by-name/br/bruno/package.nix
+@@ -19,20 +19,20 @@
+ 
+ buildNpmPackage rec {
+   pname = "bruno";
+-  version = "2.9.1";
++  version = "2.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "usebruno";
+     repo = "bruno";
+     tag = "v${version}";
+-    hash = "sha256-xJJHgpckyli7cXM761THtdNVHfmeVBCVCqywoISiI60=";
++    hash = "sha256-NHl9+Z8r1dALs/epNO+bYLuETPH8MiFBI5x2kdg2gKQ=";
+ 
+     postFetch = ''
+       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-R8bqm2/TU425h7pRQQYrOmteu/UotMfHMz/pe2xkTfU=";
++  npmDepsHash = "sha256-VMcSsaUmUJ4WcuBPoYxfmVpfvQQXY57LFpPiYdfFp2M=";
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
+   nativeBuildInputs = [
+@@ -189,6 +189,7 @@ buildNpmPackage rec {
+       mattpolzin
+       redyf
+       water-sucks
++      starsep
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
