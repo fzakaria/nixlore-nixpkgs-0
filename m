@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelle: 1.4.0 -> 1.4.1
-Date: Fri, 29 Aug 2025 12:29:57 +0000
-Message-ID: <438140.c3236883467@nixpkgs.nixlore.dev>
-In-Reply-To: <438140@nixpkgs.nixlore.dev>
-References: <438140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] widevine-cdm: add bearfm to maintainers
+Date: Fri, 29 Aug 2025 12:31:15 +0000
+Message-ID: <438196.r3168567538@nixpkgs.nixlore.dev>
+In-Reply-To: <438196@nixpkgs.nixlore.dev>
+References: <438196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438140#issuecomment-3236883467
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438196#pullrequestreview-3168567538
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
