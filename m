@@ -1,63 +1,55 @@
-From: "Petr Hodina" <phodina@protonmail.com>
+From: "jla2000" <jla2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oakctl: 0.11.0 -> 0.13.2
-Date: Fri, 29 Aug 2025 09:24:17 +0000
-Message-ID: <438190.patch.b09924862eec@nixpkgs.nixlore.dev>
-In-Reply-To: <438190@nixpkgs.nixlore.dev>
-References: <438190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.blame-nvim: init at 2025-04-16
+Date: Fri, 29 Aug 2025 09:27:53 +0000
+Message-ID: <438191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438190/commits/b09924862eeced1248f6c65a2be07b1ec45239f9
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438191
+X-GitHub-Login: jla2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oa/oakctl/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Added [blame.nvim](https://github.com/FabijanZulj/blame.nvim), a neovim plugin that can show git-blame changes.
 
-diff --git a/pkgs/by-name/oa/oakctl/package.nix b/pkgs/by-name/oa/oakctl/package.nix
-index dfad861ca1be..0e039578c5a8 100644
---- a/pkgs/by-name/oa/oakctl/package.nix
-+++ b/pkgs/by-name/oa/oakctl/package.nix
-@@ -9,26 +9,26 @@
- }:
- 
- let
--  version = "0.11.0";
-+  version = "0.13.2";
- 
-   # Note: Extracted from install script
-   # https://oakctl-releases.luxonis.com/oakctl-installer.sh
-   sources = {
-     x86_64-linux = fetchurl {
-       url = "https://oakctl-releases.luxonis.com/data/${version}/linux_x86_64/oakctl";
--      hash = "sha256-AJo1xFKWtjMZNsY9M2cENe+3y9Simv+mT/fLKOWeIys=";
-+      hash = "sha256-uS7CUnj9+/kBwGaaZA9P6R2//vhZ1cJW+lhkQePZ0is=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://oakctl-releases.luxonis.com/data/${version}/linux_aarch64/oakctl";
--      hash = "sha256-sRHfmv1cUWCWkQHARpzTgSns464RlAkgw/JOKPQk//8=";
-+      hash = "sha256-+WFSV3TALeJtdcxkcduaN8tWGLCrOxvs3UV6cOr1xAI=";
-     };
-     aarch64-darwin = fetchurl {
-       url = "https://oakctl-releases.luxonis.com/data/${version}/darwin_arm64/oakctl";
--      hash = "sha256-AgvV8rgVaD+TrjTDvWPGXVSBk9YUVmh7OK3j5mNU+0s=";
-+      hash = "sha256-OgVmfYcRNVcLGjEbxdVUtsV45vICj+jKPQJ578aRwZs=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://oakctl-releases.luxonis.com/data/${version}/darwin_x86_64/oakctl";
--      hash = "sha256-AgvV8rgVaD+TrjTDvWPGXVSBk9YUVmh7OK3j5mNU+0s=";
-+      hash = "sha256-KjJxwMRLs0XqiOTHjke+dSVKBftwBDYppjrqsbf0Qe8=";
-     };
-   };
- 
-@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Note: The command 'oakctl self-update' won't work as the binary is located in the nix/store
-   meta = {
-     description = "Tool to interact with Luxonis OAK4 cameras";
--    homepage = "https://rvc4.docs.luxonis.com/software/tools/oakctl";
-+    homepage = "https://docs.luxonis.com/software-v3/oak-apps/oakctl/";
-     license = lib.licenses.unfree;
-     platforms = [
-       "x86_64-linux"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438191
+base-commit: e47525a67b9d153dd40cf4cd763d84d6068f0ddc
