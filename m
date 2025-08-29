@@ -1,16 +1,17 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvpn3-25
-Date: Fri, 29 Aug 2025 14:17:49 +0000
-Message-ID: <436147.c3237196246@nixpkgs.nixlore.dev>
-In-Reply-To: <436147@nixpkgs.nixlore.dev>
-References: <436147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_15: remove
+Date: Fri, 29 Aug 2025 16:47:26 +0000
+Message-ID: <436253.c3237640651@nixpkgs.nixlore.dev>
+In-Reply-To: <436253@nixpkgs.nixlore.dev>
+References: <436253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436147#issuecomment-3237196246
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436253#issuecomment-3237640651
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/OpenVPN/openvpn3-linux/issues/70
-это оно. предлагаю накидать голосов, чтобы не тормозили... :)
+Let's wait until Monday then.
+
+I get that this is painful (though we'd be in the same situation without the previous cleanup) and maybe it'll fix itself. I'm not exactly willing to wait much longer with dropping unsupported versions.
