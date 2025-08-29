@@ -1,59 +1,91 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tokenizers: 0.21.4 -> 0.22.0
-Date: Fri, 29 Aug 2025 13:05:36 +0000
-Message-ID: <438254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tokenizers: 0.21.4 -> 0.22.0
+Date: Fri, 29 Aug 2025 13:05:37 +0000
+Message-ID: <438254.patch.1b9949e9afae@nixpkgs.nixlore.dev>
+In-Reply-To: <438254@nixpkgs.nixlore.dev>
+References: <438254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438254/commits/1b9949e9afaeaa44fb41c586f2087bffc26b1c92
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/huggingface/tokenizers/compare/v0.21.4...v0.22.0
+
 Changelog: https://github.com/huggingface/tokenizers/releases/tag/v0.22.0
-
-cc
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/tokenizers/default.nix     | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438254
-base-commit: 2f7a5fd57ec4efbe9856cd7e033900392a12578a
+diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+index 724fcc3df3af..d307f6edae15 100644
+--- a/pkgs/development/python-modules/tokenizers/default.nix
++++ b/pkgs/development/python-modules/tokenizers/default.nix
+@@ -21,6 +21,7 @@
+   # tests
+   datasets,
+   numpy,
++  pytest-asyncio,
+   pytestCheckHook,
+   requests,
+   tiktoken,
+@@ -75,14 +76,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "tokenizers";
+-  version = "0.21.4";
++  version = "0.22.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "tokenizers";
+     tag = "v${version}";
+-    hash = "sha256-HJUycrNDpy2FOYi6aZ76orLewZCuLC1MoJ57peYJqvI=";
++    hash = "sha256-HTJQ5nPkOsVqYzcsm0GLflX+teqDsrpIb5nf5pa7Gpc=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -92,7 +93,7 @@ buildPythonPackage rec {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-0olujhOOO/BAH4JvnmXd1kE7T/sp5Vr3Z3P2X2jhZKs=";
++    hash = "sha256-X9tsn4gPg7Ih/8NNiCBllgcZgUR/tok+mwCJE53Z/8g=";
+   };
+ 
+   sourceRoot = "${src.name}/bindings/python";
+@@ -117,6 +118,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     datasets
+     numpy
++    pytest-asyncio
+     pytestCheckHook
+     requests
+     tiktoken
+@@ -138,6 +140,23 @@ buildPythonPackage rec {
+     "test_splitting"
+     "TestTrainFromIterators"
+ 
++    # Require downloading from huggingface
++    # huggingface_hub.errors.LocalEntryNotFoundError
++    "test_async_methods_existence"
++    "test_basic_encoding"
++    "test_concurrency"
++    "test_decode"
++    "test_decode_skip_special_tokens"
++    "test_decode_stream_fallback"
++    "test_encode"
++    "test_error_handling"
++    "test_large_batch"
++    "test_numpy_inputs"
++    "test_performance_comparison"
++    "test_various_input_formats"
++    "test_with_special_tokens"
++    "test_with_truncation_padding"
++
+     # Those tests require more data
+     "test_from_pretrained"
+     "test_from_pretrained_revision"
