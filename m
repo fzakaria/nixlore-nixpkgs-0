@@ -1,19 +1,27 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.segments: 2.2.1 -> 2.3.0
-Date: Fri, 29 Aug 2025 22:49:01 +0000
-Message-ID: <438367.r3170583257@nixpkgs.nixlore.dev>
-In-Reply-To: <438367@nixpkgs.nixlore.dev>
-References: <438367@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.12.0_=E2=86=92_5.12.1?=
+Date: Fri, 29 Aug 2025 22:49:06 +0000
+Message-ID: <438410.c3238532541@nixpkgs.nixlore.dev>
+In-Reply-To: <438410@nixpkgs.nixlore.dev>
+References: <438410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438367#pullrequestreview-3170583257
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438410#issuecomment-3238532541
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Command: `nixpkgs-review pr 438410`
+Commit: `593320dbd154b081a2d22cc25432fb1d91a3aa1a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zulip
