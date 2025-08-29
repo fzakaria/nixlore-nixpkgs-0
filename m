@@ -1,15 +1,17 @@
-From: "powpingdone" <powpingdone@users.noreply.github.com>
+From: "Erizur" <Erizur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter-grammars.tree-sitter-slint: init tree-sitter-slint
-Date: Fri, 29 Aug 2025 16:32:51 +0000
-Message-ID: <433440.c3237608766@nixpkgs.nixlore.dev>
-In-Reply-To: <433440@nixpkgs.nixlore.dev>
-References: <433440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckstation-unofficial: init at 0.1-9483
+Date: Fri, 29 Aug 2025 17:52:23 +0000
+Message-ID: <433242.r3169577720@nixpkgs.nixlore.dev>
+In-Reply-To: <433242@nixpkgs.nixlore.dev>
+References: <433242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433440#issuecomment-3237608766
-X-GitHub-Login: powpingdone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433242#pullrequestreview-3169577720
+X-GitHub-Login: Erizur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re-cc'ing @acid-bong @Profpatsch @uncenter and @fabaff from the previous PR
+Approved.
+
+Reviewed-by: Erizur <Erizur@users.noreply.github.com>
