@@ -1,39 +1,58 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: enable additional man page checks
-Date: Fri, 29 Aug 2025 22:34:37 +0000
-Message-ID: <438409.patch.f9a049cb1b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <438409@nixpkgs.nixlore.dev>
-References: <438409@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_zulip:_5.12.0_=E2=86=92_5.12.1?=
+Date: Fri, 29 Aug 2025 22:42:29 +0000
+Message-ID: <438410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438409/commits/f9a049cb1b4c4d7ab5077c9035d3f36822448748
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438410
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`docs` target uses `man -l` to validate some issues with tables.
----
- pkgs/by-name/po/podman/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Upgrade the Zulip Desktop app from 5.12.0 to 5.12.1.
 
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index 34170da7994f..f644f0caafdb 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -35,6 +35,7 @@
-   vfkit,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
-+  man-db,
- }:
- let
-   # do not add qemu to this wrapper, store paths get written to the podman vm config and break when GCed
-@@ -102,6 +103,7 @@ buildGoModule rec {
-   nativeBuildInputs = [
-     pkg-config
-     go-md2man
-+    man-db
-     installShellFiles
-     makeWrapper
-     python3
+- https://github.com/zulip/zulip-desktop/releases/tag/v5.12.1
+- https://github.com/zulip/zulip-desktop/compare/v5.12.0...v5.12.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438410
+base-commit: c684921f4feebb5b98573be9eec3b5ba2f630376
