@@ -1,13 +1,13 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.4.4 -> 2.4.5
-Date: Fri, 29 Aug 2025 18:12:16 +0000
-Message-ID: <438315.c3237828673@nixpkgs.nixlore.dev>
-In-Reply-To: <438315@nixpkgs.nixlore.dev>
-References: <438315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nodejs_24: 24.6.0 -> 24.7.0
+Date: Fri, 29 Aug 2025 18:13:18 +0000
+Message-ID: <438303.c3237831137@nixpkgs.nixlore.dev>
+In-Reply-To: <438303@nixpkgs.nixlore.dev>
+References: <438303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438315#issuecomment-3237828673
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438303#issuecomment-3237831137
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 438315`
-Commit: `2e8bcf165b66b36b768e64a6c59c753f7e332a98`
+Command: `nixpkgs-review pr 438303`
+Commit: `09b09ec38d1261bc3cc2ac02559c0e4e9da09871`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 9 packages built:
 
-- deno
-- era
-- gleam
-- quarto
-- quartoMinimal
-- rstudio
-- rstudioWrapper
-- silverbullet
+- corepack_24 (corepack_latest)
+- devmode
+- nodejs-slim_24 (nodejs-slim_latest)
+- nodejs-slim_24.dev (nodejs-slim_latest.dev)
+- nodejs-slim_24.libv8 (nodejs-slim_latest.libv8)
+- nodejs_24 (nodejs_latest)
+- nodejs_24.dev (nodejs_latest.dev)
+- nodejs_24.libv8 (nodejs_latest.libv8)
+- tailwindcss-language-server
