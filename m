@@ -1,21 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: replace `fetchFromSavannah` with mirror; adjust build
-Date: Fri, 29 Aug 2025 14:03:29 +0000
-Message-ID: <436020.c3237151040@nixpkgs.nixlore.dev>
-In-Reply-To: <436020@nixpkgs.nixlore.dev>
-References: <436020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fyne: 1.26.1 -> 1.6.2
+Date: Fri, 29 Aug 2025 14:36:25 +0000
+Message-ID: <435955.rc2310352770@nixpkgs.nixlore.dev>
+In-Reply-To: <435955.rc2301399494@nixpkgs.nixlore.dev>
+References: <435955@nixpkgs.nixlore.dev> <435955.rc2301399494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436020#issuecomment-3237151040
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435955#discussion_r2310352770
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is unfortunate and not my intention with any of these changes. I did note that downstreams could be negatively affected by this change but didn't realize the extent in which emacs-overlay was entwined with nixpkgs (which is why I opted for not removing the savannah fetcher codepath and just placed it behind a warning but now I realize the Emacs derivation itself was an interface).
+> diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
+> @@ -15,16 +15,16 @@
+>  
+>  buildGoModule rec {
+>    pname = "fyne";
+> -  version = "1.26.1";
+> +  version = "1.6.2";
 
-The removal of `srcRepo` was done because it was a redundant package argument considering it's ideal to remove the `.git` portion of the source in the fetch phase and not in any of the package build phases. Though in the future I'll make sure to note removing named package arguments as a breaking change.
+The `fyne` command, which this package contains, was formerly released and versioned along with the library. That release cadence is in the 2.x series. Then they created the tools repo, and the command was migrated into it. It has its own numbering scheme.
 
-edit: 
+That scheme seems a little bit all over the place so far.
 
-I also agree with the idea that nixpkgs downstream consumers shouldn't expect package API (as in the derivation) compatibility especially when tracking the unstable branch of nixpkgs. Users that want this promise should use the stable branches of nixpkgs. Downstream nix projects should ideally maintain a stable and unstable edition of their projects or make it clear which nixpkgs they track.
+For example, the 1.26.1 was released after 1.6.1 was released, so it seems unlikely that it was a typo. I wonder if it wasn't a mistake of some automated release script that had intended 1.6.2 at that time, but failed at its job. And now they have gone back to continuing the 1.6 series with this release.
