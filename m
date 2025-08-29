@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-08-28
-Date: Fri, 29 Aug 2025 10:24:01 +0000
-Message-ID: <438209.merged.1756463041@nixpkgs.nixlore.dev>
-In-Reply-To: <438209@nixpkgs.nixlore.dev>
-References: <438209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.web3: 7.12.1 -> 7.13.0
+Date: Fri, 29 Aug 2025 10:25:14 +0000
+Message-ID: <438154.r3168227963@nixpkgs.nixlore.dev>
+In-Reply-To: <438154@nixpkgs.nixlore.dev>
+References: <438154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438209
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438154#pullrequestreview-3168227963
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as e18f7b23df803b85fb18f33637b30d2130f72101.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
