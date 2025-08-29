@@ -1,15 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 3.4.0 -> 3.5.0
-Date: Fri, 29 Aug 2025 14:35:45 +0000
-Message-ID: <438273.merged.1756478145@nixpkgs.nixlore.dev>
-In-Reply-To: <438273@nixpkgs.nixlore.dev>
-References: <438273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: fix cuda problem
+Date: Fri, 29 Aug 2025 14:37:20 +0000
+Message-ID: <438247.c3237258652@nixpkgs.nixlore.dev>
+In-Reply-To: <438247@nixpkgs.nixlore.dev>
+References: <438247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438247#issuecomment-3237258652
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38e382155ebdab3386abc54d05be79c514bec463.
+> @Mic92 But flutter dislike patchelf.
+
+I am talking about a potential patch in ffmpeg not rustdesk - this could be in source or with linker flags rather than patchelf.
