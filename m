@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-scim2: unbreak
-Date: Fri, 29 Aug 2025 23:07:46 +0000
-Message-ID: <438419.merged.1756508866@nixpkgs.nixlore.dev>
-In-Reply-To: <438419@nixpkgs.nixlore.dev>
-References: <438419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-q2: 1.7.6 -> 1.8.0
+Date: Fri, 29 Aug 2025 23:08:39 +0000
+Message-ID: <438412.c3238638481@nixpkgs.nixlore.dev>
+In-Reply-To: <438412@nixpkgs.nixlore.dev>
+References: <438412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438419
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438412#issuecomment-3238638481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95d232e66ade1de5613dc3fcb4095a5389d6ab11.
+@alyssais can you check if hyperkitty works with this?
