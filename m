@@ -1,33 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "rbw: 1.13.2 -> 1.14.0"
-Date: Fri, 29 Aug 2025 13:23:57 +0000
-Message-ID: <438197.c3237032345@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 13:24:04 +0000
+Message-ID: <438197.merged.1756473844@nixpkgs.nixlore.dev>
 In-Reply-To: <438197@nixpkgs.nixlore.dev>
 References: <438197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438197#issuecomment-3237032345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438197
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 438197`
-Commit: `606f051b8ec2a39bfbdbe04cb0f36a67fcb9f370`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- rbw
-- rofi-rbw
-- rofi-rbw-wayland
-- rofi-rbw-wayland.dist
-- rofi-rbw-x11
-- rofi-rbw-x11.dist
-- rofi-rbw.dist
+Merged into master as b241cd138dbd9f93da8372bafdf7291c02ebf57a.
