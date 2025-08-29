@@ -1,17 +1,17 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "karantan" <karantan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.14.0 -> 2.15.0
-Date: Fri, 29 Aug 2025 06:26:38 +0000
-Message-ID: <438031.r3167527569@nixpkgs.nixlore.dev>
-In-Reply-To: <438031@nixpkgs.nixlore.dev>
-References: <438031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: remove subuid/subgid ranges to fix UID allocation errors
+Date: Fri, 29 Aug 2025 06:32:43 +0000
+Message-ID: <437903.c3235890873@nixpkgs.nixlore.dev>
+In-Reply-To: <437903@nixpkgs.nixlore.dev>
+References: <437903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438031#pullrequestreview-3167527569
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437903#issuecomment-3235890873
+X-GitHub-Login: karantan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What's the reason to limit it to 10000 instead of the actual max?
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+100x increase from what it was before. So 10k users.
