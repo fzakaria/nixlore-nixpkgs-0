@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/opensnitch: various fixes
-Date: Fri, 29 Aug 2025 16:49:31 +0000
-Message-ID: <438316.c3237645745@nixpkgs.nixlore.dev>
-In-Reply-To: <438316@nixpkgs.nixlore.dev>
-References: <438316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.39.1 -> 0.40.1
+Date: Fri, 29 Aug 2025 16:50:49 +0000
+Message-ID: <438304.c3237648667@nixpkgs.nixlore.dev>
+In-Reply-To: <438304@nixpkgs.nixlore.dev>
+References: <438304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438316#issuecomment-3237645745
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438304#issuecomment-3237648667
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have a proper look at fixing the IFD in the opensnitch module after this lands, this is currently just purely bug fixes without changing the behavior.
+@NixOS/nixpkgs-merge-bot merge
