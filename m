@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{20,21}.libclc: reenable
-Date: Fri, 29 Aug 2025 19:45:56 +0000
-Message-ID: <436446.merged.1756496756@nixpkgs.nixlore.dev>
-In-Reply-To: <436446@nixpkgs.nixlore.dev>
-References: <436446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.system76-io: install thelio-io ko file
+Date: Fri, 29 Aug 2025 22:36:32 +0000
+Message-ID: <436521.c3238472761@nixpkgs.nixlore.dev>
+In-Reply-To: <436521@nixpkgs.nixlore.dev>
+References: <436521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436446
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436521#issuecomment-3238472761
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f86a07aba80db5dac364aa8dbac8b8747da81ace.
+@ahoneybun I think he wants the PR title changed too.
