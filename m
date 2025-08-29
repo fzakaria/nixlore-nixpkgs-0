@@ -1,70 +1,69 @@
-From: "kowale" <kowale@users.noreply.github.com>
+From: "Konstanty Kowalewski" <konstanty@kszk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hedgedoc: add soft breaks setting
-Date: Fri, 29 Aug 2025 08:06:33 +0000
-Message-ID: <438162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hedgedoc: add soft breaks setting
+Date: Fri, 29 Aug 2025 08:06:34 +0000
+Message-ID: <438162.patch.35acfb9a15c4@nixpkgs.nixlore.dev>
+In-Reply-To: <438162@nixpkgs.nixlore.dev>
+References: <438162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438162/commits/35acfb9a15c442ecf261fce1b11a0fdd32faa614
 X-GitHub-Login: kowale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HedgeDoc defaults to hard breaks for its Markdown flavor (newline in source causes newline in presentation), with an option to add `breaks: false` in YAML header in each document. There is no global option. Upstream discussed this topic in a [GitHub issue][1] and a [Discourse discussion][2], and concluded no changes should be made. This PR adds an `enableSoftBreaks` override to `pkgs.hedgedoc` in Nixpkgs to apply a simple patch to change default `breaks` value from `true` to `false`.
-```nix
-{ pkgs, ... }:
-{
-  services.hedgedoc = {
-    enable = true;
-    package = pkgs.hedgedoc.override { enableSoftBreaks = true; }
-  };
-}
-```
-Soft breaks are popular and enabled by default in e.g. in [CommonMark][1], HTML and LaTeX. Soft breaks allow to decouple newline formatting (e.g. automated column wrap or manual [semantic breaks][2]) in source content from newline formatting in output HTML, improving interop when pasting content between HedgeDoc and e.g. Markdown in a GitHub repo rendered to HTML with an SSG.
-
-[1]: https://spec.commonmark.org/0.31.2/#soft-line-breaks
-[2]: https://sembr.org/
-[3]: https://github.com/hedgedoc/hedgedoc/issues/59
-[4]: https://community.hedgedoc.org/t/should-we-change-the-hedgedoc-default-for-breaks-from-true-to-false/298
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../hedgedoc_soft_breaks_false_default.patch  | 22 +++++++++++++++++++
+ pkgs/by-name/he/hedgedoc/package.nix          |  3 +++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/he/hedgedoc/hedgedoc_soft_breaks_false_default.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438162
-base-commit: 704f4c37b77fa448a42c20b5c7c8f169cc9dacdd
+diff --git a/pkgs/by-name/he/hedgedoc/hedgedoc_soft_breaks_false_default.patch b/pkgs/by-name/he/hedgedoc/hedgedoc_soft_breaks_false_default.patch
+new file mode 100644
+index 000000000000..5402d7183f6b
+--- /dev/null
++++ b/pkgs/by-name/he/hedgedoc/hedgedoc_soft_breaks_false_default.patch
+@@ -0,0 +1,22 @@
++diff --git a/public/js/extra.js b/public/js/extra.js
++index d4d8ad7bf..ad631a822 100644
++--- a/public/js/extra.js
+++++ b/public/js/extra.js
++@@ -187,7 +187,7 @@ export function isValidURL (str) {
++ export function parseMeta (md, edit, view, toc, tocAffix) {
++   let lang = null
++   let dir = null
++-  let breaks = true
+++  let breaks = false
++   if (md && md.meta) {
++     const meta = md.meta
++     lang = meta.lang
++@@ -997,7 +997,7 @@ function highlightRender (code, lang) {
++ 
++ export const md = markdownit('default', {
++   html: true,
++-  breaks: true,
+++  breaks: false,
++   langPrefix: '',
++   linkify: true,
++   typographer: true,
+diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
+index eae02d40d918..6196b574f389 100644
+--- a/pkgs/by-name/he/hedgedoc/package.nix
++++ b/pkgs/by-name/he/hedgedoc/package.nix
+@@ -10,6 +10,7 @@
+   nixosTests,
+   yarn-berry_4,
+   writableTmpDirAsHomeHook,
++  enableSoftBreaks ? false,
+ }:
+ 
+ let
+@@ -44,6 +45,8 @@ stdenv.mkDerivation {
+     nodejs # for shebangs
+   ];
+ 
++  patches = [ ] ++ (if enableSoftBreaks then [ ./hedgedoc_soft_breaks_false_default.patch ] else [ ]);
++
+   buildPhase = ''
+     runHook preBuild
+ 
