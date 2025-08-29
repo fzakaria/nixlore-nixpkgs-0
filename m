@@ -1,28 +1,15 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boost189: init at 1.89.0
-Date: Fri, 29 Aug 2025 20:19:05 +0000
-Message-ID: <434269.c3238170796@nixpkgs.nixlore.dev>
+Date: Fri, 29 Aug 2025 20:20:55 +0000
+Message-ID: <434269.merged.1756498855@nixpkgs.nixlore.dev>
 In-Reply-To: <434269@nixpkgs.nixlore.dev>
 References: <434269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434269#issuecomment-3238170796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434269
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 434269`
-Commit: `1d45f884d3a11025e09012bfe1b66a832a9a6967`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- boost189
-- boost189.dev
+Merged into master as 7ace1a7858e9200e8f8f16d6051dcc2e0ea78301.
