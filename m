@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] mautrix-signal 0.8.5 -> 0.8.6
-Date: Fri, 29 Aug 2025 13:40:52 +0000
-Message-ID: <437184.merged.1756474852@nixpkgs.nixlore.dev>
-In-Reply-To: <437184@nixpkgs.nixlore.dev>
-References: <437184@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-persistenced
+Date: Fri, 29 Aug 2025 14:02:06 +0000
+Message-ID: <437066.c3237146937@nixpkgs.nixlore.dev>
+In-Reply-To: <437066@nixpkgs.nixlore.dev>
+References: <437066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437184
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437066#issuecomment-3237146937
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as eeee4532a29dfdd39ff93dc3727cfbbb20508bde.
+CUDA maintainers don't maintain the NVIDIA drivers or associated packages. I'm not sure if there's a team for it specifically or people adding them as needed.
