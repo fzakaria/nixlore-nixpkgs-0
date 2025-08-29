@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.75.0 -> 1.76.0
-Date: Fri, 29 Aug 2025 14:09:50 +0000
-Message-ID: <436116.merged.1756476590@nixpkgs.nixlore.dev>
-In-Reply-To: <436116@nixpkgs.nixlore.dev>
-References: <436116@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvpn3-25
+Date: Fri, 29 Aug 2025 14:17:49 +0000
+Message-ID: <436147.c3237196246@nixpkgs.nixlore.dev>
+In-Reply-To: <436147@nixpkgs.nixlore.dev>
+References: <436147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436116
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436147#issuecomment-3237196246
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334849ca9cb617ed0645c95b9d75ca5099ea8dc5.
+https://codeberg.org/OpenVPN/openvpn3-linux/issues/70
+это оно. предлагаю накидать голосов, чтобы не тормозили... :)
