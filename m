@@ -1,55 +1,43 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.05] fix geph compilation issue and update to v0.2.82
-Date: Fri, 29 Aug 2025 12:40:45 +0000
-Message-ID: <438248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] geph: 0.2.77 -> 0.2.82
+Date: Fri, 29 Aug 2025 12:40:46 +0000
+Message-ID: <438248.patch.497cff444426@nixpkgs.nixlore.dev>
+In-Reply-To: <438248@nixpkgs.nixlore.dev>
+References: <438248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438248/commits/497cff444426cac0d8872d91d9ea44f05024ce6e
 X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed a bug that prevented compilation.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5f59f7353042cd4a66766bff99c992e77919c2ef)
 ---
+ pkgs/by-name/ge/geph/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438248
-base-commit: 8f8dad7546c1a1a5d336f88d03d72957e70a85c7
+diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
+index c304623e7b94..67d47bc8ad16 100644
+--- a/pkgs/by-name/ge/geph/package.nix
++++ b/pkgs/by-name/ge/geph/package.nix
+@@ -24,16 +24,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "geph5";
+-  version = "0.2.77";
++  version = "0.2.82";
+ 
+   src = fetchFromGitHub {
+     owner = "geph-official";
+     repo = "geph5";
+     rev = "geph5-client-v${finalAttrs.version}";
+-    hash = "sha256-xm2eSCLIPYydR8iwMlZyc/M6bFrUZRqL5yZUXuYdk/k=";
++    hash = "sha256-z4f6XoMSjMmq+Uf8A/6M+aJs6oDJGdMffVflwc0Q2so=";
+   };
+ 
+-  cargoHash = "sha256-DNk4BQoY8m3OmglXMZzGstl9aC+LhZq9EN0OLW7sBrw=";
++  cargoHash = "sha256-PhLNS6DdCisQ8sOWm1V72UJpLZX4gVNkt1779mmMB1c=";
+ 
+   postPatch = ''
+     substituteInPlace binaries/geph5-client/src/vpn/*.sh \
