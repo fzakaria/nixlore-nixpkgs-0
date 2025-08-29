@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xml2rfc: 3.30.0 -> 3.30.1
-Date: Fri, 29 Aug 2025 05:50:29 +0000
-Message-ID: <436986.closed.1756446629@nixpkgs.nixlore.dev>
-In-Reply-To: <436986@nixpkgs.nixlore.dev>
-References: <436986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: enable transparent proxy
+Date: Fri, 29 Aug 2025 06:19:46 +0000
+Message-ID: <436718.closed.1756448386@nixpkgs.nixlore.dev>
+In-Reply-To: <436718@nixpkgs.nixlore.dev>
+References: <436718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436986
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436718
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
