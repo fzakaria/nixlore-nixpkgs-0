@@ -1,110 +1,56 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghidra-bin: Doesn't launch on aarch64-linux, java.lang.NoClassDefFoundError: java/lang/invoke/LambdaForm$MH
-Date: Fri, 29 Aug 2025 12:07:56 +0000
-Message-ID: <438240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wayidle: 1.0.0 -> 1.0.1
+Date: Fri, 29 Aug 2025 12:07:58 +0000
+Message-ID: <438241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438240
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438241
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+https://git.sr.ht/~whynothugo/wayidle/tree/v1.0.1/item/CHANGELOG.md
+https://git.sr.ht/~whynothugo/wayidle/refs/v1.0.1
 
-- Unstable (25.11)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-`ghidra-bin` doesn't launch. Running it with log output shows that it throws a `java.lang.NoClassDefFoundError` when looking up `java/lang/invoke/LambdaForm$MH`.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-`nix-shell -p ghidra-bin --run ghidra`
-
-For log output: `<prefix>/lib/ghidra/support/launch.sh fg jdk Ghidra "" "" ghidra.GhidraRun ""`
-
-### Expected behaviour
-
-Ghidra opens up.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-↪ /nix/store/x6kk2hrf1dx8snmyad5b59d8v8h3kbag-ghidra-11.3.2/lib/ghidra/support/launch.sh fg jdk Ghidra "" "" ghidra.GhidraRun ""
-openjdk version "21.0.7" 2025-04-15
-OpenJDK Runtime Environment (build 21.0.7+6-nixos)
-OpenJDK 64-Bit Server VM (build 21.0.7+6-nixos, mixed mode)
-Exception in thread "main" java.lang.NoClassDefFoundError: java/lang/invoke/LambdaForm$MH
-	at java.base/java.lang.ClassLoader.defineClass0(Native Method)
-	at java.base/java.lang.System$2.defineClass(System.java:2394)
-	at java.base/java.lang.invoke.MethodHandles$Lookup$ClassDefiner.defineClass(MethodHandles.java:2505)
-	at java.base/java.lang.invoke.InvokerBytecodeGenerator.loadMethod(InvokerBytecodeGenerator.java:249)
-	at java.base/java.lang.invoke.InvokerBytecodeGenerator.generateCustomizedCode(InvokerBytecodeGenerator.java:712)
-	at java.base/java.lang.invoke.LambdaForm.compileToBytecode(LambdaForm.java:849)
-	at java.base/java.lang.invoke.LambdaForm.prepare(LambdaForm.java:807)
-	at java.base/java.lang.invoke.MethodHandle.<init>(MethodHandle.java:482)
-	at java.base/java.lang.invoke.BoundMethodHandle.<init>(BoundMethodHandle.java:52)
-	at java.base/java.lang.invoke.BoundMethodHandle$Species_LL.<init>(java/lang/invoke/BoundMethodHandle$Species_LL)
-	at java.base/java.lang.invoke.BoundMethodHandle$Species_LL.make(java/lang/invoke/BoundMethodHandle$Species_LL)
-	at java.base/java.lang.invoke.BoundMethodHandle$Species_L.copyWithExtendL(BoundMethodHandle.java:236)
-	at java.base/java.lang.invoke.MethodHandles.argumentsWithCombiner(MethodHandles.java:6266)
-	at java.base/java.lang.invoke.MethodHandles.filterArgumentsWithCombiner(MethodHandles.java:6223)
-	at java.base/java.lang.invoke.StringConcatFactory.filterInPrependers(StringConcatFactory.java:623)
-	at java.base/java.lang.invoke.StringConcatFactory.generateMHInlineCopy(StringConcatFactory.java:549)
-	at java.base/java.lang.invoke.StringConcatFactory.makeConcatWithConstants(StringConcatFactory.java:365)
-	at java.base/java.lang.invoke.BootstrapMethodInvoker.invoke(BootstrapMethodInvoker.java:102)
-	at java.base/java.lang.invoke.CallSite.makeSite(CallSite.java:316)
-	at java.base/java.lang.invoke.MethodHandleNatives.linkCallSiteImpl(MethodHandleNatives.java:274)
-	at java.base/java.lang.invoke.MethodHandleNatives.linkCallSite(MethodHandleNatives.java:264)
-	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:64)
-	at ghidra.Ghidra.main(Ghidra.java:54)
-```
-### Additional context
-
-`ghidra` also fails to launch, but with a different error. See https://github.com/NixOS/nixpkgs/issues/438238. So there is no alternate way of running Ghidra from Nixpkgs.
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.15.8, NixOS, 25.11 (Xantusia), 25.11pre836203.dc9637876d0d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.3
-System type: aarch64-linux
-Additional system types: armv7l-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/puna/.config/nix/nix.conf:/etc/xdg/xdg-miriway/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/puna/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/puna/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/puna/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/fc2fahbbjjnpkp39isvi07vp7gywq9kn-lix-2.91.3/share`
- - channels(root): `"nix-index-database, nixos, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-@ck3d @GovanifY @Mic92
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/438240
+GitHub: https://github.com/NixOS/nixpkgs/pull/438241
+base-commit: c8b00a145d7f370f1d022268e781f5414f42ab3b
