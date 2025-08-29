@@ -1,55 +1,68 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmutils: drop
-Date: Fri, 29 Aug 2025 03:12:09 +0000
-Message-ID: <438106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmutils: drop
+Date: Fri, 29 Aug 2025 03:12:10 +0000
+Message-ID: <438106.patch.b69c8d2999ed@nixpkgs.nixlore.dev>
+In-Reply-To: <438106@nixpkgs.nixlore.dev>
+References: <438106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438106/commits/b69c8d2999ed6dff1e497911046acdba1ec77104
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The upstream code hasn’t been updated in the past five years. It is also poorly maintained in nixpkgs, where it even has an incorrect pname. A GitHub search shows no active users.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mm/mmutils/package.nix | 29 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/by-name/mm/mmutils/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438106
-base-commit: e65149f173f021d7214483786f05a52d593aba11
+diff --git a/pkgs/by-name/mm/mmutils/package.nix b/pkgs/by-name/mm/mmutils/package.nix
+deleted file mode 100644
+index 7b410dc72e17..000000000000
+--- a/pkgs/by-name/mm/mmutils/package.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  libxcb,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "wmutils";
+-  version = "1.4.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "pockata";
+-    repo = "mmutils";
+-    rev = "v${version}";
+-    sha256 = "08wlb278m5lr218c87yqashk7farzny51ybl5h6j60i7pbpm01ml";
+-  };
+-
+-  buildInputs = [ libxcb ];
+-
+-  installFlags = [ "PREFIX=$(out)" ];
+-
+-  meta = with lib; {
+-    description = "Set of utilities for querying xrandr monitor information";
+-    homepage = "https://github.com/pockata/mmutils";
+-    license = licenses.isc;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 58e7cf890438..e3d84880d1dd 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1564,6 +1564,7 @@ mapAliases {
+   minizip2 = pkgs.minizip-ng; # Added 2022-12-28
+   miru = throw "'miru' has been removed due to lack maintenance"; # Added 2025-08-21
+   mmsd = throw "'mmsd' has been removed due to being unmaintained upstream. Consider using 'mmsd-tng' instead"; # Added 2025-06-07
++  mmutils = throw "'mmutils' has been removed due to being unmaintained upstream"; # Added 2025-08-29
+   mod_dnssd = throw "'mod_dnssd' has been renamed to/replaced by 'apacheHttpdPackages.mod_dnssd'"; # Converted to throw 2024-10-17
+   mod_fastcgi = throw "'mod_fastcgi' has been renamed to/replaced by 'apacheHttpdPackages.mod_fastcgi'"; # Converted to throw 2024-10-17
+   mod_python = throw "'mod_python' has been renamed to/replaced by 'apacheHttpdPackages.mod_python'"; # Converted to throw 2024-10-17
