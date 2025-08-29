@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libimagequant: 4.3.4 -> 4.4.0
-Date: Mon, 25 Aug 2025 05:55:34 +0000
-Message-ID: <425998.c3218928501@nixpkgs.nixlore.dev>
-In-Reply-To: <425998@nixpkgs.nixlore.dev>
-References: <425998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldap-bootstrap: init 0.6.2, lldap: add ensure options
+Date: Fri, 29 Aug 2025 07:59:43 +0000
+Message-ID: <425923.rc2309469900@nixpkgs.nixlore.dev>
+In-Reply-To: <425923.rc2296791105@nixpkgs.nixlore.dev>
+References: <425923@nixpkgs.nixlore.dev> <425923.rc2296791105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425998#issuecomment-3218928501
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425923#discussion_r2309469900
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
+> @@ -224,6 +548,28 @@ in
+> [...]
+>            ${lib.getExe cfg.package} run --config-file ${format.generate "lldap_config.toml" cfg.settings}
+>          '';
+> +      postStart = ''
+> +        export LLDAP_URL=http://127.0.0.1:${toString cfg.settings.http_port}
+> +        export LLDAP_ADMIN_USERNAME=${cfg.ensureAdminUsername}
+> +        export LLDAP_ADMIN_PASSWORD=${
+> +          if cfg.ensureAdminPassword != null then cfg.ensureAdminPassword else ""
+> +        }
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5795
+I agree, this we shouldn't support this.
