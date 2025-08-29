@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verifast: 25.07 -> 25.08
-Date: Fri, 29 Aug 2025 03:37:24 +0000
-Message-ID: <438113.patch.127b084e12e2@nixpkgs.nixlore.dev>
-In-Reply-To: <438113@nixpkgs.nixlore.dev>
-References: <438113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bodoni-moda: init at 2.4-unstable-2024-02-18
+Date: Fri, 29 Aug 2025 03:40:09 +0000
+Message-ID: <438078.c3235612342@nixpkgs.nixlore.dev>
+In-Reply-To: <438078@nixpkgs.nixlore.dev>
+References: <438078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438113/commits/127b084e12e22f381e9b16683d8db408bb430b8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438078#issuecomment-3235612342
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/verifast/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/verifast/package.nix b/pkgs/by-name/ve/verifast/package.nix
-index 0465ed32e285..3322885cf321 100644
---- a/pkgs/by-name/ve/verifast/package.nix
-+++ b/pkgs/by-name/ve/verifast/package.nix
-@@ -45,11 +45,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "verifast";
--  version = "25.07";
-+  version = "25.08";
- 
-   src = fetchurl {
-     url = "https://github.com/verifast/verifast/releases/download/${version}/${pname}-${version}-linux.tar.gz";
--    sha256 = "sha256-SNLFO0puS6a/A71jA9vZKgK/uJYlPAYmaylznHi60js=";
-+    sha256 = "sha256-HkABnWrdkb9yFByG9AB/L+Hu9n9FPLf7jx9at9MdUJ8=";
-   };
- 
-   dontConfigure = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438078`
+Commit: [`888c349eb8692851cf9603cc40ef5783c99ec4b8`](https://github.com/NixOS/nixpkgs/commit/888c349eb8692851cf9603cc40ef5783c99ec4b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/888c349eb8692851cf9603cc40ef5783c99ec4b8..pull/438078/head))
+Merge: [`44dab11b90a3ea28716d0028becb732dead45863`](https://github.com/NixOS/nixpkgs/commit/44dab11b90a3ea28716d0028becb732dead45863)
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/17313858273
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bodoni-moda
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bodoni-moda
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bodoni-moda
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bodoni-moda
