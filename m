@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] font-sony-misc: refactor, move to pkgs/by-name and rename from xorg.fontsonymisc
-Date: Sat, 30 Aug 2025 20:03:22 +0000
-Message-ID: <438711.patch.667074fff0bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] font-sun-misc: refactor, move to pkgs/by-name and rename from xorg.fontsunmisc
+Date: Sat, 30 Aug 2025 20:03:23 +0000
+Message-ID: <438711.patch.154002f5a64c@nixpkgs.nixlore.dev>
 In-Reply-To: <438711@nixpkgs.nixlore.dev>
 References: <438711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438711/commits/667074fff0bff5275b9c707ce965142a186d05f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438711/commits/154002f5a64ce55c07e2ced6cbfe65c80fac43f4
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ relevant changes:
 
 the package output doesn't change
 ---
- pkgs/by-name/fo/font-sony-misc/package.nix    | 45 +++++++++++++++++++
+ pkgs/by-name/fo/font-sun-misc/package.nix     | 45 +++++++++++++++++++
  pkgs/servers/x11/xorg/default.nix             | 42 +----------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
  4 files changed, 49 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/fo/font-sony-misc/package.nix
+ create mode 100644 pkgs/by-name/fo/font-sun-misc/package.nix
 
-diff --git a/pkgs/by-name/fo/font-sony-misc/package.nix b/pkgs/by-name/fo/font-sony-misc/package.nix
+diff --git a/pkgs/by-name/fo/font-sun-misc/package.nix b/pkgs/by-name/fo/font-sun-misc/package.nix
 new file mode 100644
-index 000000000000..6c9341b855bf
+index 000000000000..25d701a489b0
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-sony-misc/package.nix
++++ b/pkgs/by-name/fo/font-sun-misc/package.nix
 @@ -0,0 +1,45 @@
 +{
 +  lib,
@@ -39,12 +39,12 @@ index 000000000000..6c9341b855bf
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "font-sony-misc";
++  pname = "font-sun-misc";
 +  version = "1.0.4";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/font/font-sony-misc-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-5rCfgj/MsG4L0LIGIoO2UUFTMjvYp0hunC4/VauElGs=";
++    url = "mirror://xorg/individual/font/font-sun-misc-${finalAttrs.version}.tar.xz";
++    hash = "sha256-3YTdEW2Sev+k+g+ilyez7PwPBkI4gXwKHlUqCsOE258=";
 +  };
 +
 +  strictDeps = true;
@@ -68,39 +68,39 @@ index 000000000000..6c9341b855bf
 +  };
 +
 +  meta = {
-+    description = "Sony pcf fonts";
-+    homepage = "https://gitlab.freedesktop.org/xorg/font/sony-misc";
-+    license = lib.licenses.hpnd;
++    description = "Open Look Glyph and Cursor pcf fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/font/sun-misc/";
++    license = lib.licenses.mit;
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 30afa97e5cbf..1a72d2cf32ad 100644
+index 1a72d2cf32ad..1166089e31a0 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -14,6 +14,7 @@
-   font-mutt-misc,
+@@ -15,6 +15,7 @@
    font-schumacher-misc,
    font-screen-cyrillic,
-+  font-sony-misc,
+   font-sony-misc,
++  font-sun-misc,
    font-util,
    gccmakedep,
    ico,
-@@ -145,6 +146,7 @@ self: with self; {
-   fontmuttmisc = font-mutt-misc;
+@@ -147,6 +148,7 @@ self: with self; {
    fontschumachermisc = font-schumacher-misc;
    fontscreencyrillic = font-screen-cyrillic;
-+  fontsonymisc = font-sony-misc;
+   fontsonymisc = font-sony-misc;
++  fontsunmisc = font-sun-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
    libFS = libfs;
-@@ -1151,46 +1153,6 @@ self: with self; {
+@@ -1153,46 +1155,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  fontsonymisc = callPackage (
+-  fontsunmisc = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -111,12 +111,12 @@ index 30afa97e5cbf..1a72d2cf32ad 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "font-sony-misc";
+-      pname = "font-sun-misc";
 -      version = "1.0.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/font/font-sony-misc-1.0.4.tar.xz";
--        sha256 = "0swlhjmmagrfkip4i9yq7cr56hains1j41mjs05nxc6c7y19zc76";
+-        url = "mirror://xorg/individual/font/font-sun-misc-1.0.4.tar.xz";
+-        sha256 = "17yvhk1hlajm3q57r09q8830zz7cnckrg8hgzajgyyljdl8xv16x";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -140,37 +140,37 @@ index 30afa97e5cbf..1a72d2cf32ad 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   fontsunmisc = callPackage (
+   fonttosfnt = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index a74215ae9d09..c7db8fda7f05 100755
+index c7db8fda7f05..20a0aecdc9ab 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -330,6 +330,7 @@ print OUT <<EOF;
-   font-mutt-misc,
+@@ -331,6 +331,7 @@ print OUT <<EOF;
    font-schumacher-misc,
    font-screen-cyrillic,
-+  font-sony-misc,
+   font-sony-misc,
++  font-sun-misc,
    font-util,
    gccmakedep,
    ico,
-@@ -461,6 +462,7 @@ self: with self; {
-   fontmuttmisc = font-mutt-misc;
+@@ -463,6 +464,7 @@ self: with self; {
    fontschumachermisc = font-schumacher-misc;
    fontscreencyrillic = font-screen-cyrillic;
-+  fontsonymisc = font-sony-misc;
+   fontsonymisc = font-sony-misc;
++  fontsunmisc = font-sun-misc;
    fontutil = font-util;
    libAppleWM = libapplewm;
    libFS = libfs;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index f70d1fcea193..3bde7ed57383 100644
+index 3bde7ed57383..776349d76dfb 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -109,7 +109,6 @@ mirror://xorg/individual/font/font-misc-cyrillic-1.0.4.tar.xz
  mirror://xorg/individual/font/font-misc-ethiopic-1.0.5.tar.xz
  mirror://xorg/individual/font/font-misc-meltho-1.0.4.tar.xz
  mirror://xorg/individual/font/font-misc-misc-1.1.3.tar.xz
--mirror://xorg/individual/font/font-sony-misc-1.0.4.tar.xz
- mirror://xorg/individual/font/font-sun-misc-1.0.4.tar.xz
+-mirror://xorg/individual/font/font-sun-misc-1.0.4.tar.xz
  mirror://xorg/individual/font/font-winitzki-cyrillic-1.0.4.tar.xz
  mirror://xorg/individual/font/font-xfree86-type1-1.0.5.tar.xz
+ mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
