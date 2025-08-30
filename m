@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.flask: 3.1.1 -> 3.1.2
-Date: Sat, 30 Aug 2025 02:14:48 +0000
-Message-ID: <436332.reopened.1756520088@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 02:20:25 +0000
+Message-ID: <436332.merged.1756520425@nixpkgs.nixlore.dev>
 In-Reply-To: <436332@nixpkgs.nixlore.dev>
 References: <436332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436332
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as 04831069e40e38863ae1628da5668e828dea5eea.
