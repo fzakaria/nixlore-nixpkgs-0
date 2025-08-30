@@ -1,77 +1,26 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "Jylhis" <Jylhis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ncps: Add support for the --cache-temp-path flag
-Date: Sat, 30 Aug 2025 17:51:41 +0000
-Message-ID: <438684.patch.414c23faccf4@nixpkgs.nixlore.dev>
-In-Reply-To: <438684@nixpkgs.nixlore.dev>
-References: <438684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
+Date: Sat, 30 Aug 2025 18:00:02 +0000
+Message-ID: <438676.rc2312041083@nixpkgs.nixlore.dev>
+In-Reply-To: <438676.rc2312030459@nixpkgs.nixlore.dev>
+References: <438676@nixpkgs.nixlore.dev> <438676.rc2312030459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438684/commits/414c23faccf416ff4995ca999de620597ab8c1c5
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#discussion_r2312041083
+X-GitHub-Login: Jylhis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ncps.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2230,6 +2230,8 @@ mapAliases {
+>    z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
+>    zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
+>    zabbix64 = throw "'zabbix64' has been removed because it reached its End of Life. Consider upgrading to 'zabbix70'.";
+> +  zeal-qt5 = throw "zeal-qt5 has been replaced by zeal"; # Added 2025-08-31
+> +  zeal-qt6 = throw "zeal-qt6 has been replaced by zeal"; # Added 2025-08-31
 
-diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-index 77d1a77c4889..a9f16e022307 100644
---- a/nixos/modules/services/networking/ncps.nix
-+++ b/nixos/modules/services/networking/ncps.nix
-@@ -37,6 +37,7 @@ let
-       "--cache-hostname='${cfg.cache.hostName}'"
-       "--cache-data-path='${cfg.cache.dataPath}'"
-       "--cache-database-url='${cfg.cache.databaseURL}'"
-+      "--cache-temp-path='${cfg.cache.tempPath}'"
-       "--server-addr='${cfg.server.addr}'"
-     ]
-     ++ (lib.optional cfg.cache.allowDeleteVerb "--cache-allow-delete-verb")
-@@ -170,6 +171,14 @@ in
-             empty to automatically generate a private/public key.
-           '';
-         };
-+
-+        tempPath = lib.mkOption {
-+          type = lib.types.str;
-+          default = "/tmp";
-+          description = ''
-+            The path to the temporary directory that is used by the cache to download NAR files
-+          '';
-+        };
-       };
- 
-       server = {
-@@ -219,7 +228,7 @@ in
-     };
-     users.groups.ncps = { };
- 
--    systemd.services.ncps-create-datadirs = {
-+    systemd.services.ncps-create-directories = {
-       description = "Created required directories by ncps";
-       serviceConfig = {
-         Type = "oneshot";
-@@ -237,6 +246,12 @@ in
-             mkdir -p ${dbDir}
-             chown ncps:ncps ${dbDir}
-           fi
-+        '')
-+        + (lib.optionalString (cfg.cache.tempPath != "/tmp") ''
-+          if ! test -d ${cfg.cache.tempPath}; then
-+            mkdir -p ${cfg.cache.tempPath}
-+            chown ncps:ncps ${cfg.cache.tempPath}
-+          fi
-         '');
-       wantedBy = [ "ncps.service" ];
-       before = [ "ncps.service" ];
-@@ -278,6 +293,9 @@ in
-         (lib.mkIf (isSqlite && !lib.strings.hasPrefix "/var/lib/ncps" dbDir) {
-           ReadWritePaths = [ dbDir ];
-         })
-+        (lib.mkIf (cfg.cache.tempPath != "/tmp") {
-+          ReadWritePaths = [ cfg.cache.tempPath ];
-+        })
- 
-         # Hardening
-         {
+I can do that change, but just to double check that I understood correctly:
+
+- Keep the `zeal-qt5` version in `all-packages.nix`, but point it to the `pkgs/by-name`
+- and do the same type of warning as for the zeal-qt6
