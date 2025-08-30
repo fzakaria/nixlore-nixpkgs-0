@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_libblockdev_3.3.0_=E2=86=92_3.3.1?=
-Date: Sat, 30 Aug 2025 02:15:29 +0000
-Message-ID: <438482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_volume=5Fkey_0.3.11_=E2=86=92_0.3.12?=
+Date: Sat, 30 Aug 2025 02:16:25 +0000
+Message-ID: <438483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438483
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-libblockdev
+volume_key
 
 ### Upstream version
 
-3.3.1
+0.3.12
 
 ### Nixpkgs version
 
-3.3.0
+0.3.11
 
 ### Changelog
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@JohnAZoidberg @jtojnar
+
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/438482
+GitHub: https://github.com/NixOS/nixpkgs/issues/438483
