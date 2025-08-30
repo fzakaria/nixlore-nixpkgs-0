@@ -1,55 +1,66 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-mptt: 0.17 -> 0.18
-Date: Sat, 30 Aug 2025 23:14:15 +0000
-Message-ID: <438749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-mptt: 0.17 -> 0.18
+Date: Sat, 30 Aug 2025 23:14:16 +0000
+Message-ID: <438749.patch.070e54bf8d45@nixpkgs.nixlore.dev>
+In-Reply-To: <438749@nixpkgs.nixlore.dev>
+References: <438749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438749/commits/070e54bf8d4559acf29de588463a0a666a47dcd7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/django-mptt/django-mptt/compare/0.17...0.18
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/django-mptt/default.nix    | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438749
-base-commit: b1ecbfe49478b0d2f7f75b1197ca18dca6d68526
+diff --git a/pkgs/development/python-modules/django-mptt/default.nix b/pkgs/development/python-modules/django-mptt/default.nix
+index 43d4739fa016..5cd5b63a76dc 100644
+--- a/pkgs/development/python-modules/django-mptt/default.nix
++++ b/pkgs/development/python-modules/django-mptt/default.nix
+@@ -5,18 +5,21 @@
+   hatchling,
+   django,
+   django-js-asset,
++  model-bakery,
++  pytestCheckHook,
++  pytest-django,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-mptt";
+-  version = "0.17";
++  version = "0.18";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "django-mptt";
+     repo = "django-mptt";
+     rev = version;
+-    hash = "sha256-fsVGwqlSZcBGXisbxTNGSwiuDOJ3DFV6MnB4h6OxkMA=";
++    hash = "sha256-UJQwjOde0DkG/Pa/pd2htnp4KEn5KwYAo8GP5A7/h+I=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -28,8 +31,16 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "mptt" ];
+ 
+-  # No pytest checks, since they depend on model_mommy, which is deprecated
+-  doCheck = false;
++  nativeCheckInputs = [
++    model-bakery
++    pytestCheckHook
++    pytest-django
++  ];
++
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE=tests.settings
++    export PYTHONPATH=$(pwd)/tests:$PYTHONPATH
++  '';
+ 
+   meta = with lib; {
+     description = "Utilities for implementing a modified pre-order traversal tree in Django";
