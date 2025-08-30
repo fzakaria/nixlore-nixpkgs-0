@@ -1,49 +1,40 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] readest: 0.9.75 -> 0.9.76
-Date: Sat, 30 Aug 2025 08:46:57 +0000
-Message-ID: <438553.patch.3a96e0d84658@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] readest: 0.9.76 -> 0.9.78
+Date: Sat, 30 Aug 2025 08:46:58 +0000
+Message-ID: <438553.patch.d9030a133702@nixpkgs.nixlore.dev>
 In-Reply-To: <438553@nixpkgs.nixlore.dev>
 References: <438553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438553/commits/3a96e0d846585d69a75a4a8edde1c4c41d3ecf0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438553/commits/d9030a13370262aebc5f49e3361a8bbaa180eba5
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.76
-Diff: https://github.com/readest/readest/compare/v0.9.75...v0.9.76
+Changelog: https://github.com/readest/readest/releases/tag/v0.9.78
+Diff: https://github.com/readest/readest/compare/v0.9.76...v0.9.78
 ---
- pkgs/by-name/re/readest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/readest/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index 2dce0c3bf969..dfd62ef987d1 100644
+index dfd62ef987d1..80322dc6e706 100644
 --- a/pkgs/by-name/re/readest/package.nix
 +++ b/pkgs/by-name/re/readest/package.nix
 @@ -20,13 +20,13 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "readest";
--  version = "0.9.75";
-+  version = "0.9.76";
+-  version = "0.9.76";
++  version = "0.9.78";
  
    src = fetchFromGitHub {
      owner = "readest";
      repo = "readest";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-lmBQl4cl8ujUKTkml8Tt/m2K7mh0U8K/sjSSOpN2gKI=";
-+    hash = "sha256-iU558XMzxSRqu8fPQhKp0hNLlg/Zyd1oz4K7ZqoSGKw=";
+-    hash = "sha256-iU558XMzxSRqu8fPQhKp0hNLlg/Zyd1oz4K7ZqoSGKw=";
++    hash = "sha256-sKk/NwnD9asIqDW75FI7xZf3zNavlorbK08ff+v4O3g=";
      fetchSubmodules = true;
    };
- 
-@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   pnpmRoot = "../..";
- 
--  cargoHash = "sha256-z4S5LqGM92jKnc/bcuPNA3tHfuloH4P6/5hDjJ+Tzs0=";
-+  cargoHash = "sha256-7q75xX3aDDvcNkEZEM62icFuiMY4mzv+k3C+fGBLwIg=";
- 
-   cargoRoot = "../..";
  
