@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: make `separateDebugInfo` work without broken symlinks
-Date: Sat, 30 Aug 2025 14:33:02 +0000
-Message-ID: <438291.c3239306830@nixpkgs.nixlore.dev>
-In-Reply-To: <438291@nixpkgs.nixlore.dev>
-References: <438291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lensline-nvim: init at 2025-08-28
+Date: Sat, 30 Aug 2025 14:39:17 +0000
+Message-ID: <438181.c3239310260@nixpkgs.nixlore.dev>
+In-Reply-To: <438181@nixpkgs.nixlore.dev>
+References: <438181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438291#issuecomment-3239306830
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438181#issuecomment-3239310260
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feels like those should be `postInstall` even?
+Thanks for the addition, ending up adding it to my config after trying it out :)
