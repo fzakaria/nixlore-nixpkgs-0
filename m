@@ -1,36 +1,38 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] rime-zhwiki: 20240909 -> 20250823
-Date: Sat, 30 Aug 2025 22:04:48 +0000
-Message-ID: <438731.patch.94f30739d23f@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nwipe: 0.38 -> 0.39
+Date: Sat, 30 Aug 2025 22:04:49 +0000
+Message-ID: <438731.patch.caad71fef04c@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/94f30739d23f62ee3d6f021bd8ff8cc2f4c455e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/caad71fef04c61bb318ea2739de28b7df3a49f44
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/rime-zhwiki/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nw/nwipe/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ri/rime-zhwiki/package.nix b/pkgs/by-name/ri/rime-zhwiki/package.nix
-index 95fba1f22899..1aaf9b2db16f 100644
---- a/pkgs/by-name/ri/rime-zhwiki/package.nix
-+++ b/pkgs/by-name/ri/rime-zhwiki/package.nix
-@@ -5,10 +5,10 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "rime-zhwiki";
--  version = "20240909";
-+  version = "20250823";
-   src = fetchurl {
--    url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.2.5/zhwiki-20240909.dict.yaml";
--    hash = "sha256-ZQ8orW7jEbPtOEvYYxdnTJGTwdXVZBEWjUMYR93vOCE=";
-+    url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.2.5/zhwiki-20250823.dict.yaml";
-+    hash = "sha256-on8oYS/5K24R1wWhsz276B6hA7rHVd124uFHx2Ent70=";
+diff --git a/pkgs/by-name/nw/nwipe/package.nix b/pkgs/by-name/nw/nwipe/package.nix
+index b610921a5471..22e7c5002e80 100644
+--- a/pkgs/by-name/nw/nwipe/package.nix
++++ b/pkgs/by-name/nw/nwipe/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nwipe";
+-  version = "0.38";
++  version = "0.39";
+ 
+   src = fetchFromGitHub {
+     owner = "martijnvanbrummelen";
+     repo = "nwipe";
+     rev = "v${version}";
+-    sha256 = "sha256-idSIdq7DKhSwuR1xe9JEws0jIh1juCaz2eSeKvd85D4=";
++    sha256 = "sha256-uWsN4DWzmipx/+gfMl8GXTg3pSKT0UPOkqVfdHfUPdA=";
    };
  
-   dontUnpack = true;
+   nativeBuildInputs = [
