@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-08-14 -> 0-unstable-2025-08-26
-Date: Sat, 30 Aug 2025 13:02:10 +0000
-Message-ID: <438069.merged.1756558930@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 13:02:11 +0000
+Message-ID: <438069.c3239250451@nixpkgs.nixlore.dev>
 In-Reply-To: <438069@nixpkgs.nixlore.dev>
 References: <438069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438069#issuecomment-3239250451
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fca44eeac184d8b501ff0068a181d6a418cd000a.
+Merge completed (#306934)
