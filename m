@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph-csi: 3.14.1 -> 3.15.0
-Date: Sat, 30 Aug 2025 22:06:02 +0000
-Message-ID: <438732.patch.7fed8dd575c2@nixpkgs.nixlore.dev>
-In-Reply-To: <438732@nixpkgs.nixlore.dev>
-References: <438732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] nightfox-gtk-theme: 0-unstable-2025-07-21 -> 0-unstable-2025-08-21
+Date: Sat, 30 Aug 2025 22:07:31 +0000
+Message-ID: <438717.c3239574092@nixpkgs.nixlore.dev>
+In-Reply-To: <438717@nixpkgs.nixlore.dev>
+References: <438717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438732/commits/7fed8dd575c21c5a3ff20763d761567d6a0190ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438717#issuecomment-3239574092
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/ceph-csi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#438717](https://github.com/NixOS/nixpkgs/pull/438717)
 
-diff --git a/pkgs/by-name/ce/ceph-csi/package.nix b/pkgs/by-name/ce/ceph-csi/package.nix
-index 81c8f03b1893..1997af1e7d07 100644
---- a/pkgs/by-name/ce/ceph-csi/package.nix
-+++ b/pkgs/by-name/ce/ceph-csi/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ceph-csi";
--  version = "3.14.1";
-+  version = "3.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "ceph";
-     repo = "ceph-csi";
-     rev = "v${version}";
--    hash = "sha256-WyWs5zrgU9//b2CeIKvgcE4jQDsfYQjo4UwYjpHyEeY=";
-+    hash = "sha256-F9sVFW0KY7PCjeK1RPdvLyO2RMlyROLfpQ49QThrWLY=";
-   };
- 
-   preConfigure = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438717`
+Commit: [`e006e08461ca8569c6b4fe3f85b1442fd0be957d`](https://github.com/NixOS/nixpkgs/commit/e006e08461ca8569c6b4fe3f85b1442fd0be957d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e006e08461ca8569c6b4fe3f85b1442fd0be957d..pull/438717/head))
+Merge: [`dd3dbbf7e2440c6f11457e43680d809eebee9a82`](https://github.com/NixOS/nixpkgs/commit/dd3dbbf7e2440c6f11457e43680d809eebee9a82)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17348686991
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nightfox-gtk-theme
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nightfox-gtk-theme
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
