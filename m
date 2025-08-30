@@ -1,56 +1,38 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.fetchCargoVendor: add requests socks support
-Date: Sat, 30 Aug 2025 07:14:56 +0000
-Message-ID: <438535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.fetchCargoVendor: add python3Package.pysocks to dependencies
+Date: Sat, 30 Aug 2025 07:14:57 +0000
+Message-ID: <438535.patch.62b3542ad412@nixpkgs.nixlore.dev>
+In-Reply-To: <438535@nixpkgs.nixlore.dev>
+References: <438535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438535/commits/62b3542ad412d5dbef4dfa5586e844bbe7bde626
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Building rust packages behind a socks proxy fails, although it works with a http proxy.
-Adding the python3Package.pysocks to fetch-cargo-vendor.nix fixed the issue for me.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/rust/fetch-cargo-vendor.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438535
-base-commit: edc53594eb309014f0433346c03ffd9669500ce0
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+index ff9b8a87ebbf..93982cb063d8 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
++++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+@@ -22,9 +22,12 @@ let
+   } (builtins.readFile ./replace-workspace-values.py);
+ 
+   fetchCargoVendorUtil = writers.writePython3Bin "fetch-cargo-vendor-util" {
+-    libraries = with python3Packages; [
+-      requests
+-    ];
++    libraries =
++      with python3Packages;
++      [
++        requests
++      ]
++      ++ requests.optional-dependencies.socks; # to support socks proxy envs like ALL_PROXY in requests
+     flakeIgnore = [
+       "E501"
+     ];
