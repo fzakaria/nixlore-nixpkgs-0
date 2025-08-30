@@ -1,15 +1,15 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensearch-py: skip failing tests
-Date: Sat, 30 Aug 2025 16:13:38 +0000
-Message-ID: <438607.c3239373973@nixpkgs.nixlore.dev>
-In-Reply-To: <438607@nixpkgs.nixlore.dev>
-References: <438607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 25.05.1 -> 25.08
+Date: Sat, 30 Aug 2025 16:15:36 +0000
+Message-ID: <438640.merged.1756570536@nixpkgs.nixlore.dev>
+In-Reply-To: <438640@nixpkgs.nixlore.dev>
+References: <438640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438607#issuecomment-3239373973
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438640
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. There's already a PR open attempting to fix this by pinning pytest-asyncio or applying an upstream patch: https://github.com/NixOS/nixpkgs/pull/437778
+Merged into master as 103ac534018bbc99254a1e0b043f423b855b55b6.
