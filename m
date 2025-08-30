@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-revise: 0.7.0-unstable-2025-01-28 -> 0.7.0
-Date: Sat, 30 Aug 2025 18:17:43 +0000
-Message-ID: <438692.patch.5801f897967c@nixpkgs.nixlore.dev>
-In-Reply-To: <438692@nixpkgs.nixlore.dev>
-References: <438692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sat, 30 Aug 2025 18:18:24 +0000
+Message-ID: <438686.rc2312047011@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438692/commits/5801f897967c6929456a8560e87c6b04814f2d95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312047011
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/git-revise/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,13 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  Package upgrades with more extensive changes require more verbose commit messages.
+>  
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> +## Merge conventions
+> +
+> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
+>  Many pull requests don't make sense as a single commit anyway.
+> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [push directly to the contributor's branch](https://cli.github.com/manual/gh_pr_checkout) before merging.
 
-diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-index d7ea652184bd..f8989148de5c 100644
---- a/pkgs/development/python-modules/git-revise/default.nix
-+++ b/pkgs/development/python-modules/git-revise/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "git-revise";
--  version = "0.7.0-unstable-2025-01-28";
-+  version = "0.7.0";
-   format = "setuptools";
- 
-   # Missing tests on PyPI
+Suggestion: add a paragraph break after "Many pull requests don't make sense as a single commit anyway." and before "To make changes on commit structure"
