@@ -1,76 +1,46 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kustomize: modernize
-Date: Sat, 30 Aug 2025 00:40:35 +0000
-Message-ID: <438451.patch.da4b0677231e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kustomize: add test case to check returned version
+Date: Sat, 30 Aug 2025 00:40:36 +0000
+Message-ID: <438451.patch.a4303e0d6373@nixpkgs.nixlore.dev>
 In-Reply-To: <438451@nixpkgs.nixlore.dev>
 References: <438451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438451/commits/da4b0677231eefb7d02cdb82263dbbed64bf10a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438451/commits/a4303e0d637367dad9d1e054c9e87bb1de4c3c81
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/kustomize/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/tools/kustomize/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-index 1580712f559d..8f4e4656bde7 100644
+index 8f4e4656bde7..5b71777928ef 100644
 --- a/pkgs/development/tools/kustomize/default.nix
 +++ b/pkgs/development/tools/kustomize/default.nix
-@@ -5,7 +5,7 @@
+@@ -3,6 +3,8 @@
+   buildGoModule,
+   fetchFromGitHub,
    installShellFiles,
++  kustomize,
++  testers,
  }:
  
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "kustomize";
-   version = "5.7.1";
- 
-@@ -15,14 +15,14 @@ buildGoModule rec {
-     in
-     [
-       "-s"
--      "-X ${t}.version=v${version}" # add 'v' prefix to match official releases
--      "-X ${t}.gitCommit=${src.rev}"
-+      "-X ${t}.version=v${finalAttrs.version}" # add 'v' prefix to match official releases
-+      "-X ${t}.gitCommit=${finalAttrs.src.rev}"
-     ];
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
--    repo = pname;
--    rev = "kustomize/v${version}";
-+    repo = "kustomize";
-+    rev = "kustomize/v${finalAttrs.version}";
-     hash = "sha256-eLj9OQlHZph/rI3om6S5/0sYxjgYloUWag2mS0hEpCE=";
-   };
- 
-@@ -40,7 +40,7 @@ buildGoModule rec {
+ buildGoModule (finalAttrs: {
+@@ -40,6 +42,14 @@ buildGoModule (finalAttrs: {
        --zsh <($out/bin/kustomize completion zsh)
    '';
  
--  meta = with lib; {
-+  meta = {
++  passthru.tests = {
++    versionCheck = testers.testVersion {
++      command = "${finalAttrs.meta.mainProgram} version";
++      version = "v${finalAttrs.version}";
++      package = kustomize;
++    };
++  };
++
+   meta = {
      description = "Customization of kubernetes YAML configurations";
      mainProgram = "kustomize";
-     longDescription = ''
-@@ -49,8 +49,8 @@ buildGoModule rec {
-       as is.
-     '';
-     homepage = "https://github.com/kubernetes-sigs/kustomize";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-       carlosdagos
-       vdemeester
-       periklis
-@@ -59,4 +59,4 @@ buildGoModule rec {
-       saschagrunert
-     ];
-   };
--}
-+})
