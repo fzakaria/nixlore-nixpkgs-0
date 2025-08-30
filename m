@@ -1,17 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/vim: fix instructions on vim-plugins-updater update
-Date: Sat, 30 Aug 2025 17:16:40 +0000
-Message-ID: <438307.r3171129677@nixpkgs.nixlore.dev>
-In-Reply-To: <438307@nixpkgs.nixlore.dev>
-References: <438307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmodeler: 1.2.0 -> 1.2.1
+Date: Sat, 30 Aug 2025 17:20:12 +0000
+Message-ID: <438358.c3239412959@nixpkgs.nixlore.dev>
+In-Reply-To: <438358@nixpkgs.nixlore.dev>
+References: <438358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438307#pullrequestreview-3171129677
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438358#issuecomment-3239412959
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Looks good to me.
+@NixOS/nixpkgs-merge-bot merge
