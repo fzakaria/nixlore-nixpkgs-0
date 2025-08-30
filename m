@@ -1,39 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensorboardx: 2.6.2 -> 2.6.2.2
-Date: Sat, 30 Aug 2025 09:17:15 +0000
-Message-ID: <438557.patch.c19ef78e5e41@nixpkgs.nixlore.dev>
-In-Reply-To: <438557@nixpkgs.nixlore.dev>
-References: <438557@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_case?= =?utf-8?q?_of_non-matching_v=E2=80=A6?=
+Date: Sat, 30 Aug 2025 09:21:48 +0000
+Message-ID: <438558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438557/commits/c19ef78e5e41ae1f3db32928c3ac41c646daf85f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tensorboardx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes https://github.com/NixOS/nixpkgs/issues/438459 a regression introduced by #391544
 
-diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
-index 866274409db8..e9dcad060b5e 100644
---- a/pkgs/development/python-modules/tensorboardx/default.nix
-+++ b/pkgs/development/python-modules/tensorboardx/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "tensorboardx";
--  version = "2.6.2";
-+  version = "2.6.2.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "lanpa";
-     repo = "tensorboardX";
-     tag = "v${version}";
--    hash = "sha256-m7RLDOMuRNLacnIudptBGjhcTlMk8+v/onz6Amqxb90=";
-+    hash = "sha256-4eMkjya0B+r/DMQobeFJCfYHwnTOWrb+aNkkW2XvoqY=";
-   };
- 
-   nativeBuildInputs = [
+cc @eclairevoyant feel free to test and approve if this solves your problem.
+
+Example of the warning
+```nix-repl
+nix-repl> nixos.config.services.printing.cups-pdf.instances.pdf.settings
+evaluation warning: See https://github.com/NixOS/nixpkgs/issues/438825. If you are the maintainer of this module please fix the followin issue:
+                    The option `services.printing.cups-pdf.instances.pdf.settings` is neither a value of type `signed integer or string or absolute path` nor `package`, Definition values:
+                    - In `example.nix':
+                        {
+                          UserUMask = "0033";
+                        }
+{
+  AnonDirName = "/var/spool/cups-pdf-pdf/anonymous";
+  Anonuser = "root";
+  GhostScript = "/nix/store/lin169x3s56razcp2j6z31nic7h1m07s-ghostscript-with-X-10.05.1/bin/gs";
+  Out = "/var/spool/cups-pdf-pdf/users/\${USER}";
+  Spool = "/var/spool/cups-pdf-pdf/spool";
+  UserUMask = "0033";
+}
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438558
+base-commit: 6cfbaf0be9248c3695d09f6bb949426ce8a1f1c8
