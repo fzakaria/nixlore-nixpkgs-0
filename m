@@ -1,88 +1,60 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] vimPlugins.tup: move to non-generated
-Date: Sat, 30 Aug 2025 19:42:02 +0000
-Message-ID: <438708.patch.aa88b95202fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] vimPlugins: shadow plugin builders in overrides.nix
+Date: Sat, 30 Aug 2025 19:42:03 +0000
+Message-ID: <438708.patch.c90c292cef02@nixpkgs.nixlore.dev>
 In-Reply-To: <438708@nixpkgs.nixlore.dev>
 References: <438708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438708/commits/aa88b95202fcfd930a22626bd67385c6ab54d890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438708/commits/c90c292cef0253385a98c6157a853d3854dbdb27
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it was missed in `overrides.nix` when it should be in
-non-generated.
+We want to prevent plugins being added in `overrides.nix`. Shadow the
+helper names to throw if someone tries to add them and use them in the
+file.
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- .../vim/plugins/non-generated/tup/default.nix | 21 +++++++++++++++++++
- .../editors/vim/plugins/overrides.nix         | 19 -----------------
- 2 files changed, 21 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/tup/default.nix
+ pkgs/applications/editors/vim/plugins/default.nix   | 1 -
+ pkgs/applications/editors/vim/plugins/overrides.nix | 6 +++++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/tup/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/tup/default.nix
-new file mode 100644
-index 000000000000..6a92e835a642
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/tup/default.nix
-@@ -0,0 +1,21 @@
-+{
-+  lib,
-+  vimUtils,
-+  tup,
-+}:
-+let
-+  # Based on the comment at the top of https://github.com/gittup/tup/blob/master/contrib/syntax/tup.vim
-+  ftdetect = builtins.toFile "tup.vim" ''
-+    au BufNewFile,BufRead Tupfile,*.tup setf tup
-+  '';
-+in
-+vimUtils.buildVimPlugin {
-+  inherit (tup) pname version src;
-+  preInstall = ''
-+    mkdir -p vim-plugin/syntax vim-plugin/ftdetect
-+    cp contrib/syntax/tup.vim vim-plugin/syntax/tup.vim
-+    cp "${ftdetect}" vim-plugin/ftdetect/tup.vim
-+    cd vim-plugin
-+  '';
-+  meta.maintainers = with lib.maintainers; [ enderger ];
-+}
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index d6f00e994604..e51deb33832d 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -47,7 +47,6 @@
-   stylish-haskell,
-   tabnine,
-   tmux,
--  tup,
-   typescript,
-   typescript-language-server,
-   vim,
-@@ -3587,24 +3586,6 @@ in
-     dependencies = [ self.nvim-treesitter ];
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+index 729129901315..0bf9f74f2ede 100644
+--- a/pkgs/applications/editors/vim/plugins/default.nix
++++ b/pkgs/applications/editors/vim/plugins/default.nix
+@@ -55,7 +55,6 @@ let
+   # If additional modifications to the build process are required,
+   # add to ./overrides.nix.
+   overrides = callPackage ./overrides.nix {
+-    inherit buildVimPlugin;
+     inherit llvmPackages;
    };
  
--  tup =
--    let
--      # Based on the comment at the top of https://github.com/gittup/tup/blob/master/contrib/syntax/tup.vim
--      ftdetect = builtins.toFile "tup.vim" ''
--        au BufNewFile,BufRead Tupfile,*.tup setf tup
--      '';
--    in
--    buildVimPlugin {
--      inherit (tup) pname version src;
--      preInstall = ''
--        mkdir -p vim-plugin/syntax vim-plugin/ftdetect
--        cp contrib/syntax/tup.vim vim-plugin/syntax/tup.vim
--        cp "${ftdetect}" vim-plugin/ftdetect/tup.vim
--        cd vim-plugin
--      '';
--      meta.maintainers = with lib.maintainers; [ enderger ];
--    };
--
-   typescript-nvim = super.typescript-nvim.overrideAttrs {
-     checkInputs = [
-       # Optional null-ls integration
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index e51deb33832d..6baecc1ec162 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   # nixpkgs functions
+   buildGoModule,
+-  buildVimPlugin,
+   callPackage,
+   fetchFromGitHub,
+   fetchpatch,
+@@ -131,6 +130,11 @@
+ self: super:
+ let
+   luaPackages = neovim-unwrapped.lua.pkgs;
++
++  # Ensure the vim plugin builders are not used in this file.
++  # If they are used, these stubs will throw.
++  buildVimPlugin = throw "New plugin definitions should be done outside `overrides.nix`";
++  buildNeoVimPlugin = throw "New plugin definitions should be done outside `overrides.nix`";
+ in
+ {
+   corePlugins = symlinkJoin {
