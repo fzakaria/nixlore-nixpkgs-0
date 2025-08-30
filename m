@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 301.250806.1 -> 304.250825.0
-Date: Sat, 30 Aug 2025 03:08:26 +0000
-Message-ID: <438503.patch.5e75748b174d@nixpkgs.nixlore.dev>
-In-Reply-To: <438503@nixpkgs.nixlore.dev>
-References: <438503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: fix darwin build, drop node-pty
+Date: Sat, 30 Aug 2025 03:08:41 +0000
+Message-ID: <438157.c3238894239@nixpkgs.nixlore.dev>
+In-Reply-To: <438157@nixpkgs.nixlore.dev>
+References: <438157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438503/commits/5e75748b174d230ff61c6f77a8bcccfe4ecc37e0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438157#issuecomment-3238894239
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50a40de93f5ed9efdfd1bfc150c733d8839a2e47)
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index d5beef0bf130..a7f66c50e686 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "301.250806.1";
-+  version = "304.250825.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-vnHw1cOvLuJZYxisVaF6sh5XBqlDiaCS3PLugbbNaKk=";
-+    hash = "sha256-5nEC9zTmPhlv8+7a2UAuZpGSmOC+lMPzCbc2InvAo2k=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438157`
+Commit: `99bfc6e945094431e8bdb3689b1bf305b94af74d`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli
