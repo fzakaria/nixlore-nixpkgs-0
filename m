@@ -1,57 +1,82 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] moralerspace: 1.1.0 -> 2.0.0
-Date: Sat, 30 Aug 2025 07:08:21 +0000
-Message-ID: <438534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moralerspace-nf: remove
+Date: Sat, 30 Aug 2025 07:08:22 +0000
+Message-ID: <438534.patch.2dc854ee20a1@nixpkgs.nixlore.dev>
+In-Reply-To: <438534@nixpkgs.nixlore.dev>
+References: <438534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438534/commits/2dc854ee20a1c6e638f25d7b1edc4cfda0a443fd
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yuru7/moralerspace/releases/tag/v2.0.0
-
-Also, remove the `moralerspace-nf` and `moralerspace-hwnf` variants since they are already included in `moralerspace` and `moralerspace-hw` respectively.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mo/moralerspace-nf/package.nix | 28 ---------------------
+ pkgs/by-name/mo/moralerspace/package.nix    |  4 ---
+ pkgs/top-level/aliases.nix                  |  1 +
+ 3 files changed, 1 insertion(+), 32 deletions(-)
+ delete mode 100644 pkgs/by-name/mo/moralerspace-nf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438534
-base-commit: 2e1fd81d88d2cdccd1b6f1f6340687345add86cf
+diff --git a/pkgs/by-name/mo/moralerspace-nf/package.nix b/pkgs/by-name/mo/moralerspace-nf/package.nix
+deleted file mode 100644
+index b552eb036f5f..000000000000
+--- a/pkgs/by-name/mo/moralerspace-nf/package.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  fetchzip,
+-  moralerspace,
+-}:
+-
+-stdenvNoCC.mkDerivation (finalAttrs: {
+-  pname = "moralerspace-nf";
+-  inherit (moralerspace) version meta;
+-
+-  src = fetchzip {
+-    url = "https://github.com/yuru7/moralerspace/releases/download/v${finalAttrs.version}/MoralerspaceNF_v${finalAttrs.version}.zip";
+-    hash = "sha256-zpJ6I/4WMiVfDbowcvw1JAup0RdvylJCzQbwa5qWM44=";
+-  };
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm644 *.ttf -t $out/share/fonts/moralerspace-nf
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    inherit (moralerspace) updateScript;
+-  };
+-})
+diff --git a/pkgs/by-name/mo/moralerspace/package.nix b/pkgs/by-name/mo/moralerspace/package.nix
+index baaf309226cb..affa19c7da33 100644
+--- a/pkgs/by-name/mo/moralerspace/package.nix
++++ b/pkgs/by-name/mo/moralerspace/package.nix
+@@ -41,10 +41,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       attrPath = "moralerspace-jpdoc";
+       extraArgs = [ "--version=skip" ];
+     })
+-    (nix-update-script {
+-      attrPath = "moralerspace-nf";
+-      extraArgs = [ "--version=skip" ];
+-    })
+   ];
+ 
+   meta = {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ec6633dcd4c9..43529ad4e4a4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1587,6 +1587,7 @@ mapAliases {
+   mongodb-4_4 = throw "mongodb-4_4 has been removed, it's end of life since April 2024"; # Added 2024-04-11
+   mongodb-5_0 = throw "mongodb-5_0 has been removed, it's end of life since October 2024"; # Added 2024-10-01
+   mongodb-6_0 = throw "mongodb-6_0 has been removed, it's end of life since July 2025"; # Added 2025-07-23
++  moralerspace-nf = throw "moralerspace-nf has been removed, use moralerspace instead."; # Added 2025-08-30
+   moz-phab = mozphab; # Added 2022-08-09
+   mp3info = throw "'mp3info' has been removed due to lack of maintenance upstream. Consider using 'eartag' or 'tagger' instead"; # Added 2024-09-14
+   mp3splt = throw "'mp3splt' has been removed due to lack of maintenance upstream."; # Added 2025-05-17
