@@ -1,29 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.anthropic.claude-code: init at 1.0.98
-Date: Sat, 30 Aug 2025 12:39:16 +0000
-Message-ID: <438595.rc2311926963@nixpkgs.nixlore.dev>
-In-Reply-To: <438595.patch.935b03539809@nixpkgs.nixlore.dev>
-References: <438595@nixpkgs.nixlore.dev> <438595.patch.935b03539809@nixpkgs.nixlore.dev>
+Subject: Re: copilot-vim: Why does copilot-vim have an unfree license?
+Date: Sat, 30 Aug 2025 12:39:30 +0000
+Message-ID: <438578.c3239239052@nixpkgs.nixlore.dev>
+In-Reply-To: <438578@nixpkgs.nixlore.dev>
+References: <438578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438595#discussion_r2311926963
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438578#issuecomment-3239239052
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  claude-code,
-> +  vscode-utils,
-> +}:
-> +vscode-utils.buildVscodeExtension (finalAttrs: {
-> +  pname = "claude-code";
-> +  inherit (claude-code) version;
-> +
-> +  vscodeExtPublisher = "Anthropic";
+> But can we really call it unfree when there is obviously the source code there?
 
-```suggestion
-  vscodeExtPublisher = "anthropic";
-```
+Yes. Source-available ≠ open source. This is unfree software licensed under the GitHub user agreement terms and should remain marked as `lib.licenses.unfree` on Nixpkgs.
