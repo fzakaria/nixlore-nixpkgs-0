@@ -1,15 +1,22 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: use system.nixos.distroName in nixosBreezePlymouth
-Date: Sat, 30 Aug 2025 04:15:35 +0000
-Message-ID: <431979.closed.1756527335@nixpkgs.nixlore.dev>
-In-Reply-To: <431979@nixpkgs.nixlore.dev>
-References: <431979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: 2.7.1 -> 2.8.0
+Date: Sat, 30 Aug 2025 10:49:23 +0000
+Message-ID: <431973.rc2311898708@nixpkgs.nixlore.dev>
+In-Reply-To: <431973.rc2311670617@nixpkgs.nixlore.dev>
+References: <431973@nixpkgs.nixlore.dev> <431973.rc2311670617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431979
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431973#discussion_r2311898708
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+> @@ -503,6 +525,7 @@ buildPythonPackage rec {
+>      which
+>      ninja
+>      pybind11
+> +    (python.withPackages (p: [ p.typing-extensions ]))
+
+Indeed, I was able to remove it.
