@@ -1,42 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juju: 3.6.8 -> 3.6.9
-Date: Sat, 30 Aug 2025 01:57:40 +0000
-Message-ID: <438476.patch.a03c4d72aafd@nixpkgs.nixlore.dev>
-In-Reply-To: <438476@nixpkgs.nixlore.dev>
-References: <438476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.essentials: fix build
+Date: Sat, 30 Aug 2025 02:00:16 +0000
+Message-ID: <438472.c3238854404@nixpkgs.nixlore.dev>
+In-Reply-To: <438472@nixpkgs.nixlore.dev>
+References: <438472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438476/commits/a03c4d72aafd889a4614f85d077200b6995d96ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438472#issuecomment-3238854404
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/juju/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ju/juju/package.nix b/pkgs/by-name/ju/juju/package.nix
-index 38ebbc9ea81e..e2be3c03f63e 100644
---- a/pkgs/by-name/ju/juju/package.nix
-+++ b/pkgs/by-name/ju/juju/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "juju";
--  version = "3.6.8";
-+  version = "3.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "v${version}";
--    hash = "sha256-Y+sUR8HURkiICa6lffz0u3CeX9bzOjtbFOdvy7PaZfU=";
-+    hash = "sha256-AeIGnpcVj0cSByyStUSpuzAg9322uOdpIZQx1KiAjSQ=";
-   };
- 
--  vendorHash = "sha256-ghgXwaSyOVW3Viw+xA9r6KogKWJp0IWMByVdWCbE6hY=";
-+  vendorHash = "sha256-cPfwyagNWaxxBtniEhA4P6+lxas1ffibH7J9SHXuM5g=";
- 
-   subPackages = [
-     "cmd/juju"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438472`
+Commit: [`d3932d16ebebdd9edc5db1e15c3502933cd4e38f`](https://github.com/NixOS/nixpkgs/commit/d3932d16ebebdd9edc5db1e15c3502933cd4e38f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3932d16ebebdd9edc5db1e15c3502933cd4e38f..pull/438472/head))
+Merge: [`9681e60b5447be25ab60df88ac00625096315556`](https://github.com/NixOS/nixpkgs/commit/9681e60b5447be25ab60df88ac00625096315556)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17337848096
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.essentials
+- python312Packages.essentials-openapi
+- python312Packages.essentials-openapi.dist
+- python312Packages.essentials.dist
+- python312Packages.neoteroi-mkdocs
+- python312Packages.neoteroi-mkdocs.dist
+- python313Packages.essentials
+- python313Packages.essentials-openapi
+- python313Packages.essentials-openapi.dist
+- python313Packages.essentials.dist
+- python313Packages.neoteroi-mkdocs
+- python313Packages.neoteroi-mkdocs.dist
