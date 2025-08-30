@@ -1,35 +1,59 @@
-From: "Harish Rajagopal" <harish.rajagopals@gmail.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow setting user password file with the environment
-Date: Sat, 30 Aug 2025 14:47:50 +0000
-Message-ID: <438634.patch.b2a2af65e4d3@nixpkgs.nixlore.dev>
-In-Reply-To: <438634@nixpkgs.nixlore.dev>
-References: <438634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-pam: disable audit when cross-compiling from darwin
+Date: Sat, 30 Aug 2025 14:48:55 +0000
+Message-ID: <438635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438634/commits/b2a2af65e4d3a28fd9ae66cb5a02937fb0548cf3
-X-GitHub-Login: rharish101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438635
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/lldap.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+The `audit` package builds and executes a build-time program that requires linux headers. This obviously can't work on darwin.
 
-diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
-index 3738dba506a7..e21deef91f33 100644
---- a/nixos/modules/services/databases/lldap.nix
-+++ b/nixos/modules/services/databases/lldap.nix
-@@ -175,8 +175,10 @@ in
-     assertions = [
-       {
-         assertion =
--          (cfg.settings.ldap_user_pass_file or null) != null || (cfg.settings.ldap_user_pass or null) != null;
--        message = "lldap: Default admin user password must be set. Please set the `ldap_user_pass` or better the `ldap_user_pass_file` setting.";
-+          (cfg.settings.ldap_user_pass_file or null) != null
-+          || (cfg.settings.ldap_user_pass or null) != null
-+          || (cfg.environment.LLDAP_LDAP_USER_PASS_FILE or null) != null;
-+        message = "lldap: Default admin user password must be set. Please set the `ldap_user_pass` or better the `ldap_user_pass_file` setting. Alternatively, you can set the `LLDAP_LDAP_USER_PASS_FILE` environment variable.";
-       }
-       {
-         assertion =
+There's also no way to mark the `audit` package as broken when cross-compiling from darwin. At least not in a way that would work with `lib.meta.availableOn`, so I think the best we can do is explicitly check for this.
+
+This was broken by https://github.com/NixOS/nixpkgs/pull/432924
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438635
+base-commit: 06c99c29c95b33260b3513adfaa7c0c144d00a56
