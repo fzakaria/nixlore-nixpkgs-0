@@ -1,55 +1,120 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlock: drop
-Date: Sat, 30 Aug 2025 02:59:19 +0000
-Message-ID: <438499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlock: drop
+Date: Sat, 30 Aug 2025 02:59:20 +0000
+Message-ID: <438499.patch.c9595aee0ade@nixpkgs.nixlore.dev>
+In-Reply-To: <438499@nixpkgs.nixlore.dev>
+References: <438499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438499/commits/c9595aee0ade28117d010ed14289a7bc8feba1af
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 There is no valid upstream source.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vl/vlock/eintr.patch | 34 ---------------------------
+ pkgs/by-name/vl/vlock/package.nix | 39 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 3 files changed, 1 insertion(+), 73 deletions(-)
+ delete mode 100644 pkgs/by-name/vl/vlock/eintr.patch
+ delete mode 100644 pkgs/by-name/vl/vlock/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438499
-base-commit: c4c37fb0b54df7d443413835059b299cf4cee0f1
+diff --git a/pkgs/by-name/vl/vlock/eintr.patch b/pkgs/by-name/vl/vlock/eintr.patch
+deleted file mode 100644
+index 64f432434324..000000000000
+--- a/pkgs/by-name/vl/vlock/eintr.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+-In systemd I have seen this error, using it as a service:
+-
+-vlock-start[14567]: vlock-new: could not activate new terminal: Interrupted system call
+-
+-I think this should fix that.
+-
+-Also on github: https://github.com/viric/vlock/commit/781a26087f83c7247601b6f82f784cca9266694e
+-
+-diff --git a/modules/new.c b/modules/new.c
+-index e9b15fb..7aed640 100644
+---- a/modules/new.c
+-+++ b/modules/new.c
+-@@ -103,9 +103,19 @@ static char *get_console_name(int n)
+-  * file descriptor. */
+- static int activate_console(int consfd, int vtno)
+- {
+--  int c = ioctl(consfd, VT_ACTIVATE, vtno);
+-+  int c;
+-+  do {
+-+    c = ioctl(consfd, VT_ACTIVATE, vtno);
+-+  } while(c != 0 && errno == EINTR);
+- 
+--  return c < 0 ? c : ioctl(consfd, VT_WAITACTIVE, vtno);
+-+  if (c < 0)
+-+      return c;
+-+
+-+  do {
+-+    c = ioctl(consfd, VT_WAITACTIVE, vtno);
+-+  } while(c != 0 && errno == EINTR);
+-+
+-+  return c;
+- }
+- 
+- struct new_console_context {
+diff --git a/pkgs/by-name/vl/vlock/package.nix b/pkgs/by-name/vl/vlock/package.nix
+deleted file mode 100644
+index a0d13df609a3..000000000000
+--- a/pkgs/by-name/vl/vlock/package.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pam,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "vlock";
+-  version = "2.2.2";
+-
+-  src = fetchurl {
+-    url = "mirror://debian/pool/main/v/vlock/vlock_${version}.orig.tar.gz";
+-    sha256 = "1b9gv7hmlb8swda5bn40lp1yki8b8wv29vdnhcjqfl6ir98551za";
+-  };
+-
+-  prePatch = ''
+-    sed -i -e '/INSTALL/ {
+-      s/-[og] [^ ]*//g; s/4711/755/
+-    }' Makefile modules/Makefile
+-  '';
+-
+-  patches = [ ./eintr.patch ];
+-
+-  configureFlags = [
+-    "VLOCK_GROUP=root"
+-    "ROOT_GROUP=root"
+-  ];
+-
+-  buildInputs = [ pam ];
+-
+-  meta = with lib; {
+-    description = "Virtual console locking program";
+-    license = licenses.gpl2Only;
+-    maintainers = [ ];
+-    platforms = platforms.linux;
+-    mainProgram = "vlock";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 58e7cf890438..5af8b4766357 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2402,6 +2402,7 @@ mapAliases {
+   vistafonts-cht = vista-fonts-cht; # Added 2025-02-03
+   vkBasalt = vkbasalt; # Added 2022-11-22
+   vkdt-wayland = vkdt; # Added 2024-04-19
++  vlock = throw "'vlock' has been removed due to lack of upstream maintenance"; # Added 2025-08-30
+   vmware-horizon-client = throw "'vmware-horizon-client' has been renamed to 'omnissa-horizon-client'"; # Added 2025-04-24
+   vocal = throw "'vocal' has been archived upstream. Consider using 'gnome-podcasts' or 'kasts' instead."; # Added 2025-04-12
+   void = throw "'void' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
