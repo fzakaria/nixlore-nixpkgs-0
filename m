@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cppcheck: 2.18.1 -> 2.18.3
-Date: Sat, 30 Aug 2025 22:17:23 +0000
-Message-ID: <438736.patch.901c4d710f24@nixpkgs.nixlore.dev>
-In-Reply-To: <438736@nixpkgs.nixlore.dev>
-References: <438736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash-clipboard: init at 0.4.0; init module
+Date: Sat, 30 Aug 2025 22:18:37 +0000
+Message-ID: <438722.rc2312131512@nixpkgs.nixlore.dev>
+In-Reply-To: <438722.rc2312126017@nixpkgs.nixlore.dev>
+References: <438722@nixpkgs.nixlore.dev> <438722.rc2312126017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438736/commits/901c4d710f24bc7279dd55af6324da3ef167ae8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438722#discussion_r2312131512
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cppcheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/stash-clipboard.nix b/nixos/modules/services/misc/stash-clipboard.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      enable = true;
+> +      description = "Stash clipboard manager daemon";
+> +      wantedBy = [ "graphical-session.target" ];
+> +      after = [ "graphical-session.target" ];
+> +      serviceConfig = {
+> +        ExecStart = "${getExe cfg.package} ${cfg.flags} watch";
+> +        Restart = "always";
+> +      };
 
-diff --git a/pkgs/by-name/cp/cppcheck/package.nix b/pkgs/by-name/cp/cppcheck/package.nix
-index e883e69ca0b8..58cd3ea21d74 100644
---- a/pkgs/by-name/cp/cppcheck/package.nix
-+++ b/pkgs/by-name/cp/cppcheck/package.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cppcheck";
--  version = "2.18.1";
-+  version = "2.18.3";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "danmar";
-     repo = "cppcheck";
-     tag = finalAttrs.version;
--    hash = "sha256-SWMjxMtdISAOxMWteouOzr8DeRpqn16OlPDhR0Yb3QQ=";
-+    hash = "sha256-c32dNM1tNN+Nqv5GmKHnAhWx8r9RTcv3FQ/+ROGurkw=";
-   };
- 
-   nativeBuildInputs = [
+i actually just installed the vendored file under the name stash-clipboard. However it doesn't seem to be working as you've shown. I've pushed my changes so you can have a look at what I've done. Are there any glaring issue here?
