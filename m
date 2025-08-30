@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sat, 30 Aug 2025 21:55:39 +0000
-Message-ID: <438686.rc2312126240@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.rc2312047011@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.rc2312047011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash-clipboard: init at 0.4.0; init module
+Date: Sat, 30 Aug 2025 21:55:40 +0000
+Message-ID: <438722.rc2312126246@nixpkgs.nixlore.dev>
+In-Reply-To: <438722.patch.559fff38d00f@nixpkgs.nixlore.dev>
+References: <438722@nixpkgs.nixlore.dev> <438722.patch.559fff38d00f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312126240
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438722#discussion_r2312126246
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,13 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> diff --git a/nixos/modules/services/misc/stash-clipboard.nix b/nixos/modules/services/misc/stash-clipboard.nix
+> @@ -0,0 +1,59 @@
 > [...]
->  Package upgrades with more extensive changes require more verbose commit messages.
->  
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> +## Merge conventions
-> +
-> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
->  Many pull requests don't make sense as a single commit anyway.
-> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [push directly to the contributor's branch](https://cli.github.com/manual/gh_pr_checkout) before merging.
+> +    filter = mkOption {
+> +      type = types.str;
+> +      default = "";
+> +      example = "(password|secret|api[_-]?key|token)[=: ]+[^\s]+";
+> +      description = ''
+> +        A regex filter to pass to stash.
+> +        Stash will not save any clipboard entries matching this filter.'';
+> +    };
 
-I think we should include a note about how checkouts made with `gh pr checkout` can not be pushed with `--force-with-lease`, meaning you need to do that sanity check yourself
+Might be safer to take a file here instead of asking people to commit possibly sensitive regrets (regexes) to their configuration.
