@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] last-resort: 16.000 -> 17.000
-Date: Sat, 30 Aug 2025 22:04:03 +0000
-Message-ID: <438731.patch.54c30e1f7bbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] habitat: 1.6.1244 -> 1.6.1245
+Date: Sat, 30 Aug 2025 22:04:04 +0000
+Message-ID: <438731.patch.6a2bfdf02a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/54c30e1f7bbb2465dc2947395a28880fe6c06c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/6a2bfdf02a2fa8dc837b832e23490e14c7f0c857
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/last-resort/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/habitat/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/last-resort/package.nix b/pkgs/by-name/la/last-resort/package.nix
-index fb1a4e5411c5..5c7821f1066f 100644
---- a/pkgs/by-name/la/last-resort/package.nix
-+++ b/pkgs/by-name/la/last-resort/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/ha/habitat/package.nix b/pkgs/by-name/ha/habitat/package.nix
+index d43f99862d36..882ec4cbe1df 100644
+--- a/pkgs/by-name/ha/habitat/package.nix
++++ b/pkgs/by-name/ha/habitat/package.nix
+@@ -13,16 +13,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "last-resort";
--  version = "16.000";
-+  version = "17.000";
+ rustPlatform.buildRustPackage rec {
+   pname = "habitat";
+-  version = "1.6.1244";
++  version = "1.6.1245";
  
-   src = fetchurl {
-     url = "https://github.com/unicode-org/last-resort-font/releases/download/${version}/LastResortHE-Regular.ttf";
--    hash = "sha256-YMSKv8BenyujNZnE3LpAEF0eznHTdh8LJvdaOLWxeJU=";
-+    hash = "sha256-OpNv4jeenhZKj5gZCVy/U9kwWi0IUy2b5bSW9L5FvN4=";
+   src = fetchFromGitHub {
+     owner = "habitat-sh";
+     repo = "habitat";
+     rev = version;
+-    hash = "sha256-BNrBhDNR8sIafC9mgfL+1Q8c6BbjpFgLBElusydY/2o=";
++    hash = "sha256-n2ylJSCXPnnPHadfZaRS/3vxtnvkXhiTzCyObK7hmEk=";
    };
  
-   dontUnpack = true;
+-  cargoHash = "sha256-U4m3KzlU7XambNdwsdFuI5QPv2Fkm7Dwe264SRdHLak=";
++  cargoHash = "sha256-JMIAHupv3da71j5ID5ZR0mD7ZLLj4ktIs0aQrdWi3jU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
