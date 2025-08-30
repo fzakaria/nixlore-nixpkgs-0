@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-jwt: 1.5 -> 1.5.1
-Date: Sat, 30 Aug 2025 06:53:47 +0000
-Message-ID: <438530.patch.a805c660deaf@nixpkgs.nixlore.dev>
-In-Reply-To: <438530@nixpkgs.nixlore.dev>
-References: <438530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gamescope: 3.16.14.2 -> 3.16.15
+Date: Sat, 30 Aug 2025 06:58:22 +0000
+Message-ID: <438531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438530/commits/a805c660deaf631690f0f17397d152291ad07c8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438531
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpp-jwt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/ValveSoftware/gamescope/compare/3.16.14.2...3.16.15
 
-diff --git a/pkgs/by-name/cp/cpp-jwt/package.nix b/pkgs/by-name/cp/cpp-jwt/package.nix
-index 05dc6730104f..09f78320572f 100644
---- a/pkgs/by-name/cp/cpp-jwt/package.nix
-+++ b/pkgs/by-name/cp/cpp-jwt/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-jwt";
--  version = "1.5";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "arun11299";
-     repo = "cpp-jwt";
-     rev = "v${version}";
--    sha256 = "sha256-l1FevNhGX7vouKmGh/ypCcmZQLMpHJ4JFUp5dnNMEwg=";
-+    sha256 = "sha256-TyLYTk7vlpNmYJxaH9zhGwFvv1BEcShTDr7JYfgu6f0=";
-   };
- 
-   cmakeFlags = [
+The tag is older, but the code is slightly newer, and has some minor UX fixes.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438531
+base-commit: feaea38332686b0774fc1edcce6e6d0940099dd4
