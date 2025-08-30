@@ -1,110 +1,113 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] lxde: remove scope
-Date: Sat, 30 Aug 2025 22:36:06 +0000
-Message-ID: <438741.patch.e85dba0ea924@nixpkgs.nixlore.dev>
-In-Reply-To: <438741@nixpkgs.nixlore.dev>
-References: <438741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python313Packages.i3ipc: fix build, refactor
+Date: Sat, 30 Aug 2025 22:38:20 +0000
+Message-ID: <438729.c3239585395@nixpkgs.nixlore.dev>
+In-Reply-To: <438729@nixpkgs.nixlore.dev>
+References: <438729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438741/commits/e85dba0ea9241d69b823291a79ff5bf254436f38
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438729#issuecomment-3239585395
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md |  2 ++
- pkgs/desktops/lxde/default.nix       | 26 --------------------------
- pkgs/top-level/aliases.nix           | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 --
- 4 files changed, 21 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/desktops/lxde/default.nix
+## `nixpkgs-review` result for [#438729](https://github.com/NixOS/nixpkgs/pull/438729)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index a62e6bc0c001..a1498103e622 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -110,6 +110,8 @@
- 
- - [private-gpt](https://github.com/zylon-ai/private-gpt) service has been removed by lack of maintenance upstream.
- 
-+- `lxde` scope has been removed, and its packages have been moved the top-level.
-+
- ## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/pkgs/desktops/lxde/default.nix b/pkgs/desktops/lxde/default.nix
-deleted file mode 100644
-index 80fe6384b877..000000000000
---- a/pkgs/desktops/lxde/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--}:
--
--lib.makeScope pkgs.newScope (
--  self: with self; {
--
--    gtk2-x11 = throw "'lxde.gtk2-x11' has been removed. Use 'gtk2-x11' directly."; # added 2025-08-31
--
--    lxappearance = throw "'lxappearance' has been moved to top-level."; # added 2025-08-31
--
--    lxappearance-gtk2 = throw "'lxappearance-gtk2' has been moved to top-level."; # added 2025-08-31
--
--    lxmenu-data = throw "'lxmenu-data' has been moved to top-level."; # added 2025-08-31
--
--    lxpanel = throw "'lxpanel' has been moved to top-level."; # added 2025-08-31
--
--    lxrandr = throw "'lxrandr' has been moved to top-level."; # added 2025-08-31
--
--    lxsession = throw "'lxsession' has been moved to top-level."; # added 2025-08-31
--
--    lxtask = throw "'lxtask' has been moved to top-level."; # added 2025-08-31
--  }
--)
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 06decd7bd8db..9c4238a8848f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1471,6 +1471,25 @@ mapAliases {
-   lumail = throw "'lumail' has been removed since its upstream is unavailable"; # Added 2025-05-07
-   lv_img_conv = throw "'lv_img_conv' has been removed from nixpkgs as it is broken"; # Added 2024-06-18
-   lxd = lib.warnOnInstantiate "lxd has been renamed to lxd-lts" lxd-lts; # Added 2024-04-01
-+
-+  lxde = {
-+    gtk2-x11 = throw "'lxde.gtk2-x11' has been removed. Use 'gtk2-x11' directly.";
-+
-+    lxappearance = throw "'lxappearance' has been moved to top-level. Use 'lxappearance' directly"; # added 2025-08-31
-+
-+    lxappearance-gtk2 = throw "'lxappearance-gtk2' has been moved to top-level. Use 'lxappearance-gtk2' directly"; # added 2025-08-31
-+
-+    lxmenu-data = throw "'lxmenu-data' has been moved to top-level. Use 'lxmenu-data' directly"; # added 2025-08-31
-+
-+    lxpanel = throw "'lxpanel' has been moved to top-level. Use 'lxpanel' directly"; # added 2025-08-31
-+
-+    lxrandr = throw "'lxrandr' has been moved to top-level. Use 'lxrandr' directly"; # added 2025-08-31
-+
-+    lxsession = throw "'lxsession' has been moved to top-level. Use 'lxsession' directly"; # added 2025-08-31
-+
-+    lxtask = throw "'lxtask' has been moved to top-level. Use 'lxtask' directly"; # added 2025-08-31
-+  };
-+
-   lxd-unwrapped = lib.warnOnInstantiate "lxd-unwrapped has been renamed to lxd-unwrapped-lts" lxd-unwrapped-lts; # Added 2024-04-01
-   lxdvdrip = throw "'lxdvdrip' has been removed due to lack of upstream maintenance."; # Added 2025-06-09
-   lzma = throw "'lzma' has been renamed to/replaced by 'xz'"; # Converted to throw 2024-10-17
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be2f0d876c39..f5debb8cafa4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14421,8 +14421,6 @@ with pkgs;
- 
-   ### DESKTOPS/LXDE
- 
--  lxde = recurseIntoAttrs (callPackage ../desktops/lxde { });
--
-   lxappearance-gtk2 = callPackage ../by-name/lx/lxappearance/package.nix {
-     gtk2 = gtk2-x11;
-     withGtk3 = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438729`
+Commit: [`4f6020baa6f23fc4fb411dec66b10e71e5db7f4f`](https://github.com/NixOS/nixpkgs/commit/4f6020baa6f23fc4fb411dec66b10e71e5db7f4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f6020baa6f23fc4fb411dec66b10e71e5db7f4f..pull/438729/head))
+Merge: [`d17fc173cdc3f057b43bdadb7bed3bafa17bb4c2`](https://github.com/NixOS/nixpkgs/commit/d17fc173cdc3f057b43bdadb7bed3bafa17bb4c2)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/17349309678
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 39 packages built:
+
+- autotiling
+- autotiling.dist
+- flashfocus
+- flashfocus.dist
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-resurrect
+- i3-resurrect.dist
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- kitti3
+- kitti3.dist
+- nwg-displays
+- nwg-displays.dist
+- nwg-panel
+- nwg-panel.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- powerline (python313Packages.powerline)
+- powerline.dist (python313Packages.powerline.dist)
+- python312Packages.i3ipc
+- python312Packages.i3ipc.dist
+- python312Packages.powerline
+- python312Packages.powerline.dist
+- python312Packages.py3status
+- python312Packages.py3status.dist
+- python313Packages.i3ipc
+- python313Packages.i3ipc.dist
+- python313Packages.py3status
+- python313Packages.py3status.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- sway-assign-cgroups
+- sway-contrib.inactive-windows-transparency
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 39 packages built:
+
+- autotiling
+- autotiling.dist
+- flashfocus
+- flashfocus.dist
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-resurrect
+- i3-resurrect.dist
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- kitti3
+- kitti3.dist
+- nwg-displays
+- nwg-displays.dist
+- nwg-panel
+- nwg-panel.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- powerline (python313Packages.powerline)
+- powerline.dist (python313Packages.powerline.dist)
+- python312Packages.i3ipc
+- python312Packages.i3ipc.dist
+- python312Packages.powerline
+- python312Packages.powerline.dist
+- python312Packages.py3status
+- python312Packages.py3status.dist
+- python313Packages.i3ipc
+- python313Packages.i3ipc.dist
+- python313Packages.py3status
+- python313Packages.py3status.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- sway-assign-cgroups
+- sway-contrib.inactive-windows-transparency
