@@ -1,17 +1,27 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensearch-py: fix build by cherrypicking upstream fix commit
-Date: Sat, 30 Aug 2025 05:48:58 +0000
-Message-ID: <437778.c3238977384@nixpkgs.nixlore.dev>
-In-Reply-To: <437778@nixpkgs.nixlore.dev>
-References: <437778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libapparmor: init from pkgs.libapparmor
+Date: Sat, 30 Aug 2025 07:23:41 +0000
+Message-ID: <437919.c3239026768@nixpkgs.nixlore.dev>
+In-Reply-To: <437919@nixpkgs.nixlore.dev>
+References: <437919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437778#issuecomment-3238977384
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437919#issuecomment-3239026768
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86)` needs to become `++ lib.optionals stdenv.hostPlatform.isDarwin`
+## `nixpkgs-review` result
 
-Thanks @sarahec, fixed in latest iteration.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437919`
+Commit: `6fceaa2ad5fb40a7b0dbed1fba92dce1988f3f55`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.libapparmor
