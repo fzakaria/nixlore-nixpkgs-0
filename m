@@ -1,55 +1,54 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-vscode.theme-tomorrowkit: drop
-Date: Sat, 30 Aug 2025 00:25:46 +0000
-Message-ID: <438448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ms-vscode.theme-tomorrowkit: drop
+Date: Sat, 30 Aug 2025 00:25:47 +0000
+Message-ID: <438448.patch.9ee239da66e8@nixpkgs.nixlore.dev>
+In-Reply-To: <438448@nixpkgs.nixlore.dev>
+References: <438448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438448/commits/9ee239da66e85f43510703de2839c5f98400e56b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It hasn’t been updated for many years, and it still has an incorrect VS Code version constraint of 0.10.x.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../editors/vscode/extensions/default.nix       | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438448
-base-commit: a2939a55be7684222dc652249ea33505f6927ca4
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 205276584175..f99f42b4fcf9 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3481,22 +3481,6 @@ let
+         };
+       };
+ 
+-      ms-vscode.theme-tomorrowkit = buildVscodeMarketplaceExtension {
+-        mktplcRef = {
+-          name = "Theme-TomorrowKit";
+-          publisher = "ms-vscode";
+-          version = "0.1.4";
+-          hash = "sha256-qakwJWak+IrIeeVcMDWV/fLPx5M8LQGCyhVt4TS/Lmc=";
+-        };
+-        meta = {
+-          description = "Additional Tomorrow and Tomorrow Night themes for VS Code. Based on the TextMate themes";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-vscode.Theme-TomorrowKit";
+-          homepage = "https://github.com/microsoft/vscode-themes";
+-          license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.ratsclub ];
+-        };
+-      };
+-
+       ms-vscode-remote.remote-containers = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "remote-containers";
+@@ -5621,6 +5605,7 @@ let
+     mgt19937.typst-preview = throw "The features of 'typst-preview' have been consolidated to 'tinymist', an all-in-one language server for typst"; # Added 2024-07-07
+     ms-vscode.go = throw "ms-vscode.go is deprecated in favor of golang.go"; # Added 2024-05-29
+     ms-vscode.PowerShell = throw "ms-vscode.PowerShell is deprecated in favor of super.ms-vscode.powershell"; # Added 2024-05-29
++    ms-vscode.theme-tomorrowkit = throw "ms-vscode.theme-tomorrowkit is deprecated"; # Added 2025-08-30
+     rioj7.commandOnAllFiles = throw "rioj7.commandOnAllFiles is deprecated in favor of rioj7.commandonallfiles"; # Added 2024-05-29
+     WakaTime.vscode-wakatime = throw "WakaTime.vscode-wakatime is deprecated in favor of wakatime.vscode-wakatime"; # Added 2024-05-29
+   };
