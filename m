@@ -1,57 +1,90 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumi: 3.190.0 -> 3.192.0
-Date: Sat, 30 Aug 2025 03:16:36 +0000
-Message-ID: <438505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pulumi: update for protobuf5 and fix tests
+Date: Sat, 30 Aug 2025 03:16:37 +0000
+Message-ID: <438505.patch.82f16b6b6faa@nixpkgs.nixlore.dev>
+In-Reply-To: <438505@nixpkgs.nixlore.dev>
+References: <438505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438505/commits/82f16b6b6faae0bbe4ab0165324f8a748f86179c
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pulumi/pulumi/compare/v3.190.0...v3.192.0
-
-Also fixes Python package that works with protobuf5 after [v3.190.0](https://github.com/NixOS/nixpkgs/pull/430029) (see https://github.com/pulumi/pulumi/issues/16828).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pu/pulumi/package.nix                 | 11 +++++------
+ pkgs/development/python-modules/pulumi/default.nix | 14 +++++++++++---
+ 2 files changed, 16 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438505
-base-commit: b210727f2f7dc2b207ce60802d640cb1529f0da8
+diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
+index 088bb4e1a1f4..ea2e39408c2b 100644
+--- a/pkgs/by-name/pu/pulumi/package.nix
++++ b/pkgs/by-name/pu/pulumi/package.nix
+@@ -156,18 +156,17 @@ buildGoModule rec {
+         version = "v${version}";
+         command = "PULUMI_SKIP_UPDATE_CHECK=1 pulumi version";
+       };
++
+       # Test building packages that reuse our version and src.
+       inherit (pulumiPackages) pulumi-go pulumi-nodejs pulumi-python;
+-      # Pulumi currently requires protobuf4, but Nixpkgs defaults to a newer
+-      # version. Test that we can actually build the package with protobuf4.
+-      # https://github.com/pulumi/pulumi/issues/16828
+-      # https://github.com/NixOS/nixpkgs/issues/351751#issuecomment-2462163436
+-      pythonPackage =
++      pythonPackage = python3Packages.pulumi;
++      pythonPackageProtobuf5 =
+         (python3Packages.overrideScope (
+           final: _: {
+-            protobuf = final.protobuf4;
++            protobuf = final.protobuf5;
+           }
+         )).pulumi;
++
+       pulumiTestHookShellcheck = testers.shellcheck {
+         name = "pulumi-test-hook-shellcheck";
+         src = ./extra/pulumi-test-hook.sh;
+diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
+index b0bf59d45c62..1d14aa2d186d 100644
+--- a/pkgs/development/python-modules/pulumi/default.nix
++++ b/pkgs/development/python-modules/pulumi/default.nix
+@@ -54,6 +54,7 @@ buildPythonPackage {
+   ];
+ 
+   pythonRelaxDeps = [
++    "protobuf"
+     "grpcio"
+     "pip"
+     "semver"
+@@ -66,11 +67,20 @@ buildPythonPackage {
+     pulumi-python
+   ];
+ 
++  disabledTestPaths = [
++    # TODO: remove disabledTestPaths once the test is fixed upstream.
++    # https://github.com/pulumi/pulumi/pull/19080#discussion_r2309611222
++    "lib/test/provider/experimental/test_property_value.py::test_nesting"
++  ];
++
+   # https://github.com/pulumi/pulumi/blob/0acaf8060640fdd892abccf1ce7435cd6aae69fe/sdk/python/scripts/test_fast.sh#L10-L11
+   # https://github.com/pulumi/pulumi/blob/0acaf8060640fdd892abccf1ce7435cd6aae69fe/sdk/python/scripts/test_fast.sh#L16
+   installCheckPhase = ''
+     runHook preInstallCheck
+-    ${python.executable} -m pytest --junit-xml= --ignore=lib/test/automation lib/test
++    declare -a _disabledTestPathsArray
++    concatTo _disabledTestPathsArray disabledTestPaths
++    ${python.executable} -m pytest --junit-xml= --ignore=lib/test/automation lib/test \
++      "''${_disabledTestPathsArray[@]/#/--deselect=}"
+     pushd lib/test_with_mocks
+     ${python.executable} -m pytest --junit-xml=
+     popd
+@@ -86,8 +96,6 @@ buildPythonPackage {
+     description = "Modern Infrastructure as Code. Any cloud, any language";
+     homepage = "https://www.pulumi.com";
+     license = lib.licenses.asl20;
+-    # https://github.com/pulumi/pulumi/issues/16828
+-    broken = lib.versionAtLeast protobuf.version "5";
+     maintainers = with lib.maintainers; [
+       teto
+       tie
