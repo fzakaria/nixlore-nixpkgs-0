@@ -1,75 +1,112 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_case?= =?utf-8?q?_of_non-matching_v=E2=80=A6?=
-Date: Sat, 30 Aug 2025 09:21:48 +0000
-Message-ID: <438558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/types: check headError in merge v1
+Date: Sat, 30 Aug 2025 09:21:49 +0000
+Message-ID: <438558.patch.98a230315345@nixpkgs.nixlore.dev>
+In-Reply-To: <438558@nixpkgs.nixlore.dev>
+References: <438558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558/commits/98a2303153455a064f8d6326c14cbdb545f089dc
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/438459 a regression introduced by #391544
-
-cc @eclairevoyant feel free to test and approve if this solves your problem.
-
-Example of the warning
-```nix-repl
-nix-repl> nixos.config.services.printing.cups-pdf.instances.pdf.settings
-evaluation warning: See https://github.com/NixOS/nixpkgs/issues/438825. If you are the maintainer of this module please fix the followin issue:
-                    The option `services.printing.cups-pdf.instances.pdf.settings` is neither a value of type `signed integer or string or absolute path` nor `package`, Definition values:
-                    - In `example.nix':
-                        {
-                          UserUMask = "0033";
-                        }
-{
-  AnonDirName = "/var/spool/cups-pdf-pdf/anonymous";
-  Anonuser = "root";
-  GhostScript = "/nix/store/lin169x3s56razcp2j6z31nic7h1m07s-ghostscript-with-X-10.05.1/bin/gs";
-  Out = "/var/spool/cups-pdf-pdf/users/\${USER}";
-  Spool = "/var/spool/cups-pdf-pdf/spool";
-  UserUMask = "0033";
-}
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+types.either needs special handling for backwards compatibility
+Previous wrong usages in freeformType silently accepted any value
 ---
+ lib/types.nix | 32 ++++++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438558
-base-commit: 6cfbaf0be9248c3695d09f6bb949426ce8a1f1c8
+diff --git a/lib/types.nix b/lib/types.nix
+index 6b51f9254a00..33acd09f1304 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -106,6 +106,14 @@ let
+     in
+     if invalidDefs != [ ] then { message = "Definition values: ${showDefs invalidDefs}"; } else null;
+ 
++  # Compat helper for merge to safely access the .value of merge.v2
++  checkHeadError =
++    loc: descr: checkedAndMerged:
++    if checkedAndMerged.headError or null != null then
++      throw "A definition for option `${showOption loc}' is not of type `${descr}'. TypeError: ${checkedAndMerged.headError.message}"
++    else
++      checkedAndMerged.value;
++
+   outer_types = rec {
+     isType = type: x: (x._type or "") == type;
+ 
+@@ -715,7 +723,7 @@ let
+           merge = {
+             __functor =
+               self: loc: defs:
+-              (self.v2 { inherit loc defs; }).value;
++              checkHeadError loc description (self.v2 { inherit loc defs; });
+             v2 =
+               { loc, defs }:
+               let
+@@ -828,7 +836,7 @@ let
+           merge = {
+             __functor =
+               self: loc: defs:
+-              (self.v2 { inherit loc defs; }).value;
++              checkHeadError loc description (self.v2 { inherit loc defs; });
+             v2 =
+               { loc, defs }:
+               let
+@@ -1252,7 +1260,7 @@ let
+           merge = {
+             __functor =
+               self: loc: defs:
+-              (self.v2 { inherit loc defs; }).value;
++              checkHeadError loc description (self.v2 { inherit loc defs; });
+             v2 =
+               { loc, defs }:
+               let
+@@ -1417,7 +1425,16 @@ let
+           merge = {
+             __functor =
+               self: loc: defs:
+-              (self.v2 { inherit loc defs; }).value;
++              let
++                cm = (self.v2 { inherit loc defs; });
++              in
++              if cm.headError ? fallback then
++                lib.warn (
++                  cm.headError.message
++                  + "\nIf you are the module maintainer, please fix the type. This will be turned into an error after 26.05"
++                ) cm.headError.fallback
++              else
++                checkHeadError loc description cm;
+             v2 =
+               { loc, defs }:
+               let
+@@ -1452,6 +1469,9 @@ let
+                       };
+                       headError = {
+                         message = "The option `${showOption loc}` is neither a value of type `${t1.description}` nor `${t2.description}`, Definition values: ${showDefs defs}";
++                        # Specific for either, to ease migrations
++                        # until 26.05 this is a warning, afterwards it will be removed
++                        fallback = mergeOneOption loc defs;
+                       };
+                       value = abort "(t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type.";
+                     };
+@@ -1501,7 +1521,7 @@ let
+           merge = {
+             __functor =
+               self: loc: defs:
+-              (self.v2 { inherit loc defs; }).value;
++              checkHeadError loc description (self.v2 { inherit loc defs; });
+             v2 =
+               { loc, defs }:
+               let
+@@ -1568,7 +1588,7 @@ let
+             merge = {
+               __functor =
+                 self: loc: defs:
+-                (self.v2 { inherit loc defs; }).value;
++                checkHeadError loc elemType.description (self.v2 { inherit loc defs; });
+               v2 =
+                 { loc, defs }:
+                 let
