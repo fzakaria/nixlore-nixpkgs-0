@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] protoc-gen-go: 1.36.8 -> 1.36.9
-Date: Sat, 30 Aug 2025 22:04:02 +0000
-Message-ID: <438731.patch.f808bd264ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] last-resort: 16.000 -> 17.000
+Date: Sat, 30 Aug 2025 22:04:03 +0000
+Message-ID: <438731.patch.54c30e1f7bbb@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/f808bd264ef65e6fb0efc986878e52d918395d72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/54c30e1f7bbb2465dc2947395a28880fe6c06c6d
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/protoc-gen-go/package.nix | 4 ++--
+ pkgs/by-name/la/last-resort/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/protoc-gen-go/package.nix b/pkgs/by-name/pr/protoc-gen-go/package.nix
-index d14b5cbd2c5d..97f6e31f48a6 100644
---- a/pkgs/by-name/pr/protoc-gen-go/package.nix
-+++ b/pkgs/by-name/pr/protoc-gen-go/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/la/last-resort/package.nix b/pkgs/by-name/la/last-resort/package.nix
+index fb1a4e5411c5..5c7821f1066f 100644
+--- a/pkgs/by-name/la/last-resort/package.nix
++++ b/pkgs/by-name/la/last-resort/package.nix
+@@ -6,11 +6,11 @@
  
- buildGoModule rec {
-   pname = "protoc-gen-go";
--  version = "1.36.8";
-+  version = "1.36.9";
+ stdenvNoCC.mkDerivation rec {
+   pname = "last-resort";
+-  version = "16.000";
++  version = "17.000";
  
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "protobuf-go";
-     rev = "v${version}";
--    hash = "sha256-uDgLBqeyTQavcCF+wcLsc/7VCaOvPPLVGt9isw4O0R8=";
-+    hash = "sha256-//2U57dTDCxEABVQG/2Wc15huH5DZMPb9V9S8fyjRjs=";
+   src = fetchurl {
+     url = "https://github.com/unicode-org/last-resort-font/releases/download/${version}/LastResortHE-Regular.ttf";
+-    hash = "sha256-YMSKv8BenyujNZnE3LpAEF0eznHTdh8LJvdaOLWxeJU=";
++    hash = "sha256-OpNv4jeenhZKj5gZCVy/U9kwWi0IUy2b5bSW9L5FvN4=";
    };
  
-   vendorHash = "sha256-nGI/Bd6eMEoY0sBwWEtyhFowHVvwLKjbT4yfzFz6Z3E=";
+   dontUnpack = true;
