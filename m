@@ -1,23 +1,54 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: disable audit when cross-compiling from darwin
-Date: Sat, 30 Aug 2025 22:19:04 +0000
-Message-ID: <438635.c3239578514@nixpkgs.nixlore.dev>
-In-Reply-To: <438635@nixpkgs.nixlore.dev>
-References: <438635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librasterlite2: fix build
+Date: Sat, 30 Aug 2025 22:19:45 +0000
+Message-ID: <438737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438635#issuecomment-3239578514
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438737
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does systemd deal with this?
+Fix https://hydra.nixos.org/build/305803840
 
-The `linux-pam` package includes `systemdLibs` (`systemdMinimal`) which disables `withAudit`.
+## Things done
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-> this fails, because linux headers are in buildInputs while this requires them on nativeBuildInputs (which doesn't work because linuxHeaders are unsupported on darwin...)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Exactly. See also issue https://github.com/linux-audit/audit-userspace/issues/315
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Since `gen_tables` is supposed to execute at build time and it depends on linux headers, we can only build `audit` on the linux platform. So cross-compilation is broken without replacing codegen. The only thing we can do is disable audit when cross-compiling, or _maybe_ pre-generate the tables in the source tree (probably not worth the maintenance headache).
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438737
+base-commit: 1ff03918f975e160e284b0b3fb6dd7d4fc892d97
