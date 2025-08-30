@@ -1,50 +1,55 @@
-From: "botnk" <github-botnk@korz.dev>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.201.6 -> 0.201.8
+Subject: [PATCH 1/1] dnscontrol: 4.23.0 -> 4.24.0
 Date: Sat, 30 Aug 2025 01:26:31 +0000
-Message-ID: <438462.patch.604f22e0304b@nixpkgs.nixlore.dev>
-In-Reply-To: <438462@nixpkgs.nixlore.dev>
-References: <438462@nixpkgs.nixlore.dev>
+Message-ID: <438463.patch.b2774b3bd684@nixpkgs.nixlore.dev>
+In-Reply-To: <438463@nixpkgs.nixlore.dev>
+References: <438463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438462/commits/604f22e0304b679e96edd9f47cbbfc4d513a3751
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438463/commits/b2774b3bd684209f0ef10a74b31ec3a745720c94
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v0.201.8
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/StackExchange/dnscontrol/compare/v4.23.0...v4.24.0
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 14dc685172c4..3c91d8bfea8c 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -99,7 +99,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.201.6";
-+  version = "0.201.8";
+Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v4.24.0
+---
+ pkgs/by-name/dn/dnscontrol/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/dn/dnscontrol/package.nix b/pkgs/by-name/dn/dnscontrol/package.nix
+index f32409a95402..5acd2f141f8b 100644
+--- a/pkgs/by-name/dn/dnscontrol/package.nix
++++ b/pkgs/by-name/dn/dnscontrol/package.nix
+@@ -1,24 +1,24 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+   installShellFiles,
+   testers,
+   dnscontrol,
+ }:
  
-   outputs = [
-     "out"
-@@ -112,7 +112,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d1B04N5KS34ghUHOhStkCMZZosQe2yG2cu88KVxujKY=";
-+    hash = "sha256-y7pWGdq7r675JnBFQwcB4QLn/0aFxpkwK7CjX0Ox+lk=";
+-buildGoModule rec {
++buildGo125Module rec {
+   pname = "dnscontrol";
+-  version = "4.23.0";
++  version = "4.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "StackExchange";
+     repo = "dnscontrol";
+     tag = "v${version}";
+-    hash = "sha256-Jaa+geO2836kQHTRhaQru367iQvqac6sgnpL9244dkw=";
++    hash = "sha256-DAH6XpRZz6KnkUYcQVWqLc3GP//dgojYH5AUvJ/X7v8=";
    };
  
-   patches = [
-@@ -138,7 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         --replace-fail "inner.redirect(policy)" "inner.redirect_policy(policy)"
-     '';
+-  vendorHash = "sha256-PbOqi9vfz46lwoP3aUPl/JKDJtYYF7IwnN9lppZ8KYA=";
++  vendorHash = "sha256-lY4E0ediBPsOXL/1KKu0QeYC0llswzYYV4JvtxMQ+PE=";
  
--  cargoHash = "sha256-npuNvJUN9ENNB1G8kwcz8dRdFoLBJ/UgQHd+9ojW8PI=";
-+  cargoHash = "sha256-20pOYcodc2jflxibY0I0+SSC1FTxB8Jw03kcihCnBOY=";
+   nativeBuildInputs = [ installShellFiles ];
  
-   nativeBuildInputs = [
-     cmake
