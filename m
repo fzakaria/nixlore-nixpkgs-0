@@ -1,36 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/memos: init module
-Date: Sat, 30 Aug 2025 17:08:21 +0000
-Message-ID: <426687.rc2312026314@nixpkgs.nixlore.dev>
-In-Reply-To: <426687.rc2312025285@nixpkgs.nixlore.dev>
-References: <426687@nixpkgs.nixlore.dev> <426687.rc2312025285@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 17:08:22 +0000
+Message-ID: <426687.rc2312026317@nixpkgs.nixlore.dev>
+In-Reply-To: <426687.rc2311871202@nixpkgs.nixlore.dev>
+References: <426687@nixpkgs.nixlore.dev> <426687.rc2311871202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2312026314
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2312026317
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
-> @@ -0,0 +1,197 @@
+> @@ -0,0 +1,192 @@
 > [...]
+> +  cfg = config.services.memos;
+> +in
+> +{
+> +  options.services.memos = {
+> +    enable = lib.mkEnableOption "Memos note-taking";
+> +    package = lib.mkPackageOption pkgs "memos" { };
 > +
-> +    user = lib.mkOption {
-> +      type = lib.types.str;
-> +      description = ''
-> +        The user to run Memos as.
-> +
-> +        ::: {.note}
-> +        If changing the default value, **You** are responsible of creating the corresponding user with {option}`users.users`.
+> +    openFirewall = lib.mkEnableOption "opening the ports in the firewall";
 
-Also, IMO it is _usually_ better to use clickable links for option references:
-
-```suggestion
-        If changing the default value, **You** are responsible of creating the corresponding user with [](#opt-users.users).
-```
-
-Which will link to [users.users](https://nixos.org/manual/nixos/unstable/options#opt-users.users).
-
-IIUC, we _usually_ let the docs renderer auto-fill the link text when referencing options, although I think some people advocate for being explicit so that you get `` `code` ``/`{option}` formatting? \
-I.e. ``[{option}`users.users`](#opt-users.users)`` -> [`users.users`](https://nixos.org/manual/nixos/unstable/options#opt-users.users)?
+I'm not a fan of, by default, opening the ports of the firewall for the service : this could lead to an uncontrolled opened port on a server if you aren't careful. As this is a webapp, most of the time it will be behind a reverse proxy to be handled by something else, thus avoiding the need to open the port to the internet, as `127.0.0.1` is always permitted in the firewall. I'm of course opened to discussion about this !
