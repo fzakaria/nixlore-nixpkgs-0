@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackage.linear-tests: disable flaky (?) test suite
-Date: Sat, 30 Aug 2025 12:21:04 +0000
-Message-ID: <438602.r3171022556@nixpkgs.nixlore.dev>
-In-Reply-To: <438602@nixpkgs.nixlore.dev>
-References: <438602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/postgresql-backup: do not enable assertions when module is disabled
+Date: Sat, 30 Aug 2025 12:27:12 +0000
+Message-ID: <438605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438602#pullrequestreview-3171022556
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #437168.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438605
+base-commit: 9c9a90449133bfc2d19feff96c612c28e56d7edd
