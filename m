@@ -1,62 +1,36 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nuspell: move to by-name, add withDict wrapper, finalAttrs
-Date: Sat, 30 Aug 2025 22:03:55 +0000
-Message-ID: <438731@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] karabiner-elements: 15.4.0 -> 15.5.0
+Date: Sat, 30 Aug 2025 22:03:56 +0000
+Message-ID: <438731.patch.e0ba61e2773a@nixpkgs.nixlore.dev>
+In-Reply-To: <438731@nixpkgs.nixlore.dev>
+References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/e0ba61e2773af6517a8f665521636535b3e5ab99
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-1. rec -> finalAttrs
-2. Remove `with lib;`
-3. Add ctestCheckHook
-4. strictDeps = true
-5. Add `nuspell.withDicts` wrapper to bring nuspell in line with the Hunspell package
-6. Add backwards compatible warning in top-level about the previous wrapper
-7. Add pkgConfigModules
-8. Add cmake and pkg-config tests
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ka/karabiner-elements/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438731
-base-commit: 8481fd7c9615c2ddc1036b2e1179e5ce4d4357b4
+diff --git a/pkgs/by-name/ka/karabiner-elements/package.nix b/pkgs/by-name/ka/karabiner-elements/package.nix
+index 9d38473ed99d..1377ccd15a08 100644
+--- a/pkgs/by-name/ka/karabiner-elements/package.nix
++++ b/pkgs/by-name/ka/karabiner-elements/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karabiner-elements";
+-  version = "15.4.0";
++  version = "15.5.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v${finalAttrs.version}/Karabiner-Elements-${finalAttrs.version}.dmg";
+-    hash = "sha256-VOIi5TPOp71o59vSxNztiZgseAA9Dqd8bC/8UhpFzKE=";
++    hash = "sha256-96NQxmnU1W/g2O1Ll7qsslclFzsBPnHDJ+hmNpaUUXA=";
+   };
+ 
+   outputs = [
