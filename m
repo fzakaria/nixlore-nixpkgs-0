@@ -1,49 +1,51 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.essentials: fix build
-Date: Sat, 30 Aug 2025 01:48:48 +0000
-Message-ID: <438472.patch.485644162524@nixpkgs.nixlore.dev>
-In-Reply-To: <438472@nixpkgs.nixlore.dev>
-References: <438472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.688 -> 0.689
+Date: Sat, 30 Aug 2025 01:48:49 +0000
+Message-ID: <438465.c3238848629@nixpkgs.nixlore.dev>
+In-Reply-To: <438465@nixpkgs.nixlore.dev>
+References: <438465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438472/commits/485644162524d2b6e0c93bc774ce1750d342a6d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438465#issuecomment-3238848629
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/essentials/default.nix            | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/essentials/default.nix b/pkgs/development/python-modules/essentials/default.nix
-index 9854a018afae..8e56431ef390 100644
---- a/pkgs/development/python-modules/essentials/default.nix
-+++ b/pkgs/development/python-modules/essentials/default.nix
-@@ -1,7 +1,9 @@
- {
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
-+  hatchling,
-+  pydantic,
-+  pytest-asyncio,
-   pytestCheckHook,
-   stdenv,
-   lib,
-@@ -18,9 +20,13 @@ buildPythonPackage rec {
-     hash = "sha256-wOZ0y6sAPEy2MgcwmM9SjnULe6oWlVuNeC7Zl070CK4=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ hatchling ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pydantic
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # time.sleep(0.01) can be up to 0.05s on darwin
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438465`
+Commit: [`8753fc044817eb97012267d50781e942c96a967c`](https://github.com/NixOS/nixpkgs/commit/8753fc044817eb97012267d50781e942c96a967c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8753fc044817eb97012267d50781e942c96a967c..pull/438465/head))
+Merge: [`a26f3a24f68707ea9701ba389989e0a12f82f102`](https://github.com/NixOS/nixpkgs/commit/a26f3a24f68707ea9701ba389989e0a12f82f102)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17337691440
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- luau
