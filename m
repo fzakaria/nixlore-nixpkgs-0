@@ -1,41 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-2 -> 7.1.2-3
-Date: Sat, 30 Aug 2025 21:38:06 +0000
-Message-ID: <438723.patch.ebd488603d81@nixpkgs.nixlore.dev>
-In-Reply-To: <438723@nixpkgs.nixlore.dev>
-References: <438723@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/8]_[Backport_release-25.05]_h2o:_2.3.0.20250430_?= =?utf-8?q?=E2=86=92_2.3.0-rolling-2025-08-22?=
+Date: Sat, 30 Aug 2025 21:40:46 +0000
+Message-ID: <438724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438723/commits/ebd488603d8158a9054037e028ab7acd833ec3da
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438724
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-2...7.1.2-3
+Manual backport of #408614 #424618 #433400 #435772 to `release-25.05`.
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+These should all be stable, non-breaking changes: see https://discourse.nixos.org/t/unstable-stable-versioning-semantics-for-trunk-based-maintainence-mode-packages/68103.
+
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 5eb50ac2ef42..c5056d2b5f81 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-2";
-+  version = "7.1.2-3";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-bQzHZGTr3dl8G7cMSjC5Is+H/7pnRtqgp/rvYZeJDu0=";
-+    hash = "sha256-L4apUdF1VJXSVqWAyjYFG/4qDJoJ0ObmSOpd90kqXsU=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/438724
+base-commit: ef80e28a7786ff6229fc9bb9ea43820543937a95
