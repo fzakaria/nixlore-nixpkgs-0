@@ -1,42 +1,132 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] kubectl-df-pv: 0.3.0 -> 0.4.1
-Date: Sat, 30 Aug 2025 22:04:54 +0000
-Message-ID: <438731.patch.7079b57337fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] treewide: adopt astronomy packages maintained by hjones2199
+Date: Sat, 30 Aug 2025 22:04:55 +0000
+Message-ID: <438731.patch.20d20e73f5f4@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/7079b57337fd6c24274cd7275d1f1766fe0a2b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/20d20e73f5f4b9031bf2aff109bf02945a44f4cb
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubectl-df-pv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/astronomy/celestia/default.nix | 5 ++++-
+ pkgs/by-name/cf/cfitsio/package.nix                      | 1 +
+ pkgs/by-name/li/libnova/package.nix                      | 5 ++++-
+ pkgs/by-name/li/librtprocess/package.nix                 | 5 ++++-
+ pkgs/by-name/ph/phd2/package.nix                         | 5 ++++-
+ pkgs/by-name/si/siril/package.nix                        | 5 ++++-
+ pkgs/by-name/wc/wcslib/package.nix                       | 5 ++++-
+ 7 files changed, 25 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kubectl-df-pv/package.nix b/pkgs/by-name/ku/kubectl-df-pv/package.nix
-index 6a2c9facde0b..a8ef78791b03 100644
---- a/pkgs/by-name/ku/kubectl-df-pv/package.nix
-+++ b/pkgs/by-name/ku/kubectl-df-pv/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-df-pv";
--  version = "0.3.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "yashbhutwala";
-     repo = "kubectl-df-pv";
-     rev = "v${version}";
--    hash = "sha256-FxKqkxLMNfCXuahKTMod6kWKZ/ucYeIEFcS8BmpbLWg=";
-+    hash = "sha256-dGWGPamVD/26iEgKQcWGKpFIMMlDivFpD/XzmjCr8pQ=";
+diff --git a/pkgs/applications/science/astronomy/celestia/default.nix b/pkgs/applications/science/astronomy/celestia/default.nix
+index 288ccfa194db..28e3ac87a3d0 100644
+--- a/pkgs/applications/science/astronomy/celestia/default.nix
++++ b/pkgs/applications/science/astronomy/celestia/default.nix
+@@ -70,7 +70,10 @@ stdenv.mkDerivation rec {
+     mainProgram = "celestia";
+     changelog = "https://github.com/CelestiaProject/Celestia/releases/tag/${version}";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ hjones2199 ];
++    maintainers = with lib.maintainers; [
++      hjones2199
++      returntoreality
++    ];
+     platforms = lib.platforms.linux;
    };
- 
--  vendorHash = "sha256-YkDPgN7jBvYveiyU8N+3Ia52SEmlzC0TGBQjUuIAaw0=";
-+  vendorHash = "sha256-J15tCwYiVSPa2hSB3DMFtVW9Uer7pFMCD1OpCobnYMc=";
- 
-   meta = {
-     description = "df-like utility for persistent volumes on Kubernetes";
+ }
+diff --git a/pkgs/by-name/cf/cfitsio/package.nix b/pkgs/by-name/cf/cfitsio/package.nix
+index d2b6324d92c4..679d01068bfa 100644
+--- a/pkgs/by-name/cf/cfitsio/package.nix
++++ b/pkgs/by-name/cf/cfitsio/package.nix
+@@ -61,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/docs/changes.txt";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
++      returntoreality
+       xbreak
+       hjones2199
+     ];
+diff --git a/pkgs/by-name/li/libnova/package.nix b/pkgs/by-name/li/libnova/package.nix
+index 3d240a605965..6b9cab2464e7 100644
+--- a/pkgs/by-name/li/libnova/package.nix
++++ b/pkgs/by-name/li/libnova/package.nix
+@@ -25,7 +25,10 @@ stdenv.mkDerivation rec {
+     mainProgram = "libnovaconfig";
+     homepage = "http://libnova.sf.net";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ hjones2199 ];
++    maintainers = with maintainers; [
++      hjones2199
++      returntoreality
++    ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/by-name/li/librtprocess/package.nix b/pkgs/by-name/li/librtprocess/package.nix
+index 8796373c6776..109157f0743a 100644
+--- a/pkgs/by-name/li/librtprocess/package.nix
++++ b/pkgs/by-name/li/librtprocess/package.nix
+@@ -25,7 +25,10 @@ stdenv.mkDerivation rec {
+     description = "Highly optimized library for processing RAW images";
+     homepage = "https://github.com/CarVac/librtprocess";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ hjones2199 ];
++    maintainers = with maintainers; [
++      hjones2199
++      returntoreality
++    ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/by-name/ph/phd2/package.nix b/pkgs/by-name/ph/phd2/package.nix
+index 8ffd39b974da..e2779819db6f 100644
+--- a/pkgs/by-name/ph/phd2/package.nix
++++ b/pkgs/by-name/ph/phd2/package.nix
+@@ -55,7 +55,10 @@ stdenv.mkDerivation rec {
+     description = "Telescope auto-guidance application";
+     changelog = "https://github.com/OpenPHDGuiding/phd2/releases/tag/v${version}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ hjones2199 ];
++    maintainers = with lib.maintainers; [
++      hjones2199
++      returntoreality
++    ];
+     platforms = lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/by-name/si/siril/package.nix b/pkgs/by-name/si/siril/package.nix
+index 551ae7542570..f4757be44259 100644
+--- a/pkgs/by-name/si/siril/package.nix
++++ b/pkgs/by-name/si/siril/package.nix
+@@ -103,7 +103,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Astrophotographic image processing tool";
+     license = lib.licenses.gpl3Plus;
+     changelog = "https://gitlab.com/free-astro/siril/-/blob/HEAD/ChangeLog";
+-    maintainers = with lib.maintainers; [ hjones2199 ];
++    maintainers = with lib.maintainers; [
++      hjones2199
++      returntoreality
++    ];
+     platforms = lib.platforms.linux;
+   };
+ })
+diff --git a/pkgs/by-name/wc/wcslib/package.nix b/pkgs/by-name/wc/wcslib/package.nix
+index d4f7dafa7bcf..cd9eb0750cd7 100644
+--- a/pkgs/by-name/wc/wcslib/package.nix
++++ b/pkgs/by-name/wc/wcslib/package.nix
+@@ -40,7 +40,10 @@ stdenv.mkDerivation rec {
+       and their conversion to image coordinate systems. This is the
+       standard library for this purpose in astronomy.
+     '';
+-    maintainers = with lib.maintainers; [ hjones2199 ];
++    maintainers = with lib.maintainers; [
++      hjones2199
++      returntoreality
++    ];
+     license = lib.licenses.lgpl3Plus;
+     platforms = lib.platforms.unix;
+   };
