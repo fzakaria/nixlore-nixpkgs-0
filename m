@@ -1,19 +1,16 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensearch-py: fix build by cherrypicking upstream fix commit
-Date: Sat, 30 Aug 2025 16:17:35 +0000
-Message-ID: <437778.r3171108987@nixpkgs.nixlore.dev>
-In-Reply-To: <437778@nixpkgs.nixlore.dev>
-References: <437778@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimPlugins.fzf-lua
+Date: Sat, 30 Aug 2025 17:18:37 +0000
+Message-ID: <437688.c3239412183@nixpkgs.nixlore.dev>
+In-Reply-To: <437688@nixpkgs.nixlore.dev>
+References: <437688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437778#pullrequestreview-3171108987
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437688#issuecomment-3239412183
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I think I got the upstream CI to run on arm, but it didn't reproduce
+https://github.com/lunik1/fzf-lua/actions/runs/17346494353/job/49247174384
