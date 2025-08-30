@@ -1,51 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvlens: 0.12.0 -> 0.13.0
-Date: Sat, 30 Aug 2025 07:10:44 +0000
-Message-ID: <438470.c3239020245@nixpkgs.nixlore.dev>
-In-Reply-To: <438470@nixpkgs.nixlore.dev>
-References: <438470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.emacs-application-framework: use xdotool when available.
+Date: Sat, 30 Aug 2025 07:14:25 +0000
+Message-ID: <438289.r3170922077@nixpkgs.nixlore.dev>
+In-Reply-To: <438289@nixpkgs.nixlore.dev>
+References: <438289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438470#issuecomment-3239020245
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438289#pullrequestreview-3170922077
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> We should have some function like "return true iff this package suports this platform".
 
-Command: `nixpkgs-review pr 438470`
+When that function becomes available, this could be then adjusted to make use of it.
+Until such a time, I think this PR is ok as it is now, right?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- csvlens
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- csvlens
-- nixpkgs-manual
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- csvlens
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- csvlens
-- nixpkgs-manual
+Reviewed-by: panchoh <panchoh@users.noreply.github.com>
