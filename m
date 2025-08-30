@@ -1,56 +1,57 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ci/eval/compare: only check changed attrpaths
-Date: Sat, 30 Aug 2025 15:57:22 +0000
-Message-ID: <438652.patch.e88dd3a8b278@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ci/eval/compare: refactor
+Date: Sat, 30 Aug 2025 15:57:23 +0000
+Message-ID: <438652.patch.4126ef7e00fe@nixpkgs.nixlore.dev>
 In-Reply-To: <438652@nixpkgs.nixlore.dev>
 References: <438652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438652/commits/e88dd3a8b278ffe22b7de999183220beeda05a54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438652/commits/4126ef7e00fe76fb543d5235f1e5fe33dc3e50e2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes no sense to check newly added attrpaths for maintainers on the
-target branch - by definition these attrpaths won't exist, yet. We can
-avoid falling back to `null` for these etc.
+Simplification after the last step.
 ---
- ci/eval/compare/default.nix     | 3 ++-
- ci/eval/compare/maintainers.nix | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ ci/eval/compare/maintainers.nix | 21 ++++++---------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index b338d8f82d6d..cfd9b78510d0 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -77,6 +77,7 @@ let
-   # - values: lists of `packagePlatformPath`s
-   diffAttrs = builtins.fromJSON (builtins.readFile "${combinedDir}/combined-diff.json");
- 
-+  changedPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.changed;
-   rebuildsPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.rebuilds;
-   removedPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.removed;
- 
-@@ -116,7 +117,7 @@ let
-     );
- 
-   maintainers = callPackage ./maintainers.nix { } {
--    changedattrs = lib.attrNames (lib.groupBy (a: a.name) rebuildsPackagePlatformAttrs);
-+    changedattrs = lib.attrNames (lib.groupBy (a: a.name) changedPackagePlatformAttrs);
-     changedpathsjson = touchedFilesJson;
-     removedattrs = lib.attrNames (lib.groupBy (a: a.name) removedPackagePlatformAttrs);
-     inherit byName;
 diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index ec3dc2dcc837..00a47e7c494d 100644
+index 00a47e7c494d..bc1cfb5a3cfb 100644
 --- a/ci/eval/compare/maintainers.nix
 +++ b/ci/eval/compare/maintainers.nix
-@@ -28,7 +28,7 @@ let
-   }) (changedattrs ++ removedattrs);
+@@ -22,27 +22,18 @@ let
  
-   attrsWithPackages = builtins.map (
--    pkg: pkg // { package = lib.attrsets.attrByPath pkg.path null pkgs; }
-+    pkg: pkg // { package = lib.getAttrFromPath pkg.path pkgs; }
-   ) enrichedAttrs;
+   anyMatchingFiles = files: builtins.any anyMatchingFile files;
  
+-  enrichedAttrs = builtins.map (name: {
+-    path = lib.splitString "." name;
+-    name = name;
+-  }) (changedattrs ++ removedattrs);
+-
+-  attrsWithPackages = builtins.map (
+-    pkg: pkg // { package = lib.getAttrFromPath pkg.path pkgs; }
+-  ) enrichedAttrs;
+-
    attrsWithMaintainers = builtins.map (
+-    pkg:
++    name:
+     let
+-      meta = pkg.package.meta or { };
++      package = lib.getAttrFromPath (lib.splitString "." name) pkgs;
+     in
+-    pkg
+-    // {
++    {
++      inherit name package;
+       # TODO: Refactor this so we can ping entire teams instead of the individual members.
+       # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
+-      maintainers = meta.maintainers or [ ];
++      maintainers = package.meta.maintainers or [ ];
+     }
+-  ) attrsWithPackages;
++  ) (changedattrs ++ removedattrs);
+ 
+   relevantFilenames =
+     drv:
