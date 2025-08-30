@@ -1,12 +1,12 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.5.6 -> 1.5.7
-Date: Sat, 30 Aug 2025 10:18:22 +0000
-Message-ID: <438525.r3170997162@nixpkgs.nixlore.dev>
-In-Reply-To: <438525@nixpkgs.nixlore.dev>
-References: <438525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toml2json: 1.3.1 -> 1.3.2
+Date: Sat, 30 Aug 2025 10:18:38 +0000
+Message-ID: <438514.r3170997235@nixpkgs.nixlore.dev>
+In-Reply-To: <438514@nixpkgs.nixlore.dev>
+References: <438514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438525#pullrequestreview-3170997162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438514#pullrequestreview-3170997235
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
