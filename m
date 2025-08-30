@@ -1,27 +1,20 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sat, 30 Aug 2025 20:24:34 +0000
-Message-ID: <438686.rc2312094644@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.rc2312077766@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.rc2312077766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] postgresqlPackages.pg_net: 0.19.5 -> 0.19.7
+Date: Sat, 30 Aug 2025 20:27:02 +0000
+Message-ID: <438713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312094644
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438713
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,17 @@ While this potentially can be understood by reading code, PR discussion or upstr
-> [...]
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> +## Review and Merge conventions
-> +
-> +Comments on Pull Requests are considered non-blocking by default.
-> +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
-> +All suggestions for change, blocking or not, should be responded to before merge.
-> +
-> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
+Bot-based backport to `release-25.05`, triggered by a label in #437899.
 
-That sounds logical to me given pushing to someone else's branch. 🙂
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438713
+base-commit: a308484c92bc34aed63429fe71d847273c721bc4
