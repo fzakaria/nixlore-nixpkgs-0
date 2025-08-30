@@ -1,27 +1,33 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
-Date: Sat, 30 Aug 2025 19:39:30 +0000
-Message-ID: <438676.rc2312077602@nixpkgs.nixlore.dev>
-In-Reply-To: <438676.rc2312030459@nixpkgs.nixlore.dev>
-References: <438676@nixpkgs.nixlore.dev> <438676.rc2312030459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sat, 30 Aug 2025 19:39:57 +0000
+Message-ID: <438686.rc2312077766@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#discussion_r2312077602
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312077766
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2230,6 +2230,8 @@ mapAliases {
->    z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
->    zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
->    zabbix64 = throw "'zabbix64' has been removed because it reached its End of Life. Consider upgrading to 'zabbix70'.";
-> +  zeal-qt5 = throw "zeal-qt5 has been replaced by zeal"; # Added 2025-08-31
-> +  zeal-qt6 = throw "zeal-qt6 has been replaced by zeal"; # Added 2025-08-31
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,17 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> +## Review and Merge conventions
+> +
+> +Comments on Pull Requests are considered non-blocking by default.
+> +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
+> +All suggestions for change, blocking or not, should be responded to before merge.
+> +
+> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
 
-Was thinking more along the lines of auto-migrating:
+Nit:
 
-```
-zeal-qt5 = lib.warnOnInstantiate "'zeal-qt5' has been removed from nixpkgs. Please use 'zeal' instead" zeal; # Added 2025-08-31
-```
+> this discards information, including detail from commit messages, authorship, and signatures.
+
+I wonder if this should be a ["MUST NOT"](https://datatracker.ietf.org/doc/html/rfc2119#section-2), or would we do this in https://github.com/NixOS/org/issues/135?
+
+(To me, squash merge destroying GPG signatures is the real reason to make using it forbidden).
