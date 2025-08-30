@@ -1,57 +1,47 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ncps: 0.2.0 -> 0.3.0 with checkPhase fixes
-Date: Sat, 30 Aug 2025 17:35:41 +0000
-Message-ID: <438680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ncps: 0.2.0 -> 0.3.0
+Date: Sat, 30 Aug 2025 17:35:42 +0000
+Message-ID: <438680.patch.731e009454b5@nixpkgs.nixlore.dev>
+In-Reply-To: <438680@nixpkgs.nixlore.dev>
+References: <438680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438680/commits/731e009454b5026807aa6ec2f8d007f35cf6518f
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ncps v0.3.0](https://github.com/kalbasit/ncps/releases/tag/v0.3.0)
-
-I've also removed `subPackages` to allow checkPhase to test all subPackages (it's no-op for buildPhase) and I've enabled `-race` for the checkPhase.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/nc/ncps/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438680
-base-commit: 5d8f4beac0368104ae04a55b6be6a5b6d7d6974f
+diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
+index 104e7f233942..910ed715dadf 100644
+--- a/pkgs/by-name/nc/ncps/package.nix
++++ b/pkgs/by-name/nc/ncps/package.nix
+@@ -8,13 +8,13 @@
+ let
+   finalAttrs = {
+     pname = "ncps";
+-    version = "0.2.0";
++    version = "0.3.0";
+ 
+     src = fetchFromGitHub {
+       owner = "kalbasit";
+       repo = "ncps";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-CjiPn5godd8lT3eE9e7MnZ0/2hOEq+CG0bpgRtLtwHo=";
++      hash = "sha256-mBiasGQgwP8dRQqtn7z+tLKECDd1p0JE2nvCYLru0Ts=";
+     };
+ 
+     ldflags = [
+@@ -23,7 +23,7 @@ let
+ 
+     subPackages = [ "." ];
+ 
+-    vendorHash = "sha256-El3yvYYnase4ztG3u7xxcKE5ARy5Lvp/FVosBwOXzbU=";
++    vendorHash = "sha256-5QpzU+cy14cdR5Oi2vwA+BbMSTPMXlhyq9RpzbMsRZQ=";
+     doCheck = true;
+ 
+     nativeBuildInputs = [
