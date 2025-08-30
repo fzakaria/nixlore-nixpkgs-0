@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra-check: add basic passthru.tests & drop redundant patch
-Date: Sat, 30 Aug 2025 18:47:51 +0000
-Message-ID: <435888.rc2312057669@nixpkgs.nixlore.dev>
-In-Reply-To: <435888.patch.3a7a71082278@nixpkgs.nixlore.dev>
-References: <435888@nixpkgs.nixlore.dev> <435888.patch.3a7a71082278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 8.5 -> 8.6
+Date: Sat, 30 Aug 2025 18:50:22 +0000
+Message-ID: <435653.c3239455026@nixpkgs.nixlore.dev>
+In-Reply-To: <435653@nixpkgs.nixlore.dev>
+References: <435653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435888#discussion_r2312057669
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435653#issuecomment-3239455026
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
-> @@ -53,6 +47,27 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +        name = "hydra-check-test";
-> +        script = ''
-> +          set -e
-> +          if curl hydra.nixos.org > /dev/null; then
-> +            hydra-check
-> +          else
-> +            echo "no internet access, aborting test"
-> +          fi
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-How do we differentiate a failure from no internet? Also it is not that great to let the test fail on external factors.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-435653-to-release-25.05 origin/release-25.05
+cd .worktree/backport-435653-to-release-25.05
+git switch --create backport-435653-to-release-25.05
+git cherry-pick -x 33bdbd0579ac551ffa18d763e3993bc190336ca8
+```
