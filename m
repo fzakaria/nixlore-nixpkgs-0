@@ -1,19 +1,18 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certomancer: 0.12.3 -> 0.13.0
-Date: Sat, 30 Aug 2025 10:26:39 +0000
-Message-ID: <438449.r3170998910@nixpkgs.nixlore.dev>
-In-Reply-To: <438449@nixpkgs.nixlore.dev>
-References: <438449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butterfly: 2.3.3 -> 2.3.4
+Date: Sat, 30 Aug 2025 10:28:29 +0000
+Message-ID: <438312.c3239174943@nixpkgs.nixlore.dev>
+In-Reply-To: <438312@nixpkgs.nixlore.dev>
+References: <438312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438449#pullrequestreview-3170998910
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438312#issuecomment-3239174943
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It appears that the update script was not used correctly. Please run `update-gitHashes.py`.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+update-gitHashes.py failed, and I ended up manually importing the pubSpec.lock.json.
+sorry.
