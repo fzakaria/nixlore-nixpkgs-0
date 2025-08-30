@@ -1,31 +1,23 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lauti.frontend: 1.0.0 -> 1.1.0
-Date: Sat, 30 Aug 2025 18:32:12 +0000
-Message-ID: <438696.patch.ff28262a5eff@nixpkgs.nixlore.dev>
-In-Reply-To: <438696@nixpkgs.nixlore.dev>
-References: <438696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sat, 30 Aug 2025 18:36:04 +0000
+Message-ID: <438686.rc2312052297@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.rc2312049892@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.rc2312049892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438696/commits/ff28262a5effc080ebdf756476680b1137a10406
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312052297
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lauti/frontend.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -91,7 +91,7 @@ This section describes how changes can be proposed with a pull request (PR).
+>  
+>  6. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request#creating-the-pull-request) from the new branch in your Nixpkgs fork to the upstream Nixpkgs repository.
+>     Use the branch from step 1 as the PR's base branch.
+> -   Go through the [pull request template](#pull-request-template).
+> +   Go through the [pull request template](pr-template).
 
-diff --git a/pkgs/by-name/la/lauti/frontend.nix b/pkgs/by-name/la/lauti/frontend.nix
-index 1e0cf2851692..96ce091dc19d 100644
---- a/pkgs/by-name/la/lauti/frontend.nix
-+++ b/pkgs/by-name/la/lauti/frontend.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-uIDBE4ewdzrtJqOjFQTAei1TpAjQMRqls7CtG1h8KnA=";
-+    hash = "sha256-8+bAqWg6sqWQcjEdhS/tDZ1farY6VQ++lvbAfpwOeRE=";
-   };
- 
-   nativeBuildInputs = [
+Indeed: https://github.github.com/gfm/#example-536
