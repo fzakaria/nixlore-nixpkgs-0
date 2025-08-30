@@ -1,34 +1,56 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sat, 30 Aug 2025 18:51:28 +0000
-Message-ID: <438686.rc2312058991@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.rc2312052678@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.rc2312052678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/listmonk: fix db settings type
+Date: Sat, 30 Aug 2025 18:52:13 +0000
+Message-ID: <438700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312058991
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438700
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,17 @@ While this potentially can be understood by reading code, PR discussion or upstr
->  Simple package version updates need to include the attribute name, old and new versions, as well as a reference to the release notes or changelog.
->  Package upgrades with more extensive changes require more verbose commit messages.
->  
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> +## Review and Merge conventions
-> +
-> +Comments on Pull Requests are considered non-blocking by default.
-> +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
 
-> Grey "comments" also appear friendlier and less confrontational for inexperienced contributors. It seems more likely that authors will engage with friendly feedback as opposed to blunt requests for changes. Or at least, it'll be a more enjoyable experience for all involved.
+## Things done
 
-Tbh, I don't think I agree with that - not even from the perspective of a contributor, even the first-time. A red blocking review indicates clearly that something needs to change... and then when red is gone, that's a great feeling.
+see #438619, #438558 for context and a similar fix.
 
-CI is red, too, and everybody should be used to that.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-> I don't know how important this is, though. Red "request changes" reviews _are_ GitHub's intended method of blocking a PR via a review.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-This!
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438700
+base-commit: 7e012249499ba8c991a1b56b5af3454d3a496548
