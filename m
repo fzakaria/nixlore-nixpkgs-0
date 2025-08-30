@@ -1,42 +1,33 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2025.08.22 -> 2025.08.27
-Date: Sat, 30 Aug 2025 02:46:14 +0000
-Message-ID: <438496.patch.6b9d1c96d321@nixpkgs.nixlore.dev>
-In-Reply-To: <438496@nixpkgs.nixlore.dev>
-References: <438496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.fints: fix build with sandbox
+Date: Sat, 30 Aug 2025 02:47:04 +0000
+Message-ID: <438453.c3238882920@nixpkgs.nixlore.dev>
+In-Reply-To: <438453@nixpkgs.nixlore.dev>
+References: <438453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438496/commits/6b9d1c96d3212fbfa4661f67506432846e7ee6e1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438453#issuecomment-3238882920
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.08.27
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.08.22...2025.08.27
-(cherry picked from commit 198ebdb2108b814c58fa3491593f25729f2ce588)
----
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 803a3cbce898..f49335d36e26 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -19,14 +19,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.08.22";
-+  version = "2025.08.27";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-58Qj+Bt4GEGgWpqAuMVemixm5AUcqS+e2Sajoeun8KY=";
-+    hash = "sha256-E8++/gK/SpY93UW/9U266Qj1Kkn6CeNou7bKTqpCgFw=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438453`
+Commit: `d43a3b9a47c64d0d2dc2aff06077e99a76fcf5d5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- banking
+- pretix-banktool
+- pretix-banktool.dist
+- python312Packages.fints
+- python312Packages.fints.dist
+- python313Packages.fints
+- python313Packages.fints.dist
