@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-runner: skip failing tests
-Date: Sat, 30 Aug 2025 09:14:07 +0000
-Message-ID: <438548.r3170983778@nixpkgs.nixlore.dev>
-In-Reply-To: <438548@nixpkgs.nixlore.dev>
-References: <438548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.21.4 -> 0.22.0
+Date: Sat, 30 Aug 2025 09:16:22 +0000
+Message-ID: <438254.merged.1756545382@nixpkgs.nixlore.dev>
+In-Reply-To: <438254@nixpkgs.nixlore.dev>
+References: <438254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438548#pullrequestreview-3170983778
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as 5d2cf0861905be0bdff0d41ac4f1498fed6df7d2.
