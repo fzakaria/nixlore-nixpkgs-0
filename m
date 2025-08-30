@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jianpu-ly: 1.860 -> 1.862
-Date: Sat, 30 Aug 2025 17:22:24 +0000
-Message-ID: <438677.patch.4b29594de489@nixpkgs.nixlore.dev>
-In-Reply-To: <438677@nixpkgs.nixlore.dev>
-References: <438677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
+Date: Sat, 30 Aug 2025 17:22:40 +0000
+Message-ID: <438676.rc2312030459@nixpkgs.nixlore.dev>
+In-Reply-To: <438676.patch.0e805d89c1af@nixpkgs.nixlore.dev>
+References: <438676@nixpkgs.nixlore.dev> <438676.patch.0e805d89c1af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438677/commits/4b29594de4892f614cdd28cdedb10c44cee599d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#discussion_r2312030459
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jianpu-ly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2230,6 +2230,8 @@ mapAliases {
+>    z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
+>    zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
+>    zabbix64 = throw "'zabbix64' has been removed because it reached its End of Life. Consider upgrading to 'zabbix70'.";
+> +  zeal-qt5 = throw "zeal-qt5 has been replaced by zeal"; # Added 2025-08-31
+> +  zeal-qt6 = throw "zeal-qt6 has been replaced by zeal"; # Added 2025-08-31
 
-diff --git a/pkgs/development/python-modules/jianpu-ly/default.nix b/pkgs/development/python-modules/jianpu-ly/default.nix
-index 5d2ce747b8a6..53efb8deb78c 100644
---- a/pkgs/development/python-modules/jianpu-ly/default.nix
-+++ b/pkgs/development/python-modules/jianpu-ly/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "jianpu-ly";
--  version = "1.860";
-+  version = "1.862";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "jianpu_ly";
--    hash = "sha256-lUsQMNYQVuZ0Ob007hrSigGLWuyFehLEdm112V3PLXI=";
-+    hash = "sha256-lrJVepMtdeHti+zmHiTP578aVedWj9N+s74xif1U9UM=";
-   };
- 
-   dependencies = [ lilypond ];
+It would be better to use a warn alias first
