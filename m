@@ -1,15 +1,15 @@
-From: "ronjinger" <ronjinger@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: Allow 9p cache to be configured
-Date: Sat, 30 Aug 2025 00:24:12 +0000
-Message-ID: <438079.closed.1756513452@nixpkgs.nixlore.dev>
-In-Reply-To: <438079@nixpkgs.nixlore.dev>
-References: <438079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] win-pvdrivers: drop
+Date: Sat, 30 Aug 2025 00:24:14 +0000
+Message-ID: <438436.merged.1756513454@nixpkgs.nixlore.dev>
+In-Reply-To: <438436@nixpkgs.nixlore.dev>
+References: <438436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438079
-X-GitHub-Login: ronjinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438436
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.05 as 9c73eb89f816260fd3375fcf4eb4aae17297a0e0.
