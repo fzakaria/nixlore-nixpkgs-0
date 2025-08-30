@@ -1,17 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbao: 2.3.2 -> 2.4.0, add emilylange as maintainer
-Date: Sat, 30 Aug 2025 21:19:52 +0000
-Message-ID: <438405.r3171233469@nixpkgs.nixlore.dev>
-In-Reply-To: <438405@nixpkgs.nixlore.dev>
-References: <438405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.31.0 -> 1.32.0
+Date: Sat, 30 Aug 2025 21:30:42 +0000
+Message-ID: <438513.merged.1756589442@nixpkgs.nixlore.dev>
+In-Reply-To: <438513@nixpkgs.nixlore.dev>
+References: <438513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438405#pullrequestreview-3171233469
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438513
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: brianmay <brianmay@users.noreply.github.com>
+Merged into master as 74122251b54520c7d166cc211ae78ebb1bce07cc.
