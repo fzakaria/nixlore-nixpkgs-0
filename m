@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] managarr: 0.5.1 -> 0.6.0
-Date: Sat, 30 Aug 2025 01:55:40 +0000
-Message-ID: <438474.patch.faab53431d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <438474@nixpkgs.nixlore.dev>
-References: <438474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.essentials: fix build
+Date: Sat, 30 Aug 2025 01:55:57 +0000
+Message-ID: <438472.rc2311734652@nixpkgs.nixlore.dev>
+In-Reply-To: <438472.patch.b474b7cb3e24@nixpkgs.nixlore.dev>
+References: <438472@nixpkgs.nixlore.dev> <438472.patch.b474b7cb3e24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438474/commits/faab53431d3d3a7ab7e9bd35319edc98372bcc5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438472#discussion_r2311734652
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/managarr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/essentials/default.nix b/pkgs/development/python-modules/essentials/default.nix
+> @@ -18,9 +20,13 @@ buildPythonPackage rec {
+>      hash = "sha256-wOZ0y6sAPEy2MgcwmM9SjnULe6oWlVuNeC7Zl070CK4=";
+>    };
+>  
+> -  nativeBuildInputs = [ setuptools ];
+> +  build-system = [ hatchling ];
+>  
+>    nativeCheckInputs = [ pytestCheckHook ];
+> +  checkInputs = [
 
-diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-index 8ba8bf5a8a5f..fcdd760be40d 100644
---- a/pkgs/by-name/ma/managarr/package.nix
-+++ b/pkgs/by-name/ma/managarr/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "managarr";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "Dark-Alex-17";
-     repo = "managarr";
-     tag = "v${version}";
--    hash = "sha256-VWlKfot6G97H7o1JhcAQgAjhYr2hvPrez1ZkeniWYBQ=";
-+    hash = "sha256-kUEYmhoM284SssSP5G7cbySo+dhH2zK6liCHEwKDpic=";
-   };
- 
--  cargoHash = "sha256-bddsQlPsVXrhKoitEmxb2fZIoq4ePsVCGBN1y5hMn2U=";
-+  cargoHash = "sha256-utegnUGHilDoLlKB55BbdXiCwv/8AAqdtofJ42D7Baw=";
- 
-   nativeBuildInputs = [ perl ];
- 
+```suggestion
+  nativeCheckInputs = [
+    pytestCheckHook
+```
