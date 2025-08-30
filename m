@@ -1,61 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/radicle: add httpd.aliases option
-Date: Sat, 30 Aug 2025 18:15:47 +0000
-Message-ID: <438689.patch.8b4862c60819@nixpkgs.nixlore.dev>
-In-Reply-To: <438689@nixpkgs.nixlore.dev>
-References: <438689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] img4tool: init at 217; libgeneral: init at 85
+Date: Sat, 30 Aug 2025 18:15:56 +0000
+Message-ID: <438637.r3171148292@nixpkgs.nixlore.dev>
+In-Reply-To: <438637@nixpkgs.nixlore.dev>
+References: <438637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438689/commits/8b4862c60819d60b48724814d1aea1003b65deda
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438637#pullrequestreview-3171148292
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/radicle.nix | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
-index a4b18d60fcbc..37b59003fdd4 100644
---- a/nixos/modules/services/misc/radicle.nix
-+++ b/nixos/modules/services/misc/radicle.nix
-@@ -227,6 +227,16 @@ in
-           default = 8080;
-           description = "The port on which `radicle-httpd` listens.";
-         };
-+        aliases = lib.mkOption {
-+          type = lib.types.attrsOf lib.types.str;
-+          description = "Alias and RID pairs to shorten git clone commands for repositories.";
-+          default = { };
-+          example = lib.literalExpression ''
-+            {
-+              heartwood = "rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5";
-+            }
-+          '';
-+        };
-         nginx = lib.mkOption {
-           # Type of a single virtual host, or null.
-           type = lib.types.nullOr (
-@@ -342,7 +352,20 @@ in
-                 description = "Radicle HTTP gateway to radicle-node";
-                 documentation = [ "man:radicle-httpd(1)" ];
-                 serviceConfig = {
--                  ExecStart = "${lib.getExe' cfg.httpd.package "radicle-httpd"} --listen ${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort} ${lib.escapeShellArgs cfg.httpd.extraArgs}";
-+                  ExecStart = lib.escapeShellArgs (
-+                    [
-+                      (lib.getExe' cfg.httpd.package "radicle-httpd")
-+                      "--listen=${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort}"
-+                    ]
-+                    ++ lib.flatten (
-+                      lib.mapAttrsToList (alias: rid: [
-+                        "--alias"
-+                        alias
-+                        rid
-+                      ]) cfg.httpd.aliases
-+                    )
-+                    ++ cfg.httpd.extraArgs
-+                  );
-                   Restart = lib.mkDefault "on-failure";
-                   RestartSec = "10";
-                   SocketBindAllow = [ "tcp:${toString cfg.httpd.listenPort}" ];
+Reviewed-by: onny <onny@users.noreply.github.com>
