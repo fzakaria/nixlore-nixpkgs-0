@@ -1,15 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.13.0 -> 1.13.1
-Date: Sat, 30 Aug 2025 23:41:59 +0000
-Message-ID: <438751.merged.1756597319@nixpkgs.nixlore.dev>
-In-Reply-To: <438751@nixpkgs.nixlore.dev>
-References: <438751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: add wrapper helper
+Date: Sat, 30 Aug 2025 23:53:22 +0000
+Message-ID: <438728.rc2312153112@nixpkgs.nixlore.dev>
+In-Reply-To: <438728.patch.084df7a420e6@nixpkgs.nixlore.dev>
+References: <438728@nixpkgs.nixlore.dev> <438728.patch.084df7a420e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438751
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438728#discussion_r2312153112
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3713cbb4e78536db219301b46c2581b451c0061.
+> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+> @@ -1,60 +1,96 @@
+> [...]
+> +    # TODO: Add nushell completion once #428168 hits unstable
+> +    postInstall = ''
+> +      installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/assets/tv.1
+> +
+> +      installShellCompletion --cmd tv \
+> +        television/utils/shell/completion.bash \
+> +        television/utils/shell/completion.fish \
+> +        television/utils/shell/completion.zsh
+
+```suggestion
+        --bash television/utils/shell/completion.bash \
+        --fish television/utils/shell/completion.fish \
+        --zsh television/utils/shell/completion.zsh
+```
