@@ -1,71 +1,27 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python313Packages.ledgerblue
-Date: Sat, 30 Aug 2025 13:48:37 +0000
-Message-ID: <438625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.anthropic.claude-code: init at 1.0.98
+Date: Sat, 30 Aug 2025 13:50:27 +0000
+Message-ID: <438595.rc2311951019@nixpkgs.nixlore.dev>
+In-Reply-To: <438595.rc2311926963@nixpkgs.nixlore.dev>
+References: <438595@nixpkgs.nixlore.dev> <438595.rc2311926963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438625
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438595#discussion_r2311951019
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  claude-code,
+> +  vscode-utils,
+> +}:
+> +vscode-utils.buildVscodeExtension (finalAttrs: {
+> +  pname = "claude-code";
+> +  inherit (claude-code) version;
+> +
+> +  vscodeExtPublisher = "Anthropic";
 
-- Unstable (25.11)
-
-### Steps to reproduce
-
-- build `python3Packages.ledgerblue`
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-error: future-1.0.0 not supported for interpreter python3.13
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.0, NixOS, 25.05 (Warbler), 25.05.git.b1b329146965`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/ycpchhmss0r2bzjgp0rbcdz5fh1aj7pm-nixpkgs-self`
-
-### Notify maintainers
-
-@np
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/438625
+but https://marketplace.visualstudio.com/publishers/anthropic. I'm not very familiar with this.
