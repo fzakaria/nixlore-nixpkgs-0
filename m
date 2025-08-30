@@ -1,56 +1,43 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vigra: 1.12.1 -> 1.12.2
-Date: Sat, 30 Aug 2025 10:57:13 +0000
-Message-ID: <438583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vigra: add updateScript
+Date: Sat, 30 Aug 2025 10:57:14 +0000
+Message-ID: <438583.patch.a65acb530199@nixpkgs.nixlore.dev>
+In-Reply-To: <438583@nixpkgs.nixlore.dev>
+References: <438583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583/commits/a65acb53019972998e2d62970bcfbf45e2a3197c
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ukoethe/vigra/releases/tag/Version-1-12-2
-https://github.com/ukoethe/vigra/compare/Version-1-12-1...Version-1-12-2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/vigra/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438583
-base-commit: c83059133029d2a9b1be4a8235958eb9c1c40514
+diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
+index 7f73bf4eee89..fa49017c431b 100644
+--- a/pkgs/development/libraries/vigra/default.nix
++++ b/pkgs/development/libraries/vigra/default.nix
+@@ -12,6 +12,9 @@
+   libtiff,
+   openexr,
+   python3,
++  writeShellScript,
++  jq,
++  nix-update,
+ }:
+ 
+ let
+@@ -69,6 +72,10 @@ stdenv.mkDerivation (finalAttrs: {
+         doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+       });
+     };
++    updateScript = writeShellScript "update-vigra" ''
++      latestVersion=$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --fail --silent https://api.github.com/repos/ukoethe/vigra/releases/latest | ${lib.getExe jq} --raw-output .tag_name | sed -E 's/Version-([0-9]+)-([0-9]+)-([0-9]+)/\1.\2.\3/')
++      ${lib.getExe nix-update} vigra --version $latestVersion
++    '';
+   };
+ 
+   meta = with lib; {
