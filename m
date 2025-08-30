@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotter: 0.13.3 -> 0.13.4
-Date: Sat, 30 Aug 2025 18:18:26 +0000
-Message-ID: <438693.patch.e56577c6ea9c@nixpkgs.nixlore.dev>
-In-Reply-To: <438693@nixpkgs.nixlore.dev>
-References: <438693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] opkssh: 0.6.1 -> 0.9.0
+Date: Sat, 30 Aug 2025 18:19:36 +0000
+Message-ID: <438666.c3239441187@nixpkgs.nixlore.dev>
+In-Reply-To: <438666@nixpkgs.nixlore.dev>
+References: <438666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438693/commits/e56577c6ea9c5140b53b1b605982caf9eab022b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438666#issuecomment-3239441187
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#438666](https://github.com/NixOS/nixpkgs/pull/438666)
 
-diff --git a/pkgs/by-name/do/dotter/package.nix b/pkgs/by-name/do/dotter/package.nix
-index 0608d94c871f..caf02fcebf88 100644
---- a/pkgs/by-name/do/dotter/package.nix
-+++ b/pkgs/by-name/do/dotter/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dotter";
--  version = "0.13.3";
-+  version = "0.13.4";
- 
-   src = fetchFromGitHub {
-     owner = "SuperCuber";
-     repo = "dotter";
-     rev = "v${version}";
--    hash = "sha256-7YExvmuliTL9oagXNUtZ7ZOPyELcS+igK1tXdhG0kQk=";
-+    hash = "sha256-cxabaCxbwP2YbnG2XfmVJWFTw9LGO0D1dlLy6fuux+M=";
-   };
- 
--  cargoHash = "sha256-UBZZu8D1fbNOn2obviP+/Qw+E/OoNKRA4NXzqCqghGs=";
-+  cargoHash = "sha256-KLU+4CYqTKEH8wuvinVS0Zs+nFgOer2ho8LXnLDNVKY=";
- 
-   nativeCheckInputs = [
-     which
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438666`
+Commit: [`acfd355f30125c6e1fb3e03ad802b55cf96c9355`](https://github.com/NixOS/nixpkgs/commit/acfd355f30125c6e1fb3e03ad802b55cf96c9355) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/acfd355f30125c6e1fb3e03ad802b55cf96c9355..pull/438666/head))
+Merge: [`22282e9a273d6dd3c6a139aa48b10b2f67705869`](https://github.com/NixOS/nixpkgs/commit/22282e9a273d6dd3c6a139aa48b10b2f67705869)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17346183687
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opkssh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opkssh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opkssh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opkssh
