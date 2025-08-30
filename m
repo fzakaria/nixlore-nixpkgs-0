@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panoply: 5.6.2 -> 5.7.0
-Date: Sat, 30 Aug 2025 15:39:34 +0000
-Message-ID: <438614.merged.1756568374@nixpkgs.nixlore.dev>
-In-Reply-To: <438614@nixpkgs.nixlore.dev>
-References: <438614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] qmmp: 2.2.5 -> 2.2.8
+Date: Sat, 30 Aug 2025 15:39:36 +0000
+Message-ID: <438648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438614
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438648
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b49d58a8c855117163def63c2bcdf5e9eefcfd.
+Manual backport of #409522, #420979, #435733 to `release-25.05`.
+
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438648
+base-commit: a84dbbecc82aa208f11a16d37ed27996af3b477e
