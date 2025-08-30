@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "valpackett" <valpackett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql-backup: add pgdumpAllOptions
-Date: Sat, 30 Aug 2025 12:53:16 +0000
-Message-ID: <438371.c3239245872@nixpkgs.nixlore.dev>
-In-Reply-To: <438371@nixpkgs.nixlore.dev>
-References: <438371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sommelier: add no-dmabuf-fixup patch to fix GPU support (and update 126.0 -> 138.0)
+Date: Sat, 30 Aug 2025 13:00:57 +0000
+Message-ID: <438115.c3239249758@nixpkgs.nixlore.dev>
+In-Reply-To: <438115@nixpkgs.nixlore.dev>
+References: <438115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438371#issuecomment-3239245872
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438115#issuecomment-3239249758
+X-GitHub-Login: valpackett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #438612
+It's defined right there in the vendored header in the same repo, so *that* patch isn't possible. I have tried looking for a general "is CrOS" define but so far haven't found one..
