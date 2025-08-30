@@ -1,65 +1,106 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.mmengine: fix broken tests on Darwin
-Date: Sat, 30 Aug 2025 22:04:06 +0000
-Message-ID: <438731.patch.9ed59a18dcbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] cosmic-reader: init at 0-unstable-2025-08-29
+Date: Sat, 30 Aug 2025 22:04:07 +0000
+Message-ID: <438731.patch.b66c11dc88aa@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/9ed59a18dcbff50e8703c5d76e66c8b111aa2200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/b66c11dc88aa026f7336a30e73e3ff0b70b4deb3
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mmengine/default.nix       | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/by-name/co/cosmic-reader/package.nix | 81 +++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-reader/package.nix
 
-diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
-index 52d2ff2a84c7..0217e140b77b 100644
---- a/pkgs/development/python-modules/mmengine/default.nix
-+++ b/pkgs/development/python-modules/mmengine/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
+diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
+new file mode 100644
+index 000000000000..9197bdea2b00
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-reader/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
 +  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch,
-@@ -117,6 +118,18 @@ buildPythonPackage rec {
- 
-     # AttributeError: type object 'MagicMock' has no attribute ...
-     "tests/test_fileio/test_backends/test_petrel_backend.py::TestPetrelBackend"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # RuntimeError: attempt to insert nil object from objects[1]
-+    "tests/test_visualizer/test_visualizer.py::TestVisualizer::test_draw_featmap"
-+    "tests/test_visualizer/test_visualizer.py::TestVisualizer::test_show"
++  rustPlatform,
++  fetchFromGitHub,
++  just,
++  libcosmicAppHook,
++  fontconfig,
++  freetype,
++  gumbo,
++  harfbuzz,
++  jbig2dec,
++  lcms2,
++  leptonica,
++  libjpeg,
++  openjpeg,
++  tesseract,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cosmic-reader";
++  version = "0-unstable-2025-08-29";
 +
-+    # AssertionError: torch.bfloat16 != torch.float32
-+    "tests/test_runner/test_amp.py::TestAmp::test_autocast"
++  src = fetchFromGitHub {
++    owner = "pop-os";
++    repo = "cosmic-reader";
++    rev = "b877809273243f0630b250fd60f12fff48e0bd22";
++    hash = "sha256-kJApZgQkHDP6lD9E2vPLyVGQ0o/xibm83N9CfIJAd0A=";
++  };
 +
-+    # ValueError: User specified autocast device_type must be cuda or cpu, but got mps
-+    "tests/test_runner/test_runner.py::TestRunner::test_test"
-+    "tests/test_runner/test_runner.py::TestRunner::test_val"
-   ];
- 
-   disabledTests = [
-@@ -133,8 +146,16 @@ buildPythonPackage rec {
- 
-     # AssertionError: os is not <module 'os' (frozen)>
-     "test_lazy_module"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Fails when max-jobs is set to use fewer processes than cores
-+    # for example `AssertionError: assert 14 == 4`
-+    "test_setup_multi_processes"
-   ];
- 
-+  # torch.distributed.DistNetworkError: The server socket has failed to bind.
-+  __darwinAllowLocalNetworking = true;
++  cargoHash = "sha256-4ofAtZN3FpYwNahinldALbdEJA5lDwa+CUsVIISnSTc=";
 +
-   meta = {
-     description = "Library for training deep learning models based on PyTorch";
-     homepage = "https://github.com/open-mmlab/mmengine";
++  nativeBuildInputs = [
++    just
++    libcosmicAppHook
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++    gumbo
++    harfbuzz
++    jbig2dec
++    lcms2
++    leptonica
++    libjpeg
++    openjpeg
++    tesseract
++  ];
++
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++    "--set"
++    "cargo-target-dir"
++    "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
++  ];
++
++  env.VERGEN_GIT_SHA = finalAttrs.src.rev;
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "branch=HEAD"
++    ];
++  };
++
++  meta = {
++    description = "PDF reader for the COSMIC Desktop Environment";
++    homepage = "https://github.com/pop-os/cosmic-reader";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "cosmic-reader";
++    platforms = lib.platforms.linux;
++    teams = [ lib.teams.cosmic ];
++  };
++})
