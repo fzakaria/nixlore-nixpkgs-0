@@ -1,19 +1,34 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_?= =?utf-8?q?case_of_non-matching_v=E2=80=A6?=
-Date: Sat, 30 Aug 2025 14:43:20 +0000
-Message-ID: <438558.c3239312561@nixpkgs.nixlore.dev>
-In-Reply-To: <438558@nixpkgs.nixlore.dev>
-References: <438558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/treefmt: add nixf-diagnose
+Date: Sat, 30 Aug 2025 14:44:57 +0000
+Message-ID: <438559.rc2311969628@nixpkgs.nixlore.dev>
+In-Reply-To: <438559.rc2311924912@nixpkgs.nixlore.dev>
+References: <438559@nixpkgs.nixlore.dev> <438559.rc2311924912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558#issuecomment-3239312561
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559#discussion_r2311969628
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really understand the freeform system
+> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+> @@ -104,9 +104,9 @@ let
+> [...]
+>              config.networking.primaryIPAddress != ""
+>            ) "${config.networking.primaryIPAddress} ${hostnames}"
+> -          + optionalString (config.networking.primaryIPv6Address != "") (
+> -            "${config.networking.primaryIPv6Address} ${hostnames}"
+> -          )
+> +          + optionalString (
+> +            config.networking.primaryIPv6Address != ""
+> +          ) "${config.networking.primaryIPv6Address} ${hostnames}"
 
-This doesn't really have anything to do with being a free form type. The type is "attrsOf (etc.)", i.e. an attrset where the values are int/str/etc.
+Based on the discussion in https://github.com/NixOS/nixfmt/issues/330, I'm guessing we'll need to open discussions with `nixf-diagnose` regarding:
 
-The submodule/freeformType aspect just means you don't need to list out the _inner_ options exhaustively, but you want to specify _some_ of them via `mkOption` as hints/typechecks for the end user.
+1. Implementing auto-fix for some specific lints.
+2. Separating the "redundant parentheses" rule into subcategories, that we can selectively ignore.
+3. Adding an "enforce clarifying parentheses" rule for specific scenarios
+   (i.e. when using `or` in a list or function argument).
+
+IDK whether these should be general "toggle the rule in _x_ scenario" subcategories, or if it is fine to just have a "except when it comes to `or`" option. OTTOMH, that is the only scenario where clarifying parentheses are universally uncontroversial.
