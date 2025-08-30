@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inxi: 3.3.38-1 -> 3.3.39-1
-Date: Sat, 30 Aug 2025 12:47:45 +0000
-Message-ID: <438610.patch.ee4d329aff68@nixpkgs.nixlore.dev>
-In-Reply-To: <438610@nixpkgs.nixlore.dev>
-References: <438610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers: phosh on tty1
+Date: Sat, 30 Aug 2025 12:50:46 +0000
+Message-ID: <438592.c3239244702@nixpkgs.nixlore.dev>
+In-Reply-To: <438592@nixpkgs.nixlore.dev>
+References: <438592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438610/commits/ee4d329aff682cedc6ab56a4931005c07229bb47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438592#issuecomment-3239244702
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inxi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+*Edit*: Oh damn, somewhere along the way it seems my `"--build-args=--option builders ''"` is eval'd turning into `error: flag '--option' requires 2 argument(s), but only 1 were given`.
 
-diff --git a/pkgs/by-name/in/inxi/package.nix b/pkgs/by-name/in/inxi/package.nix
-index 30d583709aa2..111b67019f64 100644
---- a/pkgs/by-name/in/inxi/package.nix
-+++ b/pkgs/by-name/in/inxi/package.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "inxi";
--  version = "3.3.38-1";
-+  version = "3.3.39-1";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "smxi";
-     repo = "inxi";
-     tag = finalAttrs.version;
--    hash = "sha256-+2NPQUn2A8Xy5ByKYS3MOcad6xXvkqcusWEMr7mkEwA=";
-+    hash = "sha256-IfwklyXMOuluQ6L96n7k31RHItE7GmmjExrPAGBjbUQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Revised version below:
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438592 --checkout commit`
+Commit: `ee9f1c437d4a2c3667d0803646a0d7efd3198869`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
