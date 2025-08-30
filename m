@@ -1,39 +1,34 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vigra: remove with lib
-Date: Sat, 30 Aug 2025 10:57:16 +0000
-Message-ID: <438583.patch.94acab182af6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] maintainers: add kyehn
+Date: Sat, 30 Aug 2025 10:57:17 +0000
+Message-ID: <438583.patch.b9aefa960eee@nixpkgs.nixlore.dev>
 In-Reply-To: <438583@nixpkgs.nixlore.dev>
 References: <438583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583/commits/94acab182af6c6624dc853e161ad56405c1df482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583/commits/b9aefa960eee38a8dfb549db5024757be86065db
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vigra/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index 04115bc7a536..a0d7b89a2e5e 100644
---- a/pkgs/development/libraries/vigra/default.nix
-+++ b/pkgs/development/libraries/vigra/default.nix
-@@ -72,12 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d072e72875e8..c7d635db9d81 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14026,6 +14026,11 @@
+     githubId = 2422454;
+     name = "Kai Wohlfahrt";
    };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Novel computer vision C++ library with customizable algorithms and data structures";
-     mainProgram = "vigra-config";
-     homepage = "https://hci.iwr.uni-heidelberg.de/vigra";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ShamrockLee ];
--    platforms = platforms.unix;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ShamrockLee ];
-+    platforms = lib.platforms.unix;
-   };
- })
++  kyehn = {
++    name = "kyehn";
++    github = "kyehn";
++    githubId = 228304369;
++  };
+   kylecarbs = {
+     name = "Kyle Carberry";
+     email = "kyle@carberry.com";
