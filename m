@@ -1,67 +1,32 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] easyloggingpp: fix build, cleanup, run checks
-Date: Sat, 30 Aug 2025 12:53:05 +0000
-Message-ID: <438611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] easyloggingpp: don't specify C++ standard
+Date: Sat, 30 Aug 2025 12:53:06 +0000
+Message-ID: <438611.patch.50966b2e0f40@nixpkgs.nixlore.dev>
+In-Reply-To: <438611@nixpkgs.nixlore.dev>
+References: <438611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438611/commits/50966b2e0f400436bdcf5b72480c7001b6697c03
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `d6cfed8704295245cf82c2592dfa71f09182bd4d`
-
+gtest >= 1.17.0 fails to build using C++ 14.
 ---
-### `x86_64-linux`
+ pkgs/by-name/ea/easyloggingpp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  :white_check_mark: 1 package built:
-
-- easyloggingpp
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438611
-base-commit: 4dcad23452ff442ef0c79b29d67b3a19f9414d6e
+diff --git a/pkgs/by-name/ea/easyloggingpp/package.nix b/pkgs/by-name/ea/easyloggingpp/package.nix
+index 8aa369284f6f..0583aae472f8 100644
+--- a/pkgs/by-name/ea/easyloggingpp/package.nix
++++ b/pkgs/by-name/ea/easyloggingpp/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ gtest ];
+   cmakeFlags = [ "-Dtest=ON" ];
+-  env.NIX_CFLAGS_COMPILE = "-std=c++14" + lib.optionalString stdenv.hostPlatform.isLinux " -pthread";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux " -pthread";
+   postInstall = ''
+     mkdir -p $out/include
+     cp ../src/easylogging++.cc $out/include
