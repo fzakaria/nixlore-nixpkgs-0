@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] terraform-providers.newrelic: 3.66.0 -> 3.68.0
-Date: Sat, 30 Aug 2025 22:04:10 +0000
-Message-ID: <438731.patch.c36b71ebb267@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] namespace-cli: 0.0.437 -> 0.0.438
+Date: Sat, 30 Aug 2025 22:04:11 +0000
+Message-ID: <438731.patch.9e930a5c0c91@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/c36b71ebb2679e66f650ace660e15717ddd2945c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/9e930a5c0c91116765e76e91161215058bb7e634
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ pkgs/by-name/na/namespace-cli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2c9b618e9fdd..cf0cee4e6c0e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -885,13 +885,13 @@
-     "vendorHash": null
-   },
-   "newrelic": {
--    "hash": "sha256-4l7q9umrbic4lOKMtTWwBDRHMJUlVyrl5un7KAYYiAM=",
-+    "hash": "sha256-Lmt3ZIrFW/NPLlWlOlXH/sxh4CpBPAJfsJOjjQy9uZA=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.66.0",
-+    "rev": "v3.68.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-+ogtadT0zekeaynXQCwDBrD+bBnKUsyzLGPQyLsCSR8="
-+    "vendorHash": "sha256-7eRDz/MAKYnUsBAJOSssqzdSfsRSboQX4E/8qBjnGDk="
-   },
-   "nexus": {
-     "hash": "sha256-Lm5CZ+eBDUNIL2KuK/iKc5dTif7P+E9II714vwvYuyU=",
+diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
+index ca05f95f8c56..89ccc2ebc1c8 100644
+--- a/pkgs/by-name/na/namespace-cli/package.nix
++++ b/pkgs/by-name/na/namespace-cli/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "namespace-cli";
+-  version = "0.0.437";
++  version = "0.0.438";
+ 
+   src = fetchFromGitHub {
+     owner = "namespacelabs";
+     repo = "foundation";
+     rev = "v${version}";
+-    hash = "sha256-NWqk6XOcFwNHfILTisq7SFd88tRce5bTnE25+Ktu4CE=";
++    hash = "sha256-Va4DFAsFgJLffuFauZfujOYQhAn0dtR4oPP4zAWBkTo=";
+   };
+ 
+-  vendorHash = "sha256-BYPwEct3t3JB4xHf9jiy59JnOMZu4NpelX46RAAJD+0=";
++  vendorHash = "sha256-WKRKwzpB6+bp/RSrb67ZcQjZXVGQe7xvTHGShebh3l4=";
+ 
+   subPackages = [
+     "cmd/nsc"
