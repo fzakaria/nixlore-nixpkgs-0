@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.201.6 -> 0.201.8
-Date: Sat, 30 Aug 2025 08:07:01 +0000
-Message-ID: <438462.merged.1756541221@nixpkgs.nixlore.dev>
-In-Reply-To: <438462@nixpkgs.nixlore.dev>
-References: <438462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Plasma 5 deprecations fix
+Date: Sat, 30 Aug 2025 08:07:31 +0000
+Message-ID: <438479.c3239074035@nixpkgs.nixlore.dev>
+In-Reply-To: <438479@nixpkgs.nixlore.dev>
+References: <438479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438462
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438479#issuecomment-3239074035
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a195a53cb57a2e09554773be0893325edb0a3f69.
+Why did I get @-mentioned in the PR description? Does this affect KMyMoney, for which I (try to) maintain the nixpkgs package? Or did you rather mean to @-mention Janne Heß ([dasJ](https://github.com/dasJ))?
