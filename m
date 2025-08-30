@@ -1,32 +1,23 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "Jylhis" <Jylhis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ncps: enable race testing
-Date: Sat, 30 Aug 2025 17:35:44 +0000
-Message-ID: <438680.patch.d864ef8aff59@nixpkgs.nixlore.dev>
-In-Reply-To: <438680@nixpkgs.nixlore.dev>
-References: <438680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
+Date: Sat, 30 Aug 2025 17:38:03 +0000
+Message-ID: <438676.rc2312034805@nixpkgs.nixlore.dev>
+In-Reply-To: <438676.rc2312030459@nixpkgs.nixlore.dev>
+References: <438676@nixpkgs.nixlore.dev> <438676.rc2312030459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438680/commits/d864ef8aff5948522f0fd9a2b42b7689cf370ba2
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#discussion_r2312034805
+X-GitHub-Login: Jylhis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nc/ncps/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2230,6 +2230,8 @@ mapAliases {
+>    z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
+>    zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
+>    zabbix64 = throw "'zabbix64' has been removed because it reached its End of Life. Consider upgrading to 'zabbix70'.";
+> +  zeal-qt5 = throw "zeal-qt5 has been replaced by zeal"; # Added 2025-08-31
+> +  zeal-qt6 = throw "zeal-qt6 has been replaced by zeal"; # Added 2025-08-31
 
-diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
-index 58c49623c9cc..640b305de913 100644
---- a/pkgs/by-name/nc/ncps/package.nix
-+++ b/pkgs/by-name/nc/ncps/package.nix
-@@ -22,7 +22,9 @@ let
-     ];
- 
-     vendorHash = "sha256-5QpzU+cy14cdR5Oi2vwA+BbMSTPMXlhyq9RpzbMsRZQ=";
-+
-     doCheck = true;
-+    checkFlags = [ "-race" ];
- 
-     nativeBuildInputs = [
-       dbmate # used for testing
+I added the warning for `zeal-qt6` . For the qt5 version, is it preferred to keep it around for a while before removing it or should I keep the `throw` on that one?
