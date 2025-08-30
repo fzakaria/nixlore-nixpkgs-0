@@ -1,15 +1,16 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.types.submoduleWith: add onlyDefinesConfig parameter
-Date: Sat, 30 Aug 2025 08:45:32 +0000
-Message-ID: <437972.r3170965863@nixpkgs.nixlore.dev>
-In-Reply-To: <437972@nixpkgs.nixlore.dev>
-References: <437972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opensearch-py: fix build by cherrypicking upstream fix commit
+Date: Sat, 30 Aug 2025 09:00:02 +0000
+Message-ID: <437778.c3239123657@nixpkgs.nixlore.dev>
+In-Reply-To: <437778@nixpkgs.nixlore.dev>
+References: <437778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437972#pullrequestreview-3170965863
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437778#issuecomment-3239123657
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+How about picking this commit?
+https://github.com/opensearch-project/opensearch-py/pull/936/commits/2f9eeaad3f7bd38518b23a59659ccf02fff19577
