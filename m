@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] liburing: 2.11 -> 2.12 (#436273)
-Date: Sat, 30 Aug 2025 15:10:04 +0000
-Message-ID: <438642.patch.6e1a96d4d4b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] nodejs_22: 22.18.0 -> 22.19.0
+Date: Sat, 30 Aug 2025 15:10:05 +0000
+Message-ID: <438642.patch.0a1836ce8346@nixpkgs.nixlore.dev>
 In-Reply-To: <438642@nixpkgs.nixlore.dev>
 References: <438642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438642/commits/6e1a96d4d4b4ff50f317e1cd086f6f4c52afaf1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438642/commits/0a1836ce8346c3408f3d44c093ff359b794e485b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6e1a96d4d4b4ff50f317e1cd086f6f4c52afaf1b is a merge and has no patch of its own.]
+---
+ pkgs/development/web/nodejs/v22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 4300e2963713..19440edf6a8d 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -17,8 +17,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "22.18.0";
+-  sha256 = "120e0f74419097a9fafae1fd80b9de7791a587e6f1c48c22b193239ccd0f7084";
++  version = "22.19.0";
++  sha256 = "0272acfce50ce9ad060288321b1092719a7f19966f81419835410c59c09daa46";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
