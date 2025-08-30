@@ -1,48 +1,77 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starpls: 0.1.22-unstable-2025-12-30 -> 0.1.22
-Date: Sat, 30 Aug 2025 13:27:41 +0000
-Message-ID: <438622.patch.d9c8614245ed@nixpkgs.nixlore.dev>
-In-Reply-To: <438622@nixpkgs.nixlore.dev>
-References: <438622@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.nfcpy
+Date: Sat, 30 Aug 2025 13:32:21 +0000
+Message-ID: <438623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438622/commits/d9c8614245ed5ff28d51fa56ecaf4bc9dc47019a
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438623
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/starpls/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/st/starpls/package.nix b/pkgs/by-name/st/starpls/package.nix
-index 190132b18cc1..0f115597fae8 100644
---- a/pkgs/by-name/st/starpls/package.nix
-+++ b/pkgs/by-name/st/starpls/package.nix
-@@ -7,12 +7,12 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "starpls";
--  version = "0.1.22-unstable-2025-12-30";
-+  version = "0.1.22";
- 
-   src = fetchFromGitHub {
-     owner = "withered-magic";
-     repo = "starpls";
--    rev = "db21acd3cb24893315dd601484c7d40689589e9a";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-t9kdpBKyGM61CKhtfO5urVVzyKpL0bX0pZuf0djDdCw=";
-   };
- 
-@@ -30,9 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     tests.version = testers.testVersion {
-       package = finalAttrs.finalPackage;
-       command = "starpls version";
--      version = "v${
--        lib.strings.substring 0 (builtins.stringLength finalAttrs.version - 6) finalAttrs.version
--      }";
-+      version = "v${finalAttrs.version}";
-     };
-   };
- 
+- Unstable (25.11)
+
+### Steps to reproduce
+
+- Build `python312Packages.nfcpy`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/305649387
+
+### Relevant log output
+
+```console
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.0, NixOS, 25.05 (Warbler), 25.05.git.b1b329146965`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/ycpchhmss0r2bzjgp0rbcdz5fh1aj7pm-nixpkgs-self`
+
+### Notify maintainers
+
+@fabaff
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/438623
