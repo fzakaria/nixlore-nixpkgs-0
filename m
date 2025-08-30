@@ -1,35 +1,42 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] cc-wrapper: Disable format hardening for Go
-Date: Sat, 30 Aug 2025 22:04:53 +0000
-Message-ID: <438731.patch.335a0cc6465a@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] kubectl-df-pv: 0.3.0 -> 0.4.1
+Date: Sat, 30 Aug 2025 22:04:54 +0000
+Message-ID: <438731.patch.7079b57337fd@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/335a0cc6465a2249de517913fb70464f22a3415e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/7079b57337fd6c24274cd7275d1f1766fe0a2b18
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-go1: warning: command-line option '-Wformat=1' is valid for C/C++/ObjC/ObjC++ but not for Go
-go1: warning: command-line option '-Wformat-security' is valid for C/C++/ObjC/ObjC++ but not for Go
-go1: warning: '-Werror=' argument '-Werror=format-security' is not valid for Go
 ---
- pkgs/build-support/cc-wrapper/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ku/kubectl-df-pv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 62adb84a62d9..da4f568d247c 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -870,6 +870,9 @@ stdenvNoCC.mkDerivation {
-     + optionalString cc.langFortran or false ''
-       hardening_unsupported_flags+=" format"
-     ''
-+    + optionalString cc.langGo or false ''
-+      hardening_unsupported_flags+=" format"
-+    ''
-     + optionalString targetPlatform.isWasm ''
-       hardening_unsupported_flags+=" stackprotector fortify pie pic"
-     ''
+diff --git a/pkgs/by-name/ku/kubectl-df-pv/package.nix b/pkgs/by-name/ku/kubectl-df-pv/package.nix
+index 6a2c9facde0b..a8ef78791b03 100644
+--- a/pkgs/by-name/ku/kubectl-df-pv/package.nix
++++ b/pkgs/by-name/ku/kubectl-df-pv/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "kubectl-df-pv";
+-  version = "0.3.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "yashbhutwala";
+     repo = "kubectl-df-pv";
+     rev = "v${version}";
+-    hash = "sha256-FxKqkxLMNfCXuahKTMod6kWKZ/ucYeIEFcS8BmpbLWg=";
++    hash = "sha256-dGWGPamVD/26iEgKQcWGKpFIMMlDivFpD/XzmjCr8pQ=";
+   };
+ 
+-  vendorHash = "sha256-YkDPgN7jBvYveiyU8N+3Ia52SEmlzC0TGBQjUuIAaw0=";
++  vendorHash = "sha256-J15tCwYiVSPa2hSB3DMFtVW9Uer7pFMCD1OpCobnYMc=";
+ 
+   meta = {
+     description = "df-like utility for persistent volumes on Kubernetes";
