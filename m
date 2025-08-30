@@ -1,38 +1,55 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "Weathercold" <Weathercold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ledgerblue: fix by dropping unused `future` dep
-Date: Sat, 30 Aug 2025 19:10:07 +0000
-Message-ID: <438702.c3239477901@nixpkgs.nixlore.dev>
-In-Reply-To: <438702@nixpkgs.nixlore.dev>
-References: <438702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: enable text-input-v3 on Wayland
+Date: Sat, 30 Aug 2025 19:10:47 +0000
+Message-ID: <438703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438702#issuecomment-3239477901
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438703
+X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Enable text-input-v3 as was already done for vscode, youtube-music, etc., as some compositors like niri only support v3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 438702`
-Commit: `dc06a0111f776a15c951439321ab1e25670f7e9a`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :x: 8 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ledger-agent (python313Packages.ledger-agent)
-- ledger-agent.dist (python313Packages.ledger-agent.dist)
-- python312Packages.ledger-agent
-- python312Packages.ledger-agent.dist
-- python312Packages.ledgerblue
-- python312Packages.ledgerblue.dist
-- python313Packages.ledgerblue
-- python313Packages.ledgerblue.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-----
-
-All fail because of nfcpy. If I apply #438671 too, everything builds just fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438703
+base-commit: 596537537758d060f152b95014c4d7cbe4377f21
