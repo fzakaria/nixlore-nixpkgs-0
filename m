@@ -1,40 +1,71 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vidmerger: remove with lib
-Date: Sat, 30 Aug 2025 13:45:14 +0000
-Message-ID: <438624.patch.423d5437d65e@nixpkgs.nixlore.dev>
-In-Reply-To: <438624@nixpkgs.nixlore.dev>
-References: <438624@nixpkgs.nixlore.dev>
+Subject: Build failure: python313Packages.ledgerblue
+Date: Sat, 30 Aug 2025 13:48:37 +0000
+Message-ID: <438625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438624/commits/423d5437d65e77194b38175863ac4a9505b068fa
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438625
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vidmerger/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/vi/vidmerger/package.nix b/pkgs/by-name/vi/vidmerger/package.nix
-index e35f35496dd4..f4a7a2eef032 100644
---- a/pkgs/by-name/vi/vidmerger/package.nix
-+++ b/pkgs/by-name/vi/vidmerger/package.nix
-@@ -34,14 +34,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     extraArgs = [ "--generate-lockfile" ];
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Merge video & audio files via CLI";
-     homepage = "https://github.com/TGotwig/vidmerger";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       mit
-       commons-clause
-     ];
--    maintainers = with maintainers; [ ByteSudoer ];
-+    maintainers = with lib.maintainers; [ ByteSudoer ];
-     mainProgram = "vidmerger";
-   };
- })
+- Unstable (25.11)
+
+### Steps to reproduce
+
+- build `python3Packages.ledgerblue`
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: future-1.0.0 not supported for interpreter python3.13
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.0, NixOS, 25.05 (Warbler), 25.05.git.b1b329146965`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/ycpchhmss0r2bzjgp0rbcdz5fh1aj7pm-nixpkgs-self`
+
+### Notify maintainers
+
+@np
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/438625
