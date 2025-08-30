@@ -1,19 +1,23 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make activation scripts scalable by splitting them
-Date: Sat, 30 Aug 2025 11:24:21 +0000
-Message-ID: <433509.c3239201578@nixpkgs.nixlore.dev>
-In-Reply-To: <433509@nixpkgs.nixlore.dev>
-References: <433509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdisplay-info: 0.2.0 -> 0.3.0; libdisplay-info_0_2: init
+Date: Sat, 30 Aug 2025 14:05:10 +0000
+Message-ID: <433259.c3239288278@nixpkgs.nixlore.dev>
+In-Reply-To: <433259@nixpkgs.nixlore.dev>
+References: <433259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433509#issuecomment-3239201578
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433259#issuecomment-3239288278
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-vdp thanks for taking the time to review this PR's motivation. I hope you can get to review the code too :)
+> I won't be able to review this, but the fact that it broke Rust-based WMs needs attention.
 
-Regarding your suggestion, I can understand the request to use systemd to manage users, but I believe this does not relate to the general problem of the global system activation script being too large: the fact that I ran into the problem via agenix is merely an example of how the bug can be triggered.
+- https://github.com/Smithay/libdisplay-info-rs/issues/15
 
-The root of the problem is that a concatenation of all the user-created scripts gets passed as an environment variable. The solution proposed here does not get rid of the environment variable, but it kicks the can very far down the road.
+See also, e.g. niri release notes today: https://github.com/YaLTeR/niri/releases/tag/v25.08
+
+> Niri still requires libdisplay-info 0.2 (not 0.3). When libdisplay-info-rs updates its requirement, you will likely be able to bump it in niri with no other changes.
+
+So, either we wait to merge this, or make a new PR that keeps 0.2 around until it is no longer necessary.
