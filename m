@@ -1,38 +1,55 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] v4l2-relayd: remove with lib
-Date: Sat, 30 Aug 2025 15:34:10 +0000
-Message-ID: <438647.patch.f226058ee386@nixpkgs.nixlore.dev>
-In-Reply-To: <438647@nixpkgs.nixlore.dev>
-References: <438647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] img4tool: init at 217; libgeneral: init at 85
+Date: Sat, 30 Aug 2025 15:37:07 +0000
+Message-ID: <438637.c3239351650@nixpkgs.nixlore.dev>
+In-Reply-To: <438637@nixpkgs.nixlore.dev>
+References: <438637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438647/commits/f226058ee38600733d1240392c2109bf2ef6c699
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438637#issuecomment-3239351650
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v4/v4l2-relayd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#438637](https://github.com/NixOS/nixpkgs/pull/438637)
 
-diff --git a/pkgs/by-name/v4/v4l2-relayd/package.nix b/pkgs/by-name/v4/v4l2-relayd/package.nix
-index 3db282309fa8..b74a90c2e2a4 100644
---- a/pkgs/by-name/v4/v4l2-relayd/package.nix
-+++ b/pkgs/by-name/v4/v4l2-relayd/package.nix
-@@ -39,12 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
-     rev-prefix = "upstream/";
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Streaming relay for v4l2loopback using GStreamer";
-     mainProgram = "v4l2-relayd";
-     homepage = "https://git.launchpad.net/v4l2-relayd";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ betaboon ];
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ betaboon ];
-     platforms = [ "x86_64-linux" ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438637`
+Commit: [`f582c943596624b6ad2a6c47c623ac8d415bcc26`](https://github.com/NixOS/nixpkgs/commit/f582c943596624b6ad2a6c47c623ac8d415bcc26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f582c943596624b6ad2a6c47c623ac8d415bcc26..pull/438637/head))
+Merge: [`61066c18272701becdbe4463659da679aff78dec`](https://github.com/NixOS/nixpkgs/commit/61066c18272701becdbe4463659da679aff78dec)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17345336442
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- img4tool
+- libgeneral
+- usbmuxd2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- img4tool
+- libgeneral
+- usbmuxd2
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libgeneral
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- libgeneral
