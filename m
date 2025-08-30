@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yq-go: add manpage
-Date: Sat, 30 Aug 2025 20:19:16 +0000
-Message-ID: <438269.c3239522017@nixpkgs.nixlore.dev>
-In-Reply-To: <438269@nixpkgs.nixlore.dev>
-References: <438269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-08-19 -> 0-unstable-2025-08-29
+Date: Sat, 30 Aug 2025 20:30:38 +0000
+Message-ID: <438460.merged.1756585838@nixpkgs.nixlore.dev>
+In-Reply-To: <438460@nixpkgs.nixlore.dev>
+References: <438460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438269#issuecomment-3239522017
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438460
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't consider the dependency on pandoc a big problem especially because yq-go has below 10 reverse deps.
-
-Well, the dependencies on pandoc *are* a problem for the haskell-updates workflow, though: https://github.com/NixOS/nixpkgs/issues/427145#issuecomment-3228261178
-
-But yeah, fewer than 10 reverse deps doesn't make much of a difference in the bigger picture. But it *is* something to consider.
+Merged into master as a251b8a9f2f1f8858408262d060d6270daf0599f.
