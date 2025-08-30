@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.jax[lib]: 0.6.2 -> 0.7.1
-Date: Sat, 30 Aug 2025 11:22:10 +0000
-Message-ID: <427588.c3239200569@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 14:27:03 +0000
+Message-ID: <427588.c3239303188@nixpkgs.nixlore.dev>
 In-Reply-To: <427588@nixpkgs.nixlore.dev>
 References: <427588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427588#issuecomment-3239200569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427588#issuecomment-3239303188
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,74 +17,22 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 427588`
-Commit: `fd62135cc750ab3238c9bdae86a56eb4f327c306`
+Commit: `37aa265ca7a7e2e55acc946b755858cdc08900c1`
 
 ---
 ### `x86_64-linux`
 
-  :x: 56 packages failed to build:
+  :x: 2 packages failed to build:
 
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.brax
-- python312Packages.brax.dist
 - python312Packages.cleanlab
 - python312Packages.cleanlab.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
 
-  :white_check_mark: 108 packages built:
+  :white_check_mark: 162 packages built:
 
 - exo
 - exo.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
 - python312Packages.anndata
 - python312Packages.anndata.dist
 - python312Packages.array-api-compat
@@ -93,14 +41,30 @@ Commit: `fd62135cc750ab3238c9bdae86a56eb4f327c306`
 - python312Packages.augmax.dist
 - python312Packages.blackjax
 - python312Packages.blackjax.dist
+- python312Packages.brax
+- python312Packages.brax.dist
 - python312Packages.chex
 - python312Packages.chex.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
 - python312Packages.dm-haiku
 - python312Packages.dm-haiku.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.edward
+- python312Packages.edward.dist
 - python312Packages.equinox
 - python312Packages.equinox.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
 - python312Packages.flowmc
 - python312Packages.flowmc.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
 - python312Packages.jax
 - python312Packages.jax-cuda12-pjrt
 - python312Packages.jax-cuda12-plugin
@@ -111,10 +75,18 @@ Commit: `fd62135cc750ab3238c9bdae86a56eb4f327c306`
 - python312Packages.jaxopt.dist
 - python312Packages.jmp
 - python312Packages.jmp.dist
+- python312Packages.keras
+- python312Packages.keras.dist
 - python312Packages.kserve
 - python312Packages.kserve.dist
 - python312Packages.lineax
 - python312Packages.lineax.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
 - python312Packages.mujoco-mjx
 - python312Packages.mujoco-mjx.dist
 - python312Packages.nifty8
@@ -122,28 +94,54 @@ Commit: `fd62135cc750ab3238c9bdae86a56eb4f327c306`
 - python312Packages.optax
 - python312Packages.optax.dist
 - python312Packages.optax.testsout
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
 - python312Packages.orbax-checkpoint
 - python312Packages.orbax-checkpoint.dist
 - python312Packages.outlines
 - python312Packages.outlines.dist
 - python312Packages.paramax
 - python312Packages.paramax.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
 - python312Packages.pymanopt
 - python312Packages.pymanopt.dist
 - python312Packages.pyvers
 - python312Packages.pyvers.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
 - python312Packages.scanpy
 - python312Packages.scanpy.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
 - python312Packages.tensordict
 - python312Packages.tensordict.dist
 - python312Packages.tensorflow-datasets
 - python312Packages.tensorflow-datasets.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
 - python312Packages.tinygrad
 - python312Packages.tinygrad.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
 - python312Packages.treescope
 - python312Packages.treescope.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
 - vllm (python312Packages.vllm)
 - vllm.dist (python312Packages.vllm.dist)
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
 - python313Packages.anndata
 - python313Packages.anndata.dist
 - python313Packages.array-api-compat
@@ -177,6 +175,8 @@ Commit: `fd62135cc750ab3238c9bdae86a56eb4f327c306`
 - python313Packages.optax
 - python313Packages.optax.dist
 - python313Packages.optax.testsout
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
 - python313Packages.orbax-checkpoint
 - python313Packages.orbax-checkpoint.dist
 - python313Packages.paramax
@@ -196,68 +196,24 @@ Commit: `fd62135cc750ab3238c9bdae86a56eb4f327c306`
 
 Error logs: `x86_64-linux`
 
-python312Packages.keras
-<pre>+ float64
-FAILED keras/src/ops/numpy_test.py::NumpyDtypeTest::test_kaiser_int64 - AssertionError:
-- float32
-+ float64
-FAILED keras/src/ops/numpy_test.py::NumpyDtypeTest::test_kaiser_int8 - AssertionError:
-- float32
-+ float64
-FAILED keras/src/ops/numpy_test.py::NumpyDtypeTest::test_kaiser_none - AssertionError:
-- float32
-+ float64
-FAILED keras/src/ops/numpy_test.py::NumpyDtypeTest::test_kaiser_uint16 - AssertionError:
-- float32
-+ float64
-FAILED keras/src/ops/numpy_test.py::NumpyDtypeTest::test_kaiser_uint32 - AssertionError:
-- float32
-+ float64
-FAILED keras/src/ops/numpy_test.py::NumpyDtypeTest::test_kaiser_uint8 - AssertionError:
-- float32
-+ float64
-= 74 failed, 13284 passed, 310 skipped, 5 deselected, 4 xfailed, 6 xpassed in 844.10s (0:14:04) =</pre>
-
-python312Packages.optimistix
-<pre>        with context:
-            optx_argmin = optx.least_squares(
-                fn, solver, init, has_aux=has_aux, args=args, max_steps=10_000, throw=False
-            ).value
-        out = fn(optx_argmin, args)
-        if has_aux:
-            residual, _ = out
-        else:
-            residual = out
-        optx_min = jtu.tree_reduce(
-            lambda x, y: x + y, jtu.tree_map(lambda x: jnp.sum(x**2), residual)
-        )
->       assert tree_allclose(optx_min, minimum, atol=atol, rtol=rtol)
-E       assert Array(False, dtype=bool)
-E        +  where Array(False, dtype=bool) = tree_allclose(Array(0.12993518, dtype=float64), Array(0., dtype=float64, weak_type=True), atol=0.0001, rtol=0.0001)
-
-tests/test_least_squares.py:53: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_least_squares.py::test_least_squares[rosenbrock-minimum2-init2-args2-solver15] - assert Array(False, dtype=bool)
-============= 1 failed, 399 passed, 1 skipped in 71.82s (0:01:11) ==============</pre>
-
-python313Packages.optimistix
-<pre>        with context:
-            optx_argmin = optx.least_squares(
-                fn, solver, init, has_aux=has_aux, args=args, max_steps=10_000, throw=False
-            ).value
-        out = fn(optx_argmin, args)
-        if has_aux:
-            residual, _ = out
-        else:
-            residual = out
-        optx_min = jtu.tree_reduce(
-            lambda x, y: x + y, jtu.tree_map(lambda x: jnp.sum(x**2), residual)
-        )
->       assert tree_allclose(optx_min, minimum, atol=atol, rtol=rtol)
-E       assert Array(False, dtype=bool)
-E        +  where Array(False, dtype=bool) = tree_allclose(Array(0.12993518, dtype=float64), Array(0., dtype=float64, weak_type=True), atol=0.0001, rtol=0.0001)
-
-tests/test_least_squares.py:53: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_least_squares.py::test_least_squares[rosenbrock-minimum2-init2-args2-solver15] - assert Array(False, dtype=bool)
-============= 1 failed, 399 passed, 1 skipped in 74.83s (0:01:14) ==============</pre>
+python312Packages.cleanlab
+<pre>ERROR tests/datalab/test_issue_finder.py::TestIssueFinder::test_underperforming_group_availability_issue_1065[keys=['pred_probs', 'features', 'cluster_ids'] -> available] - AssertionError
+ERROR tests/datalab/test_issue_finder.py::TestIssueFinder::test_underperforming_group_availability_issue_1065[keys=['pred_probs', 'knn_graph', 'cluster_ids'] -> available] - AssertionError
+ERROR tests/datalab/test_issue_finder.py::TestIssueFinder::test_underperforming_group_availability_issue_1065[keys=['pred_probs', 'features', 'knn_graph', 'cluster_ids'] -> available] - AssertionError
+ERROR tests/datalab/test_issue_finder.py::TestIssueFinder::test_underperforming_group_availability_issue_1065[keys=['pred_probs'] -> unavailable] - AssertionError
+ERROR tests/datalab/test_issue_finder.py::TestIssueFinder::test_get_available_issue_types - AssertionError
+ERROR tests/datalab/test_issue_finder.py::TestIssueFinder::test_find_issues - AssertionError
+ERROR tests/datalab/test_issue_finder.py::TestIssueFinder::test_validate_issue_types_dict - AssertionError
+ERROR tests/datalab/test_issue_finder.py::TestRegressionIssueFinder::test_get_available_issue_types - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_init - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_report - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_get_report[True] - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_get_report[False] - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_show_all_issues[True-Here is a lab summary\n\nfoo report\n\n\nbar report] - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_show_all_issues[False-Here is a lab summary\n\nfoo report] - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_summary_with_score - AssertionError
+ERROR tests/datalab/test_report.py::TestReporter::test_summary_without_score - AssertionError
+ERROR tests/spurious_correlation/test_spurious_correlation.py::TestImagelabReporterAdapter::test_report[dark] - AssertionError
+ERROR tests/spurious_correlation/test_spurious_correlation.py::TestImagelabReporterAdapter::test_report[odd_aspect_ratio] - AssertionError
+ERROR tests/spurious_correlation/test_spurious_correlation.py::TestImagelabReporterAdapter::test_report[identity] - AssertionError
+= 151 failed, 652 passed, 15 deselected, 2 xfailed, 26968 warnings, 233 errors in 578.79s (0:09:38) =</pre>
