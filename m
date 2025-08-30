@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] wrtag: 0.17.0 -> 0.17.1
-Date: Sat, 30 Aug 2025 22:04:14 +0000
-Message-ID: <438731.patch.a13ace49bbd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] pixi: 0.53.0 -> 0.54.2
+Date: Sat, 30 Aug 2025 22:04:15 +0000
+Message-ID: <438731.patch.2ade9bec80cd@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/a13ace49bbd84122e43ccbceca1fe553b96283f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/2ade9bec80cd0a1dc604b87cf83876006a05357a
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/prefix-dev/pixi/releases/tag/v0.54.0
+https://github.com/prefix-dev/pixi/releases/tag/v0.54.1
+https://github.com/prefix-dev/pixi/releases/tag/v0.54.2
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/by-name/wr/wrtag/package.nix | 6 +++---
+ pkgs/by-name/pi/pixi/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wr/wrtag/package.nix b/pkgs/by-name/wr/wrtag/package.nix
-index 3d18966d52f2..63342ff1d1e9 100644
---- a/pkgs/by-name/wr/wrtag/package.nix
-+++ b/pkgs/by-name/wr/wrtag/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "wrtag";
--  version = "0.17.0";
-+  version = "0.17.1";
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index 0211bdc9c551..c1cac87f4917 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pixi";
+-  version = "0.53.0";
++  version = "0.54.2";
  
    src = fetchFromGitHub {
-     owner = "sentriz";
-     repo = "wrtag";
+     owner = "prefix-dev";
+     repo = "pixi";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-fYxtZnOO4+uU6p8p7uNPDnIinUT+TYXfO3G17PtcqQA=";
-+    hash = "sha256-I4lvkyw2vJH29CdNhNc1qhlFdIq00QHPRlaP13UjlJQ=";
+-    hash = "sha256-cWoepvnolVyUyDlYakxQLNkOOP9ZbBwe5EaWbYTz+Gs=";
++    hash = "sha256-/hAe8clZatU3OyaH+5/Nd0tfEPQqM5c/R4EZUlRaPlA=";
    };
  
--  vendorHash = "sha256-Baz5oCKh26+t30ZyjfdYt3YobWAxSRwk12wdFEVPLRY=";
-+  vendorHash = "sha256-bqqt/p4wzYpz/nkM9ZgzVYHo/I5bUkG/pvY6irx6Z+w=";
+-  cargoHash = "sha256-3Sd+EjpSYbexmnUAwLps/Hrj7anpyurbzZlVs2hZk4E=";
++  cargoHash = "sha256-aWNVGTFmqgguk7i2S3AySTpwwdlsGMn0iXmCM0MKS1k=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [
+     pkg-config
