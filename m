@@ -1,19 +1,28 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opensearch-py: fix build by cherrypicking upstream fix commit
-Date: Sat, 30 Aug 2025 19:52:10 +0000
-Message-ID: <437778.c3239508553@nixpkgs.nixlore.dev>
-In-Reply-To: <437778@nixpkgs.nixlore.dev>
-References: <437778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: add runHook to installPhase
+Date: Sat, 30 Aug 2025 20:05:42 +0000
+Message-ID: <437576.rc2312086102@nixpkgs.nixlore.dev>
+In-Reply-To: <437576.rc2305261078@nixpkgs.nixlore.dev>
+References: <437576@nixpkgs.nixlore.dev> <437576.rc2305261078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437778#issuecomment-3239508553
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437576#discussion_r2312086102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > How about picking this commit? opensearch-project/opensearch-py@2f9eeaad3f7bd38518b23a59659ccf02fff19577
-> 
-> Thank you for letting me know the existence of an upstream fix!
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+> @@ -64,6 +64,8 @@ buildDotnetModule rec {
+>    doCheck = true;
+>  
+>    installPhase = ''
+> +    runHook preInstall
+> +
+>      dotnetProjectFiles=(ArchiSteamFarm)
+>  
+>      # A mutable path, with this directory tree must be set. By default, this would point at the nix store causing errors.
 
-How did you find that? I see opensearch-project/opensearch-py#949 but both [opensearch-project](https://github.com/opensearch-project/opensearch-py/commit/2f9eeaad3f7bd38518b23a59659ccf02fff19577) and [florianvazelle](https://github.com/florianvazelle/opensearch-py/commit/2f9eeaad3f7bd38518b23a59659ccf02fff19577) show “This commit does not belong to any branch on this repository”.
+> This seems like a lot of boilerplate, and I can't seem to find any similar examples.
+
+pip/python installPhase is also doing that https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/hooks/pip-install-hook.sh, so it may not be the worst idea?
