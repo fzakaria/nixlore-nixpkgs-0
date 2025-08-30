@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.flask-babel: 4.0.0 -> 4.1.0
-Date: Sat, 30 Aug 2025 14:55:11 +0000
-Message-ID: <436306.c3239320254@nixpkgs.nixlore.dev>
-In-Reply-To: <436306@nixpkgs.nixlore.dev>
-References: <436306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_15: remove
+Date: Sat, 30 Aug 2025 15:11:50 +0000
+Message-ID: <436253.c3239334281@nixpkgs.nixlore.dev>
+In-Reply-To: <436253@nixpkgs.nixlore.dev>
+References: <436253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436306#issuecomment-3239320254
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436253#issuecomment-3239334281
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-searxng seems to be a new failure? 
-
-@SuperSandro2000 @999eagle do you know anything relevant?
+I'm fine with merging now
