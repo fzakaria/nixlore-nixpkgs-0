@@ -1,46 +1,60 @@
-From: "Devan Carpenter" <git@dvn.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libubox: 2024-12-19 -> 2025-07-23
-Date: Sat, 30 Aug 2025 02:14:19 +0000
-Message-ID: <438481.patch.0ec79da0b9e5@nixpkgs.nixlore.dev>
-In-Reply-To: <438481@nixpkgs.nixlore.dev>
-References: <438481@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libblockdev_3.3.0_=E2=86=92_3.3.1?=
+Date: Sat, 30 Aug 2025 02:15:29 +0000
+Message-ID: <438482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438481/commits/0ec79da0b9e590cc415d016799146a0d7c265319
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438482
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libubox/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/libubox/default.nix b/pkgs/development/libraries/libubox/default.nix
-index f186fbc82412..86aef1036258 100644
---- a/pkgs/development/libraries/libubox/default.nix
-+++ b/pkgs/development/libraries/libubox/default.nix
-@@ -13,12 +13,12 @@
- 
- stdenv.mkDerivation {
-   pname = "libubox";
--  version = "0-unstable-2024-12-19";
-+  version = "0-unstable-2025-07-23";
- 
-   src = fetchgit {
-     url = "https://git.openwrt.org/project/libubox.git";
--    rev = "3868f47c8f6c6570e62a3cdf8a7f26ffb1a67e6a";
--    hash = "sha256-rACcvyMhksw5A+Tkn6XiTqz1DHK23YKRHL7j3CEccr4=";
-+    rev = "49056d178f42da98048a5d4c23f83a6f6bc6dd80";
-+    hash = "sha256-sk5r18M0hJ+8CrC2G/rb+XqUmUGer2VBrVbuReHj1dM=";
-   };
- 
-   cmakeFlags = [
-@@ -56,6 +56,7 @@ stdenv.mkDerivation {
-     maintainers = with maintainers; [
-       fpletz
-       mkg20001
-+      dvn0
-     ];
-     mainProgram = "jshn";
-     platforms = platforms.all;
+- Unstable (25.11)
+
+### Package name
+
+libblockdev
+
+### Upstream version
+
+3.3.1
+
+### Nixpkgs version
+
+3.3.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@JohnAZoidberg @jtojnar
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/438482
