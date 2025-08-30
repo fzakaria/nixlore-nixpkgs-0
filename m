@@ -1,53 +1,55 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_[Backport_release-25.05]_h2o:_2.3.0.20250430_?= =?utf-8?q?=E2=86=92_2.3.0-rolling-2025-08-22?=
-Date: Sat, 30 Aug 2025 23:10:15 +0000
-Message-ID: <438724.c3239597156@nixpkgs.nixlore.dev>
-In-Reply-To: <438724@nixpkgs.nixlore.dev>
-References: <438724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-mptt: 0.17 -> 0.18
+Date: Sat, 30 Aug 2025 23:14:15 +0000
+Message-ID: <438749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438724#issuecomment-3239597156
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438749
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#438724](https://github.com/NixOS/nixpkgs/pull/438724)
+https://github.com/django-mptt/django-mptt/compare/0.17...0.18
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 438724`
-Commit: [`dd42952898ce1e67ad5cdff22950d1c68abb26c5`](https://github.com/NixOS/nixpkgs/commit/dd42952898ce1e67ad5cdff22950d1c68abb26c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd42952898ce1e67ad5cdff22950d1c68abb26c5..pull/438724/head))
-Merge: [`8eed5eb34dd94f48acbb92cbc3db1bd84d884f07`](https://github.com/NixOS/nixpkgs/commit/8eed5eb34dd94f48acbb92cbc3db1bd84d884f07)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17349088210
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- dnsdist
-- h2o
-- h2o.dev
-- h2o.lib
-- h2o.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- dnsdist
-- h2o
-- h2o.dev
-- h2o.lib
-- h2o.man
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438749
+base-commit: b1ecbfe49478b0d2f7f75b1197ca18dca6d68526
