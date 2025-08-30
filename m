@@ -1,23 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.jax[lib]: 0.6.2 -> 0.7.1
-Date: Sat, 30 Aug 2025 19:52:37 +0000
-Message-ID: <427588.rc2312082044@nixpkgs.nixlore.dev>
-In-Reply-To: <427588.rc2312031099@nixpkgs.nixlore.dev>
-References: <427588@nixpkgs.nixlore.dev> <427588.rc2312031099@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 19:53:01 +0000
+Message-ID: <427588.c3239508936@nixpkgs.nixlore.dev>
+In-Reply-To: <427588@nixpkgs.nixlore.dev>
+References: <427588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427588#discussion_r2312082044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427588#issuecomment-3239508936
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/distrax/default.nix b/pkgs/development/python-modules/distrax/default.nix
-> @@ -31,8 +31,23 @@ buildPythonPackage rec {
->        url = "https://github.com/google-deepmind/distrax/commit/c02708ac46518fac00ab2945311e0f2ee32c672c.patch";
->        hash = "sha256-hFNXKoA1b5I6dzhwTRXp/SnkHv89GI6tYwlnBBHwG78=";
->      })
-> +    # https://github.com/google-deepmind/distrax/pull/289
-> +    (fetchpatch {
+> Thanks for putting this together @GaetanLepage ! Any remaining blockers to merge?
 
-Done!
+Nope, if you're fine with the diff, feel free to press the button. This was a big one!
