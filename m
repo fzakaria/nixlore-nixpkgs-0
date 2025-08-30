@@ -1,44 +1,62 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] dependabot-cli: add philiptaron as a maintainer
-Date: Sat, 30 Aug 2025 16:02:18 +0000
-Message-ID: <438656.patch.d954ff07e95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] dependabot-cli: 1.65.0 -> 1.66.0
+Date: Sat, 30 Aug 2025 16:02:19 +0000
+Message-ID: <438656.patch.dbb743cb0a1e@nixpkgs.nixlore.dev>
 In-Reply-To: <438656@nixpkgs.nixlore.dev>
 References: <438656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438656/commits/d954ff07e95c2cece4b167cc89f6ceeaed56fe68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438656/commits/dbb743cb0a1ee302b7651499228df39a5c0045ee
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll do it as part of keeping nixpkgs-vet up to date.
-
-(cherry picked from commit 28a03525e3a38699080476983d9d8e4b1610bc3d)
+(cherry picked from commit 0aa93417d819f5bfa6e1600b47aea5c516b2103b)
 ---
- pkgs/by-name/de/dependabot-cli/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/de/dependabot-cli/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/de/dependabot-cli/package.nix b/pkgs/by-name/de/dependabot-cli/package.nix
-index ccc11ad6b414..ccce75d5721c 100644
+index ccce75d5721c..fef777d03e45 100644
 --- a/pkgs/by-name/de/dependabot-cli/package.nix
 +++ b/pkgs/by-name/de/dependabot-cli/package.nix
-@@ -104,14 +104,15 @@ buildGoModule {
-     version = "v${version}";
+@@ -12,20 +12,20 @@
+ }:
+ let
+   pname = "dependabot-cli";
+-  version = "1.65.0";
++  version = "1.66.0";
+ 
+   # `tag` is what `dependabot` uses to find the relevant docker images.
+   tag = "nixpkgs-dependabot-cli-${version}";
+ 
+   # Get these hashes from
+   # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/github/dependabot-update-job-proxy/dependabot-update-job-proxy --image-tag latest --final-image-name dependabot-update-job-proxy --final-image-tag ${tag}
+-  updateJobProxy.imageDigest = "sha256:ef245bd38aaa3cf89cafcffe0630d3ad3cff840488a2051a48517454e7f42368";
+-  updateJobProxy.hash = "sha256-yndoGLpyV2MiIs0QXbF/W0xJ6jtmnw/ezL54VM80/CI=";
++  updateJobProxy.imageDigest = "sha256:0b0d8c67cad11fa0885fcc3fe0add06638c29c19f05a83f80077d5dbb70c2037";
++  updateJobProxy.hash = "sha256-7O/1NYdhtmO+MAwfu8BSaJQ1RVkXrFPBpfRy0N7p1lQ=";
+ 
+   # Get these hashes from
+   # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/dependabot/dependabot-updater-github-actions --image-tag latest --final-image-name dependabot-updater-github-actions --final-image-tag ${tag}
+-  updaterGitHubActions.imageDigest = "sha256:adeaa00b4ae49e942adccec76d4487a393eebd0dec27cd75a3cdf6cc46d801d7";
+-  updaterGitHubActions.hash = "sha256-ni9rSEpeo0gIdYy2CIIpnIWg0kttoTnvRwbZ71QwmIg=";
++  updaterGitHubActions.imageDigest = "sha256:11de6594db1c23e7ed4a6b621e8584b4a3b34484d51f2f8aa850c21fbce9094f";
++  updaterGitHubActions.hash = "sha256-cImOCW7tggBWEPlmE55b4OFMxf/+VGLoqx0tRualowo=";
+ in
+ buildGoModule {
+   inherit pname version;
+@@ -34,10 +34,10 @@ buildGoModule {
+     owner = "dependabot";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-A7CPn0YDeyr+d1OUde2TGfSt3eCfrK4k3S7NWsvCGx0=";
++    hash = "sha256-9VgcQgiNv1v6+jnaWK10yccC1ILSxiIj9ZCIhHY57jk=";
    };
  
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/dependabot/cli/releases/tag/v${version}";
-     description = "Tool for testing and debugging Dependabot update jobs";
-     mainProgram = "dependabot";
-     homepage = "https://github.com/dependabot/cli";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       infinisil
-+      philiptaron
-     ];
-   };
- }
+-  vendorHash = "sha256-pnB1SkuEGm0KfkDfjnoff5fZRsAgD5w2H4UwsD3Jlbo=";
++  vendorHash = "sha256-gENlo1EPzsML+HkDBg4a2VGTUhyKY8AhlpHVszYWBno=";
+ 
+   ldflags = [
+     "-s"
