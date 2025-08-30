@@ -1,15 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpi-imager: 1.9.4 -> 1.9.6
-Date: Sat, 30 Aug 2025 17:54:28 +0000
-Message-ID: <432698.merged.1756576468@nixpkgs.nixlore.dev>
-In-Reply-To: <432698@nixpkgs.nixlore.dev>
-References: <432698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humility: don't build xtask
+Date: Sat, 30 Aug 2025 21:40:15 +0000
+Message-ID: <432829.c3239555445@nixpkgs.nixlore.dev>
+In-Reply-To: <432829@nixpkgs.nixlore.dev>
+References: <432829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432829#issuecomment-3239555445
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f7d0b60051317856e414c69efb63633217079ef.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432829`
+Commit: `0c83469d75d62a1a0185d7744ff1f8b05be9bb7e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- humility
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- humility
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- humility
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- humility
