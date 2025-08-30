@@ -1,51 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] jetty_12: 12.0.21 -> 12.1.0
-Date: Sat, 30 Aug 2025 18:53:11 +0000
-Message-ID: <438699.c3239456173@nixpkgs.nixlore.dev>
-In-Reply-To: <438699@nixpkgs.nixlore.dev>
-References: <438699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sat, 30 Aug 2025 18:54:18 +0000
+Message-ID: <438686.rc2312059765@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.rc2312052678@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.rc2312052678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438699#issuecomment-3239456173
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312059765
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#438699](https://github.com/NixOS/nixpkgs/pull/438699)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,17 @@ While this potentially can be understood by reading code, PR discussion or upstr
+>  Simple package version updates need to include the attribute name, old and new versions, as well as a reference to the release notes or changelog.
+>  Package upgrades with more extensive changes require more verbose commit messages.
+>  
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> +## Review and Merge conventions
+> +
+> +Comments on Pull Requests are considered non-blocking by default.
+> +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> we should explicitly allow discarding other reviewers reviews, given some time has passed and the comments have been addressed.
 
-Command: `nixpkgs-review pr 438699`
-Commit: [`7089c8bdffe604a9d28056e32744122843a965d2`](https://github.com/NixOS/nixpkgs/commit/7089c8bdffe604a9d28056e32744122843a965d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7089c8bdffe604a9d28056e32744122843a965d2..pull/438699/head))
-Merge: [`ad246468fdcae383513a738902291395af69b70a`](https://github.com/NixOS/nixpkgs/commit/ad246468fdcae383513a738902291395af69b70a)
+I think that addresses my concern. "Red" reviews should also seem less confrontational to authors, if red blocking reviews start to become more normal/default/expected through increased adoption.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17347347887
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetty (jetty_12)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetty (jetty_12)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jetty (jetty_12)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jetty (jetty_12)
+That feels in the spirit of this PR. Do you think it is in-scope for inclusion here, or should be left for a future change?
