@@ -1,15 +1,44 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mpi4py: disable tests
-Date: Sat, 30 Aug 2025 09:34:29 +0000
-Message-ID: <438288.closed.1756546469@nixpkgs.nixlore.dev>
-In-Reply-To: <438288@nixpkgs.nixlore.dev>
-References: <438288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dnfile: 0.16.4 -> 0.17.0
+Date: Sat, 30 Aug 2025 09:40:15 +0000
+Message-ID: <438280.c3239152304@nixpkgs.nixlore.dev>
+In-Reply-To: <438280@nixpkgs.nixlore.dev>
+References: <438280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438288
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438280#issuecomment-3239152304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438280`
+Commit: `b5ae714e83b7ed06996c623ffe5906f17093aa5c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- everest-mons
+- everest-mons.dist
+- python312Packages.dnfile
+- python312Packages.dnfile.dist
+- python312Packages.karton-autoit-ripper
+- python312Packages.karton-autoit-ripper.dist
+- python312Packages.karton-config-extractor
+- python312Packages.karton-config-extractor.dist
+- python312Packages.malduck
+- python312Packages.malduck.dist
+- python313Packages.dnfile
+- python313Packages.dnfile.dist
+- python313Packages.karton-autoit-ripper
+- python313Packages.karton-autoit-ripper.dist
+- python313Packages.karton-config-extractor
+- python313Packages.karton-config-extractor.dist
+- python313Packages.malduck
+- python313Packages.malduck.dist
