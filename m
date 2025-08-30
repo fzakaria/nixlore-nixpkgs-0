@@ -1,40 +1,24 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.flask: 3.1.1 -> 3.1.2
-Date: Sat, 30 Aug 2025 15:10:06 +0000
-Message-ID: <438642.patch.8acc365a8d46@nixpkgs.nixlore.dev>
-In-Reply-To: <438642@nixpkgs.nixlore.dev>
-References: <438642@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_?= =?utf-8?q?case_of_non-matching_v=E2=80=A6?=
+Date: Sat, 30 Aug 2025 15:10:16 +0000
+Message-ID: <438558.c3239333292@nixpkgs.nixlore.dev>
+In-Reply-To: <438558@nixpkgs.nixlore.dev>
+References: <438558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438642/commits/8acc365a8d46e304c994fc79d3a0070e12bd3301
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558#issuecomment-3239333292
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pallets/flask/releases/tag/3.1.2
+I think i would also prefer tightening the either type. 
+Agreed on error message isnt helpfull at all ;). 
 
-Diff: https://github.com/pallets/flask/compare/3.1.1...3.1.2
----
- pkgs/development/python-modules/flask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Unfortunately some could argue that this behavior has become a "feature". This is equivalent to falling back to types.raw in either silently... 
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index 0a6be08d1dce..75e72fd18d4f 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -32,12 +32,12 @@
- 
- buildPythonPackage rec {
-   pname = "flask";
--  version = "3.1.1";
-+  version = "3.1.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KEx7jy9Yy3N/DPHDD9fq8Mz83hlgmdJOzt4/wgBapZ4=";
-+    hash = "sha256-v2VsFcgBkO1iitCM39Oqo1vrCHhV4vSUkQqjd0zE/Yc=";
-   };
- 
-   build-system = [ flit-core ];
+It is pretty bad, and the fact that it is silent may have cause it to spread in the nix ecosystem. 
+
+Maybe the proper fix is to make this a warning first
+And folllow our feature deprecation lifecycle for lib.
+Until then we need to maintain stability even if its bug stability...
