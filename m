@@ -1,29 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sat, 30 Aug 2025 18:43:59 +0000
-Message-ID: <438686.rc2312055402@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.rc2312047011@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.rc2312047011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.05] jetty_12: 12.0.21 -> 12.1.0
+Date: Sat, 30 Aug 2025 18:45:49 +0000
+Message-ID: <438699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312055402
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438699
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,13 @@ While this potentially can be understood by reading code, PR discussion or upstr
-> [...]
->  Package upgrades with more extensive changes require more verbose commit messages.
->  
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> +## Merge conventions
-> +
-> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
->  Many pull requests don't make sense as a single commit anyway.
-> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [push directly to the contributor's branch](https://cli.github.com/manual/gh_pr_checkout) before merging.
+Manual backport of #414498, #422621, #435536, #437398 to `release-25.05`.
 
-> although I see where you're going with it: in order to push changes, it follows that you must first checkout the PR and point git's `FETCH_HEAD` at the PR branch.
+- [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Yeah, that part was always the big mystery to me. Once I know how to checkout a contributors PR, I can easily push with what I know already.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438699
+base-commit: 3e51f752e83b089a1921b004e1195e380f2a616e
