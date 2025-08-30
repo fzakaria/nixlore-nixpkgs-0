@@ -1,15 +1,20 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 141.0 -> 142.0
-Date: Sat, 30 Aug 2025 05:35:36 +0000
-Message-ID: <438242.merged.1756532136@nixpkgs.nixlore.dev>
-In-Reply-To: <438242@nixpkgs.nixlore.dev>
-References: <438242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-bin-unwrapped: 141.0 -> 142.0
+Date: Sat, 30 Aug 2025 05:36:11 +0000
+Message-ID: <438518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438242
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f561bfc3c4767afd5141f8f09c0e57bbd6508cb6.
+Bot-based backport to `release-25.05`, triggered by a label in #438242.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438518
+base-commit: a58e4315ba0d3d40c164a1256cf5d317cbc3051b
