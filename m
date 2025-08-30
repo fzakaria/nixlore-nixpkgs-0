@@ -1,15 +1,18 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: add trillium-next-*
-Date: Sat, 30 Aug 2025 03:26:16 +0000
-Message-ID: <438506.c3238903404@nixpkgs.nixlore.dev>
-In-Reply-To: <438506@nixpkgs.nixlore.dev>
-References: <438506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.201.6 -> 0.201.8
+Date: Sat, 30 Aug 2025 03:30:36 +0000
+Message-ID: <438462.c3238905937@nixpkgs.nixlore.dev>
+In-Reply-To: <438462@nixpkgs.nixlore.dev>
+References: <438462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438506#issuecomment-3238903404
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438462#issuecomment-3238905937
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @eclairevoyant
+
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/17337569564)
