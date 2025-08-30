@@ -1,59 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.pytest-resource-path: refactor
-Date: Sat, 30 Aug 2025 05:45:45 +0000
-Message-ID: <438519.patch.5d588c174274@nixpkgs.nixlore.dev>
-In-Reply-To: <438519@nixpkgs.nixlore.dev>
-References: <438519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 3.190.0 -> 3.192.0
+Date: Sat, 30 Aug 2025 05:47:34 +0000
+Message-ID: <438505.c3238976776@nixpkgs.nixlore.dev>
+In-Reply-To: <438505@nixpkgs.nixlore.dev>
+References: <438505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438519/commits/5d588c174274eeb6f680c0b979ff6079f59811c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438505#issuecomment-3238976776
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-resource-path/default.nix  | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytest-resource-path/default.nix b/pkgs/development/python-modules/pytest-resource-path/default.nix
-index 013a70e804bb..d330e6c9ab68 100644
---- a/pkgs/development/python-modules/pytest-resource-path/default.nix
-+++ b/pkgs/development/python-modules/pytest-resource-path/default.nix
-@@ -6,19 +6,19 @@
-   colorama,
-   pytest,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-resource-path";
-   version = "1.4.0";
--  format = "setuptools";
--  disabled = pythonOlder "3.5";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yukihiko-shinoda";
-     repo = "pytest-resource-path";
--    rev = "v${version}";
--    sha256 = "sha256-9OBO9b02RrXilXUucerQQMTaQIRXtbcKCHqwwp9tBto=";
-+    tag = "v${version}";
-+    hash = "sha256-9OBO9b02RrXilXUucerQQMTaQIRXtbcKCHqwwp9tBto=";
-   };
- 
-   postPatch = ''
-@@ -26,9 +26,11 @@ buildPythonPackage rec {
-       --replace "pytest-runner" ""
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [ colorama ];
-+  dependencies = [ colorama ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438505 --checkout commit --eval local`
+Commit: `44ab6e9e0f5a3f6766b8b8f74aeecf5f3fcf41e4`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- nixpkgs-manual
+- pulumi
+- pulumiPackages.pulumi-go
+- pulumiPackages.pulumi-nodejs
+- pulumiPackages.pulumi-python
+- python312Packages.pulumi
+- python312Packages.pulumi-aws
+- python312Packages.pulumi-aws.dist
+- python312Packages.pulumi.dev
+- python312Packages.pulumi.dist
+- python313Packages.pulumi
+- python313Packages.pulumi-aws
+- python313Packages.pulumi-aws-native
+- python313Packages.pulumi-aws-native.dist
+- python313Packages.pulumi-aws.dist
+- python313Packages.pulumi-azure-native
+- python313Packages.pulumi-azure-native.dist
+- python313Packages.pulumi-command
+- python313Packages.pulumi-command.dist
+- python313Packages.pulumi-hcloud
+- python313Packages.pulumi-hcloud.dist
+- python313Packages.pulumi-random
+- python313Packages.pulumi-random.dist
+- python313Packages.pulumi.dev
+- python313Packages.pulumi.dist
