@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lvm2: make manpage generation reproducible
-Date: Sat, 30 Aug 2025 15:02:37 +0000
-Message-ID: <438549.closed.1756566157@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 15:02:38 +0000
+Message-ID: <438549.reopened.1756566158@nixpkgs.nixlore.dev>
 In-Reply-To: <438549@nixpkgs.nixlore.dev>
 References: <438549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
