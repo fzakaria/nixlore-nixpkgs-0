@@ -1,37 +1,38 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nano: unbreak on darwin
-Date: Sat, 30 Aug 2025 18:52:49 +0000
-Message-ID: <438701.patch.c4705bede3da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nano: 8.5 -> 8.6
+Date: Sat, 30 Aug 2025 18:52:50 +0000
+Message-ID: <438701.patch.16e96ec29c43@nixpkgs.nixlore.dev>
 In-Reply-To: <438701@nixpkgs.nixlore.dev>
 References: <438701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438701/commits/c4705bede3dacafba6feb104fbc48f12763eddaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438701/commits/16e96ec29c43be8d45e066641c5210e9f4eb89f7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an issue with `format string is not a string literal` breaking nano on Darwin.
-https://hydra.nixos.org/build/300187289/nixlog/1
-
-(cherry picked from commit acfc0b30a99812b4e48402d3cbebee7fc9586844)
+Changes: https://lists.gnu.org/archive/html/info-gnu/2025-08/msg00008.html
+(cherry picked from commit 33bdbd0579ac551ffa18d763e3993bc190336ca8)
 ---
- pkgs/by-name/na/nano/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/na/nano/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index f21561ac5969..692053ab7f5d 100644
+index 692053ab7f5d..3d9c8e9c4bee 100644
 --- a/pkgs/by-name/na/nano/package.nix
 +++ b/pkgs/by-name/na/nano/package.nix
-@@ -63,6 +63,10 @@ stdenv.mkDerivation rec {
-         cp ${nixSyntaxHighlight}/nix.nanorc $out/share/nano/
-       '';
+@@ -31,11 +31,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "8.5";
++  version = "8.6";
  
-+  # https://hydra.nixos.org/build/300187289/nixlog/1
-+  # openat-die.c:57:10: error: format string is not a string literal (potentially insecure) [-Werror,-Wformat-security]
-+  hardeningDisable = [ "format" ];
-+
-   enableParallelBuilding = true;
-   strictDeps = true;
+   src = fetchurl {
+     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
+-    hash = "sha256-AAsBHTOcFBr5ZG1DKI9UMl/1xujTnW5IK3h7vGZUwmo=";
++    hash = "sha256-96v78O7V9XOrUb13pFjzLYL5hZxV6WifgZ2W/hQ3phk=";
+   };
  
+   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
