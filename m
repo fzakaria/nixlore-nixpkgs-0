@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_net: 0.19.5 -> 0.19.7
-Date: Sat, 30 Aug 2025 20:27:03 +0000
-Message-ID: <438713.patch.426d3f527c5f@nixpkgs.nixlore.dev>
-In-Reply-To: <438713@nixpkgs.nixlore.dev>
-References: <438713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vimPlugins: remove `buildVimPlugin` from overrides.nix
+Date: Sat, 30 Aug 2025 20:28:08 +0000
+Message-ID: <438708.rc2312095900@nixpkgs.nixlore.dev>
+In-Reply-To: <438708.patch.c90c292cef02@nixpkgs.nixlore.dev>
+References: <438708@nixpkgs.nixlore.dev> <438708.patch.c90c292cef02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438713/commits/426d3f527c5fe29e32be53b1278b479a1a392b70
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438708#discussion_r2312095900
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27489d44efd7eb685773901b047f84486eeae777)
----
- pkgs/servers/sql/postgresql/ext/pg_net.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -134,12 +126,12 @@
+> [...]
+> -  # ethersync vim plugin
+> -  ethersync,
+>  }:
+>  self: super:
+>  let
+>    luaPackages = neovim-unwrapped.lua.pkgs;
+> +  buildVimPlugin = throw "New plugin definitions should be done outside `overrides.nix`";
+> +  buildNeoVimPlugin = throw "New plugin definitions should be done outside `overrides.nix`";
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-index 7c006b68b24f..7682d8f2119a 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg_net";
--  version = "0.19.5";
-+  version = "0.19.7";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "pg_net";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Cpi2iASi1QJoED0Qs1dANqg/BNZTsz5S+pw8iYyW03Y=";
-+    hash = "sha256-HQiFD8vhox7SmjJIDyVnnwt8DCENKABIZTMfTjGElwU=";
-   };
- 
-   buildInputs = [ curl ];
+Lets add a clarifying comment so that no one thinks it is safe to "clean up" these unused variables.
+
+EDIT: maybe even an explicit "`DO NOT REMOVE`"?
+
+Not sure about my wording, but here's one possible suggestion:
+
+```suggestion
+  # Ensure the vim plugin builders are not used in this file.
+  # If they are used, these stubs will throw.
+  buildVimPlugin = throw "New plugin definitions should be done outside `overrides.nix`";
+  buildNeoVimPlugin = throw "New plugin definitions should be done outside `overrides.nix`";
+```
