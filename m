@@ -1,66 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-mptt: 0.17 -> 0.18
-Date: Sat, 30 Aug 2025 23:14:16 +0000
-Message-ID: <438749.patch.070e54bf8d45@nixpkgs.nixlore.dev>
-In-Reply-To: <438749@nixpkgs.nixlore.dev>
-References: <438749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] python3Packages.qt-material: 2.14 -> 2.17, modernize, fix
+Date: Sat, 30 Aug 2025 23:14:47 +0000
+Message-ID: <438750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438749/commits/070e54bf8d4559acf29de588463a0a666a47dcd7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438750
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/django-mptt/django-mptt/compare/0.17...0.18
----
- .../python-modules/django-mptt/default.nix    | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+Manual backport of 7b21af5aba61994e437adf3470e2579654d3f91b and #434692 to `release-25.05`.
 
-diff --git a/pkgs/development/python-modules/django-mptt/default.nix b/pkgs/development/python-modules/django-mptt/default.nix
-index 43d4739fa016..5cd5b63a76dc 100644
---- a/pkgs/development/python-modules/django-mptt/default.nix
-+++ b/pkgs/development/python-modules/django-mptt/default.nix
-@@ -5,18 +5,21 @@
-   hatchling,
-   django,
-   django-js-asset,
-+  model-bakery,
-+  pytestCheckHook,
-+  pytest-django,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-mptt";
--  version = "0.17";
-+  version = "0.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django-mptt";
-     repo = "django-mptt";
-     rev = version;
--    hash = "sha256-fsVGwqlSZcBGXisbxTNGSwiuDOJ3DFV6MnB4h6OxkMA=";
-+    hash = "sha256-UJQwjOde0DkG/Pa/pd2htnp4KEn5KwYAo8GP5A7/h+I=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -28,8 +31,16 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "mptt" ];
- 
--  # No pytest checks, since they depend on model_mommy, which is deprecated
--  doCheck = false;
-+  nativeCheckInputs = [
-+    model-bakery
-+    pytestCheckHook
-+    pytest-django
-+  ];
-+
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE=tests.settings
-+    export PYTHONPATH=$(pwd)/tests:$PYTHONPATH
-+  '';
- 
-   meta = with lib; {
-     description = "Utilities for implementing a modified pre-order traversal tree in Django";
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438750
+base-commit: ef80e28a7786ff6229fc9bb9ea43820543937a95
