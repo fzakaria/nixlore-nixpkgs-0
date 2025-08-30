@@ -1,15 +1,16 @@
-From: "jeffmccune" <jeffmccune@users.noreply.github.com>
+From: "Xyz00777" <Xyz00777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: holos: build failure in restricted environment (Darwin)
-Date: Sat, 30 Aug 2025 18:21:36 +0000
-Message-ID: <438457.c3239442070@nixpkgs.nixlore.dev>
-In-Reply-To: <438457@nixpkgs.nixlore.dev>
-References: <438457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdirsyncer: 0.19.3 -> 0.20.0
+Date: Sat, 30 Aug 2025 19:37:16 +0000
+Message-ID: <438244.c3239501026@nixpkgs.nixlore.dev>
+In-Reply-To: <438244@nixpkgs.nixlore.dev>
+References: <438244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438457#issuecomment-3239442070
-X-GitHub-Login: jeffmccune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438244#issuecomment-3239501026
+X-GitHub-Login: Xyz00777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m planning a release soon to update the cue dep, let me know if you’d like me to do anything different than normal upstream.
+would be nice if that takes not too long, because currently im sadly not able to build python3.13-vdirsyncer-0.19.3 :(
+edit: sorry needed to update my locla repo, now its working
