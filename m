@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-google-genai: 2.1.9 -> 2.1.10
-Date: Sat, 30 Aug 2025 21:49:09 +0000
-Message-ID: <438351.merged.1756590549@nixpkgs.nixlore.dev>
-In-Reply-To: <438351@nixpkgs.nixlore.dev>
-References: <438351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: add requests socks support
+Date: Sat, 30 Aug 2025 21:50:31 +0000
+Message-ID: <438535.r3171249838@nixpkgs.nixlore.dev>
+In-Reply-To: <438535@nixpkgs.nixlore.dev>
+References: <438535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438351
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438535#pullrequestreview-3171249838
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb99ef4c1ede236208093f0ecfea889b5c95afa1.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
