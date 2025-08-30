@@ -1,18 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/vim: fix instructions on vim-plugins-updater update
-Date: Sat, 30 Aug 2025 10:51:39 +0000
-Message-ID: <438307.c3239186495@nixpkgs.nixlore.dev>
-In-Reply-To: <438307@nixpkgs.nixlore.dev>
-References: <438307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arc-browser: 1.109.0-67185 -> 1.110.0-67696, add myself as maintainer
+Date: Sat, 30 Aug 2025 10:53:08 +0000
+Message-ID: <438295.c3239187052@nixpkgs.nixlore.dev>
+In-Reply-To: <438295@nixpkgs.nixlore.dev>
+References: <438295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438307#issuecomment-3239186495
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438295#issuecomment-3239187052
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Implementing this in the update script is problematic because we have to check for both mini.nvim and mini-nvim
+Browsers are considered to be security critical packages and as such are expected to have at least one committer in the maintainers to ensure update are not delayed. Do we have someone willing to do that?
 
-Wouldn't it be enough to just normalise the argument?
-I.e. if the caller passes in `mini.nvim`, normalise it to `mini-nvim`. Then we just have to check for `mini-nvim`. This avoids confusion, as the caller can pass in either.
+https://github.com/NixOS/nixpkgs/blob/9dca748497d35dc11bc91579d80c4e502744c0ac/pkgs/README.md?plain=1#L59
