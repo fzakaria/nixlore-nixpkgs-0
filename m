@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
-Date: Sat, 30 Aug 2025 17:22:40 +0000
-Message-ID: <438676.rc2312030459@nixpkgs.nixlore.dev>
-In-Reply-To: <438676.patch.0e805d89c1af@nixpkgs.nixlore.dev>
-References: <438676@nixpkgs.nixlore.dev> <438676.patch.0e805d89c1af@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 17:23:42 +0000
+Message-ID: <438676.rc2312031070@nixpkgs.nixlore.dev>
+In-Reply-To: <438676.rc2312030459@nixpkgs.nixlore.dev>
+References: <438676@nixpkgs.nixlore.dev> <438676.rc2312030459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#discussion_r2312030459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#discussion_r2312031070
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +  zeal-qt5 = throw "zeal-qt5 has been replaced by zeal"; # Added 2025-08-31
 > +  zeal-qt6 = throw "zeal-qt6 has been replaced by zeal"; # Added 2025-08-31
 
-It would be better to use a warn alias first
+Example:
+
+```
+brasero-original = lib.warnOnInstantiate "Use 'brasero-unwrapped' instead of 'brasero-original'" brasero-unwrapped;
+```
