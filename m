@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: tweak update script
-Date: Sat, 30 Aug 2025 13:29:45 +0000
-Message-ID: <436989.c3239266849@nixpkgs.nixlore.dev>
-In-Reply-To: <436989@nixpkgs.nixlore.dev>
-References: <436989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_3: 2.3.3 -> 2.3.4
+Date: Sat, 30 Aug 2025 13:56:51 +0000
+Message-ID: <436930.c3239282722@nixpkgs.nixlore.dev>
+In-Reply-To: <436930@nixpkgs.nixlore.dev>
+References: <436930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436989#issuecomment-3239266849
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436930#issuecomment-3239282722
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5818
+The kernel guard logic is different in stable, so this will need manual backport.
