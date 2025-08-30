@@ -1,39 +1,55 @@
-From: "PerchunPak" <git@perchun.it>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluginupdate.py: normalize input for filtering plugins
-Date: Sat, 30 Aug 2025 11:01:26 +0000
-Message-ID: <438585.patch.8f5fbd1ea975@nixpkgs.nixlore.dev>
-In-Reply-To: <438585@nixpkgs.nixlore.dev>
-References: <438585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] salt: 3007.6 -> 3007.7
+Date: Sat, 30 Aug 2025 11:02:11 +0000
+Message-ID: <438586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438585/commits/8f5fbd1ea9753e3d2346058a0407bb484a90f44b
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438586
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replacing `.` with `-`
----
- maintainers/scripts/pluginupdate-py/pluginupdate.py | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changelog: https://docs.saltproject.io/en/latest/topics/releases/3007.7.html
 
-diff --git a/maintainers/scripts/pluginupdate-py/pluginupdate.py b/maintainers/scripts/pluginupdate-py/pluginupdate.py
-index e3a4c44ede7e..c65a27b16cd7 100644
---- a/maintainers/scripts/pluginupdate-py/pluginupdate.py
-+++ b/maintainers/scripts/pluginupdate-py/pluginupdate.py
-@@ -504,13 +504,14 @@ class Editor:
-         )
-         _prefetch = functools.partial(prefetch, cache=cache)
- 
-+        to_update_for_filter = [x.replace(".", "-") for x in to_update]
-         plugins_to_update = (
-             current_plugin_specs
-             if len(to_update) == 0
-             else [
-                 description
-                 for description in current_plugin_specs
--                if self.filter_plugins_to_update(description, to_update)
-+                if self.filter_plugins_to_update(description, to_update_for_filter)
-             ]
-         )
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438586
+base-commit: 4282b58e5f6cbd8cc797e2b7bc5d3ac9151c05fe
