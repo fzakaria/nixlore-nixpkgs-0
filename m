@@ -1,44 +1,56 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ci/treefmt: add nixf-diagnose
-Date: Sat, 30 Aug 2025 09:23:06 +0000
-Message-ID: <438559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ci/treefmt: add nixf-diagnose
+Date: Sat, 30 Aug 2025 09:23:07 +0000
+Message-ID: <438559.patch.6f066d934bc4@nixpkgs.nixlore.dev>
+In-Reply-To: <438559@nixpkgs.nixlore.dev>
+References: <438559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559/commits/6f066d934bc49b4caf1d181620e40a9e890fca7d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently has plenty of failures, so we disable many checks. We can then start working towards fixing these rules 1-by-1.
-
-This is still a draft, because it needs an update of nixf-diagnose for https://github.com/inclyc/nixf-diagnose/pull/7. This is hacked into the first WIP commit for experimentation. Once #438615 hits the channel, we can update the pin.
-
-Closes #332695
-
-## Things done
-
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This currently has plenty of failures, so we disable many checks. We can
+now start working towards fixing these rules 1-by-1.
 ---
+ ci/default.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438559
-base-commit: dc3efa20e4b9e9526ac192229a297cc24309c386
+diff --git a/ci/default.nix b/ci/default.nix
+index 19229e85414e..629d798831e5 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -87,6 +87,31 @@ let
+           "pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml"
+         ];
+ 
++        programs.nixf-diagnose.enable = true;
++        settings.formatter.nixf-diagnose = {
++          # Ensure nixfmt cleans up after nixf-diagnose.
++          priority = -1;
++          options = [
++            "--auto-fix"
++            # Rule names can currently be looked up here:
++            # https://github.com/nix-community/nixd/blob/main/libnixf/src/Basic/diagnostic.py
++            # TODO: Remove the following and fix things.
++            "--ignore=parse-redundant-paren"
++            "--ignore=sema-extra-rec"
++            "--ignore=sema-extra-with"
++            "--ignore=sema-unused-def-lambda-noarg-formal"
++            "--ignore=sema-unused-def-lambda-witharg-arg"
++            "--ignore=sema-unused-def-lambda-witharg-formal"
++            "--ignore=sema-unused-def-let"
++            # Keep this rule, because we have `lib.or`.
++            "--ignore=or-identifier"
++          ];
++          excludes = [
++            # https://github.com/nix-community/nixd/issues/708
++            "nixos/maintainers/scripts/azure-new/examples/basic/system.nix"
++          ];
++        };
++
+         settings.formatter.editorconfig-checker = {
+           command = "${pkgs.lib.getExe pkgs.editorconfig-checker}";
+           options = [ "-disable-indent-size" ];
