@@ -1,19 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: use vendored spirv headers
-Date: Sat, 30 Aug 2025 17:14:46 +0000
-Message-ID: <438332.r3171129295@nixpkgs.nixlore.dev>
-In-Reply-To: <438332@nixpkgs.nixlore.dev>
-References: <438332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/vim: fix instructions on vim-plugins-updater update
+Date: Sat, 30 Aug 2025 17:16:40 +0000
+Message-ID: <438307.r3171129677@nixpkgs.nixlore.dev>
+In-Reply-To: <438307@nixpkgs.nixlore.dev>
+References: <438307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438332#pullrequestreview-3171129295
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438307#pullrequestreview-3171129677
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
