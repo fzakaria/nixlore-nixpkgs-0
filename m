@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] rtorrent: 0.15.4 -> 0.15.5
-Date: Sat, 30 Aug 2025 19:11:06 +0000
-Message-ID: <438704.patch.58d42f8f17c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] rtorrent: Add option to build with Lua support
+Date: Sat, 30 Aug 2025 19:11:07 +0000
+Message-ID: <438704.patch.5a6d431cfaa3@nixpkgs.nixlore.dev>
 In-Reply-To: <438704@nixpkgs.nixlore.dev>
 References: <438704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438704/commits/58d42f8f17c4a0a282fc2de57a429b7bbfe39b81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438704/commits/5a6d431cfaa33e4f9029a53419108e4077d0adaf
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 46c200918653d3201255ebed2649acc0da507fda)
+(cherry picked from commit 2a6dc58319d8a22768512a9530f1ef6377ff17cc)
 ---
- pkgs/by-name/rt/rtorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/rt/rtorrent/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
-index ad30eb71bea2..0344c4d984ed 100644
+index 0344c4d984ed..8cd504e6b4a1 100644
 --- a/pkgs/by-name/rt/rtorrent/package.nix
 +++ b/pkgs/by-name/rt/rtorrent/package.nix
-@@ -18,13 +18,13 @@
+@@ -14,6 +14,8 @@
+   zlib,
+   nixosTests,
+   gitUpdater,
++  withLua ? false,
++  lua5_4_compat,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rakshasa-rtorrent";
--  version = "0.15.4";
-+  version = "0.15.5";
+@@ -50,12 +52,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ncurses
+     openssl
+     zlib
+-  ];
++  ]
++  ++ lib.optionals withLua [ lua5_4_compat ];
  
-   src = fetchFromGitHub {
-     owner = "rakshasa";
-     repo = "rtorrent";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0OnDxmfliVP3GF2xzUZkURippzCGUwLebuyjb7nz/vs=";
-+    hash = "sha256-ZUZR/ydGhxLbjMEDAlbU5IbAxU1dCd0vvATdsn0NMQc=";
-   };
+   configureFlags = [
+     "--with-xmlrpc-tinyxml2"
+     "--with-posix-fallocate"
+-  ];
++  ]
++  ++ lib.optionals withLua [ "--with-lua" ];
  
-   outputs = [
+   passthru = {
+     updateScript = gitUpdater { rev-prefix = "v"; };
