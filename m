@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vkd3d_1.15_=E2=86=92_1.17?=
-Date: Sat, 30 Aug 2025 03:01:46 +0000
-Message-ID: <438501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vk-messenger_5.3.2_=E2=86=92_6.0.54.338?=
+Date: Sat, 30 Aug 2025 03:04:42 +0000
+Message-ID: <438502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438502
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-vkd3d
+vk-messenger
 
 ### Upstream version
 
-1.17
+6.0.54.338
 
 ### Nixpkgs version
 
-1.15
+5.3.2
 
 ### Changelog
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/438501
+GitHub: https://github.com/NixOS/nixpkgs/issues/438502
