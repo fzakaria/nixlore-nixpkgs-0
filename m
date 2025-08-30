@@ -1,31 +1,88 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] dependabot-cli: Remove myself as maintainer
-Date: Sat, 30 Aug 2025 16:02:14 +0000
-Message-ID: <438656.patch.970330e6524d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] dependabot-cli: add update script which updates the withDockerImages variant
+Date: Sat, 30 Aug 2025 16:02:15 +0000
+Message-ID: <438656.patch.3a5f633f0ac6@nixpkgs.nixlore.dev>
 In-Reply-To: <438656@nixpkgs.nixlore.dev>
 References: <438656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438656/commits/970330e6524d95f758f9d19422c5b10a561af692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438656/commits/3a5f633f0ac690c7e2557ab8844fa324f51c4fcc
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16c819bb917c13c005e08543acae7084e6bf6fbb)
+(cherry picked from commit aa5bdb87470b2a1e4b62845123f024e1fe55a2bd)
 ---
- pkgs/by-name/de/dependabot-cli/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/de/dependabot-cli/package.nix |  2 +
+ pkgs/by-name/de/dependabot-cli/update.sh   | 48 ++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100755 pkgs/by-name/de/dependabot-cli/update.sh
 
 diff --git a/pkgs/by-name/de/dependabot-cli/package.nix b/pkgs/by-name/de/dependabot-cli/package.nix
-index a2ec545a7e32..4d04b29dd1b2 100644
+index 4d04b29dd1b2..f7d225bd8004 100644
 --- a/pkgs/by-name/de/dependabot-cli/package.nix
 +++ b/pkgs/by-name/de/dependabot-cli/package.nix
-@@ -106,7 +106,6 @@ buildGoModule {
-     homepage = "https://github.com/dependabot/cli";
-     license = licenses.mit;
-     maintainers = with maintainers; [
--      l0b0
-       infinisil
-     ];
-   };
+@@ -79,6 +79,8 @@ buildGoModule {
+     $out/bin/dependabot --help
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   passthru.withDockerImages = symlinkJoin {
+     name = "dependabot-cli-with-docker-images";
+     paths = [ dependabot-cli ];
+diff --git a/pkgs/by-name/de/dependabot-cli/update.sh b/pkgs/by-name/de/dependabot-cli/update.sh
+new file mode 100755
+index 000000000000..a01d0accfa32
+--- /dev/null
++++ b/pkgs/by-name/de/dependabot-cli/update.sh
+@@ -0,0 +1,48 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnugrep gnused jq gh nix-prefetch-docker nix gitMinimal
++
++set -x -eu -o pipefail
++
++cd $(dirname "${BASH_SOURCE[0]}")
++
++NIXPKGS_PATH="$(git rev-parse --show-toplevel)"
++
++temp_dir=$(mktemp -d)
++trap 'rm -rf "$temp_dir"' EXIT
++
++gh api repos/dependabot/cli/releases/latest > "$temp_dir/latest.json"
++
++VERSION="$(jq -r .tag_name "$temp_dir/latest.json" | sed 's/^v//')"
++OLD_VERSION="$(grep -m1 'version = "' ./package.nix | cut -d'"' -f2)"
++
++if [ "$OLD_VERSION" = "$VERSION" ]; then
++  echo "dependabot is already up-to-date at $OLD_VERSION"
++  exit 0
++fi
++
++SHA256="$(nix-prefetch-url --quiet --unpack https://github.com/dependabot/cli/archive/refs/tags/v${VERSION}.tar.gz)"
++HASH="$(nix hash convert --hash-algo sha256 --to sri "$SHA256")"
++
++nix-prefetch-docker --json --quiet --final-image-name dependabot-update-job-proxy --final-image-tag "nixpkgs-dependabot-cli-$VERSION" ghcr.io/github/dependabot-update-job-proxy/dependabot-update-job-proxy latest > "$temp_dir/dependabot-update-job-proxy.json"
++
++nix-prefetch-docker --json --quiet --final-image-name dependabot-updater-github-actions --final-image-tag "nixpkgs-dependabot-cli-$VERSION" ghcr.io/dependabot/dependabot-updater-github-actions latest > "$temp_dir/dependabot-updater-github-actions.json"
++
++setKV () {
++    sed -i "s,$1 = \"[^v].*\",$1 = \"${2:-}\"," ./package.nix
++}
++
++setKV version "${VERSION}"
++setKV hash "${HASH}"
++setKV updateJobProxy.imageDigest "$(jq -r .imageDigest "$temp_dir/dependabot-update-job-proxy.json")"
++setKV updateJobProxy.hash "$(jq -r .hash "$temp_dir/dependabot-update-job-proxy.json")"
++setKV updaterGitHubActions.imageDigest "$(jq -r .imageDigest "$temp_dir/dependabot-updater-github-actions.json")"
++setKV updaterGitHubActions.hash "$(jq -r .hash "$temp_dir/dependabot-updater-github-actions.json")"
++
++# We need to figure out the vendorHash for this new version, so we initially set it to `lib.fakeHash`
++FAKE_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
++setKV vendorHash "$FAKE_HASH"
++
++set +e
++VENDOR_HASH="$(nix-build --no-out-link --log-format internal-json -A dependabot-cli "$NIXPKGS_PATH" 2>&1 >/dev/null | grep "$FAKE_HASH" | grep -o "sha256-[^\\]*" | tail -1)"
++set -e
++setKV vendorHash "$VENDOR_HASH"
