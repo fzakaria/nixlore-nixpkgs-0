@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sat, 30 Aug 2025 18:55:37 +0000
-Message-ID: <438686.rc2312060167@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 18:57:44 +0000
+Message-ID: <438686.rc2312061891@nixpkgs.nixlore.dev>
 In-Reply-To: <438686.rc2312052678@nixpkgs.nixlore.dev>
 References: <438686@nixpkgs.nixlore.dev> <438686.rc2312052678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312060167
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312061891
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,14 @@ Content-Transfer-Encoding: 8bit
 > +Comments on Pull Requests are considered non-blocking by default.
 > +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
 
-I'd add it in here as well. I'll wait a bit before making the first adjustments, for others to comment, too.
+> > Grey "comments" also appear friendlier and less confrontational for inexperienced contributors. It seems more likely that authors will engage with friendly feedback as opposed to blunt requests for changes. Or at least, it'll be a more enjoyable experience for all involved.
+> 
+> Tbh, I don't think I agree with that - not even from the perspective of a contributor, even the first-time. A red blocking review indicates clearly that something needs to change... and then when red is gone, that's a great feeling.
+> 
+> CI is red, too, and everybody should be used to that.
+
+This is logical. Although, logic doesn't always apply to emotions 😉 
+
+That said, I think your earlier comment addresses the main concern and my "red can be confrontational" concern was only meant as a possible viewpoint, not something that necessarily needed to be addressed.
+
+I agree, it being the intended mechanism should trump all else.
