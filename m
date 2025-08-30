@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] poppler: 25.05.0 -> 25.07.0
-Date: Sat, 30 Aug 2025 08:42:40 +0000
-Message-ID: <432301.merged.1756543360@nixpkgs.nixlore.dev>
-In-Reply-To: <432301@nixpkgs.nixlore.dev>
-References: <432301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.05] python3Packages.django_5: 5.1 -> 5.2
+Date: Sat, 30 Aug 2025 23:19:17 +0000
+Message-ID: <432476.c3239600428@nixpkgs.nixlore.dev>
+In-Reply-To: <432476@nixpkgs.nixlore.dev>
+References: <432476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432301
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432476#issuecomment-3239600428
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 9c9a90449133bfc2d19feff96c612c28e56d7edd.
+It looks like this is missing b3ad82595583b1a4d1f7536551bf8338ba2ae513 among others (see https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/python-modules/django/5_1.nix). You might also want to backport some of the changes in https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/python-modules/django, if they are missing in https://github.com/NixOS/nixpkgs/commits/release-25.05/pkgs/development/python-modules/django.
