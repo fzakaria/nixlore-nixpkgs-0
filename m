@@ -1,29 +1,15 @@
-From: "botnk" <botnk@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.201.6 -> 0.201.8
-Date: Sat, 30 Aug 2025 03:30:56 +0000
-Message-ID: <438462.c3238906139@nixpkgs.nixlore.dev>
-In-Reply-To: <438462@nixpkgs.nixlore.dev>
-References: <438462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-08-13 -> 1.21.1-unstable-2025-08-29
+Date: Sat, 30 Aug 2025 03:31:10 +0000
+Message-ID: <438377.merged.1756524670@nixpkgs.nixlore.dev>
+In-Reply-To: <438377@nixpkgs.nixlore.dev>
+References: <438377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438462#issuecomment-3238906139
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438377
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 438462`
-Commit: `604f22e0304b679e96edd9f47cbbfc4d513a3751`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+Merged into master as c710e7c1ea8a9bb5ce021d4486f090a56777fd72.
