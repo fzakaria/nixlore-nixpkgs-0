@@ -1,49 +1,44 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib/types: add test for regression of either
-Date: Sat, 30 Aug 2025 09:21:51 +0000
-Message-ID: <438558.patch.1ffc2aab734e@nixpkgs.nixlore.dev>
-In-Reply-To: <438558@nixpkgs.nixlore.dev>
-References: <438558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ci/treefmt: add nixf-diagnose
+Date: Sat, 30 Aug 2025 09:23:06 +0000
+Message-ID: <438559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558/commits/1ffc2aab734e4e1ab792305860efe05f3fee02d7
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For details see github.com/NixOS/nixpkgs/issues/438459
----
- lib/tests/modules.sh                  | 4 ++++
- lib/tests/modules/freeform-either.nix | 7 +++++++
- 2 files changed, 11 insertions(+)
- create mode 100644 lib/tests/modules/freeform-either.nix
+This currently has plenty of failures, so we disable many checks. We can then start working towards fixing these rules 1-by-1.
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index fbbccd8172f6..5c715bc7f8c9 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -257,6 +257,10 @@ checkConfigError 'A definition for option .* is not of type.*between.*-21 and 43
- # types.either
- checkConfigOutput '^42$' config.value ./declare-either.nix ./define-value-int-positive.nix
- checkConfigOutput '^"24"$' config.value ./declare-either.nix ./define-value-string.nix
-+
-+# Check regression detected in https://github.com/NixOS/nixpkgs/issues/438459
-+# Can be removed after 26.05 release.
-+checkConfigOutput '^"bar"$' config.foo ./freeform-either.nix
- # types.oneOf
- checkConfigOutput '^42$' config.value ./declare-oneOf.nix ./define-value-int-positive.nix
- checkConfigOutput '^\[\]$' config.value ./declare-oneOf.nix ./define-value-list.nix
-diff --git a/lib/tests/modules/freeform-either.nix b/lib/tests/modules/freeform-either.nix
-new file mode 100644
-index 000000000000..edbd35931543
---- /dev/null
-+++ b/lib/tests/modules/freeform-either.nix
-@@ -0,0 +1,7 @@
-+{ lib, ... }:
-+{
-+  # Proper type would be attrsOf (either int str)
-+  # This checks backwards compatibility for the incorrect usage of either
-+  freeformType = lib.types.either lib.types.int lib.types.str;
-+  foo = "bar";
-+}
+This is still a draft, because it needs an update of nixf-diagnose for https://github.com/inclyc/nixf-diagnose/pull/7. This is hacked into the first WIP commit for experimentation. Once #438615 hits the channel, we can update the pin.
+
+Closes #332695
+
+## Things done
+
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438559
+base-commit: dc3efa20e4b9e9526ac192229a297cc24309c386
