@@ -1,54 +1,61 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/radicle: add httpd.aliases option
-Date: Sat, 30 Aug 2025 18:15:46 +0000
-Message-ID: <438689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/radicle: add httpd.aliases option
+Date: Sat, 30 Aug 2025 18:15:47 +0000
+Message-ID: <438689.patch.8b4862c60819@nixpkgs.nixlore.dev>
+In-Reply-To: <438689@nixpkgs.nixlore.dev>
+References: <438689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438689/commits/8b4862c60819d60b48724814d1aea1003b65deda
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/misc/radicle.nix | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438689
-base-commit: 8fa7c7ad4c13dd85474498bf1b557ff7b4e0b93e
+diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+index a4b18d60fcbc..37b59003fdd4 100644
+--- a/nixos/modules/services/misc/radicle.nix
++++ b/nixos/modules/services/misc/radicle.nix
+@@ -227,6 +227,16 @@ in
+           default = 8080;
+           description = "The port on which `radicle-httpd` listens.";
+         };
++        aliases = lib.mkOption {
++          type = lib.types.attrsOf lib.types.str;
++          description = "Alias and RID pairs to shorten git clone commands for repositories.";
++          default = { };
++          example = lib.literalExpression ''
++            {
++              heartwood = "rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5";
++            }
++          '';
++        };
+         nginx = lib.mkOption {
+           # Type of a single virtual host, or null.
+           type = lib.types.nullOr (
+@@ -342,7 +352,20 @@ in
+                 description = "Radicle HTTP gateway to radicle-node";
+                 documentation = [ "man:radicle-httpd(1)" ];
+                 serviceConfig = {
+-                  ExecStart = "${lib.getExe' cfg.httpd.package "radicle-httpd"} --listen ${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort} ${lib.escapeShellArgs cfg.httpd.extraArgs}";
++                  ExecStart = lib.escapeShellArgs (
++                    [
++                      (lib.getExe' cfg.httpd.package "radicle-httpd")
++                      "--listen=${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort}"
++                    ]
++                    ++ lib.flatten (
++                      lib.mapAttrsToList (alias: rid: [
++                        "--alias"
++                        alias
++                        rid
++                      ]) cfg.httpd.aliases
++                    )
++                    ++ cfg.httpd.extraArgs
++                  );
+                   Restart = lib.mkDefault "on-failure";
+                   RestartSec = "10";
+                   SocketBindAllow = [ "tcp:${toString cfg.httpd.listenPort}" ];
