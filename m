@@ -1,19 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml2json: 1.3.1 -> 1.3.2
-Date: Sat, 30 Aug 2025 10:18:38 +0000
-Message-ID: <438514.r3170997235@nixpkgs.nixlore.dev>
-In-Reply-To: <438514@nixpkgs.nixlore.dev>
-References: <438514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mpi4py: disable tests
+Date: Sat, 30 Aug 2025 10:20:29 +0000
+Message-ID: <438288.c3239171396@nixpkgs.nixlore.dev>
+In-Reply-To: <438288@nixpkgs.nixlore.dev>
+References: <438288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438514#pullrequestreview-3170997235
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438288#issuecomment-3239171396
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+@qbisi your solution is better. This PR was really just meant as a band aid.
