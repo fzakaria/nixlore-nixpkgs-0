@@ -1,34 +1,34 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] maintainers: add kyehn
-Date: Sat, 30 Aug 2025 10:57:17 +0000
-Message-ID: <438583.patch.b9aefa960eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vigra: add kyehn as maintainer
+Date: Sat, 30 Aug 2025 10:57:18 +0000
+Message-ID: <438583.patch.eb60a3b59a89@nixpkgs.nixlore.dev>
 In-Reply-To: <438583@nixpkgs.nixlore.dev>
 References: <438583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583/commits/b9aefa960eee38a8dfb549db5024757be86065db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583/commits/eb60a3b59a8926b4d70580cb93756c85f588b3c2
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/vigra/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d072e72875e8..c7d635db9d81 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14026,6 +14026,11 @@
-     githubId = 2422454;
-     name = "Kai Wohlfahrt";
+diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
+index a0d7b89a2e5e..46d4965c105f 100644
+--- a/pkgs/development/libraries/vigra/default.nix
++++ b/pkgs/development/libraries/vigra/default.nix
+@@ -77,7 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "vigra-config";
+     homepage = "https://hci.iwr.uni-heidelberg.de/vigra";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ ShamrockLee ];
++    maintainers = with lib.maintainers; [
++      ShamrockLee
++      kyehn
++    ];
+     platforms = lib.platforms.unix;
    };
-+  kyehn = {
-+    name = "kyehn";
-+    github = "kyehn";
-+    githubId = 228304369;
-+  };
-   kylecarbs = {
-     name = "Kyle Carberry";
-     email = "kyle@carberry.com";
+ })
