@@ -1,57 +1,57 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vkd3d: 1.15 -> 1.17
-Date: Sat, 30 Aug 2025 07:38:54 +0000
-Message-ID: <438538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vkd3d: 1.15 -> 1.17
+Date: Sat, 30 Aug 2025 07:38:55 +0000
+Message-ID: <438538.patch.329379cd71dd@nixpkgs.nixlore.dev>
+In-Reply-To: <438538@nixpkgs.nixlore.dev>
+References: <438538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438538/commits/329379cd71dd3ea553208437378778059da26414
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/438501
-
-Changelog : https://gitlab.winehq.org/wine/vkd3d/-/releases/vkd3d-1.17
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vk/vkd3d/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438538
-base-commit: d70b9d89531f9dff972ede9489115c792003d68c
+diff --git a/pkgs/by-name/vk/vkd3d/package.nix b/pkgs/by-name/vk/vkd3d/package.nix
+index 13e31f9fcb14..5ca791c4bac5 100644
+--- a/pkgs/by-name/vk/vkd3d/package.nix
++++ b/pkgs/by-name/vk/vkd3d/package.nix
+@@ -4,6 +4,7 @@
+   bison,
+   fetchFromGitLab,
+   flex,
++  perlPackages,
+   pkg-config,
+   spirv-headers,
+   stdenv,
+@@ -14,14 +15,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vkd3d";
+-  version = "1.15";
++  version = "1.17";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.winehq.org";
+     owner = "wine";
+     repo = "vkd3d";
+-    rev = "vkd3d-${finalAttrs.version}";
+-    hash = "sha256-EzXsYi9wC+JdMYE77cIeO2lV+fY4ViQM3+KcAJFv9tU=";
++    tag = "vkd3d-${finalAttrs.version}";
++    hash = "sha256-jxQ9L1GL4j3P5/nb79qAXQp8/IStOWmiK/vvbFxeg1k=";
+   };
+ 
+   outputs = [
+@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+     autoreconfHook
+     bison
+     flex
++    perlPackages.perl
++    perlPackages.JSON
+     pkg-config
+     wine
+   ];
