@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] jetty: 12.0.25 -> 12.1.0
-Date: Sat, 30 Aug 2025 18:45:53 +0000
-Message-ID: <438699.patch.7089c8bdffe6@nixpkgs.nixlore.dev>
-In-Reply-To: <438699@nixpkgs.nixlore.dev>
-References: <438699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sat, 30 Aug 2025 18:47:45 +0000
+Message-ID: <438686.rc2312057658@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.rc2312050067@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.rc2312050067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438699/commits/7089c8bdffe604a9d28056e32744122843a965d2
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312057658
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d5f62e36655dec589a3972cda8c9c30d43708de)
----
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,7 +526,11 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  Package upgrades with more extensive changes require more verbose commit messages.
+>  
+> -## Merge conventions
+> +## Review and Merge conventions
+> +
+> +Comments on Pull Requests are considered non-blocking by default.
+> +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
+> +All suggestions for change, blocking or not, should be responded to before merge.
 
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index 708a5f6c712d..0669a31c14a5 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -57,7 +57,7 @@ in
-   };
- 
-   jetty_12 = common {
--    version = "12.0.25";
--    hash = "sha256-rbLCP0EPPipaNMPtyelLIoK7RMHAZ9I6neV6BpGacWc=";
-+    version = "12.1.0";
-+    hash = "sha256-wVStusEURjaBYoh/37vO7PvdNFXrn7rLccchWGYzz+8=";
-   };
- }
+> I'm not sure that was the intended meaning
+
+My intent is essentially: Be kind and don't just flat out ignore a comment someone made by merging over it. Do *something*. Apply the suggestion (could also be without comment) or at least answer that you intentionally did not address that or so. Don't leave the reviewer questioning whether that was just an oversight or not. Of course, if the comment already says "not in scope for here", then maybe even just a :+1: would be enough.
