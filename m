@@ -1,59 +1,38 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] volanta: add updateScript
+Subject: [PATCH 1/1] kics: 2.1.12 -> 2.1.13
 Date: Sat, 30 Aug 2025 02:41:27 +0000
-Message-ID: <438492.patch.1522e2bf8aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <438492@nixpkgs.nixlore.dev>
-References: <438492@nixpkgs.nixlore.dev>
+Message-ID: <438493.patch.191ec6ba6138@nixpkgs.nixlore.dev>
+In-Reply-To: <438493@nixpkgs.nixlore.dev>
+References: <438493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438492/commits/1522e2bf8aa7fdd55f9f4424e5b96b5cccbd856f
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438493/commits/191ec6ba6138988825336fd2ca2ffd22cf903d26
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vo/volanta/package.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ pkgs/by-name/ki/kics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
-index 361cc6d615c4..1e6710aeea83 100644
---- a/pkgs/by-name/vo/volanta/package.nix
-+++ b/pkgs/by-name/vo/volanta/package.nix
-@@ -3,12 +3,16 @@
-   fetchurl,
-   lib,
-   makeWrapper,
-+  writeShellScript,
-+  common-updater-scripts,
-+  nix-update,
- }:
- let
-   pname = "volanta";
-   version = "1.12.0";
-+  build = "0e24f0ee";
-   src = fetchurl {
--    url = "https://cdn.volanta.app/software/volanta-app/${version}-0e24f0ee/volanta-${version}.AppImage";
-+    url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
-     hash = "sha256-PwBnKR0oFMJtyPxpgDGlSDmcxY9wxhp2Un6mkRJIlfI=";
+diff --git a/pkgs/by-name/ki/kics/package.nix b/pkgs/by-name/ki/kics/package.nix
+index d315c28e208e..2a664e684694 100644
+--- a/pkgs/by-name/ki/kics/package.nix
++++ b/pkgs/by-name/ki/kics/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule rec {
+   pname = "kics";
+-  version = "2.1.12";
++  version = "2.1.13";
+ 
+   src = fetchFromGitHub {
+     owner = "Checkmarx";
+     repo = "kics";
+     tag = "v${version}";
+-    hash = "sha256-InoH/BzRJtJaFGL1OjLpRoz72Gkrf03WRZQUDyxnFDM=";
++    hash = "sha256-7ulu5PVCD6VoIj7RVpBGzsb9uWctOkVfYVb8qB5YMB0=";
    };
-   appImageContents = appimageTools.extract { inherit pname version src; };
-@@ -28,6 +32,18 @@ appimageTools.wrapType2 {
-     wrapProgram $out/bin/volanta \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-   '';
-+
-+  passthru = {
-+    inherit src build;
-+    updateScript = writeShellScript "update-volanta" ''
-+      LATEST_YML=$(curl --fail --silent https://api.volanta.app/api/v1/ClientUpdate/latest-linux.yml)
-+      VERSION=$(echo "$LATEST_YML" | grep -E '^version:' | awk '{print $2}')
-+      BUILD=$(echo "$LATEST_YML" | grep -E 'url: .*/volanta-app/' | sed -E 's/.*volanta-app\/[0-9.]+-([0-9a-f]+)\/.*/\1/' | head -n1)
-+      ${lib.getExe' common-updater-scripts "update-source-version"} volanta $BUILD --version-key=build || true
-+      ${lib.getExe nix-update} volanta --version $VERSION
-+    '';
-+  };
-+
-   meta = {
-     description = "Easy-to-use smart flight tracker that integrates all your flight data across all major flightsims";
-     homepage = "https://volanta.app/";
+ 
+   vendorHash = "sha256-kKK3kSWjork6KZdPzKySsiHR0bOLKlzltP/u6ZQioqM=";
