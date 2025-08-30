@@ -1,34 +1,20 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] weasis: 4.6.2 -> 4.6.3; add support for aarch64-darwin and aarch64-linux
-Date: Fri, 29 Aug 2025 21:04:57 +0000
-Message-ID: <435242.c3238272900@nixpkgs.nixlore.dev>
-In-Reply-To: <435242@nixpkgs.nixlore.dev>
-References: <435242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt5.qtwebengine: mark vulnerable
+Date: Sat, 30 Aug 2025 00:56:54 +0000
+Message-ID: <435067.c3238782021@nixpkgs.nixlore.dev>
+In-Reply-To: <435067@nixpkgs.nixlore.dev>
+References: <435067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435242#issuecomment-3238272900
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435067#issuecomment-3238782021
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+My unstable config is failing to build as well. I tried running nixos-rebuild with --show-trace as per @gepbird https://github.com/NixOS/nixpkgs/issues/360897#issuecomment-3130131808, but this didn't give me anything useful to work with. How can I find the package that is causing the breakage for me? Command output is attached.
+[nixos trace.md](https://github.com/user-attachments/files/22055542/nixos.trace.md)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Edit: On the third readthrough I found teamspeak mentioned in line 1000, which also appears in the list of impacted packages above. Is there a more easily understandable way to look for the build dependencies of your installed packages? 
 
-Command: `nixpkgs-review pr 435242`
-Commit: `317c9f4bce25491d49083aa48a626bcbe734103e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- weasis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- weasis
+Pinging @lukegb, @atemu
