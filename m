@@ -1,15 +1,55 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] moltenvk: 1.2.11 -> 1.3.0 (#434130)
-Date: Sat, 30 Aug 2025 15:09:34 +0000
-Message-ID: <438642.patch.210c7e4d8d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] gssdp_1_6: disable manpages
+Date: Sat, 30 Aug 2025 15:09:35 +0000
+Message-ID: <438642.patch.35b3a97700f4@nixpkgs.nixlore.dev>
 In-Reply-To: <438642@nixpkgs.nixlore.dev>
 References: <438642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438642/commits/210c7e4d8d958a8f373a97aada2c40579cd2020d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438642/commits/35b3a97700f4c84b4fffd16fc818acf7b8d82f7c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 210c7e4d8d958a8f373a97aada2c40579cd2020d is a merge and has no patch of its own.]
+Building these doesn't make sense, because the only tool they are
+available for - is disabled already. Building them is pointless.
+
+This reduces rebuilds for pandoc / haskell-updates by up to 5k on Linux.
+---
+ pkgs/development/libraries/gssdp/1.6.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/gssdp/1.6.nix b/pkgs/development/libraries/gssdp/1.6.nix
+index 995f6c5a449d..1df2fa09627a 100644
+--- a/pkgs/development/libraries/gssdp/1.6.nix
++++ b/pkgs/development/libraries/gssdp/1.6.nix
+@@ -7,8 +7,6 @@
+   pkg-config,
+   gobject-introspection,
+   vala,
+-  buildPackages,
+-  enableManpages ? buildPackages.pandoc.compiler.bootstrapAvailable,
+   gi-docgen,
+   python3,
+   libsoup_3,
+@@ -44,8 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     vala
+     gi-docgen
+     python3
+-  ]
+-  ++ lib.optionals enableManpages [ buildPackages.pandoc ];
++  ];
+ 
+   buildInputs = [
+     libsoup_3
+@@ -58,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "-Dgtk_doc=true"
+     "-Dsniffer=false"
+-    (lib.mesonBool "manpages" enableManpages)
++    # This packages only has manpages for gssdp-device-sniffer, which we disabled above.
++    "-Dmanpages=false"
+   ];
+ 
+   # On Darwin: Failed to bind socket, Operation not permitted
