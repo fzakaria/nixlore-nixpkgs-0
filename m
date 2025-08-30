@@ -1,238 +1,167 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] lxsession: move from lxde.lxsession
-Date: Sat, 30 Aug 2025 22:36:01 +0000
-Message-ID: <438741.patch.98e2c2d56dd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] lxtask: move from lxde.lxtask
+Date: Sat, 30 Aug 2025 22:36:02 +0000
+Message-ID: <438741.patch.67b69746bce4@nixpkgs.nixlore.dev>
 In-Reply-To: <438741@nixpkgs.nixlore.dev>
 References: <438741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438741/commits/98e2c2d56dd9ec149b7d2f03f789e191d879dbf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438741/commits/67b69746bce45b68533b4ce2c74366796cd19fbb
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lx/lxsession/package.nix         | 68 +++++++++++++++++++
- .../repect-xml-catalog-file-var.patch         | 13 ++++
- pkgs/desktops/lxde/core/lxsession/default.nix | 68 -------------------
- .../repect-xml-catalog-file-var.patch         | 13 ----
- pkgs/desktops/lxde/default.nix                |  2 +-
- pkgs/top-level/all-packages.nix               |  1 -
- 6 files changed, 82 insertions(+), 83 deletions(-)
- create mode 100644 pkgs/by-name/lx/lxsession/package.nix
- create mode 100644 pkgs/by-name/lx/lxsession/repect-xml-catalog-file-var.patch
- delete mode 100644 pkgs/desktops/lxde/core/lxsession/default.nix
- delete mode 100644 pkgs/desktops/lxde/core/lxsession/repect-xml-catalog-file-var.patch
+ pkgs/by-name/lx/lxtask/package.nix         | 54 ++++++++++++++++++++++
+ pkgs/desktops/lxde/core/lxtask/default.nix | 54 ----------------------
+ pkgs/desktops/lxde/default.nix             |  2 +-
+ pkgs/top-level/all-packages.nix            |  1 -
+ 4 files changed, 55 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/lx/lxtask/package.nix
+ delete mode 100644 pkgs/desktops/lxde/core/lxtask/default.nix
 
-diff --git a/pkgs/by-name/lx/lxsession/package.nix b/pkgs/by-name/lx/lxsession/package.nix
+diff --git a/pkgs/by-name/lx/lxtask/package.nix b/pkgs/by-name/lx/lxtask/package.nix
 new file mode 100644
-index 000000000000..2395e96c45db
+index 000000000000..4f83726c5b43
 --- /dev/null
-+++ b/pkgs/by-name/lx/lxsession/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/lx/lxtask/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  autoreconfHook,
-+  docbook_xml_dtd_412,
-+  docbook_xsl,
++  gtk3,
 +  intltool,
-+  libxml2,
-+  libxslt,
++  libintl,
 +  pkg-config,
-+  wrapGAppsHook3,
-+  gtk2-x11,
-+  libX11,
-+  polkit,
-+  vala,
++  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "lxsession";
-+  version = "0.5.6";
++  pname = "lxtask";
++  version = "0.1.12";
 +
 +  src = fetchFromGitHub {
 +    owner = "lxde";
-+    repo = "lxsession";
++    repo = "lxtask";
 +    tag = finalAttrs.version;
-+    hash = "sha256-3RnRF4oMCtZbIraHVqEPnkviAkELq7uYqyHY0uCf/lU=";
++    hash = "sha256-BI50jV/17jGX91rcmg98+gkoy35oNpdSSaVDLyagbIc=";
 +  };
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
 +    intltool
-+    libxml2
-+    libxslt
 +    pkg-config
-+    wrapGAppsHook3
-+    docbook_xml_dtd_412
-+    docbook_xsl
 +  ];
 +
 +  buildInputs = [
-+    gtk2-x11
-+    libX11
-+    polkit
-+    vala
++    gtk3
++    libintl
 +  ];
 +
-+  configureFlags = [
-+    "--enable-man"
-+    "--disable-buildin-clipboard"
-+    "--disable-buildin-polkit"
-+  ];
++  configureFlags = [ "--enable-gtk3" ];
 +
-+  postPatch = ''
-+    mkdir -p m4
-+  '';
-+
-+  patches = [ ./repect-xml-catalog-file-var.patch ];
++  passthru.updateScript = gitUpdater { };
 +
 +  meta = {
-+    homepage = "https://wiki.lxde.org/en/LXSession";
-+    description = "Classic LXDE session manager";
++    homepage = "https://lxde.sourceforge.net/";
++    description = "Lightweight and desktop independent task manager";
++    mainProgram = "lxtask";
++    longDescription = ''
++      LXTask is a lightweight task manager derived from xfce4 task manager
++      with all xfce4 dependencies removed, some bugs fixed, and some
++      improvement of UI. Although being part of LXDE, the Lightweight X11
++      Desktop Environment, it's totally desktop independent and only
++      requires pure GTK.
++    '';
 +    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.shamilton ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "lxsession";
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.romildo ];
 +  };
 +})
-diff --git a/pkgs/by-name/lx/lxsession/repect-xml-catalog-file-var.patch b/pkgs/by-name/lx/lxsession/repect-xml-catalog-file-var.patch
-new file mode 100644
-index 000000000000..330bdcb72550
---- /dev/null
-+++ b/pkgs/by-name/lx/lxsession/repect-xml-catalog-file-var.patch
-@@ -0,0 +1,13 @@
-+--- a/acinclude.m4	2025-08-24 00:39:08.807857027 +0200
-++++ b/acinclude.m4	2025-08-24 00:49:23.043780737 +0200
-+@@ -40,8 +40,8 @@
-+ [
-+   AC_REQUIRE([JH_PATH_XML_CATALOG],[JH_PATH_XML_CATALOG(,[:])])dnl
-+   AC_MSG_CHECKING([for ifelse([$2],,[$1],[$2]) in XML catalog])
-+-  if $jh_found_xmlcatalog && \
-+-     AC_RUN_LOG([$XMLCATALOG --noout "$XML_CATALOG_FILE" "$1" >&2]); then
-++  # empty argument forces libxml to use XML_CATALOG_FILES variable
-++  if AC_RUN_LOG([$XMLCATALOG --noout "" "$1" >&2]); then
-+     AC_MSG_RESULT([found])
-+     ifelse([$3],,,[$3
-+ ])dnl
-diff --git a/pkgs/desktops/lxde/core/lxsession/default.nix b/pkgs/desktops/lxde/core/lxsession/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxtask/default.nix b/pkgs/desktops/lxde/core/lxtask/default.nix
 deleted file mode 100644
-index 2395e96c45db..000000000000
---- a/pkgs/desktops/lxde/core/lxsession/default.nix
+index 4f83726c5b43..000000000000
+--- a/pkgs/desktops/lxde/core/lxtask/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
+@@ -1,54 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
 -  autoreconfHook,
--  docbook_xml_dtd_412,
--  docbook_xsl,
+-  gtk3,
 -  intltool,
--  libxml2,
--  libxslt,
+-  libintl,
 -  pkg-config,
--  wrapGAppsHook3,
--  gtk2-x11,
--  libX11,
--  polkit,
--  vala,
+-  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "lxsession";
--  version = "0.5.6";
+-  pname = "lxtask";
+-  version = "0.1.12";
 -
 -  src = fetchFromGitHub {
 -    owner = "lxde";
--    repo = "lxsession";
+-    repo = "lxtask";
 -    tag = finalAttrs.version;
--    hash = "sha256-3RnRF4oMCtZbIraHVqEPnkviAkELq7uYqyHY0uCf/lU=";
+-    hash = "sha256-BI50jV/17jGX91rcmg98+gkoy35oNpdSSaVDLyagbIc=";
 -  };
 -
 -  nativeBuildInputs = [
 -    autoreconfHook
 -    intltool
--    libxml2
--    libxslt
 -    pkg-config
--    wrapGAppsHook3
--    docbook_xml_dtd_412
--    docbook_xsl
 -  ];
 -
 -  buildInputs = [
--    gtk2-x11
--    libX11
--    polkit
--    vala
+-    gtk3
+-    libintl
 -  ];
 -
--  configureFlags = [
--    "--enable-man"
--    "--disable-buildin-clipboard"
--    "--disable-buildin-polkit"
--  ];
+-  configureFlags = [ "--enable-gtk3" ];
 -
--  postPatch = ''
--    mkdir -p m4
--  '';
--
--  patches = [ ./repect-xml-catalog-file-var.patch ];
+-  passthru.updateScript = gitUpdater { };
 -
 -  meta = {
--    homepage = "https://wiki.lxde.org/en/LXSession";
--    description = "Classic LXDE session manager";
+-    homepage = "https://lxde.sourceforge.net/";
+-    description = "Lightweight and desktop independent task manager";
+-    mainProgram = "lxtask";
+-    longDescription = ''
+-      LXTask is a lightweight task manager derived from xfce4 task manager
+-      with all xfce4 dependencies removed, some bugs fixed, and some
+-      improvement of UI. Although being part of LXDE, the Lightweight X11
+-      Desktop Environment, it's totally desktop independent and only
+-      requires pure GTK.
+-    '';
 -    license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.shamilton ];
--    platforms = lib.platforms.linux;
--    mainProgram = "lxsession";
+-    platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.romildo ];
 -  };
 -})
-diff --git a/pkgs/desktops/lxde/core/lxsession/repect-xml-catalog-file-var.patch b/pkgs/desktops/lxde/core/lxsession/repect-xml-catalog-file-var.patch
-deleted file mode 100644
-index 330bdcb72550..000000000000
---- a/pkgs/desktops/lxde/core/lxsession/repect-xml-catalog-file-var.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
----- a/acinclude.m4	2025-08-24 00:39:08.807857027 +0200
--+++ b/acinclude.m4	2025-08-24 00:49:23.043780737 +0200
--@@ -40,8 +40,8 @@
-- [
--   AC_REQUIRE([JH_PATH_XML_CATALOG],[JH_PATH_XML_CATALOG(,[:])])dnl
--   AC_MSG_CHECKING([for ifelse([$2],,[$1],[$2]) in XML catalog])
---  if $jh_found_xmlcatalog && \
---     AC_RUN_LOG([$XMLCATALOG --noout "$XML_CATALOG_FILE" "$1" >&2]); then
--+  # empty argument forces libxml to use XML_CATALOG_FILES variable
--+  if AC_RUN_LOG([$XMLCATALOG --noout "" "$1" >&2]); then
--     AC_MSG_RESULT([found])
--     ifelse([$3],,,[$3
-- ])dnl
 diff --git a/pkgs/desktops/lxde/default.nix b/pkgs/desktops/lxde/default.nix
-index 75d78e3e3d73..82c271cbd209 100644
+index 82c271cbd209..9feb3cfa734e 100644
 --- a/pkgs/desktops/lxde/default.nix
 +++ b/pkgs/desktops/lxde/default.nix
-@@ -22,7 +22,7 @@ lib.makeScope pkgs.newScope (
+@@ -24,6 +24,6 @@ lib.makeScope pkgs.newScope (
  
-     lxrandr = throw "'lxrandr' has been moved to top-level."; # added 2025-08-31
+     lxsession = throw "'lxsession' has been moved to top-level."; # added 2025-08-31
  
--    lxsession = callPackage ./core/lxsession { };
-+    lxsession = throw "'lxsession' has been moved to top-level."; # added 2025-08-31
- 
-     lxtask = callPackage ./core/lxtask { };
+-    lxtask = callPackage ./core/lxtask { };
++    lxtask = throw "'lxtask' has been moved to top-level."; # added 2025-08-31
    }
+ )
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bef4b128e4c9..32e309891a97 100644
+index 32e309891a97..36d63518190d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -14427,7 +14427,6 @@ with pkgs;
      lxappearance
      lxappearance-gtk2
      lxmenu-data
--    lxsession
-     lxtask
+-    lxtask
      ;
  
+   lxqt = recurseIntoAttrs (
