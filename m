@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sat, 30 Aug 2025 18:22:03 +0000
-Message-ID: <438686.rc2312047962@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] linuxPackages.rtw88: 0-unstable-2025-05-08 -> 0-unstable-2025-08-09
+Date: Sat, 30 Aug 2025 18:22:49 +0000
+Message-ID: <438661.c3239442536@nixpkgs.nixlore.dev>
+In-Reply-To: <438661@nixpkgs.nixlore.dev>
+References: <438661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312047962
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438661#issuecomment-3239442536
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,13 @@ While this potentially can be understood by reading code, PR discussion or upstr
-> [...]
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> +## Merge conventions
-> +
-> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
->  Many pull requests don't make sense as a single commit anyway.
-> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [push directly to the contributor's branch](https://cli.github.com/manual/gh_pr_checkout) before merging.
-> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
-> +If a contributor does not want committers to push to their branch, they have to uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
-
-nit: "they have to" feels like awkward wording. Perhaps it should be "they should", "they can", or "they must"?
+The failing builds are currently failing on stable: https://hydra.nixos.org/build/306178840 https://hydra.nixos.org/build/306174923 https://hydra.nixos.org/build/306180657 https://hydra.nixos.org/build/306180654 https://hydra.nixos.org/build/306178838
