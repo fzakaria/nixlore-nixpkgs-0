@@ -1,23 +1,38 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sat, 30 Aug 2025 18:28:33 +0000
-Message-ID: <438686.rc2312049892@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 18:29:16 +0000
+Message-ID: <438686.rc2312050067@nixpkgs.nixlore.dev>
 In-Reply-To: <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
 References: <438686@nixpkgs.nixlore.dev> <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312049892
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312050067
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -91,7 +91,7 @@ This section describes how changes can be proposed with a pull request (PR).
+> @@ -526,7 +526,11 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  Package upgrades with more extensive changes require more verbose commit messages.
 >  
->  6. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request#creating-the-pull-request) from the new branch in your Nixpkgs fork to the upstream Nixpkgs repository.
->     Use the branch from step 1 as the PR's base branch.
-> -   Go through the [pull request template](#pull-request-template).
-> +   Go through the [pull request template](pr-template).
+> -## Merge conventions
+> +## Review and Merge conventions
+> +
+> +Comments on Pull Requests are considered non-blocking by default.
+> +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
+> +All suggestions for change, blocking or not, should be responded to before merge.
 
-This link is broken for me (takes me to https://github.com/NixOS/nixpkgs/blob/7fd1e52a2a9650767bc7c42ff043166e53217bc5/pr-template, which does not exist)
+This makes sense for a "blocking review", but it doesn't give any guidance to reviewers who want to post many comments/threads, some of which are blocking or semi-blocking, while others are discussion, nits, tips, etc.
+
+Personally, I try to clarify either in the review summary (_"below are non-blocking suggestions and discussion"_) or in each individual comment thread (_"non-blocking nit:"_, _"you don't need to do this, but"_, etc).
+
+
+---
+
+> All suggestions for change, blocking or not, should be responded to before merge.
+
+I'm not sure requiring authors to directly comment on all individual threads is necessary; I'm not sure that was the intended meaning, but it is a valid interpretation of this wording.
+
+Sometimes it is obvious from the diff and the "resolved" status that the feedback is addressed, other times it is obvious that the note doesn't need to be addressed in this PR; especially if it says _"not in scope for this PR, but"_.
