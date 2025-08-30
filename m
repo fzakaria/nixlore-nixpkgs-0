@@ -1,17 +1,19 @@
-From: "Erizur" <Erizur@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fooyin: 0.8.1 -> 0.9.1
-Date: Sat, 30 Aug 2025 05:01:48 +0000
-Message-ID: <434530.r3170876436@nixpkgs.nixlore.dev>
-In-Reply-To: <434530@nixpkgs.nixlore.dev>
-References: <434530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate ruby packages to by-name and update
+Date: Sat, 30 Aug 2025 08:32:00 +0000
+Message-ID: <434244.r3170962716@nixpkgs.nixlore.dev>
+In-Reply-To: <434244@nixpkgs.nixlore.dev>
+References: <434244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434530#pullrequestreview-3170876436
-X-GitHub-Login: Erizur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434244#pullrequestreview-3170962716
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Erizur <Erizur@users.noreply.github.com>
+non generated code looks okay to me for all packages. Tests run so... no objections from me
+
+Reviewed-by: zarelit <zarelit@users.noreply.github.com>
