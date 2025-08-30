@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libtorrent: 0.15.1 -> 0.15.4
-Date: Sat, 30 Aug 2025 19:11:02 +0000
-Message-ID: <438704.patch.b109b99b200e@nixpkgs.nixlore.dev>
-In-Reply-To: <438704@nixpkgs.nixlore.dev>
-References: <438704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Use full path to mount(8) when remounting FUSE fs
+Date: Sat, 30 Aug 2025 19:11:03 +0000
+Message-ID: <438670.r3171184070@nixpkgs.nixlore.dev>
+In-Reply-To: <438670@nixpkgs.nixlore.dev>
+References: <438670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438704/commits/b109b99b200e16bb7f5a91e413c75fabad122170
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438670#pullrequestreview-3171184070
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70b4703609df2fd05aea1404e8a9741df3430930)
----
- pkgs/by-name/li/libtorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libtorrent/package.nix b/pkgs/by-name/li/libtorrent/package.nix
-index 1b5ff8e0c9d3..1c0f49e0cb95 100644
---- a/pkgs/by-name/li/libtorrent/package.nix
-+++ b/pkgs/by-name/li/libtorrent/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rakshasa-libtorrent";
--  version = "0.15.1";
-+  version = "0.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "rakshasa";
-     repo = "libtorrent";
-     rev = "v${version}";
--    hash = "sha256-ejDne7vaV+GYP6M0n3VAEva4UHuxRGwfc2rgxf7U/EM=";
-+    hash = "sha256-EtT1g8fo2XRVO7pGUThoEklxpYKPI7OWwCZ2vVV73k4=";
-   };
- 
-   nativeBuildInputs = [
+The relevant upstream code (hoping GitHub will, for a change, embed it):
+
+https://github.com/ceph/ceph/blob/6744b653da872beef7c3dcfc6333fc182c5fd9fa/src/client/fuse_ll.cc#L1266-L1284
+
+As I often do with Ceph I find myself questioning the way they do things in scripts around the software.
+Why is a bit of C code shelling out (and I smell a string splitting issue for paths with spaces or special characters here) instead of invoking the appropriate bit of library code that mount inevitably ends up calling.…
+
+Anyway, given that *mount(1)* plays a very minor role in all of this it's weird to have to pull it in in that specific spot but it does make sense IMHO and I have no objections.
+My thoughts writing this response earlier were along the lines of "but isn't it the units' responsibility to pull in their dependencies", but since it is not the unit invoking *mount*, but our FUSE binary it does absolutely make sense.
+
+My only nit-pick here *would* have been that IMHO a *makeWrapper* thingy that appended *util-linux* to the *PATH* could prove more stable since it doesn't touch the source code and has basically the same effect. However we already do the same substitution for the rest of the code, so that's a thumbs up from me – provided the tests pass, and IIRC we have no CephFS or FUSE tests at the moment (#420491), so if you can confirm that this change works for you, I'm fine with it (my build server is currently busy building three other versions of ceph >.<).
+
+(as an aside, wouldn't a *.mount* unit as a user or system unit work better for your use-case, completely independent of this issue, we should fix this issue, just curious)
+
+Reviewed-by: benaryorg <benaryorg@users.noreply.github.com>
