@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rubicon-objc: 0.5.1 -> 0.5.2, fix build
-Date: Sat, 30 Aug 2025 13:23:12 +0000
-Message-ID: <438468.merged.1756560192@nixpkgs.nixlore.dev>
-In-Reply-To: <438468@nixpkgs.nixlore.dev>
-References: <438468@nixpkgs.nixlore.dev>
+Subject: Re: CI: Automatically notify/request review of maintainers for dependents affected by the addition of knownVulnerabilities
+Date: Sat, 30 Aug 2025 13:30:10 +0000
+Message-ID: <438368.c3239267150@nixpkgs.nixlore.dev>
+In-Reply-To: <438368@nixpkgs.nixlore.dev>
+References: <438368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438468
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438368#issuecomment-3239267150
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d08231a8299033c520b97ee8a320de73602f56e9.
+> give maintainers chance to veto
+
+I  oppose letting anyone veto against `knownVulnerabilities`: if the security issues are there, they won't go away from ignoring them. Notifying users is only fair.
