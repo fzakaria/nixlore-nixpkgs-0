@@ -1,42 +1,17 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] decent-sampler: 1.13.5 -> 1.13.10
-Date: Sat, 30 Aug 2025 16:10:04 +0000
-Message-ID: <438659.patch.2d43ccbdda52@nixpkgs.nixlore.dev>
-In-Reply-To: <438659@nixpkgs.nixlore.dev>
-References: <438659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 25.05.1 -> 25.08
+Date: Sat, 30 Aug 2025 16:11:26 +0000
+Message-ID: <438640.r3171107362@nixpkgs.nixlore.dev>
+In-Reply-To: <438640@nixpkgs.nixlore.dev>
+References: <438640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438659/commits/2d43ccbdda52916670a44fc7a666eb8f3bcbdfcd
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438640#pullrequestreview-3171107362
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/decent-sampler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
-index 75991b41bcec..f5b97383d1ec 100644
---- a/pkgs/by-name/de/decent-sampler/package.nix
-+++ b/pkgs/by-name/de/decent-sampler/package.nix
-@@ -15,7 +15,7 @@
- 
- let
-   pname = "decent-sampler";
--  version = "1.13.5";
-+  version = "1.13.10";
-   rlkey = "orvjprslmwn0dkfs0ncx6nxnm";
- 
-   icon = fetchurl {
-@@ -28,8 +28,8 @@ let
- 
-     src = fetchzip {
-       # dropbox links: https://www.dropbox.com/sh/dwyry6xpy5uut07/AABBJ84bjTTSQWzXGG5TOQpfa\
--      url = "https://www.dropbox.com/scl/fo/a0i0udw7ggfwnjoi05hh3/AHWDqpqSKIsmfX6wyJdBhlU/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz?rlkey=${rlkey}&dl=0";
--      hash = "sha256-B7iw0NK74p1GXPS0wh+m3HyFsnqgODbt41rXZPo3/rE=";
-+      url = "https://www.dropbox.com/scl/fo/a0i0udw7ggfwnjoi05hh3/ACdV5vrbMrsBIUbidqizaIk/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz?rlkey=${rlkey}&dl=0";
-+      hash = "sha256-2LyBldjsD05bMyK/aI+Ivk3f3cErRiM7GJlwOGqT9VQ=";
-     };
- 
-     nativeBuildInputs = [ copyDesktopItems ];
+Reviewed-by: sodiboo <sodiboo@users.noreply.github.com>
