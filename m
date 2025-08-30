@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] vimPlugins.meson: move to non-generated
-Date: Sat, 30 Aug 2025 19:41:52 +0000
-Message-ID: <438708.patch.4956762039eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] vimPlugins.ethersync: move to non-generated
+Date: Sat, 30 Aug 2025 19:41:53 +0000
+Message-ID: <438708.patch.689e8e652fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <438708@nixpkgs.nixlore.dev>
 References: <438708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438708/commits/4956762039eb513231f7c8b62532fa6d14e11715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438708/commits/689e8e652fb56be0a2a93dd365928afc7dafcecc
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,49 +17,59 @@ non-generated.
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- .../vim/plugins/non-generated/meson/default.nix        | 10 ++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix    |  7 -------
- 2 files changed, 10 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/meson/default.nix
+ .../plugins/non-generated/ethersync/default.nix    | 14 ++++++++++++++
+ .../applications/editors/vim/plugins/overrides.nix | 13 -------------
+ 2 files changed, 14 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/ethersync/default.nix
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/meson/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/meson/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/ethersync/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/ethersync/default.nix
 new file mode 100644
-index 000000000000..53efe4a19200
+index 000000000000..8e6f58e1a105
 --- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/meson/default.nix
-@@ -0,0 +1,10 @@
++++ b/pkgs/applications/editors/vim/plugins/non-generated/ethersync/default.nix
+@@ -0,0 +1,14 @@
 +{
-+  lib,
 +  vimUtils,
-+  meson,
++  ethersync,
 +}:
-+vimUtils.buildVimPlugin {
-+  inherit (meson) pname version src;
-+  preInstall = "cd data/syntax-highlighting/vim";
-+  meta.maintainers = with lib.maintainers; [ vcunat ];
++vimUtils.buildVimPlugin rec {
++  inherit (ethersync)
++    pname
++    version
++    src
++    meta
++    ;
++
++  sourceRoot = "${src.name}/nvim-plugin";
 +}
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 4942fbca8e09..85a856694d8b 100644
+index 85a856694d8b..e0aeef5ca345 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -33,7 +33,6 @@
-   languagetool,
-   libgit2,
-   llvmPackages,
--  meson,
-   neovim-unwrapped,
-   nim1,
-   nodejs,
-@@ -1949,12 +1948,6 @@ in
-     checkInputs = [ self.lualine-nvim ];
+@@ -133,8 +133,6 @@
+   # search-and-replace.nvim dependencies
+   fd,
+   sad,
+-  # ethersync vim plugin
+-  ethersync,
+ }:
+ self: super:
+ let
+@@ -1159,17 +1157,6 @@ in
+     '';
    };
  
--  meson = buildVimPlugin {
--    inherit (meson) pname version src;
--    preInstall = "cd data/syntax-highlighting/vim";
--    meta.maintainers = with lib.maintainers; [ vcunat ];
+-  ethersync = buildVimPlugin rec {
+-    inherit (ethersync)
+-      pname
+-      version
+-      src
+-      meta
+-      ;
+-
+-    sourceRoot = "${src.name}/nvim-plugin";
 -  };
 -
-   mind-nvim = super.mind-nvim.overrideAttrs {
-     dependencies = [ self.plenary-nvim ];
+   executor-nvim = super.executor-nvim.overrideAttrs {
+     dependencies = [ self.nui-nvim ];
    };
