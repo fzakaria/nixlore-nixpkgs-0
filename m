@@ -1,38 +1,51 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nano: 8.5 -> 8.6
-Date: Sat, 30 Aug 2025 18:52:50 +0000
-Message-ID: <438701.patch.16e96ec29c43@nixpkgs.nixlore.dev>
-In-Reply-To: <438701@nixpkgs.nixlore.dev>
-References: <438701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] jetty_12: 12.0.21 -> 12.1.0
+Date: Sat, 30 Aug 2025 18:53:11 +0000
+Message-ID: <438699.c3239456173@nixpkgs.nixlore.dev>
+In-Reply-To: <438699@nixpkgs.nixlore.dev>
+References: <438699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438701/commits/16e96ec29c43be8d45e066641c5210e9f4eb89f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438699#issuecomment-3239456173
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.gnu.org/archive/html/info-gnu/2025-08/msg00008.html
-(cherry picked from commit 33bdbd0579ac551ffa18d763e3993bc190336ca8)
----
- pkgs/by-name/na/nano/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#438699](https://github.com/NixOS/nixpkgs/pull/438699)
 
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index 692053ab7f5d..3d9c8e9c4bee 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -31,11 +31,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "8.5";
-+  version = "8.6";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
--    hash = "sha256-AAsBHTOcFBr5ZG1DKI9UMl/1xujTnW5IK3h7vGZUwmo=";
-+    hash = "sha256-96v78O7V9XOrUb13pFjzLYL5hZxV6WifgZ2W/hQ3phk=";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438699`
+Commit: [`7089c8bdffe604a9d28056e32744122843a965d2`](https://github.com/NixOS/nixpkgs/commit/7089c8bdffe604a9d28056e32744122843a965d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7089c8bdffe604a9d28056e32744122843a965d2..pull/438699/head))
+Merge: [`ad246468fdcae383513a738902291395af69b70a`](https://github.com/NixOS/nixpkgs/commit/ad246468fdcae383513a738902291395af69b70a)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17347347887
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetty (jetty_12)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetty (jetty_12)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jetty (jetty_12)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jetty (jetty_12)
