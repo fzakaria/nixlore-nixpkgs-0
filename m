@@ -1,19 +1,19 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jan: 0.6.8 -> 0.6.9
-Date: Sat, 30 Aug 2025 10:15:41 +0000
-Message-ID: <438540.r3170996629@nixpkgs.nixlore.dev>
-In-Reply-To: <438540@nixpkgs.nixlore.dev>
-References: <438540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.syne-tune: init at 0.14.2
+Date: Sat, 30 Aug 2025 10:15:44 +0000
+Message-ID: <438533.r3170996641@nixpkgs.nixlore.dev>
+In-Reply-To: <438533@nixpkgs.nixlore.dev>
+References: <438533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438540#pullrequestreview-3170996629
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438533#pullrequestreview-3170996641
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+LGTM, thanks!
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
