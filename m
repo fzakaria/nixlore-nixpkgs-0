@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-mptt: 0.17 -> 0.18
-Date: Sat, 30 Aug 2025 23:26:03 +0000
-Message-ID: <438749.merged.1756596363@nixpkgs.nixlore.dev>
-In-Reply-To: <438749@nixpkgs.nixlore.dev>
-References: <438749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] tailscale: add philiptaron as maintainer
+Date: Sat, 30 Aug 2025 23:29:11 +0000
+Message-ID: <438756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438749
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438756
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c83059133029d2a9b1be4a8235958eb9c1c40514.
+Manual backport of #435405 to `release-25.05`.
+
+Should be 0 rebuilds.
+
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438756
+base-commit: ef80e28a7786ff6229fc9bb9ea43820543937a95
