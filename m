@@ -1,106 +1,57 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] cosmic-reader: init at 0-unstable-2025-08-29
-Date: Sat, 30 Aug 2025 22:04:07 +0000
-Message-ID: <438731.patch.b66c11dc88aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python313Packages.aiovodafone: 1.1.0 -> 1.2.1
+Date: Sat, 30 Aug 2025 22:04:08 +0000
+Message-ID: <438731.patch.ee003b6725a3@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/b66c11dc88aa026f7336a30e73e3ff0b70b4deb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/ee003b6725a3ed659757012d967b5eaf90343dcf
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/chemelli74/aiovodafone/blob/v1.2.1/CHANGELOG.md
 ---
- pkgs/by-name/co/cosmic-reader/package.nix | 81 +++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/co/cosmic-reader/package.nix
+ pkgs/development/python-modules/aiovodafone/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
-new file mode 100644
-index 000000000000..9197bdea2b00
---- /dev/null
-+++ b/pkgs/by-name/co/cosmic-reader/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  just,
-+  libcosmicAppHook,
-+  fontconfig,
-+  freetype,
-+  gumbo,
-+  harfbuzz,
-+  jbig2dec,
-+  lcms2,
-+  leptonica,
-+  libjpeg,
-+  openjpeg,
-+  tesseract,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cosmic-reader";
-+  version = "0-unstable-2025-08-29";
-+
-+  src = fetchFromGitHub {
-+    owner = "pop-os";
-+    repo = "cosmic-reader";
-+    rev = "b877809273243f0630b250fd60f12fff48e0bd22";
-+    hash = "sha256-kJApZgQkHDP6lD9E2vPLyVGQ0o/xibm83N9CfIJAd0A=";
-+  };
-+
-+  cargoHash = "sha256-4ofAtZN3FpYwNahinldALbdEJA5lDwa+CUsVIISnSTc=";
-+
-+  nativeBuildInputs = [
-+    just
-+    libcosmicAppHook
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    fontconfig
-+    freetype
-+    gumbo
-+    harfbuzz
-+    jbig2dec
-+    lcms2
-+    leptonica
-+    libjpeg
-+    openjpeg
-+    tesseract
-+  ];
-+
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
-+
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "cargo-target-dir"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-+  ];
-+
-+  env.VERGEN_GIT_SHA = finalAttrs.src.rev;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version"
-+      "branch=HEAD"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "PDF reader for the COSMIC Desktop Environment";
-+    homepage = "https://github.com/pop-os/cosmic-reader";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "cosmic-reader";
-+    platforms = lib.platforms.linux;
-+    teams = [ lib.teams.cosmic ];
-+  };
-+})
+diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
+index d7cf9c1ad6ba..58544c789d9d 100644
+--- a/pkgs/development/python-modules/aiovodafone/default.nix
++++ b/pkgs/development/python-modules/aiovodafone/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   aiohttp,
+   beautifulsoup4,
++  colorlog,
+   buildPythonPackage,
+   fetchFromGitHub,
+   poetry-core,
+@@ -12,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiovodafone";
+-  version = "1.1.0";
++  version = "1.2.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -21,7 +22,7 @@ buildPythonPackage rec {
+     owner = "chemelli74";
+     repo = "aiovodafone";
+     tag = "v${version}";
+-    hash = "sha256-xz5NilxPN5KyC4NYmx4Ax0L3khtD2oo3s7gxXWclCI4=";
++    hash = "sha256-i4zsOHauKPq2b9LfWd4HYe04oOambbibHfNrJLiSSYw=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -29,6 +30,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     beautifulsoup4
++    colorlog
+   ];
+ 
+   nativeCheckInputs = [
