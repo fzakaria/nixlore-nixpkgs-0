@@ -1,84 +1,56 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.xiaomi_home: init at 0.4.2
-Date: Sat, 30 Aug 2025 15:14:14 +0000
-Message-ID: <438644.patch.78c85d77ea18@nixpkgs.nixlore.dev>
-In-Reply-To: <438644@nixpkgs.nixlore.dev>
-References: <438644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vale-ls: 0.3.8 -> 0.4.0
+Date: Sat, 30 Aug 2025 15:17:36 +0000
+Message-ID: <438645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438644/commits/78c85d77ea18643b0f705509954b720b1d451f00
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438645
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/xiaomi_home/package.nix | 59 +++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/xiaomi_home/package.nix
+https://github.com/errata-ai/vale-ls/releases/tag/v0.4.0
+https://github.com/errata-ai/vale-ls/compare/v0.3.8...v0.4.0
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_home/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_home/package.nix
-new file mode 100644
-index 000000000000..ab8f04fcf308
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_home/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  construct,
-+  paho-mqtt,
-+  numpy,
-+  cryptography,
-+  psutil-home-assistant,
-+  nix-update-script,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "XiaoMi";
-+  domain = "xiaomi_home";
-+  version = "0.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "XiaoMi";
-+    repo = "ha_xiaomi_home";
-+    rev = "v${version}";
-+    hash = "sha256-X8AP2pFGhkh4f72+pORXBB8yOqgIqJ+SLrQx5gwKxEg=";
-+  };
-+
-+  dependencies = [
-+    construct
-+    paho-mqtt
-+    numpy
-+    cryptography
-+    psutil-home-assistant
-+  ];
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9.]+)$" ]; };
-+
-+  meta = {
-+    changelog = "https://github.com/XiaoMi/ha_xiaomi_home/releases/tag/v${version}";
-+    description = "Xiaomi Home Integration for Home Assistant";
-+    longDescription = ''
-+      Xiaomi Home Integration for Home Assistant depends on additional components, example how to setup in NixOS `configuration.nix`:
-+
-+      ```
-+      { config, lib, pkgs, ... }:
-+      {
-+        services.home-assistant = {
-+          customComponents = [ pkgs.home-assistant-custom-components.xiaomi_home ];
-+          extraComponents = [ "ffmpeg" "zeroconf" ];
-+        };
-+        # OAuth2 Redirect URL is hardcoded as http://homeassistant.local:8123
-+        # Make sure you can access HA via this URL with mDNS
-+        services.avahi.hostName = "homeassistant";
-+        networking.firewall.allowedTCPPorts = [ 8123 ];
-+      }
-+      ```
-+    '';
-+    homepage = "https://github.com/XiaoMi/ha_xiaomi_home";
-+    maintainers = with lib.maintainers; [ MakiseKurisu ];
-+    license = lib.licenses.unfree;
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438645
+base-commit: 8bb4e10098f4f5e47730856e8de5f8836ff7d49a
