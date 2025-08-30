@@ -1,15 +1,18 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/freenet: unable to load WebOfTrust plugin
-Date: Sat, 30 Aug 2025 10:49:33 +0000
-Message-ID: <438204.c3239185600@nixpkgs.nixlore.dev>
-In-Reply-To: <438204@nixpkgs.nixlore.dev>
-References: <438204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/vim: fix instructions on vim-plugins-updater update
+Date: Sat, 30 Aug 2025 10:51:39 +0000
+Message-ID: <438307.c3239186495@nixpkgs.nixlore.dev>
+In-Reply-To: <438307@nixpkgs.nixlore.dev>
+References: <438307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438204#issuecomment-3239185600
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438307#issuecomment-3239186495
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have found a solution and created a PR.
+> Implementing this in the update script is problematic because we have to check for both mini.nvim and mini-nvim
+
+Wouldn't it be enough to just normalise the argument?
+I.e. if the caller passes in `mini.nvim`, normalise it to `mini-nvim`. Then we just have to check for `mini-nvim`. This avoids confusion, as the caller can pass in either.
