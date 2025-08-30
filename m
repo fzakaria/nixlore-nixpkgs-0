@@ -1,17 +1,25 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dsg22" <dsg22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] vimPlugins: remove `buildVimPlugin` from overrides.nix
-Date: Sat, 30 Aug 2025 20:31:59 +0000
-Message-ID: <438708.rc2312097168@nixpkgs.nixlore.dev>
-In-Reply-To: <438708.rc2312096712@nixpkgs.nixlore.dev>
-References: <438708@nixpkgs.nixlore.dev> <438708.rc2312096712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Use full path to mount(8) when remounting FUSE fs
+Date: Sat, 30 Aug 2025 20:33:05 +0000
+Message-ID: <438670.c3239527858@nixpkgs.nixlore.dev>
+In-Reply-To: <438670@nixpkgs.nixlore.dev>
+References: <438670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438708#discussion_r2312097168
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438670#issuecomment-3239527858
+X-GitHub-Login: dsg22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fzf-wrapper/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fzf-wrapper/default.nix
+> As I often do with Ceph I find myself questioning the way they do things in scripts around the software. Why is a bit of C code shelling out (and I smell a string splitting issue for paths with spaces or special characters here) instead of invoking the appropriate bit of library code that mount inevitably ends up calling.…
 
-The new name is probably better, but it ought to have an alias if the change is intended.
+Strong agree, this Ceph code stinks.
+
+> My only nit-pick here _would_ have been that IMHO a _makeWrapper_ thingy that appended _util-linux_ to the _PATH_ could prove more stable since it doesn't touch the source code and has basically the same effect. However we already do the same substitution for the rest of the code, so that's a thumbs up from me – provided the tests pass, and IIRC we have no CephFS or FUSE tests at the moment (#420491), so if you can confirm that this change works for you, I'm fine with it (my build server is currently busy building three other versions of ceph >.<).
+
+Yeah, I'm currently running this on my fileserver and it's working well.
+
+> (as an aside, wouldn't a _.mount_ unit as a user or system unit work better for your use-case, completely independent of this issue, we should fix this issue, just curious)
+
+It would, and that was my first approach. But that gave the same error about mount not being found, and then ceph-fuse would segfault, so I tried switching to a service unit to see if it worked better. I just tried the mount unit again, and it's now working with this patch, no segfaults. So I'll switch back to that.
