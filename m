@@ -1,43 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python313Packages.airportsdata: 20250811 -> 20250909.5
-Date: Sat, 30 Aug 2025 22:04:09 +0000
-Message-ID: <438731.patch.d7059f4648a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] terraform-providers.newrelic: 3.66.0 -> 3.68.0
+Date: Sat, 30 Aug 2025 22:04:10 +0000
+Message-ID: <438731.patch.c36b71ebb267@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/d7059f4648a516e19ba6d6e449cc4fe1f97a5345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/c36b71ebb2679e66f650ace660e15717ddd2945c
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mborsetti/airportsdata/compare/v20250811...v20250909.5
-
-Changelog: https://github.com/mborsetti/airportsdata/releases/tag/v20250909.5
 ---
- pkgs/development/python-modules/airportsdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airportsdata/default.nix b/pkgs/development/python-modules/airportsdata/default.nix
-index 8c0c586c92c3..d50c31b13981 100644
---- a/pkgs/development/python-modules/airportsdata/default.nix
-+++ b/pkgs/development/python-modules/airportsdata/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "airportsdata";
--  version = "20250811";
-+  version = "20250909.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "mborsetti";
-     repo = "airportsdata";
-     tag = "v${version}";
--    hash = "sha256-MJMZzRyahh39qldgbObApneKrN9qgU9HSW2zgpk0jfQ=";
-+    hash = "sha256-c6OFzYI6YOIZvpEsYbzLqT6q0CYNczRcKLb+6cKy2fQ=";
-   };
- 
-   build-system = [ setuptools ];
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 2c9b618e9fdd..cf0cee4e6c0e 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -885,13 +885,13 @@
+     "vendorHash": null
+   },
+   "newrelic": {
+-    "hash": "sha256-4l7q9umrbic4lOKMtTWwBDRHMJUlVyrl5un7KAYYiAM=",
++    "hash": "sha256-Lmt3ZIrFW/NPLlWlOlXH/sxh4CpBPAJfsJOjjQy9uZA=",
+     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
+     "owner": "newrelic",
+     "repo": "terraform-provider-newrelic",
+-    "rev": "v3.66.0",
++    "rev": "v3.68.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-+ogtadT0zekeaynXQCwDBrD+bBnKUsyzLGPQyLsCSR8="
++    "vendorHash": "sha256-7eRDz/MAKYnUsBAJOSssqzdSfsRSboQX4E/8qBjnGDk="
+   },
+   "nexus": {
+     "hash": "sha256-Lm5CZ+eBDUNIL2KuK/iKc5dTif7P+E9II714vwvYuyU=",
