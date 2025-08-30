@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dnfile: 0.16.4 -> 0.17.0
-Date: Sat, 30 Aug 2025 06:46:54 +0000
-Message-ID: <438280.closed.1756536414@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 06:46:57 +0000
+Message-ID: <438280.reopened.1756536417@nixpkgs.nixlore.dev>
 In-Reply-To: <438280@nixpkgs.nixlore.dev>
 References: <438280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
