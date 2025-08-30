@@ -1,30 +1,23 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saleae-logic-2: add meta.changelog
-Date: Sat, 30 Aug 2025 17:48:56 +0000
-Message-ID: <438683.patch.2270e2ef94da@nixpkgs.nixlore.dev>
-In-Reply-To: <438683@nixpkgs.nixlore.dev>
-References: <438683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
+Date: Sat, 30 Aug 2025 17:49:30 +0000
+Message-ID: <438676.rc2312037804@nixpkgs.nixlore.dev>
+In-Reply-To: <438676.rc2312030459@nixpkgs.nixlore.dev>
+References: <438676@nixpkgs.nixlore.dev> <438676.rc2312030459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438683/commits/2270e2ef94da01894bdfa5cbda73977262eba39b
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#discussion_r2312037804
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saleae-logic-2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2230,6 +2230,8 @@ mapAliases {
+>    z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
+>    zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
+>    zabbix64 = throw "'zabbix64' has been removed because it reached its End of Life. Consider upgrading to 'zabbix70'.";
+> +  zeal-qt5 = throw "zeal-qt5 has been replaced by zeal"; # Added 2025-08-31
+> +  zeal-qt6 = throw "zeal-qt6 has been replaced by zeal"; # Added 2025-08-31
 
-diff --git a/pkgs/by-name/sa/saleae-logic-2/package.nix b/pkgs/by-name/sa/saleae-logic-2/package.nix
-index 329acb4ac709..3cea47a1a90a 100644
---- a/pkgs/by-name/sa/saleae-logic-2/package.nix
-+++ b/pkgs/by-name/sa/saleae-logic-2/package.nix
-@@ -70,6 +70,7 @@ appimageTools.wrapType2 {
- 
-   meta = with lib; {
-     homepage = "https://www.saleae.com/";
-+    changelog = "https://ideas.saleae.com/f/changelog/";
-     description = "Software for Saleae logic analyzers";
-     license = licenses.unfree;
-     platforms = [ "x86_64-linux" ];
+I would prefer both being warns and backporting to 25.05 stable
