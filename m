@@ -1,32 +1,34 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] easyloggingpp: don't specify C++ standard
-Date: Sat, 30 Aug 2025 12:53:06 +0000
-Message-ID: <438611.patch.50966b2e0f40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] easyloggingpp: drop postInstall
+Date: Sat, 30 Aug 2025 12:53:07 +0000
+Message-ID: <438611.patch.238229fcc2b4@nixpkgs.nixlore.dev>
 In-Reply-To: <438611@nixpkgs.nixlore.dev>
 References: <438611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438611/commits/50966b2e0f400436bdcf5b72480c7001b6697c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438611/commits/238229fcc2b49c4bb504cfb053b5f265d1de5f6c
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtest >= 1.17.0 fails to build using C++ 14.
+The required installation is handled correctly by cmake.
 ---
- pkgs/by-name/ea/easyloggingpp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ea/easyloggingpp/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/by-name/ea/easyloggingpp/package.nix b/pkgs/by-name/ea/easyloggingpp/package.nix
-index 8aa369284f6f..0583aae472f8 100644
+index 0583aae472f8..d92b2684662a 100644
 --- a/pkgs/by-name/ea/easyloggingpp/package.nix
 +++ b/pkgs/by-name/ea/easyloggingpp/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
+@@ -22,10 +22,6 @@ stdenv.mkDerivation rec {
    buildInputs = [ gtest ];
    cmakeFlags = [ "-Dtest=ON" ];
--  env.NIX_CFLAGS_COMPILE = "-std=c++14" + lib.optionalString stdenv.hostPlatform.isLinux " -pthread";
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux " -pthread";
-   postInstall = ''
-     mkdir -p $out/include
-     cp ../src/easylogging++.cc $out/include
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux " -pthread";
+-  postInstall = ''
+-    mkdir -p $out/include
+-    cp ../src/easylogging++.cc $out/include
+-  '';
+   meta = {
+     description = "C++ logging library";
+     homepage = "https://github.com/amrayn/easyloggingpp";
