@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meross-iot: 0.4.9.0 -> 0.4.9.1
-Date: Sat, 30 Aug 2025 18:42:16 +0000
-Message-ID: <438698.patch.5cff030797ea@nixpkgs.nixlore.dev>
-In-Reply-To: <438698@nixpkgs.nixlore.dev>
-References: <438698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sat, 30 Aug 2025 18:43:59 +0000
+Message-ID: <438686.rc2312055402@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.rc2312047011@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.rc2312047011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438698/commits/5cff030797ea231743deb9c4dfa88f44fadcc61d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312055402
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meross-iot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,13 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  Package upgrades with more extensive changes require more verbose commit messages.
+>  
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> +## Merge conventions
+> +
+> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
+>  Many pull requests don't make sense as a single commit anyway.
+> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [push directly to the contributor's branch](https://cli.github.com/manual/gh_pr_checkout) before merging.
 
-diff --git a/pkgs/development/python-modules/meross-iot/default.nix b/pkgs/development/python-modules/meross-iot/default.nix
-index fa1c7b10dbf0..d474b8a2b04a 100644
---- a/pkgs/development/python-modules/meross-iot/default.nix
-+++ b/pkgs/development/python-modules/meross-iot/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "meross-iot";
--  version = "0.4.9.0";
-+  version = "0.4.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "albertogeniola";
-     repo = "MerossIot";
-     tag = version;
--    hash = "sha256-EBsWEsP7SzhDbMayD2903T5Q2WDJKboVtyYY4xP8AOE=";
-+    hash = "sha256-c9nUFCjbuqJaGk5Rqo+Nmr+IYQrWsVqb36mLmYTc47s=";
-   };
- 
-   build-system = [ setuptools ];
+> although I see where you're going with it: in order to push changes, it follows that you must first checkout the PR and point git's `FETCH_HEAD` at the PR branch.
+
+Yeah, that part was always the big mystery to me. Once I know how to checkout a contributors PR, I can easily push with what I know already.
