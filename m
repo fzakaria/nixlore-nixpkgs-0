@@ -1,27 +1,121 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI: Automatically notify/request review of maintainers for dependents affected by the addition of knownVulnerabilities
-Date: Sat, 30 Aug 2025 12:01:36 +0000
-Message-ID: <438368.c3239218036@nixpkgs.nixlore.dev>
-In-Reply-To: <438368@nixpkgs.nixlore.dev>
-References: <438368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-08-29
+Date: Sat, 30 Aug 2025 12:05:52 +0000
+Message-ID: <438440.c3239220963@nixpkgs.nixlore.dev>
+In-Reply-To: <438440@nixpkgs.nixlore.dev>
+References: <438440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438368#issuecomment-3239218036
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438440#issuecomment-3239220963
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For instance, the average package maintainer probably doesn’t care about some issue in a library two levels up causing it to be broken only on one platform in a way that’s expected to be fixed? It’s at least not obviously actionable for them.
+## `nixpkgs-review` result
 
-I suspect they may care about dependencies of their package being broken, dropped or insecure... Even if there is nothing they can do about it, besides voice their concerns or objections on the PR causing the regression.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If the failure is channel blocking, they can be re-assured that a solution will come quickly. If the failure is _not_ channel blocking, I can see how the average leaf-package maintainer would be rightfully concerned about their package breaking due to dependency issues.
+Command: `nixpkgs-review pr 438440`
+Commit: `4701c90768d9892021c57f220e6ed41adcbd039f`
 
-The increased attention may also help to highlight premature `drop` PRs that should not be merged.
+---
+### `x86_64-linux`
 
-In some cases, this may give maintainers early warning to drop optional dependencies from their package inputs, or switch to alternative implementations of a dependency.
+  :white_check_mark: 28 packages built:
 
-In the best case, this will make leaf-package maintainers more aware of issues in their dependencies; regardless of whether they can do anything about them. In the worst case, this could increase controversy, friction, and noise on legitimate `drop` and `mark insecure` PRs.
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.live-preview-nvim
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.llvm
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.ziggy
+- vimPlugins.vectorcode-nvim
 
-My instinct is that this kinda increased transparency is a good thing; at least once everyone gets used to it. But I guess we'll see how it plays out in practice, if and when it is implemented.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.live-preview-nvim
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.llvm
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.ziggy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 28 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.live-preview-nvim
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.llvm
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.xresources
+- vimPlugins.nvim-treesitter-parsers.ziggy
+- vimPlugins.vectorcode-nvim
