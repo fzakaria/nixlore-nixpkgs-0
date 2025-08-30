@@ -1,132 +1,38 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] treewide: adopt astronomy packages maintained by hjones2199
-Date: Sat, 30 Aug 2025 22:04:55 +0000
-Message-ID: <438731.patch.20d20e73f5f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] mimir: 2.17.0 -> 2.17.1
+Date: Sat, 30 Aug 2025 22:04:56 +0000
+Message-ID: <438731.patch.c2062b6dcca2@nixpkgs.nixlore.dev>
 In-Reply-To: <438731@nixpkgs.nixlore.dev>
 References: <438731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/20d20e73f5f4b9031bf2aff109bf02945a44f4cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438731/commits/c2062b6dcca27b84cf9273b1e49d6c82c146a1fc
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/astronomy/celestia/default.nix | 5 ++++-
- pkgs/by-name/cf/cfitsio/package.nix                      | 1 +
- pkgs/by-name/li/libnova/package.nix                      | 5 ++++-
- pkgs/by-name/li/librtprocess/package.nix                 | 5 ++++-
- pkgs/by-name/ph/phd2/package.nix                         | 5 ++++-
- pkgs/by-name/si/siril/package.nix                        | 5 ++++-
- pkgs/by-name/wc/wcslib/package.nix                       | 5 ++++-
- 7 files changed, 25 insertions(+), 6 deletions(-)
+ pkgs/by-name/mi/mimir/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/astronomy/celestia/default.nix b/pkgs/applications/science/astronomy/celestia/default.nix
-index 288ccfa194db..28e3ac87a3d0 100644
---- a/pkgs/applications/science/astronomy/celestia/default.nix
-+++ b/pkgs/applications/science/astronomy/celestia/default.nix
-@@ -70,7 +70,10 @@ stdenv.mkDerivation rec {
-     mainProgram = "celestia";
-     changelog = "https://github.com/CelestiaProject/Celestia/releases/tag/${version}";
-     license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ hjones2199 ];
-+    maintainers = with lib.maintainers; [
-+      hjones2199
-+      returntoreality
-+    ];
-     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
+index de2f50baabae..1cd1f76ddc59 100644
+--- a/pkgs/by-name/mi/mimir/package.nix
++++ b/pkgs/by-name/mi/mimir/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ buildGoModule rec {
+   pname = "mimir";
+-  version = "2.17.0";
++  version = "2.17.1";
+ 
+   src = fetchFromGitHub {
+     rev = "mimir-${version}";
+     owner = "grafana";
+     repo = "mimir";
+-    hash = "sha256-auA063TveLtfLD7W1/RuN4COljiwKqz0K/l2vwtxPTQ=";
++    hash = "sha256-Ob0l+C5LnFL1yl76/cdSX83bHEcamPlb9Sau8rMO2sM=";
    };
- }
-diff --git a/pkgs/by-name/cf/cfitsio/package.nix b/pkgs/by-name/cf/cfitsio/package.nix
-index d2b6324d92c4..679d01068bfa 100644
---- a/pkgs/by-name/cf/cfitsio/package.nix
-+++ b/pkgs/by-name/cf/cfitsio/package.nix
-@@ -61,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/docs/changes.txt";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-+      returntoreality
-       xbreak
-       hjones2199
-     ];
-diff --git a/pkgs/by-name/li/libnova/package.nix b/pkgs/by-name/li/libnova/package.nix
-index 3d240a605965..6b9cab2464e7 100644
---- a/pkgs/by-name/li/libnova/package.nix
-+++ b/pkgs/by-name/li/libnova/package.nix
-@@ -25,7 +25,10 @@ stdenv.mkDerivation rec {
-     mainProgram = "libnovaconfig";
-     homepage = "http://libnova.sf.net";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ hjones2199 ];
-+    maintainers = with maintainers; [
-+      hjones2199
-+      returntoreality
-+    ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/by-name/li/librtprocess/package.nix b/pkgs/by-name/li/librtprocess/package.nix
-index 8796373c6776..109157f0743a 100644
---- a/pkgs/by-name/li/librtprocess/package.nix
-+++ b/pkgs/by-name/li/librtprocess/package.nix
-@@ -25,7 +25,10 @@ stdenv.mkDerivation rec {
-     description = "Highly optimized library for processing RAW images";
-     homepage = "https://github.com/CarVac/librtprocess";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ hjones2199 ];
-+    maintainers = with maintainers; [
-+      hjones2199
-+      returntoreality
-+    ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/by-name/ph/phd2/package.nix b/pkgs/by-name/ph/phd2/package.nix
-index 8ffd39b974da..e2779819db6f 100644
---- a/pkgs/by-name/ph/phd2/package.nix
-+++ b/pkgs/by-name/ph/phd2/package.nix
-@@ -55,7 +55,10 @@ stdenv.mkDerivation rec {
-     description = "Telescope auto-guidance application";
-     changelog = "https://github.com/OpenPHDGuiding/phd2/releases/tag/v${version}";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ hjones2199 ];
-+    maintainers = with lib.maintainers; [
-+      hjones2199
-+      returntoreality
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
-diff --git a/pkgs/by-name/si/siril/package.nix b/pkgs/by-name/si/siril/package.nix
-index 551ae7542570..f4757be44259 100644
---- a/pkgs/by-name/si/siril/package.nix
-+++ b/pkgs/by-name/si/siril/package.nix
-@@ -103,7 +103,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Astrophotographic image processing tool";
-     license = lib.licenses.gpl3Plus;
-     changelog = "https://gitlab.com/free-astro/siril/-/blob/HEAD/ChangeLog";
--    maintainers = with lib.maintainers; [ hjones2199 ];
-+    maintainers = with lib.maintainers; [
-+      hjones2199
-+      returntoreality
-+    ];
-     platforms = lib.platforms.linux;
-   };
- })
-diff --git a/pkgs/by-name/wc/wcslib/package.nix b/pkgs/by-name/wc/wcslib/package.nix
-index d4f7dafa7bcf..cd9eb0750cd7 100644
---- a/pkgs/by-name/wc/wcslib/package.nix
-+++ b/pkgs/by-name/wc/wcslib/package.nix
-@@ -40,7 +40,10 @@ stdenv.mkDerivation rec {
-       and their conversion to image coordinate systems. This is the
-       standard library for this purpose in astronomy.
-     '';
--    maintainers = with lib.maintainers; [ hjones2199 ];
-+    maintainers = with lib.maintainers; [
-+      hjones2199
-+      returntoreality
-+    ];
-     license = lib.licenses.lgpl3Plus;
-     platforms = lib.platforms.unix;
-   };
+ 
+   vendorHash = null;
