@@ -1,35 +1,33 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] lib.licenses: drop gpl2Oss
-Date: Sat, 30 Aug 2025 13:10:55 +0000
-Message-ID: <438617.patch.7efb7bee708c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] ci/OWNERS: add jopejoe1 to /lib/licenses.nix
+Date: Sat, 30 Aug 2025 13:10:56 +0000
+Message-ID: <438617.patch.4bc55929324c@nixpkgs.nixlore.dev>
 In-Reply-To: <438617@nixpkgs.nixlore.dev>
 References: <438617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438617/commits/7efb7bee708c4f1a1e90bd3160d1c2487457602a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438617/commits/4bc55929324ceb0bfe2e2389cfad780ba607cb47
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is not used anywhere in nixpkgs and is not in spdx
+So that i can check new licenses against spdx when they get added and
+not at some later point in time like i currently do ~1 a year
 ---
- lib/licenses.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ ci/OWNERS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index deb8dadfedfc..d5cab5fbcbf4 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -650,11 +650,6 @@ lib.mapAttrs mkLicense (
-       fullName = "GNU General Public License v2.0 only";
-     };
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 856ca93675ca..133517ed3a61 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -258,7 +258,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/applications/editors/jetbrains @edwtjo @leona-ya @theCapypara
  
--    gpl2Oss = {
--      fullName = "GNU General Public License version 2 only (with OSI approved licenses linking exception)";
--      url = "https://www.mysql.com/about/legal/licensing/foss-exception";
--    };
--
-     gpl2Plus = {
-       spdxId = "GPL-2.0-or-later";
-       fullName = "GNU General Public License v2.0 or later";
+ # Licenses
+-/lib/licenses.nix @alyssais @emilazy
++/lib/licenses.nix @alyssais @emilazy @jopejoe1
+ 
+ # Qt
+ /pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000 @ttuegel
