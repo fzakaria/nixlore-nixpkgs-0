@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta: build in cuda release
-Date: Sat, 30 Aug 2025 09:20:53 +0000
-Message-ID: <438491.merged.1756545653@nixpkgs.nixlore.dev>
-In-Reply-To: <438491@nixpkgs.nixlore.dev>
-References: <438491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-runner: skip failing tests
+Date: Sat, 30 Aug 2025 09:21:09 +0000
+Message-ID: <438548.merged.1756545669@nixpkgs.nixlore.dev>
+In-Reply-To: <438548@nixpkgs.nixlore.dev>
+References: <438548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438491
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438548
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a5a8e5759140a5082f206efb148e4c7bb59f7a6.
+Merged into master as e3dcc56226c0883356c9f6eba10834775276b368.
