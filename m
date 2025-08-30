@@ -1,15 +1,15 @@
-From: "bentenjamin" <bentenjamin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: Fix chmod path in udev rules
-Date: Fri, 29 Aug 2025 22:01:07 +0000
-Message-ID: <434301.c3238380503@nixpkgs.nixlore.dev>
-In-Reply-To: <434301@nixpkgs.nixlore.dev>
-References: <434301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] coin3d: 4.0.3 -> 4.0.5
+Date: Sat, 30 Aug 2025 01:24:51 +0000
+Message-ID: <434326.c3238829714@nixpkgs.nixlore.dev>
+In-Reply-To: <434326@nixpkgs.nixlore.dev>
+References: <434326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434301#issuecomment-3238380503
-X-GitHub-Login: bentenjamin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434326#issuecomment-3238829714
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keen to see this merged, anything holding it up?
+is the issue with freecad resolved?
