@@ -1,79 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flasgger: run tests
-Date: Sat, 30 Aug 2025 01:48:25 +0000
-Message-ID: <438471.patch.4810ad5bdae1@nixpkgs.nixlore.dev>
-In-Reply-To: <438471@nixpkgs.nixlore.dev>
-References: <438471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.essentials: fix build
+Date: Sat, 30 Aug 2025 01:48:47 +0000
+Message-ID: <438472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438471/commits/4810ad5bdae10d0726469c11bec68303dbecf91c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438472
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flasgger/default.nix       | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Hydra failure: https://hydra.nixos.org/build/305908479
 
-diff --git a/pkgs/development/python-modules/flasgger/default.nix b/pkgs/development/python-modules/flasgger/default.nix
-index dab9287e1b3e..1cc0d1fb7648 100644
---- a/pkgs/development/python-modules/flasgger/default.nix
-+++ b/pkgs/development/python-modules/flasgger/default.nix
-@@ -2,12 +2,15 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-+
-+  # build-system
-+  setuptools,
- 
-   # dependencies
-   flask,
-   jsonschema,
-   mistune,
-+  packaging,
-   pyyaml,
-   six,
-   werkzeug,
-@@ -19,7 +22,7 @@
- buildPythonPackage rec {
-   pname = "flasgger";
-   version = "0.9.7.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "flasgger";
-@@ -28,10 +31,13 @@ buildPythonPackage rec {
-     hash = "sha256-ULEf9DJiz/S2wKlb/vjGto8VCI0QDcm0pkU5rlOwtiE=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     flask
-     jsonschema
-     mistune
-+    packaging
-     pyyaml
-     six
-     werkzeug
-@@ -41,7 +47,14 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  doCheck = false; # missing flex dependency
-+  enabledTestPaths = [
-+    "tests"
-+  ];
-+
-+  disabledTestPaths = [
-+    # missing flex dependency
-+    "tests/test_examples.py"
-+  ];
- 
-   meta = with lib; {
-     description = "Easy OpenAPI specs and Swagger UI for your Flask API";
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438472
+base-commit: ed11d442169018c2d9655e6cc922807cc8585558
