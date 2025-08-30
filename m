@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kics: 2.1.12 -> 2.1.13
-Date: Sat, 30 Aug 2025 02:41:27 +0000
-Message-ID: <438493.patch.191ec6ba6138@nixpkgs.nixlore.dev>
-In-Reply-To: <438493@nixpkgs.nixlore.dev>
-References: <438493@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] volanta: 1.12.0 -> 1.12.4
+Date: Sat, 30 Aug 2025 02:41:28 +0000
+Message-ID: <438492.patch.6d8948ed1438@nixpkgs.nixlore.dev>
+In-Reply-To: <438492@nixpkgs.nixlore.dev>
+References: <438492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438493/commits/191ec6ba6138988825336fd2ca2ffd22cf903d26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438492/commits/6d8948ed1438fafe1cd254b201231ba5e36a7c02
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vo/volanta/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kics/package.nix b/pkgs/by-name/ki/kics/package.nix
-index d315c28e208e..2a664e684694 100644
---- a/pkgs/by-name/ki/kics/package.nix
-+++ b/pkgs/by-name/ki/kics/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "kics";
--  version = "2.1.12";
-+  version = "2.1.13";
- 
-   src = fetchFromGitHub {
-     owner = "Checkmarx";
-     repo = "kics";
-     tag = "v${version}";
--    hash = "sha256-InoH/BzRJtJaFGL1OjLpRoz72Gkrf03WRZQUDyxnFDM=";
-+    hash = "sha256-7ulu5PVCD6VoIj7RVpBGzsb9uWctOkVfYVb8qB5YMB0=";
+diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
+index 1e6710aeea83..1c1de9ffb2c2 100644
+--- a/pkgs/by-name/vo/volanta/package.nix
++++ b/pkgs/by-name/vo/volanta/package.nix
+@@ -9,11 +9,11 @@
+ }:
+ let
+   pname = "volanta";
+-  version = "1.12.0";
+-  build = "0e24f0ee";
++  version = "1.12.4";
++  build = "e745115c";
+   src = fetchurl {
+     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
+-    hash = "sha256-PwBnKR0oFMJtyPxpgDGlSDmcxY9wxhp2Un6mkRJIlfI=";
++    hash = "sha256-BfPfIeCJZLk2Lkr+8QWcDhpDNdPQbFt9cnH31uGSeBU=";
    };
- 
-   vendorHash = "sha256-kKK3kSWjork6KZdPzKySsiHR0bOLKlzltP/u6ZQioqM=";
+   appImageContents = appimageTools.extract { inherit pname version src; };
+ in
