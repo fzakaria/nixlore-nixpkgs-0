@@ -1,102 +1,27 @@
-From: "arthsmn" <arthsmn@proton.me>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picocrypt-ng: init at 2.00
-Date: Sat, 30 Aug 2025 11:06:59 +0000
-Message-ID: <438587.patch.f9dc3b0ad016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt-ng: init at 2.00
+Date: Sat, 30 Aug 2025 11:13:57 +0000
+Message-ID: <438587.c3239196666@nixpkgs.nixlore.dev>
 In-Reply-To: <438587@nixpkgs.nixlore.dev>
 References: <438587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438587/commits/f9dc3b0ad0168b6074b5ee9fb9e904b3ea1e06ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438587#issuecomment-3239196666
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocrypt-ng/package.nix | 77 ++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/pi/picocrypt-ng/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/picocrypt-ng/package.nix b/pkgs/by-name/pi/picocrypt-ng/package.nix
-new file mode 100644
-index 000000000000..f74102afedb4
---- /dev/null
-+++ b/pkgs/by-name/pi/picocrypt-ng/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  stdenv,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+
-+  xorg,
-+  glfw,
-+  gtk3,
-+  pkg-config,
-+  wrapGAppsHook3,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "picocrypt-ng";
-+  version = "2.00";
-+
-+  src = fetchFromGitHub {
-+    owner = "Picocrypt-NG";
-+    repo = "Picocrypt-NG";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+Ecvy4h0aC9Gra9BcN8L/vgpnflq6W7KcnYCVr8uaQQ=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  vendorHash = "sha256-0fEy/YuZa7dENfL3y+NN4SLWYwOLmXqHHJEiU37AkX4=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  buildInputs =
-+    # Depends on a vendored, patched GLFW.
-+    glfw.buildInputs or [ ]
-+    ++ glfw.propagatedBuildInputs or [ ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+      gtk3
-+      xorg.libXxf86vm
-+    ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  env.CGO_ENABLED = 1;
-+
-+  postInstall = ''
-+    mv $out/bin/Picocrypt $out/bin/picocrypt-ng-gui
-+    install -Dm644 $src/images/key.svg $out/share/icons/hicolor/scalable/apps/picocrypt-ng.svg
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Picocrypt-NG";
-+      exec = "picocrypt-ng-gui";
-+      icon = "picocrypt-ng";
-+      comment = finalAttrs.meta.description;
-+      desktopName = "Picocrypt-NG";
-+      categories = [ "Utility" ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Very small, very simple, yet very secure encryption tool";
-+    homepage = "https://github.com/Picocrypt-NG/Picocrypt-NG";
-+    changelog = "https://github.com/Picocrypt-NG/Picocrypt-NG/blob/${finalAttrs.version}/Changelog.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ arthsmn ];
-+    mainProgram = "picocrypt-ng-gui";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438587`
+Commit: `c17594535c09e4a3419ca9da7253ade71f12a2da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- picocrypt-ng
