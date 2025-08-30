@@ -1,45 +1,82 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nlucent" <nlucent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] qmmp: 2.2.5 -> 2.2.8
-Date: Sat, 30 Aug 2025 16:17:01 +0000
-Message-ID: <438648.c3239375957@nixpkgs.nixlore.dev>
-In-Reply-To: <438648@nixpkgs.nixlore.dev>
-References: <438648@nixpkgs.nixlore.dev>
+Subject: nixos/audiobookshelf: dataDir uses relative path
+Date: Sat, 30 Aug 2025 16:18:47 +0000
+Message-ID: <438663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438648#issuecomment-3239375957
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438663
+X-GitHub-Login: nlucent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#438648](https://github.com/NixOS/nixpkgs/pull/438648)
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.05)
 
-Command: `nixpkgs-review pr 438648`
-Commit: [`a33c226d3a6a1419f3489db72446ed897ff11c0a`](https://github.com/NixOS/nixpkgs/commit/a33c226d3a6a1419f3489db72446ed897ff11c0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a33c226d3a6a1419f3489db72446ed897ff11c0a..pull/438648/head))
-Merge: [`2e0e0abe7ceaf00c74ebedf23053b030b4bf2e1f`](https://github.com/NixOS/nixpkgs/commit/2e0e0abe7ceaf00c74ebedf23053b030b4bf2e1f)
+### Describe the bug
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17345774471
+service.audiobookshelf.dataDir forces a relative path from /var/lib
+
+`
+WorkingDirectory = "/var/lib/${cfg.dataDir}";
+`
+
+### Steps to reproduce
+
+Setting services.audiobookshelf.dataDir = "/full/path" in configuration results in WorkingDirectory to be hardcoded to "/var/lib/ /full/path" in /etc/systemd/system/audiobookshelf.service, causing the service to fail to start.
+
+
+
+### Expected behaviour
+
+setting dataDir to a fully qualified path should not prepend /var/lib to WorkingDirectory in the audiobookshelf.service file.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - host os: `Linux 6.15.10, NixOS, 25.05 (Warbler), 25.05.808938.84c26d62ce9e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-25.05, nixos-24.11-24.11, nixos-25.05-25.05"`
+ - nixpkgs: `/nix/store/grzbi9kwf2jvk6pxyszvi6id9kv6iwj7-nixos-25.05/nixos`
+
+
+### Notify maintainers
+
+@wietsedv 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- qmmp
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qmmp
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/438663
