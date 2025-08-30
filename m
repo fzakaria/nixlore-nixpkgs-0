@@ -1,17 +1,20 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "Weathercold" <Weathercold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: 1.2.0 -> 1.2.1
-Date: Sat, 30 Aug 2025 17:20:24 +0000
-Message-ID: <438358.r3171130618@nixpkgs.nixlore.dev>
-In-Reply-To: <438358@nixpkgs.nixlore.dev>
-References: <438358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whalebird: 6.2.2-unstable-2025-06-12 -> 6.2.4
+Date: Sat, 30 Aug 2025 17:35:27 +0000
+Message-ID: <438185.r3171135202@nixpkgs.nixlore.dev>
+In-Reply-To: <438185@nixpkgs.nixlore.dev>
+References: <438185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438358#pullrequestreview-3171130618
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438185#pullrequestreview-3171135202
+X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: esclear <esclear@users.noreply.github.com>
+Nice modernization!
+Tested on x86_64-linux
+
+Reviewed-by: Weathercold <Weathercold@users.noreply.github.com>
