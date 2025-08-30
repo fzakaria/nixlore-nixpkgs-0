@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tokenizers: 0.21.4 -> 0.22.0
-Date: Sat, 30 Aug 2025 09:16:22 +0000
-Message-ID: <438254.merged.1756545382@nixpkgs.nixlore.dev>
-In-Reply-To: <438254@nixpkgs.nixlore.dev>
-References: <438254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta: build in cuda release
+Date: Sat, 30 Aug 2025 09:20:39 +0000
+Message-ID: <438491.r3170985102@nixpkgs.nixlore.dev>
+In-Reply-To: <438491@nixpkgs.nixlore.dev>
+References: <438491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438254
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438491#pullrequestreview-3170985102
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d2cf0861905be0bdff0d41ac4f1498fed6df7d2.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
