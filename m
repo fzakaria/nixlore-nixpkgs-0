@@ -1,23 +1,17 @@
-From: "henningphan" <henningphan@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zookeeper: replace outdated log4j with logback.xml
-Date: Sun, 31 Aug 2025 18:02:36 +0000
-Message-ID: <434309.c3240309821@nixpkgs.nixlore.dev>
-In-Reply-To: <434309@nixpkgs.nixlore.dev>
-References: <434309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/phpfpm: set systemd Type to notify-reload when possible
+Date: Sun, 31 Aug 2025 21:48:37 +0000
+Message-ID: <434262.c3240436213@nixpkgs.nixlore.dev>
+In-Reply-To: <434262@nixpkgs.nixlore.dev>
+References: <434262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434309#issuecomment-3240309821
-X-GitHub-Login: henningphan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434262#issuecomment-3240436213
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I sort of knew the solution would work, I have now verified it locally. 
+You might also be able to set [`WatchdogSec=`](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#WatchdogSec=), maybe derived from the php interval (times 2?), and/or vice versa.
 
-So I createtd a runNixOSTest, that just started the service with the default logging settings and verified that the command `journalctl -u zookeeper` doesnt contain the word DEBUG and confirmed that to be true and quit the test.
-
-Then I changed the services.zookeeper.logging default to replace INFO with DEBUG, and started the test and confirmed that `journalctl -u zookeeper` contained more output and the word DEBUG.
-
-The conclusion is that it listens on the logback.xml and that the change is working.
-
-If that is sufficient then please merge it, if not I hope you tell me whats missing. @aanderse
+(not a blocker)
