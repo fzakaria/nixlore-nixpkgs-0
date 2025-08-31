@@ -1,19 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: satisfactorymodmanager
-Date: Sun, 31 Aug 2025 14:01:54 +0000
-Message-ID: <437439.c3240167060@nixpkgs.nixlore.dev>
-In-Reply-To: <437439@nixpkgs.nixlore.dev>
-References: <437439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-branchless: fix build (broken by rust 1.89)
+Date: Sun, 31 Aug 2025 14:31:05 +0000
+Message-ID: <437517.r3171662260@nixpkgs.nixlore.dev>
+In-Reply-To: <437517@nixpkgs.nixlore.dev>
+References: <437517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437439#issuecomment-3240167060
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437517#pullrequestreview-3171662260
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even if the package is niche I am still a maintainer that tries to have 0 build failures to their name. I'll try to do some digging Surely we can do better than a brute-force bisect. (Though thanks for taking the initiative)
+Approved.
 
-I appreciate your effort. Sorry if it sounded otherwise. 
+lgtm
 
-I've tried fixing this error without bisecting, but it is too obscure. All updated dependencies were bumped by a semver minor version. I cannot even find anything related using nix-diff
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
