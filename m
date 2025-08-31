@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcdreforged: 2.14.7 -> 2.15.1
-Date: Sun, 31 Aug 2025 02:56:07 +0000
-Message-ID: <438784.patch.0aef16b9d1bb@nixpkgs.nixlore.dev>
-In-Reply-To: <438784@nixpkgs.nixlore.dev>
-References: <438784@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dprint
+Date: Sun, 31 Aug 2025 03:03:36 +0000
+Message-ID: <438758.c3239705957@nixpkgs.nixlore.dev>
+In-Reply-To: <438758@nixpkgs.nixlore.dev>
+References: <438758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438784/commits/0aef16b9d1bb4b63c36363914dbdc798cce840de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438758#issuecomment-3239705957
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcdreforged/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From your linked repository
 
-diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
-index eb98ab120e13..5b737f4d2dec 100644
---- a/pkgs/development/python-modules/mcdreforged/default.nix
-+++ b/pkgs/development/python-modules/mcdreforged/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "mcdreforged";
--  version = "2.14.7";
-+  version = "2.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MCDReforged";
-     repo = "MCDReforged";
-     tag = "v${version}";
--    hash = "sha256-KwXvjLS9tg3EZT9vYFfiOIjPGswcOwdl66ErKPKS2rA=";
-+    hash = "sha256-ksNSmy1VEZvP0MmJYB50aKexm35OmeLQchGdoMvxZZ0=";
-   };
- 
-   build-system = [ setuptools ];
+https://github.com/nix-community/nixvim/blob/a7961731fc232e5c669b4a201cc4aaa0e9eaec82/flake.lock#L67-L82
+
+```nix
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1756536218,
+        "narHash": "sha256-ynQxPVN2FIPheUgTFhv01gYLbaiSOS7NgWJPm9LF9D0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a918bb3594dd243c2f8534b3be01b3cb4ed35fd1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+```
+
+The nixpkgs-unstable revision refers
+
+https://github.com/NixOS/nixpkgs/blob/a918bb3594dd243c2f8534b3be01b3cb4ed35fd1/pkgs/by-name/dp/dprint/package.nix
+
+This rev does not include https://github.com/NixOS/nixpkgs/pull/436967
