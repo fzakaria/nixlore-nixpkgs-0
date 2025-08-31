@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.govee-local-api: 2.1.0 -> 2.2.0
-Date: Sun, 31 Aug 2025 11:26:25 +0000
-Message-ID: <438783.merged.1756639585@nixpkgs.nixlore.dev>
-In-Reply-To: <438783@nixpkgs.nixlore.dev>
-References: <438783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-25.05] treewide: pytestFlagsArray -> enabledTestPaths (trivial)
+Date: Sun, 31 Aug 2025 11:26:26 +0000
+Message-ID: <438727.c3240067383@nixpkgs.nixlore.dev>
+In-Reply-To: <438727@nixpkgs.nixlore.dev>
+References: <438727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438783
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438727#issuecomment-3240067383
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ae0addd086b10a889d1597e9afd5beb1cfa3f21.
+> it would break existing user-side overriding of `pytestFlagsArray`. Even though `pytestFlagsArray` is already deprecated on the stable branch, there's no workaround when overriding.
+
+Could you elaborate in which way this would break? I can't come up with a case my self on the spot.
