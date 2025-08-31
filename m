@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau-lsp: 1.53.1 -> 1.53.2
-Date: Sun, 31 Aug 2025 16:07:44 +0000
-Message-ID: <438954.patch.75f0c30e65e0@nixpkgs.nixlore.dev>
-In-Reply-To: <438954@nixpkgs.nixlore.dev>
-References: <438954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 12.0.1 -> 12.0.2; forgejo-lts: 11.0.3 -> 11.0.4
+Date: Sun, 31 Aug 2025 16:09:00 +0000
+Message-ID: <438915.c3240245504@nixpkgs.nixlore.dev>
+In-Reply-To: <438915@nixpkgs.nixlore.dev>
+References: <438915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438954/commits/75f0c30e65e0977dd7a53ade8b539f7d2ff5b7de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438915#issuecomment-3240245504
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau-lsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-index 8c3f061ee498..cafedfcd1176 100644
---- a/pkgs/by-name/lu/luau-lsp/package.nix
-+++ b/pkgs/by-name/lu/luau-lsp/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau-lsp";
--  version = "1.53.1";
-+  version = "1.53.2";
- 
-   src = fetchFromGitHub {
-     owner = "JohnnyMorganz";
-     repo = "luau-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-EsDmWxl0qWDBh6Vrz5Hzjy1ZzEWn/5QQTrCWXehQZ4M=";
-+    hash = "sha256-7dEYtL+ouvSbQ7B2gcgpwcPSFLIQ4ZYvHXgpFkNilms=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438915 --package nixosTests.forgejo-lts.mysql --package forgejo --package nixosTests.forgejo-lts.sqlite3 --package nixosTests.forgejo.postgres --package nixosTests.forgejo-lts.postgres --package nixosTests.forgejo.mysql --package nixosTests.forgejo.sqlite3 --package forgejo-lts`
+Commit: `ae6b720f9cccebdb9bf8adfe510a430642e4775d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 tests built:
+
+- nixosTests.forgejo-lts.mysql
+- nixosTests.forgejo-lts.postgres
+- nixosTests.forgejo-lts.sqlite3
+- nixosTests.forgejo.mysql
+- nixosTests.forgejo.postgres
+- nixosTests.forgejo.sqlite3
+
+  :white_check_mark: 4 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.data (forgejo-lts.data.data)
+- forgejo.data (forgejo.data.data)
