@@ -1,13 +1,13 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Sun, 31 Aug 2025 13:40:26 +0000
-Message-ID: <434028.rc2312466267@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 14:20:20 +0000
+Message-ID: <434028.rc2312485055@nixpkgs.nixlore.dev>
 In-Reply-To: <434028.rc2304812890@nixpkgs.nixlore.dev>
 References: <434028@nixpkgs.nixlore.dev> <434028.rc2304812890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312466267
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312485055
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        prog=${package}/bin/clippy-driver extraFlagsVar=NIX_CLIPPY_DRIVERFLAGS \
 > +            substituteAll ${./clippy-wrapper.sh} $out/bin/clippy-driver
 
-From looking at the clippy-driver code it looks like it can also be invoked without the rustc argument, so I'm not sure about all of this. It looks like it can also take a SYSROOT env var: https://github.com/rust-lang/rust-clippy/blob/034136ddfaee774cecb6c36c0f33f499bf7bd149/src/driver.rs#L260
+Hmm, okay. In that case maybe it's better to skip the wrapper and use the environment variable. It won't be quite right in cases where the wrapper does other things, but still better than now?
