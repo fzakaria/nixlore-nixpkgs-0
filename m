@@ -1,17 +1,15 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mastodon: mastodon-tootctl broken when using sudo-rs
-Date: Sun, 31 Aug 2025 20:45:11 +0000
-Message-ID: <435839.c3240400013@nixpkgs.nixlore.dev>
-In-Reply-To: <435839@nixpkgs.nixlore.dev>
-References: <435839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymarshal: 2.2.0 -> 2.2.1
+Date: Sun, 31 Aug 2025 23:42:11 +0000
+Message-ID: <435822.merged.1756683731@nixpkgs.nixlore.dev>
+In-Reply-To: <435822@nixpkgs.nixlore.dev>
+References: <435822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435839#issuecomment-3240400013
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435822
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `mastodon-tootctl` wrapper is really useful.
-
-Fixing this should be trivial, this is how it was done in the Nextcloud module: https://github.com/NixOS/nixpkgs/pull/321771
+Merged into master as b1a8c0e17fe35892853aa302cff2ddcaa2cd33eb.
