@@ -1,27 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Sun, 31 Aug 2025 14:20:20 +0000
-Message-ID: <434028.rc2312485055@nixpkgs.nixlore.dev>
-In-Reply-To: <434028.rc2304812890@nixpkgs.nixlore.dev>
-References: <434028@nixpkgs.nixlore.dev> <434028.rc2304812890@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 16:54:38 +0000
+Message-ID: <434028.rc2312547785@nixpkgs.nixlore.dev>
+In-Reply-To: <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev> <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312485055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312547785
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
-> @@ -46,24 +52,50 @@ runCommand "${rustc-unwrapped.pname}-wrapper-${rustc-unwrapped.version}"
+> diff --git a/pkgs/development/compilers/rust/clippy-wrapper.nix b/pkgs/development/compilers/rust/clippy-wrapper.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +          lib.remove "out" package.outputs
-> +        )}
-> +      ''
-> +    else if flavor == "clippy" then
-> +      ''
-> +        mkdir -p $out/bin
-> +        prog=${package}/bin/clippy-driver extraFlagsVar=NIX_CLIPPY_DRIVERFLAGS \
-> +            substituteAll ${./clippy-wrapper.sh} $out/bin/clippy-driver
+> +  ''
+> +    mkdir -p $out/bin
+> +    makeWrapper ${clippy-unwrapped}/bin/cargo-clippy $out/bin/cargo-clippy \
+> +      --set CLIPPY_DRIVER $out/bin/clippy-driver \
+> +      --prefix PATH : ${lib.makeBinPath [ rustc ]}
+> +
+> +    makeWrapper ${clippy-unwrapped}/bin/clippy-driver $out/bin/clippy-driver \
+> +      --set SYSROOT ${sysroot}
 
-Hmm, okay. In that case maybe it's better to skip the wrapper and use the environment variable. It won't be quite right in cases where the wrapper does other things, but still better than now?
+Probably should be `--set-default`?
