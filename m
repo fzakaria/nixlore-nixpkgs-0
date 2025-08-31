@@ -1,19 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove packages with ehmry as upstream maintainer
-Date: Sun, 31 Aug 2025 14:23:34 +0000
-Message-ID: <438880.c3240181214@nixpkgs.nixlore.dev>
-In-Reply-To: <438880@nixpkgs.nixlore.dev>
-References: <438880@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [Backport release-25.05] bookstack: 24.12.1 -> 25.07.2; nixosTests.bookstack: init; nixos/bookstack: refactor and update
+Date: Sun, 31 Aug 2025 14:25:21 +0000
+Message-ID: <438927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438880#issuecomment-3240181214
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438927
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please consider the fact that upstream is the same as the nixpkgs maintainer, and as they are banned from NixOS, then they cannot maintain these packages anymore.
+Manual backport of #389071, #425619, #422309, #430276, #434912, and #438136 to `release-25.05`.
 
-Upstream has nothing to do with. If the maintainer in Nixpkgs is banned, then these packages are unmaintained - but there are a lot more of packages previously maintained by this person, too. These will also be unmaintained now.
+@savyajha I've also backported the NixOS module changes in full, please advise if some or all of them should not be backported.
 
-Not every unmaintained package is immediately removed from Nixpkgs, there are normally *additional* reasons, like "is unmaintained and fails to build" or "upstream abandoned the project" or so.
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438927
+base-commit: 533da0d23bdb624160c79174474a8d644abb28f2
