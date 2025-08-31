@@ -1,15 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-language-server: fix by relaxing lxlm dependency
-Date: Sun, 31 Aug 2025 00:08:17 +0000
-Message-ID: <438759.merged.1756598897@nixpkgs.nixlore.dev>
-In-Reply-To: <438759@nixpkgs.nixlore.dev>
-References: <438759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vigra: 1.12.1 -> 1.12.2
+Date: Sun, 31 Aug 2025 00:13:51 +0000
+Message-ID: <438583.rc2312157199@nixpkgs.nixlore.dev>
+In-Reply-To: <438583.rc2312007161@nixpkgs.nixlore.dev>
+References: <438583@nixpkgs.nixlore.dev> <438583.rc2312007161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438759
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583#discussion_r2312157199
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b536f7a97c062729a9be3e32d1b49301cdd94404.
+> diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
+> @@ -69,14 +66,18 @@ stdenv.mkDerivation (finalAttrs: {
+>          doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+>        });
+>      };
+> +    updateScript = writeShellScript "update-vigra" ''
+> +      latestVersion=$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --fail --silent https://api.github.com/repos/ukoethe/vigra/releases/latest | ${lib.getExe jq} --raw-output .tag_name | sed -E 's/Version-([0-9]+)-([0-9]+)-([0-9]+)/\1.\2.\3/')
+> +      ${lib.getExe nix-update} vigra --version $latestVersion
+> +    '';
+
+Ah, I see. We don't run update scripts in a Nix sandbox.
