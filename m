@@ -1,19 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anki: Conflicting subpaths
-Date: Sun, 31 Aug 2025 16:48:58 +0000
-Message-ID: <438598.c3240269227@nixpkgs.nixlore.dev>
-In-Reply-To: <438598@nixpkgs.nixlore.dev>
-References: <438598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] forgejo: 12.0.1 -> 12.0.2; forgejo-lts: 11.0.3 -> 11.0.4
+Date: Sun, 31 Aug 2025 16:52:09 +0000
+Message-ID: <438956.merged.1756659129@nixpkgs.nixlore.dev>
+In-Reply-To: <438956@nixpkgs.nixlore.dev>
+References: <438956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438598#issuecomment-3240269227
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438956
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report @eyJhb, appreciated!
-
-I agree that anki properly shouldn't be including those files by default.
-
-I've put up a PR that I think should fix that conflict over here, if you want to verify it works for you: https://github.com/NixOS/nixpkgs/pull/438958
+Merged into release-25.05 as 11e13914dbd6715d20bbe0637e32f3feefb5ce0e.
