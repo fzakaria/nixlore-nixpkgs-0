@@ -1,56 +1,44 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kent: 468 -> 486
-Date: Sun, 31 Aug 2025 14:58:36 +0000
-Message-ID: <438937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kent: add updateScript
+Date: Sun, 31 Aug 2025 14:58:37 +0000
+Message-ID: <438937.patch.ecb4b982dbde@nixpkgs.nixlore.dev>
+In-Reply-To: <438937@nixpkgs.nixlore.dev>
+References: <438937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438937/commits/ecb4b982dbde16946f2d87e50f4e5e4a40953f2d
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ucscGenomeBrowser/kent/releases/tag/v486_branch.1
-https://github.com/ucscGenomeBrowser/kent/compare/v468_base...v486_base
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ke/kent/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438937
-base-commit: 8b1921d465adbf4bb74316133b8c836368f556a5
+diff --git a/pkgs/by-name/ke/kent/package.nix b/pkgs/by-name/ke/kent/package.nix
+index c716287b77e4..7a8861dd4c2e 100644
+--- a/pkgs/by-name/ke/kent/package.nix
++++ b/pkgs/by-name/ke/kent/package.nix
+@@ -12,6 +12,9 @@
+   bash,
+   fetchFromGitHub,
+   which,
++  writeShellScript,
++  jq,
++  nix-update,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "kent";
+@@ -85,6 +88,11 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = writeShellScript "update-kent" ''
++    latestVersion=$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --fail --silent https://api.github.com/repos/ucscGenomeBrowser/kent/releases/latest | ${lib.getExe jq} --raw-output .tag_name | grep -oP '(?<=v)\d+')
++    ${lib.getExe nix-update} kent --version $latestVersion
++  '';
++
+   meta = {
+     description = "UCSC Genome Bioinformatics Group's suite of biological analysis tools, i.e. the kent utilities";
+     homepage = "http://genome.ucsc.edu";
