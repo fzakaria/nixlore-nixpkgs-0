@@ -1,47 +1,20 @@
-From: "PerchunPak" <git@perchun.it>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcstatus: 12.0.2 -> 12.0.5
+Subject: [PATCH 0/2] [Backport release-25.05] forgejo: 12.0.1 -> 12.0.2; forgejo-lts: 11.0.3 -> 11.0.4
 Date: Sun, 31 Aug 2025 16:14:03 +0000
-Message-ID: <438955.patch.5081eefcf61b@nixpkgs.nixlore.dev>
-In-Reply-To: <438955@nixpkgs.nixlore.dev>
-References: <438955@nixpkgs.nixlore.dev>
+Message-ID: <438956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438955/commits/5081eefcf61b24c57e6fcd7ed115f14ff96a405a
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcstatus/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #438915.
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index 53607e48ef51..ff5f0a275df2 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -14,16 +14,22 @@
- 
- buildPythonPackage rec {
-   pname = "mcstatus";
--  version = "12.0.2";
-+  version = "12.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "py-mine";
-     repo = "mcstatus";
-     tag = "v${version}";
--    hash = "sha256-DWIpN7oBbb/F5aER0v0qhcQsDoa/EfizjHgy/BE2P6E=";
-+    hash = "sha256-gtLWUIxG40MsmavA4KrHJ3btCR/zKdstwiUiZGsoNcw=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail ', "uv-dynamic-versioning"' "" \
-+      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+  '';
-+
-   build-system = [ hatchling ];
- 
-   dependencies = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438956
+base-commit: c8f89b1c7ce876a7d0a7f172f8fc78c63176ab2b
