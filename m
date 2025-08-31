@@ -1,13 +1,13 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.attrsets.genAttrs': init
-Date: Sun, 31 Aug 2025 08:58:13 +0000
-Message-ID: <436434.rc2312342810@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 08:59:26 +0000
+Message-ID: <436434.rc2312343128@nixpkgs.nixlore.dev>
 In-Reply-To: <436434.rc2312318789@nixpkgs.nixlore.dev>
 References: <436434@nixpkgs.nixlore.dev> <436434.rc2312318789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436434#discussion_r2312342810
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436434#discussion_r2312343128
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    The applied function should return both the new name and value as a `nameValuePair`.
 > +
 
-Ah sorry i got a type myself there `preceding` should be -> `subsequent`
+Oh indeed, I overlooked too. Thanks for the heads up.
