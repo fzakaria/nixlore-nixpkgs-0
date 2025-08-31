@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] forgejo: 12.0.1 -> 12.0.2; forgejo-lts: 11.0.3 -> 11.0.4
-Date: Sun, 31 Aug 2025 16:52:09 +0000
-Message-ID: <438956.merged.1756659129@nixpkgs.nixlore.dev>
-In-Reply-To: <438956@nixpkgs.nixlore.dev>
-References: <438956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sun, 31 Aug 2025 16:53:35 +0000
+Message-ID: <438686.rc2312547415@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438956
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312547415
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 11e13914dbd6715d20bbe0637e32f3feefb5ce0e.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,14 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> -Many pull requests don't make sense as a single commit anyway.
+> +## Merge conventions
+> +
+> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [checkout the PR](https://cli.github.com/manual/gh_pr_checkout) and push directly to the contributor's branch before merging.
+> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
+> +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
+
+Yeah, I think if anything, we should just say something about how committers should be considerate of how contributors will feel about the changes force pushed to their branch, but given I'd hope committers are considerate of contributors' feelings in all situations, I don't know if it's even worth calling out here?
