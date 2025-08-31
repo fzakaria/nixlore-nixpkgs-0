@@ -1,16 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
-Date: Sun, 31 Aug 2025 17:53:49 +0000
-Message-ID: <431871.c3240305002@nixpkgs.nixlore.dev>
-In-Reply-To: <431871@nixpkgs.nixlore.dev>
-References: <431871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-sddm: 1.1.0 -> 1.1.2
+Date: Sun, 31 Aug 2025 23:18:33 +0000
+Message-ID: <431991.rc2312669201@nixpkgs.nixlore.dev>
+In-Reply-To: <431991.patch.a445b39ef711@nixpkgs.nixlore.dev>
+References: <431991@nixpkgs.nixlore.dev> <431991.patch.a445b39ef711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871#issuecomment-3240305002
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431991#discussion_r2312669201
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: 
-but I also want to see if `nix-update` can just handle it with the split out UI
+> diff --git a/pkgs/by-name/ca/catppuccin-sddm/package.nix b/pkgs/by-name/ca/catppuccin-sddm/package.nix
+> @@ -2,35 +2,46 @@
+> [...]
+> +    catppuccin-whiskers
+>    ];
+>  
+>    propagatedBuildInputs = [
+>      kdePackages.qtsvg
+>    ];
+>  
+> +  preBuild = ''
+
+Can this live in postPatch?
