@@ -1,53 +1,102 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] testdisk{,-qt}: 7.1 -> 7.2
-Date: Sun, 31 Aug 2025 03:22:27 +0000
-Message-ID: <438788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] testdisk{,-qt}: 7.1 -> 7.2
+Date: Sun, 31 Aug 2025 03:22:28 +0000
+Message-ID: <438788.patch.bfa50e7ba6cd@nixpkgs.nixlore.dev>
+In-Reply-To: <438788@nixpkgs.nixlore.dev>
+References: <438788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438788/commits/bfa50e7ba6cd7ca539beb329d1196fe0a0fb3ece
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/system/testdisk/default.nix       | 19 +++++++++----------
+ pkgs/tools/system/testdisk/gcc-14-fixes.diff | 15 ---------------
+ 2 files changed, 9 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/tools/system/testdisk/gcc-14-fixes.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438788
-base-commit: 6ce2565d74254908308bf2c107018edc553d1df3
+diff --git a/pkgs/tools/system/testdisk/default.nix b/pkgs/tools/system/testdisk/default.nix
+index ff23b602c00d..b6b9c97afa58 100644
+--- a/pkgs/tools/system/testdisk/default.nix
++++ b/pkgs/tools/system/testdisk/default.nix
+@@ -8,7 +8,7 @@
+   pkg-config,
+   libjpeg,
+   zlib,
+-  libewf,
++  libewf-legacy,
+   enableNtfs ? !stdenv.hostPlatform.isDarwin,
+   ntfs3g ? null,
+   enableExtFs ? !stdenv.hostPlatform.isDarwin,
+@@ -27,16 +27,12 @@ assert enableQt -> qwt != null;
+ 
+ (if enableQt then mkDerivation else stdenv.mkDerivation) rec {
+   pname = "testdisk";
+-  version = "7.1";
++  version = "7.2";
+   src = fetchurl {
+     url = "https://www.cgsecurity.org/testdisk-${version}.tar.bz2";
+-    sha256 = "1zlh44w67py416hkvw6nrfmjickc2d43v51vcli5p374d5sw84ql";
++    hash = "sha256-+DQ74gy0ABxdkaLjvNkYOY8Arm2DEIlKWp8v64E8KD8=";
+   };
+ 
+-  patches = [
+-    ./gcc-14-fixes.diff
+-  ];
+-
+   postPatch = ''
+     substituteInPlace linux/qphotorec.desktop \
+       --replace "/usr" "$out"
+@@ -49,7 +45,7 @@ assert enableQt -> qwt != null;
+     libuuid
+     libjpeg
+     zlib
+-    libewf
++    libewf-legacy
+   ]
+   ++ lib.optional enableNtfs ntfs3g
+   ++ lib.optional enableExtFs e2fsprogs
+@@ -63,7 +59,7 @@ assert enableQt -> qwt != null;
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-unused";
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.cgsecurity.org/wiki/Main_Page";
+     downloadPage = "https://www.cgsecurity.org/wiki/TestDisk_Download";
+     description = "Data recovery utilities";
+@@ -83,6 +79,9 @@ assert enableQt -> qwt != null;
+     '';
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.all;
+-    maintainers = with maintainers; [ fgaz ];
++    maintainers = with lib.maintainers; [
++      fgaz
++      ryand56
++    ];
+   };
+ }
+diff --git a/pkgs/tools/system/testdisk/gcc-14-fixes.diff b/pkgs/tools/system/testdisk/gcc-14-fixes.diff
+deleted file mode 100644
+index df4fc9140ead..000000000000
+--- a/pkgs/tools/system/testdisk/gcc-14-fixes.diff
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/src/ntfs_io.c b/src/ntfs_io.c
+-index 7f57edd..4b718bb 100644
+---- a/src/ntfs_io.c
+-+++ b/src/ntfs_io.c
+-@@ -154,8 +154,8 @@ static int ntfs_device_testdisk_io_stat(struct ntfs_device *dev, struct stat *bu
+- 	return -1;
+- }
+- 
+--static int ntfs_device_testdisk_io_ioctl(struct ntfs_device *dev, int request,
+--		void *argp)
+-+static int ntfs_device_testdisk_io_ioctl(struct ntfs_device *dev,
+-+                                         unsigned long request, void *argp)
+- {
+- 	log_warning( "ntfs_device_testdisk_io_ioctl() unimplemented\n");
+- #ifdef ENOTSUP
