@@ -1,189 +1,55 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.urwidgets: fix build
-Date: Sun, 31 Aug 2025 12:29:35 +0000
-Message-ID: <438872.c3240111396@nixpkgs.nixlore.dev>
-In-Reply-To: <438872@nixpkgs.nixlore.dev>
-References: <438872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php84: 8.4.11 -> 8.4.12
+Date: Sun, 31 Aug 2025 12:30:32 +0000
+Message-ID: <438883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438872#issuecomment-3240111396
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438883
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-toot is fixed in #437221
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.4.12
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 438872`
-Commit: [`75eb5bee1aa8a75001e3fdab671f8bc32aa024bf`](https://github.com/NixOS/nixpkgs/commit/75eb5bee1aa8a75001e3fdab671f8bc32aa024bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75eb5bee1aa8a75001e3fdab671f8bc32aa024bf..pull/438872/head))
-Merge: [`0503835bef50067e7b3f15456ef7cb44a7b49ba8`](https://github.com/NixOS/nixpkgs/commit/0503835bef50067e7b3f15456ef7cb44a7b49ba8)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/17356947369
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- toot
-- toot.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.urwidgets
-- python312Packages.urwidgets.dist
-- python313Packages.urwidgets
-- python313Packages.urwidgets.dist
-
----
-
-Error logs: `x86_64-linux`
-
-toot
-<pre>adding &#x27;toot/tui/richtext/__init__.py&#x27;
-adding &#x27;toot/tui/richtext/richtext.py&#x27;
-adding &#x27;toot/utils/__init__.py&#x27;
-adding &#x27;toot/utils/datetime.py&#x27;
-adding &#x27;toot/utils/language.py&#x27;
-adding &#x27;toot-0.47.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;toot-0.47.1.dist-info/METADATA&#x27;
-adding &#x27;toot-0.47.1.dist-info/WHEEL&#x27;
-adding &#x27;toot-0.47.1.dist-info/entry_points.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/top_level.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built toot-0.47.1-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for toot-0.47.1-py3-none-any.whl
-  - urwid&lt;3.0,&gt;=2.0.0 not satisfied by version 3.0.2</pre>
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- toot
-- toot.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.urwidgets
-- python312Packages.urwidgets.dist
-- python313Packages.urwidgets
-- python313Packages.urwidgets.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `aarch64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-toot
-<pre>adding &#x27;toot/tui/richtext/__init__.py&#x27;
-adding &#x27;toot/tui/richtext/richtext.py&#x27;
-adding &#x27;toot/utils/__init__.py&#x27;
-adding &#x27;toot/utils/datetime.py&#x27;
-adding &#x27;toot/utils/language.py&#x27;
-adding &#x27;toot-0.47.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;toot-0.47.1.dist-info/METADATA&#x27;
-adding &#x27;toot-0.47.1.dist-info/WHEEL&#x27;
-adding &#x27;toot-0.47.1.dist-info/entry_points.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/top_level.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-aarch64/wheel
-Successfully built toot-0.47.1-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for toot-0.47.1-py3-none-any.whl
-  - urwid&lt;3.0,&gt;=2.0.0 not satisfied by version 3.0.2</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- toot
-- toot.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.urwidgets
-- python312Packages.urwidgets.dist
-- python313Packages.urwidgets
-- python313Packages.urwidgets.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-toot
-<pre>adding &#x27;toot/tui/richtext/__init__.py&#x27;
-adding &#x27;toot/tui/richtext/richtext.py&#x27;
-adding &#x27;toot/utils/__init__.py&#x27;
-adding &#x27;toot/utils/datetime.py&#x27;
-adding &#x27;toot/utils/language.py&#x27;
-adding &#x27;toot-0.47.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;toot-0.47.1.dist-info/METADATA&#x27;
-adding &#x27;toot-0.47.1.dist-info/WHEEL&#x27;
-adding &#x27;toot-0.47.1.dist-info/entry_points.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/top_level.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-x86_64/wheel
-Successfully built toot-0.47.1-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for toot-0.47.1-py3-none-any.whl
-  - urwid&lt;3.0,&gt;=2.0.0 not satisfied by version 3.0.2</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- toot
-- toot.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.urwidgets
-- python312Packages.urwidgets.dist
-- python313Packages.urwidgets
-- python313Packages.urwidgets.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-toot
-<pre>adding &#x27;toot/tui/richtext/__init__.py&#x27;
-adding &#x27;toot/tui/richtext/richtext.py&#x27;
-adding &#x27;toot/utils/__init__.py&#x27;
-adding &#x27;toot/utils/datetime.py&#x27;
-adding &#x27;toot/utils/language.py&#x27;
-adding &#x27;toot-0.47.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;toot-0.47.1.dist-info/METADATA&#x27;
-adding &#x27;toot-0.47.1.dist-info/WHEEL&#x27;
-adding &#x27;toot-0.47.1.dist-info/entry_points.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/top_level.txt&#x27;
-adding &#x27;toot-0.47.1.dist-info/RECORD&#x27;
-removing build/bdist.macosx-11.3-arm64/wheel
-Successfully built toot-0.47.1-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for toot-0.47.1-py3-none-any.whl
-  - urwid&lt;3.0,&gt;=2.0.0 not satisfied by version 3.0.2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/438883
+base-commit: b43c15d8d7dd1a19d9f02c996effd2063bc210c7
