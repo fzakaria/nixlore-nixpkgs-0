@@ -1,15 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_?= =?utf-8?q?case_of_non-matching_v=E2=80=A6?=
-Date: Sun, 31 Aug 2025 07:36:10 +0000
-Message-ID: <438558.c3239859789@nixpkgs.nixlore.dev>
-In-Reply-To: <438558@nixpkgs.nixlore.dev>
-References: <438558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: disable audit when cross-compiling from darwin
+Date: Sun, 31 Aug 2025 07:37:27 +0000
+Message-ID: <438635.c3239860430@nixpkgs.nixlore.dev>
+In-Reply-To: <438635@nixpkgs.nixlore.dev>
+References: <438635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558#issuecomment-3239859789
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438635#issuecomment-3239860430
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @MattSturgeon since you are familiar with the history now, could you review this change? I added a warning, though i am not sure about the exact wording.
+> The `linux-pam` package includes `systemdLibs` (`systemdMinimal`) which disables `withAudit`.
+
+not what i meant. If you were to build an actual linux system from darwin as cross, you'll need the "full" systemd too, which puls in audit too. As does dbus iirc.
