@@ -1,27 +1,21 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: add wrapper helper
-Date: Sun, 31 Aug 2025 01:53:35 +0000
-Message-ID: <438728.rc2312184164@nixpkgs.nixlore.dev>
-In-Reply-To: <438728.patch.084df7a420e6@nixpkgs.nixlore.dev>
-References: <438728@nixpkgs.nixlore.dev> <438728.patch.084df7a420e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lxde: drop scope and migrate to by-name
+Date: Sun, 31 Aug 2025 01:58:08 +0000
+Message-ID: <438741.r3171306584@nixpkgs.nixlore.dev>
+In-Reply-To: <438741@nixpkgs.nixlore.dev>
+References: <438741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438728#discussion_r2312184164
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438741#pullrequestreview-3171306584
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-> @@ -1,60 +1,96 @@
-> [...]
-> -    mainProgram = "tv";
-> -    maintainers = with lib.maintainers; [
-> -      louis-thevenet
-> -      getchoo
-> +
-> +    outputs = [
-> +      "out"
-> +      "share"
+Approved.
 
-Why split the output?
+No idea about the gtk2-x11 thing.
+
+BTW, I jumped ship for wayland over 5 years ago so happy if anyone watching this PR wanted to take over as lxpanel maintainer.
+
+Reviewed-by: ryneeverett <ryneeverett@users.noreply.github.com>
