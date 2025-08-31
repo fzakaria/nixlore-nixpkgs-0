@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.turrishw: 1.0.0 -> 1.1.0
-Date: Sun, 31 Aug 2025 11:26:56 +0000
-Message-ID: <438785.merged.1756639616@nixpkgs.nixlore.dev>
-In-Reply-To: <438785@nixpkgs.nixlore.dev>
-References: <438785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytransportnswv2: 0.9.0 -> 2.0.0
+Date: Sun, 31 Aug 2025 11:27:36 +0000
+Message-ID: <438789.r3171580855@nixpkgs.nixlore.dev>
+In-Reply-To: <438789@nixpkgs.nixlore.dev>
+References: <438789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438789#pullrequestreview-3171580855
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0f4b818cb19c2f3ca79ea9eda7613c770fcc27d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
