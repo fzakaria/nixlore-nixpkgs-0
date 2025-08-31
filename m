@@ -1,16 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-revise: 0.7.0-unstable-2025-01-28 -> 0.7.0
-Date: Sun, 31 Aug 2025 20:25:39 +0000
-Message-ID: <438692.c3240390539@nixpkgs.nixlore.dev>
-In-Reply-To: <438692@nixpkgs.nixlore.dev>
-References: <438692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sun, 31 Aug 2025 20:27:44 +0000
+Message-ID: <438686.rc2312616789@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438692#issuecomment-3240390539
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312616789
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@9999years merge not permitted (#305350): 
-pkgs/development/python-modules/git-revise/default.nix is not in pkgs/by-name/
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,14 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> -Many pull requests don't make sense as a single commit anyway.
+> +## Merge conventions
+> +
+> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [checkout the PR](https://cli.github.com/manual/gh_pr_checkout) and push directly to the contributor's branch before merging.
+> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
+> +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
+
+I think so, and it's certainly important to note that it should be recorded what changes were made, since GitHub will garbage collect the old PR heads after a while, so it won't be possible to check.
