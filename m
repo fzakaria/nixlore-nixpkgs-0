@@ -1,15 +1,17 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.botan-bindings: Fix broken package AND haskellPackages.botan-low: Skip failing tests
-Date: Sun, 31 Aug 2025 00:57:35 +0000
-Message-ID: <430146.c3239641281@nixpkgs.nixlore.dev>
-In-Reply-To: <430146@nixpkgs.nixlore.dev>
-References: <430146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2025-05-26 -> 0-unstable-2025-08-02
+Date: Sun, 31 Aug 2025 12:23:55 +0000
+Message-ID: <430538.r3171603641@nixpkgs.nixlore.dev>
+In-Reply-To: <430538@nixpkgs.nixlore.dev>
+References: <430538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430146#issuecomment-3239641281
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430538#pullrequestreview-3171603641
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of them are simply unfinished testcases, and for some I already created PRs in the upstream repo (https://github.com/haskell-cryptography/botan/pull/22 https://github.com/haskell-cryptography/botan/pull/23), but in my investigations I think some of the failures also come from the Botan C++-library itself
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
