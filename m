@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
-Date: Sun, 31 Aug 2025 16:34:57 +0000
-Message-ID: <438676.merged.1756658097@nixpkgs.nixlore.dev>
-In-Reply-To: <438676@nixpkgs.nixlore.dev>
-References: <438676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sun, 31 Aug 2025 16:40:06 +0000
+Message-ID: <438686.rc2312542916@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312542916
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b595b6d17b8398fc1f60b48f806093217d2093.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,14 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> -Many pull requests don't make sense as a single commit anyway.
+> +## Merge conventions
+> +
+> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [checkout the PR](https://cli.github.com/manual/gh_pr_checkout) and push directly to the contributor's branch before merging.
+> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
+> +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
+
+So what are you suggesting exactly? Skip the whole "Contributors should be given reasonable time to resolve those issues themselves before doing so."?
