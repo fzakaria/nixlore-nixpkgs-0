@@ -1,32 +1,43 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.boost-histogram: fix build
-Date: Sun, 31 Aug 2025 09:16:02 +0000
-Message-ID: <438836.patch.0075a3a3e43d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.boost-histogram: update `nativeCheckInputs`
+Date: Sun, 31 Aug 2025 09:16:03 +0000
+Message-ID: <438836.patch.89accea40190@nixpkgs.nixlore.dev>
 In-Reply-To: <438836@nixpkgs.nixlore.dev>
 References: <438836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438836/commits/0075a3a3e43d0205773f6c1b08d2b75cabc6e388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438836/commits/89accea40190cde9923a71862ff4ca0f2953bd71
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Update to match upstream. This enables more tests.
 ---
- pkgs/development/python-modules/boost-histogram/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/boost-histogram/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/python-modules/boost-histogram/default.nix b/pkgs/development/python-modules/boost-histogram/default.nix
-index 667d5e177ebd..c6202a915a5b 100644
+index c6202a915a5b..d4550682f605 100644
 --- a/pkgs/development/python-modules/boost-histogram/default.nix
 +++ b/pkgs/development/python-modules/boost-histogram/default.nix
-@@ -34,7 +34,8 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = "boost-histogram";
-     tag = "v${version}";
--    hash = "sha256-fWbvv9MiBZZiTZLu78tMR5Cx0/7xSuVIya3dkuahPE4=";
-+    hash = "sha256-kduE5v1oQT76MRxMuGo+snCBdJ+yOjkOJFO45twcUIs=";
-+    fetchSubmodules = true;
-   };
+@@ -23,6 +23,9 @@
+   # tests
+   pytestCheckHook,
+   pytest-benchmark,
++  pytest-xdist,
++  cloudpickle,
++  hypothesis,
+ }:
  
-   nativeBuildInputs = [ cmake ];
+ buildPythonPackage rec {
+@@ -57,6 +60,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-benchmark
++    pytest-xdist
++    cloudpickle
++    hypothesis
+   ];
+ 
+   pytestFlags = [ "--benchmark-disable" ];
