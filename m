@@ -1,36 +1,27 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] signal-desktop-bin(darwin): 7.64.0 -> 7.69.0
-Date: Sun, 31 Aug 2025 21:50:52 +0000
-Message-ID: <439013.patch.90fa49552853@nixpkgs.nixlore.dev>
-In-Reply-To: <439013@nixpkgs.nixlore.dev>
-References: <439013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyguard: 1.13.0 -> 1.14.1
+Date: Sun, 31 Aug 2025 21:51:15 +0000
+Message-ID: <438829.c3240437710@nixpkgs.nixlore.dev>
+In-Reply-To: <438829@nixpkgs.nixlore.dev>
+References: <438829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439013/commits/90fa495528532e660bac556772ce4a8673026c4c
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438829#issuecomment-3240437710
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-index 0f6235e4eae9..f0ab9b3c3739 100644
---- a/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/signal-desktop-darwin.nix
-@@ -6,11 +6,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "signal-desktop-bin";
--  version = "7.64.0";
-+  version = "7.69.0";
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
--    hash = "sha256-Ir0p2M3P8bUNi16i4aGO8RmUD20mYKbVD+4twHEOMJc=";
-+    hash = "sha256-iOp0ASFPsOncifoW7Bou/hLmer+rml0mtzYrH3R9Mf0=";
-   };
-   sourceRoot = ".";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438829`
+Commit: `60e7ee43765f2210f1e83790b7e9bb0de43393c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keyguard
