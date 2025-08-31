@@ -1,55 +1,38 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "Notarin Steele" <424c414e4b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termius: fix #438763
-Date: Sun, 31 Aug 2025 09:12:00 +0000
-Message-ID: <438835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termius: fix #438763
+Date: Sun, 31 Aug 2025 09:12:01 +0000
+Message-ID: <438835.patch.71d4f71cbdbe@nixpkgs.nixlore.dev>
+In-Reply-To: <438835@nixpkgs.nixlore.dev>
+References: <438835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438835/commits/71d4f71cbdbe87d1c2bd07ab7b0e69ab1470600f
 X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #438763
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/te/termius/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438835
-base-commit: 1c5996808e0cb37a44a8b47b0eafefb996c372c3
+diff --git a/pkgs/by-name/te/termius/package.nix b/pkgs/by-name/te/termius/package.nix
+index 66c858c97602..8ed3f8939cab 100644
+--- a/pkgs/by-name/te/termius/package.nix
++++ b/pkgs/by-name/te/termius/package.nix
+@@ -12,6 +12,7 @@
+   udev,
+   wrapGAppsHook3,
+   writeScript,
++  sqlite,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
+     alsa-lib
+     libsecret
+     libgbm
++    sqlite
+   ];
+ 
+   unpackPhase = ''
