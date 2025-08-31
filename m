@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Sun, 31 Aug 2025 17:04:08 +0000
-Message-ID: <434028.rc2312550368@nixpkgs.nixlore.dev>
-In-Reply-To: <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
-References: <434028@nixpkgs.nixlore.dev> <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 17:16:47 +0000
+Message-ID: <434028.rc2312554089@nixpkgs.nixlore.dev>
+In-Reply-To: <434028.rc2312550368@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev> <434028.rc2312550368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312550368
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312554089
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      --set CLIPPY_DRIVER $out/bin/clippy-driver \
 > +      --prefix PATH : ${lib.makeBinPath [ rustc ]}
 
-So it runs `rustc` itself, in addition to `clippy-driver rustc`?
+actually now that you say it, i don't think it does.
+just tested and it also works without it
