@@ -1,58 +1,53 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upcloud-cli: 3.21.0 -> 3.22.0
-Date: Sun, 31 Aug 2025 06:13:27 +0000
-Message-ID: <438816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upcloud-cli: 3.21.0 -> 3.22.0
+Date: Sun, 31 Aug 2025 06:13:28 +0000
+Message-ID: <438816.patch.e37fb4306b06@nixpkgs.nixlore.dev>
+In-Reply-To: <438816@nixpkgs.nixlore.dev>
+References: <438816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438816/commits/e37fb4306b0665f29ef860b1c4bbbbf4db34cfb3
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/UpCloudLtd/upcloud-cli/blob/v3.22.0/CHANGELOG.md#3220---2025-08-15
-
-https://github.com/UpCloudLtd/upcloud-cli/releases/tag/v3.22.0
-https://github.com/UpCloudLtd/upcloud-cli/compare/v3.21.0...v3.22.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/UpCloudLtd/upcloud-cli/blob/refs/tags/v3.22.0/CHANGELOG.md
 ---
+ pkgs/by-name/up/upcloud-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438816
-base-commit: 640a98650258129a8d35f47ac5dd8a94e11a119e
+diff --git a/pkgs/by-name/up/upcloud-cli/package.nix b/pkgs/by-name/up/upcloud-cli/package.nix
+index c0e8a0c90e1d..a5e4b7173a08 100644
+--- a/pkgs/by-name/up/upcloud-cli/package.nix
++++ b/pkgs/by-name/up/upcloud-cli/package.nix
+@@ -1,24 +1,24 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+   nix-update-script,
+   versionCheckHook,
+   dbus,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo125Module (finalAttrs: {
+   pname = "upcloud-cli";
+-  version = "3.21.0";
++  version = "3.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "UpCloudLtd";
+     repo = "upcloud-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GN/GIqppSXDexe2KRH1RoVpm8HUkvsnul3H+q4OcjOA=";
++    hash = "sha256-37e5eJdKqUMlipcViFC4bTtZSlL3PgjjPiTO3PJWpTw=";
+   };
+ 
+-  vendorHash = "sha256-Z2Eumhsn/YmHopgpKBFGs4HmDdUl/cr+R6bRaeCFQtE=";
++  vendorHash = "sha256-F1QUH0+FMmpt05G50PfDryfzbBHvDLCMQMb8qAo6BR4=";
+ 
+   ldflags = [
+     "-s -w -X github.com/UpCloudLtd/upcloud-cli/v3/internal/config.Version=${finalAttrs.version}"
