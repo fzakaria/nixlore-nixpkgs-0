@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.18.0 -> 22.19.0
-Date: Sun, 31 Aug 2025 16:42:41 +0000
-Message-ID: <438035.c3240265750@nixpkgs.nixlore.dev>
-In-Reply-To: <438035@nixpkgs.nixlore.dev>
-References: <438035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: disable test failing in sandbox with musl
+Date: Sun, 31 Aug 2025 16:54:56 +0000
+Message-ID: <437569.merged.1756659296@nixpkgs.nixlore.dev>
+In-Reply-To: <437569@nixpkgs.nixlore.dev>
+References: <437569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438035#issuecomment-3240265750
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437569
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've asked in https://github.com/NixOS/nixpkgs/pull/425699#issuecomment-3240259845 as it could be related
+Merged into master as 14b9d25553d84373e750695ec8bb7c95ac9cdd9b.
