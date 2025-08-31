@@ -1,34 +1,30 @@
 From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] phpunit: adopt
-Date: Sun, 31 Aug 2025 14:43:15 +0000
-Message-ID: <438932.patch.fd7a8b57bb34@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] paratest: adopt
+Date: Sun, 31 Aug 2025 14:43:16 +0000
+Message-ID: <438932.patch.889f4c8480f5@nixpkgs.nixlore.dev>
 In-Reply-To: <438932@nixpkgs.nixlore.dev>
 References: <438932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438932/commits/fd7a8b57bb34c77f3a51c8ae86b9d477da88579d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438932/commits/889f4c8480f5091169eebf3bb3d5b37f29697e69
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phpunit/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/paratest/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index d41e298ab459..055e808995d2 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -36,7 +36,9 @@ php.buildComposerProject2 (finalAttrs: {
-     homepage = "https://phpunit.de";
-     license = lib.licenses.bsd3;
-     mainProgram = "phpunit";
--    maintainers = with lib.maintainers; [ onny ];
--    teams = [ lib.teams.php ];
-+    maintainers = with lib.maintainers; [
-+      onny
-+      patka
-+    ];
-   };
- })
+diff --git a/pkgs/by-name/pa/paratest/package.nix b/pkgs/by-name/pa/paratest/package.nix
+index 36f49d6db14a..63b41a6a5a8a 100644
+--- a/pkgs/by-name/pa/paratest/package.nix
++++ b/pkgs/by-name/pa/paratest/package.nix
+@@ -32,6 +32,6 @@
+       homepage = "https://github.com/paratestphp/paratest";
+       license = lib.licenses.mit;
+       mainProgram = "paratest";
+-      teams = [ lib.teams.php ];
++      maintainers = [ lib.maintainers.patka ];
+     };
+   })
