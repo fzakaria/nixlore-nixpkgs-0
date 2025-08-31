@@ -1,55 +1,32 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsapp-electron: reformat to fix CI
-Date: Sun, 31 Aug 2025 15:29:09 +0000
-Message-ID: <438946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsapp-electron: reformat to fix CI
+Date: Sun, 31 Aug 2025 15:29:10 +0000
+Message-ID: <438946.patch.555f6648af10@nixpkgs.nixlore.dev>
+In-Reply-To: <438946@nixpkgs.nixlore.dev>
+References: <438946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438946/commits/555f6648af10fd33e55fef900c359a7f827d230c
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI was broken by https://github.com/NixOS/nixpkgs/pull/413696 not being formatted properly
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wh/whatsapp-electron/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438946
-base-commit: 7a1057ff3f7636bc71f58671c3a1210742149f3b
+diff --git a/pkgs/by-name/wh/whatsapp-electron/package.nix b/pkgs/by-name/wh/whatsapp-electron/package.nix
+index 33017c7e3d0c..53bf250488d3 100644
+--- a/pkgs/by-name/wh/whatsapp-electron/package.nix
++++ b/pkgs/by-name/wh/whatsapp-electron/package.nix
+@@ -33,7 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+     nodejs
+     npmHooks.npmConfigHook
+-  ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ copyDesktopItems ];
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ copyDesktopItems ];
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+ 
