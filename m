@@ -1,54 +1,55 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grafana: don't set X-XSS-Protection anymore
-Date: Sun, 31 Aug 2025 13:25:29 +0000
-Message-ID: <438903.patch.409107d2f5f3@nixpkgs.nixlore.dev>
-In-Reply-To: <438903@nixpkgs.nixlore.dev>
-References: <438903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-25.05] openvswitch: 3.5.1 -> 3.5.2
+Date: Sun, 31 Aug 2025 13:28:56 +0000
+Message-ID: <438904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438903/commits/409107d2f5f3abbc5ea5f6414902948776e9954d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438904
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #438800.
+Changelog: https://www.openvswitch.org/releases/NEWS-3.5.2.txt
 
-The OWASP recommentation[1] is:
+## Things done
 
-> The X-XSS-Protection header has been deprecated by modern browsers
-> and its use can introduce additional security issues on the client
-> side. As such, it is recommended to set the header as X-XSS-Protection: 0
-> in order to disable the XSS Auditor, and not allow it to take the default
-> behavior of the browser handling the response. Please use
-> Content-Security-Policy instead.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Hence, we turn this off, diverging from the upstream defaults here. An
-upstream issue has been opened[2].
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-[1] https://owasp.org/www-project-secure-headers/#x-xss-protection
-[2] https://github.com/grafana/grafana/issues/110369
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/monitoring/grafana.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 2d84636d436a..8a849ad4022b 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -985,10 +985,13 @@ in
- 
-             x_xss_protection = mkOption {
-               description = ''
--                Set to `false` to disable the `X-XSS-Protection` header,
-+                Set to `true` to enable the `X-XSS-Protection` header,
-                 which tells browsers to stop pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-+
-+                __Note:__ this is the default in Grafana, it's turned off here
-+                since it's [recommended to not use this header anymore](https://owasp.org/www-project-secure-headers/#x-xss-protection).
-               '';
--              default = true;
-+              default = false;
-               type = types.bool;
-             };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438904
+base-commit: 5eb9271c6e5096d5bb9af338448efc30b11b84f0
