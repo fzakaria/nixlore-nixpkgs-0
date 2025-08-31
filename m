@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-25.05] treewide: pytestFlagsArray -> enabledTestPaths (trivial)
-Date: Sun, 31 Aug 2025 19:57:47 +0000
-Message-ID: <438727.c3240374805@nixpkgs.nixlore.dev>
-In-Reply-To: <438727@nixpkgs.nixlore.dev>
-References: <438727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ffmpeg-progress-yield: 0.11.3 -> 1.0.2
+Date: Sun, 31 Aug 2025 19:59:09 +0000
+Message-ID: <438922.rc2312608270@nixpkgs.nixlore.dev>
+In-Reply-To: <438922.patch.004a67c6bc6d@nixpkgs.nixlore.dev>
+References: <438922@nixpkgs.nixlore.dev> <438922.patch.004a67c6bc6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438727#issuecomment-3240374805
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438922#discussion_r2312608270
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix b/pkgs/development/python-modules/ffmpeg-progress-yield/default.nix
+> @@ -12,16 +13,16 @@
+> [...]
+>  buildPythonPackage rec {
+>    pname = "ffmpeg-progress-yield";
+> -  version = "0.11.3";
+> -  format = "setuptools";
+> +  version = "1.0.2";
+> +  pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
 
-https://discourse.nixos.org/t/stable-branch-backporting-criteria/25090/4
+```suggestion
+```
+
+This is technically not needed anymore.
