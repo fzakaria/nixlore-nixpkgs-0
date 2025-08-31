@@ -1,60 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ufoai_2.4_=E2=86=92_2.5?=
-Date: Sun, 31 Aug 2025 14:06:26 +0000
-Message-ID: <438917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] vimPlugins: strictly enforce only overrides in `overrides.nix`
+Date: Sun, 31 Aug 2025 14:06:32 +0000
+Message-ID: <438906.c3240170197@nixpkgs.nixlore.dev>
+In-Reply-To: <438906@nixpkgs.nixlore.dev>
+References: <438906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438917
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438906#issuecomment-3240170197
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> Could there be a scenario where you'd like to have the same package available as two attributes with some overrides applied? Maybe a different version or something else.
+> 
+> In this case, it's not unthinkable to add a new attribute via override. Now, I don't know whether that hypothetical scenario is something you'd like to deal with differently and still keep out of overrides.nix.
 
-- Unstable (25.11)
+This is certainly something worth considering.
 
-### Package name
+My understanding is that the intention of `overrides.nix` is purely to provide a way to tweak plugins from `generated.nix` and `luaPackagesPlugins.nix`, so I don't think it really needs to handle variants.
 
-ufoai
+The closest I can see to a variant is `ssr`: https://github.com/NixOS/nixpkgs/pull/438906/files#diff-5a523ef120c1096205b2620474ded6471974da5b75beb6083781cfe767bd72c4
 
-### Upstream version
+(Although I'm not sure if it is _intended_ that there is both a `ssr` and `ssr-nvim` attribute, one with overrides and one without?)
 
-2.5
+As I've done there, these cases _can_ be handled by adding them to the `non-generated` tree and accessing the base-variant, e.g:
 
-### Nixpkgs version
+```nix
+# plugins/non-generated/foo/default.nix
+{ vimPlugins }:
+vimPlugins.bar.overrideAttrs {
+  # ...
+}
+```
 
-2.4
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
+I'll let the vim team decide whether they'd prefer the strict enforcement proposed in this PR or another approach that allows introducing new attributes in `overrides.nix` to allow for multiple variants of the same plugin.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+> > As the eval CI ignores `vimPlugins`,
+>
+> > Why is that btw? Are they not built on hydra and why?
+> 
+> This happened in #377508. We decided to exclude regular vim plugins from hydra for two main reasons:
 
+I agree with the reasoning, but it does make it difficult to verify a PR doesn't break anything. I struggle to get nixpkgs-review to build the `vimPluins` set, for example, although I'm sure the vim team know some tricks.
 
-### I assert that this issue is relevant for Nixpkgs
+> We should find a way to at least eval them, but possibly even pass them to nixpkgs-review to build. They should not count as rebuilds though. Does that make sense?
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+That'd be great.
 
-### Is this issue important to you?
+I do feel like _something_ should be automatically evaluating and building modified plugins to avoid unnoticed regressions in PRs.
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/438917
+I'm guessing this **doesn't** apply more broadly to all packages with `meta.hydraPlatforms = []` and there are good reasons not to eval/build them normally?
