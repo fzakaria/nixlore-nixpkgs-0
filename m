@@ -1,27 +1,31 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.attrsets.genAttrs': init
-Date: Sun, 31 Aug 2025 08:59:26 +0000
-Message-ID: <436434.rc2312343128@nixpkgs.nixlore.dev>
-In-Reply-To: <436434.rc2312318789@nixpkgs.nixlore.dev>
-References: <436434@nixpkgs.nixlore.dev> <436434.rc2312318789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost: charset fixes
+Date: Sun, 31 Aug 2025 16:58:27 +0000
+Message-ID: <436376.c3240274654@nixpkgs.nixlore.dev>
+In-Reply-To: <436376@nixpkgs.nixlore.dev>
+References: <436376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436434#discussion_r2312343128
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436376#issuecomment-3240274654
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1216,7 +1216,40 @@ rec {
-> [...]
->    */
-> -  genAttrs = names: f: listToAttrs (map (n: nameValuePair n (f n)) names);
-> +  genAttrs = names: f: genAttrs' names (n: nameValuePair n (f n));
-> +
-> +  /**
-> +    Like `genAttrs`, but allows the name of each attribute to be specified in addition to the value.
-> +    The applied function should return both the new name and value as a `nameValuePair`.
-> +
+## `nixpkgs-review` result
 
-Oh indeed, I overlooked too. Thanks for the heads up.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 436376 --package mattermost --package nixosTests.mattermost`
+Commit: `749675c629bb17deb26e35fe6c7053fe5ed73a55`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.mattermost
+
+  :white_check_mark: 1 package built:
+
+- mattermost
