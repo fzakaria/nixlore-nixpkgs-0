@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 142.0 -> 142.0.1
+Subject: [PATCH 1/2] firefox-unwrapped: 142.0 -> 142.0.1
 Date: Sun, 31 Aug 2025 13:03:14 +0000
-Message-ID: <438757.c3240132489@nixpkgs.nixlore.dev>
-In-Reply-To: <438757@nixpkgs.nixlore.dev>
-References: <438757@nixpkgs.nixlore.dev>
+Message-ID: <438894.patch.700ef0a56a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <438894@nixpkgs.nixlore.dev>
+References: <438894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438757#issuecomment-3240132489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438894/commits/700ef0a56a5b4c7edd1da66587224e4cc74e8edd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #438894
+https://www.firefox.com/en-US/firefox/142.0.1/releasenotes/
+(cherry picked from commit b50580617039ef9c567b68245418b6cdbf64e93a)
+---
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index c4bb18ac4987..2406118af179 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "142.0";
++  version = "142.0.1";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "b0c1c766083a30a92b77dcf16a584d9fb341cd811d21c3a34da4cd0d714fd6adc73b608092d66058697bc4562faacc44859153e49ffdeb6e14e059e59f2ea246";
++    sha512 = "fca1b9c67a0b2f216f1f11fd5e3a08920998921e3d61eb633f1dde7fe69cb40cdbb63a41a1dfc4f1022509da643e3791467d88e62e7ea30b293ebf69d87bb585";
+   };
+ 
+   meta = {
