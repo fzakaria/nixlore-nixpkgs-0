@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bellows: 0.45.3 -> 0.45.4
-Date: Sun, 31 Aug 2025 10:28:26 +0000
-Message-ID: <438850.patch.1f6f4e77dcdd@nixpkgs.nixlore.dev>
-In-Reply-To: <438850@nixpkgs.nixlore.dev>
-References: <438850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sun, 31 Aug 2025 10:28:57 +0000
+Message-ID: <438686.rc2312393859@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438850/commits/1f6f4e77dcdd749eb48d6c4b829028a37edd3c50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312393859
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,17 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> +## Review and Merge conventions
+> +
+> +Comments on Pull Requests are considered non-blocking by default.
+> +Every blocking comment must be explicitly marked as such by using GitHub's "Request Changes" review type.
+> +All suggestions for change, blocking or not, should be responded to before merge.
+> +
+> +Pull requests should not be squash-merged, as this discards information including detail from commit messages and authorship.
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 9ff362680c66..68fcf59963cb 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.45.3";
-+  version = "0.45.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "bellows";
-     tag = version;
--    hash = "sha256-7CU3o7SrBDxgf4Bd7SBkZlfwwdeo1Rr+UyapX3ORyfU=";
-+    hash = "sha256-bDVNzOlzFqJvwc7d/CMuC/RSEMsQodN61UpHuKgyH0Y=";
-   };
- 
-   postPatch = ''
+Only sometimes, though? In the common case of using a squash merge, there is no extra detail or authorship information that needs to be included.  I'm fine with saying it's better to push to the contributor's branch, but I don't think this justification makes sense with regards to how squash merges are actually used.  Maybe it would be better to just be clear that squash merges are on the way out, and the workflow going forward will be to push to the PR branch, without trying to explicitly argue against squash merges here.
