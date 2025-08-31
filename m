@@ -1,21 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: replace `fetchFromSavannah` with mirror; adjust build
-Date: Sun, 31 Aug 2025 02:11:32 +0000
-Message-ID: <436020.c3239683700@nixpkgs.nixlore.dev>
-In-Reply-To: <436020@nixpkgs.nixlore.dev>
-References: <436020@nixpkgs.nixlore.dev>
+Subject: Re: widevine-cdm: x86 Google CDN returns 404
+Date: Sun, 31 Aug 2025 04:50:51 +0000
+Message-ID: <435671.c3239759512@nixpkgs.nixlore.dev>
+In-Reply-To: <435671@nixpkgs.nixlore.dev>
+References: <435671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436020#issuecomment-3239683700
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435671#issuecomment-3239759512
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The removal of `srcRepo` was done because it was a redundant package argument
+> digging a little deeper, here's how firefox gets widevine - these extensions basically contain the same library.
+> 
+> https://raw.githubusercontent.com/mozilla-firefox/firefox/refs/heads/main/toolkit/content/gmp-sources/widevinecdm.json
 
-To be precise, `srcRepo` is not redundant and removing it (as is done by this PR) adds `autoreconfHook` and `texinfo` to `nativeBuildInputs`.
-
-When `src` is release tarballs, `autoreconfHook` and `texinfo` are not needed.  Adding `autoreconfHook` runs an extra hook which is also not needed.
-
-So removing `srcRepo` does change the build process.  Whether the built result is affected is another issue of its own.
+Could've saved myself a few hours if I'd just scrolled up 🤣
