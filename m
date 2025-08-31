@@ -1,25 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove packages with ehmry as upstream maintainer
-Date: Sun, 31 Aug 2025 13:18:22 +0000
-Message-ID: <438880.rc2312457484@nixpkgs.nixlore.dev>
-In-Reply-To: <438880.patch.d789c7eb525f@nixpkgs.nixlore.dev>
-References: <438880@nixpkgs.nixlore.dev> <438880.patch.d789c7eb525f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashmq: 1.22.0 -> 1.23.0
+Date: Sun, 31 Aug 2025 13:18:33 +0000
+Message-ID: <438885.r3171622930@nixpkgs.nixlore.dev>
+In-Reply-To: <438885@nixpkgs.nixlore.dev>
+References: <438885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438880#discussion_r2312457484
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438885#pullrequestreview-3171622930
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -1028,10 +1028,6 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
->    atomically updates the host OS, container images, portable service images or
->    other sources. Available as [systemd.sysupdate](opt-systemd.sysupdate).
->  
-> -- [eris-server](https://codeberg.org/eris/eris-go), an implementation of the
-> -  Encoding for Robust Immutable Storage (ERIS). Available as
-> -  [services.eris-server](#opt-services.eris-server.enable).
-> -
+Approved.
 
-The release notes for an EOL release should certainly not be changed, right?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438885`
+Commit: `382e1485ec72967672f9b29d41c8e14ad0c910ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flashmq
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
