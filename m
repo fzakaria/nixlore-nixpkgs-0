@@ -1,48 +1,44 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] vimPlugins.notmuch-vim: move to non-generated
-Date: Sun, 31 Aug 2025 13:36:57 +0000
-Message-ID: <438906.patch.b0c6bd058e20@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] vimPlugins.nvim-treesitter-parsers: move to non-generated
+Date: Sun, 31 Aug 2025 13:36:58 +0000
+Message-ID: <438906.patch.6a5afe36620c@nixpkgs.nixlore.dev>
 In-Reply-To: <438906@nixpkgs.nixlore.dev>
 References: <438906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438906/commits/b0c6bd058e20cb516ae9d78a3b586b58891293e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438906/commits/6a5afe36620cdc04e1ed3293371299b7de88e087
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/non-generated/notmuch-vim/default.nix  | 1 +
- pkgs/applications/editors/vim/plugins/overrides.nix            | 3 ---
- 2 files changed, 1 insertion(+), 3 deletions(-)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix
+ .../non-generated/nvim-treesitter-parsers/default.nix        | 5 +++++
+ pkgs/applications/editors/vim/plugins/overrides.nix          | 2 --
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-parsers/default.nix
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-parsers/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-parsers/default.nix
 new file mode 100644
-index 000000000000..c9b44d89fa47
+index 000000000000..a1e9b0bc587d
 --- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix
-@@ -0,0 +1 @@
-+{ notmuch }: notmuch.vim
++++ b/pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-parsers/default.nix
+@@ -0,0 +1,5 @@
++{
++  lib,
++  vimPlugins,
++}:
++lib.recurseIntoAttrs vimPlugins.nvim-treesitter.grammarPlugins
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 98d793e52a10..839cfc178160 100644
+index 839cfc178160..582935c2d842 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -34,7 +34,6 @@
-   neovim-unwrapped,
-   nim1,
-   nodejs,
--  notmuch,
-   openscad,
-   openssh,
-   parinfer-rust,
-@@ -2306,8 +2305,6 @@ in
-   NotebookNavigator-nvim = super.NotebookNavigator-nvim.overrideAttrs {
+@@ -2663,8 +2663,6 @@ in
+     dependencies = [ self.nvim-treesitter ];
    };
  
--  notmuch-vim = notmuch.vim;
+-  nvim-treesitter-parsers = lib.recurseIntoAttrs self.nvim-treesitter.grammarPlugins;
 -
-   nterm-nvim = super.nterm-nvim.overrideAttrs {
-     dependencies = [ self.aniseed ];
+   nvim-treesitter-pyfold = super.nvim-treesitter-pyfold.overrideAttrs {
+     dependencies = [ self.nvim-treesitter ];
    };
