@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatterino: fix git commit display
-Date: Sun, 31 Aug 2025 00:23:08 +0000
-Message-ID: <435434.rc2312158800@nixpkgs.nixlore.dev>
-In-Reply-To: <435434.rc2301341485@nixpkgs.nixlore.dev>
-References: <435434@nixpkgs.nixlore.dev> <435434.rc2301341485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 7.42 -> 7.45
+Date: Sun, 31 Aug 2025 05:37:53 +0000
+Message-ID: <435058.merged.1756618673@nixpkgs.nixlore.dev>
+In-Reply-To: <435058@nixpkgs.nixlore.dev>
+References: <435058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435434#discussion_r2312158800
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435058
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatterino2/package.nix b/pkgs/by-name/ch/chatterino2/package.nix
-> @@ -18,8 +18,13 @@
-> [...]
->          tag = "v${finalAttrs.version}";
-> -        hash = "sha256-W2sqlqL6aa68aQ3nE161G64x7K7p8iByX03g1dseQbs=";
-> +        hash = "sha256-IHnMKlWPowJdd+pmpi2w438bjpy4nvAGewfm7Nvdy0k=";
->          fetchSubmodules = true;
-> +        leaveDotGit = true;
-> +        postFetch = ''
-> +          git -C $out rev-parse --short HEAD > $out/GIT_HASH
-> +          rm -rf $out/.git
-
-It will remove the `.git` files/links which i assume `fetchSubmodules` puts in there
+Merged into master as 640a98650258129a8d35f47ac5dd8a94e11a119e.
