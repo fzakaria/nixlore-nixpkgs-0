@@ -1,31 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flashmq: 1.22.0 -> 1.23.0
-Date: Sun, 31 Aug 2025 13:18:33 +0000
-Message-ID: <438885.r3171622930@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 13:18:58 +0000
+Message-ID: <438885.merged.1756646338@nixpkgs.nixlore.dev>
 In-Reply-To: <438885@nixpkgs.nixlore.dev>
 References: <438885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438885#pullrequestreview-3171622930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438885
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 438885`
-Commit: `382e1485ec72967672f9b29d41c8e14ad0c910ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flashmq
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as 9d79c5b0ab7068419dc9c0e2b105d1b807d7dcd7.
