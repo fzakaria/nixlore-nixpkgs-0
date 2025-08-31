@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sun, 31 Aug 2025 15:48:38 +0000
-Message-ID: <438686.rc2312521356@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 15:49:31 +0000
+Message-ID: <438686.rc2312521667@nixpkgs.nixlore.dev>
 In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
 References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312521356
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312521667
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +Contributors should be given reasonable time to resolve those issues themselves before doing so.
 > +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
 
-> I would also often squash merge without bothering the PR author, if it's for something trivial like a misformatted commit message. It takes me seconds to fix, when merging but would waste minutes of their time. I'd still probably do this even if the convenient button wasn't there, when it just didn't seem worth the trouble of the round trip for something unobjectionable.
-
-So the criterium for both of you doesn't seem to be "I gave them a review and they didn't react for X", but rather "they have not been active on the PR for X", do I understand correctly?
-
-Maybe that could work, to rephrase it so something like this should only be done when there as been no activity for a certain period of time. This can mean both that they didn't react to a previous comment - or that for these smaller changes a new round trip doesn't make sense.
+I really think it depends on the context. If the contributor has spelled something wrong in their commit message, and I force push to fix it before merging rather than making them wait potentially days longer for somebody to come back to the PR after they fix it, I can't really imagine that causing much controversy.
