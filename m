@@ -1,27 +1,27 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Sun, 31 Aug 2025 18:59:43 +0000
-Message-ID: <434028.rc2312589490@nixpkgs.nixlore.dev>
-In-Reply-To: <434028.rc2312550368@nixpkgs.nixlore.dev>
-References: <434028@nixpkgs.nixlore.dev> <434028.rc2312550368@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 20:11:16 +0000
+Message-ID: <434028.rc2312611631@nixpkgs.nixlore.dev>
+In-Reply-To: <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev> <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312589490
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312611631
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/clippy-wrapper.nix b/pkgs/development/compilers/rust/clippy-wrapper.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -127,12 +127,17 @@ in
 > [...]
-> +    };
-> +  }
-> +
-> +  ''
-> +    mkdir -p $out/bin
-> +    makeWrapper ${clippy-unwrapped}/bin/cargo-clippy $out/bin/cargo-clippy \
-> +      --set CLIPPY_DRIVER $out/bin/clippy-driver \
-> +      --prefix PATH : ${lib.makeBinPath [ rustc ]}
+> +          in
+> +          if !fastCross then
+> +            clippy-unwrapped
+> +          else
+> +            self.callPackage ./clippy-wrapper.nix {
+> +              inherit clippy-unwrapped;
+> +              sysroot = self.rustc-unwrapped;
+> +            };
 
-Yeah, the whole argv[0]/argv[1] situation is really messy due to the way cargo/clippy-driver/rustc interact.
+Let's always have a clippy-unwrapped attribute, like we do for rustc?
