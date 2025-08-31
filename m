@@ -1,31 +1,36 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.boost-histogram: add `pythonImportsCheck`
-Date: Sun, 31 Aug 2025 09:16:04 +0000
-Message-ID: <438836.patch.fff3dacf2dc2@nixpkgs.nixlore.dev>
-In-Reply-To: <438836@nixpkgs.nixlore.dev>
-References: <438836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox: 142.0 -> 142.0.1
+Date: Sun, 31 Aug 2025 09:18:00 +0000
+Message-ID: <438757.c3239944859@nixpkgs.nixlore.dev>
+In-Reply-To: <438757@nixpkgs.nixlore.dev>
+References: <438757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438836/commits/fff3dacf2dc25bd91817550aef82a85aeb634ea0
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438757#issuecomment-3239944859
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boost-histogram/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boost-histogram/default.nix b/pkgs/development/python-modules/boost-histogram/default.nix
-index d4550682f605..797e1732ce04 100644
---- a/pkgs/development/python-modules/boost-histogram/default.nix
-+++ b/pkgs/development/python-modules/boost-histogram/default.nix
-@@ -73,6 +73,8 @@ buildPythonPackage rec {
-     "test_numpy_conversion_4"
-   ];
- 
-+  pythonImportsCheck = [ "boost_histogram" ];
-+
-   meta = {
-     description = "Python bindings for the C++14 Boost::Histogram library";
-     homepage = "https://github.com/scikit-hep/boost-histogram";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438757`
+Commit: `33403310e3d208513575dec9653389b5df42f7fa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- adoptopenjdk-icedtea-web
+- dropbox
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- firefox-unwrapped
+- firefox-unwrapped.debug
+- firefox-unwrapped.symbols
+- firefoxpwa
+- mate.caja-dropbox
+- sitespeed-io
