@@ -1,13 +1,13 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 0.5.28 -> 0.5.29
-Date: Sun, 31 Aug 2025 18:34:17 +0000
-Message-ID: <438870.c3240327663@nixpkgs.nixlore.dev>
-In-Reply-To: <438870@nixpkgs.nixlore.dev>
-References: <438870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.23.0 -> 0.23.1
+Date: Sun, 31 Aug 2025 18:34:49 +0000
+Message-ID: <438938.c3240327963@nixpkgs.nixlore.dev>
+In-Reply-To: <438938@nixpkgs.nixlore.dev>
+References: <438938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438870#issuecomment-3240327663
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438938#issuecomment-3240327963
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 438870`
-Commit: `869d879d98df7f3c0ac6e70dcdd9548f34e8abcd`
+Command: `nixpkgs-review pr 438938`
+Commit: `be072d8bd0708cc6c718d023eacbb1521954bf3c`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- opencode
+- eza
+- eza.man
