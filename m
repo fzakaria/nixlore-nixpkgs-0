@@ -1,159 +1,127 @@
 From: "fmbearmf" <77757734+fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] widevine-cdm: refactor to use regex, various other update script changes
-Date: Sun, 31 Aug 2025 05:49:36 +0000
-Message-ID: <438810.patch.88a118c37ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] widevine-cdm: refactor
+Date: Sun, 31 Aug 2025 05:49:37 +0000
+Message-ID: <438810.patch.ecec1b741169@nixpkgs.nixlore.dev>
 In-Reply-To: <438810@nixpkgs.nixlore.dev>
 References: <438810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438810/commits/88a118c37ee95be6447b28b5775b977b72ad2499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438810/commits/ecec1b7411695b67fc7ca5538ae7dcce4fd59e14
 X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/widevine-cdm/update-x86_64.py | 83 +++++++++----------
- pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix |  5 +-
- 2 files changed, 40 insertions(+), 48 deletions(-)
+ pkgs/by-name/wi/widevine-cdm/update-x86_64.py | 40 ++-----------------
+ pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix | 11 +++--
+ .../wi/widevine-cdm/x86_64-manifest.json      |  6 +++
+ 3 files changed, 17 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json
 
 diff --git a/pkgs/by-name/wi/widevine-cdm/update-x86_64.py b/pkgs/by-name/wi/widevine-cdm/update-x86_64.py
-index 636d11a10f18..76a7becb15dd 100755
+index 76a7becb15dd..4b18c1dd0b78 100755
 --- a/pkgs/by-name/wi/widevine-cdm/update-x86_64.py
 +++ b/pkgs/by-name/wi/widevine-cdm/update-x86_64.py
-@@ -4,11 +4,12 @@
+@@ -2,7 +2,7 @@
+ #! nix-shell -i python3 -p python3
+ 
  from __future__ import annotations
- import sys, os, json, base64, re, subprocess, shutil, argparse, urllib.request, time
+-import sys, os, json, base64, re, subprocess, shutil, argparse, urllib.request, time
++import sys, os, json, base64, re, argparse, urllib.request, time
  from typing import Dict, Optional, Tuple
-+from pathlib import Path
+ from pathlib import Path
  
- DEFAULT_JSON = "https://raw.githubusercontent.com/mozilla/gecko-dev/master/toolkit/content/gmp-sources/widevinecdm.json"
- ARCH_PATTERNS = {
--    "linux_x86_64": ["Linux_x86_64-gcc3", "Linux_x86_64", "linux_x86_64"], # trying to predict the future rn...
--    "linux_aarch64": ["Linux_aarch64-gcc3", "Linux_aarch64", "linux_aarch64"]
-+    "linux_x86_64": ["Linux_x86_64-gcc3"],
-+    "linux_aarch64": ["Linux_aarch64-gcc3"]
- }
+@@ -66,35 +66,11 @@ def build_entry(pkey: str, pentry: dict) -> dict:
  
- def fetch_json(url: str) -> dict:
-@@ -67,11 +68,37 @@ def build_entry(pkey: str, pentry: dict) -> dict:
+     sri = hex_to_sri(hv)
      version = extract_ver_from_url(url)
-     return {"platform_key": pkey, "url": url, "hashValue": hv, "sri": sri, "version": version}
- 
+-    return {"platform_key": pkey, "url": url, "hashValue": hv, "sri": sri, "version": version}
 -
-+def subst_version(file: str, new_version: str) -> str:
-+    return re.sub(
-+        r'(?m)^(?P<ind>\s*)version\s*=\s*(?P<q>["\'])(?P<v>[^"\']*)(?P=q)\s*;',
-+        lambda m: f'{m.group("ind")}version = {m.group("q")}{new_version}{m.group("q")};',
-+        file,
-+        count=1
-+    )
-+
-+def subst_src_url(file: str, new_url: str) -> str:
-+    return re.sub(
-+        r'(?m)^(?P<ind>\s*)url\s*=\s*(?P<q>["\'])(?P<v>[^"\']*)(?P=q)\s*;',
-+        lambda m: f'{m.group("ind")}url = {m.group("q")}{new_url}{m.group("q")};',
-+        file,
-+        count=1
-+    )
-+
-+def subst_src_hash(file: str, new_hash: str) -> str:
-+    return re.sub(
-+        r'(?m)^(?P<ind>\s*)hash\s*=\s*(?P<q>["\'])(?P<v>[^"\']*)(?P=q)\s*;',
-+        lambda m: f'{m.group("ind")}hash = {m.group("q")}{new_hash}{m.group("q")};',
-+        file,
-+        count=1
-+    )
+-def subst_version(file: str, new_version: str) -> str:
+-    return re.sub(
+-        r'(?m)^(?P<ind>\s*)version\s*=\s*(?P<q>["\'])(?P<v>[^"\']*)(?P=q)\s*;',
+-        lambda m: f'{m.group("ind")}version = {m.group("q")}{new_version}{m.group("q")};',
+-        file,
+-        count=1
+-    )
+-
+-def subst_src_url(file: str, new_url: str) -> str:
+-    return re.sub(
+-        r'(?m)^(?P<ind>\s*)url\s*=\s*(?P<q>["\'])(?P<v>[^"\']*)(?P=q)\s*;',
+-        lambda m: f'{m.group("ind")}url = {m.group("q")}{new_url}{m.group("q")};',
+-        file,
+-        count=1
+-    )
+-
+-def subst_src_hash(file: str, new_hash: str) -> str:
+-    return re.sub(
+-        r'(?m)^(?P<ind>\s*)hash\s*=\s*(?P<q>["\'])(?P<v>[^"\']*)(?P=q)\s*;',
+-        lambda m: f'{m.group("ind")}hash = {m.group("q")}{new_hash}{m.group("q")};',
+-        file,
+-        count=1
+-    )
++    return {"platform_key": pkey, "url": url, "sri": sri, "version": version}
  
  def main():
-+    WIDEVINE_DIR = Path(__file__).resolve().parent
-+    DEFAULT_FILE = WIDEVINE_DIR / "x86_64-linux.nix"
-+
-     ap = argparse.ArgumentParser()
--    ap.add_argument("--json-url", default="https://raw.githubusercontent.com/mozilla-firefox/firefox/refs/heads/main/toolkit/content/gmp-sources/widevinecdm.json")
-+    ap.add_argument("file", type=Path, nargs="?", default=DEFAULT_FILE)
-+    ap.add_argument("--json-url", default=DEFAULT_JSON)
-     args = ap.parse_args()
+     WIDEVINE_DIR = Path(__file__).resolve().parent
+-    DEFAULT_FILE = WIDEVINE_DIR / "x86_64-linux.nix"
++    DEFAULT_FILE = WIDEVINE_DIR / "x86_64-manifest.json"
  
-     print(f"# fetching {args.json_url} !", file=sys.stderr)
-@@ -97,52 +124,16 @@ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("file", type=Path, nargs="?", default=DEFAULT_FILE)
+@@ -124,15 +100,7 @@ def main():
  
      linux_x64 = results["linux_x86_64"]
  
--    try:
--        with open("x86_64-linux.nix", "w") as f:
--            f.write(f"""{{
--  lib,
--  stdenv,
--  fetchurl,
--  go-crx3,
--}}:
+-    txt = args.file.read_text(encoding="utf-8")
 -
--stdenv.mkDerivation (finalAttrs: {{
--  # Generated by update.py (don't edit this file manually)
--  pname = "widevine-cdm";
--  version = "{linux_x64["version"]}";
+-    txt = subst_version(txt, linux_x64["version"])
 -
--  src = fetchurl {{
--    url = "{linux_x64["url"]}";
--    hash = "{linux_x64["sri"]}";
--  }};
+-    txt = subst_src_url(txt, linux_x64["url"])
 -
--  nativeBuildInputs = [ go-crx3 ];
+-    txt = subst_src_hash(txt, linux_x64["sri"])
 -
--  unpackPhase = ''
--    unpackDir="src"
--    cp "$src" "$unpackDir".crx # go-crx3 doesn't like .crx3 extensions
--    crx3 unpack "$unpackDir".crx
--
--    cd "$unpackDir"
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -vD manifest.json $out/share/google/chrome/WidevineCdm/manifest.json
--    install -vD LICENSE $out/share/google/chrome/WidevineCdm/LICENSE.txt
--    install -vD _platform_specific/linux_x64/libwidevinecdm.so $out/share/google/chrome/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so
-+    txt = args.file.read_text(encoding="utf-8")
- 
--    runHook postInstall
--  '';
-+    txt = subst_version(txt, linux_x64["version"])
- 
--  meta = import ./meta.nix lib;
--  passthru.updateScript = ./update-x86_64.py;
--}})""")
-+    txt = subst_src_url(txt, linux_x64["url"])
- 
--    except Exception as e:
--        print("failed to write x86_64-linux.nix: ", e, file=sys.stderr)
-+    txt = subst_src_hash(txt, linux_x64["sri"])
- 
-+    args.file.write_text(txt, encoding="utf-8")
-+    print("# updated", file=sys.stderr)
+-    args.file.write_text(txt, encoding="utf-8")
++    args.file.write_text(json.dumps(linux_x64, indent=2) + "\n", encoding="utf-8")
+     print("# updated", file=sys.stderr)
  
  if __name__ == "__main__":
-     main()
 diff --git a/pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix b/pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix
-index 0bf431fa3efb..c43c56322eb8 100644
+index c43c56322eb8..35b83199467b 100644
 --- a/pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix
 +++ b/pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix
-@@ -6,7 +6,7 @@
+@@ -5,14 +5,17 @@
+   go-crx3,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
--  # Generated by update.py (don't edit this file manually)
-+  # version, src.url, and src.hash generated by update-x86_64.py
-   pname = "widevine-cdm";
-   version = "4.10.2891.0";
- 
-@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  meta = import ./meta.nix lib;
-   passthru.updateScript = ./update-x86_64.py;
++let
++  manifest = builtins.fromJSON (builtins.readFile ./x86_64-manifest.json);
++in
 +
-+  meta = import ./meta.nix lib;
- })
+ stdenv.mkDerivation (finalAttrs: {
+-  # version, src.url, and src.hash generated by update-x86_64.py
+   pname = "widevine-cdm";
+-  version = "4.10.2891.0";
++  version = manifest.version;
+ 
+   src = fetchurl {
+-    url = "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/aclxnidwwkj5di3vduduj2gqpgpq_4.10.2891.0/oimompecagnajdejgnnjijobebaeigek_4.10.2891.0_linux_b4hin3q5s66ws2322cyyfp35lu.crx3";
+-    hash = "sha512-8S/4FRQQmQAO9wJ7QGJg8KUVxUQgm5/oEl6l9N2/WGAdMCIqxBoBPrCkPadrpwQUpK0WYX2fIZ8Zzfx3lNm8lA==";
++    url = manifest.url;
++    hash = manifest.sri;
+   };
+ 
+   nativeBuildInputs = [ go-crx3 ];
+diff --git a/pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json b/pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json
+new file mode 100644
+index 000000000000..07fa91d5592b
+--- /dev/null
++++ b/pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json
+@@ -0,0 +1,6 @@
++{
++  "platform_key": "Linux_x86_64-gcc3",
++  "url": "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/aclxnidwwkj5di3vduduj2gqpgpq_4.10.2891.0/oimompecagnajdejgnnjijobebaeigek_4.10.2891.0_linux_b4hin3q5s66ws2322cyyfp35lu.crx3",
++  "sri": "sha512-8S/4FRQQmQAO9wJ7QGJg8KUVxUQgm5/oEl6l9N2/WGAdMCIqxBoBPrCkPadrpwQUpK0WYX2fIZ8Zzfx3lNm8lA==",
++  "version": "4.10.2891.0"
++}
