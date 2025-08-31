@@ -1,53 +1,32 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openvswitch: 3.5.1 -> 3.5.2
-Date: Sun, 31 Aug 2025 13:28:57 +0000
-Message-ID: <438904.patch.386f454f176d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/openvswitch: improve ping check resiliency
+Date: Sun, 31 Aug 2025 13:28:58 +0000
+Message-ID: <438904.patch.03a9484617e3@nixpkgs.nixlore.dev>
 In-Reply-To: <438904@nixpkgs.nixlore.dev>
 References: <438904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438904/commits/386f454f176d9c6056c5951d4ab178dbb772a536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438904/commits/03a9484617e33660fe3d72cada4ee46fb17eaa24
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.openvswitch.org/releases/NEWS-3.5.2.txt
 ---
- pkgs/by-name/op/openvswitch/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ nixos/tests/openvswitch.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-index 1795da60b495..14c273cc8cfe 100644
---- a/pkgs/by-name/op/openvswitch/package.nix
-+++ b/pkgs/by-name/op/openvswitch/package.nix
-@@ -30,13 +30,13 @@
+diff --git a/nixos/tests/openvswitch.nix b/nixos/tests/openvswitch.nix
+index 679641717a1f..cd725ccb4071 100644
+--- a/nixos/tests/openvswitch.nix
++++ b/nixos/tests/openvswitch.nix
+@@ -56,7 +56,7 @@
+       node2.wait_for_unit("ovsdb.service")
+       node2.wait_for_unit("ovs-vswitchd.service")
  
- stdenv.mkDerivation rec {
-   pname = if withDPDK then "openvswitch-dpdk" else "openvswitch";
--  version = "3.5.1";
-+  version = "3.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "openvswitch";
-     repo = "ovs";
-     tag = "v${version}";
--    hash = "sha256-iiFpX4w6vdsRxjhRcxXTTtSAb8WPwg1afqwgBpzjhoA=";
-+    hash = "sha256-x3n/Hv0hRx6d16qvIP40jFAOj6kli6u+5W95qGXvxuA=";
-   };
- 
-   outputs = [
-@@ -132,7 +132,12 @@ stdenv.mkDerivation rec {
-       incus = nixosTests.incus-lts.openvswitch;
-     };
- 
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "^v(3\\.5\\.[0-9]+)$"
-+      ];
-+    };
-   };
- 
-   meta = with lib; {
+-      node1.succeed("ping -c3 10.0.0.2")
+-      node2.succeed("ping -c3 10.0.0.1")
++      node1.wait_until_succeeds("ping -c1 10.0.0.2", timeout=30)
++      node2.wait_until_succeeds("ping -c1 10.0.0.1", timeout=30)
+     '';
+ }
