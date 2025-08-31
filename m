@@ -1,27 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: add wrapper helper
-Date: Sun, 31 Aug 2025 21:16:11 +0000
-Message-ID: <438728.rc2312631064@nixpkgs.nixlore.dev>
-In-Reply-To: <438728.rc2312193182@nixpkgs.nixlore.dev>
-References: <438728@nixpkgs.nixlore.dev> <438728.rc2312193182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003-plus: 0-unstable-2025-08-20 -> 0-unstable-2025-08-26
+Date: Sun, 31 Aug 2025 21:20:27 +0000
+Message-ID: <438989.r3171801799@nixpkgs.nixlore.dev>
+In-Reply-To: <438989@nixpkgs.nixlore.dev>
+References: <438989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438728#discussion_r2312631064
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438989#pullrequestreview-3171801799
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/television/wrapper.nix b/pkgs/by-name/te/television/wrapper.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    nativeBuildInputs = [ makeBinaryWrapper ];
-> +
-> +    postBuild = ''
-> +      mv "$out/bin" "$out/share"
-> +
-> +      mkdir -p "$out/bin"
-> +      makeWrapper ${lib.getExe television} $out/bin/tv \
-> +        --prefix PATH : "$out/share"
+Approved.
 
-Good idea.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
