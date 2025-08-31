@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mattermost: charset fixes
-Date: Sun, 31 Aug 2025 16:58:27 +0000
-Message-ID: <436376.c3240274654@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 16:59:26 +0000
+Message-ID: <436376.c3240275197@nixpkgs.nixlore.dev>
 In-Reply-To: <436376@nixpkgs.nixlore.dev>
 References: <436376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436376#issuecomment-3240274654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436376#issuecomment-3240275197
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 436376 --package mattermost --package nixosTests.mat
 Commit: `749675c629bb17deb26e35fe6c7053fe5ed73a55`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :white_check_mark: 1 test built:
 
