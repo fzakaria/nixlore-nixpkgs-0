@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-tracker: 1.8.0 -> 1.9.0
-Date: Sun, 31 Aug 2025 15:21:31 +0000
-Message-ID: <428583.merged.1756653691@nixpkgs.nixlore.dev>
-In-Reply-To: <428583@nixpkgs.nixlore.dev>
-References: <428583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nebula: enable reloadable configuration
+Date: Sun, 31 Aug 2025 22:51:03 +0000
+Message-ID: <428961.r3171825082@nixpkgs.nixlore.dev>
+In-Reply-To: <428961@nixpkgs.nixlore.dev>
+References: <428961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428583
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428961#pullrequestreview-3171825082
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a1057ff3f7636bc71f58671c3a1210742149f3b.
+Why the move of the blocks?
+
+AFAICT you've moved the systemd service definition, at least according to the GH diff?
+
+Technically it doesn't matter of course, but it sure doesn't help when trying to read the diff, or when someone in the future wanna read `git blame` to figure out _why_ something was written in a certain way.
