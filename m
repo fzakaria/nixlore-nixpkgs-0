@@ -1,27 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: split secret provisioning into separate package
-Date: Sun, 31 Aug 2025 14:57:56 +0000
-Message-ID: <438921.rc2312503465@nixpkgs.nixlore.dev>
-In-Reply-To: <438921.rc2312477776@nixpkgs.nixlore.dev>
-References: <438921@nixpkgs.nixlore.dev> <438921.rc2312477776@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_?= =?utf-8?q?case_of_non-matching_v=E2=80=A6?=
+Date: Sun, 31 Aug 2025 14:57:59 +0000
+Message-ID: <438558.r3171673433@nixpkgs.nixlore.dev>
+In-Reply-To: <438558@nixpkgs.nixlore.dev>
+References: <438558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438921#discussion_r2312503465
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558#pullrequestreview-3171673433
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kanidmWithSecretProvisioning/package.nix b/pkgs/by-name/ka/kanidmWithSecretProvisioning/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +      };
-> +    };
-> +
-> +    updateScript = [ ];
-> +  };
-> +
-> +  meta = old.meta // {
-> +    maintainers = [ ];
+Approved.
 
-Sounds good! Feel free to add me, I'd like to (continue) maintaining it.
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
