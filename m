@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/memos: init module
-Date: Sun, 31 Aug 2025 14:17:54 +0000
-Message-ID: <426687.rc2312481904@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 14:27:52 +0000
+Message-ID: <426687.rc2312490670@nixpkgs.nixlore.dev>
 In-Reply-To: <426687.rc2312034312@nixpkgs.nixlore.dev>
 References: <426687@nixpkgs.nixlore.dev> <426687.rc2312034312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2312481904
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2312490670
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,17 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        By default, generated from {option}`services.memos.settings`.
 > +        :::
 
-> I kept the second suggested change, and removed the `defaultText`
+Yup, I indeed removed the defaultText and CI wasn't happy about it x) So i used your suggestion of 
 
-Sorry for the confusion:
-
-If the option declares a non-static `default`, then we **must** also declare `defaultText`. If we don't declare `defaultText`, the docs will evaluate `default` and render it as the documented default value.
-
-There are two solutions here:
-
-- Don't pass `default` to `mkOption` and instead define an undocumented default via a `mkOptionDefault` config definition.
-- Pass both `default` and `defaultText` to `mkOption`
-
-It's fine to have an undocumented default if the `description` makes the default clear. Although, my personal preference is _usually_ to use the standard `default` and `defaultText` attributes for defining and documenting the default. That said, I can see why you'd prefer a **note** admonition to the usual *default* field.
-
-Entirely up to you.
+```nix
+defaultText = lib.literalMD ''
+  generated from {option}`${opt.settings}`
+'';
+```
