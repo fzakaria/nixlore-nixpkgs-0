@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysnooz: fix tests
-Date: Sun, 31 Aug 2025 19:32:46 +0000
-Message-ID: <438994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysnooz: fix tests
+Date: Sun, 31 Aug 2025 19:32:47 +0000
+Message-ID: <438994.patch.2493853e5982@nixpkgs.nixlore.dev>
+In-Reply-To: <438994@nixpkgs.nixlore.dev>
+References: <438994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438994/commits/2493853e5982ea8fe5aee6484a6259738268a2b8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,29 @@ Content-Transfer-Encoding: 8bit
 With more recent versions of pytest-asyncio most tests fail with
 
     fixture 'event_loop' not found
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pysnooz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438994
-base-commit: 1da640cb037c0bfdeba45f263992b6601429366a
+diff --git a/pkgs/development/python-modules/pysnooz/default.nix b/pkgs/development/python-modules/pysnooz/default.nix
+index 5edc25c0c78d..a556a54ce599 100644
+--- a/pkgs/development/python-modules/pysnooz/default.nix
++++ b/pkgs/development/python-modules/pysnooz/default.nix
+@@ -9,7 +9,7 @@
+   freezegun,
+   home-assistant-bluetooth,
+   poetry-core,
+-  pytest-asyncio,
++  pytest-asyncio_0,
+   pytest-cov-stub,
+   pytest-mock,
+   pytestCheckHook,
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     freezegun
+-    pytest-asyncio
++    pytest-asyncio_0
+     pytest-cov-stub
+     pytest-mock
+     pytestCheckHook
