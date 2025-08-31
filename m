@@ -1,56 +1,92 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unp: 2.0-pre9 -> 2.0
-Date: Sun, 31 Aug 2025 06:31:36 +0000
-Message-ID: <438820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unp: 2.0-pre9 -> 2.0
+Date: Sun, 31 Aug 2025 06:31:37 +0000
+Message-ID: <438820.patch.39755de04119@nixpkgs.nixlore.dev>
+In-Reply-To: <438820@nixpkgs.nixlore.dev>
+References: <438820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438820/commits/39755de0411953f0fc035e4714664440defeee0d
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://salsa.debian.org/blade/unp/-/tags/debian%2F2.0
-https://salsa.debian.org/blade/unp/-/blob/debian/2.0/debian/changelog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/un/unp/package.nix | 40 ++++++++++++++++++++-------------
+ 1 file changed, 25 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438820
-base-commit: 27fcc80c3a8fe575d6db06d02d1bc1e40758f9e9
+diff --git a/pkgs/by-name/un/unp/package.nix b/pkgs/by-name/un/unp/package.nix
+index 66c6fefea165..1a1888b137c8 100644
+--- a/pkgs/by-name/un/unp/package.nix
++++ b/pkgs/by-name/un/unp/package.nix
+@@ -1,7 +1,8 @@
+ {
+   stdenv,
+   lib,
+-  fetchurl,
++  fetchFromGitLab,
++  installShellFiles,
+   makeWrapper,
+   perl,
+   unzip,
+@@ -20,31 +21,40 @@ let
+   ++ extraBackends;
+ 
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "unp";
+-  version = "2.0-pre9";
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ perl ];
++  version = "2.0";
+ 
+-  src = fetchurl {
+-    url = "mirror://debian/pool/main/u/unp/unp_2.0~pre9.tar.xz";
+-    sha256 = "1lp5vi9x1qi3b21nzv0yqqacj6p74qkl5zryzwq30rjkyvahjya1";
+-    name = "unp_2.0_pre9.tar.xz";
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "blade";
++    repo = "unp";
++    tag = "debian/${finalAttrs.version}";
++    hash = "sha256-6lYyKnNUkz9PKdn++zHe2SMdFsgaajStIdSaenbXIRo=";
+   };
+ 
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  buildInputs = [ perl ];
++
+   dontConfigure = true;
++
+   dontBuild = true;
++
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/share/man/man1
+-    install ./unp $out/bin/unp
+-    install ./ucat $out/bin/ucat
+-    cp debian/unp.1 $out/share/man/man1
++    runHook preInstall
+ 
++    installBin unp ucat
++    installManPage debian/unp.1
+     wrapProgram $out/bin/unp \
+       --prefix PATH : ${lib.makeBinPath runtime_bins}
+     wrapProgram $out/bin/ucat \
+       --prefix PATH : ${lib.makeBinPath runtime_bins}
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -54,4 +64,4 @@ stdenv.mkDerivation {
+     maintainers = [ maintainers.timor ];
+     platforms = platforms.all;
+   };
+-}
++})
