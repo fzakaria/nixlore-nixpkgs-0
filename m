@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-autobuild: 2024.10.03 -> 2025.08.25
-Date: Sun, 31 Aug 2025 06:19:34 +0000
-Message-ID: <438818.patch.67011bdabf6c@nixpkgs.nixlore.dev>
-In-Reply-To: <438818@nixpkgs.nixlore.dev>
-References: <438818@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: Build failure with portlist tests on NixOS 25.05 - "seek /proc/net/tcp: illegal seek"
+Date: Sun, 31 Aug 2025 06:24:56 +0000
+Message-ID: <438765.c3239816312@nixpkgs.nixlore.dev>
+In-Reply-To: <438765@nixpkgs.nixlore.dev>
+References: <438765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438818/commits/67011bdabf6cbaf95d20985ef409e20f265b660e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438765#issuecomment-3239816312
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-autobuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The patch mentioned in https://github.com/NixOS/nixpkgs/pull/437536#issuecomment-3228522523 (https://lore.kernel.org/all/20250821105806.1453833-1-wangzijie1@honor.com/T/#u) does seem to fix the problem, at least for Linux 6.16.4 (`linuxPackages_latest`), and according to that mailing list thread it should work on 6.12 too. (Confirmed by applying it with `boot.kernelPatches = [{ name = "..."; patch = path/to/that/patch; }];`: that's one possible workaround if this issue blocks you from updating NixOS, but building the kernel takes a while, particularly on a lower-core-count machine...)
 
-diff --git a/pkgs/development/python-modules/sphinx-autobuild/default.nix b/pkgs/development/python-modules/sphinx-autobuild/default.nix
-index 982ba4de208b..ce2c41485a35 100644
---- a/pkgs/development/python-modules/sphinx-autobuild/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autobuild/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-autobuild";
--  version = "2024.10.03";
-+  version = "2025.08.25";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sphinx-doc";
-     repo = "sphinx-autobuild";
-     tag = version;
--    hash = "sha256-RUPyOI0DYmpbemSIA2pNjlE5T4PEAE84yvWbcula0qs=";
-+    hash = "sha256-JfhLC1924bU1USvoYwluFGdxxahS+AfRSHnGlLfE0NY=";
-   };
- 
-   build-system = [ flit-core ];
+It looks like the failing code in tailscale is "real" code, not just tests (code for listing ports in use [deliberately](https://github.com/tailscale/tailscale/blob/3b68d607be1e3069e9ddbd99d85966e4f059c237/portlist/portlist_linux.go#L35) opens /proc/net/tcp (and others) once and [seeks](https://github.com/tailscale/tailscale/blob/3b68d607be1e3069e9ddbd99d85966e4f059c237/portlist/portlist_linux.go#L115) to the beginning to re-read it). This probably breaks [viewing services in the tailscale admin console](https://tailscale.com/kb/1100/services) (there's code in the tailscale client using the broken portlist code that looks like it uploads in-used ports to the control server), but I have that disabled for my tailnet so I'm not 100% sure. It might not break anything else (I didn't spot anything but I didn't look all that closely).
+
+Not sure how long it's likely to take for that patch to show up in a linux-stable kernel...
