@@ -1,59 +1,154 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/glitchtip: fix sourcemap uploads, add stateDir option
-Date: Sun, 31 Aug 2025 16:22:09 +0000
-Message-ID: <438957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/glitchtip: test sourcemap uploads
+Date: Sun, 31 Aug 2025 16:22:10 +0000
+Message-ID: <438957.patch.e9de9b50ceab@nixpkgs.nixlore.dev>
+In-Reply-To: <438957@nixpkgs.nixlore.dev>
+References: <438957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438957/commits/e9de9b50ceab24dd309e2515cf53d4ec4d7ab74f
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #437561
-
-Supersedes and closes #437607
-
-cc @EliRibble
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/glitchtip.nix | 127 +++++++++++++++++++++-----------------
+ 1 file changed, 69 insertions(+), 58 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438957
-base-commit: 08de1862c49d2a8d9ff6e7a419096c2c8e1fb26c
+diff --git a/nixos/tests/glitchtip.nix b/nixos/tests/glitchtip.nix
+index 408ac5fc81a3..21b3a0197c48 100644
+--- a/nixos/tests/glitchtip.nix
++++ b/nixos/tests/glitchtip.nix
+@@ -42,62 +42,73 @@ in
+     ];
+   };
+ 
+-  testScript = ''
+-    import json
+-    import re
+-    import time
+-
+-    machine.wait_for_unit("glitchtip.service")
+-    machine.wait_for_unit("glitchtip-worker.service")
+-    machine.wait_for_open_port(8000)
+-
+-    origin_url = "${domain}"
+-    cookie_jar_path = "/tmp/cookies.txt"
+-    curl = f"curl -b {cookie_jar_path} -c {cookie_jar_path} -fS -H 'Origin: {origin_url}'"
+-
+-    # create superuser account
+-    machine.succeed("DJANGO_SUPERUSER_PASSWORD=password glitchtip-manage createsuperuser --no-input --email=admin@example.com")
+-
+-    # login
+-    machine.fail(f"{curl} -s {origin_url}/_allauth/browser/v1/auth/session")  # get the csrf token, returns a 401
+-    csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
+-    machine.succeed(f"{curl} {origin_url}/_allauth/browser/v1/auth/login -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"email\": \"admin@example.com\", \"password\": \"password\"}}'")
+-
+-    resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/users/me/"))
+-    assert resp["email"] == "admin@example.com"
+-    assert resp["isSuperuser"] is True
+-
+-    # create organization
+-    csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
+-    machine.succeed(f"{curl} {origin_url}/api/0/organizations/ -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"name\": \"main\"}}'")
+-
+-    resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/organizations/"))
+-    assert len(resp) == 1
+-    assert resp[0]["name"] == "main"
+-    assert resp[0]["slug"] == "main"
+-
+-    # create team
+-    csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
+-    machine.succeed(f"{curl} {origin_url}/api/0/organizations/main/teams/ -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"slug\": \"test\"}}'")
+-
+-    # create project
+-    csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
+-    machine.succeed(f"{curl} {origin_url}/api/0/teams/main/test/projects/ -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"name\": \"test\"}}'")
+-
+-    # fetch dsn
+-    resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/projects/main/test/keys/"))
+-    assert len(resp) == 1
+-    assert re.match(r"^http://[\da-f]+@glitchtip\.local:8000/\d+$", dsn := resp[0]["dsn"]["public"])
+-
+-    # send event
+-    machine.succeed(f"SENTRY_DSN={dsn} sentry-cli send-event -m 'hello world'")
+-
+-    for _ in range(20):
+-      resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/organizations/main/issues/?query=is:unresolved"))
+-      if len(resp) != 0: break
+-      time.sleep(1)
+-    assert len(resp) == 1
+-    assert resp[0]["title"] == "hello world"
+-    assert int(resp[0]["count"]) == 1
+-  '';
++  testScript =
++    { nodes, ... }: # python
++    ''
++      import json
++      import re
++      import time
++
++      machine.wait_for_unit("glitchtip.service")
++      machine.wait_for_unit("glitchtip-worker.service")
++      machine.wait_for_open_port(8000)
++
++      origin_url = "${domain}"
++      cookie_jar_path = "/tmp/cookies.txt"
++      curl = f"curl -b {cookie_jar_path} -c {cookie_jar_path} -fS -H 'Origin: {origin_url}'"
++
++      # create superuser account
++      machine.succeed("DJANGO_SUPERUSER_PASSWORD=password glitchtip-manage createsuperuser --no-input --email=admin@example.com")
++
++      # login
++      machine.fail(f"{curl} -s {origin_url}/_allauth/browser/v1/auth/session")  # get the csrf token, returns a 401
++      csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
++      machine.succeed(f"{curl} {origin_url}/_allauth/browser/v1/auth/login -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"email\": \"admin@example.com\", \"password\": \"password\"}}'")
++
++      resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/users/me/"))
++      assert resp["email"] == "admin@example.com"
++      assert resp["isSuperuser"] is True
++
++      # create organization
++      csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
++      machine.succeed(f"{curl} {origin_url}/api/0/organizations/ -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"name\": \"main\"}}'")
++
++      resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/organizations/"))
++      assert len(resp) == 1
++      assert resp[0]["name"] == "main"
++      assert resp[0]["slug"] == "main"
++
++      # create team
++      csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
++      machine.succeed(f"{curl} {origin_url}/api/0/organizations/main/teams/ -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"slug\": \"test\"}}'")
++
++      # create project
++      csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
++      machine.succeed(f"{curl} {origin_url}/api/0/teams/main/test/projects/ -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"name\": \"test\"}}'")
++
++      # fetch dsn
++      resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/projects/main/test/keys/"))
++      assert len(resp) == 1
++      assert re.match(r"^http://[\da-f]+@glitchtip\.local:8000/\d+$", dsn := resp[0]["dsn"]["public"])
++
++      # send event
++      machine.succeed(f"SENTRY_DSN={dsn} sentry-cli send-event -m 'hello world'")
++
++      for _ in range(20):
++        resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/organizations/main/issues/?query=is:unresolved"))
++        if len(resp) != 0: break
++        time.sleep(1)
++      assert len(resp) == 1
++      assert resp[0]["title"] == "hello world"
++      assert int(resp[0]["count"]) == 1
++
++      # create api token
++      csrf_token = machine.succeed(f"grep csrftoken {cookie_jar_path} | cut -f7").rstrip()
++      resp = json.loads(machine.succeed(f"{curl} {origin_url}/api/0/api-tokens/ -s -H 'X-Csrftoken: {csrf_token}' -H 'Content-Type: application/json' -d '{{\"label\":\"token\",\"scopes\":[\"project:write\"]}}'"))
++      token = resp["token"]
++
++      # upload sourcemaps
++      machine.succeed(f"sentry-cli --url {origin_url} --auth-token {token} sourcemaps upload --org main --project test ${nodes.machine.services.glitchtip.package.frontend}/*.map")
++      assert machine.succeed("ls /var/lib/glitchtip/uploads/file_blobs/").strip()
++    '';
+ }
