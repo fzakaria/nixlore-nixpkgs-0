@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop ehmry
-Date: Sun, 31 Aug 2025 14:57:47 +0000
-Message-ID: <438936.c3240203437@nixpkgs.nixlore.dev>
-In-Reply-To: <438936@nixpkgs.nixlore.dev>
-References: <438936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: split secret provisioning into separate package
+Date: Sun, 31 Aug 2025 14:57:56 +0000
+Message-ID: <438921.rc2312503465@nixpkgs.nixlore.dev>
+In-Reply-To: <438921.rc2312477776@nixpkgs.nixlore.dev>
+References: <438921@nixpkgs.nixlore.dev> <438921.rc2312477776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438936#issuecomment-3240203437
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438921#discussion_r2312503465
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/moderation Just to clarify, the moderation log says "suspended". I'm unclear whether that's "permanent" or not. For others it says "suspended for [time]" and yet others it says "[permanently] banned". Is this suspension permanent?
+> diff --git a/pkgs/by-name/ka/kanidmWithSecretProvisioning/package.nix b/pkgs/by-name/ka/kanidmWithSecretProvisioning/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      };
+> +    };
+> +
+> +    updateScript = [ ];
+> +  };
+> +
+> +  meta = old.meta // {
+> +    maintainers = [ ];
+
+Sounds good! Feel free to add me, I'd like to (continue) maintaining it.
