@@ -1,102 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dolphin: init
-Date: Sun, 31 Aug 2025 14:03:42 +0000
-Message-ID: <438914.patch.bf1c4288f8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <438914@nixpkgs.nixlore.dev>
-References: <438914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.12.10 -> 0.12.11
+Date: Sun, 31 Aug 2025 14:05:16 +0000
+Message-ID: <438913.r3171639390@nixpkgs.nixlore.dev>
+In-Reply-To: <438913@nixpkgs.nixlore.dev>
+References: <438913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438914/commits/bf1c4288f8c3312ae8396a040d5b39e0fd539015
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438913#pullrequestreview-3171639390
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/programs/dolphin.nix            | 41 +++++++++++++++++++
- .../services/desktop-managers/plasma6.nix     |  4 +-
- 3 files changed, 43 insertions(+), 3 deletions(-)
- create mode 100644 nixos/modules/programs/dolphin.nix
-
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d65241265b31..e06be92741ce 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -197,6 +197,7 @@
-   ./programs/digitalbitbox/default.nix
-   ./programs/direnv.nix
-   ./programs/dmrconfig.nix
-+  ./programs/dolphin.nix
-   ./programs/droidcam.nix
-   ./programs/dublin-traceroute.nix
-   ./programs/ecryptfs.nix
-diff --git a/nixos/modules/programs/dolphin.nix b/nixos/modules/programs/dolphin.nix
-new file mode 100644
-index 000000000000..b86edd4800a1
---- /dev/null
-+++ b/nixos/modules/programs/dolphin.nix
-@@ -0,0 +1,41 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.programs.dolphin;
-+in
-+{
-+  meta = {
-+    maintainers = lib.teams.kde.members;
-+  };
-+
-+  options = {
-+    programs.dolphin = {
-+      enable = lib.mkEnableOption "Dolphin, the Plasma file manager";
-+
-+      package = lib.mkPackageOption pkgs "kdePackages.dolphin" {
-+        default = [
-+          "kdePackages"
-+          "dolphin"
-+        ];
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment = {
-+      etc."xdg/menus/applications.menu".source =
-+        "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
-+
-+      systemPackages = with pkgs; [
-+        cfg.package
-+        baloo-widgets # baloo information in Dolphin
-+        dolphin-plugins
-+      ];
-+    };
-+  };
-+}
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index 529734bd503f..6a627b0587cf 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -160,9 +160,6 @@ in
-           kate
-           ktexteditor # provides elevated actions for kate
-           khelpcenter
--          dolphin
--          baloo-widgets # baloo information in Dolphin
--          dolphin-plugins
-           spectacle
-           ffmpegthumbs
-           krdp
-@@ -253,6 +250,7 @@ in
-       serif = [ "Noto Serif" ];
-     };
- 
-+    programs.dolphin.enable = mkDefault true;
-     programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
-     programs.kde-pim.enable = mkDefault true;
-     programs.ssh.askPassword = mkDefault "${kdePackages.ksshaskpass.out}/bin/ksshaskpass";
+The PR's base branch is set to `master`, but 578 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto dff2cbff03298bed1ba452294ab79cb0fc42d4cc 8ba2cb563c7bd53a8a6e37d3f9530aa1f3757a38
+  git push --force-with-lease
+  ```
