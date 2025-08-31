@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrender: mark broken on darwin
-Date: Sun, 31 Aug 2025 23:44:54 +0000
-Message-ID: <437348.merged.1756683894@nixpkgs.nixlore.dev>
-In-Reply-To: <437348@nixpkgs.nixlore.dev>
-References: <437348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transito: mark broken on darwin
+Date: Sun, 31 Aug 2025 23:45:18 +0000
+Message-ID: <437220.merged.1756683918@nixpkgs.nixlore.dev>
+In-Reply-To: <437220@nixpkgs.nixlore.dev>
+References: <437220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437220
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b582403751f2f72d03969c17eba0eff9c1a8653.
+Merged into master as 4bba013b265d36880d453fbbccd2beb360776a9c.
