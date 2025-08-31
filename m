@@ -1,35 +1,63 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/various: X-XSS-Protection is set against OWASP recommendation
-Date: Sun, 31 Aug 2025 04:43:50 +0000
-Message-ID: <438800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.planetary-computer: 1.0.0.post0 -> 1.0.0
+Date: Sun, 31 Aug 2025 04:47:32 +0000
+Message-ID: <438794.c3239757513@nixpkgs.nixlore.dev>
+In-Reply-To: <438794@nixpkgs.nixlore.dev>
+References: <438794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438800
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438794#issuecomment-3239757513
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The X-XSS-Protection header has been deprecated by modern browsers and its use can introduce additional security issues on the client side. As such, it is recommended to set the header as `X-XSS-Protection: 0` in order to disable the XSS Auditor, and not allow it to take the default behavior of the browser handling the response. Please use `Content-Security-Policy` instead.
+## `nixpkgs-review` result
 
-https://owasp.org/www-project-secure-headers/#x-xss-protection
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- [x] nextcloud https://github.com/NixOS/nixpkgs/pull/438799
-	- [x] Backport https://github.com/NixOS/nixpkgs/pull/442693
-- [x] pleroma https://github.com/NixOS/nixpkgs/pull/439464
-	- [x] Backport #439544
-- [x] kanboard https://github.com/NixOS/nixpkgs/pull/439035 
-	- [x] Backport #439324
-- [x] grocy https://github.com/NixOS/nixpkgs/pull/439344
-	- [x] Backport #439543
-- [x] grav @rycee https://github.com/NixOS/nixpkgs/pull/439321
-	- [x] Backport #439676
-- [x] canaille https://github.com/NixOS/nixpkgs/pull/441451
-	- [x] Backport https://github.com/NixOS/nixpkgs/pull/441591
-- [x] grafana https://github.com/NixOS/nixpkgs/pull/438903
-	- [x] Backport #439325
-- [x] pixelfed https://github.com/NixOS/nixpkgs/pull/449589
-	- [x]  Backport #449709
+Command: `nixpkgs-review pr 438794`
+Commit: [`7391a28cef2adb27db6b49f0ba10cc7766bc937a`](https://github.com/NixOS/nixpkgs/commit/7391a28cef2adb27db6b49f0ba10cc7766bc937a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7391a28cef2adb27db6b49f0ba10cc7766bc937a..pull/438794/head))
+Merge: [`839d9624c77f01d9798e00c2f44b25d9d0da35c2`](https://github.com/NixOS/nixpkgs/commit/839d9624c77f01d9798e00c2f44b25d9d0da35c2)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/17352603294
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/438800
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.planetary-computer
+- python312Packages.planetary-computer.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.planetary-computer
+- python312Packages.planetary-computer.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.planetary-computer
+- python312Packages.planetary-computer.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.planetary-computer
+- python312Packages.planetary-computer.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
