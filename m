@@ -1,46 +1,15 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "Aras14HD" <Aras14HD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] vimPlugins: cleanup unused inputs in overrides.nix
-Date: Sun, 31 Aug 2025 13:37:02 +0000
-Message-ID: <438906.patch.5baa7407987a@nixpkgs.nixlore.dev>
-In-Reply-To: <438906@nixpkgs.nixlore.dev>
-References: <438906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiwix: update qt5 to qt6
+Date: Sun, 31 Aug 2025 13:37:03 +0000
+Message-ID: <438901.c3240152469@nixpkgs.nixlore.dev>
+In-Reply-To: <438901@nixpkgs.nixlore.dev>
+References: <438901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438906/commits/5baa7407987a15d2b61270acf53bb3cd137eaf73
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438901#issuecomment-3240152469
+X-GitHub-Login: Aras14HD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index f7097040520b..a6b3d06c1468 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -7,7 +7,6 @@
-   fetchFromGitHub,
-   fetchpatch,
-   fetchurl,
--  neovimUtils,
-   replaceVars,
-   # Language dependencies
-   fetchYarnDeps,
-@@ -61,7 +60,6 @@
-   codeium,
-   # command-t dependencies
-   getconf,
--  ruby,
-   # cornelis dependencies
-   cornelis,
-   # cpsm dependencies
-@@ -105,7 +103,6 @@
-   # hurl dependencies
-   hurl,
-   # must be lua51Packages
--  luajitPackages,
-   aider-chat,
-   # typst-preview dependencies
-   tinymist,
+Ok, I tested the package separately (separate folder `nix-build -v --keep-failed -E "with import <nixpkgs> {}; callPackage ./default.nix {}"`), and it worked without any problem, but doing it in the dev nixpkgs (`nix-build . -A kiwix`) and it dumps core. Don't know if I am doing anything wrong.
