@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: git-branchless (Rust)
-Date: Sun, 31 Aug 2025 14:31:16 +0000
-Message-ID: <437051.closed.1756650676@nixpkgs.nixlore.dev>
-In-Reply-To: <437051@nixpkgs.nixlore.dev>
-References: <437051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.23.1 -> 1.23.3
+Date: Sun, 31 Aug 2025 15:09:39 +0000
+Message-ID: <436760.merged.1756652979@nixpkgs.nixlore.dev>
+In-Reply-To: <436760@nixpkgs.nixlore.dev>
+References: <436760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436760
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 05ef22eeff61fb0e0b13a7205346974f1c809102.
