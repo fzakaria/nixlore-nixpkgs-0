@@ -1,34 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ledgerblue: fix by dropping unused `future` dep
-Date: Sun, 31 Aug 2025 18:00:50 +0000
-Message-ID: <438702.c3240308573@nixpkgs.nixlore.dev>
-In-Reply-To: <438702@nixpkgs.nixlore.dev>
-References: <438702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix patch hash instability by using fetchpatch
+Date: Sun, 31 Aug 2025 18:00:51 +0000
+Message-ID: <438974.c3240308603@nixpkgs.nixlore.dev>
+In-Reply-To: <438974@nixpkgs.nixlore.dev>
+References: <438974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438702#issuecomment-3240308573
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438974#issuecomment-3240308603
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 438702`
-Commit: `dc06a0111f776a15c951439321ab1e25670f7e9a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- ledger-agent (python313Packages.ledger-agent)
-- ledger-agent.dist (python313Packages.ledger-agent.dist)
-- python312Packages.ledger-agent
-- python312Packages.ledger-agent.dist
-- python312Packages.ledgerblue
-- python312Packages.ledgerblue.dist
-- python313Packages.ledgerblue
-- python313Packages.ledgerblue.dist
+`fetchpatch2` doesn’t filter out the `index …` lines, and those grow as the repository does, which I guess happened at the worst possible time here. So you should use `fetchpatch` (if you don’t need renames) or append `?full_index=1` to the URL. Known, tragic bug. We have no good patch fetcher.
