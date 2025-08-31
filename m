@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glooctl: 1.19.4 -> 1.19.6
-Date: Sun, 31 Aug 2025 19:41:04 +0000
-Message-ID: <438997.patch.3f7c6e64926d@nixpkgs.nixlore.dev>
-In-Reply-To: <438997@nixpkgs.nixlore.dev>
-References: <438997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.streamlit-jupyter: init at 0.3.1
+Date: Sun, 31 Aug 2025 19:46:33 +0000
+Message-ID: <438959.rc2312603974@nixpkgs.nixlore.dev>
+In-Reply-To: <438959.patch.933032acb476@nixpkgs.nixlore.dev>
+References: <438959@nixpkgs.nixlore.dev> <438959.patch.933032acb476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438997/commits/3f7c6e64926dfe4b3d0e6027a6cae5252779900d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438959#discussion_r2312603974
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glooctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/stqdm/default.nix b/pkgs/development/python-modules/stqdm/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    tqdm
+> +    streamlit
+> +  ];
+> +
+> +  pythonImportsCheck = [ "stqdm" ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/Wirg/stqdm";
 
-diff --git a/pkgs/by-name/gl/glooctl/package.nix b/pkgs/by-name/gl/glooctl/package.nix
-index ea2a57801471..a6d12e9dba5e 100644
---- a/pkgs/by-name/gl/glooctl/package.nix
-+++ b/pkgs/by-name/gl/glooctl/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "glooctl";
--  version = "1.19.4";
-+  version = "1.19.6";
- 
-   src = fetchFromGitHub {
-     owner = "solo-io";
-     repo = "gloo";
-     rev = "v${version}";
--    hash = "sha256-6esnWLO0+6Tst8eplemgs1Z2Ibk+D3ipFHxcBWF3/6w=";
-+    hash = "sha256-jH/QnRGeuYv7e7QNGLvVhLwvX5kHtqArOUPYdXcKURw=";
-   };
- 
--  vendorHash = "sha256-n42H8c4KqgEannLpEdpKSz7J4UZ+lpVhDAE7ZuBKdCU=";
-+  vendorHash = "sha256-OJeWijGwxuBd0Qsscy7wjTkzglUZg+jHuPX1s1ayZVI=";
- 
-   subPackages = [ "projects/gloo/cli/cmd" ];
- 
+```suggestion
+    homepage = "https://github.com/Wirg/stqdm";
+    changelog = "https://github.com/Wirg/stqdm/releases/tag/${src.tag}";
+```
