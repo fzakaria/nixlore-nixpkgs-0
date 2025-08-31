@@ -1,15 +1,27 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.pysam: 0.22.1-unstable-2024-10-30 -> 0.23.3
-Date: Sun, 31 Aug 2025 21:04:48 +0000
-Message-ID: <438849.c3240410567@nixpkgs.nixlore.dev>
-In-Reply-To: <438849@nixpkgs.nixlore.dev>
-References: <438849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: add wrapper helper
+Date: Sun, 31 Aug 2025 21:05:58 +0000
+Message-ID: <438728.rc2312627784@nixpkgs.nixlore.dev>
+In-Reply-To: <438728.rc2312184127@nixpkgs.nixlore.dev>
+References: <438728@nixpkgs.nixlore.dev> <438728.rc2312184127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438849#issuecomment-3240410567
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438728#discussion_r2312627784
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe yours is more comprehensive, my PR just adds nix-update-script on top. I suggested changes above accordingly. I also put my PR in draft, so please go ahead with this one.
+> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+> @@ -1,60 +1,96 @@
+> [...]
+> +  ...
+> +}@args:
+> +if args ? extraPackages then
+> +  lib.warn
+> +    "Overriding television with the 'extraPackages' attribute is deprecated. Please use `television.withPkgs (p: [ p.fd ...])` instead."
+> +    television.withPkgs
+> +    (_: args.extraPackages)
+> +else
+
+I'll just make it a constant assertion because migration is pretty straight-forward.
