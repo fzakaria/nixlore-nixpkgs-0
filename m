@@ -1,17 +1,16 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Sun, 31 Aug 2025 18:11:12 +0000
-Message-ID: <434028.c3240315058@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 18:26:29 +0000
+Message-ID: <434028.c3240323532@nixpkgs.nixlore.dev>
 In-Reply-To: <434028@nixpkgs.nixlore.dev>
 References: <434028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#issuecomment-3240315058
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#issuecomment-3240323532
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clippy maintainer here who got assigned the PR on the Clippy side (and NixOS user as well). 
-
-Doesn't the `--set-default SYSROOT …` work? It looks like this would be the best solution (as it would be overriden both by a user provided `SYSROOT` and a `--sysroot` since env. variable can be overriden by command line arg).
+Yes, it works, but the clippy patch is still needed.
+`cargo-clippy` looks up the path to `clippy-driver` using [`current_exe`](https://github.com/rust-lang/rust-clippy/blob/1b21661c41bcfb77f7311b7995ca64e7921d1693/src/main.rs#L98), so it would look up the original clippy-driver and not our wrapper.
