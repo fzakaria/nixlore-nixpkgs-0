@@ -1,15 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ulauncher: dependency on webkitgtk_4 gives insecure dependency warning
-Date: Sat, 30 Aug 2025 10:53:48 +0000
-Message-ID: <430262.c3239187293@nixpkgs.nixlore.dev>
-In-Reply-To: <430262@nixpkgs.nixlore.dev>
-References: <430262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.botan-bindings: Fix broken package AND haskellPackages.botan-low: Skip failing tests
+Date: Sun, 31 Aug 2025 00:57:35 +0000
+Message-ID: <430146.c3239641281@nixpkgs.nixlore.dev>
+In-Reply-To: <430146@nixpkgs.nixlore.dev>
+References: <430146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430262#issuecomment-3239187293
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430146#issuecomment-3239641281
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put up a PR using the Fedora patch in #438582.
+Some of them are simply unfinished testcases, and for some I already created PRs in the upstream repo (https://github.com/haskell-cryptography/botan/pull/22 https://github.com/haskell-cryptography/botan/pull/23), but in my investigations I think some of the failures also come from the Botan C++-library itself
