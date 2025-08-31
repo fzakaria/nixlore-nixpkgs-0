@@ -1,39 +1,121 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/hardened/patches/6.12: v6.12.41-hardened1 -> v6.12.43-hardened1
-Date: Sun, 31 Aug 2025 17:11:06 +0000
-Message-ID: <438964.patch.d8d86ce138ff@nixpkgs.nixlore.dev>
-In-Reply-To: <438964@nixpkgs.nixlore.dev>
-References: <438964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mautrix: 0.20.7 -> 0.20.8, mautrix-telegram: 0.15.2 -> 0.15.3
+Date: Sun, 31 Aug 2025 17:13:03 +0000
+Message-ID: <438890.c3240283397@nixpkgs.nixlore.dev>
+In-Reply-To: <438890@nixpkgs.nixlore.dev>
+References: <438890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438964/commits/d8d86ce138ff77eb1c1e370ee9fb6970aae2f322
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438890#issuecomment-3240283397
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index ca2e040f3df0..f9138a4b60ed 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -2,11 +2,11 @@
-     "6.12": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.12.41-hardened1.patch",
--            "sha256": "1a0gc03nr0aiy2zadg6hfy718nlb2k8p5h5ymvwsdl6kblxi9f47",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.12.41-hardened1/linux-hardened-v6.12.41-hardened1.patch"
-+            "name": "linux-hardened-v6.12.43-hardened1.patch",
-+            "sha256": "10hp4718agz7bj4wnis7g1c8ahnwn5917a5v88y9iwawrjm9148v",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.12.43-hardened1/linux-hardened-v6.12.43-hardened1.patch"
-         },
--        "sha256": "09qfpxyxi3z8cd64r2r5mxvh54a5sx8p5mk4d50y4ga2k6pa66bb",
--        "version": "6.12.41"
-+        "sha256": "1vmxywg11z946i806sg7rk7jr9px87spmwwbzjxpps2nsjybpjqg",
-+        "version": "6.12.43"
-     }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438890`
+
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/17360036941
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- maubot
+- maubot.dist
+- mautrix-googlechat
+- mautrix-googlechat.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- python312Packages.maubot
+- python312Packages.maubot.dist
+- python313Packages.maubot
+- python313Packages.maubot.dist
+
+  :white_check_mark: 8 packages built:
+
+- heisenbridge
+- heisenbridge.dist
+- matrix-zulip-bridge
+- matrix-zulip-bridge.dist
+- python312Packages.mautrix (python312Packages.mautrix-appservice)
+- python312Packages.mautrix.dist (python312Packages.mautrix-appservice.dist)
+- python313Packages.mautrix (python313Packages.mautrix-appservice)
+- python313Packages.mautrix.dist (python313Packages.mautrix-appservice.dist)
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- maubot
+- maubot.dist
+- mautrix-googlechat
+- mautrix-googlechat.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- python312Packages.maubot
+- python312Packages.maubot.dist
+- python313Packages.maubot
+- python313Packages.maubot.dist
+
+  :white_check_mark: 8 packages built:
+
+- heisenbridge
+- heisenbridge.dist
+- matrix-zulip-bridge
+- matrix-zulip-bridge.dist
+- python312Packages.mautrix (python312Packages.mautrix-appservice)
+- python312Packages.mautrix.dist (python312Packages.mautrix-appservice.dist)
+- python313Packages.mautrix (python313Packages.mautrix-appservice)
+- python313Packages.mautrix.dist (python313Packages.mautrix-appservice.dist)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- maubot
+- maubot.dist
+- python312Packages.maubot
+- python312Packages.maubot.dist
+- python313Packages.maubot
+- python313Packages.maubot.dist
+
+  :white_check_mark: 8 packages built:
+
+- heisenbridge
+- heisenbridge.dist
+- matrix-zulip-bridge
+- matrix-zulip-bridge.dist
+- python312Packages.mautrix (python312Packages.mautrix-appservice)
+- python312Packages.mautrix.dist (python312Packages.mautrix-appservice.dist)
+- python313Packages.mautrix (python313Packages.mautrix-appservice)
+- python313Packages.mautrix.dist (python313Packages.mautrix-appservice.dist)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- maubot
+- maubot.dist
+- python312Packages.maubot
+- python312Packages.maubot.dist
+- python313Packages.maubot
+- python313Packages.maubot.dist
+
+  :white_check_mark: 8 packages built:
+
+- heisenbridge
+- heisenbridge.dist
+- matrix-zulip-bridge
+- matrix-zulip-bridge.dist
+- python312Packages.mautrix (python312Packages.mautrix-appservice)
+- python312Packages.mautrix.dist (python312Packages.mautrix-appservice.dist)
+- python313Packages.mautrix (python313Packages.mautrix-appservice)
+- python313Packages.mautrix.dist (python313Packages.mautrix-appservice.dist)
