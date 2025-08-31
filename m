@@ -1,47 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.pystemd: fix build, fetch src from GitHub
-Date: Sun, 31 Aug 2025 14:34:26 +0000
-Message-ID: <438924.c3240188024@nixpkgs.nixlore.dev>
-In-Reply-To: <438924@nixpkgs.nixlore.dev>
-References: <438924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove packages with ehmry as upstream maintainer
+Date: Sun, 31 Aug 2025 14:34:49 +0000
+Message-ID: <438880.c3240188292@nixpkgs.nixlore.dev>
+In-Reply-To: <438880@nixpkgs.nixlore.dev>
+References: <438880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438924#issuecomment-3240188024
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438880#issuecomment-3240188292
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+We generally don't consider upstream's opinion too much. There are plenty of other cases where upstream did *not* want us to package their software, but we still do.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 438924`
-Commit: [`756b6b88f056cf7dcfff4f5cf08ddcb700551826`](https://github.com/NixOS/nixpkgs/commit/756b6b88f056cf7dcfff4f5cf08ddcb700551826) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/756b6b88f056cf7dcfff4f5cf08ddcb700551826..pull/438924/head))
-Merge: [`b45cb2605afbe22ce7bd59f006e558a961936f94`](https://github.com/NixOS/nixpkgs/commit/b45cb2605afbe22ce7bd59f006e558a961936f94)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/17358410807
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- benchexec
-- benchexec.dist
-- python312Packages.pystemd
-- python312Packages.pystemd.dist
-- python313Packages.pystemd
-- python313Packages.pystemd.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- benchexec
-- benchexec.dist
-- python312Packages.pystemd
-- python312Packages.pystemd.dist
-- python313Packages.pystemd
-- python313Packages.pystemd.dist
+(just to be clear, I don't oppose this removal in general, I just think we need to provide the *proper reasoning* for it - and actually do it the right way. My blocking review is only about the "how", not the "if")
