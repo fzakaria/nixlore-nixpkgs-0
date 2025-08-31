@@ -1,28 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raccoin: init at 0.2.0
-Date: Sun, 31 Aug 2025 17:51:30 +0000
-Message-ID: <437949.rc2312564882@nixpkgs.nixlore.dev>
-In-Reply-To: <437949.patch.aa3f01e9bb47@nixpkgs.nixlore.dev>
-References: <437949@nixpkgs.nixlore.dev> <437949.patch.aa3f01e9bb47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/ghidra-server: init module
+Date: Sun, 31 Aug 2025 18:33:44 +0000
+Message-ID: <437784.r3171744611@nixpkgs.nixlore.dev>
+In-Reply-To: <437784@nixpkgs.nixlore.dev>
+References: <437784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437949#discussion_r2312564882
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437784#pullrequestreview-3171744611
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raccoin/package.nix b/pkgs/by-name/ra/raccoin/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  #~ libxkbcommon
-> +  #~ xorg.libX11
-> +  #~ fontconfig
-> +  #~ ]
-> +  #~ }
-> +  #~ '';
-> +
-> +  # other fix for runtime panick
+Changes requested.
 
-```suggestion
-```
+The PR's base branch is set to `master`, but 7408 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
+  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 84c26d62ce9e15489c63b83fc44e6eb62705d2c9
+  git push --force-with-lease
+  ```
