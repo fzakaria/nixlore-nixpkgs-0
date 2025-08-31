@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.urwidgets: fix build
-Date: Sun, 31 Aug 2025 23:15:08 +0000
-Message-ID: <438872.merged.1756682108@nixpkgs.nixlore.dev>
-In-Reply-To: <438872@nixpkgs.nixlore.dev>
-References: <438872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: add wrapper helper
+Date: Sun, 31 Aug 2025 23:15:55 +0000
+Message-ID: <438728.rc2312668528@nixpkgs.nixlore.dev>
+In-Reply-To: <438728.patch.084df7a420e6@nixpkgs.nixlore.dev>
+References: <438728@nixpkgs.nixlore.dev> <438728.patch.084df7a420e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438872
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438728#discussion_r2312668528
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee62858708581f6b456935d5dd2715d18942ac31.
+> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+> @@ -19,25 +24,40 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-Ur6UTd3XsI2ZyVboQA9r3WDkl7hd1wQ0NCgTlYFF/C0=";
+>    };
+>  
+> +  strictDeps = true;
+> +  nativeBuildInputs = [
+
+nit: this is usually placed between `cargoHash` and `doCheck`
