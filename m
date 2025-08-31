@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sun, 31 Aug 2025 15:49:31 +0000
-Message-ID: <438686.rc2312521667@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.12.10 -> 0.12.11
+Date: Sun, 31 Aug 2025 15:51:51 +0000
+Message-ID: <438913.merged.1756655511@nixpkgs.nixlore.dev>
+In-Reply-To: <438913@nixpkgs.nixlore.dev>
+References: <438913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312521667
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438913
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,14 @@ While this potentially can be understood by reading code, PR discussion or upstr
-> [...]
->  
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> -Many pull requests don't make sense as a single commit anyway.
-> +## Merge conventions
-> +
-> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [checkout the PR](https://cli.github.com/manual/gh_pr_checkout) and push directly to the contributor's branch before merging.
-> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
-> +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
-
-I really think it depends on the context. If the contributor has spelled something wrong in their commit message, and I force push to fix it before merging rather than making them wait potentially days longer for somebody to come back to the PR after they fix it, I can't really imagine that causing much controversy.
+Merged into staging as 43b5eb5940dc7dfb4c869c47c695f22e778613fd.
