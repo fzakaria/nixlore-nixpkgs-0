@@ -1,28 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Sun, 31 Aug 2025 17:16:47 +0000
-Message-ID: <434028.rc2312554089@nixpkgs.nixlore.dev>
-In-Reply-To: <434028.rc2312550368@nixpkgs.nixlore.dev>
-References: <434028@nixpkgs.nixlore.dev> <434028.rc2312550368@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 18:11:12 +0000
+Message-ID: <434028.c3240315058@nixpkgs.nixlore.dev>
+In-Reply-To: <434028@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312554089
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#issuecomment-3240315058
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/clippy-wrapper.nix b/pkgs/development/compilers/rust/clippy-wrapper.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    };
-> +  }
-> +
-> +  ''
-> +    mkdir -p $out/bin
-> +    makeWrapper ${clippy-unwrapped}/bin/cargo-clippy $out/bin/cargo-clippy \
-> +      --set CLIPPY_DRIVER $out/bin/clippy-driver \
-> +      --prefix PATH : ${lib.makeBinPath [ rustc ]}
+Clippy maintainer here who got assigned the PR on the Clippy side (and NixOS user as well). 
 
-actually now that you say it, i don't think it does.
-just tested and it also works without it
+Doesn't the `--set-default SYSROOT …` work? It looks like this would be the best solution (as it would be overriden both by a user provided `SYSROOT` and a `--sysroot` since env. variable can be overriden by command line arg).
