@@ -1,17 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvpn3-25
-Date: Sun, 31 Aug 2025 22:30:39 +0000
-Message-ID: <436147.c3240458240@nixpkgs.nixlore.dev>
-In-Reply-To: <436147@nixpkgs.nixlore.dev>
-References: <436147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spyder-kernels: 3.1.0a2 -> 3.1.0a3
+Date: Sun, 31 Aug 2025 23:46:00 +0000
+Message-ID: <436210.merged.1756683960@nixpkgs.nixlore.dev>
+In-Reply-To: <436210@nixpkgs.nixlore.dev>
+References: <436210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436147#issuecomment-3240458240
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436210
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reporting and the issue research, I've created #439017 to apply the patch as a temporary fix until v26 lands.
-
-Apologies for the late reply, I've had some busy time
+Merged into master as 883ec4420dffff164f5aa0bc86db6a54a96f2478.
