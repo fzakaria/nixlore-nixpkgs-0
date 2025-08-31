@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update GitHub username NerdyPepper -> oppiliappan
-Date: Sun, 31 Aug 2025 15:12:43 +0000
-Message-ID: <438928.merged.1756653163@nixpkgs.nixlore.dev>
-In-Reply-To: <438928@nixpkgs.nixlore.dev>
-References: <438928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kornia-rs: 0.1.2 -> 0.1.9
+Date: Sun, 31 Aug 2025 15:13:19 +0000
+Message-ID: <438844.merged.1756653199@nixpkgs.nixlore.dev>
+In-Reply-To: <438844@nixpkgs.nixlore.dev>
+References: <438844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438844
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ddd60edcf103579e791fc4ccf4891cf148a65e3.
+Merged into master as 70df93eb44673c27bcedd62ef493aa5a588c889a.
