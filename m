@@ -1,27 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: fix cross linting
-Date: Sun, 31 Aug 2025 17:03:18 +0000
-Message-ID: <434028.rc2312550215@nixpkgs.nixlore.dev>
-In-Reply-To: <434028.rc2304816954@nixpkgs.nixlore.dev>
-References: <434028@nixpkgs.nixlore.dev> <434028.rc2304816954@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 17:04:08 +0000
+Message-ID: <434028.rc2312550368@nixpkgs.nixlore.dev>
+In-Reply-To: <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev> <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312550215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2312550368
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/patches/clippy-driver-env.patch b/pkgs/development/compilers/rust/patches/clippy-driver-env.patch
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/development/compilers/rust/clippy-wrapper.nix b/pkgs/development/compilers/rust/clippy-wrapper.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +@@ -95,6 +95,10 @@ impl ClippyCmd {
-> +     }
-> + 
-> +     fn path() -> PathBuf {
-> ++        if let Ok(driver) = env::var("CLIPPY_DRIVER") {
-> ++            return PathBuf::from(driver);
-> ++        }
-> ++
+> +    };
+> +  }
+> +
+> +  ''
+> +    mkdir -p $out/bin
+> +    makeWrapper ${clippy-unwrapped}/bin/cargo-clippy $out/bin/cargo-clippy \
+> +      --set CLIPPY_DRIVER $out/bin/clippy-driver \
+> +      --prefix PATH : ${lib.makeBinPath [ rustc ]}
 
-Thanks!
+So it runs `rustc` itself, in addition to `clippy-driver rustc`?
