@@ -1,15 +1,78 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: 2.7.1 -> 2.8.3
-Date: Sun, 31 Aug 2025 21:38:48 +0000
-Message-ID: <438726.merged.1756676328@nixpkgs.nixlore.dev>
-In-Reply-To: <438726@nixpkgs.nixlore.dev>
-References: <438726@nixpkgs.nixlore.dev>
+Subject: passwdqc: man pages not installed
+Date: Sun, 31 Aug 2025 21:48:42 +0000
+Message-ID: <439012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438726
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439012
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1010195fc81f18c92e5e49bbcb8ed04b081a3c1.
+### Nixpkgs version
+
+- Unstable (25.11)
+
+### Describe the bug
+
+Man pages for the passwdqc package are not installed by the derivation.
+
+### Steps to reproduce
+
+```
+man 1 pwqcheck
+```
+
+### Expected behaviour
+
+The man pages provided by the package should be installed.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.4, NixOS, 25.11 (Xantusia), 25.11pre854036.d7600c775f87`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/07hkvdl87d0ya7p6ssilpiiv0lns1df8-nixos/nixos`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439012
