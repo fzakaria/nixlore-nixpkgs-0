@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sun, 31 Aug 2025 15:41:26 +0000
-Message-ID: <438686.rc2312519110@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 15:41:34 +0000
+Message-ID: <438686.rc2312519136@nixpkgs.nixlore.dev>
 In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
 References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312519110
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312519136
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +Contributors should be given reasonable time to resolve those issues themselves before doing so.
 > +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
 
-I would also often squash merge without bothering the PR author, if it's for something trivial like a misformatted commit message.  It takes me seconds to fix, when merging but would waste minutes of their time.  I'd still probably do this even if the convenient button wasn't there, when it just didn't seem worth the trouble of the round trip for something unobjectionable.
+> Is this a github limitation or a restriction we're opting in to? If the latter I would reconsider.
+
+This is GitHub, we can't change it.
+
+Well we could change it to "all squash" or "all rebase", but that won't work for obvious reasons. We have to pick one method for the whole merge queue.
