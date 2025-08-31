@@ -1,15 +1,19 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: add `prune` option to provision.datasources
-Date: Sun, 31 Aug 2025 14:49:05 +0000
-Message-ID: <431775.c3240197487@nixpkgs.nixlore.dev>
-In-Reply-To: <431775@nixpkgs.nixlore.dev>
-References: <431775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.torch: 2.7.1 -> 2.8.0
+Date: Sun, 31 Aug 2025 15:02:14 +0000
+Message-ID: <431973.r3171674866@nixpkgs.nixlore.dev>
+In-Reply-To: <431973@nixpkgs.nixlore.dev>
+References: <431973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431775#issuecomment-3240197487
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431973#pullrequestreview-3171674866
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, is it ok to backport this? I'm not completely sure if it qualifies.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
