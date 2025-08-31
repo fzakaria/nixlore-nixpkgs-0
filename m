@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picocrypt-ng: init at 2.00
-Date: Sun, 31 Aug 2025 18:47:42 +0000
-Message-ID: <438587.merged.1756666062@nixpkgs.nixlore.dev>
-In-Reply-To: <438587@nixpkgs.nixlore.dev>
-References: <438587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: update build scrpit to sync format with yarn-berry.fetchYarnBerryDeps
+Date: Sun, 31 Aug 2025 18:47:58 +0000
+Message-ID: <438960.rc2312585714@nixpkgs.nixlore.dev>
+In-Reply-To: <438960.patch.7087390a90cc@nixpkgs.nixlore.dev>
+References: <438960@nixpkgs.nixlore.dev> <438960.patch.7087390a90cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438587
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438960#discussion_r2312585714
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee1bfa939a88df9339451fd493bf30583f068153.
+> diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
+> @@ -49,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      inherit (finalAttrs) pname version src;
+>      hash = "sha256-tRDc7Rky59Rh08QTNiG3yopErHJzARxN8BZGrSUECLE=";
+>    };
+> +
+> +  # keep yarnOfflineCache same output style with offlineCache = yarn-berry.fetchYarnBerryDeps { inherit (finalAttrs) src missingHashes; hash = "" };
+>    yarnOfflineCache = stdenvNoCC.mkDerivation {
+
+remove `yarnOfflineCache` after `yarn-berry.fetchYarnBerryDeps` have same format with yarn cacheFolder.
