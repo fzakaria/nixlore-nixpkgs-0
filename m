@@ -1,27 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: fix build (broken by rust 1.89)
-Date: Sun, 31 Aug 2025 13:10:10 +0000
-Message-ID: <437517.rc2312454913@nixpkgs.nixlore.dev>
-In-Reply-To: <437517.rc2312057459@nixpkgs.nixlore.dev>
-References: <437517@nixpkgs.nixlore.dev> <437517.rc2312057459@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: satisfactorymodmanager
+Date: Sun, 31 Aug 2025 13:44:06 +0000
+Message-ID: <437439.c3240156476@nixpkgs.nixlore.dev>
+In-Reply-To: <437439@nixpkgs.nixlore.dev>
+References: <437439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437517#discussion_r2312454913
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437439#issuecomment-3240156476
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-branchless/package.nix b/pkgs/by-name/gi/git-branchless/package.nix
-> @@ -21,6 +21,21 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +  # - https://github.com/facebook/sapling/commit/9e27acb84605079bf4e305afb637a4d6801831ac
-> +  prePatch = ''
-> +    pushd ../git-branchless-*-vendor/esl01-indexedlog-*/
-> +  '';
-> +  patches = [
-> +    ./fix-esl01-indexedlog-for-rust-1_89.patch
-> +  ];
-> +  postPatch = "popd";
-
-Good catch @SuperSandro2000
+Even if the package is niche I am still a maintainer that tries to have 0 build failures to their name.
+I'll try to do some digging.
+Surely we can do better than a brute-force bisect. (Though thanks for taking the initiative)
