@@ -1,53 +1,31 @@
-From: "Defelo" <mail@defelo.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/glitchtip: add stateDir option
-Date: Sun, 31 Aug 2025 16:22:12 +0000
-Message-ID: <438957.patch.6ef10ab044b3@nixpkgs.nixlore.dev>
-In-Reply-To: <438957@nixpkgs.nixlore.dev>
-References: <438957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: split secret provisioning into separate package
+Date: Sun, 31 Aug 2025 16:24:12 +0000
+Message-ID: <438921.rc2312537896@nixpkgs.nixlore.dev>
+In-Reply-To: <438921.rc2312523510@nixpkgs.nixlore.dev>
+References: <438921@nixpkgs.nixlore.dev> <438921.rc2312523510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438957/commits/6ef10ab044b36770b77d89fb5e10b5ea290498a4
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438921#discussion_r2312537896
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/glitchtip.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ka/kanidmWithSecretProvisioning/package.nix b/pkgs/by-name/ka/kanidmWithSecretProvisioning/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +# Please report any provisioning-related errors to
+> +# https://github.com/oddlama/kanidm-provision/issues/ instead.
+> +{
+> +  kanidm,
+> +  lib,
+> +  nixosTests,
+> +}:
+> +kanidm.overrideAttrs (old: {
 
-diff --git a/nixos/modules/services/web-apps/glitchtip.nix b/nixos/modules/services/web-apps/glitchtip.nix
-index f74969c85325..6a74cda886a1 100644
---- a/nixos/modules/services/web-apps/glitchtip.nix
-+++ b/nixos/modules/services/web-apps/glitchtip.nix
-@@ -58,6 +58,12 @@ in
-         default = 8000;
-       };
- 
-+      stateDir = lib.mkOption {
-+        type = lib.types.path;
-+        description = "State directory of glitchtip.";
-+        default = "/var/lib/glitchtip";
-+      };
-+
-       settings = lib.mkOption {
-         description = ''
-           Configuration of GlitchTip. See <https://glitchtip.com/documentation/install#configuration> for more information.
-@@ -189,7 +195,7 @@ in
-           StateDirectory = "glitchtip";
-           EnvironmentFile = cfg.environmentFiles;
-           WorkingDirectory = "${pkg}/lib/glitchtip";
--          BindPaths = [ "/var/lib/glitchtip/uploads:${pkg}/lib/glitchtip/uploads" ];
-+          BindPaths = [ "${cfg.stateDir}/uploads:${pkg}/lib/glitchtip/uploads" ];
- 
-           # hardening
-           AmbientCapabilities = "";
-@@ -281,7 +287,7 @@ in
- 
-     users.groups = lib.mkIf (cfg.group == "glitchtip") { glitchtip = { }; };
- 
--    systemd.tmpfiles.settings.glitchtip."/var/lib/glitchtip/uploads".d = { inherit (cfg) user group; };
-+    systemd.tmpfiles.settings.glitchtip."${cfg.stateDir}/uploads".d = { inherit (cfg) user group; };
- 
-     environment.systemPackages =
-       let
+If you would like to split `kanidm` from `kanidmWithSecretProvisioning`, then you should duplicate all the code.
+
+Think about it that way: You don't appear to want to be involved in `kanidmWithSecretProvisioning` anymore. But whenever you bump `kanidm`, there is a high change you regress `kanidmWithSecretProvisioning`. For example a patch may no longer apply and needs some work. By properly decoupling and duplicating all of this, you are able to move `kanidm` truly independently of `kanidmWithSecretProvisioning`.
+
+If you do want to keep them tied together, but maybe just a bit less than it was up until now, then you would establish a proper internal `.override` interface, which also doubles as a sort of contract between `kanidm` and `kanidmWithSecretProvisioning`.
