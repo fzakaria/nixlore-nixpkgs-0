@@ -1,15 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.roma: 1.5.1 -> 1.5.4
-Date: Sun, 31 Aug 2025 17:28:35 +0000
-Message-ID: <438963.c3240291967@nixpkgs.nixlore.dev>
-In-Reply-To: <438963@nixpkgs.nixlore.dev>
-References: <438963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.05] linux_6_15: remove, zfs: 2.3.3 -> 2.3.4, linux_6_12_hardened: v6.12.34-hardened1 -> v6.12.43-hardened1
+Date: Sun, 31 Aug 2025 17:35:29 +0000
+Message-ID: <438965.r3171728767@nixpkgs.nixlore.dev>
+In-Reply-To: <438965@nixpkgs.nixlore.dev>
+References: <438965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438963#issuecomment-3240291967
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438965#pullrequestreview-3171728767
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(torch seems broken on aarch64-darwin, so no check there)
+Approved.
+
+zfs backport looks good.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
