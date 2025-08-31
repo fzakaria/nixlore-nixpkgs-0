@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] yaziPlugins.recycle-bin: init at 1.0.0-unstable-2025-08-20
-Date: Sat, 30 Aug 2025 23:39:44 +0000
-Message-ID: <437770.c3239607580@nixpkgs.nixlore.dev>
-In-Reply-To: <437770@nixpkgs.nixlore.dev>
-References: <437770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kornia-rs: 0.1.2 -> 0.1.9
+Date: Sun, 31 Aug 2025 02:36:06 +0000
+Message-ID: <437771.rc2312192314@nixpkgs.nixlore.dev>
+In-Reply-To: <437771.rc2310383660@nixpkgs.nixlore.dev>
+References: <437771@nixpkgs.nixlore.dev> <437771.rc2310383660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437770#issuecomment-3239607580
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437771#discussion_r2312192314
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/kornia-rs/default.nix b/pkgs/development/python-modules/kornia-rs/default.nix
+> @@ -30,20 +30,25 @@ buildPythonPackage rec {
+>  
+>    buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+>  
+> -  cargoRoot = "py-kornia";
+> +  postUnpack = ''
+> +    cp -v ${./Cargo.lock} source/${cargoRoot}/Cargo.lock
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5820
+upstream might do it: https://github.com/kornia/kornia-rs/pull/97#issuecomment-3226515989
