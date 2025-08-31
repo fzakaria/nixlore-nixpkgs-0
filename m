@@ -1,27 +1,17 @@
-From: "mmfallacy" <mmfallacy@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/vim: fix instructions on vim-plugins-updater update
-Date: Sun, 31 Aug 2025 05:24:07 +0000
-Message-ID: <438307.rc2312257748@nixpkgs.nixlore.dev>
-In-Reply-To: <438307.rc2312142705@nixpkgs.nixlore.dev>
-References: <438307@nixpkgs.nixlore.dev> <438307.rc2312142705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: add requests socks support
+Date: Sun, 31 Aug 2025 05:40:48 +0000
+Message-ID: <438535.c3239792699@nixpkgs.nixlore.dev>
+In-Reply-To: <438535@nixpkgs.nixlore.dev>
+References: <438535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438307#discussion_r2312257748
-X-GitHub-Login: mmfallacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438535#issuecomment-3239792699
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -186,12 +186,17 @@ Alternatively, set the number of processes to a lower count to avoid rate-limiti
-> [...]
-> -nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater update "nvim-treesitter" "LazyVim"'
-> +nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater update "nvim-treesitter" "LazyVim" "mini.nvim" "mini-nvim"'
->  ```
->  
-> +The updater script accepts plugin arguments in different formats:
-> +
-> +- `"mini.nvim"` := The GitHub repository name, the raw plugin name, or the alias defined in `vim-plugin-names`.
-> +- `"mini-nvim"` := The normalized plugin name, which matches the attribute name generated in `generated.nix`
+> Maybe appending `++ requests.optional-dependencies.socks` is more obvious (since we are not using pysocks ourselves). Also, adding a comment about the reason for its inclusion might be useful.
 
-nothing in particular
+Sure. I didn't know that option existed. I'll replace it.
