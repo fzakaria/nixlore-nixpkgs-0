@@ -1,17 +1,17 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: fix build
-Date: Sun, 31 Aug 2025 04:36:24 +0000
-Message-ID: <438551.c3239750700@nixpkgs.nixlore.dev>
-In-Reply-To: <438551@nixpkgs.nixlore.dev>
-References: <438551@nixpkgs.nixlore.dev>
+Subject: Re: CI: Automatically notify/request review of maintainers for dependents affected by the addition of knownVulnerabilities
+Date: Sun, 31 Aug 2025 04:45:27 +0000
+Message-ID: <438368.c3239755643@nixpkgs.nixlore.dev>
+In-Reply-To: <438368@nixpkgs.nixlore.dev>
+References: <438368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438551#issuecomment-3239750700
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438368#issuecomment-3239755643
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The first commit in this PR is cherry-picked from #437778, it won't cause merge conflict.
+> Turns out that's wrong, because we continue to eval insecure packages. Thus we can't easily "see" these.
 
-There were further changes to #437778, so you may need an update despite no merge conflict. Thanks!
+Hmm, but we don’t for unfree packages, right? Why the divergence?
