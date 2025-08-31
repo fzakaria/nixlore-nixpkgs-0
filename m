@@ -1,12 +1,12 @@
 From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydra-check: add basic passthru.tests & drop redundant patch
-Date: Sun, 31 Aug 2025 06:10:39 +0000
-Message-ID: <435888.rc2312275828@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 06:22:46 +0000
+Message-ID: <435888.rc2312281985@nixpkgs.nixlore.dev>
 In-Reply-To: <435888.rc2312057669@nixpkgs.nixlore.dev>
 References: <435888@nixpkgs.nixlore.dev> <435888.rc2312057669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435888#discussion_r2312275828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435888#discussion_r2312281985
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +            echo "no internet access, aborting test"
 > +          fi
 
-> How do we differentiate a failure from not internet?
+Updated and force-pushed:
+- added a comment to explain this more clearly
+- instead of "aborting test", say "skipping test"
 
-A test failure would only happen if `hydra-check` on line 57 returns a non-zero exit code (and thus the derivation could not be built). This runs if and only if `curl hydra.nixos.org` succeeds, i.e. when we are able to confirm that internet access is available.
-
-> Also it is not that great to let the test fail on external factors.
-
-The test is fairly conservative, it only fails if: there is confirmed internet access AND `hydra-check` fails. The test actually passes when there is no internet.
+Diff here: https://github.com/NixOS/nixpkgs/compare/cef3f57fc00cd9b93450a3696ce068a82106c21c..3a7a71082278150574d567e2092ed3b48a6e42a1
