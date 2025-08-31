@@ -1,15 +1,15 @@
-From: "nguyenvinhlinh" <nguyenvinhlinh@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_16.nvidia_x11_latest_open
-Date: Sat, 30 Aug 2025 17:28:48 +0000
-Message-ID: <429624.c3239417021@nixpkgs.nixlore.dev>
-In-Reply-To: <429624@nixpkgs.nixlore.dev>
-References: <429624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix pkgsLLVM
+Date: Sun, 31 Aug 2025 06:27:56 +0000
+Message-ID: <429745.merged.1756621676@nixpkgs.nixlore.dev>
+In-Reply-To: <429745@nixpkgs.nixlore.dev>
+References: <429745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429624#issuecomment-3239417021
-X-GitHub-Login: nguyenvinhlinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429745
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On fedora 42, while updating to kernel `kernel-core-0:6.16.3-200.fc42.x86_64` with nvidia driver `570.153.02` . I also have the error. I am trying the latest version of nvidia driver (`NVIDIA-Linux-x86_64-580.76.05.run`), hope that it works. ...
+Merged into master as 27fcc80c3a8fe575d6db06d02d1bc1e40758f9e9.
