@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bup: 0.33.8 -> 0.33.9
-Date: Sun, 31 Aug 2025 13:00:27 +0000
-Message-ID: <438893.patch.38ca19b24bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <438893@nixpkgs.nixlore.dev>
-References: <438893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox: 142.0 -> 142.0.1
+Date: Sun, 31 Aug 2025 13:02:34 +0000
+Message-ID: <438757.merged.1756645354@nixpkgs.nixlore.dev>
+In-Reply-To: <438757@nixpkgs.nixlore.dev>
+References: <438757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438893/commits/38ca19b24bd48c13153e69cfc191248203bed4a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438757
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bu/bup/package.nix b/pkgs/by-name/bu/bup/package.nix
-index 61428214a04c..e5069e993889 100644
---- a/pkgs/by-name/bu/bup/package.nix
-+++ b/pkgs/by-name/bu/bup/package.nix
-@@ -15,7 +15,7 @@
- assert par2Support -> par2cmdline != null;
- 
- let
--  version = "0.33.8";
-+  version = "0.33.9";
- 
-   pythonDeps =
-     with python3.pkgs;
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-     repo = "bup";
-     owner = "bup";
-     rev = version;
--    hash = "sha256-FIIzD+7QUwNYhJQhOPzGQxjiSlMsnA6lahh/kn3eGrg=";
-+    hash = "sha256-MW4kScu81XW89W7WpvOj40+S8bG5QozN30Hfj4TsnX4=";
-   };
- 
-   buildInputs = [
+Merged into master as ec21d837ac78d9fead398b1985a368e2b3bb1d17.
