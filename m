@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.flask-babel: 4.0.0 -> 4.1.0
-Date: Sun, 31 Aug 2025 14:30:43 +0000
-Message-ID: <436306.merged.1756650643@nixpkgs.nixlore.dev>
-In-Reply-To: <436306@nixpkgs.nixlore.dev>
-References: <436306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.19.2 -> 0.19.3
+Date: Sun, 31 Aug 2025 16:18:43 +0000
+Message-ID: <436294.c3240251425@nixpkgs.nixlore.dev>
+In-Reply-To: <436294@nixpkgs.nixlore.dev>
+References: <436294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436294#issuecomment-3240251425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a66fb56f1058386d4b4652533b6cea26d5a17042.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5821
