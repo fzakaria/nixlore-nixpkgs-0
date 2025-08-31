@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qpoases: clean + 3.2.1 -> 3.2.2
-Date: Sun, 31 Aug 2025 23:29:33 +0000
-Message-ID: <438962.merged.1756682973@nixpkgs.nixlore.dev>
-In-Reply-To: <438962@nixpkgs.nixlore.dev>
-References: <438962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zssh: fix build failure
+Date: Sun, 31 Aug 2025 23:31:03 +0000
+Message-ID: <438996.merged.1756683063@nixpkgs.nixlore.dev>
+In-Reply-To: <438996@nixpkgs.nixlore.dev>
+References: <438996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438996
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47423786616977f495843e274ad17d2f742a65bb.
+Merged into master as ff804e6a9a3a733df3b505057dc3a73aa36a277d.
