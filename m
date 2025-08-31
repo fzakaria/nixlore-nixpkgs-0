@@ -1,27 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sun, 31 Aug 2025 16:53:35 +0000
-Message-ID: <438686.rc2312547415@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: workaround of release circle
+Date: Sun, 31 Aug 2025 16:53:36 +0000
+Message-ID: <438943.c3240271852@nixpkgs.nixlore.dev>
+In-Reply-To: <438943@nixpkgs.nixlore.dev>
+References: <438943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312547415
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438943#issuecomment-3240271852
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,14 @@ While this potentially can be understood by reading code, PR discussion or upstr
-> [...]
->  
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> -Many pull requests don't make sense as a single commit anyway.
-> +## Merge conventions
-> +
-> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [checkout the PR](https://cli.github.com/manual/gh_pr_checkout) and push directly to the contributor's branch before merging.
-> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
-> +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
+> WDYM they move tags?
 
-Yeah, I think if anything, we should just say something about how committers should be considerate of how contributors will feel about the changes force pushed to their branch, but given I'd hope committers are considerate of contributors' feelings in all situations, I don't know if it's even worth calling out here?
+mmm... This is what means. Robot pushes commits to [wrapper project](https://github.com/cucumber-sp/yandex-music-linux) upon updating package by Yandex and adds tags. Then maintainer fixes wrapper code (in case of some bugs) and moves release tag to new commit. This procedure brakes nixpkgs package build when it uses tag as `rev`.
