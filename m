@@ -1,17 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/memos: init module
-Date: Sat, 30 Aug 2025 17:40:16 +0000
-Message-ID: <426687.r3171126877@nixpkgs.nixlore.dev>
-In-Reply-To: <426687@nixpkgs.nixlore.dev>
-References: <426687@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 10:09:50 +0000
+Message-ID: <426687.rc2312387360@nixpkgs.nixlore.dev>
+In-Reply-To: <426687.rc2312025285@nixpkgs.nixlore.dev>
+References: <426687@nixpkgs.nixlore.dev> <426687.rc2312025285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#pullrequestreview-3171126877
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2312387360
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
+> @@ -0,0 +1,197 @@
+> [...]
+> +
+> +    user = lib.mkOption {
+> +      type = lib.types.str;
+> +      description = ''
+> +        The user to run Memos as.
+> +
+> +        ::: {.note}
+> +        If changing the default value, **You** are responsible of creating the corresponding user with {option}`users.users`.
 
-Looks good. Some minor feedback on some of the new code:
+You're totally right ! Fixed these in my current tree, will push them soon. English ain't my first language so apologies for these kind of writing errors !
