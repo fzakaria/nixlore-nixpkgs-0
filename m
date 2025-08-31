@@ -1,19 +1,17 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeekstd: 0.4.1 -> 0.4.2
-Date: Sun, 31 Aug 2025 17:55:58 +0000
-Message-ID: <438887.r3171733966@nixpkgs.nixlore.dev>
-In-Reply-To: <438887@nixpkgs.nixlore.dev>
-References: <438887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-libnuma: 1.2 -> 1.0
+Date: Sun, 31 Aug 2025 17:56:21 +0000
+Message-ID: <438918.r3171734057@nixpkgs.nixlore.dev>
+In-Reply-To: <438918@nixpkgs.nixlore.dev>
+References: <438918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438887#pullrequestreview-3171733966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438918#pullrequestreview-3171734057
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+`src` not updated
