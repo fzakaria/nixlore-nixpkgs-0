@@ -1,27 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Sun, 31 Aug 2025 20:27:44 +0000
-Message-ID: <438686.rc2312616789@nixpkgs.nixlore.dev>
-In-Reply-To: <438686.rc2312501460@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev> <438686.rc2312501460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.41-hardened1 -> v6.12.43-hardened1
+Date: Sun, 31 Aug 2025 20:28:33 +0000
+Message-ID: <438964.merged.1756672113@nixpkgs.nixlore.dev>
+In-Reply-To: <438964@nixpkgs.nixlore.dev>
+References: <438964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312616789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438964
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -526,8 +526,14 @@ While this potentially can be understood by reading code, PR discussion or upstr
-> [...]
->  
-> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
-> -Many pull requests don't make sense as a single commit anyway.
-> +## Merge conventions
-> +
-> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [checkout the PR](https://cli.github.com/manual/gh_pr_checkout) and push directly to the contributor's branch before merging.
-> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
-> +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
-
-I think so, and it's certainly important to note that it should be recorded what changes were made, since GitHub will garbage collect the old PR heads after a while, so it won't be possible to check.
+Merged into master as 64005cd8f29795220e266588e59fe9b2dc3f787f.
