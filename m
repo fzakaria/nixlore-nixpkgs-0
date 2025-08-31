@@ -1,53 +1,78 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qpoases: clean + 3.2.1 -> 3.2.2
-Date: Sun, 31 Aug 2025 17:04:33 +0000
-Message-ID: <438962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qpoases: clean
+Date: Sun, 31 Aug 2025 17:04:34 +0000
+Message-ID: <438962.patch.c8d7ba717cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <438962@nixpkgs.nixlore.dev>
+References: <438962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438962/commits/c8d7ba717cf00378b603bd6aacfc8d545bf6f4dd
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qp/qpoases/package.nix | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438962
-base-commit: cf350c17763e7ca7ad229faece79b0bed398adee
+diff --git a/pkgs/by-name/qp/qpoases/package.nix b/pkgs/by-name/qp/qpoases/package.nix
+index 42e442d4ff07..5724b703f4e0 100644
+--- a/pkgs/by-name/qp/qpoases/package.nix
++++ b/pkgs/by-name/qp/qpoases/package.nix
+@@ -1,9 +1,13 @@
+ {
+   lib,
+   stdenv,
++
+   fetchFromGitHub,
+-  fetchpatch,
++  nix-update-script,
++
+   cmake,
++
++  withShared ? (!stdenv.hostPlatform.isStatic),
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -13,30 +17,27 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "coin-or";
+     repo = "qpOASES";
+-    rev = "releases/${finalAttrs.version}";
++    tag = "releases/${finalAttrs.version}";
+     hash = "sha256-NWKwKYdXJD8lGorhTFWJmYeIhSCO00GHiYx+zHEJk0M=";
+   };
+ 
+-  patches = [
+-    # Allow building as shared library.
+-    # This was merged upstream, and can be removed on next version
+-    (fetchpatch {
+-      name = "shared-libs.patch";
+-      url = "https://github.com/coin-or/qpOASES/pull/109/commits/cb49b52c17e0b638c88ff92f4c59e347cd82a332.patch";
+-      hash = "sha256-6IoJHCFVCZpf3+Im1f64VwV5vj+bbbwCSF0vqpdd5Os=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" withShared)
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "releases/(.*)"
++    ];
++  };
++
+   meta = with lib; {
+     description = "Open-source C++ implementation of the recently proposed online active set strategy";
+     homepage = "https://github.com/coin-or/qpOASES";
+-    changelog = "https://github.com/coin-or/qpOASES/blob/${finalAttrs.src.rev}/VERSIONS.txt";
++    changelog = "https://github.com/coin-or/qpOASES/blob/${finalAttrs.src.tag}/VERSIONS.txt";
+     license = licenses.lgpl21;
+     maintainers = with maintainers; [ nim65s ];
+   };
