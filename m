@@ -1,55 +1,102 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dolphin: init
-Date: Sun, 31 Aug 2025 14:03:41 +0000
-Message-ID: <438914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dolphin: init
+Date: Sun, 31 Aug 2025 14:03:42 +0000
+Message-ID: <438914.patch.bf1c4288f8c3@nixpkgs.nixlore.dev>
+In-Reply-To: <438914@nixpkgs.nixlore.dev>
+References: <438914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438914/commits/bf1c4288f8c3312ae8396a040d5b39e0fd539015
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #409986
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/dolphin.nix            | 41 +++++++++++++++++++
+ .../services/desktop-managers/plasma6.nix     |  4 +-
+ 3 files changed, 43 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/modules/programs/dolphin.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438914
-base-commit: 8ac7590763ceb2546aa34e23be618ce6cbdff395
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d65241265b31..e06be92741ce 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -197,6 +197,7 @@
+   ./programs/digitalbitbox/default.nix
+   ./programs/direnv.nix
+   ./programs/dmrconfig.nix
++  ./programs/dolphin.nix
+   ./programs/droidcam.nix
+   ./programs/dublin-traceroute.nix
+   ./programs/ecryptfs.nix
+diff --git a/nixos/modules/programs/dolphin.nix b/nixos/modules/programs/dolphin.nix
+new file mode 100644
+index 000000000000..b86edd4800a1
+--- /dev/null
++++ b/nixos/modules/programs/dolphin.nix
+@@ -0,0 +1,41 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.dolphin;
++in
++{
++  meta = {
++    maintainers = lib.teams.kde.members;
++  };
++
++  options = {
++    programs.dolphin = {
++      enable = lib.mkEnableOption "Dolphin, the Plasma file manager";
++
++      package = lib.mkPackageOption pkgs "kdePackages.dolphin" {
++        default = [
++          "kdePackages"
++          "dolphin"
++        ];
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment = {
++      etc."xdg/menus/applications.menu".source =
++        "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
++
++      systemPackages = with pkgs; [
++        cfg.package
++        baloo-widgets # baloo information in Dolphin
++        dolphin-plugins
++      ];
++    };
++  };
++}
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index 529734bd503f..6a627b0587cf 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -160,9 +160,6 @@ in
+           kate
+           ktexteditor # provides elevated actions for kate
+           khelpcenter
+-          dolphin
+-          baloo-widgets # baloo information in Dolphin
+-          dolphin-plugins
+           spectacle
+           ffmpegthumbs
+           krdp
+@@ -253,6 +250,7 @@ in
+       serif = [ "Noto Serif" ];
+     };
+ 
++    programs.dolphin.enable = mkDefault true;
+     programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
+     programs.kde-pim.enable = mkDefault true;
+     programs.ssh.askPassword = mkDefault "${kdePackages.ksshaskpass.out}/bin/ksshaskpass";
