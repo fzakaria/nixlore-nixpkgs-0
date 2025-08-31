@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2025.8.20 -> 2025.8.27
-Date: Sun, 31 Aug 2025 14:39:00 +0000
-Message-ID: <438931.patch.f0cc7051c0fc@nixpkgs.nixlore.dev>
-In-Reply-To: <438931@nixpkgs.nixlore.dev>
-References: <438931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove packages with ehmry as upstream maintainer
+Date: Sun, 31 Aug 2025 14:39:43 +0000
+Message-ID: <438880.c3240191663@nixpkgs.nixlore.dev>
+In-Reply-To: <438880@nixpkgs.nixlore.dev>
+References: <438880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438931/commits/f0cc7051c0fc4e1077db61bb32b9e5771bc6d876
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438880#issuecomment-3240191663
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Removing the remaining references to the maintainer is the responsibility of the moderation-team and not the person who is banned.
 
-diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-index f2513130c129..9fc85eab1f96 100644
---- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-+++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "matrix-alertmanager-receiver";
--  version = "2025.8.20";
-+  version = "2025.8.27";
- 
-   src = fetchFromGitHub {
-     owner = "metio";
-     repo = "matrix-alertmanager-receiver";
-     tag = finalAttrs.version;
--    hash = "sha256-7mKpS80Iw35F+YiQujh80wGIjsxwcCEs8lDGLdq1v3U=";
-+    hash = "sha256-bJdJJM2Ok1fxMTM2JoZe0mBz3EB0py5ZQfk/7FqfCI0=";
-   };
- 
--  vendorHash = "sha256-Y43bmnY9E9Mq3yjJ5XO+Ox+jjUmD2IB+SYdyn4IeXE4=";
-+  vendorHash = "sha256-efnLovSd9oC5MO1DTs30GBNDY+r2Q1uD8dCdRqnVhCY=";
- 
-   env.CGO_ENABLED = "0";
- 
+@NixOS/moderation could I get some kind of confirmation here that ehmry is indeed blocked from the nixos org? If the next step is to remove them as a maintainer from all packages and the maintainer list, I can put up a PR.
