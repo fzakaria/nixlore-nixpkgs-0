@@ -1,31 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghunt: 2.3.3 -> 2.2.0
-Date: Sun, 31 Aug 2025 22:47:35 +0000
-Message-ID: <439019.patch.a91d7f8266d4@nixpkgs.nixlore.dev>
-In-Reply-To: <439019@nixpkgs.nixlore.dev>
-References: <439019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-json-widget: 2.0.1 -> 2.0.3
+Date: Sun, 31 Aug 2025 22:49:53 +0000
+Message-ID: <438837.c3240467525@nixpkgs.nixlore.dev>
+In-Reply-To: <438837@nixpkgs.nixlore.dev>
+References: <438837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439019/commits/a91d7f8266d4f26b174fe2bc29c8c1d0d08e1e26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438837#issuecomment-3240467525
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghunt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghunt/package.nix b/pkgs/by-name/gh/ghunt/package.nix
-index 0d2eb24d1b92..7d6c01d462ad 100644
---- a/pkgs/by-name/gh/ghunt/package.nix
-+++ b/pkgs/by-name/gh/ghunt/package.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ghunt";
--  version = "2.3.3";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438837`
+Commit: `8a2e09bd6155746274f66d7374e5d5ac8e376b01`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- froide (python313Packages.froide)
+- froide-govplan
+- froide-govplan.dist
+- froide.dist (python313Packages.froide.dist)
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.django-json-widget
+- python312Packages.django-json-widget.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-json-widget
+- python313Packages.django-json-widget.dist
