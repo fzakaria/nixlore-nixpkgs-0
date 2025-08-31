@@ -1,8 +1,8 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yandex-music: workaround of release circle
-Date: Sun, 31 Aug 2025 15:35:36 +0000
-Message-ID: <438943.closed.1756654536@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 15:35:39 +0000
+Message-ID: <438943.reopened.1756654539@nixpkgs.nixlore.dev>
 In-Reply-To: <438943@nixpkgs.nixlore.dev>
 References: <438943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
