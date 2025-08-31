@@ -1,30 +1,15 @@
-From: "miampf" <miampf@proton.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] novelwriter: support svg icons
-Date: Sun, 31 Aug 2025 18:49:24 +0000
-Message-ID: <438985.patch.93c74417d404@nixpkgs.nixlore.dev>
-In-Reply-To: <438985@nixpkgs.nixlore.dev>
-References: <438985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.loro: 1.5.4 -> 1.6.0
+Date: Sun, 31 Aug 2025 18:50:47 +0000
+Message-ID: <438968.merged.1756666247@nixpkgs.nixlore.dev>
+In-Reply-To: <438968@nixpkgs.nixlore.dev>
+References: <438968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438985/commits/93c74417d4044477644b70a8da0b3d3de4866d0f
-X-GitHub-Login: miampf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438968
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/novelwriter/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/no/novelwriter/package.nix b/pkgs/by-name/no/novelwriter/package.nix
-index 7ee3481f4fce..110cd23445d3 100644
---- a/pkgs/by-name/no/novelwriter/package.nix
-+++ b/pkgs/by-name/no/novelwriter/package.nix
-@@ -28,6 +28,7 @@ python3.pkgs.buildPythonApplication {
-   dependencies = with python3.pkgs; [
-     pyqt6
-     pyenchant
-+    qt6.qtsvg
-   ];
- 
-   # See setup/debian/install
+Merged into master as 8c662f16b997e3b49df63107df449d94b3058b61.
