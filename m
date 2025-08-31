@@ -1,55 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python313Packages.osc-lib: fix tests on darwin
-Date: Sun, 31 Aug 2025 01:32:01 +0000
-Message-ID: <438776.patch.d24d6449a0cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python313Packages.python-octaviaclient: do not mix python versions
+Date: Sun, 31 Aug 2025 01:32:02 +0000
+Message-ID: <438776.patch.73c350022156@nixpkgs.nixlore.dev>
 In-Reply-To: <438776@nixpkgs.nixlore.dev>
 References: <438776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438776/commits/d24d6449a0cf42fb70fd64b173ab5aedb1254e72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438776/commits/73c35002215601f5dff919f848408f8148f50494
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+openstackclient is the wrapped package which exposes the cli. For the
+python package we want to use python-openstackclient.
 ---
- pkgs/development/python-modules/osc-lib/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/python-octaviaclient/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
-index 7f66de96733c..4c58dffea4cf 100644
---- a/pkgs/development/python-modules/osc-lib/default.nix
-+++ b/pkgs/development/python-modules/osc-lib/default.nix
-@@ -11,6 +11,7 @@
+diff --git a/pkgs/development/python-modules/python-octaviaclient/default.nix b/pkgs/development/python-modules/python-octaviaclient/default.nix
+index 19a9ed79b428..950c3344c066 100644
+--- a/pkgs/development/python-modules/python-octaviaclient/default.nix
++++ b/pkgs/development/python-modules/python-octaviaclient/default.nix
+@@ -8,7 +8,6 @@
+   hacking,
+   keystoneauth1,
+   makePythonPath,
+-  openstackclient,
+   openstackdocstheme,
+   installer,
+   osc-lib,
+@@ -18,6 +17,7 @@
+   pbr,
+   pygments,
+   python-neutronclient,
++  python-openstackclient,
    requests,
    requests-mock,
    setuptools,
-+  stdenv,
-   stestr,
-   stevedore,
- }:
-@@ -27,8 +28,7 @@ buildPythonPackage rec {
-     hash = "sha256-P1f0wwtOo0LKbc3ay0Vh8GGi/2nRXcTr9JOByc2nlZY=";
-   };
- 
--  # fake version to make pbr.packaging happy and not reject it...
--  PBR_VERSION = version;
-+  env.PBR_VERSION = version;
- 
-   build-system = [
-     pbr
-@@ -51,7 +51,13 @@ buildPythonPackage rec {
-   ];
- 
-   checkPhase = ''
--    stestr run
-+    stestr run -e <(echo "
-+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      osc_lib.tests.test_shell.TestShellCli.test_shell_args_cloud_public
-+      osc_lib.tests.test_shell.TestShellCli.test_shell_args_precedence
-+      osc_lib.tests.test_shell.TestShellCliPrecedence.test_shell_args_precedence_1
-+      osc_lib.tests.test_shell.TestShellCliPrecedence.test_shell_args_precedence_2
-+    ''}")
-   '';
- 
-   pythonImportsCheck = [ "osc_lib" ];
+@@ -57,7 +57,7 @@ buildPythonPackage rec {
+     cliff
+     keystoneauth1
+     python-neutronclient
+-    openstackclient
++    python-openstackclient
+     osc-lib
+     oslo-serialization
+     oslo-utils
