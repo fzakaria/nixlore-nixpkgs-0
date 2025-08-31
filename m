@@ -1,49 +1,55 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Relms12345" <Relms12345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper-bridge-manager: add python3 runtime dependency
-Date: Sun, 31 Aug 2025 21:59:06 +0000
-Message-ID: <439014.patch.fdea13debab9@nixpkgs.nixlore.dev>
-In-Reply-To: <439014@nixpkgs.nixlore.dev>
-References: <439014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protonup-qt: 2.12.0 -> 2.13.0
+Date: Sun, 31 Aug 2025 22:00:15 +0000
+Message-ID: <439015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439014/commits/fdea13debab9b70afce0e6795046cbdecbe74090
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439015
+X-GitHub-Login: Relms12345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beeper-bridge-manager/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Diff: https://github.com/DavidoTek/ProtonUp-Qt/compare/v2.12.0...v2.13.0
 
-diff --git a/pkgs/by-name/be/beeper-bridge-manager/package.nix b/pkgs/by-name/be/beeper-bridge-manager/package.nix
-index 879143264f92..fa3abec3cbb2 100644
---- a/pkgs/by-name/be/beeper-bridge-manager/package.nix
-+++ b/pkgs/by-name/be/beeper-bridge-manager/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  makeWrapper,
-+  python3,
- }:
- 
- buildGoModule rec {
-@@ -15,8 +17,17 @@ buildGoModule rec {
-     hash = "sha256-bNnansZNshWp70LQQsa6+bS+LJxpCzdTkL2pX+ksrP0=";
-   };
- 
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-   vendorHash = "sha256-yTNUxwnulQ+WbHdQbeNDghH4RPXurQMIgKDyXfrMxG8=";
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/bbctl \
-+      --prefix PATH : ${python3}/bin
-+  '';
-+
-   meta = {
-     description = "Tool for running self-hosted bridges with the Beeper Matrix server";
-     homepage = "https://github.com/beeper/bridge-manager";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439015
+base-commit: 48fd4a37ef7249602eee35180ac04dd85d93c8c7
