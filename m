@@ -1,49 +1,19 @@
-From: "techknowlogick" <git@tklk.dev>
+From: "j-baker" <j-baker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault-bin: 1.20.2 -> 1.20.3
-Date: Sun, 31 Aug 2025 17:38:18 +0000
-Message-ID: <438972.patch.8af13b1251ff@nixpkgs.nixlore.dev>
-In-Reply-To: <438972@nixpkgs.nixlore.dev>
-References: <438972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fancontrol: harden systemd service
+Date: Sun, 31 Aug 2025 17:39:04 +0000
+Message-ID: <438772.c3240297089@nixpkgs.nixlore.dev>
+In-Reply-To: <438772@nixpkgs.nixlore.dev>
+References: <438772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438972/commits/8af13b1251ff261d26ec9c22cb6dd2c2944b5364
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438772#issuecomment-3240297089
+X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hashicorp/vault/blob/v1.20.3/CHANGELOG.md
----
- pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+I think it will fail, but not for that reason. ReadWritePaths does not change the data available to the service, only the paths that can be written to, so a path written to by nvidia-smi and read by fancontrol should be free and clear. I could have chrotted the service to reduce access even more, but felt this would be likely to start causing issues with setups like yours.
 
-diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
-index 7649792581a7..0c12e09eb137 100644
---- a/pkgs/by-name/va/vault-bin/package.nix
-+++ b/pkgs/by-name/va/vault-bin/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.20.2";
-+  version = "1.20.3";
- 
-   src =
-     let
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-Ea+GaukEEd02SzZYe+bzu8EWNPc5XxUVs3qZkF2ry6s=";
--        aarch64-linux = "sha256-Q1n57tUIaPdg++fr2NREv0hsApJdRqyfs/qEHiyst7Y=";
--        i686-linux = "sha256-8V/2Dm6F799fBhuPyUrdu6e7KDmr6SYxU74wRXCRobs=";
--        x86_64-darwin = "sha256-Yuaon05IXauU61xOqAh97DtlKhIQ05qt+Str5JXleHE=";
--        aarch64-darwin = "sha256-wTTEIeoKDNDenhMzwXtldjsz13jvrDY4eOuPFjSyE4Q=";
-+        x86_64-linux = "sha256-3IE0WJ3JmzeUwC6OcorebHOD858SKiBR2Rv6KhKewXU=";
-+        aarch64-linux = "sha256-DsqOf3yeOz3SI+CCvS2KcCJ6k18o4H+LI1Z39i9ezb0=";
-+        i686-linux = "sha256-ONrB+Gwm0dMAK8lvCg5ljC2KApkugA8zX9HcmV0QzFM=";
-+        x86_64-darwin = "sha256-cbxdyuLhc8+Ux2ZOX1zncsP2KGqWruuno/Yzct/cyII=";
-+        aarch64-darwin = "sha256-zWuI+KFNyqoxnEKI25N4igXnXjoz+AXMU1WgGDKyfog=";
-       };
-     in
-     fetchzip {
+However, I've also specified PrivateTmp = true (which helps reduce the blast radius of issues like [this](https://lix.systems/blog/2025-06-24-lix-cves/)), and this setting _will_ make that file be unavailable for FanControl.
+
+Would a reasonable solution for your use case be to write the file into a different place?
