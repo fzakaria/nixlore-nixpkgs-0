@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: music-assistant: unable to use librespotify due to upstream using a custom fork
-Date: Sat, 30 Aug 2025 22:08:13 +0000
-Message-ID: <436670.c3239574378@nixpkgs.nixlore.dev>
-In-Reply-To: <436670@nixpkgs.nixlore.dev>
-References: <436670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastnetmon-advanced: 2.0.371 -> 2.0.372
+Date: Sun, 31 Aug 2025 09:02:58 +0000
+Message-ID: <436727.c3239934321@nixpkgs.nixlore.dev>
+In-Reply-To: <436727@nixpkgs.nixlore.dev>
+References: <436727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436670#issuecomment-3239574378
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436727#issuecomment-3239934321
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have the energy to maintain librespot-mass. I don't use spotify.
+Successfully created backport PR for `release-25.05`:
+- #438834
