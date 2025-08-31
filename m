@@ -1,79 +1,55 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.loro: 1.5.4 -> 1.6.0
-Date: Sun, 31 Aug 2025 19:02:22 +0000
-Message-ID: <438968.c3240346617@nixpkgs.nixlore.dev>
-In-Reply-To: <438968@nixpkgs.nixlore.dev>
-References: <438968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rectangle: 0.89 -> 0.90
+Date: Sun, 31 Aug 2025 19:02:37 +0000
+Message-ID: <438988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438968#issuecomment-3240346617
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438988
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/rxhanson/Rectangle/releases/tag/v0.90
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 438968`
-Commit: [`044c124f25d963656a46799b36cb93cd7ccebb87`](https://github.com/NixOS/nixpkgs/commit/044c124f25d963656a46799b36cb93cd7ccebb87) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/044c124f25d963656a46799b36cb93cd7ccebb87..pull/438968/head))
-Merge: [`be42fe1d4959c08b6b71018e0eb6bbf9b424c7e8`](https://github.com/NixOS/nixpkgs/commit/be42fe1d4959c08b6b71018e0eb6bbf9b424c7e8)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17360920894
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- marimo (python313Packages.marimo)
-- marimo.dist (python313Packages.marimo.dist)
-- python312Packages.loro
-- python312Packages.loro.dist
-- python312Packages.marimo
-- python312Packages.marimo.dist
-- python313Packages.loro
-- python313Packages.loro.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- marimo (python313Packages.marimo)
-- marimo.dist (python313Packages.marimo.dist)
-- python312Packages.loro
-- python312Packages.loro.dist
-- python312Packages.marimo
-- python312Packages.marimo.dist
-- python313Packages.loro
-- python313Packages.loro.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- marimo (python313Packages.marimo)
-- marimo.dist (python313Packages.marimo.dist)
-- python312Packages.loro
-- python312Packages.loro.dist
-- python312Packages.marimo
-- python312Packages.marimo.dist
-- python313Packages.loro
-- python313Packages.loro.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- marimo (python313Packages.marimo)
-- marimo.dist (python313Packages.marimo.dist)
-- python312Packages.loro
-- python312Packages.loro.dist
-- python312Packages.marimo
-- python312Packages.marimo.dist
-- python313Packages.loro
-- python313Packages.loro.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/438988
+base-commit: 88abe9ea3fc8538dd4eb484b4e552c85997f610b
