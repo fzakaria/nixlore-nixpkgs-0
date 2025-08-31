@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ase: 3.25.0-unstable-2025-06-24 -> 3.26.0
-Date: Sun, 31 Aug 2025 17:28:21 +0000
-Message-ID: <437438.closed.1756661301@nixpkgs.nixlore.dev>
-In-Reply-To: <437438@nixpkgs.nixlore.dev>
-References: <437438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argyllcms: 3.4.0 -> 3.4.1
+Date: Sun, 31 Aug 2025 17:31:04 +0000
+Message-ID: <437459.r3171727717@nixpkgs.nixlore.dev>
+In-Reply-To: <437459@nixpkgs.nixlore.dev>
+References: <437459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437438
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437459#pullrequestreview-3171727717
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
