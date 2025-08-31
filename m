@@ -1,10 +1,12 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grafana: don't set X-XSS-Protection anymore
-Date: Sun, 31 Aug 2025 13:25:28 +0000
-Message-ID: <438903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grafana: don't set X-XSS-Protection anymore
+Date: Sun, 31 Aug 2025 13:25:29 +0000
+Message-ID: <438903.patch.409107d2f5f3@nixpkgs.nixlore.dev>
+In-Reply-To: <438903@nixpkgs.nixlore.dev>
+References: <438903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438903/commits/409107d2f5f3abbc5ea5f6414902948776e9954d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,49 +23,32 @@ The OWASP recommentation[1] is:
 > behavior of the browser handling the response. Please use
 > Content-Security-Policy instead.
 
-Hence, we turn this off, diverging from the upstream defaults here. An upstream issue has been opened[2].
+Hence, we turn this off, diverging from the upstream defaults here. An
+upstream issue has been opened[2].
 
 [1] https://owasp.org/www-project-secure-headers/#x-xss-protection
 [2] https://github.com/grafana/grafana/issues/110369
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/monitoring/grafana.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438903
-base-commit: 70ec3948a7f996d279bd77c66420027268b98aeb
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 2d84636d436a..8a849ad4022b 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -985,10 +985,13 @@ in
+ 
+             x_xss_protection = mkOption {
+               description = ''
+-                Set to `false` to disable the `X-XSS-Protection` header,
++                Set to `true` to enable the `X-XSS-Protection` header,
+                 which tells browsers to stop pages from loading when they detect reflected cross-site scripting (XSS) attacks.
++
++                __Note:__ this is the default in Grafana, it's turned off here
++                since it's [recommended to not use this header anymore](https://owasp.org/www-project-secure-headers/#x-xss-protection).
+               '';
+-              default = true;
++              default = false;
+               type = types.bool;
+             };
+ 
