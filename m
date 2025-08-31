@@ -1,19 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vale-ls: 0.3.8 -> 0.4.0
-Date: Sun, 31 Aug 2025 21:53:16 +0000
-Message-ID: <438645.r3171810813@nixpkgs.nixlore.dev>
-In-Reply-To: <438645@nixpkgs.nixlore.dev>
-References: <438645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-recursive-crawl: init at 0.2.3
+Date: Sun, 31 Aug 2025 21:53:47 +0000
+Message-ID: <439005.rc2312645477@nixpkgs.nixlore.dev>
+In-Reply-To: <439005.rc2312637251@nixpkgs.nixlore.dev>
+References: <439005@nixpkgs.nixlore.dev> <439005.rc2312637251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438645#pullrequestreview-3171810813
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439005#discussion_r2312645477
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/colcon-recursive-crawl/default.nix b/pkgs/development/python-modules/colcon-recursive-crawl/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  ];
+> +
+> +  disabledTestPaths = [
+> +    # Skip the linter tests that require additional dependencies
+> +    "test/test_flake8.py"
+> +  ];
+> +
+> +  # Fix: Use underscores instead of hyphens for the Python module name
 
-Just a doc change upstream. Derivation changes LGTM.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+flake 8 tests doesn't work, because the linter version in nixpkgs is higher than the version, the colcon team uses
