@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: trim some leaves from KF5
-Date: Sat, 30 Aug 2025 20:19:32 +0000
-Message-ID: <435812.c3239522137@nixpkgs.nixlore.dev>
-In-Reply-To: <435812@nixpkgs.nixlore.dev>
-References: <435812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sphinxcontrib-images: 0.9.4 -> 1.0.1
+Date: Sun, 31 Aug 2025 00:48:38 +0000
+Message-ID: <436042.merged.1756601318@nixpkgs.nixlore.dev>
+In-Reply-To: <436042@nixpkgs.nixlore.dev>
+References: <436042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435812#issuecomment-3239522137
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436042
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh my bad, I was talking as if Qt7 were 2 years in the future, but it sounds more like 5+ from the track record. My suggestion does indeed sound silly in that context.
-
-LibreOffice changes look good then, thanks!
+Merged into master as fd22603272674f9245b51074c9550efc54db1586.
