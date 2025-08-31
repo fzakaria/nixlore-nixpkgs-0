@@ -1,58 +1,34 @@
-From: "kleha-tc" <kleha-tc@users.noreply.github.com>
+From: "kleha" <rm23081b@st.omu.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SunVox: Fix hash, update archive URL
-Date: Sun, 31 Aug 2025 18:09:38 +0000
-Message-ID: <438979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sunvox: Fix hash, update archive URL
+Date: Sun, 31 Aug 2025 18:09:39 +0000
+Message-ID: <438979.patch.14aa64b0d6c5@nixpkgs.nixlore.dev>
+In-Reply-To: <438979@nixpkgs.nixlore.dev>
+References: <438979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438979/commits/14aa64b0d6c55a93902f6b0f1488bb186ebe7bf9
 X-GitHub-Login: kleha-tc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I updated the `sha256` hash for SunVox binary to match the latest upstream release.
-I verified that the package builds successfully via `nix-build -A sunvox`, and confirmed that the resulting binary launches without errors and displays the GUI successfully.
-No changes were made to the build inputs or dependencies.
-No tests added, as this is a simple hash update.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/sunvox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438979
-base-commit: 99c050020cfa4331b7cd6ee2eb070f581f7782d3
+diff --git a/pkgs/by-name/su/sunvox/package.nix b/pkgs/by-name/su/sunvox/package.nix
+index 59d6d14c7710..5759285e91d7 100644
+--- a/pkgs/by-name/su/sunvox/package.nix
++++ b/pkgs/by-name/su/sunvox/package.nix
+@@ -33,9 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
+     urls = [
+       "https://www.warmplace.ru/soft/sunvox/sunvox-${finalAttrs.version}.zip"
+       # Upstream removes downloads of older versions, please save bumped versions to archive.org
+-      "https://web.archive.org/web/20241215075639/https://www.warmplace.ru/soft/sunvox/sunvox-${finalAttrs.version}.zip"
++      "https://web.archive.org/web/20250831231045/https://www.warmplace.ru/soft/sunvox/sunvox-${finalAttrs.version}.zip"
+     ];
+-    hash = "sha256-RmGqko1OLkQb0Oeydpfy4wxzp6iz2MpS7R22d4qjEaE=";
++    hash = "sha256-4GcSNu6ikAGNcPWz5ghrL78U6xrcIUqjFabs26LACRM=";
+   };
+ 
+   nativeBuildInputs =
