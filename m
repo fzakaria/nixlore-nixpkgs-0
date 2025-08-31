@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildMozillaMach: use nss-esr (3.112.x) for 140esr (and older)
-Date: Sun, 31 Aug 2025 06:24:26 +0000
-Message-ID: <436130.closed.1756621466@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 06:24:27 +0000
+Message-ID: <436130.reopened.1756621467@nixpkgs.nixlore.dev>
 In-Reply-To: <436130@nixpkgs.nixlore.dev>
 References: <436130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
