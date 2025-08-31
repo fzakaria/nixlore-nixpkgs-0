@@ -1,76 +1,55 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib/types: either type doesn't fail on mismatching types (freeformType only)
-Date: Sun, 31 Aug 2025 07:20:10 +0000
-Message-ID: <438825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keyguard: 1.13.0 -> 1.14.1
+Date: Sun, 31 Aug 2025 07:28:38 +0000
+Message-ID: <438826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438825
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438826
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Checking is not performed with `either` used in `feeformType`
+fixes:#438556
 
-> [!NOTE]
-> If you are viewing this because of a warning/abort during module evaluation this very likely means
-> That a module uses an ill-typed `freeformType` that falls under this category.
-> If you are the maintainer of that module please consider fixing its `freeformType`
->
+## Things done
 
-In fact no type performs `check` when beeing used as `freeformType` this is by design of `freeformType`
-(cc @infinisil i am not sure if this intentional)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-This issue is however only about documenting the problem of `types.either`, because this type is widely used in freeformType and people need to know how to use it properly in conjunction with freeformType
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Current messages, that indicate this exact problem:
-
-1.  ```
-    (t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type.
-    ```
-2. ```
-    evaluation warning: See https://github.com/NixOS/nixpkgs/issues/438825. If you are the maintainer of this module please fix the following issue:
-    The option `services.printing.cups-pdf.instances.pdf.settings` is neither a value of type `signed integer or string or absolute path`   nor `package`, Definition values:
-    - In `example.nix':
-      {
-        UserUMask = "0033"; 
-      }
-    ```
-### Root cause and possible fix
-
-Given a nixos module:
-```nix
-{
-   freeformType = either string int;
-
-   options.x = mkOption { ... }; 
-}
-```
-When the user defines a value for any of the "freeformOptions", which is anything not having an explicit option.
-```nix
-{
-   freeformType = either string int;
-   options.x = mkOption { ... }; 
-
-   config.foo = 12; # <- Has no option, so it is merged using 'freeformType'
-}
-```
-The value `{ foo = 12; }`
-Has type `attrsOf int` which doesnt match `int` nor `string`.
-
-This fails to check, and behaves equivalent to `types.raw` (return the first definition, error if defined multiple times)
-
-#### Fix: prefix the `freeformType` with `attrsOf`
-
-In general freeformType should always be `attrsOf`
-```diff
- {
--  freeformType = either string int;
-+ freeformType = attrsOf (either string int);
-   config.foo = 12;
- }
-```
-Alternatively a different type that is equivalent (type of attribute set) can be used.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/438825
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/438826
+base-commit: 3e7cea45a210c1137b34b31e30646d9e85d1ca28
