@@ -1,76 +1,72 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos/bookstack: Updated to accommodate passwordless login for mysql
-Date: Sun, 31 Aug 2025 14:25:26 +0000
-Message-ID: <438927.patch.76fa4530afdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] nixosTests.bookstack: Updated to also test passwordless login for mysql
+Date: Sun, 31 Aug 2025 14:25:27 +0000
+Message-ID: <438927.patch.887cb1570b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <438927@nixpkgs.nixlore.dev>
 References: <438927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438927/commits/76fa4530afdd8b49376d4de3408a0f0ee90f0f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438927/commits/887cb1570b5b5f1508ad82ea07b99ce26b41bad5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cab80254706561a96a9d4625c07a4cccc89c2fac)
+(cherry picked from commit 5fba2ce2a9782c8acc896d31b8ab974504db30fa)
 ---
- nixos/modules/services/web-apps/bookstack.nix | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ nixos/tests/bookstack.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-index fe28e2ac40fc..f03354449b96 100644
---- a/nixos/modules/services/web-apps/bookstack.nix
-+++ b/nixos/modules/services/web-apps/bookstack.nix
-@@ -16,9 +16,13 @@ let
+diff --git a/nixos/tests/bookstack.nix b/nixos/tests/bookstack.nix
+index a0c9b39c1c0e..59924e0395ee 100644
+--- a/nixos/tests/bookstack.nix
++++ b/nixos/tests/bookstack.nix
+@@ -1,12 +1,14 @@
+ { pkgs, ... }:
  
-   artisan = "${cfg.package}/artisan";
+ let
+-  db-pass = "Test2Test2";
+   app-key = "TestTestTestTestTestTestTestTest";
+ in
+ {
+   name = "bookstack";
+-  meta.maintainers = [ pkgs.lib.maintainers.savyajha ];
++  meta = {
++    maintainers = [ pkgs.lib.maintainers.savyajha ];
++    platforms = pkgs.lib.platforms.linux;
++  };
  
--  env-file-values = lib.attrsets.mapAttrs' (
--    n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v
--  ) (lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings);
-+  env-file-values =
-+    lib.attrsets.mapAttrs' (n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v)
-+      (
-+        lib.attrsets.filterAttrs (n: v: !builtins.isNull v) (
-+          lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings
-+        )
-+      );
-   env-nonfile-values = lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings;
- 
-   bookstack-maintenance = pkgs.writeShellScript "bookstack-maintenance.sh" ''
-@@ -132,12 +136,15 @@ in
-       "database"
-       "user"
-     ] "Use services.bookstack.settings.DB_USERNAME instead.")
--    (lib.mkRemovedOptionModule [
--      "services"
--      "bookstack"
--      "database"
--      "createLocally"
--    ] "This option is deprecated. Please create your database manually.")
-+    (lib.mkRemovedOptionModule
-+      [
-+        "services"
+   nodes.bookstackMysql = {
+     services.bookstack = {
+@@ -19,7 +21,6 @@ in
+         SITE_OWNER = "mail@example.com";
+         DB_DATABASE = "bookstack";
+         DB_USERNAME = "bookstack";
+-        DB_PASSWORD_FILE = pkgs.writeText "mysql-pass" db-pass;
+         DB_SOCKET = "/run/mysqld/mysqld.sock";
+       };
+     };
+@@ -27,12 +28,18 @@ in
+     services.mysql = {
+       enable = true;
+       package = pkgs.mariadb;
+-      initialScript = pkgs.writeText "bookstack-init.sql" ''
+-        create database bookstack DEFAULT CHARACTER SET utf8mb4;
+-        create user 'bookstack'@'localhost' identified by '${db-pass}';
+-        grant all on bookstack.* to 'bookstack'@'localhost';
+-      '';
+       settings.mysqld.character-set-server = "utf8mb4";
++      ensureDatabases = [
 +        "bookstack"
-+        "database"
-+        "createLocally"
-+      ]
-+      "This option is deprecated. Please create your database manually or use services.mysql.ensureDatabases and services.mysql.ensureUsers."
-+    )
-     (lib.mkRemovedOptionModule [
-       "services"
-       "bookstack"
-@@ -281,11 +288,12 @@ in
-             '';
-           };
-           DB_PASSWORD_FILE = lib.mkOption {
--            type = lib.types.path;
-+            type = lib.types.nullOr lib.types.path;
-             description = ''
-               The file containing your mysql/mariadb database password.
-             '';
-             example = "/var/secrets/bookstack-mysql-pass.txt";
-+            default = null;
-           };
-           APP_KEY_FILE = lib.mkOption {
-             type = lib.types.path;
++      ];
++      ensureUsers = [
++        {
++          name = "bookstack";
++          ensurePermissions = {
++            "bookstack.*" = "ALL PRIVILEGES";
++          };
++        }
++      ];
+     };
+   };
+ 
