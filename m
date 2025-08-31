@@ -1,26 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vigra: 1.12.1 -> 1.12.2
-Date: Sun, 31 Aug 2025 07:37:45 +0000
-Message-ID: <438583.r3171471449@nixpkgs.nixlore.dev>
-In-Reply-To: <438583@nixpkgs.nixlore.dev>
-References: <438583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: rename to river-classic, 0.3.11 -> 0.3.12
+Date: Sun, 31 Aug 2025 07:37:46 +0000
+Message-ID: <438738.r3171471459@nixpkgs.nixlore.dev>
+In-Reply-To: <438738@nixpkgs.nixlore.dev>
+References: <438738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438583#pullrequestreview-3171471449
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438738#pullrequestreview-3171471459
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-
-Checked:
-- Diff
-- Building `vigra` and dependent packages, build log glanced.
-- `vigra.updateScript`
-- Source hash (with `nix-prefetch-github`)
-- `lib.maintainers.kyehn.githubId`
-
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
