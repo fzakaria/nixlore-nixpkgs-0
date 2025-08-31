@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: add wrapper helper
+Subject: Re: [PATCH 0/3] python313Packages.pysam: 0.22.1-unstable-2024-10-30 -> 0.23.3
 Date: Sun, 31 Aug 2025 21:04:48 +0000
-Message-ID: <438728.rc2312627448@nixpkgs.nixlore.dev>
-In-Reply-To: <438728.rc2312191197@nixpkgs.nixlore.dev>
-References: <438728@nixpkgs.nixlore.dev> <438728.rc2312191197@nixpkgs.nixlore.dev>
+Message-ID: <438849.c3240410567@nixpkgs.nixlore.dev>
+In-Reply-To: <438849@nixpkgs.nixlore.dev>
+References: <438849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438728#discussion_r2312627448
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438849#issuecomment-3240410567
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-> @@ -1,60 +1,96 @@
-> [...]
-> +
-> +      installShellCompletion --cmd tv \
-> +        television/utils/shell/completion.bash \
-> +        television/utils/shell/completion.fish \
-> +        television/utils/shell/completion.zsh
-> +
-> +      mkdir -p "$share/share"
-> +      cp -r cable/unix "$share/share"
-
-I'll submit a patch upstream to see if we can get a "default" cable dir via envars. The main motivation I had for vendoring it wasn't reproducibility, but ensuring that television "just works" when a user runs something like `, tv files`, and not having to download the cables first.
+I believe yours is more comprehensive, my PR just adds nix-update-script on top. I suggested changes above accordingly. I also put my PR in draft, so please go ahead with this one.
