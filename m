@@ -1,63 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python313Packages.oslo-concurrency: fetch from GitHub
-Date: Sun, 31 Aug 2025 01:31:58 +0000
-Message-ID: <438776.patch.a2c6c6a02761@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python313Packages.oslo-concurrency: enable tests again, disable hanging tests
+Date: Sun, 31 Aug 2025 01:31:59 +0000
+Message-ID: <438776.patch.6e396391d350@nixpkgs.nixlore.dev>
 In-Reply-To: <438776@nixpkgs.nixlore.dev>
 References: <438776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438776/commits/a2c6c6a027610f682e21b0744608c4db93b455f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438776/commits/6e396391d350d0c43443f12ae14d45c7a394c7ed
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-concurrency/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/oslo-concurrency/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/oslo-concurrency/default.nix b/pkgs/development/python-modules/oslo-concurrency/default.nix
-index f64d6e7cdddf..80cb37c8c2d4 100644
+index 80cb37c8c2d4..6d85d1349e5a 100644
 --- a/pkgs/development/python-modules/oslo-concurrency/default.nix
 +++ b/pkgs/development/python-modules/oslo-concurrency/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   bash,
-   coreutils,
-   debtcollector,
-@@ -24,17 +24,14 @@ buildPythonPackage rec {
-   version = "7.2.0";
-   pyproject = true;
+@@ -52,9 +52,6 @@ buildPythonPackage rec {
+     pbr
+   ];
  
--  src = fetchPypi {
--    pname = "oslo_concurrency";
--    inherit version;
--    hash = "sha256-Fg6BTIVJ9qRk53oEJl7ZltWBvdP9O9Tr8xHTRGu34ao=";
-+  src = fetchFromGitHub {
-+    owner = "openstack";
-+    repo = "oslo.concurrency";
-+    tag = version;
-+    hash = "sha256-72KatSWTCx4hyUel2Fu5yiqrdYveRGruvJDWWo1hkIk=";
-   };
- 
-   postPatch = ''
--    # only a small portion of the listed packages are actually needed for running the tests
--    # so instead of removing them one by one remove everything
--    rm test-requirements.txt
+-  # tests hang for unknown reason and time the build out
+-  doCheck = false;
 -
-     substituteInPlace oslo_concurrency/tests/unit/test_processutils.py \
-       --replace-fail "/bin/bash" "${bash}/bin/bash" \
-       --replace-fail "/usr/bin/true" "${coreutils}/bin/true" \
-@@ -42,6 +39,8 @@ buildPythonPackage rec {
-       --replace-fail "/usr/bin/env" "${coreutils}/bin/env"
+   nativeCheckInputs = [
+     eventlet
+     fixtures
+@@ -70,6 +67,8 @@ buildPythonPackage rec {
+     stestr run -e <(echo "
+     oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_fair_lock_with_spawn
+     oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_fair_lock_with_spawn_n
++    oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_lock_with_spawn
++    oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_lock_with_spawn_n
+     ")
    '';
  
-+  env.PBR_VERSION = version;
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
