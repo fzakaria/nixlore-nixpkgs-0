@@ -1,55 +1,69 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/home-assistant: set permission for input devices
-Date: Sun, 31 Aug 2025 10:01:15 +0000
-Message-ID: <438846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/home-assistant: set permission for input devices
+Date: Sun, 31 Aug 2025 10:01:16 +0000
+Message-ID: <438846.patch.4a6c2ff4a08a@nixpkgs.nixlore.dev>
+In-Reply-To: <438846@nixpkgs.nixlore.dev>
+References: <438846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438846/commits/4a6c2ff4a08a7dcf0b7574bdebac79133f68771a
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Currently only keyboard_remote uses evdev.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../home-automation/home-assistant.nix        | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/438846
-base-commit: 58b0870c75b8535992838d30e02853c67e848cb6
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 1c8e65a352f2..dc1900f52c1e 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -868,6 +868,10 @@ in
+             "amshan"
+             "benqprojector"
+           ];
++          componentsUsingInputDevices = [
++            # Components that require access to input devices (/dev/input/*)
++            "keyboard_remote"
++          ];
+         in
+         {
+           ExecStart = escapeSystemdExecArgs (
+@@ -898,13 +902,15 @@ in
+           # Hardening
+           AmbientCapabilities = capabilities;
+           CapabilityBoundingSet = capabilities;
+-          DeviceAllow = (
++          DeviceAllow =
+             optionals (any useComponent componentsUsingSerialDevices) [
+               "char-ttyACM rw"
+               "char-ttyAMA rw"
+               "char-ttyUSB rw"
+             ]
+-          );
++            ++ optionals (any useComponent componentsUsingInputDevices) [
++              "char-input rw"
++            ];
+           DevicePolicy = "closed";
+           LockPersonality = true;
+           MemoryDenyWriteExecute = true;
+@@ -946,9 +952,13 @@ in
+           RestrictNamespaces = true;
+           RestrictRealtime = true;
+           RestrictSUIDSGID = true;
+-          SupplementaryGroups = optionals (any useComponent componentsUsingSerialDevices) [
+-            "dialout"
+-          ];
++          SupplementaryGroups =
++            optionals (any useComponent componentsUsingSerialDevices) [
++              "dialout"
++            ]
++            ++ optionals (any useComponent componentsUsingInputDevices) [
++              "input"
++            ];
+           SystemCallArchitectures = "native";
+           SystemCallFilter = [
+             "@system-service"
