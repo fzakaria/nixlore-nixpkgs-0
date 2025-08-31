@@ -1,19 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.22.0 -> 1.23.0
-Date: Sun, 31 Aug 2025 19:34:11 +0000
-Message-ID: <437255.r3171769050@nixpkgs.nixlore.dev>
-In-Reply-To: <437255@nixpkgs.nixlore.dev>
-References: <437255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supernovas: init at 1.5.0
+Date: Sun, 31 Aug 2025 21:27:15 +0000
+Message-ID: <437400.c3240426440@nixpkgs.nixlore.dev>
+In-Reply-To: <437400@nixpkgs.nixlore.dev>
+References: <437400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437255#pullrequestreview-3171769050
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437400#issuecomment-3240426440
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+I've managed to rewrite the build system for this library in cmake, which will make it quite a bit easier to consume (not just for nix, but for other packagers). That'll take a bit to land, so if you don't mind checking out #438803 @Iamanaws as that'll be an optional dep for this in the meantime, I'd appreciate it.
