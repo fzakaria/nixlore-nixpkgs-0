@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: use nss-esr (3.112.x) for 140esr (and older)
-Date: Sun, 31 Aug 2025 06:25:45 +0000
-Message-ID: <436130.c3239816756@nixpkgs.nixlore.dev>
-In-Reply-To: <436130@nixpkgs.nixlore.dev>
-References: <436130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_15: remove
+Date: Sun, 31 Aug 2025 09:08:56 +0000
+Message-ID: <436253.merged.1756631336@nixpkgs.nixlore.dev>
+In-Reply-To: <436253@nixpkgs.nixlore.dev>
+References: <436253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436130#issuecomment-3239816756
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436253
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt: you only did nss upgrade, but not the other commit in my PR.  I assume we still want that.
+Merged into master as 1c5996808e0cb37a44a8b47b0eafefb996c372c3.
