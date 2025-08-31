@@ -1,23 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.licenses: do some cleanup
-Date: Sun, 31 Aug 2025 10:38:33 +0000
-Message-ID: <438617.rc2312397399@nixpkgs.nixlore.dev>
-In-Reply-To: <438617.patch.7efb7bee708c@nixpkgs.nixlore.dev>
-References: <438617@nixpkgs.nixlore.dev> <438617.patch.7efb7bee708c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.evdi: Fix flags
+Date: Sun, 31 Aug 2025 10:40:00 +0000
+Message-ID: <438688.rc2312397944@nixpkgs.nixlore.dev>
+In-Reply-To: <438688.patch.730705214582@nixpkgs.nixlore.dev>
+References: <438688@nixpkgs.nixlore.dev> <438688.patch.730705214582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438617#discussion_r2312397399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438688#discussion_r2312397944
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -650,11 +650,6 @@ lib.mapAttrs mkLicense (
->        fullName = "GNU General Public License v2.0 only";
->      };
+> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+> @@ -26,12 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      "-Wno-error=discarded-qualifiers" # for Linux 4.19 compatibility
+>      "-Wno-error=sign-compare"
+>    ];
 >  
-> -    gpl2UBDLPlus = {
-> -      fullName = "GNU General Public License v3.0 or later (with UBDL exception)";
+> +  postBuild = ''
+> +    # Don't use makeFlags for userspace stuff
+> +    make library pyevdi
+> +  '';
 
-I assume this saying "v3.0" was a typo?
+I wonder if this would make sense to be in a separate package, like with ZFS…
