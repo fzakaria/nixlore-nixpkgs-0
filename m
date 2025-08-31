@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy/Procedure for additions to knownVulnerabilities with dependents
-Date: Sun, 31 Aug 2025 13:18:23 +0000
-Message-ID: <438361.c3240141893@nixpkgs.nixlore.dev>
-In-Reply-To: <438361@nixpkgs.nixlore.dev>
-References: <438361@nixpkgs.nixlore.dev>
+Subject: Re: keymap-drawer: runtime dependency not satisfied
+Date: Sun, 31 Aug 2025 14:10:33 +0000
+Message-ID: <438386.closed.1756649433@nixpkgs.nixlore.dev>
+In-Reply-To: <438386@nixpkgs.nixlore.dev>
+References: <438386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438361#issuecomment-3240141893
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438386
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Eveeifyeve https://github.com/NixOS/rfcs/blob/master/rfcs/0127-issues-warnings.md
+Closed.
