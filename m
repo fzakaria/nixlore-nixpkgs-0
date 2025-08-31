@@ -1,17 +1,15 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] monophony: 3.4.0 -> 3.4.1
-Date: Sun, 31 Aug 2025 14:06:37 +0000
-Message-ID: <438774.r3171639859@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 14:06:50 +0000
+Message-ID: <438774.c3240170390@nixpkgs.nixlore.dev>
 In-Reply-To: <438774@nixpkgs.nixlore.dev>
 References: <438774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438774#pullrequestreview-3171639859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438774#issuecomment-3240170390
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
