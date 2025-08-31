@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.oci: 7.14.0 -> 7.16.0
-Date: Sun, 31 Aug 2025 14:47:20 +0000
-Message-ID: <438935.patch.709bcf0452c4@nixpkgs.nixlore.dev>
-In-Reply-To: <438935@nixpkgs.nixlore.dev>
-References: <438935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Sun, 31 Aug 2025 14:53:14 +0000
+Message-ID: <438686.rc2312501460@nixpkgs.nixlore.dev>
+In-Reply-To: <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev> <438686.patch.0ba05751f984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438935/commits/709bcf0452c4df17913dd3305dc02101d7d2a8ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#discussion_r2312501460
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -526,8 +526,14 @@ While this potentially can be understood by reading code, PR discussion or upstr
+> [...]
+>  
+> -Pull requests should not be squash-merged, as this discards information including detail from commit messages, GPG signatures, and authorship.
+> -Many pull requests don't make sense as a single commit anyway.
+> +## Merge conventions
+> +
+> +To make changes on commit structure and commit messages or apply simple suggestions, committers are encouraged to [checkout the PR](https://cli.github.com/manual/gh_pr_checkout) and push directly to the contributor's branch before merging.
+> +Contributors should be given reasonable time to resolve those issues themselves before doing so.
+> +If a contributor does not want committers to push to their branch, they must uncheck the "Allow edits and access to secrets by maintainers" box explicitly.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2a8171343f46..675262ae24e6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -940,11 +940,11 @@
-     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
-   },
-   "oci": {
--    "hash": "sha256-LoaFc5Ro7l2DOzWIUtcx+ycKwoRORkbBJtF8fu6kMBA=",
-+    "hash": "sha256-MbyUz+sMOoWnBKu9t0QWyZKnhoJyelsaZteqxtUKwDE=",
-     "homepage": "https://registry.terraform.io/providers/oracle/oci",
-     "owner": "oracle",
-     "repo": "terraform-provider-oci",
--    "rev": "v7.14.0",
-+    "rev": "v7.16.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+This set of recommendations entail more work for the committer than simply squash merging.
+They are also ambiguous: Should I always first ask the author to make the changes themselves, or should just go ahead and push the fix myself?
+
+If it is the former: am I then expected to come back to the PR after a timeout and then push the changes myself and merge? That requires me to essentially put every PR i review into my calendar.
+
+After force-pushing a trivial fixup, like rewording a commit message:  am I expected to wait 6+ hours for the linux ofborg builds before merging? The push essentially wipes the old green checkmarks which means I can't prove I did due diligence.
