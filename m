@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] Firefox: 142.0 -> 142.0.1
-Date: Sun, 31 Aug 2025 16:31:07 +0000
-Message-ID: <438894.c3240258870@nixpkgs.nixlore.dev>
-In-Reply-To: <438894@nixpkgs.nixlore.dev>
-References: <438894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
+Date: Sun, 31 Aug 2025 16:33:58 +0000
+Message-ID: <438676.r3171713149@nixpkgs.nixlore.dev>
+In-Reply-To: <438676@nixpkgs.nixlore.dev>
+References: <438676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438894#issuecomment-3240258870
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#pullrequestreview-3171713149
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested aarch64-linux and x86-64-linux. Built aarch64-darwin.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
