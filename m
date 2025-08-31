@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-content-share: 33 -> 34
-Date: Sun, 31 Aug 2025 21:35:39 +0000
-Message-ID: <437230.merged.1756676139@nixpkgs.nixlore.dev>
-In-Reply-To: <437230@nixpkgs.nixlore.dev>
-References: <437230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqruff: 0.25.28 -> 0.29.3
+Date: Sun, 31 Aug 2025 21:37:02 +0000
+Message-ID: <437270.merged.1756676222@nixpkgs.nixlore.dev>
+In-Reply-To: <437270@nixpkgs.nixlore.dev>
+References: <437270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437270
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95467f1abe6d2c8b4dc5022f896ce913cb25d7e.
+Merged into master as 4d370962195863d5b7704a84e621bc863a354d0d.
