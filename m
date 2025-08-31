@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-relevant-history: 2022-09-15 -> 1.0.0
-Date: Sun, 31 Aug 2025 11:46:52 +0000
-Message-ID: <437324.rc2312423600@nixpkgs.nixlore.dev>
-In-Reply-To: <437324.rc2303858184@nixpkgs.nixlore.dev>
-References: <437324@nixpkgs.nixlore.dev> <437324.rc2303858184@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: satisfactorymodmanager
+Date: Sun, 31 Aug 2025 12:47:56 +0000
+Message-ID: <437439.c3240122824@nixpkgs.nixlore.dev>
+In-Reply-To: <437439@nixpkgs.nixlore.dev>
+References: <437439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437324#discussion_r2312423600
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437439#issuecomment-3240122824
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-relevant-history/package.nix b/pkgs/by-name/gi/git-relevant-history/package.nix
-> @@ -8,7 +8,7 @@
->  
->  python3.pkgs.buildPythonApplication {
->    pname = "git-relevant-history";
-> -  version = "2022-09-15";
-> +  version = "1.0.0";
->    format = "setuptools";
->    src = fetchFromGitHub {
-
-> * ignore this package, or
-
-You can add `# nixpkgs-update: no auto update` somewhere, see https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/#nixpkgs-maintainer-faq.
+Seeing this is too niche package and unlikely it will be fixed, I rented a VPS for a couple of days for bisecting
