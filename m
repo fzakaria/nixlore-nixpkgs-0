@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2003-plus: 0-unstable-2025-08-20 -> 0-unstable-2025-08-26
-Date: Sun, 31 Aug 2025 19:06:04 +0000
-Message-ID: <438989.patch.638900a58764@nixpkgs.nixlore.dev>
-In-Reply-To: <438989@nixpkgs.nixlore.dev>
-References: <438989@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_?= =?utf-8?q?case_of_non-matching_v=E2=80=A6?=
+Date: Sun, 31 Aug 2025 19:07:03 +0000
+Message-ID: <438558.r3171763086@nixpkgs.nixlore.dev>
+In-Reply-To: <438558@nixpkgs.nixlore.dev>
+References: <438558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438989/commits/638900a58764cb3abd930ec775881ec3f93bcb53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558#pullrequestreview-3171763086
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/emulators/libretro/cores/mame2003-plus.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-index aa9713c232e9..3b9a030f7637 100644
---- a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mame2003-plus";
--  version = "0-unstable-2025-08-20";
-+  version = "0-unstable-2025-08-26";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame2003-plus-libretro";
--    rev = "3f778c3a06172f01a9ac6c08812f46bd0173187a";
--    hash = "sha256-drSulDZxs6xei/XksMviVvqWjihBTdZTkrIsO2v+7wM=";
-+    rev = "250d22b0cba0f145c7b958821fa7d1f839f4a37b";
-+    hash = "sha256-jonFTHNuO7w2gypPyjx6DML8vNBIa+9Ur9Fa48WBNq4=";
-   };
- 
-   makefile = "Makefile";
+> check = x: t1.check x || t2.check x;
+
+&mdash; old nixpkgs `types.either`
+
+The root cause is still the freeform logic continuing despite `headError != null`, right?
+Could we move this check to evalModules/freeform? Then we can 
+- know which submodule is wrong and report a better message
+- not weaken and confuse other uses of either
+- maybe emit fewer messages (one per submodule instead of per freeform definition, but also I haven't verified)
+
+I suppose we may need something like `valueMeta.deprecatedUncheckedValue` in order to extract the merged value, and then freeform can fall back to that when `headError != null`.
+
+> Unfortunately some could argue that this behavior has become a "feature".
+
+
+I suppose other callers of the type interface might have a similar problem, but let's at least start by considering that a bug on their end. Merge without check should always have been considered "undefined behavior" IMO.
+What we should do though, is document this problem in the release notes as a breaking change.
