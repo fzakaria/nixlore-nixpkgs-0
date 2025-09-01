@@ -1,32 +1,36 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] haskellPackages.vector: Disable tests when inspection-testing is borked
-Date: Mon, 01 Sep 2025 17:09:03 +0000
-Message-ID: <439258.patch.567bea767b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] haskellPackages.crypton: Disable tests on ppc64
+Date: Mon, 01 Sep 2025 17:09:04 +0000
+Message-ID: <439258.patch.e1cd2dac3a80@nixpkgs.nixlore.dev>
 In-Reply-To: <439258@nixpkgs.nixlore.dev>
 References: <439258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258/commits/567bea767b2d1c383cd033b6759b9e72e3cbdba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258/commits/e1cd2dac3a8057c595adc78a18bccbba563fe920
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes building up to ShellCheck on ppc64.
+Upstream report about them not working on all archs. Only platform I can confirm these failures on myself is ppc64.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b01c17e06b89..7db1323ed42d 100644
+index 7db1323ed42d..c54af8b5c93e 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -276,6 +276,8 @@ with haskellLib;
-     # Ironically, we still need to build the doctest suite.
-     # vector-0.13.2.0 has a doctest < 0.24 constraint
-     jailbreak = true;
-+    # inspection-testing doesn't work on all archs & ABIs
-+    doCheck = !self.inspection-testing.meta.broken;
-   }) super.vector;
+@@ -2440,6 +2440,12 @@ with haskellLib;
+     ))
+   ];
  
-   # https://github.com/lspitzner/data-tree-print/issues/4
++  # Test failures on various archs
++  # https://github.com/kazu-yamamoto/crypton/issues/49
++  crypton = dontCheckIf (
++    pkgs.stdenv.hostPlatform.isPower64 && pkgs.stdenv.hostPlatform.isBigEndian
++  ) super.crypton;
++
+   # Too strict bounds on text and tls
+   # https://github.com/barrucadu/irc-conduit/issues/54
+   # Use crypton-connection instead of connection
