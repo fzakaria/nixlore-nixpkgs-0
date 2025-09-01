@@ -1,19 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comaps: 2025.08.13-8 -> 2025.08.31-15
-Date: Mon, 01 Sep 2025 11:26:33 +0000
-Message-ID: <439132.r3173275616@nixpkgs.nixlore.dev>
-In-Reply-To: <439132@nixpkgs.nixlore.dev>
-References: <439132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: fix by relaxing tree-sitter dependency
+Date: Mon, 01 Sep 2025 11:27:30 +0000
+Message-ID: <439148.c3242005894@nixpkgs.nixlore.dev>
+In-Reply-To: <439148@nixpkgs.nixlore.dev>
+References: <439148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439132#pullrequestreview-3173275616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439148#issuecomment-3242005894
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Command: `nixpkgs-review pr 439148`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17376068032
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harlequin
+- harlequin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harlequin
+- harlequin.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- harlequin
+- harlequin.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- harlequin
+- harlequin.dist
