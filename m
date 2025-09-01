@@ -1,27 +1,31 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-awesome: 6.7.2 -> 7.0.1
-Date: Mon, 01 Sep 2025 11:47:29 +0000
-Message-ID: <434766.c3242060921@nixpkgs.nixlore.dev>
-In-Reply-To: <434766@nixpkgs.nixlore.dev>
-References: <434766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Mon, 01 Sep 2025 16:34:38 +0000
+Message-ID: <434941.rc2314328295@nixpkgs.nixlore.dev>
+In-Reply-To: <434941.patch.f4acd158d7d2@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev> <434941.patch.f4acd158d7d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434766#issuecomment-3242060921
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#discussion_r2314328295
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -129,7 +129,8 @@ assert withGpm -> stdenv.hostPlatform.isLinux;
+>  assert withImageMagick -> (withX || withNS);
+>  assert withNS -> stdenv.hostPlatform.isDarwin && !(withX || variant == "macport");
+>  assert withPgtk -> withGTK3 && !withX;
+> -assert withXwidgets -> !noGui && (withGTK3 || withPgtk);
+> +assert withXwidgets -> !noGui && (withGTK3 || withPgtk || withNS || variant == "macport");
+> +# XXX: The upstream --with-xwidgets flag is enabled only when Emacs is built with GTK3 or with Cocoa (including the withNS and MacPorts variants).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nit: `macport` is singular.
+[Macports](https://www.macports.org/) is a package repository tailored for MacOS.
+"macport" is how we call the Emacs port for MacOS maintained by Mitsuharu Yamamoto.
 
-Command: `nixpkgs-review pr 434766`
-Commit: `b13af6772f8deed01a208cf643c3ff61e3514868`
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- font-awesome (font-awesome_7)
+```suggestion
+# XXX: The upstream --with-xwidgets flag is enabled only when Emacs is built with GTK3 or with Cocoa (including the withNS and macport variant).
+```
