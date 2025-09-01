@@ -1,55 +1,30 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.osc-sdk-python: remove maintainer
-Date: Mon, 01 Sep 2025 20:16:19 +0000
-Message-ID: <439312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.osc-sdk-python: remove maintainer
+Date: Mon, 01 Sep 2025 20:16:20 +0000
+Message-ID: <439312.patch.2d6f552a2167@nixpkgs.nixlore.dev>
+In-Reply-To: <439312@nixpkgs.nixlore.dev>
+References: <439312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439312/commits/2d6f552a2167c2ae83f6faa2ba4542b1ec1d7cb0
 X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd wish to remove myself as a maintainer from this package as I no longer work on the project which requires it.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/osc-sdk-python/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439312
-base-commit: 126a27a4a0b431eb354fe9692b8f4198f18f97e2
+diff --git a/pkgs/development/python-modules/osc-sdk-python/default.nix b/pkgs/development/python-modules/osc-sdk-python/default.nix
+index d7ee910f3e36..6ab012d85de1 100644
+--- a/pkgs/development/python-modules/osc-sdk-python/default.nix
++++ b/pkgs/development/python-modules/osc-sdk-python/default.nix
+@@ -44,6 +44,6 @@ buildPythonPackage rec {
+     description = "SDK to perform actions on Outscale API";
+     homepage = "https://github.com/outscale/osc-sdk-python";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ nicolas-goudry ];
++    maintainers = [ ];
+   };
+ }
