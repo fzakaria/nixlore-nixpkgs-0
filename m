@@ -1,15 +1,16 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2025-05-26 -> 0-unstable-2025-08-02
-Date: Sun, 31 Aug 2025 12:24:20 +0000
-Message-ID: <430538.merged.1756643060@nixpkgs.nixlore.dev>
-In-Reply-To: <430538@nixpkgs.nixlore.dev>
-References: <430538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpeek: init at 0.2.3.1
+Date: Mon, 01 Sep 2025 11:46:11 +0000
+Message-ID: <430214.c3242057427@nixpkgs.nixlore.dev>
+In-Reply-To: <430214@nixpkgs.nixlore.dev>
+References: <430214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430538
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430214#issuecomment-3242057427
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b43c15d8d7dd1a19d9f02c996effd2063bc210c7.
+Successfully created backport PR for `release-25.05`:
+- #439154
