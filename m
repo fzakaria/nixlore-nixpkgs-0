@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mirage-sleep: 4.0.0 -> 4.1.0
-Date: Mon, 01 Sep 2025 13:38:31 +0000
-Message-ID: <439191.patch.363f11d416ec@nixpkgs.nixlore.dev>
-In-Reply-To: <439191@nixpkgs.nixlore.dev>
-References: <439191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.11.3 -> 0.11.4
+Date: Mon, 01 Sep 2025 13:41:29 +0000
+Message-ID: <439114.c3242432039@nixpkgs.nixlore.dev>
+In-Reply-To: <439114@nixpkgs.nixlore.dev>
+References: <439114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439191/commits/363f11d416ec5fb6dc2b220a8f5d7b53d245d550
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439114#issuecomment-3242432039
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mirage-sleep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This is the change log I saw [neovim/neovim@cec0eca](https://github.com/neovim/neovim/commit/cec0ecabd8f47ff81dcb52e8fc9003e365563a84)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-sleep/default.nix b/pkgs/development/ocaml-modules/mirage-sleep/default.nix
-index 13223546ebfc..7e04690e81c5 100644
---- a/pkgs/development/ocaml-modules/mirage-sleep/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-sleep/default.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   lwt,
-   duration,
--  version ? "4.0.0",
-+  version ? "4.1.0",
- }:
- 
- buildDunePackage {
-@@ -13,7 +13,7 @@ buildDunePackage {
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-sleep/releases/download/v${version}/mirage-sleep-${version}.tbz";
--    hash = "sha256-J7cw7sE3EE3BIhSdwD1KV3VeXjEqviVmys3LgGhEE/A=";
-+    hash = "sha256-CoHl4LgGbADtDvWb3q0u8aMh2jHT9Gvt47vk0Pzp2bs=";
-   };
- 
-   propagatedBuildInputs = [
+Applied. All good now I guess.
