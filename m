@@ -1,32 +1,34 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.graph-tool: 2.97 -> 2.98
-Date: Mon, 01 Sep 2025 07:24:45 +0000
-Message-ID: <439040.r3172402482@nixpkgs.nixlore.dev>
-In-Reply-To: <439040@nixpkgs.nixlore.dev>
-References: <439040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.databackend: init at 0.0.3, python312Packages.pins: add missing inputs
+Date: Mon, 01 Sep 2025 07:35:11 +0000
+Message-ID: <438949.c3241201367@nixpkgs.nixlore.dev>
+In-Reply-To: <438949@nixpkgs.nixlore.dev>
+References: <438949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439040#pullrequestreview-3172402482
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438949#issuecomment-3241201367
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439040`
-Commit: `60474930608954509721ed00ff3906c960b3e674`
+Command: `nixpkgs-review pr 438949`
+Commit: `6f5de8114f811e3e13f7a8e8ac44c93677bb457a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- python312Packages.graph-tool
-- python313Packages.graph-tool
-
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+- python312Packages.databackend
+- python312Packages.databackend.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python313Packages.databackend
+- python313Packages.databackend.dist
+- python313Packages.pins
+- python313Packages.pins.dist
