@@ -1,15 +1,39 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: holos: build failure in restricted environment (Darwin)
-Date: Mon, 01 Sep 2025 03:04:27 +0000
-Message-ID: <438457.closed.1756695867@nixpkgs.nixlore.dev>
-In-Reply-To: <438457@nixpkgs.nixlore.dev>
-References: <438457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.emacs-application-framework: use xdotool when available.
+Date: Mon, 01 Sep 2025 03:22:04 +0000
+Message-ID: <438289.rc2312811649@nixpkgs.nixlore.dev>
+In-Reply-To: <438289.rc2312794218@nixpkgs.nixlore.dev>
+References: <438289@nixpkgs.nixlore.dev> <438289.rc2312794218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438457
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438289#discussion_r2312811649
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix
+> @@ -46,7 +47,8 @@ let
+>        git
+>        nodejs
+>        wmctrl
+> -      xdotool
+> +      (lib.optionals (lib.meta.availableOn stdenv.hostPlatform xdotool)
+
+Version with `lib.optionals`, which I think is even more clear:
+
+```nix
+  otherPackageLists = [
+    (
+      [
+        git
+        nodejs
+        wmctrl
+      ]
+      ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform xdotool) [
+        xdotool
+      ]
+    )
+  ]
+  ++ appOtherDeps;
+```
