@@ -1,53 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.simple: drop minimal profile
-Date: Mon, 01 Sep 2025 16:55:57 +0000
-Message-ID: <439255.patch.6d90bae447d3@nixpkgs.nixlore.dev>
-In-Reply-To: <439255@nixpkgs.nixlore.dev>
-References: <439255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: handle missing packages
+Date: Mon, 01 Sep 2025 16:56:44 +0000
+Message-ID: <439198.c3242928203@nixpkgs.nixlore.dev>
+In-Reply-To: <439198@nixpkgs.nixlore.dev>
+References: <439198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255/commits/6d90bae447d390a76c997407783cc9b249236df6
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439198#issuecomment-3242928203
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be a test that will change whenever most likely *all* NixOS
-tests change. As such it should use the most "default" configuration
-possible. This decreases chances of a change that will affect almost
-other NixOS tests to go unnoticed by this test.
-
-With the minimal profile used previously, there could be changes made to
-the default behavior of NixOS modules which were explicitly disabled in
-this profile. These would not change the simple test, but would change
-all other tests.
-
-Removing as many moving parts as possible from this test should make it
-the most default it can be. It now contains only pieces that every other
-NixOS test has, too: A name, a machine and a testScript. But nothing
-fancy.
----
- nixos/tests/simple.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
-
-diff --git a/nixos/tests/simple.nix b/nixos/tests/simple.nix
-index 3695f3ff9038..f9b9db05302b 100644
---- a/nixos/tests/simple.nix
-+++ b/nixos/tests/simple.nix
-@@ -1,15 +1,7 @@
--{ pkgs, ... }:
- {
-   name = "simple";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ ];
--  };
- 
--  nodes.machine =
--    { ... }:
--    {
--      imports = [ ../modules/profiles/minimal.nix ];
--    };
-+  nodes.machine = { };
- 
-   testScript = ''
-     start_all()
+Wonderful
