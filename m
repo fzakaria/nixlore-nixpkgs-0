@@ -1,15 +1,17 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xrizer: 0.2 -> 0.3
-Date: Mon, 01 Sep 2025 18:27:39 +0000
-Message-ID: <430623.c3243064313@nixpkgs.nixlore.dev>
-In-Reply-To: <430623@nixpkgs.nixlore.dev>
-References: <430623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi: 3.5.1 -> 3.5.2
+Date: Mon, 01 Sep 2025 20:34:13 +0000
+Message-ID: <431010.c3243219870@nixpkgs.nixlore.dev>
+In-Reply-To: <431010@nixpkgs.nixlore.dev>
+References: <431010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430623#issuecomment-3243064313
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431010#issuecomment-3243219870
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should be able to pull in Supreeeme/xrizer@f58d797e75a8d920982abeaeedee83877dd3c493 to fix tests
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5824
