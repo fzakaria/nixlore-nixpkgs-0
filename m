@@ -1,15 +1,16 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Keatr0n" <Keatr0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.botan-bindings: Fix broken package AND haskellPackages.botan-low: Skip failing tests
-Date: Mon, 01 Sep 2025 11:51:04 +0000
-Message-ID: <430146.merged.1756727464@nixpkgs.nixlore.dev>
-In-Reply-To: <430146@nixpkgs.nixlore.dev>
-References: <430146@nixpkgs.nixlore.dev>
+Subject: Re: flutter: flutter apps can't find their dynamic ffi libraries
+Date: Mon, 01 Sep 2025 12:06:04 +0000
+Message-ID: <430528.c3242112736@nixpkgs.nixlore.dev>
+In-Reply-To: <430528@nixpkgs.nixlore.dev>
+References: <430528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430146
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430528#issuecomment-3242112736
+X-GitHub-Login: Keatr0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1afb300b0d9a06724643f896a31ad04ecf6a2fe7.
+I'm getting this too.
+I had to use an LD_LIBRARY_PATH launch option to get it running, but it's not really a viable long term solution
