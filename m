@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] rocmPackages.rocminfo: don't propagate python3
-Date: Mon, 01 Sep 2025 02:07:37 +0000
-Message-ID: <438399.closed.1756692457@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 02:07:38 +0000
+Message-ID: <438399.reopened.1756692458@nixpkgs.nixlore.dev>
 In-Reply-To: <438399@nixpkgs.nixlore.dev>
 References: <438399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
