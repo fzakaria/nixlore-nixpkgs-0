@@ -1,30 +1,27 @@
-From: "ibizaman" <ibizaman@tiserbox.com>
+From: "tphanir" <tphanir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wyoming-piper: relax constraint on regex dependency
-Date: Mon, 01 Sep 2025 18:38:00 +0000
-Message-ID: <439286.patch.2ad5124a6f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <439286@nixpkgs.nixlore.dev>
-References: <439286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
+Date: Mon, 01 Sep 2025 18:38:39 +0000
+Message-ID: <439102.rc2314452631@nixpkgs.nixlore.dev>
+In-Reply-To: <439102.rc2314005458@nixpkgs.nixlore.dev>
+References: <439102@nixpkgs.nixlore.dev> <439102.rc2314005458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439286/commits/2ad5124a6f2c2764da1acabd0582b1a66e1c660a
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#discussion_r2314452631
+X-GitHub-Login: tphanir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wy/wyoming-piper/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/pb/pbc/package.nix b/pkgs/by-name/pb/pbc/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pname = "pbc";
+> +  version = "1.0.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://crypto.stanford.edu/pbc/files/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-GCdaNnKDB3uv419EMgBJnjsZxKN1SVPaKhsvDWtZItw=";
+> +  };
+> +
 
-diff --git a/pkgs/by-name/wy/wyoming-piper/package.nix b/pkgs/by-name/wy/wyoming-piper/package.nix
-index 28d417db6c5c..e32c5689a98c 100644
---- a/pkgs/by-name/wy/wyoming-piper/package.nix
-+++ b/pkgs/by-name/wy/wyoming-piper/package.nix
-@@ -21,6 +21,7 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   pythonRelaxDeps = [
-+    "regex"
-     "wyoming"
-   ];
- 
+Got it, thank you
