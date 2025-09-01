@@ -1,55 +1,54 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "steve-chavez" <stevechavezast@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_csv: init at 1.0
-Date: Mon, 01 Sep 2025 14:49:18 +0000
-Message-ID: <439223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_csv: init at 1.0
+Date: Mon, 01 Sep 2025 14:49:19 +0000
+Message-ID: <439223.patch.73589bae9524@nixpkgs.nixlore.dev>
+In-Reply-To: <439223@nixpkgs.nixlore.dev>
+References: <439223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439223/commits/73589bae9524e6cd232b903f975546c38acd454a
 X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[pg_csv](https://github.com/PostgREST/pg_csv) offers flexible CSV processing, with some advantages over the `COPY..CSV` command.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[pg_csv](https://github.com/PostgREST/pg_csv) offers flexible CSV
+processing, with some advantages over the `COPY..CSV` command.
 ---
+ pkgs/servers/sql/postgresql/ext/pg_csv.nix | 27 ++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pg_csv.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439223
-base-commit: 683fd908649d912de37fc226543ef24182a3166b
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_csv.nix b/pkgs/servers/sql/postgresql/ext/pg_csv.nix
+new file mode 100644
+index 000000000000..89629c97b2f9
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pg_csv.nix
+@@ -0,0 +1,27 @@
++{
++  fetchFromGitHub,
++  lib,
++  postgresql,
++  postgresqlBuildExtension,
++}:
++
++postgresqlBuildExtension (finalAttrs: {
++  pname = "pg_csv";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "PostgREST";
++    repo = "pg_csv";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Sw9eMpzz+suotJQ2KHgT0dQAF8OGFojJIhOC8tZ750o=";
++  };
++
++  meta = {
++    description = "Flexible CSV processing for Postgres";
++    homepage = "https://github.com/PostgREST/pg_csv";
++    changelog = "https://github.com/PostgREST/pg_csv/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ steve-chavez ];
++    platforms = postgresql.meta.platforms;
++    license = lib.licenses.mit;
++  };
++})
