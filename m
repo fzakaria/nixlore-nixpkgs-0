@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
-Date: Mon, 01 Sep 2025 16:36:20 +0000
-Message-ID: <438686.r3174186592@nixpkgs.nixlore.dev>
-In-Reply-To: <438686@nixpkgs.nixlore.dev>
-References: <438686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.05] bookstack: 24.12.1 -> 25.07.2; nixosTests.bookstack: init; nixos/bookstack: refactor and update
+Date: Mon, 01 Sep 2025 16:59:35 +0000
+Message-ID: <438927.c3242932607@nixpkgs.nixlore.dev>
+In-Reply-To: <438927@nixpkgs.nixlore.dev>
+References: <438927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#pullrequestreview-3174186592
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438927#issuecomment-3242932607
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I agree with the direction here; it's one I've long advocated, despite the real hurt feelings effect that the big :x: produces. The alternative, being ambiguous about what's needed to move forward, is worse.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+OK, thanks for the info. What would make the package update more involved than just cherry-picking the commits?
