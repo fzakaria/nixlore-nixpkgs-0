@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aaaaxy: 1.6.283 -> 1.6.288
-Date: Mon, 01 Sep 2025 17:32:35 +0000
-Message-ID: <439266.patch.ded6796f7454@nixpkgs.nixlore.dev>
-In-Reply-To: <439266@nixpkgs.nixlore.dev>
-References: <439266@nixpkgs.nixlore.dev>
+Subject: Re: microsoft-edge: no active committer in meta.maintainers
+Date: Mon, 01 Sep 2025 17:33:02 +0000
+Message-ID: <439236.c3242985546@nixpkgs.nixlore.dev>
+In-Reply-To: <439236@nixpkgs.nixlore.dev>
+References: <439236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439266/commits/ded6796f74541dda4569556ca9aa95188f2a63c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439236#issuecomment-3242985546
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aa/aaaaxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think this rule could cause some problems due to the extremely low number of committers that actually exist. I personally use `microsoft-edge`, I was one of the many users who was affected by its removal in https://github.com/NixOS/nixpkgs/pull/407617 and had moved it in-tree to my own configurations until it was re-introduced in https://github.com/NixOS/nixpkgs/pull/411663. I'm also **not** a committer (yet).
 
-diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
-index 524f79281fb7..48b64b136123 100644
---- a/pkgs/by-name/aa/aaaaxy/package.nix
-+++ b/pkgs/by-name/aa/aaaaxy/package.nix
-@@ -22,13 +22,13 @@
- 
- buildGoModule rec {
-   pname = "aaaaxy";
--  version = "1.6.283";
-+  version = "1.6.288";
- 
-   src = fetchFromGitHub {
-     owner = "divVerent";
-     repo = "aaaaxy";
-     tag = "v${version}";
--    hash = "sha256-OBF5oPWoctosL1uR6/I/uNM3F39d14dmz8TKOxp5FIs=";
-+    hash = "sha256-8oWrQCj1B7o2kw0mbg9ynXpu/r85uqa+2UxRH44G8ZQ=";
-     fetchSubmodules = true;
-   };
- 
+This situation poses a problem for the existence of this package. If there are no committers that actively use the package, they wouldn't be interested in maintaining it. Even if there are non-committers who are willing to take an active maintenance role, they cannot merge PRs due to not being committers.
+
+~~For this particular package, I assume I could use @NixOS/nixpkgs-merge-bot since it exists in `pkgs/by-name`, which can circumvent the requirement to a degree. If that flexibility can be accepted as part of these rules, then I'm okay with it, otherwise I'd be wary of making this a de-facto rule.~~
+
+For this particular package, I could merge @r-ryantm PRs via @NixOS/nixpkgs-merge-bot myself, but I would not be able to do anything for backport PRs or updates that I push manually. This isn't ideal since I don't want this package to constantly be at risk of disappearing due to a lack of interested committers.
