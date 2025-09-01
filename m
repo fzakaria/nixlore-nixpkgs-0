@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limine: 9.6.1 -> 9.6.5
-Date: Mon, 01 Sep 2025 05:31:45 +0000
-Message-ID: <439036.c3240910738@nixpkgs.nixlore.dev>
-In-Reply-To: <439036@nixpkgs.nixlore.dev>
-References: <439036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.12.12 -> 1.12.13
+Date: Mon, 01 Sep 2025 06:03:12 +0000
+Message-ID: <439010.merged.1756706592@nixpkgs.nixlore.dev>
+In-Reply-To: <439010@nixpkgs.nixlore.dev>
+References: <439010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439036#issuecomment-3240910738
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439010
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a different commit yes. 
-
-And please state that Limine has moved to Codeberg in the first commit message.
+Merged into master as ad8b79fc7e771743af3dd8351f46f83e64f1f2a6.
