@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.05] qt5.qtwebengine: mark vulnerable
-Date: Mon, 01 Sep 2025 06:10:57 +0000
-Message-ID: <439081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] subsurface: fix build, remove vulnerable qtwebengine
+Date: Mon, 01 Sep 2025 06:10:58 +0000
+Message-ID: <439081.patch.50ddb6ea1a1a@nixpkgs.nixlore.dev>
+In-Reply-To: <439081@nixpkgs.nixlore.dev>
+References: <439081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439081/commits/50ddb6ea1a1a3078bd868b8776229d49589f3086
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #435067.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5ebd24de1aabe9f8fd530186227cf612a39771d9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439081
-base-commit: 5698a76b38143f517552371d2131e2f0fabae7e7
+ pkgs/applications/misc/subsurface/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/subsurface/default.nix b/pkgs/applications/misc/subsurface/default.nix
+index 6387913ac373..af04df0d2ece 100644
+--- a/pkgs/applications/misc/subsurface/default.nix
++++ b/pkgs/applications/misc/subsurface/default.nix
+@@ -23,7 +23,7 @@
+   qtlocation,
+   qtsvg,
+   qttools,
+-  qtwebengine,
++  qtpositioning,
+   libXcomposite,
+   bluez,
+   writeScript,
+@@ -142,7 +142,7 @@ stdenv.mkDerivation {
+     qtconnectivity
+     qtsvg
+     qttools
+-    qtwebengine
++    qtpositioning
+   ];
+ 
+   nativeBuildInputs = [
