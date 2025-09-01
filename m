@@ -1,81 +1,83 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] preserves-nim: drop
-Date: Mon, 01 Sep 2025 11:56:44 +0000
-Message-ID: <439158.patch.57a51bc3da98@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] syndicate_utils: drop
+Date: Mon, 01 Sep 2025 11:56:45 +0000
+Message-ID: <439158.patch.55f32b164d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <439158@nixpkgs.nixlore.dev>
 References: <439158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439158/commits/57a51bc3da98b22b7a52713eb4488de441df582f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439158/commits/55f32b164d8d29e1cd768b83d96c8e8c879388a0
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/preserves-nim/package.nix |  34 -----
- pkgs/by-name/pr/preserves-nim/sbom.json   | 162 ----------------------
- pkgs/top-level/aliases.nix                |   1 +
- 3 files changed, 1 insertion(+), 196 deletions(-)
- delete mode 100644 pkgs/by-name/pr/preserves-nim/package.nix
- delete mode 100644 pkgs/by-name/pr/preserves-nim/sbom.json
+ pkgs/by-name/sy/syndicate_utils/package.nix |  36 --
+ pkgs/by-name/sy/syndicate_utils/sbom.json   | 657 --------------------
+ pkgs/top-level/aliases.nix                  |   1 +
+ 3 files changed, 1 insertion(+), 693 deletions(-)
+ delete mode 100644 pkgs/by-name/sy/syndicate_utils/package.nix
+ delete mode 100644 pkgs/by-name/sy/syndicate_utils/sbom.json
 
-diff --git a/pkgs/by-name/pr/preserves-nim/package.nix b/pkgs/by-name/pr/preserves-nim/package.nix
+diff --git a/pkgs/by-name/sy/syndicate_utils/package.nix b/pkgs/by-name/sy/syndicate_utils/package.nix
 deleted file mode 100644
-index 93e9ebe0535e..000000000000
---- a/pkgs/by-name/pr/preserves-nim/package.nix
+index fb819917d425..000000000000
+--- a/pkgs/by-name/sy/syndicate_utils/package.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
 -  buildNimSbom,
 -  fetchFromGitea,
+-  libxml2,
+-  libxslt,
+-  openssl,
+-  libpq,
+-  sqlite,
 -}:
 -
 -buildNimSbom (finalAttrs: {
+-  pname = "syndicate_utils";
+-
 -  src = fetchFromGitea {
 -    domain = "git.syndicate-lang.org";
 -    owner = "ehmry";
--    repo = "preserves-nim";
+-    repo = "syndicate_utils";
 -    rev = finalAttrs.version;
--    hash = "sha256-A1v72ToSLEEUZTNcPl82t8OKvr5heQCWVWYEJh362Eo=";
+-    hash = "sha256-zHVL2A5mAZX73Xk6Pcs02wHCAVfsOYxDO8/yKX0FvBs=";
 -  };
 -
--  # Tests requires balls which is not listed in the lockfilee.
--  doCheck = false;
+-  buildInputs = [
+-    libpq
+-    sqlite
+-    libxml2
+-    libxslt
+-    openssl
+-  ];
 -
--  postInstall = ''
--    pushd $out/bin
--    for link in preserves-decode \
--        preserves-from-json preserves-to-json \
--        preserves-from-xml preserves-to-xml
--      do ln -s preserves-encode $link
--    done
--    popd
--  '';
--
--  meta = {
--    description = "Utilities for working with Preserves documents and schemas";
+-  meta = finalAttrs.src.meta // {
+-    description = "Utilities for the Syndicated Actor Model";
+-    homepage = "https://git.syndicate-lang.org/ehmry/syndicate_utils";
 -    license = lib.licenses.unlicense;
--    homepage = "https://git.syndicate-lang.org/ehmry/preserves-nim";
 -  };
 -}) ./sbom.json
-diff --git a/pkgs/by-name/pr/preserves-nim/sbom.json b/pkgs/by-name/pr/preserves-nim/sbom.json
+diff --git a/pkgs/by-name/sy/syndicate_utils/sbom.json b/pkgs/by-name/sy/syndicate_utils/sbom.json
 deleted file mode 100644
-index 8af7db0163fe..000000000000
---- a/pkgs/by-name/pr/preserves-nim/sbom.json
+index c524b9cb0ec9..000000000000
+--- a/pkgs/by-name/sy/syndicate_utils/sbom.json
 +++ /dev/null
-@@ -1,162 +0,0 @@
+@@ -1,657 +0,0 @@
 -{
 -  "bomFormat": "CycloneDX",
 -  "specVersion": "1.6",
 -  "metadata": {
 -    "component": {
 -      "type": "application",
--      "bom-ref": "pkg:nim/preserves",
--      "name": "preserves",
--      "description": "data model and serialization format",
--      "version": "20241201",
+-      "bom-ref": "pkg:nim/syndicate_utils",
+-      "name": "syndicate_utils",
+-      "description": "Utilities for Syndicated Actors and Synit",
+-      "version": "20250422",
 -      "authors": [
 -        {
 -          "name": "Emery Hemingway"
@@ -94,16 +96,56 @@ index 8af7db0163fe..000000000000
 -          "value": "nim"
 -        },
 -        {
--          "name": "nim:bin:preserves-encode",
--          "value": "preserves/private/preserves_encode"
+-          "name": "nim:bin:dns-actor",
+-          "value": "dns_actor"
 -        },
 -        {
--          "name": "nim:bin:preserves-schema-nim",
--          "value": "preserves/preserves_schema_nim"
+-          "name": "nim:bin:esc-printer-driver",
+-          "value": "esc_printer_driver"
 -        },
 -        {
--          "name": "nim:bin:preserves-schemac",
--          "value": "preserves/preserves_schemac"
+-          "name": "nim:bin:mintsturdyref",
+-          "value": "mintsturdyref"
+-        },
+-        {
+-          "name": "nim:bin:mount-actor",
+-          "value": "mount_actor"
+-        },
+-        {
+-          "name": "nim:bin:msg",
+-          "value": "msg"
+-        },
+-        {
+-          "name": "nim:bin:postgre-actor",
+-          "value": "postgre_actor"
+-        },
+-        {
+-          "name": "nim:bin:preserve-process-environment",
+-          "value": "preserve_process_environment"
+-        },
+-        {
+-          "name": "nim:bin:rofi-script-actor",
+-          "value": "rofi_script_actor"
+-        },
+-        {
+-          "name": "nim:bin:sqlite-actor",
+-          "value": "sqlite_actor"
+-        },
+-        {
+-          "name": "nim:bin:syndesizer",
+-          "value": "syndesizer"
+-        },
+-        {
+-          "name": "nim:bin:syndump",
+-          "value": "syndump"
+-        },
+-        {
+-          "name": "nim:bin:synqa",
+-          "value": "synqa"
+-        },
+-        {
+-          "name": "nim:bin:xslt-actor",
+-          "value": "xslt_actor"
 -        },
 -        {
 -          "name": "nim:srcDir",
@@ -117,6 +159,236 @@ index 8af7db0163fe..000000000000
 -    }
 -  },
 -  "components": [
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/syndicate",
+-      "name": "syndicate",
+-      "version": "trunk",
+-      "externalReferences": [
+-        {
+-          "url": "https://git.syndicate-lang.org/ehmry/syndicate-nim/archive/9c3dbbaa661dfc191ccb5be791a78cf977adec8b.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://git.syndicate-lang.org/ehmry/syndicate-nim.git",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/crza0j3plp9a0bw78cinyk6hwhn3llcf-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "9c3dbbaa661dfc191ccb5be791a78cf977adec8b"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "08pa25f7d0x1228hmrpzn7g2jd1bwip4fvihvw4mx335ssx317kw"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://git.syndicate-lang.org/ehmry/syndicate-nim/archive/9c3dbbaa661dfc191ccb5be791a78cf977adec8b.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:ref",
+-          "value": "trunk"
+-        },
+-        {
+-          "name": "nix:fod:srcDir",
+-          "value": "src"
+-        }
+-      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/preserves",
+-      "name": "preserves",
+-      "version": "20250214",
+-      "externalReferences": [
+-        {
+-          "url": "https://git.syndicate-lang.org/ehmry/preserves-nim/archive/21480c2fd0a6cc6ecfd34fb532ed975b135b0b8e.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://git.syndicate-lang.org/ehmry/preserves-nim.git",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/1d8nbd5nfqpl6l3c7c783h6r0gc47vwf-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "21480c2fd0a6cc6ecfd34fb532ed975b135b0b8e"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "136kr6pj5rv3184ykishbkmg86ss85nzygy5wc1lr9l0pgwx6936"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://git.syndicate-lang.org/ehmry/preserves-nim/archive/21480c2fd0a6cc6ecfd34fb532ed975b135b0b8e.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:ref",
+-          "value": "20250214"
+-        },
+-        {
+-          "name": "nix:fod:srcDir",
+-          "value": "src"
+-        },
+-        {
+-          "name": "nix:fod:date",
+-          "value": "2024-05-23T15:58:40+03:00"
+-        },
+-        {
+-          "name": "nix:fod:hash",
+-          "value": "sha256-JvdvLdPajDgIPbLblO0LbOm0wEp530fs8LYmgH885sk="
+-        }
+-      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/sys",
+-      "name": "sys",
+-      "version": "4ef3b624db86e331ba334e705c1aa235d55b05e1",
+-      "externalReferences": [
+-        {
+-          "url": "https://github.com/ehmry/nim-sys/archive/4ef3b624db86e331ba334e705c1aa235d55b05e1.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://github.com/ehmry/nim-sys.git",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/syhxsjlsdqfap0hk4qp3s6kayk8cqknd-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "4ef3b624db86e331ba334e705c1aa235d55b05e1"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "1q4qgw4an4mmmcbx48l6xk1jig1vc8p9cq9dbx39kpnb0890j32q"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://github.com/ehmry/nim-sys/archive/4ef3b624db86e331ba334e705c1aa235d55b05e1.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:srcDir",
+-          "value": "src"
+-        }
+-      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/taps",
+-      "name": "taps",
+-      "version": "20240405",
+-      "externalReferences": [
+-        {
+-          "url": "https://git.sr.ht/~ehmry/nim_taps/archive/8c8572cd971d1283e6621006b310993c632da247.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://git.sr.ht/~ehmry/nim_taps",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/6y14ia52kr7jyaa0izx37mlablmq9s65-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "8c8572cd971d1283e6621006b310993c632da247"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "1dp166bv9x773jmfqppg5i3v3rilgff013vb11yzwcid9l7s3iy8"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://git.sr.ht/~ehmry/nim_taps/archive/8c8572cd971d1283e6621006b310993c632da247.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:ref",
+-          "value": "20240405"
+-        },
+-        {
+-          "name": "nix:fod:srcDir",
+-          "value": "src"
+-        }
+-      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/nimcrypto",
+-      "name": "nimcrypto",
+-      "version": "traditional-api",
+-      "externalReferences": [
+-        {
+-          "url": "https://github.com/cheatfate/nimcrypto/archive/602c5d20c69c76137201b5d41f788f72afb95aa8.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://github.com/cheatfate/nimcrypto",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/zyr8zwh7vaiycn1s4r8cxwc71f2k5l0h-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "602c5d20c69c76137201b5d41f788f72afb95aa8"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "1dmdmgb6b9m5f8dyxk781nnd61dsk3hdxqks7idk9ncnpj9fng65"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://github.com/cheatfate/nimcrypto/archive/602c5d20c69c76137201b5d41f788f72afb95aa8.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:ref",
+-          "value": "traditional-api"
+-        }
+-      ]
+-    },
 -    {
 -      "type": "library",
 -      "bom-ref": "pkg:nim/npeg",
@@ -208,9 +480,196 @@ index 8af7db0163fe..000000000000
 -          "value": "src"
 -        }
 -      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/cps",
+-      "name": "cps",
+-      "version": "0.10.4",
+-      "externalReferences": [
+-        {
+-          "url": "https://github.com/nim-works/cps/archive/2a4d771a715ba45cfba3a82fa625ae7ad6591c8b.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://github.com/nim-works/cps",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/m9vpcf3dq6z2h1xpi1vlw0ycxp91s5p7-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "2a4d771a715ba45cfba3a82fa625ae7ad6591c8b"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "0c62k5wpq9z9mn8cd4rm8jjc4z0xmnak4piyj5dsfbyj6sbdw2bf"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://github.com/nim-works/cps/archive/2a4d771a715ba45cfba3a82fa625ae7ad6591c8b.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:ref",
+-          "value": "0.10.4"
+-        }
+-      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/stew",
+-      "name": "stew",
+-      "version": "3c91b8694e15137a81ec7db37c6c58194ec94a6a",
+-      "externalReferences": [
+-        {
+-          "url": "https://github.com/status-im/nim-stew/archive/3c91b8694e15137a81ec7db37c6c58194ec94a6a.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://github.com/status-im/nim-stew",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/mqg8qzsbcc8xqabq2yzvlhvcyqypk72c-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "3c91b8694e15137a81ec7db37c6c58194ec94a6a"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "17lfhfxp5nxvld78xa83p258y80ks5jb4n53152cdr57xk86y07w"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://github.com/status-im/nim-stew/archive/3c91b8694e15137a81ec7db37c6c58194ec94a6a.tar.gz"
+-        }
+-      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/getdns",
+-      "name": "getdns",
+-      "version": "20241222",
+-      "externalReferences": [
+-        {
+-          "url": "https://git.sr.ht/~ehmry/getdns-nim/archive/7cdedf05a2d9b3b6b0fffcfc548c63986ac7f5a7.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://git.sr.ht/~ehmry/getdns-nim",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/k662j228f0xh75d75jb212zhy5qd85dv-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "7cdedf05a2d9b3b6b0fffcfc548c63986ac7f5a7"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "1j80pv2kv7hxcmxpy6ykil01jywffaagcb1jad5aam4m9r2bfbp0"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://git.sr.ht/~ehmry/getdns-nim/archive/7cdedf05a2d9b3b6b0fffcfc548c63986ac7f5a7.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:ref",
+-          "value": "20241222"
+-        },
+-        {
+-          "name": "nix:fod:srcDir",
+-          "value": "src"
+-        }
+-      ]
+-    },
+-    {
+-      "type": "library",
+-      "bom-ref": "pkg:nim/solo5_dispatcher",
+-      "name": "solo5_dispatcher",
+-      "version": "20240522",
+-      "externalReferences": [
+-        {
+-          "url": "https://git.sr.ht/~ehmry/solo5_dispatcher/archive/cc64ef99416b22b12e4a076d33de9e25a163e57d.tar.gz",
+-          "type": "source-distribution"
+-        },
+-        {
+-          "url": "https://git.sr.ht/~ehmry/solo5_dispatcher",
+-          "type": "vcs"
+-        }
+-      ],
+-      "properties": [
+-        {
+-          "name": "nix:fod:method",
+-          "value": "fetchzip"
+-        },
+-        {
+-          "name": "nix:fod:path",
+-          "value": "/nix/store/4jj467pg4hs6warhksb8nsxn9ykz8c7c-source"
+-        },
+-        {
+-          "name": "nix:fod:rev",
+-          "value": "cc64ef99416b22b12e4a076d33de9e25a163e57d"
+-        },
+-        {
+-          "name": "nix:fod:sha256",
+-          "value": "1v9i9fqgx1g76yrmz2xwj9mxfwbjfpar6dsyygr68fv9031cqxq7"
+-        },
+-        {
+-          "name": "nix:fod:url",
+-          "value": "https://git.sr.ht/~ehmry/solo5_dispatcher/archive/cc64ef99416b22b12e4a076d33de9e25a163e57d.tar.gz"
+-        },
+-        {
+-          "name": "nix:fod:ref",
+-          "value": "20240522"
+-        },
+-        {
+-          "name": "nix:fod:srcDir",
+-          "value": "pkg"
+-        }
+-      ]
 -    }
 -  ],
 -  "dependencies": [
+-    {
+-      "ref": "pkg:nim/syndicate_utils",
+-      "dependsOn": [
+-        "pkg:nim/syndicate"
+-      ]
+-    },
+-    {
+-      "ref": "pkg:nim/syndicate",
+-      "dependsOn": [
+-        "pkg:nim/nimcrypto",
+-        "pkg:nim/preserves",
+-        "pkg:nim/sys",
+-        "pkg:nim/taps"
+-      ]
+-    },
 -    {
 -      "ref": "pkg:nim/preserves",
 -      "dependsOn": [
@@ -219,24 +678,62 @@ index 8af7db0163fe..000000000000
 -      ]
 -    },
 -    {
+-      "ref": "pkg:nim/sys",
+-      "dependsOn": [
+-        "pkg:nim/cps",
+-        "pkg:nim/stew"
+-      ]
+-    },
+-    {
+-      "ref": "pkg:nim/taps",
+-      "dependsOn": [
+-        "pkg:nim/getdns",
+-        "pkg:nim/sys",
+-        "pkg:nim/cps",
+-        "pkg:nim/solo5_dispatcher"
+-      ]
+-    },
+-    {
+-      "ref": "pkg:nim/nimcrypto",
+-      "dependsOn": []
+-    },
+-    {
 -      "ref": "pkg:nim/npeg",
 -      "dependsOn": []
 -    },
 -    {
 -      "ref": "pkg:nim/bigints",
 -      "dependsOn": []
+-    },
+-    {
+-      "ref": "pkg:nim/cps",
+-      "dependsOn": []
+-    },
+-    {
+-      "ref": "pkg:nim/stew",
+-      "dependsOn": []
+-    },
+-    {
+-      "ref": "pkg:nim/getdns",
+-      "dependsOn": []
+-    },
+-    {
+-      "ref": "pkg:nim/solo5_dispatcher",
+-      "dependsOn": [
+-        "pkg:nim/cps"
+-      ]
 -    }
 -  ]
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7a5d96f7a09a..780a297a0140 100644
+index 780a297a0140..7fe7be6f031b 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1882,6 +1882,7 @@ mapAliases {
-   posix_man_pages = throw "'posix_man_pages' has been renamed to/replaced by 'man-pages-posix'"; # Converted to throw 2024-10-17
-   powerdns = pdns; # Added 2022-03-28
-   presage = throw "presage has been removed, as it has been unmaintained since 2018"; # Added 2024-03-24
-+  preserves-nim = throw "'preserves-nim' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
-   projectm = throw "Since version 4, 'projectm' has been split into 'libprojectm' (the library) and 'projectm-sdl-cpp' (the SDL2 frontend). ProjectM 3 has been moved to 'projectm_3'"; # Added 2024-11-10
+@@ -2238,6 +2238,7 @@ mapAliases {
+   syncthing-cli = throw "'syncthing-cli' has been renamed to/replaced by 'syncthing'"; # Converted to throw 2024-10-17
+   syncthingtray-qt6 = syncthingtray; # Added 2024-03-06
+   syncthing-tray = throw "syncthing-tray has been removed because it is broken and unmaintained";
++  syndicate_utils = throw "'syndicate_utils' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
  
-   cstore_fdw = throw "'cstore_fdw' has been removed. Use 'postgresqlPackages.cstore_fdw' instead."; # Added 2025-07-19
+   ### T ###
+ 
