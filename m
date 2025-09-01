@@ -1,27 +1,27 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chickenPackages.chickenEggs: update
-Date: Mon, 01 Sep 2025 09:37:21 +0000
-Message-ID: <439007.rc2313431547@nixpkgs.nixlore.dev>
-In-Reply-To: <439007.patch.a536870a20cb@nixpkgs.nixlore.dev>
-References: <439007@nixpkgs.nixlore.dev> <439007.patch.a536870a20cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: refactor x86_64-linux to use official sources, add update script
+Date: Mon, 01 Sep 2025 09:38:51 +0000
+Message-ID: <438810.rc2313435659@nixpkgs.nixlore.dev>
+In-Reply-To: <438810.rc2313208477@nixpkgs.nixlore.dev>
+References: <438810@nixpkgs.nixlore.dev> <438810.rc2313208477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439007#discussion_r2313431547
-X-GitHub-Login: DerGuteMoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438810#discussion_r2313435659
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/chicken/5/update.sh b/pkgs/development/compilers/chicken/5/update.sh
-> @@ -1,10 +1,9 @@
+> diff --git a/pkgs/by-name/wi/widevine-cdm/update-x86_64.py b/pkgs/by-name/wi/widevine-cdm/update-x86_64.py
+> @@ -0,0 +1,139 @@
 > [...]
-> -#! nix-shell -I nixpkgs=../../../../.. -i ysh -p oils-for-unix chicken
-> +#! nix-shell -I nixpkgs=../../../../.. -i ysh -p oils-for-unix chicken nix-prefetch-git jq
->  
->  setglobal ENV.URL_PREFIX="https://code.call-cc.org/egg-tarballs/5/"
-> -cd $(nix-prefetch-url \
-> -     'https://code.call-cc.org/cgi-bin/gitweb.cgi?p=eggs-5-latest.git;a=snapshot;h=master;sf=tgz' \
-> -     --name chicken-eggs-5-latest --unpack --print-path | tail -1)
-> +cd $(nix-prefetch-git --deepClone --quiet \
+> +
+> +def subst_src_hash(file: str, new_hash: str) -> str:
+> +    return re.sub(
+> +        r'(?m)^(?P<ind>\s*)hash\s*=\s*(?P<q>["\'])(?P<v>[^"\']*)(?P=q)\s*;',
+> +        lambda m: f'{m.group("ind")}hash = {m.group("q")}{new_hash}{m.group("q")};',
+> +        file,
+> +        count=1
+> +    )
 
-Why `--deepClone`? Wouldn't `--no-deepClone` be nicer here to speed things up, given that we don't care about the history anyway?
+Can we write these three data points to a `info-x86_64.json` and import it from the package expression? Then we don't need to edit any .nix code.
