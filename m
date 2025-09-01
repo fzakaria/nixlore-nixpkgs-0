@@ -1,53 +1,55 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuist: 4.53.4 -> 4.79.7
-Date: Mon, 01 Sep 2025 11:03:14 +0000
-Message-ID: <439146.patch.69f0824c8c7c@nixpkgs.nixlore.dev>
-In-Reply-To: <439146@nixpkgs.nixlore.dev>
-References: <439146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] refind: install man pages
+Date: Mon, 01 Sep 2025 11:05:41 +0000
+Message-ID: <439147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439146/commits/69f0824c8c7c362192f74e42dbcb4385f487e61b
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439147
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuist/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+rEFInd [does have man pages](https://man.archlinux.org/man/refind-install.8), but they were not installed. This PR adds a `man` output to `pkgs.refind`, and installs those man pages to it.
 
-diff --git a/pkgs/by-name/tu/tuist/package.nix b/pkgs/by-name/tu/tuist/package.nix
-index 44a9edf5f70c..7b7cb6d22bb1 100644
---- a/pkgs/by-name/tu/tuist/package.nix
-+++ b/pkgs/by-name/tu/tuist/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tuist";
--  version = "4.53.4";
-+  version = "4.79.7";
- 
-   src = fetchurl {
-     url = "https://github.com/tuist/tuist/releases/download/${finalAttrs.version}/tuist.zip";
--    hash = "sha256-4YQY94/uWh/H4cCzhdQ3KxIh19D8mmUCCDKMF8ZwA4E=";
-+    hash = "sha256-afZToryR7SXLlS/MKFuQFoBv2JQAaF4bHvEk5tO6xiw=";
-   };
- 
-   dontUnpack = true;
-@@ -35,14 +35,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script { };
--  };
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^([0-9.]+)$" ]; };
- 
-   meta = {
-     description = "Command line tool that helps you generate, maintain and interact with Xcode projects";
-     homepage = "https://tuist.dev";
--    changelog = "https://github.com/tuist/tuist/blob/${finalAttrs.version}/CHANGELOG.md";
-+    changelog = "https://github.com/tuist/tuist/blob/${finalAttrs.version}/cli/CHANGELOG.md";
-     license = lib.licenses.mit;
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-     maintainers = [ lib.maintainers.DimitarNestorov ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439147
+base-commit: 8c06bfda09905ea14a2f09f5751a1da570b1c317
