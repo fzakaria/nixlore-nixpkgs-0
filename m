@@ -1,46 +1,87 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
-Date: Mon, 01 Sep 2025 20:49:54 +0000
-Message-ID: <439323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskell.compiler.ghc9102: drop
+Date: Mon, 01 Sep 2025 20:49:55 +0000
+Message-ID: <439323.patch.e28db541d494@nixpkgs.nixlore.dev>
+In-Reply-To: <439323@nixpkgs.nixlore.dev>
+References: <439323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323/commits/e28db541d494c968731dfc312e3f1e1d97c598b8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drops all GHC minor versions that are currently:
-- Not the latest minor version of the respective major version, and
-- Not the latest version in a stackage major, and
-- Not used for bootstrapping others (GHC 9.6.3 is used to bootstrap GHC 9.6.7, so can't drop that)
+Latest 9.10.x minor release is 9.10.3, which is also in Stackage 24.12+.
 
-This applies our [Deprecation Policy](https://nixos.org/manual/nixpkgs/unstable/#ghc-deprecation-policy). Removal of GHC minor version has so far not appeared in Release Notes, so not adding these here either.
-
-9.4, 9.6 and 9.8 drops already merged.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Thus, dropping according to the GHC Deprecation Policy.
 ---
+ pkgs/development/compilers/ghc/9.10.2.nix     |  4 ----
+ .../compilers/ghc/common-hadrian.nix          |  2 +-
+ pkgs/top-level/haskell-packages.nix           | 22 -------------------
+ 3 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/9.10.2.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439323
-base-commit: cfd89a597972e5907d832a03bf32dfd53c54ac5c
+diff --git a/pkgs/development/compilers/ghc/9.10.2.nix b/pkgs/development/compilers/ghc/9.10.2.nix
+deleted file mode 100644
+index 96e251654429..000000000000
+--- a/pkgs/development/compilers/ghc/9.10.2.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./common-hadrian.nix {
+-  version = "9.10.2";
+-  sha256 = "55fd40a005575ac6b33ea928beda81e8c56ffea354b6ac474ee9f9911f23a8de";
+-}
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 8f2541bea009..482c2a630c4e 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -304,7 +304,7 @@
+       ]
+ 
+       # Unreleased or still in-progress upstream cross fixes
+-      ++ lib.optionals (lib.versionAtLeast version "9.10.2" && lib.versionOlder version "9.15") [
++      ++ lib.optionals (lib.versionAtLeast version "9.10" && lib.versionOlder version "9.15") [
+         # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13919
+         (fetchpatch {
+           name = "include-modern-utimbuf.patch";
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index a5adeb6cab59..ad82a4609e4f 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -144,23 +144,6 @@ in
+         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+         inherit buildTargetLlvmPackages llvmPackages;
+       };
+-      ghc9102 = callPackage ../development/compilers/ghc/9.10.2.nix {
+-        bootPkgs =
+-          if
+-            stdenv.buildPlatform.isPower64
+-            && stdenv.buildPlatform.isBigEndian
+-            && pkgs.stdenv.hostPlatform.isAbiElfv1
+-          then
+-            # No bindist, "borrowing" the GHC from Debian
+-            bb.packages.ghc966DebianBinary
+-          else if stdenv.buildPlatform.isi686 then
+-            bb.packages.ghc967
+-          else
+-            bb.packages.ghc984Binary;
+-        inherit (buildPackages.python3Packages) sphinx;
+-        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+-        inherit buildTargetLlvmPackages llvmPackages;
+-      };
+       ghc9103 = callPackage ../development/compilers/ghc/9.10.3.nix {
+         bootPkgs =
+           if
+@@ -295,11 +278,6 @@ in
+         ghc = bh.compiler.ghc984;
+         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.8.x.nix { };
+       };
+-      ghc9102 = callPackage ../development/haskell-modules {
+-        buildHaskellPackages = bh.packages.ghc9102;
+-        ghc = bh.compiler.ghc9102;
+-        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.10.x.nix { };
+-      };
+       ghc9103 = callPackage ../development/haskell-modules {
+         buildHaskellPackages = bh.packages.ghc9103;
+         ghc = bh.compiler.ghc9103;
