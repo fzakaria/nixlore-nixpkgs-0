@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_csv: init at 1.0
-Date: Mon, 01 Sep 2025 14:56:37 +0000
-Message-ID: <439223.r3173970257@nixpkgs.nixlore.dev>
-In-Reply-To: <439223@nixpkgs.nixlore.dev>
-References: <439223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: 3.115 -> 3.115.1
+Date: Mon, 01 Sep 2025 14:56:41 +0000
+Message-ID: <439063.c3242659321@nixpkgs.nixlore.dev>
+In-Reply-To: <439063@nixpkgs.nixlore.dev>
+References: <439063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439223#pullrequestreview-3173970257
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439063#issuecomment-3242659321
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There is no relevant change in this release, which is why I didn't bump cacert.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+We've had this a few times now... we should probably add a comment to the version string with a note indicating why we don't bother bumping cacert in lockstep with NSS.
