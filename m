@@ -1,19 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-25.05] treewide: pytestFlagsArray -> enabledTestPaths (trivial)
-Date: Mon, 01 Sep 2025 13:18:12 +0000
-Message-ID: <438727.c3242351099@nixpkgs.nixlore.dev>
-In-Reply-To: <438727@nixpkgs.nixlore.dev>
-References: <438727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix withCFlags when NIX_CFLAGS_COMPILE exists outside of env
+Date: Mon, 01 Sep 2025 13:20:07 +0000
+Message-ID: <438709.rc2313947248@nixpkgs.nixlore.dev>
+In-Reply-To: <438709.patch.a4d7c395b555@nixpkgs.nixlore.dev>
+References: <438709@nixpkgs.nixlore.dev> <438709.patch.a4d7c395b555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438727#issuecomment-3242351099
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438709#discussion_r2313947248
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat [suggested in the above discord topics](https://discourse.nixos.org/t/stable-branch-backporting-criteria/25090/2) that there's no rule to enforce the `<pkg>.overrideAttrs` stability even when backporting.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -417,11 +417,19 @@ rec {
+> [...]
+>      compilerFlags: stdenv:
+>      stdenv.override (old: {
+> -      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+> -        env = (args.env or { }) // {
+> -          NIX_CFLAGS_COMPILE = toString (args.env.NIX_CFLAGS_COMPILE or "") + " ${toString compilerFlags}";
+> -        };
+> -      });
+> +      mkDerivationFromStdenv = extendMkDerivationArgs old (
 
-> I would support @ShamrockLee as the author reviewing the changes then merging based on fidelity to the original authorship.
-
-Considering the above opinions supporting to backport this change, I'll self-assign this PR and will merge if there's no additional opposition.
+This was introduced in https://github.com/NixOS/nixpkgs/pull/135533 and last modified in https://github.com/NixOS/nixpkgs/pull/225929.
