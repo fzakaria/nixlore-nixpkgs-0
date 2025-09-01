@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaml2nix: init at 0.3.0
-Date: Sun, 31 Aug 2025 23:29:09 +0000
-Message-ID: <438167.rc2312673019@nixpkgs.nixlore.dev>
-In-Reply-To: <438167.rc2312668645@nixpkgs.nixlore.dev>
-References: <438167@nixpkgs.nixlore.dev> <438167.rc2312668645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wipefreespace: 2.6 -> 3.0
+Date: Mon, 01 Sep 2025 00:00:28 +0000
+Message-ID: <438122.c3240510380@nixpkgs.nixlore.dev>
+In-Reply-To: <438122@nixpkgs.nixlore.dev>
+References: <438122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438167#discussion_r2312673019
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438122#issuecomment-3240510380
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yaml2nix/package.nix b/pkgs/by-name/ya/yaml2nix/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +        yaml2nix test.yaml > test.nix
-> +
-> +        diff test.nix expected.nix && touch $out
-> +      '';
-> +    };
-> +    updateScript = nix-update-script { };
-> +  };
+> would you be interested in adopting this
 
-You're good then
+Yes, that’s fine.
