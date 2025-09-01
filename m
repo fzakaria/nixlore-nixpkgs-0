@@ -1,42 +1,18 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nitrokey: 0.4.0 -> 0.4.1
-Date: Mon, 01 Sep 2025 20:40:21 +0000
-Message-ID: <439318.patch.91e67194edb4@nixpkgs.nixlore.dev>
-In-Reply-To: <439318@nixpkgs.nixlore.dev>
-References: <439318@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nextpnr
+Date: Mon, 01 Sep 2025 20:41:39 +0000
+Message-ID: <439087.c3243228112@nixpkgs.nixlore.dev>
+In-Reply-To: <439087@nixpkgs.nixlore.dev>
+References: <439087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439318/commits/91e67194edb42370865ada84af51e965a92068cc
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439087#issuecomment-3243228112
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/nitrokey-sdk-py/releases/tag/v0.4.1
----
- pkgs/development/python-modules/nitrokey/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+nextpnr was broken by commit 503975f. Which updated the apycula package to from version 0.18 to 0.21, which seems incompatible with the latest nextpnr release.
 
-diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
-index 158925460e5c..8ad52bc039c6 100644
---- a/pkgs/development/python-modules/nitrokey/default.nix
-+++ b/pkgs/development/python-modules/nitrokey/default.nix
-@@ -17,16 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "nitrokey";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-uZ3KF+8PUwVjwf73buFpq/6Fu+fqkfIecP3A33FmtKk=";
-+    hash = "sha256-m351pDLMuZaddbUqJz5r/ljz/vVq+RBDGk4xskc3HCk=";
-   };
- 
--  disabled = pythonOlder "3.9";
--
-   pythonRelaxDeps = [ "protobuf" ];
- 
-   build-system = [ poetry-core ];
+Actually fixing this problem appears to require a new release of nextpnr, which will hopefully come soon (https://github.com/YosysHQ/nextpnr/issues/1546)
+But in the meantime we could revert  503975f, as nextpnr and glasgow appear to be the only packages depending on apycula, at the risk of breaking external users of the package
