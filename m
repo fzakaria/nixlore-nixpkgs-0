@@ -1,53 +1,49 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib.licenses: some more cleanup
-Date: Mon, 01 Sep 2025 19:50:03 +0000
-Message-ID: <439307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.licenses: drop in favor of bsd3Lbnl
+Date: Mon, 01 Sep 2025 19:50:04 +0000
+Message-ID: <439307.patch.d1d63d0dcfac@nixpkgs.nixlore.dev>
+In-Reply-To: <439307@nixpkgs.nixlore.dev>
+References: <439307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439307/commits/d1d63d0dcfac80bc7610d553b943c8011a72389a
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is the same license
 ---
+ lib/licenses.nix                     | 5 -----
+ pkgs/by-name/ra/radiance/package.nix | 2 +-
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439307
-base-commit: 6c46327d7da6419abb353e6e81dc90e93124d8b3
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index d5cab5fbcbf4..830294378eb3 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1175,11 +1175,6 @@ lib.mapAttrs mkLicense (
+       url = "https://qwt.sourceforge.io/qwtlicense.html";
+     };
+ 
+-    radiance = {
+-      fullName = "The Radiance Software License, Version 2.0";
+-      url = "https://github.com/LBNL-ETA/Radiance/blob/master/License.txt";
+-    };
+-
+     ruby = {
+       spdxId = "Ruby";
+       fullName = "Ruby License";
+diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
+index 7cc51249f979..3d67eac17466 100644
+--- a/pkgs/by-name/ra/radiance/package.nix
++++ b/pkgs/by-name/ra/radiance/package.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Validated Lighting Simulation Tool";
+     homepage = "https://github.com/LBNL-ETA/Radiance";
+-    license = lib.licenses.radiance;
++    license = lib.licenses.bsd3Lbnl;
+     maintainers = with lib.maintainers; [ robwalt ];
+     mainProgram = "rad";
+   };
