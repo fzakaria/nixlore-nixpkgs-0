@@ -1,21 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim: desktop entry is broken when trying to open files in graphical file manager
-Date: Mon, 01 Sep 2025 12:44:22 +0000
-Message-ID: <438730.c3242224134@nixpkgs.nixlore.dev>
-In-Reply-To: <438730@nixpkgs.nixlore.dev>
-References: <438730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce multiple versions of ZLS
+Date: Mon, 01 Sep 2025 12:45:12 +0000
+Message-ID: <438854.rc2313863727@nixpkgs.nixlore.dev>
+In-Reply-To: <438854.rc2313576762@nixpkgs.nixlore.dev>
+References: <438854@nixpkgs.nixlore.dev> <438854.rc2313576762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438730#issuecomment-3242224134
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438854#discussion_r2313863727
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's simply not the case. Building `neovim` from `nixos-unstable` or `nixos-25.05` does not have quotes around the arg in the desktop file.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2554,6 +2554,7 @@ mapAliases {
+>    zimlib = throw "'zimlib' has been removed because it was an outdated and unused version of 'libzim'"; # Added 2025-03-07
+>    zinc = zincsearch; # Added 2023-05-28
+>    zint = zint-qt; # Added 2025-05-15
+> +  zls = zls_0_14; # Added 2025-08-31
 
-> * 25.05.20250525.7c43f08
-
-That says your system is built from a nixpkgs commit from 2025... on May 25.
-
-So, update your channels or flake inputs or whatever, and rebuild. And make sure you're updating at least every 1-2 weeks to especially get security updates.
+Makes sense to me! Moved to all-packages.nix
