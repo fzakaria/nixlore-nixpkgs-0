@@ -1,20 +1,27 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_7: fix build with modern Clang on macOS
-Date: Mon, 01 Sep 2025 08:24:06 +0000
-Message-ID: <435110.r3172626201@nixpkgs.nixlore.dev>
-In-Reply-To: <435110@nixpkgs.nixlore.dev>
-References: <435110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spoolman: init service
+Date: Mon, 01 Sep 2025 08:40:01 +0000
+Message-ID: <435272.rc2313287309@nixpkgs.nixlore.dev>
+In-Reply-To: <435272.patch.a949c93c68ca@nixpkgs.nixlore.dev>
+References: <435272@nixpkgs.nixlore.dev> <435272.patch.a949c93c68ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435110#pullrequestreview-3172626201
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435272#discussion_r2313287309
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/spoolman.nix b/nixos/modules/services/misc/spoolman.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +in
+> +{
+> +
+> +  options.services.spoolman = {
+> +
+> +    enable = lib.mkEnableOption "Spoolman, a filament spool inventory management system.";
+> +
+> +    environment = lib.mkOption {
 
-Thanks for working on that.
-I observe two PRs where the CI is currently failing due to bazel 7 on Darwin, so this is very welcome.
-
-Reviewed-by: hzeller <hzeller@users.noreply.github.com>
+more examples and a link to upstream documentation would be helpful here, otherwise it feels a bit redundant to using systemd.services.spoolman.environment directly
