@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mattermost: charset fixes
-Date: Mon, 01 Sep 2025 02:19:42 +0000
-Message-ID: <436376.c3240677972@nixpkgs.nixlore.dev>
-In-Reply-To: <436376@nixpkgs.nixlore.dev>
-References: <436376@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pkgs/development/compilers/llvm:_add_replacemen?= =?utf-8?q?t_entrypoint_using_mak=E2=80=A6?=
+Date: Mon, 01 Sep 2025 02:37:37 +0000
+Message-ID: <436350.c3240698005@nixpkgs.nixlore.dev>
+In-Reply-To: <436350@nixpkgs.nixlore.dev>
+References: <436350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436376#issuecomment-3240677972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436350#issuecomment-3240698005
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439044
+> Then let's have a world rebuild?
+
+Done
