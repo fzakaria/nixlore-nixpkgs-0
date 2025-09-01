@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.4.0 -> 1.6.0
-Date: Mon, 01 Sep 2025 15:22:17 +0000
-Message-ID: <436354.merged.1756740137@nixpkgs.nixlore.dev>
-In-Reply-To: <436354@nixpkgs.nixlore.dev>
-References: <436354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pkgs/development/compilers/llvm:_add_replacemen?= =?utf-8?q?t_entrypoint_using_mak=E2=80=A6?=
+Date: Mon, 01 Sep 2025 15:44:01 +0000
+Message-ID: <436350.c3242782663@nixpkgs.nixlore.dev>
+In-Reply-To: <436350@nixpkgs.nixlore.dev>
+References: <436350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436354
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436350#issuecomment-3242782663
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c08129da7782d6e54729bc4b7c457e5e4f6e1ee.
+I'm not sure, I would have to rewrite this one. I wrote it completely from scratch while copying things. I'm not sure how I can reorder the file to minimize the diff.
