@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perf: clean up, fix compliance issue
-Date: Mon, 01 Sep 2025 15:52:55 +0000
-Message-ID: <439229.rc2314272439@nixpkgs.nixlore.dev>
-In-Reply-To: <439229.rc2314260465@nixpkgs.nixlore.dev>
-References: <439229@nixpkgs.nixlore.dev> <439229.rc2314260465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angrr: init at 0.1.1
+Date: Mon, 01 Sep 2025 15:53:41 +0000
+Message-ID: <439121.merged.1756742021@nixpkgs.nixlore.dev>
+In-Reply-To: <439121@nixpkgs.nixlore.dev>
+References: <439121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439229#discussion_r2314272439
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439121
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/perf/package.nix b/pkgs/by-name/pe/perf/package.nix
-> @@ -57,43 +55,28 @@ in
->  
->  stdenv.mkDerivation {
->    pname = "perf-linux";
-> -  inherit (kernel) version src;
-> +  inherit (linuxHeaders) version src;
-
-So do the UAPI headers. We do update linuxHeaders to stable versions, sometimes.
+Merged into master as dc85fea6750c938bda7d2db72c4cc6f9345b9ceb.
