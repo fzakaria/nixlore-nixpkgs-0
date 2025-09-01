@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pip.meta.mainProgram: init
-Date: Mon, 01 Sep 2025 14:20:25 +0000
-Message-ID: <439208.closed.1756736425@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 14:20:27 +0000
+Message-ID: <439208.reopened.1756736427@nixpkgs.nixlore.dev>
 In-Reply-To: <439208@nixpkgs.nixlore.dev>
 References: <439208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
