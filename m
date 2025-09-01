@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virt-manager: 5.0.0 -> 5.1.0
-Date: Mon, 01 Sep 2025 14:38:12 +0000
-Message-ID: <439216.patch.b6fe1205080b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] virt-manager: 5.0.0 -> 5.1.0
+Date: Mon, 01 Sep 2025 14:39:26 +0000
+Message-ID: <439216.r3173925673@nixpkgs.nixlore.dev>
 In-Reply-To: <439216@nixpkgs.nixlore.dev>
 References: <439216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439216/commits/b6fe1205080b83a0b18c393b2cf82d1a999fd76d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439216#pullrequestreview-3173925673
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4096fb30d94fd208399daccd8f91d1ab0577bc5d)
----
- pkgs/applications/virtualization/virt-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index 68dd83330c9f..d94406646268 100644
---- a/pkgs/applications/virtualization/virt-manager/default.nix
-+++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "virt-manager";
--  version = "5.0.0";
-+  version = "5.1.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-KtB2VspkA/vFu7I8y6M8WfAoZglxmCeb4Z3OzdsGuvk=";
-+    hash = "sha256-nMWLDo2pfWcqsVuEk0JbzLZ1a0lViTohsZ8gEXGhBuI=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
