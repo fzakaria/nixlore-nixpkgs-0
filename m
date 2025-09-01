@@ -1,17 +1,15 @@
-From: "sigmike" <sigmike@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monado: segfault on startup
-Date: Mon, 01 Sep 2025 12:45:38 +0000
-Message-ID: <439075.c3242228957@nixpkgs.nixlore.dev>
-In-Reply-To: <439075@nixpkgs.nixlore.dev>
-References: <439075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
+Date: Mon, 01 Sep 2025 12:46:08 +0000
+Message-ID: <439153.merged.1756730768@nixpkgs.nixlore.dev>
+In-Reply-To: <439153@nixpkgs.nixlore.dev>
+References: <439153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439075#issuecomment-3242228957
-X-GitHub-Login: sigmike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439153
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have a crash at startup with a different error (`File already exists in database`) and on 25.05. I mention it here because it is also related to protobuf and opencv, so it may be a similar problem. Here's the startup log: https://textbin.net/raw/fapdviiqax.
-
-I've disabled opencv by adding `-DBUILD_WITH_OPENCV=OFF` and this error is gone.
+Merged into master as ec14b485283e51596b77b11b9c6efd7e3f3a1c75.
