@@ -1,68 +1,62 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/grocy: don't set X-XSS-Protection anymore
-Date: Mon, 01 Sep 2025 21:40:55 +0000
-Message-ID: <439344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {nixos/,}grocy: add diogotcorreia as maintainer
+Date: Mon, 01 Sep 2025 21:40:56 +0000
+Message-ID: <439344.patch.80f6d365434c@nixpkgs.nixlore.dev>
+In-Reply-To: <439344@nixpkgs.nixlore.dev>
+References: <439344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439344/commits/80f6d365434cb3adc3cf46692e2c7855fb1f6157
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/438800.
-
-The OWASP recommentation[1] is:
-
-> The X-XSS-Protection header has been deprecated by modern browsers
-> and its use can introduce additional security issues on the client
-> side. As such, it is recommended to set the header as X-XSS-Protection: 0
-> in order to disable the XSS Auditor, and not allow it to take the default
-> behavior of the browser handling the response. Please use
-> Content-Security-Policy instead.
-
-[1] https://owasp.org/www-project-secure-headers/#x-xss-protection
-
-Also adding myself as maintainer, since I use the package/module and it doesn't have one currently.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/grocy.nix | 2 +-
+ nixos/tests/grocy.nix                     | 5 ++++-
+ pkgs/by-name/gr/grocy/package.nix         | 2 +-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439344
-base-commit: 55c49510f6a774e48b22249b063bb25537737321
+diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
+index 23e5844e1761..c0cd4cb67644 100644
+--- a/nixos/modules/services/web-apps/grocy.nix
++++ b/nixos/modules/services/web-apps/grocy.nix
+@@ -211,7 +211,7 @@ in
+   };
+ 
+   meta = {
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ diogotcorreia ];
+     doc = ./grocy.md;
+   };
+ }
+diff --git a/nixos/tests/grocy.nix b/nixos/tests/grocy.nix
+index cd675b16de0e..f31c9d6a7c7c 100644
+--- a/nixos/tests/grocy.nix
++++ b/nixos/tests/grocy.nix
+@@ -2,7 +2,10 @@
+ {
+   name = "grocy";
+   meta = with pkgs.lib.maintainers; {
+-    maintainers = [ ma27 ];
++    maintainers = [
++      diogotcorreia
++      ma27
++    ];
+   };
+ 
+   nodes.machine =
+diff --git a/pkgs/by-name/gr/grocy/package.nix b/pkgs/by-name/gr/grocy/package.nix
+index e2647d8a2b31..ee2b76bd91a4 100644
+--- a/pkgs/by-name/gr/grocy/package.nix
++++ b/pkgs/by-name/gr/grocy/package.nix
+@@ -62,7 +62,7 @@ php.buildComposerProject2 (finalAttrs: {
+ 
+   meta = with lib; {
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ diogotcorreia ];
+     description = "ERP beyond your fridge - grocy is a web-based self-hosted groceries & household management solution for your home";
+     homepage = "https://grocy.info/";
+   };
