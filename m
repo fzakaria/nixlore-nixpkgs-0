@@ -1,51 +1,57 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
-Date: Mon, 01 Sep 2025 09:20:40 +0000
-Message-ID: <439102.c3241571205@nixpkgs.nixlore.dev>
-In-Reply-To: <439102@nixpkgs.nixlore.dev>
-References: <439102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] angrr: init at 0.1.1
+Date: Mon, 01 Sep 2025 09:22:00 +0000
+Message-ID: <439121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#issuecomment-3241571205
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439121
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A tool that cleans up old auto GC roots.
+Homepage: <https://github.com/linyinfeng/angrr>.
+Related issue: <https://github.com/linyinfeng/angrr/issues/3>.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 439102`
-Commit: [`ceb2be595adad511c23418ffb26d2a4dd8a823ab`](https://github.com/NixOS/nixpkgs/commit/ceb2be595adad511c23418ffb26d2a4dd8a823ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ceb2be595adad511c23418ffb26d2a4dd8a823ab..pull/439102/head))
-Merge: [`1c1b065c920e5bc2bc62793f624cd0c04327ab87`](https://github.com/NixOS/nixpkgs/commit/1c1b065c920e5bc2bc62793f624cd0c04327ab87)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17373050686
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- pbc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pbc
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pbc
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pbc
+GitHub: https://github.com/NixOS/nixpkgs/pull/439121
+base-commit: b4d6dcaa3fde6cd60dab4266413cb82b147b5ddd
