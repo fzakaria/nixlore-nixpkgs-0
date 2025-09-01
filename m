@@ -1,17 +1,15 @@
-From: "Intuinewin" <Intuinewin@users.noreply.github.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.89 -> 0.90
-Date: Mon, 01 Sep 2025 08:51:02 +0000
-Message-ID: <438988.r3172736998@nixpkgs.nixlore.dev>
-In-Reply-To: <438988@nixpkgs.nixlore.dev>
-References: <438988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: 0.6.1 -> 0.6.2
+Date: Mon, 01 Sep 2025 08:52:24 +0000
+Message-ID: <439039.c3241480055@nixpkgs.nixlore.dev>
+In-Reply-To: <439039@nixpkgs.nixlore.dev>
+References: <439039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438988#pullrequestreview-3172736998
-X-GitHub-Login: Intuinewin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439039#issuecomment-3241480055
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Intuinewin <Intuinewin@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
