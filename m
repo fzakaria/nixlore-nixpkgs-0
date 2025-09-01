@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-oomd: add `After=swap.target` to fix swap detection issues
-Date: Mon, 01 Sep 2025 08:14:45 +0000
-Message-ID: <438995.merged.1756714485@nixpkgs.nixlore.dev>
-In-Reply-To: <438995@nixpkgs.nixlore.dev>
-References: <438995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starlette-compress: 1.6.0 -> 1.6.1
+Date: Mon, 01 Sep 2025 08:15:46 +0000
+Message-ID: <439028.r3172591839@nixpkgs.nixlore.dev>
+In-Reply-To: <439028@nixpkgs.nixlore.dev>
+References: <439028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438995
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439028#pullrequestreview-3172591839
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c774e13d1909ce5caaf837ac8ece10a604e54ae.
+Approved.
+
+Reviewed-by: Zaczero <Zaczero@users.noreply.github.com>
