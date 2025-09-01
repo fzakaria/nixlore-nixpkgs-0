@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkosi: 25.3-unstable-2025-04-01 -> 25.3
-Date: Mon, 01 Sep 2025 12:28:04 +0000
-Message-ID: <439164.patch.2f616d5f176f@nixpkgs.nixlore.dev>
-In-Reply-To: <439164@nixpkgs.nixlore.dev>
-References: <439164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] bakelite: 0.4.2-unstable-2023-05-30 -> 0.4.2-unstable-2024-08-02
+Date: Mon, 01 Sep 2025 12:29:07 +0000
+Message-ID: <439162.r3173452864@nixpkgs.nixlore.dev>
+In-Reply-To: <439162@nixpkgs.nixlore.dev>
+References: <439162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439164/commits/2f616d5f176f09eac009e86529bba5442590e9d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439162#pullrequestreview-3173452864
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/mkosi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-index 42705165bf61..10108277497e 100644
---- a/pkgs/tools/virtualization/mkosi/default.nix
-+++ b/pkgs/tools/virtualization/mkosi/default.nix
-@@ -58,7 +58,7 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "mkosi";
--  version = "25.3-unstable-2025-04-01";
-+  version = "25.3";
-   format = "pyproject";
- 
-   outputs = [
+Package outputs look good and binaries can be run on `aarch64-linux` and `x86_64-linux`. No breaking changes.
+
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>
