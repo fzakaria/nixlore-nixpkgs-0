@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lr: 1.6 -> 2.0
-Date: Mon, 01 Sep 2025 00:59:53 +0000
-Message-ID: <439029.patch.e9e10127d7bd@nixpkgs.nixlore.dev>
-In-Reply-To: <439029@nixpkgs.nixlore.dev>
-References: <439029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] widevine-cdm: refactor x86_64-linux to use official sources, add update script
+Date: Mon, 01 Sep 2025 01:02:22 +0000
+Message-ID: <438810.c3240581010@nixpkgs.nixlore.dev>
+In-Reply-To: <438810@nixpkgs.nixlore.dev>
+References: <438810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439029/commits/e9e10127d7bdc4d3137dcb91cd36c229acbfee8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438810#issuecomment-3240581010
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lr/lr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> somewhere in the contributing it is written that meta should be last
 
-diff --git a/pkgs/by-name/lr/lr/package.nix b/pkgs/by-name/lr/lr/package.nix
-index b4b2807f3f50..13961bb88cf8 100644
---- a/pkgs/by-name/lr/lr/package.nix
-+++ b/pkgs/by-name/lr/lr/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lr";
--  version = "1.6";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     owner = "chneukirchen";
-     repo = "lr";
-     rev = "v${version}";
--    sha256 = "sha256-TcP0jLFemdmWzGa4/RX7N6xUUTgKsI7IEOD7GfuuPWI=";
-+    sha256 = "sha256-riKXHcpVb5qe9UOEAAZ8+kjSylYRKRrdiwAB43Y4aRY=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+done 👍
+
+> Why do we use sha512?
+
+unchanged, as per [the manual](https://nixos.org/manual/nixpkgs/stable/): "Upstream hash: use it when upstream provides sha256 or sha512."
+let me know if i should change to sha256 anyways.
+
+> Update scripts should not generate nix files... But just replacing `version = ".*"` and likewise url and hash should not be that difficult.
+
+done 👍
+
+> We should not try to predict the future if we cannot...
+
+done 👍
