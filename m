@@ -1,27 +1,20 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] util-linux: use `systemdLibs`, minor cleanup
-Date: Mon, 01 Sep 2025 20:50:20 +0000
-Message-ID: <439122.rc2314558819@nixpkgs.nixlore.dev>
-In-Reply-To: <439122.rc2314501801@nixpkgs.nixlore.dev>
-References: <439122@nixpkgs.nixlore.dev> <439122.rc2314501801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/kanboard: remove X-XSS-Protection
+Date: Mon, 01 Sep 2025 20:51:02 +0000
+Message-ID: <439324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439122#discussion_r2314558819
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439324
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-> @@ -164,52 +165,46 @@ stdenv.mkDerivation (finalPackage: rec {
-> [...]
-> +    ln -svf "$mount/bin/"* $bin/bin/
-> +
-> +    moveToOutput sbin/swapon "$swap"
-> +    moveToOutput sbin/swapoff "$swap"
-> +    prefix=$swap _moveSbin
-> +    ln -svf "$swap/bin/"* $bin/bin/
-> +  ''
-> +  # moveToOutput "lib/liblastlog2*" "$lastlog"
+Bot-based backport to `release-25.05`, triggered by a label in #439035.
 
-Ah that is fine then.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439324
+base-commit: 5a534679b08bae8ef973592c11cc7f510e5f0f9f
