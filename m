@@ -1,42 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-state-metrics: 2.16.0 -> 2.17.0
-Date: Mon, 01 Sep 2025 16:27:49 +0000
-Message-ID: <439251.patch.88c14ad51439@nixpkgs.nixlore.dev>
-In-Reply-To: <439251@nixpkgs.nixlore.dev>
-References: <439251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: add inter to plugin list
+Date: Mon, 01 Sep 2025 16:28:11 +0000
+Message-ID: <439237.c3242876886@nixpkgs.nixlore.dev>
+In-Reply-To: <439237@nixpkgs.nixlore.dev>
+References: <439237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439251/commits/88c14ad51439e552242ee884990e53319d14d8de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439237#issuecomment-3242876886
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kube-state-metrics/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kube-state-metrics/package.nix b/pkgs/by-name/ku/kube-state-metrics/package.nix
-index 0db7182944a9..aef9afea0cad 100644
---- a/pkgs/by-name/ku/kube-state-metrics/package.nix
-+++ b/pkgs/by-name/ku/kube-state-metrics/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kube-state-metrics";
--  version = "2.16.0";
-+  version = "2.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kube-state-metrics";
-     rev = "v${version}";
--    hash = "sha256-mGCDxMF61FLCiMgtPdRBhwwx7ut1X3A5Z5hLXJXX3Gs=";
-+    hash = "sha256-w55FOWw9p7yV/bt4leZucOLqjVyHYFF+gVLWLGQKF9M=";
-   };
- 
--  vendorHash = "sha256-80ielz4che87hkt9U3k+pzuwZjeRz64RfRvXs3JXph8=";
-+  vendorHash = "sha256-pcoqeYyOehFNkwD4fWqrk9725BJkv+8sKy1NLv+HJPE=";
- 
-   excludedPackages = [
-     "./tests/e2e"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439237`
+Commit: `d59883786cf8baa10d1318c52b415bc07086f31b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 58 packages built:
+
+- authenticator
+- cobang
+- daikhan
+- dorion
+- footage
+- fractal
+- gnome-contacts
+- gnome-decoder
+- gst_all_1.gst-plugins-rs
+- gst_all_1.gst-plugins-rs.dev
+- mopidy-bandcamp
+- mopidy-bandcamp.dist
+- mopidy-iris
+- mopidy-iris.dist
+- mopidy-jellyfin
+- mopidy-jellyfin.dist
+- mopidy-listenbrainz
+- mopidy-listenbrainz.dist
+- mopidy-local
+- mopidy-local.dist
+- mopidy-mopify
+- mopidy-mopify.dist
+- mopidy-mpd
+- mopidy-mpd.dist
+- mopidy-mpris
+- mopidy-mpris.dist
+- mopidy-muse
+- mopidy-muse.dist
+- mopidy-musicbox-webclient
+- mopidy-musicbox-webclient.dist
+- mopidy-notify
+- mopidy-notify.dist
+- mopidy-podcast
+- mopidy-podcast.dist
+- mopidy-scrobbler
+- mopidy-scrobbler.dist
+- mopidy-somafm
+- mopidy-somafm.dist
+- mopidy-soundcloud
+- mopidy-soundcloud.dist
+- mopidy-spotify
+- mopidy-spotify.dist
+- mopidy-subidy
+- mopidy-subidy.dist
+- mopidy-tidal
+- mopidy-tidal.dist
+- mopidy-tunein
+- mopidy-tunein.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mopidy-ytmusic
+- mopidy-ytmusic.dist
+- muzika
+- pantheon.elementary-camera
+- pantheon.elementary-videos
+- recordbox
+- showtime
+- snapshot
