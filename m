@@ -1,40 +1,62 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "angelnuez27" <angelnuez27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] grav: 1.7.48 -> 1.7.49.2
-Date: Mon, 01 Sep 2025 20:45:48 +0000
-Message-ID: <439321.patch.35e4545f1a84@nixpkgs.nixlore.dev>
-In-Reply-To: <439321@nixpkgs.nixlore.dev>
-References: <439321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_niri_25.05.1_=E2=86=92_25.08?=
+Date: Mon, 01 Sep 2025 20:47:42 +0000
+Message-ID: <439322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439321/commits/35e4545f1a840cd40c883112d470e7e87edf4375
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439322
+X-GitHub-Login: angelnuez27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gr/grav/package.nix b/pkgs/by-name/gr/grav/package.nix
-index c351065280d9..a8ed7792743b 100644
---- a/pkgs/by-name/gr/grav/package.nix
-+++ b/pkgs/by-name/gr/grav/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "1.7.48";
-+  version = "1.7.49.2";
- in
- stdenvNoCC.mkDerivation {
-   pname = "grav";
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/getgrav/grav/releases/download/${version}/grav-admin-v${version}.zip";
--    hash = "sha256-e8WpdO0n3pY4Ajs1fvMkMI+CrR6uMitswvYS5rxal4g=";
-+    hash = "sha256-Yu7uFoim12pe4OT/dSsQVcZ6nyYGKWLJbsfLFtI05Z8=";
-   };
- 
-   patches = [
+- Unstable (25.11)
+
+### Package name
+
+niri
+
+### Upstream version
+
+25.08
+
+### Nixpkgs version
+
+25.05.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@logaMaster
+@foo-dogsquared 
+@sodiboo 
+@getchoo 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439322
