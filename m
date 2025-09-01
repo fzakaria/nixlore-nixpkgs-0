@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
-Date: Mon, 01 Sep 2025 11:25:36 +0000
-Message-ID: <436779.rc2313690541@nixpkgs.nixlore.dev>
-In-Reply-To: <436779@nixpkgs.nixlore.dev>
-References: <436779@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 11:39:44 +0000
+Message-ID: <436779.rc2313719019@nixpkgs.nixlore.dev>
+In-Reply-To: <436779.rc2313690541@nixpkgs.nixlore.dev>
+References: <436779@nixpkgs.nixlore.dev> <436779.rc2313690541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#discussion_r2313690541
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#discussion_r2313719019
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -    release."1.11.4".sha256 = "sha256-dyzEpzokgffsF9lt+FZgUlcZEuAb70vGuHfGUtjZYIM=";
 > +    release."3.0.1".hash = "sha256-UY1Xti4i6RY9Xh+6T9Uxdoul02/ndvIN1e2eClwegPU=";
 
-The fact that the hash change here is fishy. I guess this is due to the (unwanted) change from `fetchurl` to `fetchzip`.
+yeah... i changed the fetchers to `fetchzip` because it can handle tbz, zip and tarballs all in one go, and unpack them as well
+
+i personally think this superior because it also recursively hash the contents inside the compressed archive files, ensuring the content integrity better (theoretically)
+
+the downside of course is loads of hash changes (documented in commit msg as well) :<
