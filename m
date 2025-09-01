@@ -1,15 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kornia-rs: 0.1.2 -> 0.1.9
-Date: Mon, 01 Sep 2025 03:34:56 +0000
-Message-ID: <437771.closed.1756697696@nixpkgs.nixlore.dev>
-In-Reply-To: <437771@nixpkgs.nixlore.dev>
-References: <437771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-fuota-server: 3.0.0-test.4-unstable-2024-04-02 -> 3.0.0-test.4-unstable-2025-08-26
+Date: Mon, 01 Sep 2025 03:51:52 +0000
+Message-ID: <437593.c3240781007@nixpkgs.nixlore.dev>
+In-Reply-To: <437593@nixpkgs.nixlore.dev>
+References: <437593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437771
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437593#issuecomment-3240781007
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
