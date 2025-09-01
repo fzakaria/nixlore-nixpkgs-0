@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lwt: 5.9.1 -> 5.9.2
-Date: Mon, 01 Sep 2025 06:27:55 +0000
-Message-ID: <439043.r3172247715@nixpkgs.nixlore.dev>
-In-Reply-To: <439043@nixpkgs.nixlore.dev>
-References: <439043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop elysasrc
+Date: Mon, 01 Sep 2025 06:34:18 +0000
+Message-ID: <439016.c3241031406@nixpkgs.nixlore.dev>
+In-Reply-To: <439016@nixpkgs.nixlore.dev>
+References: <439016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439043#pullrequestreview-3172247715
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439016#issuecomment-3241031406
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This PR is SPAM.
+This was already part of #437078, which I just merged. I didn't send emails. I think the deletion of their GitHub account is a pretty strong signal. Also, I don't even know whether the automation that invites maintainers to the NixOS org / team can handle such updates. Maybe it's better to drop and recreate the maintainer handle in this case.
