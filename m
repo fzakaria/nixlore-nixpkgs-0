@@ -1,34 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
-Date: Mon, 01 Sep 2025 13:47:30 +0000
-Message-ID: <439102.rc2314015299@nixpkgs.nixlore.dev>
-In-Reply-To: <439102.patch.87c2d6a4f689@nixpkgs.nixlore.dev>
-References: <439102@nixpkgs.nixlore.dev> <439102.patch.87c2d6a4f689@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-08-17_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 01 Sep 2025 13:48:20 +0000
+Message-ID: <439192.merged.1756734500@nixpkgs.nixlore.dev>
+In-Reply-To: <439192@nixpkgs.nixlore.dev>
+References: <439192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#discussion_r2314015299
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439192
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pb/pbc/package.nix b/pkgs/by-name/pb/pbc/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    LEXLIB = "-lfl";
-> +    ac_cv_lib_fl_yywrap = "yes";
-> +  };
-> +
-> +  meta = {
-> +    description = "Pairing-based cryptography library by Stanford";
-> +    homepage = "https://crypto.stanford.edu/pbc/";
-> +    license = lib.licenses.lgpl3Only;
-
-ah yes, it's also licensed by both lgpl2 and apache2, hence:
-```suggestion
-    license = with lib.licenses; [
-      lgpl3Only
-      asl20
-    ];
-```
-https://github.com/blynn/pbc/blob/master/LICENSE-2.0.txt
+Merged into release-25.05 as 10265dc092a77dab188d1bca3cbfc602f8b3470d.
