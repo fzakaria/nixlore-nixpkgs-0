@@ -1,53 +1,40 @@
-From: "phucisstupid" <phucisstupid@users.noreply.github.com>
+From: "phucisstupid" <125681538+phucisstupid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.pomodoro-plus: init at unstable-2025-03-12
-Date: Mon, 01 Sep 2025 11:49:29 +0000
-Message-ID: <439156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.pomodoro-plus: init at unstable-2025-03-12
+Date: Mon, 01 Sep 2025 11:49:30 +0000
+Message-ID: <439156.patch.f4ac4bb4e8c8@nixpkgs.nixlore.dev>
+In-Reply-To: <439156@nixpkgs.nixlore.dev>
+References: <439156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439156/commits/f4ac4bb4e8c810e798b3fde0acc56dab569eef04
 X-GitHub-Login: phucisstupid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439156
-base-commit: 823c642e6ec763e6ff9a0156cbf0f5e71e021d29
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 9eefc01cd093..e10070b55e50 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -613,6 +613,17 @@ in
+     '';
+   };
+ 
++  pomodoro-plus = mkTmuxPlugin {
++    pluginName = "pomodoro-plus";
++    version = "unstable-2025-03-12";
++    src = fetchFromGitHub {
++      owner = "olimorris";
++      repo = "tmux-pomodoro-plus";
++      rev = "f1b76b760157f4521d5c05ec64ac70ecd34cfb46";
++      hash = "sha256-pWnfq2yAy9PkXatxto9eRPczoyrNEpA6l9683Q0gWQA=";
++    };
++  };
++
+   power-theme = mkTmuxPlugin {
+     pluginName = "power";
+     rtpFilePath = "tmux-power.tmux";
