@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-08-17_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 01 Sep 2025 13:43:39 +0000
-Message-ID: <436685.c3242439372@nixpkgs.nixlore.dev>
-In-Reply-To: <436685@nixpkgs.nixlore.dev>
-References: <436685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: 5.0.0 -> 5.1.0
+Date: Mon, 01 Sep 2025 14:37:09 +0000
+Message-ID: <436985.r3173919046@nixpkgs.nixlore.dev>
+In-Reply-To: <436985@nixpkgs.nixlore.dev>
+References: <436985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436685#issuecomment-3242439372
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436985#pullrequestreview-3173919046
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439192
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
