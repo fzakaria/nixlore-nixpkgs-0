@@ -1,17 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rocmPackages.rocminfo: don't propagate python3
-Date: Mon, 01 Sep 2025 10:18:09 +0000
-Message-ID: <438399.r3173053499@nixpkgs.nixlore.dev>
-In-Reply-To: <438399@nixpkgs.nixlore.dev>
-References: <438399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.theme-tomorrowkit: drop
+Date: Mon, 01 Sep 2025 10:22:02 +0000
+Message-ID: <438448.closed.1756722122@nixpkgs.nixlore.dev>
+In-Reply-To: <438448@nixpkgs.nixlore.dev>
+References: <438448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438399#pullrequestreview-3173053499
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438448
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Closed without merging.
