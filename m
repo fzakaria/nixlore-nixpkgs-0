@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix withCFlags when NIX_CFLAGS_COMPILE exists outside of env
-Date: Mon, 01 Sep 2025 14:43:53 +0000
-Message-ID: <438709.c3242624562@nixpkgs.nixlore.dev>
-In-Reply-To: <438709@nixpkgs.nixlore.dev>
-References: <438709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: add httpd.aliases option
+Date: Mon, 01 Sep 2025 14:46:59 +0000
+Message-ID: <438689.merged.1756738019@nixpkgs.nixlore.dev>
+In-Reply-To: <438689@nixpkgs.nixlore.dev>
+References: <438689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438709#issuecomment-3242624562
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438689
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've hidden the stack traces inside `` tags to avoid cluttering the timeline.
+Merged into master as 46f48b232238e2327f6bc4a6afb3850fd500aa7b.
