@@ -1,16 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-08-24_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Subject: [PATCH 1/1] llvmPackages_git: 22.0.0-unstable-2025-08-24 -> 22.0.0-unstable-2025-08-31
 Date: Mon, 01 Sep 2025 14:05:31 +0000
-Message-ID: <439072.c3242510386@nixpkgs.nixlore.dev>
-In-Reply-To: <439072@nixpkgs.nixlore.dev>
-References: <439072@nixpkgs.nixlore.dev>
+Message-ID: <439205.patch.50d19ac5cfe8@nixpkgs.nixlore.dev>
+In-Reply-To: <439205@nixpkgs.nixlore.dev>
+References: <439205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439072#issuecomment-3242510386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439205/commits/50d19ac5cfe8d61cb4d26f182eb8742d022653e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439205
+(cherry picked from commit 0c186805acd7d3fa8d0ea97ecf253d2528f064de)
+---
+ pkgs/development/compilers/llvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index d1192f3b9cec..9acb23c63539 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -34,9 +34,9 @@ let
+     "20.1.6".officialRelease.sha256 = "sha256-PfCzECiCM+k0hHqEUSr1TSpnII5nqIxg+Z8ICjmMj0Y=";
+     "21.1.0-rc1".officialRelease.sha256 = "sha256-EZMG3kNqGTvKSuvslbrtNnyqBCG5C2gN9Y2qHbiuh8Q=";
+     "22.0.0-git".gitRelease = {
+-      rev = "b121cdfe197f7d684723b432c766820ab172a7a8";
+-      rev-version = "22.0.0-unstable-2025-08-24";
+-      sha256 = "sha256-SHR+xoaGlGMp1eqwDyDxdQjjjgbG3UNsDq+wrp2y1Y8=";
++      rev = "0b42e117c829c6e127ef4b1bd82807ba01853128";
++      rev-version = "22.0.0-unstable-2025-08-31";
++      sha256 = "sha256-rClCPbTYqw0ZO9dJqJn3bqtuu9yxwcEfJs3vAW2xjAc=";
+     };
+   }
+   // llvmVersions;
