@@ -1,48 +1,20 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.firedrake: add updateScript
-Date: Mon, 01 Sep 2025 22:51:45 +0000
-Message-ID: <439362.patch.9d949bfed91b@nixpkgs.nixlore.dev>
-In-Reply-To: <439362@nixpkgs.nixlore.dev>
-References: <439362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] easyrsa: 3.2.3 -> 3.2.4
+Date: Mon, 01 Sep 2025 22:52:03 +0000
+Message-ID: <439363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439362/commits/9d949bfed91b77768cf223062d4bf5798ce2bf79
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/firedrake/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #437551.
 
-diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
-index d46edecae34f..645bf8ae82ff 100644
---- a/pkgs/development/python-modules/firedrake/default.nix
-+++ b/pkgs/development/python-modules/firedrake/default.nix
-@@ -43,9 +43,10 @@
-   mpiCheckPhaseHook,
-   writableTmpDirAsHomeHook,
- 
--  # passthru.tests
-+  # passthru
-   firedrake,
-   mpich,
-+  nix-update-script,
- }:
- let
-   firedrakePackages = lib.makeScope newScope (self: {
-@@ -173,6 +174,13 @@ buildPythonPackage rec {
-     # python updater script sets the wrong tag
-     skipBulkUpdate = true;
- 
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "([0-9.]+)"
-+      ];
-+    };
-+
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-       mpich = firedrake.override {
-         petsc4py = petsc4py.override { mpi = mpich; };
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439363
+base-commit: 6bc6c63ca074f4fa744cbd22ec3200e299a3fe72
