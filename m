@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bricklou" <Bricklou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyannote-metrics: 3.2.1 -> 3.3.0
-Date: Mon, 01 Sep 2025 18:19:25 +0000
-Message-ID: <439278.patch.198621aa9e15@nixpkgs.nixlore.dev>
-In-Reply-To: <439278@nixpkgs.nixlore.dev>
-References: <439278@nixpkgs.nixlore.dev>
+Subject: Re: microsoft-edge: no active committer in meta.maintainers
+Date: Mon, 01 Sep 2025 18:19:37 +0000
+Message-ID: <439236.c3243053321@nixpkgs.nixlore.dev>
+In-Reply-To: <439236@nixpkgs.nixlore.dev>
+References: <439236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439278/commits/198621aa9e15d909457b828c9f67c8302e78f2e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439236#issuecomment-3243053321
+X-GitHub-Login: Bricklou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyannote-metrics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As one of the maintainers of the `microsoft-edge`, I can tell we are at least 3 persons doing the weekly update of the package. Most of the time, reviews are done between half an hour and 6 hours after a PR is opened. And the merge is done in the following 24 hours.
 
-diff --git a/pkgs/development/python-modules/pyannote-metrics/default.nix b/pkgs/development/python-modules/pyannote-metrics/default.nix
-index 7c8ade1342b0..ca463bb216cd 100644
---- a/pkgs/development/python-modules/pyannote-metrics/default.nix
-+++ b/pkgs/development/python-modules/pyannote-metrics/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyannote-metrics";
--  version = "3.2.1";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "pyannote";
-     repo = "pyannote-metrics";
-     tag = version;
--    hash = "sha256-V4qyaCaFsoikfFILm2sccf6m7lqJSDTdLxS1sr/LXAY=";
-+    hash = "sha256-tinNdFiUISnzUDnzM8wT3+0W8Dlc9gbCiNoIMo9xNKY=";
-   };
- 
-   postPatch = ''
+On my side, I now have a routine where I check every Monday (or during the weekend) the changelogs page to see if new updates are available.
+
+Edit: More maintainers are always welcome to secure the package a little more in case one of us step back from his role as maintainer.
