@@ -1,22 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceVars: work around content-addressed output path shenanigans
-Date: Mon, 01 Sep 2025 12:59:16 +0000
-Message-ID: <439003.rc2313898011@nixpkgs.nixlore.dev>
-In-Reply-To: <439003.patch.6f665a1dab40@nixpkgs.nixlore.dev>
-References: <439003@nixpkgs.nixlore.dev> <439003.patch.6f665a1dab40@nixpkgs.nixlore.dev>
+Subject: Re: sonic-visualiser: segmentation fault on start
+Date: Mon, 01 Sep 2025 13:05:11 +0000
+Message-ID: <438742.c3242298151@nixpkgs.nixlore.dev>
+In-Reply-To: <438742@nixpkgs.nixlore.dev>
+References: <438742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439003#discussion_r2313898011
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438742#issuecomment-3242298151
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
-> @@ -82,6 +82,25 @@ let
->      preferLocalBuild = true;
->      allowSubstitutes = false;
->  
-> +    # Due to NixOS/nix#12361 the placeholder paths of content-addressed derivations
+> * channels(mikhaili): `"home-manager-23.11.tar.gz"`
 
-This meta-issue doesn't actually explain the behavior here described. Is there a more specific issue?
+This channel is severely outdated, you probably want to delete this.
+
+Anyway, I can't repro, the program from 25.05 and unstable both work fine on my system.
