@@ -1,15 +1,25 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chhoto-url: 6.3.0 -> 6.3.1
-Date: Mon, 01 Sep 2025 22:35:03 +0000
-Message-ID: <439356.merged.1756766103@nixpkgs.nixlore.dev>
-In-Reply-To: <439356@nixpkgs.nixlore.dev>
-References: <439356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sus-compiler: 0.2.1 -> 0.3.0-unstable-2025-08-28
+Date: Mon, 01 Sep 2025 22:37:31 +0000
+Message-ID: <439165.rc2314622838@nixpkgs.nixlore.dev>
+In-Reply-To: <439165.patch.3cea104d9e39@nixpkgs.nixlore.dev>
+References: <439165@nixpkgs.nixlore.dev> <439165.patch.3cea104d9e39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439356
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439165#discussion_r2314622838
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6bc6c63ca074f4fa744cbd22ec3200e299a3fe72.
+> diff --git a/pkgs/by-name/su/sus-compiler/package.nix b/pkgs/by-name/su/sus-compiler/package.nix
+> @@ -29,10 +48,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      ln -s ${./Cargo.lock} Cargo.lock
+>    '';
+>  
+> -  doInstallCheck = true;
+> -  nativeInstallCheckInputs = [ versionCheckHook ];
+> -  versionCheckProgram = "${placeholder "out"}/bin/sus_compiler";
+> -
+
+could you instead leave this as a comment?
