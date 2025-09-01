@@ -1,51 +1,69 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/eval/compare: handle missing packages
-Date: Mon, 01 Sep 2025 13:56:37 +0000
-Message-ID: <439198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval/compare: handle missing packages
+Date: Mon, 01 Sep 2025 13:56:38 +0000
+Message-ID: <439198.patch.f2ca5796dea9@nixpkgs.nixlore.dev>
+In-Reply-To: <439198@nixpkgs.nixlore.dev>
+References: <439198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439198/commits/f2ca5796dea9a929995db23999e93ad0d690f030
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not all packages that are reported as changed will actually exist on the platform that the maintainers are collected on.
+Not all packages that are reported as changed will actually exist on the
+platform that the maintainers are colleted on.
 
-This is the case for some attributes that are only available on Darwin or explicitly set to `null` on Linux. By filtering out packages without maintainers, these are ignored - and we should potentially get a small performance improvement as well.
-
-Fixes https://github.com/NixOS/nixpkgs/pull/438652#issuecomment-3242137867 and should hopefully make CI on staging-next green again.
-
+This is the case for some attributes that are only available on Darwin
+or explicitly set to `null` on Linux. By filtering out packages without
+maintainers, these are ignored - and we should potentially get a small
+performance improvement as well.
 ---
+ ci/eval/compare/maintainers.nix | 33 +++++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-The CI failure was https://github.com/NixOS/nixpkgs/actions/runs/17377113706/job/49326131217. The run on the previous commit was this https://github.com/NixOS/nixpkgs/actions/runs/17369117763/job/49301365388. The latter shows 3 kinds of traces originating in the now removed code:
-- `trace: [...] exists but is null`: these are very special cases, `elf-header` and `libintl` here. These are set to `null` and passed around like this to effectively disable them. This should, in theory, be solved differently, but that's certainly out of scope for this PR.
-- ` trace: Failed to locate [...].`: most of these are about package additions. These will be filtered out with the changes in #438652, so nothing to worry about anymore.
-- `trace: Failed to locate tests.stdenv.hooks.no-broken-symlinks.[...].`: These are only added to the attrset for Darwin & BSDs, so just don't have an attribute on Linux. They appear as changed packages on Darwin, then can't be looked up for maintainers on Linux.
-
-## Things done
-
-- [x] Tested parts of it locally.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439198
-base-commit: c5acf065a781e0ca32dd733a14cee7a007b7d024
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index bc1cfb5a3cfb..488eb0ea9201 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -22,18 +22,27 @@ let
+ 
+   anyMatchingFiles = files: builtins.any anyMatchingFile files;
+ 
+-  attrsWithMaintainers = builtins.map (
+-    name:
+-    let
+-      package = lib.getAttrFromPath (lib.splitString "." name) pkgs;
+-    in
+-    {
+-      inherit name package;
+-      # TODO: Refactor this so we can ping entire teams instead of the individual members.
+-      # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
+-      maintainers = package.meta.maintainers or [ ];
+-    }
+-  ) (changedattrs ++ removedattrs);
++  attrsWithMaintainers = lib.pipe (changedattrs ++ removedattrs) [
++    (builtins.map (
++      name:
++      let
++        # Some packages might be reported as changed on a different platform, but
++        # not even have an attribute on the platform the maintainers are requested on.
++        # Fallback to `null` for these to filter them out below.
++        package = lib.attrByPath (lib.splitString "." name) null pkgs;
++      in
++      {
++        inherit name package;
++        # TODO: Refactor this so we can ping entire teams instead of the individual members.
++        # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
++        maintainers = package.meta.maintainers or [ ];
++      }
++    ))
++    # No need to match up packages without maintainers with their files.
++    # This also filters out attributes where `packge = null`, which is the
++    # case for libintl, for example.
++    (builtins.filter (pkg: pkg.maintainers != [ ]))
++  ];
+ 
+   relevantFilenames =
+     drv:
