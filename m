@@ -1,55 +1,32 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Ali Rizvi" <contact@frontear.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passwdqc: fix invalid `$man` directory structure
-Date: Mon, 01 Sep 2025 02:11:44 +0000
-Message-ID: <439042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passwdqc: fix invalid `$man` directory strcture
+Date: Mon, 01 Sep 2025 02:11:45 +0000
+Message-ID: <439042.patch.49ad45da6688@nixpkgs.nixlore.dev>
+In-Reply-To: <439042@nixpkgs.nixlore.dev>
+References: <439042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439042/commits/49ad45da668865a7626664b509683b3ab5ef6ecb
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was failing to link the man pages due to the incorrect directory structure. Fixes #439012
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This was failing to link the man pages due to the incorrect directory structure. See #439012
 ---
+ pkgs/by-name/pa/passwdqc/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439042
-base-commit: 344caf9640a0501cfc06fdd3da92b136a1603d14
+diff --git a/pkgs/by-name/pa/passwdqc/package.nix b/pkgs/by-name/pa/passwdqc/package.nix
+index 3fe047aa6e1e..2c4250c3409e 100644
+--- a/pkgs/by-name/pa/passwdqc/package.nix
++++ b/pkgs/by-name/pa/passwdqc/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "DEVEL_LIBDIR=$(out)/lib"
+     "INCLUDEDIR=$(out)/include"
+     "LOCALEDIR=$(out)/share/locale"
+-    "MANDIR=$(man)/man"
++    "MANDIR=$(man)/share/man"
+     "PKGCONFIGDIR=$(out)/lib/pkgconfig"
+     "SECUREDIR=$(out)/lib/security"
+     "SECUREDIR_DARWIN=$(out)/lib/security"
