@@ -1,31 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tphanir" <tphanir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inotify: unstable-2020-08-27 -> 0.2.12
-Date: Mon, 01 Sep 2025 06:59:33 +0000
-Message-ID: <439090.patch.5ef110fac82d@nixpkgs.nixlore.dev>
-In-Reply-To: <439090@nixpkgs.nixlore.dev>
-References: <439090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pbc: init at 1.0.0
+Date: Mon, 01 Sep 2025 07:00:25 +0000
+Message-ID: <439091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439090/commits/5ef110fac82dea817cdc4d59d210f6b5b051cd51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439091
+X-GitHub-Login: tphanir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inotify/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Adds the Pairing-Based Cryptography (PBC) library by Stanford. It's a C library for pairing-based cryptosystems widely used in cryptography research and applications.
 
-diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
-index b5e3fd5acff8..2f3434490d41 100644
---- a/pkgs/development/python-modules/inotify/default.nix
-+++ b/pkgs/development/python-modules/inotify/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "inotify";
--  version = "unstable-2020-08-27";
-+  version = "0.2.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Also adds myself to the maintainers list.
+
+---
+
+Things done
+
+Built on platform:
+[x] x86_64-linux
+[ ] aarch64-linux
+[ ] x86_64-darwin
+[ ] aarch64-darwin
+
+
+Tested, as applicable:
+[x] Built with nix-build
+[x] Linked successfully with a sample C program including the library
+[ ] Ran nixpkgs-review
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439091
+base-commit: 36b672f59e7e1bffe4c8218264405934023cc7f8
