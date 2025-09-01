@@ -1,55 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] some: put NIX_CFLAGS_COMPILE under env to fix withCFlags
-Date: Mon, 01 Sep 2025 14:03:58 +0000
-Message-ID: <439203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pypy: put NIX_CFLAGS_COMPILE under env to fix withCFlags
+Date: Mon, 01 Sep 2025 14:03:59 +0000
+Message-ID: <439203.patch.6c77e93a0604@nixpkgs.nixlore.dev>
+In-Reply-To: <439203@nixpkgs.nixlore.dev>
+References: <439203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439203/commits/6c77e93a06047a0fae4abe009e821080dfb6ee4a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/438709
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../interpreters/python/pypy/default.nix       | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439203
-base-commit: 10a29bad238f6afabeaad31b1cc66adc1eb26cde
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 7779b3fbba8f..fa97386d68ce 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -120,14 +120,16 @@ stdenv.mkDerivation rec {
+   dontPatchShebangs = true;
+   disallowedReferences = [ python ];
+ 
+-  # fix compiler error in curses cffi module, where char* != const char*
+-  NIX_CFLAGS_COMPILE =
+-    if stdenv.cc.isClang then "-Wno-error=incompatible-function-pointer-types" else null;
+-  C_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" buildInputs;
+-  LIBRARY_PATH = lib.makeLibraryPath buildInputs;
+-  LD_LIBRARY_PATH = lib.makeLibraryPath (
+-    builtins.filter (x: x.outPath != stdenv.cc.libc.outPath or "") buildInputs
+-  );
++  env = {
++    # fix compiler error in curses cffi module, where char* != const char*
++    NIX_CFLAGS_COMPILE =
++      if stdenv.cc.isClang then "-Wno-error=incompatible-function-pointer-types" else null;
++    C_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" buildInputs;
++    LIBRARY_PATH = lib.makeLibraryPath buildInputs;
++    LD_LIBRARY_PATH = lib.makeLibraryPath (
++      builtins.filter (x: x.outPath != stdenv.cc.libc.outPath or "") buildInputs
++    );
++  };
+ 
+   patches = [
+     ./dont_fetch_vendored_deps.patch
