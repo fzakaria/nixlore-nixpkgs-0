@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-f: 1.6.0 -> 1.7.0
-Date: Mon, 01 Sep 2025 14:59:19 +0000
-Message-ID: <439212.merged.1756738759@nixpkgs.nixlore.dev>
-In-Reply-To: <439212@nixpkgs.nixlore.dev>
-References: <439212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] virt-manager: 5.0.0 -> 5.1.0
+Date: Mon, 01 Sep 2025 14:59:37 +0000
+Message-ID: <439216.merged.1756738777@nixpkgs.nixlore.dev>
+In-Reply-To: <439216@nixpkgs.nixlore.dev>
+References: <439216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439212
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439216
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd58d83d4d9c8b84e5980397ce8c27910dfb0286.
+Merged into release-25.05 as ba5f55507f147572a17c3ea1cfd0ca814c5a2a8a.
