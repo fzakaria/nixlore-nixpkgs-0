@@ -1,66 +1,30 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kanboard: remove X-XSS-Protection
-Date: Mon, 01 Sep 2025 01:46:47 +0000
-Message-ID: <439035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kanboard: remove X-XSS-Protection
+Date: Mon, 01 Sep 2025 01:46:48 +0000
+Message-ID: <439035.patch.47fcf2302680@nixpkgs.nixlore.dev>
+In-Reply-To: <439035@nixpkgs.nixlore.dev>
+References: <439035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439035/commits/47fcf2302680625abd6750f86e0abf6694266d8c
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #438800.
-
-The OWASP recommentation[1] is:
-
-> The X-XSS-Protection header has been deprecated by modern browsers
-> and its use can introduce additional security issues on the client
-> side. As such, it is recommended to set the header as X-XSS-Protection: 0
-> in order to disable the XSS Auditor, and not allow it to take the default
-> behavior of the browser handling the response. Please use
-> Content-Security-Policy instead.
-
-[1] https://owasp.org/www-project-secure-headers/#x-xss-protection
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-apps/kanboard.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439035
-base-commit: 3b63f31ef13f96726cd3357391519eee8a91792d
+diff --git a/nixos/modules/services/web-apps/kanboard.nix b/nixos/modules/services/web-apps/kanboard.nix
+index e422c3191cbb..6c12cb6e2bb7 100644
+--- a/nixos/modules/services/web-apps/kanboard.nix
++++ b/nixos/modules/services/web-apps/kanboard.nix
+@@ -157,7 +157,6 @@ in
+           locations."~ \\.(js|css|ttf|woff2?|png|jpe?g|svg)$".extraConfig = ''
+             add_header Cache-Control "public, max-age=15778463";
+             add_header X-Content-Type-Options nosniff;
+-            add_header X-XSS-Protection "1; mode=block";
+             add_header X-Robots-Tag none;
+             add_header X-Download-Options noopen;
+             add_header X-Permitted-Cross-Domain-Policies none;
