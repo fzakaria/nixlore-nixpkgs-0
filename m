@@ -1,43 +1,53 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ci/eval/compare: add 10.rebuild-nixos-tests label
-Date: Mon, 01 Sep 2025 16:55:56 +0000
-Message-ID: <439255.patch.63e6fc4c4324@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.simple: drop minimal profile
+Date: Mon, 01 Sep 2025 16:55:57 +0000
+Message-ID: <439255.patch.6d90bae447d3@nixpkgs.nixlore.dev>
 In-Reply-To: <439255@nixpkgs.nixlore.dev>
 References: <439255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255/commits/63e6fc4c4324cb39bd60216cda658e4650add631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255/commits/6d90bae447d390a76c997407783cc9b249236df6
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This indicates that the NixOS test-driver changed and all NixOS tests
-have to be rebuilt. It can be used to either re-target to staging or to
-batch this with other similar changes, at least.
----
- ci/eval/compare/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+This should be a test that will change whenever most likely *all* NixOS
+tests change. As such it should use the most "default" configuration
+possible. This decreases chances of a change that will affect almost
+other NixOS tests to go unnoticed by this test.
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index f5c1b1b1dab0..841a3ca8e6d5 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -103,9 +103,15 @@ let
-           // lib.mapAttrs' (
-             kernel: rebuilds: lib.nameValuePair "10.rebuild-${kernel}-stdenv" (lib.elem "stdenv" rebuilds)
-           ) rebuildsByKernel
--          # Set the "11.by: package-maintainer" label to whether all packages directly
--          # changed are maintained by the PR's author.
-           // {
-+            "10.rebuild-nixos-tests" =
-+              lib.elem "nixosTests.simple" (extractPackageNames diffAttrs.rebuilds)
-+              &&
-+                # Only set this label when no other label with indication for staging has been set.
-+                # This avoids confusion whether to target staging or batch this with kernel updates.
-+                lib.last (lib.sort lib.lessThan (lib.attrValues rebuildCountByKernel)) <= 500;
-+            # Set the "11.by: package-maintainer" label to whether all packages directly
-+            # changed are maintained by the PR's author.
-             "11.by: package-maintainer" =
-               maintainers ? ${githubAuthorId}
-               && lib.all (lib.flip lib.elem maintainers.${githubAuthorId}) (
+With the minimal profile used previously, there could be changes made to
+the default behavior of NixOS modules which were explicitly disabled in
+this profile. These would not change the simple test, but would change
+all other tests.
+
+Removing as many moving parts as possible from this test should make it
+the most default it can be. It now contains only pieces that every other
+NixOS test has, too: A name, a machine and a testScript. But nothing
+fancy.
+---
+ nixos/tests/simple.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/nixos/tests/simple.nix b/nixos/tests/simple.nix
+index 3695f3ff9038..f9b9db05302b 100644
+--- a/nixos/tests/simple.nix
++++ b/nixos/tests/simple.nix
+@@ -1,15 +1,7 @@
+-{ pkgs, ... }:
+ {
+   name = "simple";
+-  meta = with pkgs.lib.maintainers; {
+-    maintainers = [ ];
+-  };
+ 
+-  nodes.machine =
+-    { ... }:
+-    {
+-      imports = [ ../modules/profiles/minimal.nix ];
+-    };
++  nodes.machine = { };
+ 
+   testScript = ''
+     start_all()
