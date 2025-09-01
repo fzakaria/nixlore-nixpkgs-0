@@ -1,22 +1,21 @@
 From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] replaceVars: work around content-addressed output path shenanigans
-Date: Mon, 01 Sep 2025 19:19:12 +0000
-Message-ID: <439003.rc2314490296@nixpkgs.nixlore.dev>
-In-Reply-To: <439003.rc2313898011@nixpkgs.nixlore.dev>
-References: <439003@nixpkgs.nixlore.dev> <439003.rc2313898011@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 19:23:46 +0000
+Message-ID: <439003.c3243135890@nixpkgs.nixlore.dev>
+In-Reply-To: <439003@nixpkgs.nixlore.dev>
+References: <439003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439003#discussion_r2314490296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439003#issuecomment-3243135890
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
-> @@ -82,6 +82,25 @@ let
->      preferLocalBuild = true;
->      allowSubstitutes = false;
->  
-> +    # Due to NixOS/nix#12361 the placeholder paths of content-addressed derivations
+> I think it'd only make sense to apply a workaround in replaceVars if running into this in out-of-tree overrides is common and preventing people testing enabling content addressing by default.
 
-I haven't seen anything that would be more specific than "this output path has a weird format", and this seemed to have been the only issue relating to this in the nix namespace. But probably a moot discussion point anyway, since we ideally want to fix this without disabling the described behavior.
+If ROCm is indeed the only group of packages that does this then I suppose that is preferable, I don't have the experience or the Nix grepping skills to confirm that, so I opted for putting up the all-encompassing solution for debate. For out-of-tree overrides we probably don't have very accurate metrics, right?
+
+> This build helper is an innocent bystander. As I read it, anyway.
+
+Indeed it is, the original description also mentions that all of this really isn't `replaceVar`s fault.
