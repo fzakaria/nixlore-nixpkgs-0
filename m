@@ -1,56 +1,37 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <morgan@flox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chiaki-ng: 1.9.8 -> 1.9.9
-Date: Mon, 01 Sep 2025 18:09:53 +0000
-Message-ID: <439275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chiaki-ng: move to finalAttrs pattern
+Date: Mon, 01 Sep 2025 18:09:54 +0000
+Message-ID: <439275.patch.907874192f37@nixpkgs.nixlore.dev>
+In-Reply-To: <439275@nixpkgs.nixlore.dev>
+References: <439275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439275/commits/907874192f37fbbc56403208a3c71210518dc460
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/streetpea/chiaki-ng/compare/v1.9.8...v1.9.9
-- switch to `finalAttrs` pattern
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/games/chiaki-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439275
-base-commit: ebdfb5d0aa2cd41144fce9f152ae05a468075664
+diff --git a/pkgs/games/chiaki-ng/default.nix b/pkgs/games/chiaki-ng/default.nix
+index c230fe10768b..98c0fc1230e6 100644
+--- a/pkgs/games/chiaki-ng/default.nix
++++ b/pkgs/games/chiaki-ng/default.nix
+@@ -35,7 +35,7 @@
+   xxHash,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "chiaki-ng";
+   version = "1.9.8";
+ 
+@@ -126,4 +126,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     mainProgram = "chiaki";
+   };
+-}
++})
