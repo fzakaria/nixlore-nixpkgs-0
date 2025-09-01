@@ -1,27 +1,22 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] muon: 0.4.0 -> 0.5.0, unbreak on darwin, enable tests
-Date: Mon, 01 Sep 2025 17:45:03 +0000
-Message-ID: <435249.rc2314406315@nixpkgs.nixlore.dev>
-In-Reply-To: <435249.rc2314350112@nixpkgs.nixlore.dev>
-References: <435249@nixpkgs.nixlore.dev> <435249.rc2314350112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seafile: drop
+Date: Mon, 01 Sep 2025 18:23:31 +0000
+Message-ID: <435059.rc2314439919@nixpkgs.nixlore.dev>
+In-Reply-To: <435059.rc2293903635@nixpkgs.nixlore.dev>
+References: <435059@nixpkgs.nixlore.dev> <435059.rc2293903635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435249#discussion_r2314406315
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435059#discussion_r2314439919
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/muon/package.nix b/pkgs/by-name/mu/muon/package.nix
-> @@ -114,13 +98,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  doCheck = embedSamurai;
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -109,6 +109,10 @@
 >  
->    checkPhase = ''
->      runHook preCheck
+>  - The Pocket ID module ([`services.pocket-id`][#opt-services.pocket-id.enable]) and package (`pocket-id`) has been updated to 1.0.0. Some environment variables have been changed or removed, see the [migration guide](https://pocket-id.org/docs/setup/migrate-to-v1/).
 >  
-> -    ./stage-3/muon -C stage-3 test
-> +    # test "common/220 fs module" tries to access "$HOME"
-> +    HOME=$(mktemp -d) stage-3/muon -C stage-3 test -d dots -S
+> +- `services.seafile` has been removed, as non-docker installations are no longer supported as of major version 13.
 
-Haven't run into this one before; good to know, thanks :slightly_smiling_face:
+Other reasons have been added.
