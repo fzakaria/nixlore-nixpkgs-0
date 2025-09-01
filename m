@@ -1,48 +1,22 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] ci/eval/attrpaths: update cross stdenvs
-Date: Mon, 01 Sep 2025 14:47:56 +0000
-Message-ID: <439221.patch.810410010123@nixpkgs.nixlore.dev>
-In-Reply-To: <439221@nixpkgs.nixlore.dev>
-References: <439221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python31{2,3}Packages.localstack-ext: fix build error
+Date: Mon, 01 Sep 2025 14:47:59 +0000
+Message-ID: <439107.rc2314155734@nixpkgs.nixlore.dev>
+In-Reply-To: <439107@nixpkgs.nixlore.dev>
+References: <439107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439221/commits/81041001012392d916f7d5daec17695b48bdb3e9
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439107#discussion_r2314155734
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsArocc` and `pkgsZig` had been added to `release.nix`, so should be
-listed here as well.
----
- ci/eval/attrpaths.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/localstack-ext/default.nix b/pkgs/development/python-modules/localstack-ext/default.nix
+> @@ -52,6 +53,7 @@ buildPythonPackage rec {
+>      requests
+>      tabulate
+>      python-dateutil
+> +    pyjwt
 
-diff --git a/ci/eval/attrpaths.nix b/ci/eval/attrpaths.nix
-index 8ebc822ccb0d..6938e5dfe3cb 100644
---- a/ci/eval/attrpaths.nix
-+++ b/ci/eval/attrpaths.nix
-@@ -50,13 +50,20 @@ let
-   };
- 
-   paths = [
--    # I am not entirely sure why these three packages end up in
--    # the Hydra jobset.  But they do, and they don't meet the
--    # criteria above, so at the moment they are special-cased.
-+    # Some of the following are based on variants, which are disabled with `attrNamesOnly = true`.
-+    # Until these have been removed from release.nix / hydra, we manually add them to the list.
-     [
-       "pkgsLLVM"
-       "stdenv"
-     ]
-+    [
-+      "pkgsArocc"
-+      "stdenv"
-+    ]
-+    [
-+      "pkgsZig"
-+      "stdenv"
-+    ]
-     [
-       "pkgsStatic"
-       "stdenv"
+keep this list sorted
