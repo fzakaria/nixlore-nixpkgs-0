@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rocmPackages.rocm-core: fix find_package(rocm-core)
-Date: Mon, 01 Sep 2025 17:08:43 +0000
-Message-ID: <438685.closed.1756746523@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 17:08:44 +0000
+Message-ID: <438685.reopened.1756746524@nixpkgs.nixlore.dev>
 In-Reply-To: <438685@nixpkgs.nixlore.dev>
 References: <438685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
