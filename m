@@ -1,35 +1,27 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/treefmt: add nixf-diagnose
-Date: Mon, 01 Sep 2025 08:35:51 +0000
-Message-ID: <438559.rc2313276422@nixpkgs.nixlore.dev>
-In-Reply-To: <438559.rc2311924912@nixpkgs.nixlore.dev>
-References: <438559@nixpkgs.nixlore.dev> <438559.rc2311924912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.qodeassist-plugin: 0.6.1 -> 0.6.2
+Date: Mon, 01 Sep 2025 08:38:30 +0000
+Message-ID: <439039.c3241428544@nixpkgs.nixlore.dev>
+In-Reply-To: <439039@nixpkgs.nixlore.dev>
+References: <439039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438559#discussion_r2313276422
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439039#issuecomment-3241428544
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-> @@ -104,9 +104,9 @@ let
-> [...]
->              config.networking.primaryIPAddress != ""
->            ) "${config.networking.primaryIPAddress} ${hostnames}"
-> -          + optionalString (config.networking.primaryIPv6Address != "") (
-> -            "${config.networking.primaryIPv6Address} ${hostnames}"
-> -          )
-> +          + optionalString (
-> +            config.networking.primaryIPv6Address != ""
-> +          ) "${config.networking.primaryIPv6Address} ${hostnames}"
+## `nixpkgs-review` result
 
-> And no, the upstream linter only has a single rule about that to warn about these - I think we should essentially disable this, when `nixfmt` can do it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Would be easy to add more "rules" in nixf according to your feedback.
+Command: `nixpkgs-review pr 439039`
+Commit: `c3581a9ebc0031977932449f001ef895f467a110`
 
-> 1. Implementing auto-fix for some specific lints.
+---
+### `x86_64-linux`
 
-It is currently supported in `nixf` library, but not landed in `nixf-diagnose` the wrapper.
+  :white_check_mark: 1 package built:
 
-See https://github.com/inclyc/nixf-diagnose/pull/9
+- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
