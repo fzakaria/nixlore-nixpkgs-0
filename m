@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] widevine-cdm: refactor x86_64-linux to use official sources, add update script
-Date: Mon, 01 Sep 2025 12:51:32 +0000
-Message-ID: <438810.rc2313879611@nixpkgs.nixlore.dev>
-In-Reply-To: <438810.rc2312667328@nixpkgs.nixlore.dev>
-References: <438810@nixpkgs.nixlore.dev> <438810.rc2312667328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-25.05] treewide: pytestFlagsArray -> enabledTestPaths (trivial)
+Date: Mon, 01 Sep 2025 12:54:41 +0000
+Message-ID: <438727.c3242265478@nixpkgs.nixlore.dev>
+In-Reply-To: <438727@nixpkgs.nixlore.dev>
+References: <438727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438810#discussion_r2313879611
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438727#issuecomment-3242265478
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix b/pkgs/by-name/wi/widevine-cdm/x86_64-linux.nix
-> @@ -1,29 +1,40 @@
-> [...]
-> -  src = fetchzip {
-> -    # The download 404s
-> -    url = "https://web.archive.org/web/20250725071306/https://dl.google.com/widevine-cdm/4.10.2891.0-linux-x64.zip";
-> -    hash = "sha256-ZO6FmqJUnB9VEJ7caJt58ym8eB3/fDATri3iOWCULRI=";
-> -    stripRoot = false;
-> +  src = fetchurl {
-> +    url = "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/aclxnidwwkj5di3vduduj2gqpgpq_4.10.2891.0/oimompecagnajdejgnnjijobebaeigek_4.10.2891.0_linux_b4hin3q5s66ws2322cyyfp35lu.crx3";
-> +    hash = "sha512-8S/4FRQQmQAO9wJ7QGJg8KUVxUQgm5/oEl6l9N2/WGAdMCIqxBoBPrCkPadrpwQUpK0WYX2fIZ8Zzfx3lNm8lA==";
+I support backporting core technology like this so that packge-by-package backports don't introduce errors or require extra knowledge in order to be correct. Other examples include the backports for @ShamrockLee's excellent `extendMkDerivation` changes, which made it possible to use the fixed-point style build helpers everywhere. Doing those backports, even though they change _in theory_ the semantics of the build helpers, actually increase the perception of stability in Nixpkgs. EDIT: this was [already pointed out](https://github.com/NixOS/nixpkgs/pull/438727#issuecomment-3240363161) and I agree entirely with that obviously. 🙂 
 
-Ah okay, if they provide sha512 already we can use that ofcourse.
+That being said.
+
+This change is large enough that I found it difficult to skim though, and as I didn't review or merge https://github.com/NixOS/nixpkgs/pull/403112, I'd be starting from zero trying to understand how things have changed exactly. That makes me loathe to merge it personally, though I would definitely support the person who did do that work to achieve merge confidence.
+
+The fact that it's targeting staging, and the next staging run for 25.05 is likely to be in late September based on [the](https://github.com/NixOS/nixpkgs/pull/418358) [last](https://github.com/NixOS/nixpkgs/pull/429274) [few](https://github.com/NixOS/nixpkgs/pull/436107), also diminishes the value in my eyes. 
+
+I would support @ShamrockLee as the author reviewing the changes then merging based on fidelity to the original authorship.
