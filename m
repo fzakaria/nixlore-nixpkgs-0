@@ -1,17 +1,20 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix/deprecate freeform type bad type
-Date: Mon, 01 Sep 2025 15:54:37 +0000
-Message-ID: <439189.r3174111047@nixpkgs.nixlore.dev>
-In-Reply-To: <439189@nixpkgs.nixlore.dev>
-References: <439189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] nixos/glitchtip: fix sourcemap uploads, add stateDir option
+Date: Mon, 01 Sep 2025 15:54:38 +0000
+Message-ID: <439241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439189#pullrequestreview-3174111047
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think i am in favor of this solution rather than #438558. The risk of changing merge further is currently to big, and feels a bit rushed, while this is the correct solution. Use `mergeDefinitions` fixing the merge behavior of freeform.
+Bot-based backport to `release-25.05`, triggered by a label in #438957.
 
-But also changing the freeform merge has the risk to reveal other regressions. That relied on freeform beeing unchecked.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439241
+base-commit: 6b07f6504a54c7d66786db5f7f8e85b836630e37
