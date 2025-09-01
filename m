@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piliplus: init at 1.1.4.1
-Date: Mon, 01 Sep 2025 08:38:54 +0000
-Message-ID: <436676.c3241431113@nixpkgs.nixlore.dev>
-In-Reply-To: <436676@nixpkgs.nixlore.dev>
-References: <436676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
+Date: Mon, 01 Sep 2025 08:49:50 +0000
+Message-ID: <436779.c3241468631@nixpkgs.nixlore.dev>
+In-Reply-To: <436779@nixpkgs.nixlore.dev>
+References: <436779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436676#issuecomment-3241431113
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#issuecomment-3241468631
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not sure what caused it, it might be temporary. I don’t recommend keeping it, as it carries copyright risks and doesn’t explicitly support Linux.
+coqPackages.coquelicot failed due to darwin sandbox, builds fine if set sandbox to false
