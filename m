@@ -1,51 +1,48 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] supercollider: disable vulnerable qtwebengine by default
-Date: Mon, 01 Sep 2025 06:10:59 +0000
-Message-ID: <439081.patch.b80bf83c1212@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.pyside2: disable vulnerable qtwebengine by default
+Date: Mon, 01 Sep 2025 06:11:00 +0000
+Message-ID: <439081.patch.201f9537f251@nixpkgs.nixlore.dev>
 In-Reply-To: <439081@nixpkgs.nixlore.dev>
 References: <439081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439081/commits/b80bf83c121215bb1a74ebdb07a2d86e487ba0fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439081/commits/201f9537f2515a0e90197c45cb85e7380f68a729
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45ed32fbc612f7c70305bc0872fcdfa5eb84745f)
+(cherry picked from commit fdaf9ac0214d7dea1b3e573434cd96c0d10c9d76)
 ---
- pkgs/development/interpreters/supercollider/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyside2/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index d40d8f65e0a0..3d4a1f7fe013 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -25,6 +25,7 @@
-   supercolliderPlugins,
-   writeText,
-   runCommand,
-+  withWebengine ? false, # vulnerable, so disabled by default
+diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
+index 1610edc6e267..64e69409df3f 100644
+--- a/pkgs/development/python-modules/pyside2/default.nix
++++ b/pkgs/development/python-modules/pyside2/default.nix
+@@ -8,6 +8,7 @@
+   ninja,
+   qt5,
+   shiboken2,
++  withWebengine ? false, # vulnerable, so omit by default
  }:
- 
- mkDerivation rec {
-@@ -62,10 +63,10 @@ mkDerivation rec {
-     curl
-     libXt
-     qtbase
--    qtwebengine
-     qtwebsockets
-     readline
-   ]
-+  ++ lib.optional withWebengine qtwebengine
-   ++ lib.optional (!stdenv.hostPlatform.isDarwin) alsa-lib;
- 
-   hardeningDisable = [ "stackprotector" ];
-@@ -73,6 +74,7 @@ mkDerivation rec {
-   cmakeFlags = [
-     "-DSC_WII=OFF"
-     "-DSC_EL=${if useSCEL then "ON" else "OFF"}"
-+    (lib.cmakeBool "SC_USE_QTWEBENGINE" withWebengine)
-   ];
- 
-   passthru = {
+ stdenv.mkDerivation rec {
+   pname = "pyside2";
+@@ -67,13 +68,15 @@ stdenv.mkDerivation rec {
+       qtlocation
+       qtscript
+       qtwebsockets
+-      qtwebengine
+       qtwebchannel
+       qtcharts
+       qtsensors
+       qtsvg
+       qt3d
+     ])
++    ++ lib.optionals withWebengine [
++      qt5.qtwebengine
++    ]
+     ++ (with python.pkgs; [ setuptools ])
+     ++ (lib.optionals (python.pythonOlder "3.9") [
+       # see similar issue: 202262
