@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.11.3 -> 0.11.4
-Date: Mon, 01 Sep 2025 13:41:45 +0000
-Message-ID: <439114.r3173733125@nixpkgs.nixlore.dev>
-In-Reply-To: <439114@nixpkgs.nixlore.dev>
-References: <439114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-08-24_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 01 Sep 2025 13:42:30 +0000
+Message-ID: <439072.merged.1756734150@nixpkgs.nixlore.dev>
+In-Reply-To: <439072@nixpkgs.nixlore.dev>
+References: <439072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439114#pullrequestreview-3173733125
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439072
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into master as 0c186805acd7d3fa8d0ea97ecf253d2528f064de.
