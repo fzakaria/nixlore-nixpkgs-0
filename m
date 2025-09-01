@@ -1,50 +1,20 @@
-From: "Defelo" <mail@defelo.de>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 6.2.13 -> 6.3.0
-Date: Mon, 01 Sep 2025 09:49:58 +0000
-Message-ID: <439127.patch.f7765deb8919@nixpkgs.nixlore.dev>
-In-Reply-To: <439127@nixpkgs.nixlore.dev>
-References: <439127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
+Date: Mon, 01 Sep 2025 09:51:33 +0000
+Message-ID: <439091.c3241676033@nixpkgs.nixlore.dev>
+In-Reply-To: <439091@nixpkgs.nixlore.dev>
+References: <439091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439127/commits/f7765deb89191e742301d157d496b02f4b07f62c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439091#issuecomment-3241676033
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SinTan1729/chhoto-url/releases/tag/6.3.0
-Diff: https://github.com/SinTan1729/chhoto-url/compare/6.2.13...6.3.0
-(cherry picked from commit 1f164a442aa4c4e57b63002dd52df9174a18a142)
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi,
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index 2a9abd251ea6..2772443a8e3a 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "6.2.13";
-+  version = "6.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-onGmDAVhT2lzq2pQ5runGuHgPdh1MjgFLU7DUvN7nt0=";
-+    hash = "sha256-y7koflkcQv9JsTqbUzyK0S3lClU9188532J5UVWrM4g=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/actix";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
-   '';
- 
--  cargoHash = "sha256-GbjbVr82Aj/CRdBl9gPGwHiyrc7l2F918DNnlEoPI58=";
-+  cargoHash = "sha256-eB56ZEWAp5RBY4EFyuGzwamDRxDz0Ip3mzuzLwyZR/I=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+I think you can close this PR.
+You have another PR  : https://github.com/NixOS/nixpkgs/pull/439102
+
+Best Regards
