@@ -1,42 +1,49 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ttfautohint: remove with lib
-Date: Mon, 01 Sep 2025 13:15:07 +0000
-Message-ID: <439185.patch.7d96b8d32d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ttfautohint: use finalAttrs
+Date: Mon, 01 Sep 2025 13:15:08 +0000
+Message-ID: <439185.patch.51464d1789d8@nixpkgs.nixlore.dev>
 In-Reply-To: <439185@nixpkgs.nixlore.dev>
 References: <439185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439185/commits/7d96b8d32d468d2524e10c9a91f9ec9eaf1bc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439185/commits/51464d1789d8a497f24da04d25b24d2f381e8c46
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ttfautohint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/ttfautohint/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/misc/ttfautohint/default.nix b/pkgs/tools/misc/ttfautohint/default.nix
-index 0b7f037b2d4f..ff1c5d8d584c 100644
+index ff1c5d8d584c..17ba9dff0415 100644
 --- a/pkgs/tools/misc/ttfautohint/default.nix
 +++ b/pkgs/tools/misc/ttfautohint/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+@@ -11,17 +11,17 @@
+   enableGUI ? true,
+ }:
  
-   enableParallelBuilding = true;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "1.8.4";
+   pname = "ttfautohint";
  
--  meta = with lib; {
-+  meta = {
-     description = "Automatic hinter for TrueType fonts";
-     mainProgram = "ttfautohint";
-     longDescription = ''
-@@ -55,8 +55,8 @@ stdenv.mkDerivation rec {
-       information given by FreeType’s auto-hinting module.
-     '';
-     homepage = "https://www.freetype.org/ttfautohint";
--    license = licenses.gpl2Plus; # or the FreeType License (BSD + advertising clause)
-+    license = lib.licenses.gpl2Plus; # or the FreeType License (BSD + advertising clause)
-     maintainers = [ ];
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
+   src = fetchurl {
+-    url = "mirror://savannah/freetype/ttfautohint-${version}.tar.gz";
++    url = "mirror://savannah/freetype/ttfautohint-${finalAttrs.version}.tar.gz";
+     hash = "sha256-iodhF/puv9L/4bNoKpqYyALA9HGJ9X09tLmXdCBoMuE=";
    };
- }
+ 
+   postPatch = ''
+-    echo "${version}" > VERSION
++    echo "${finalAttrs.version}" > VERSION
+   '';
+ 
+   postAutoreconf = ''
+@@ -59,4 +59,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
