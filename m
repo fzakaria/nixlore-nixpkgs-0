@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
-Date: Mon, 01 Sep 2025 12:29:54 +0000
-Message-ID: <436779.rc2313823695@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 12:44:24 +0000
+Message-ID: <436779.rc2313861827@nixpkgs.nixlore.dev>
 In-Reply-To: <436779.rc2313690541@nixpkgs.nixlore.dev>
 References: <436779@nixpkgs.nixlore.dev> <436779.rc2313690541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#discussion_r2313823695
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#discussion_r2313861827
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,12 @@ Content-Transfer-Encoding: 8bit
 > -    release."1.11.4".sha256 = "sha256-dyzEpzokgffsF9lt+FZgUlcZEuAb70vGuHfGUtjZYIM=";
 > +    release."3.0.1".hash = "sha256-UY1Xti4i6RY9Xh+6T9Uxdoul02/ndvIN1e2eClwegPU=";
 
-i don't do security so quoting me don't really mean much. though [the wiki](https://wiki.nixos.org/wiki/Nix_Hash#What_exactly_is_hashed) did say recursive hashing is better for zip files
+Sorry but the more you write, the less convincing you are.
 
-> Please revert that change. The massive amount of hash changes makes it impossible to review (I am convinced you failed at changing them all).
+> do a full sweep of coq derivations and remove unused version
 
-thanks for your input but i don't think reverting the change and leave the old behavior in place is a long term solution
+Please do understand that there exist coq derivations outside of `nixpkgs`.
 
-since some coq packages have loads of unused pinned versions, i think it'd be better to leave the current implementation as is, then do a full sweep of coq derivations and remove unused version, change from `sha256` to `hash`, and double check if i broke any hash. it won't even be too much work tbh:
+---
 
-```console
-$ nix eval --impure --expr 'builtins.length (builtins.attrNames (import ./. {}).coqPackages)'
-102
-```
+Please only do what the PR title suggest: add support for `hash` in addition to `sha256`. The rest might be discussed separately and designed thoroughly.
