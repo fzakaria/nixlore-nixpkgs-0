@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2025-06-22 -> 8.2-unstable-2025-08-25
-Date: Mon, 01 Sep 2025 09:19:05 +0000
-Message-ID: <439062.c3241566609@nixpkgs.nixlore.dev>
-In-Reply-To: <439062@nixpkgs.nixlore.dev>
-References: <439062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i-pi: 3.1.5.1 -> 3.1.6
+Date: Mon, 01 Sep 2025 09:20:34 +0000
+Message-ID: <439097.r3172840411@nixpkgs.nixlore.dev>
+In-Reply-To: <439097@nixpkgs.nixlore.dev>
+References: <439097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439062#issuecomment-3241566609
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439097#pullrequestreview-3172840411
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
