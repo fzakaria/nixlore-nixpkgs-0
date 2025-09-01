@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x86info: drop
-Date: Mon, 01 Sep 2025 10:23:02 +0000
-Message-ID: <438089.closed.1756722182@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 10:23:04 +0000
+Message-ID: <438089.reopened.1756722184@nixpkgs.nixlore.dev>
 In-Reply-To: <438089@nixpkgs.nixlore.dev>
 References: <438089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
