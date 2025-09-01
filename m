@@ -1,114 +1,39 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] util-linux: re-organize attributes and simplify `post-install` step
-Date: Mon, 01 Sep 2025 09:22:40 +0000
-Message-ID: <439122.patch.8ad6e0a2663e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] util-linux: use `systemdLibs`
+Date: Mon, 01 Sep 2025 09:22:41 +0000
+Message-ID: <439122.patch.64d3b1c1df3f@nixpkgs.nixlore.dev>
 In-Reply-To: <439122@nixpkgs.nixlore.dev>
 References: <439122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439122/commits/8ad6e0a2663ed779108ae5b173e1c9c07958b97a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439122/commits/64d3b1c1df3fb27d7a75a2b37d6087b7c7e65c24
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ut/util-linux/package.nix | 72 ++++++++++++--------------
- 1 file changed, 33 insertions(+), 39 deletions(-)
+ pkgs/by-name/ut/util-linux/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index c1e6f6a924e4..5b1993d5ac23 100644
+index 5b1993d5ac23..09e00a041605 100644
 --- a/pkgs/by-name/ut/util-linux/package.nix
 +++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -125,7 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.enableFeature translateManpages "poman")
-     "SYSCONFSTATICDIR=${placeholder "lib"}/lib"
-   ]
--  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "scanf_cv_type_modifier=ms"
-+  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "scanf_cv_type_modifier=ms" ]
-   ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-     # These features are all disabled in the freebsd-ports distribution
-     "--disable-nls"
-@@ -166,50 +166,44 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -21,6 +21,7 @@
+   pam,
+   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   systemd,
++  systemdLibs,
+   sqlite,
+   nlsSupport ? true,
+   translateManpages ? true,
+@@ -164,7 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals pamSupport [ pam ]
+   ++ lib.optionals capabilitiesSupport [ libcap_ng ]
    ++ lib.optionals ncursesSupport [ ncurses ]
-   ++ lib.optionals systemdSupport [ systemd ];
+-  ++ lib.optionals systemdSupport [ systemd ];
++  ++ lib.optionals systemdSupport [ systemdLibs ];
  
--  doCheck = false; # "For development purpose only. Don't execute on production system!"
--
    enableParallelBuilding = true;
  
--  postInstall =
--    lib.optionalString stdenv.hostPlatform.isLinux ''
--      moveToOutput bin/mount "$mount"
--      moveToOutput bin/umount "$mount"
--      ln -svf "$mount/bin/"* $bin/bin/
--    ''
--    + ''
-+  postInstall = ''
-+    moveToOutput sbin/nologin "$login"
-+    moveToOutput sbin/sulogin "$login"
-+    prefix=$login _moveSbin
-+    ln -svf "$login/bin/"* $bin/bin/
- 
--      moveToOutput sbin/nologin "$login"
--      moveToOutput sbin/sulogin "$login"
--      prefix=$login _moveSbin
--      ln -svf "$login/bin/"* $bin/bin/
--    ''
--    + lib.optionalString withLastlog ''
--      # moveToOutput "lib/liblastlog2*" "$lastlog"
--      ${lib.optionalString (!stdenv.hostPlatform.isStatic) ''moveToOutput "lib/security" "$lastlog"''}
--      moveToOutput "lib/tmpfiles.d/lastlog2-tmpfiles.conf" "$lastlog"
-+    ln -svf "$bin/bin/hexdump" "$bin/bin/hd"
-+    ln -svf "$man/share/man/man1/hexdump.1" "$man/share/man/man1/hd.1"
- 
--      moveToOutput "bin/lastlog2" "$lastlog"
--      ln -svf "$lastlog/bin/"* $bin/bin/
--    ''
--    + lib.optionalString (withLastlog && systemdSupport) ''
--      moveToOutput "lib/systemd/system/lastlog2-import.service" "$lastlog"
--      substituteInPlace $lastlog/lib/systemd/system/lastlog2-import.service \
--        --replace-fail "$bin/bin/lastlog2" "$lastlog/bin/lastlog2"
--    ''
--    + lib.optionalString stdenv.hostPlatform.isLinux ''
--
--      moveToOutput sbin/swapon "$swap"
--      moveToOutput sbin/swapoff "$swap"
--      prefix=$swap _moveSbin
--      ln -svf "$swap/bin/"* $bin/bin/
--    ''
--    + ''
-+    installShellCompletion --bash bash-completion/*
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    moveToOutput bin/mount "$mount"
-+    moveToOutput bin/umount "$mount"
-+    ln -svf "$mount/bin/"* $bin/bin/
-+
-+    moveToOutput sbin/swapon "$swap"
-+    moveToOutput sbin/swapoff "$swap"
-+    prefix=$swap _moveSbin
-+    ln -svf "$swap/bin/"* $bin/bin/
-+  ''
-+  # moveToOutput "lib/liblastlog2*" "$lastlog"
-+  + lib.optionalString withLastlog ''
-+    ${lib.optionalString (!stdenv.hostPlatform.isStatic) ''moveToOutput "lib/security" "$lastlog"''}
-+    moveToOutput "lib/tmpfiles.d/lastlog2-tmpfiles.conf" "$lastlog"
- 
--      ln -svf "$bin/bin/hexdump" "$bin/bin/hd"
--      ln -svf "$man/share/man/man1/hexdump.1" "$man/share/man/man1/hd.1"
-+    moveToOutput "bin/lastlog2" "$lastlog"
-+    ln -svf "$lastlog/bin/"* $bin/bin/
-+  ''
-+  + lib.optionalString (withLastlog && systemdSupport) ''
-+    moveToOutput "lib/systemd/system/lastlog2-import.service" "$lastlog"
-+    substituteInPlace $lastlog/lib/systemd/system/lastlog2-import.service \
-+      --replace-fail "$bin/bin/lastlog2" "$lastlog/bin/lastlog2"
-+  '';
- 
--      installShellCompletion --bash bash-completion/*
--    '';
-+  doCheck = false; # "For development purpose only. Don't execute on production system!"
- 
-   passthru = {
-     updateScript = gitUpdater {
