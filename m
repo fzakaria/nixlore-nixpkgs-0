@@ -1,15 +1,30 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chhoto-url: 6.2.13 -> 6.3.0
-Date: Mon, 01 Sep 2025 10:12:03 +0000
-Message-ID: <439127.merged.1756721523@nixpkgs.nixlore.dev>
-In-Reply-To: <439127@nixpkgs.nixlore.dev>
-References: <439127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
+Date: Mon, 01 Sep 2025 10:13:57 +0000
+Message-ID: <439102.c3241768645@nixpkgs.nixlore.dev>
+In-Reply-To: <439102@nixpkgs.nixlore.dev>
+References: <439102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439127
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#issuecomment-3241768645
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 32e924e2e842ecbb11d26ad9817deefd1e30500d.
+Hi,
+
+You have miss other change on my file.
+
+Better to change meta to :
+
+```
+meta = {
+    description = "Pairing-based cryptography library by Stanford";
+    homepage = "https://crypto.stanford.edu/pbc/";
+    license = lib.licenses.lgpl3Only;
+    maintainers = with lib.maintainers; [ tphanir ]
+  };
+```
+
+Best Regards
