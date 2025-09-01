@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/memos: init module
-Date: Sun, 31 Aug 2025 17:44:42 +0000
-Message-ID: <426687.c3240300121@nixpkgs.nixlore.dev>
-In-Reply-To: <426687@nixpkgs.nixlore.dev>
-References: <426687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.systemtap: 5.2 -> 5.3
+Date: Mon, 01 Sep 2025 20:34:11 +0000
+Message-ID: <426769.c3243219826@nixpkgs.nixlore.dev>
+In-Reply-To: <426769@nixpkgs.nixlore.dev>
+References: <426769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426687#issuecomment-3240300121
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426769#issuecomment-3243219826
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5824
