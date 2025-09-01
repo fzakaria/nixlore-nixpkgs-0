@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angrr: init at 0.1.1
-Date: Mon, 01 Sep 2025 14:58:12 +0000
-Message-ID: <439121.r3173974834@nixpkgs.nixlore.dev>
-In-Reply-To: <439121@nixpkgs.nixlore.dev>
-References: <439121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix/deprecate freeform type bad type
+Date: Mon, 01 Sep 2025 14:58:32 +0000
+Message-ID: <439189.r3173975638@nixpkgs.nixlore.dev>
+In-Reply-To: <439189@nixpkgs.nixlore.dev>
+References: <439189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439121#pullrequestreview-3173974834
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439189#pullrequestreview-3173975638
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, but i'm not too much experimented in nixos modules
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+I'm not sure if we should print non-actionable error/warning messages
