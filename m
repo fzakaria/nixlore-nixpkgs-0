@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infrastructure-agent: 1.66.1 -> 1.67.3
-Date: Mon, 01 Sep 2025 16:29:57 +0000
-Message-ID: <439252.patch.e264eedd068d@nixpkgs.nixlore.dev>
-In-Reply-To: <439252@nixpkgs.nixlore.dev>
-References: <439252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval/compare: handle missing packages
+Date: Mon, 01 Sep 2025 16:37:30 +0000
+Message-ID: <439198.c3242894521@nixpkgs.nixlore.dev>
+In-Reply-To: <439198@nixpkgs.nixlore.dev>
+References: <439198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439252/commits/e264eedd068d20db237adc73696666f430bc46ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439198#issuecomment-3242894521
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infrastructure-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+CI for staging-next is fixed: https://github.com/NixOS/nixpkgs/actions/runs/17382924267/job/49344392876?pr=438642
 
-diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
-index c7b03ce0b894..c7945dee3044 100644
---- a/pkgs/by-name/in/infrastructure-agent/package.nix
-+++ b/pkgs/by-name/in/infrastructure-agent/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "infrastructure-agent";
--  version = "1.66.1";
-+  version = "1.67.3";
- 
-   src = fetchFromGitHub {
-     owner = "newrelic";
-     repo = "infrastructure-agent";
-     rev = version;
--    hash = "sha256-CY//39V6uqFmk4mx5E4IXZnSKByuTjWSg6P9Zqfqe80=";
-+    hash = "sha256-3XIxSYpGR2B3/D6vBj6ameHJYrvaU8Dcs/6k7quHN9Y=";
-   };
- 
--  vendorHash = "sha256-UNbWsPu+1Qsjpa4T1Im8e+hm4XO7lQDkGutK5MLMUpc=";
-+  vendorHash = "sha256-Bo/NfqTlEOBBjrEuxpc2OBEWRLuFWyx+bBQBa28XcfM=";
- 
-   ldflags = [
-     "-s"
+Indeed the `compare` step runs ~10 secs faster.
