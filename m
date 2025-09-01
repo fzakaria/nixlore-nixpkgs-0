@@ -1,35 +1,60 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netgen: move python3Packages.pybind11 to buildInputs
-Date: Mon, 01 Sep 2025 23:48:13 +0000
-Message-ID: <439375.patch.c22962c6ef63@nixpkgs.nixlore.dev>
-In-Reply-To: <439375@nixpkgs.nixlore.dev>
-References: <439375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] catt: 0.12.11 -> 0.13.1, cleanup
+Date: Mon, 01 Sep 2025 23:51:59 +0000
+Message-ID: <439376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439375/commits/c22962c6ef63014aa9172b13e1af0ea7f64ac5c5
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439376
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netgen/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ne/netgen/package.nix b/pkgs/by-name/ne/netgen/package.nix
-index 4f0eea1fd4b3..b8fab0397f30 100644
---- a/pkgs/by-name/ne/netgen/package.nix
-+++ b/pkgs/by-name/ne/netgen/package.nix
-@@ -114,11 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
-     ffmpeg
-     mpi
-+    python3Packages.pybind11
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-     packaging
--    pybind11
-     mpi4py
-     numpy
-   ];
+1. python3.pkgs -> python3Packages for correct splicing
+2. `format = "pyproject"` -> `pyproject = true`
+3. nativeBuildInputs -> build-system
+4. propagatedBuildInputs -> dependencies
+5. with lib; -> no with lib;
+6. Bump to latest version
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439376
+base-commit: e0403b680c98b6d2009304c690df364ba484c179
