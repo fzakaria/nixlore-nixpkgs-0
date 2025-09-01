@@ -1,15 +1,20 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equibop: 2.1.5 -> 2.1.6, remove broken withSystemEquicord argument
-Date: Mon, 01 Sep 2025 19:52:20 +0000
-Message-ID: <436396.merged.1756756340@nixpkgs.nixlore.dev>
-In-Reply-To: <436396@nixpkgs.nixlore.dev>
-References: <436396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update Shortcat to v0.12.2
+Date: Mon, 01 Sep 2025 22:23:18 +0000
+Message-ID: <436314.c3243327960@nixpkgs.nixlore.dev>
+In-Reply-To: <436314@nixpkgs.nixlore.dev>
+References: <436314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436396
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436314#issuecomment-3243327960
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83c9affea0f473c498c85ff653b46fa664cff8d.
+Hi! First, the diff looks good, but naming conventions would be much appreciated in PR/commit. 
+`shortcat: 0.11.4 -> 0.12.2`
+
+Second: it looks like this version bump was already merged by #432990, so this is a duplicate now.
+
+Thank you for the contribution though! I will close with this comment since this is already merged by the older PR.
