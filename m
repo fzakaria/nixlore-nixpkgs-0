@@ -1,13 +1,13 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bolt-launcher: 0.19.0 -> 0.19.1, add myself to maintainers
-Date: Mon, 01 Sep 2025 11:13:06 +0000
-Message-ID: <439145.c3241967257@nixpkgs.nixlore.dev>
-In-Reply-To: <439145@nixpkgs.nixlore.dev>
-References: <439145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.11.3 -> 0.11.4
+Date: Mon, 01 Sep 2025 11:14:17 +0000
+Message-ID: <439114.c3241970571@nixpkgs.nixlore.dev>
+In-Reply-To: <439114@nixpkgs.nixlore.dev>
+References: <439114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439145#issuecomment-3241967257
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439114#issuecomment-3241970571
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,190 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 439145`
-Commit: [`92ed6dfe4292188a898333c5dbc8cde31ed53b58`](https://github.com/NixOS/nixpkgs/commit/92ed6dfe4292188a898333c5dbc8cde31ed53b58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92ed6dfe4292188a898333c5dbc8cde31ed53b58..pull/439145/head))
-Merge: [`b7346fa324d8019f1ccc7c9c196839fa8a87b5d0`](https://github.com/NixOS/nixpkgs/commit/b7346fa324d8019f1ccc7c9c196839fa8a87b5d0)
+Command: `nixpkgs-review pr 439114 -p neovim -p neovim.tests`
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17375806067
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17374817498
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 40 packages built:
 
-- bolt-launcher
+- neovim
+- neovim.tests.autoconfigure
+- neovim.tests.autowrap_runtime_deps
+- neovim.tests.can_require_transitive_deps
+- neovim.tests.checkAliases
+- neovim.tests.checkForTags
+- neovim.tests.checkForTagsLuaPackages
+- neovim.tests.checkHelpLuaPackages
+- neovim.tests.corePlugins
+- neovim.tests.failed_check
+- neovim.tests.force-nowrap
+- neovim.tests.nmt
+- neovim.tests.no_init_vim_file
+- neovim.tests.nvim-with-luasnip
+- neovim.tests.nvimDontWrap
+- neovim.tests.nvimShouldntWrap
+- neovim.tests.nvimWithLuaPackages
+- neovim.tests.nvim_autowrap
+- neovim.tests.nvim_singlelines
+- neovim.tests.nvim_via_override
+- neovim.tests.nvim_via_override-test
+- neovim.tests.nvim_with_aliases
+- neovim.tests.nvim_with_autoconfigure
+- neovim.tests.nvim_with_ftplugin
+- neovim.tests.nvim_with_gitsigns_plugin
+- neovim.tests.nvim_with_lua_packages
+- neovim.tests.nvim_with_only_init_lua
+- neovim.tests.nvim_with_opt_plugin
+- neovim.tests.nvim_with_plug
+- neovim.tests.nvim_with_plugins
+- neovim.tests.nvim_with_rocks_nvim
+- neovim.tests.nvim_with_runtimeDeps
+- neovim.tests.passthruInitRc
+- neovim.tests.rocks_install_plenary
+- neovim.tests.run_nvim_with_ftplugin
+- neovim.tests.run_nvim_with_opt_plugin
+- neovim.tests.run_nvim_with_plug
+- neovim.tests.singlelinesconfig
+- neovim.tests.test_nvim_with_remote_plugin
+- neovim.tests.vim_empty_config
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- neovim
+- neovim.tests.autoconfigure
+- neovim.tests.autowrap_runtime_deps
+- neovim.tests.can_require_transitive_deps
+- neovim.tests.checkAliases
+- neovim.tests.checkForTags
+- neovim.tests.checkForTagsLuaPackages
+- neovim.tests.checkHelpLuaPackages
+- neovim.tests.corePlugins
+- neovim.tests.failed_check
+- neovim.tests.force-nowrap
+- neovim.tests.nmt
+- neovim.tests.no_init_vim_file
+- neovim.tests.nvim-with-luasnip
+- neovim.tests.nvimDontWrap
+- neovim.tests.nvimShouldntWrap
+- neovim.tests.nvimWithLuaPackages
+- neovim.tests.nvim_autowrap
+- neovim.tests.nvim_singlelines
+- neovim.tests.nvim_via_override
+- neovim.tests.nvim_via_override-test
+- neovim.tests.nvim_with_aliases
+- neovim.tests.nvim_with_autoconfigure
+- neovim.tests.nvim_with_ftplugin
+- neovim.tests.nvim_with_gitsigns_plugin
+- neovim.tests.nvim_with_lua_packages
+- neovim.tests.nvim_with_only_init_lua
+- neovim.tests.nvim_with_opt_plugin
+- neovim.tests.nvim_with_plug
+- neovim.tests.nvim_with_plugins
+- neovim.tests.nvim_with_rocks_nvim
+- neovim.tests.nvim_with_runtimeDeps
+- neovim.tests.passthruInitRc
+- neovim.tests.rocks_install_plenary
+- neovim.tests.run_nvim_with_ftplugin
+- neovim.tests.run_nvim_with_opt_plugin
+- neovim.tests.run_nvim_with_plug
+- neovim.tests.singlelinesconfig
+- neovim.tests.test_nvim_with_remote_plugin
+- neovim.tests.vim_empty_config
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 40 packages built:
+
+- neovim
+- neovim.tests.autoconfigure
+- neovim.tests.autowrap_runtime_deps
+- neovim.tests.can_require_transitive_deps
+- neovim.tests.checkAliases
+- neovim.tests.checkForTags
+- neovim.tests.checkForTagsLuaPackages
+- neovim.tests.checkHelpLuaPackages
+- neovim.tests.corePlugins
+- neovim.tests.failed_check
+- neovim.tests.force-nowrap
+- neovim.tests.nmt
+- neovim.tests.no_init_vim_file
+- neovim.tests.nvim-with-luasnip
+- neovim.tests.nvimDontWrap
+- neovim.tests.nvimShouldntWrap
+- neovim.tests.nvimWithLuaPackages
+- neovim.tests.nvim_autowrap
+- neovim.tests.nvim_singlelines
+- neovim.tests.nvim_via_override
+- neovim.tests.nvim_via_override-test
+- neovim.tests.nvim_with_aliases
+- neovim.tests.nvim_with_autoconfigure
+- neovim.tests.nvim_with_ftplugin
+- neovim.tests.nvim_with_gitsigns_plugin
+- neovim.tests.nvim_with_lua_packages
+- neovim.tests.nvim_with_only_init_lua
+- neovim.tests.nvim_with_opt_plugin
+- neovim.tests.nvim_with_plug
+- neovim.tests.nvim_with_plugins
+- neovim.tests.nvim_with_rocks_nvim
+- neovim.tests.nvim_with_runtimeDeps
+- neovim.tests.passthruInitRc
+- neovim.tests.rocks_install_plenary
+- neovim.tests.run_nvim_with_ftplugin
+- neovim.tests.run_nvim_with_opt_plugin
+- neovim.tests.run_nvim_with_plug
+- neovim.tests.singlelinesconfig
+- neovim.tests.test_nvim_with_remote_plugin
+- neovim.tests.vim_empty_config
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 40 packages built:
+
+- neovim
+- neovim.tests.autoconfigure
+- neovim.tests.autowrap_runtime_deps
+- neovim.tests.can_require_transitive_deps
+- neovim.tests.checkAliases
+- neovim.tests.checkForTags
+- neovim.tests.checkForTagsLuaPackages
+- neovim.tests.checkHelpLuaPackages
+- neovim.tests.corePlugins
+- neovim.tests.failed_check
+- neovim.tests.force-nowrap
+- neovim.tests.nmt
+- neovim.tests.no_init_vim_file
+- neovim.tests.nvim-with-luasnip
+- neovim.tests.nvimDontWrap
+- neovim.tests.nvimShouldntWrap
+- neovim.tests.nvimWithLuaPackages
+- neovim.tests.nvim_autowrap
+- neovim.tests.nvim_singlelines
+- neovim.tests.nvim_via_override
+- neovim.tests.nvim_via_override-test
+- neovim.tests.nvim_with_aliases
+- neovim.tests.nvim_with_autoconfigure
+- neovim.tests.nvim_with_ftplugin
+- neovim.tests.nvim_with_gitsigns_plugin
+- neovim.tests.nvim_with_lua_packages
+- neovim.tests.nvim_with_only_init_lua
+- neovim.tests.nvim_with_opt_plugin
+- neovim.tests.nvim_with_plug
+- neovim.tests.nvim_with_plugins
+- neovim.tests.nvim_with_rocks_nvim
+- neovim.tests.nvim_with_runtimeDeps
+- neovim.tests.passthruInitRc
+- neovim.tests.rocks_install_plenary
+- neovim.tests.run_nvim_with_ftplugin
+- neovim.tests.run_nvim_with_opt_plugin
+- neovim.tests.run_nvim_with_plug
+- neovim.tests.singlelinesconfig
+- neovim.tests.test_nvim_with_remote_plugin
+- neovim.tests.vim_empty_config
