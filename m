@@ -1,60 +1,119 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] catt: 0.12.11 -> 0.13.1, cleanup
-Date: Mon, 01 Sep 2025 23:51:59 +0000
-Message-ID: <439376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] catt: Modernize
+Date: Mon, 01 Sep 2025 23:52:00 +0000
+Message-ID: <439376.patch.7c73e4911db0@nixpkgs.nixlore.dev>
+In-Reply-To: <439376@nixpkgs.nixlore.dev>
+References: <439376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439376/commits/7c73e4911db04d1446684bfe9677d387feddb5cb
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-1. python3.pkgs -> python3Packages for correct splicing
-2. `format = "pyproject"` -> `pyproject = true`
-3. nativeBuildInputs -> build-system
-4. propagatedBuildInputs -> dependencies
-5. with lib; -> no with lib;
-6. Bump to latest version
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/catt/package.nix | 66 ++++++++++++++++----------------
+ 1 file changed, 34 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439376
-base-commit: e0403b680c98b6d2009304c690df364ba484c179
+diff --git a/pkgs/by-name/ca/catt/package.nix b/pkgs/by-name/ca/catt/package.nix
+index 433b60f53a36..d5e80240ffa1 100644
+--- a/pkgs/by-name/ca/catt/package.nix
++++ b/pkgs/by-name/ca/catt/package.nix
+@@ -2,32 +2,34 @@
+   lib,
+   fetchPypi,
+   fetchpatch,
+-  python3,
++  python3Packages,
+ }:
+-
+ let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      pychromecast = super.pychromecast.overridePythonAttrs (_: rec {
+-        version = "13.1.0";
+-
+-        src = fetchPypi {
+-          pname = "PyChromecast";
++  pythonPackages = python3Packages.overrideScope (
++    _: prev: {
++      pychromecast = prev.pychromecast.overridePythonAttrs (
++        let
++          version = "13.1.0";
++        in
++        {
+           inherit version;
+-          hash = "sha256-COYai1S9IRnTyasewBNtPYVjqpfgo7V4QViLm+YMJnY=";
+-        };
+ 
+-        postPatch = "";
+-      });
+-    };
+-  };
+-in
++          src = fetchPypi {
++            pname = "PyChromecast";
++            inherit version;
++            hash = "sha256-COYai1S9IRnTyasewBNtPYVjqpfgo7V4QViLm+YMJnY=";
++          };
+ 
+-python.pkgs.buildPythonApplication rec {
++          postPatch = "";
++        }
++      );
++    }
++  );
++in
++pythonPackages.buildPythonApplication rec {
+   pname = "catt";
+   version = "0.12.11";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -42,17 +44,17 @@ python.pkgs.buildPythonApplication rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = with python.pkgs; [
+-    poetry-core
++  build-system = [
++    pythonPackages.poetry-core
+   ];
+ 
+-  propagatedBuildInputs = with python.pkgs; [
+-    click
+-    ifaddr
+-    pychromecast
+-    protobuf
+-    requests
+-    yt-dlp
++  dependencies = [
++    pythonPackages.click
++    pythonPackages.ifaddr
++    pythonPackages.pychromecast
++    pythonPackages.protobuf
++    pythonPackages.requests
++    pythonPackages.yt-dlp
+   ];
+ 
+   doCheck = false; # attempts to access various URLs
+@@ -61,11 +63,11 @@ python.pkgs.buildPythonApplication rec {
+     "catt"
+   ];
+ 
+-  meta = with lib; {
+-    description = "Tool to send media from online sources to Chromecast devices";
++  meta = {
++    description = "Send media from online sources to Chromecast devices";
+     homepage = "https://github.com/skorokithakis/catt";
+-    license = licenses.bsd2;
+-    maintainers = [ ];
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.RossSmyth ];
+     mainProgram = "catt";
+   };
+ }
