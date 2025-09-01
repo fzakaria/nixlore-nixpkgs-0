@@ -1,26 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: 3.115 -> 3.115.1
-Date: Mon, 01 Sep 2025 14:52:06 +0000
-Message-ID: <439063.c3242646985@nixpkgs.nixlore.dev>
-In-Reply-To: <439063@nixpkgs.nixlore.dev>
-References: <439063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.attrsets.unionOfDisjoint: simplify explanation
+Date: Mon, 01 Sep 2025 14:53:30 +0000
+Message-ID: <439225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439063#issuecomment-3242646985
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439225
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no relevant change in this release, which is why I didn't bump cacert.
-```shell
-$ diff -r /nix/store/4h13hlck4azq0hs6d0nnbn9kyapxvnx4-nss-cacert-3.115  /nix/store/xv5g8y6ba038mcv16vyha7k37fvq34ib-nss-cacert-3.115.1
-diff '--color=auto' -r /nix/store/4h13hlck4azq0hs6d0nnbn9kyapxvnx4-nss-cacert-3.115/nix-support/setup-hook /nix/store/xv5g8y6ba038mcv16vyha7k37fvq34ib-nss-cacert-3.115.1/nix-support/setup-hook
-1c1
-< export NIX_SSL_CERT_FILE="${NIX_SSL_CERT_FILE:-/nix/store/4h13hlck4azq0hs6d0nnbn9kyapxvnx4-nss-cacert-3.115/etc/ssl/certs/ca-bundle.crt}"
+The whole business of `// z` is an implementation detail and confusing the reader.
+
+Resolves #412490
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-> export NIX_SSL_CERT_FILE="${NIX_SSL_CERT_FILE:-/nix/store/xv5g8y6ba038mcv16vyha7k37fvq34ib-nss-cacert-3.115.1/etc/ssl/certs/ca-bundle.crt}"
-6c6
-<   export NIX_SSL_CERT_FILE="/nix/store/4h13hlck4azq0hs6d0nnbn9kyapxvnx4-nss-cacert-3.115/etc/ssl/certs/ca-bundle.crt"
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
->   export NIX_SSL_CERT_FILE="/nix/store/xv5g8y6ba038mcv16vyha7k37fvq34ib-nss-cacert-3.115.1/etc/ssl/certs/ca-bundle.crt"
+GitHub: https://github.com/NixOS/nixpkgs/pull/439225
+base-commit: d91af9e1c097dfaae29d99976257885f78e9201c
