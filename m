@@ -1,15 +1,15 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2025-06-22 -> 8.2-unstable-2025-08-25
-Date: Mon, 01 Sep 2025 09:18:30 +0000
-Message-ID: <439062.c3241564985@nixpkgs.nixlore.dev>
-In-Reply-To: <439062@nixpkgs.nixlore.dev>
-References: <439062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Reapply "stdenv: Add CPE fields to meta"
+Date: Mon, 01 Sep 2025 09:18:46 +0000
+Message-ID: <439074.c3241565722@nixpkgs.nixlore.dev>
+In-Reply-To: <439074@nixpkgs.nixlore.dev>
+References: <439074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439062#issuecomment-3241564985
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439074#issuecomment-3241565722
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+A random quick thought: I suppose you did consider using e.g. the empty string instead of null, if placeholders are somehow preferable?
