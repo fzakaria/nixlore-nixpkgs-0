@@ -1,31 +1,31 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] README: adjust wording
-Date: Mon, 01 Sep 2025 19:44:28 +0000
-Message-ID: <439306.patch.5b8a747acd77@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] ci/eval/README.md: adjust wording
+Date: Mon, 01 Sep 2025 19:44:29 +0000
+Message-ID: <439306.patch.807ce4b7b340@nixpkgs.nixlore.dev>
 In-Reply-To: <439306@nixpkgs.nixlore.dev>
 References: <439306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439306/commits/5b8a747acd7702c9d59809d522dacce404240206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439306/commits/807ce4b7b340eb5bdb9439e1183172a80a208ad1
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.md | 2 +-
+ ci/eval/README.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/README.md b/README.md
-index 76c1c456d4ec..6714aa90e1cb 100644
---- a/README.md
-+++ b/README.md
-@@ -57,7 +57,7 @@ When successful build and test criteria are met, the Nixpkgs expressions are dis
- # Contributing
+diff --git a/ci/eval/README.md b/ci/eval/README.md
+index 57cde7c65fe9..9e89ed900a14 100644
+--- a/ci/eval/README.md
++++ b/ci/eval/README.md
+@@ -8,7 +8,7 @@ Furthermore it also allows local evaluation using:
+ nix-build ci -A eval.baseline
+ ```
  
- Nixpkgs is among the most active projects on GitHub.
--While thousands of open issues and pull requests might seem a lot at first, it helps consider it in the context of the scope of the project.
-+While thousands of open issues and pull requests might seem like a lot at first, it helps to consider it in the context of the scope of the project.
- Nixpkgs describes how to build tens of thousands of pieces of software and implements a Linux distribution.
- The [GitHub Insights](https://github.com/NixOS/nixpkgs/pulse) page gives a sense of the project activity.
- 
+-The most important two arguments are:
++The two most important arguments are:
+ - `--arg evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
+   Defaults to the four official platforms (`x86_64-linux`, `aarch64-linux`, `x86_64-darwin` and `aarch64-darwin`).
+   Example: `--arg evalSystems '["x86_64-linux" "aarch64-darwin"]'`
