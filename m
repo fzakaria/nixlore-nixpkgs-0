@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.httplib2: 0.22.0 -> 0.31.0
-Date: Mon, 01 Sep 2025 19:06:11 +0000
-Message-ID: <438950.r3174385667@nixpkgs.nixlore.dev>
-In-Reply-To: <438950@nixpkgs.nixlore.dev>
-References: <438950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replaceVars: work around content-addressed output path shenanigans
+Date: Mon, 01 Sep 2025 19:08:18 +0000
+Message-ID: <439003.c3243117585@nixpkgs.nixlore.dev>
+In-Reply-To: <439003@nixpkgs.nixlore.dev>
+References: <439003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438950#pullrequestreview-3174385667
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439003#issuecomment-3243117585
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I selected a dozen of the failing packages at random; of the ones I checked, they all were failing on Hydra already.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Closing in favor of whatever other solution we can come up with.
