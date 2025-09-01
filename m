@@ -1,47 +1,17 @@
-From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpeek: 0.2.3.1 -> 0.2.4
-Date: Mon, 01 Sep 2025 11:58:41 +0000
-Message-ID: <439159.patch.0bf644ad2ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <439159@nixpkgs.nixlore.dev>
-References: <439159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuntox: 0.0.10 -> 0.0.10.1
+Date: Mon, 01 Sep 2025 11:59:24 +0000
+Message-ID: <439108.r3173363634@nixpkgs.nixlore.dev>
+In-Reply-To: <439108@nixpkgs.nixlore.dev>
+References: <439108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439159/commits/0bf644ad2ff94aabdd04d0d565fbfe3b346d037f
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439108#pullrequestreview-3173363634
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netpeek/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ne/netpeek/package.nix b/pkgs/by-name/ne/netpeek/package.nix
-index 9ecd9cd7f69c..626dbc3dd7e2 100644
---- a/pkgs/by-name/ne/netpeek/package.nix
-+++ b/pkgs/by-name/ne/netpeek/package.nix
-@@ -15,14 +15,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "netpeek";
--  version = "0.2.3.1";
-+  version = "0.2.4";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "ZingyTomato";
-     repo = "NetPeek";
-     tag = "v${version}";
--    hash = "sha256-3PbGK8e/W4pHlXwIvW6kmyeBMvzBIS2DrV0pxafgJOY=";
-+    hash = "sha256-mouXMFYhCBEUTyPfuaw570ZC40TJuprldiSiP0Il0KA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,6 +43,7 @@ python3Packages.buildPythonApplication rec {
-   dependencies = with python3Packages; [
-     pygobject3
-     ping3
-+    python-nmap
-   ];
- 
-   dontWrapGApps = true;
+Once ofborg fully is confirmed as passing, can you squash down the commits? I don’t think these cleanups are notable enough to warrant separate commits in the end!
