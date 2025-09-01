@@ -1,15 +1,24 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] forgejo: 12.0.1 -> 12.0.2; forgejo-lts: 11.0.3 -> 11.0.4
-Date: Mon, 01 Sep 2025 06:08:13 +0000
-Message-ID: <438956.c3240974239@nixpkgs.nixlore.dev>
-In-Reply-To: <438956@nixpkgs.nixlore.dev>
-References: <438956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: migrate to pkgs/by-name, use qt6
+Date: Mon, 01 Sep 2025 06:10:12 +0000
+Message-ID: <438676.c3240978315@nixpkgs.nixlore.dev>
+In-Reply-To: <438676@nixpkgs.nixlore.dev>
+References: <438676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438956#issuecomment-3240974239
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438676#issuecomment-3240978315
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it was a patch security release + already merged to unstable opted to merge onto 25.05 fast-ish.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-438676-to-release-25.05 origin/release-25.05
+cd .worktree/backport-438676-to-release-25.05
+git switch --create backport-438676-to-release-25.05
+git cherry-pick -x 0e805d89c1af8e75b872d19916bd9e1586ae56f7
+```
