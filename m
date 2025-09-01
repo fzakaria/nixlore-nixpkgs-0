@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pixel-font-builder: 0.0.37 -> 0.0.39
-Date: Mon, 01 Sep 2025 21:13:21 +0000
-Message-ID: <439334.patch.dd22e88f28b9@nixpkgs.nixlore.dev>
-In-Reply-To: <439334@nixpkgs.nixlore.dev>
-References: <439334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
+Date: Mon, 01 Sep 2025 21:13:29 +0000
+Message-ID: <439308.rc2314574595@nixpkgs.nixlore.dev>
+In-Reply-To: <439308.patch.ab29c8ea7176@nixpkgs.nixlore.dev>
+References: <439308@nixpkgs.nixlore.dev> <439308.patch.ab29c8ea7176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439334/commits/dd22e88f28b969a8cfbc7b54b5fe90880d8d3a27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#discussion_r2314574595
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pixel-font-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,175 @@
+> [...]
+> +          ];
+> +      });
+> +    })
+> +  ];
+> +
+> +in
+> +buildGoModule (finalAttrs: {
+> +
 
-diff --git a/pkgs/development/python-modules/pixel-font-builder/default.nix b/pkgs/development/python-modules/pixel-font-builder/default.nix
-index 66ef417e6b5d..c7035184bb96 100644
---- a/pkgs/development/python-modules/pixel-font-builder/default.nix
-+++ b/pkgs/development/python-modules/pixel-font-builder/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pixel-font-builder";
--  version = "0.0.37";
-+  version = "0.0.39";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "pixel_font_builder";
-     inherit version;
--    hash = "sha256-qlF+dp2umL3H7l/9R5kbpFLOsaZnl5V2WjLaeXMzGls=";
-+    hash = "sha256-osEaZDmby0Xcg3oec4m6TEXJQDfMvWeJeLOCIOwEMZA=";
-   };
- 
-   build-system = [ hatchling ];
+```suggestion
+```
