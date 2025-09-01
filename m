@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jspiers" <jspiers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dart.metadata_god,dart.fvp,dart.audiotags: drop
-Date: Mon, 01 Sep 2025 14:52:38 +0000
-Message-ID: <437300.merged.1756738358@nixpkgs.nixlore.dev>
-In-Reply-To: <437300@nixpkgs.nixlore.dev>
-References: <437300@nixpkgs.nixlore.dev>
+Subject: Re: rclone: can't build on x86_64-darwin
+Date: Mon, 01 Sep 2025 15:37:55 +0000
+Message-ID: <437470.c3242768284@nixpkgs.nixlore.dev>
+In-Reply-To: <437470@nixpkgs.nixlore.dev>
+References: <437470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437300
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437470#issuecomment-3242768284
+X-GitHub-Login: jspiers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d911360228008705b8db3632647ec14c58e5242.
+I came here to report the same bug.
+My `nix-shell -p nix-info --run "nix-info -m"` output:
+
+- system: `"x86_64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.7`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.19.3`
+ - nixpkgs: `/nix/store/677294ikmqnfczx1bn7ska9ca0c82y2d-source`
