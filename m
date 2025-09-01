@@ -1,41 +1,37 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.attrsets.unionOfDisjoint: simplify explanation
-Date: Mon, 01 Sep 2025 14:53:30 +0000
-Message-ID: <439225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.attrsets.unionOfDisjoint: simplify explanation
+Date: Mon, 01 Sep 2025 14:53:31 +0000
+Message-ID: <439225.patch.bf4b47abc7de@nixpkgs.nixlore.dev>
+In-Reply-To: <439225@nixpkgs.nixlore.dev>
+References: <439225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439225/commits/bf4b47abc7deb373b5b09a7ae1d8968a0421483f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The whole business of `// z` is an implementation detail and confusing the reader.
-
-Resolves #412490
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The whole business of `// z` is a confusing implementation detail for
+the reader.
 ---
+ lib/attrsets.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439225
-base-commit: d91af9e1c097dfaae29d99976257885f78e9201c
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index fe51c8149a61..d47e72bb2910 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -2085,10 +2085,8 @@ rec {
+   dontRecurseIntoAttrs = attrs: attrs // { recurseForDerivations = false; };
+ 
+   /**
+-    `unionOfDisjoint x y` is equal to `x // y // z` where the
+-    attrnames in `z` are the intersection of the attrnames in `x` and
+-    `y`, and all values `assert` with an error message.  This
+-     operator is commutative, unlike (//).
++    `unionOfDisjoint x y` is equal to `x // y`, but accessing attributes present
++    in both `x` and `y` will throw an error.  This operator is commutative, unlike `//`.
+ 
+     # Inputs
+ 
