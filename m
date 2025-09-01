@@ -1,20 +1,89 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pascal Dietrich" <pascal.1.dietrich@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] netpeek: init at 0.2.3.1
-Date: Mon, 01 Sep 2025 11:46:10 +0000
-Message-ID: <439154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netpeek: init at 0.2.3.1
+Date: Mon, 01 Sep 2025 11:46:11 +0000
+Message-ID: <439154.patch.c97dd6795b53@nixpkgs.nixlore.dev>
+In-Reply-To: <439154@nixpkgs.nixlore.dev>
+References: <439154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439154/commits/c97dd6795b53d8e366a36420bd9ee41aa834df9f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #430214.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7cae352fd664a77e07aecf1cc69f0f88ff7c8074)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439154
-base-commit: 89c774777fc460afea4b258416fc743973144bab
+ pkgs/by-name/ne/netpeek/package.nix | 63 +++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netpeek/package.nix
+
+diff --git a/pkgs/by-name/ne/netpeek/package.nix b/pkgs/by-name/ne/netpeek/package.nix
+new file mode 100644
+index 000000000000..9ecd9cd7f69c
+--- /dev/null
++++ b/pkgs/by-name/ne/netpeek/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  appstream,
++  desktop-file-utils,
++  gobject-introspection,
++  wrapGAppsHook4,
++  pkg-config,
++  libadwaita,
++  libportal-gtk4,
++  gnome,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "netpeek";
++  version = "0.2.3.1";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "ZingyTomato";
++    repo = "NetPeek";
++    tag = "v${version}";
++    hash = "sha256-3PbGK8e/W4pHlXwIvW6kmyeBMvzBIS2DrV0pxafgJOY=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    appstream
++    desktop-file-utils
++    gobject-introspection
++    wrapGAppsHook4
++    pkg-config
++  ];
++
++  buildInputs = [
++    libadwaita
++    libportal-gtk4
++  ];
++
++  dependencies = with python3Packages; [
++    pygobject3
++    ping3
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = {
++    description = "Modern network scanner for GNOME";
++    homepage = "https://github.com/ZingyTomato/NetPeek";
++    changelog = "https://github.com/ZingyTomato/NetPeek/releases/tag/${src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ Cameo007 ];
++    mainProgram = "netpeek";
++    platforms = lib.platforms.linux;
++  };
++}
