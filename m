@@ -1,34 +1,24 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdirsyncer: 0.19.3 -> 0.20.0
-Date: Mon, 01 Sep 2025 06:18:51 +0000
-Message-ID: <438244.c3240996551@nixpkgs.nixlore.dev>
-In-Reply-To: <438244@nixpkgs.nixlore.dev>
-References: <438244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboard: switch to qt6 and remove obsolete importer
+Date: Mon, 01 Sep 2025 06:19:19 +0000
+Message-ID: <438168.c3240997495@nixpkgs.nixlore.dev>
+In-Reply-To: <438168@nixpkgs.nixlore.dev>
+References: <438168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438244#issuecomment-3240996551
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438168#issuecomment-3240997495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 438244`
-Commit: `a6453619f4a984ef2fe4a0d1afa631501d3299da`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- khal
-- khal.dist
-- khal.doc
-- khal.man
-- python312Packages.vdirsyncer
-- python312Packages.vdirsyncer.dist
-- vdirsyncer (python313Packages.vdirsyncer)
-- vdirsyncer.dist (python313Packages.vdirsyncer.dist)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-438168-to-release-25.05 origin/release-25.05
+cd .worktree/backport-438168-to-release-25.05
+git switch --create backport-438168-to-release-25.05
+git cherry-pick -x 5218f86dbca9373a79785415745b5fd64f2cdd94
+```
