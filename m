@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cloudevents: 1.10.1 -> 1.12.0
-Date: Mon, 01 Sep 2025 10:45:28 +0000
-Message-ID: <438940.r3173165337@nixpkgs.nixlore.dev>
-In-Reply-To: <438940@nixpkgs.nixlore.dev>
-References: <438940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.13.2 -> 0.13.3
+Date: Mon, 01 Sep 2025 10:49:26 +0000
+Message-ID: <438852.closed.1756723766@nixpkgs.nixlore.dev>
+In-Reply-To: <438852@nixpkgs.nixlore.dev>
+References: <438852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438940#pullrequestreview-3173165337
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438852
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Closed without merging.
