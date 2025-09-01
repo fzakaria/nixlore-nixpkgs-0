@@ -1,22 +1,23 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_?= =?utf-8?q?case_of_non-matching_v=E2=80=A6?=
-Date: Mon, 01 Sep 2025 09:33:39 +0000
-Message-ID: <438558.c3241614341@nixpkgs.nixlore.dev>
-In-Reply-To: <438558@nixpkgs.nixlore.dev>
-References: <438558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysim: unstable-2023-08-13 -> 1.0
+Date: Mon, 01 Sep 2025 09:35:12 +0000
+Message-ID: <439049.rc2313425934@nixpkgs.nixlore.dev>
+In-Reply-To: <439049.patch.8081cd53c47c@nixpkgs.nixlore.dev>
+References: <439049@nixpkgs.nixlore.dev> <439049.patch.8081cd53c47c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558#issuecomment-3241614341
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439049#discussion_r2313425934
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I found that just doing 2. should be sufficient. 
+> diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
+> @@ -22,7 +22,7 @@
+>  
+>  buildPythonPackage {
+>    pname = "pysim";
+> -  version = "unstable-2023-08-13";
+> +  version = "1.0";
 
-Doing something like `if merge ? v2 then declaredConfig._module.freeformType.merge.v2 { loc defs } else ...` would still use merge.v1 in most cases. because `nullOr`, and other types have not been migrated yet.
-
-The core of the issue is, that the compat `merge` allows access to value unchecked.
-Which should be fixed now.
-I added `headError.fallback` not sure if thats the right place. But we also dont allow it in `checkedAndMerged` directly.
-Because we started strict there and require it to be nested in some of the reserved attributes.
+This is wrong, 289fd28091e046868c64d29658db45f88e24900f got tagged as v1.0, not 09ff0e2b433b7143d5b40b4494744569b805e554.
