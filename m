@@ -1,55 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] butterfly: 2.3.3 -> 2.3.4
-Date: Mon, 01 Sep 2025 01:38:46 +0000
-Message-ID: <439034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] butterfly: fix updateScript
+Date: Mon, 01 Sep 2025 01:38:47 +0000
+Message-ID: <439034.patch.4c3558dff4f2@nixpkgs.nixlore.dev>
+In-Reply-To: <439034@nixpkgs.nixlore.dev>
+References: <439034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439034/commits/4c3558dff4f21db88872e815955ca8d2aa8ea2bd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close #438312
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bu/butterfly/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439034
-base-commit: 3b63f31ef13f96726cd3357391519eee8a91792d
+diff --git a/pkgs/by-name/bu/butterfly/package.nix b/pkgs/by-name/bu/butterfly/package.nix
+index 47b684f3d4f2..5ccee6932e1f 100644
+--- a/pkgs/by-name/bu/butterfly/package.nix
++++ b/pkgs/by-name/bu/butterfly/package.nix
+@@ -40,7 +40,7 @@ flutter332.buildFlutterApplication {
+           nativeBuildInputs = [ yq-go ];
+         }
+         ''
+-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
++          yq eval --output-format=json --prettyPrint $src/app/pubspec.lock > "$out"
+         '';
+     updateScript = _experimental-update-script-combinators.sequence [
+       (gitUpdater {
