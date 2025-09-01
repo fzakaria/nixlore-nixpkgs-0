@@ -1,107 +1,57 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 6.3.0 -> 6.3.1
-Date: Mon, 01 Sep 2025 22:09:03 +0000
-Message-ID: <439343.c3243315389@nixpkgs.nixlore.dev>
-In-Reply-To: <439343@nixpkgs.nixlore.dev>
-References: <439343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs*: remove http-parser dependency
+Date: Mon, 01 Sep 2025 22:10:45 +0000
+Message-ID: <439353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439343#issuecomment-3243315389
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439353
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+http-parser has been unmaintained for a long time, and is marked to only be enabled with nodejs versions older than 11.4, which was released back in 2018, and the 11.x series was made EOL around that same time. Therefore, there is absolutely no need to keep this around.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+part of #317263
 
-Command: `nixpkgs-review pr 439343 -a chhoto-url.tests`
-Commit: [`71701ca8a54608a30455fd91b06672bace2376de`](https://github.com/NixOS/nixpkgs/commit/71701ca8a54608a30455fd91b06672bace2376de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71701ca8a54608a30455fd91b06672bace2376de..pull/439343/head))
-Merge: [`1e21c6484f6089eb263f920eefa55bdd30400c30`](https://github.com/NixOS/nixpkgs/commit/1e21c6484f6089eb263f920eefa55bdd30400c30)
+## Things done
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17387677034
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-439343-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/nvcxvaa7nc817zcrfjz202qhbzc2n1sc-chhoto-url-6.3.1 \
-  /nix/store/h1mvf6xldrkw658hjy4li2lx7mrmq14q-vm-test-run-chhoto-url
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-439343-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/lx0aqr4b0s6bbhdfv4wky46vxxx4sfy0-chhoto-url-6.3.1
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-439343-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/dyx2bw3k01yhsr9yr74224r6jld0j0zr-chhoto-url-6.3.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-439343-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/9mvk37ri6ipr440z2nk2xs09daig7c7a-chhoto-url-6.3.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- chhoto-url
-- chhoto-url.tests.chhoto-url
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
+GitHub: https://github.com/NixOS/nixpkgs/pull/439353
+base-commit: 610c93f4d188885c2fa4edad9614072b9db0f52e
