@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.planetary-computer: 1.0.0.post0 -> 1.0.0
-Date: Mon, 01 Sep 2025 14:36:36 +0000
-Message-ID: <438794.c3242604434@nixpkgs.nixlore.dev>
-In-Reply-To: <438794@nixpkgs.nixlore.dev>
-References: <438794@nixpkgs.nixlore.dev>
+Subject: Re: nixos/various: X-XSS-Protection is set against OWASP recommendation
+Date: Mon, 01 Sep 2025 14:38:46 +0000
+Message-ID: <438800.c3242610436@nixpkgs.nixlore.dev>
+In-Reply-To: <438800@nixpkgs.nixlore.dev>
+References: <438800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438794#issuecomment-3242604434
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438800#issuecomment-3242610436
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-update` is broken and pushing a bunch of downgrade these days. post0 is indeed a higher version than 1.0.0.
+Does this warrant the `1.severity: security` label?
