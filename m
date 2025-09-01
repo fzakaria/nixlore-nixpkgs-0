@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpeek: init at 0.2.3.1
-Date: Mon, 01 Sep 2025 11:46:11 +0000
-Message-ID: <430214.c3242057427@nixpkgs.nixlore.dev>
-In-Reply-To: <430214@nixpkgs.nixlore.dev>
-References: <430214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.botan-bindings: Fix broken package AND haskellPackages.botan-low: Skip failing tests
+Date: Mon, 01 Sep 2025 11:50:36 +0000
+Message-ID: <430146.r3173340169@nixpkgs.nixlore.dev>
+In-Reply-To: <430146@nixpkgs.nixlore.dev>
+References: <430146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430214#issuecomment-3242057427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430146#pullrequestreview-3173340169
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439154
+Approved.
+
+Oh, well. I guess this is at least a kind of regression test … If you actually open PRs for failing test cases, I approve of this.
+
+Since this is security critical, I confirmed that the patch is merged upstream.
+
+You might consider entering yourself as a maintainer for these haskell packages, so that you get notified of future breakage.
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
