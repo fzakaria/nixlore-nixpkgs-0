@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
-Date: Mon, 01 Sep 2025 15:35:16 +0000
-Message-ID: <436779.rc2314243701@nixpkgs.nixlore.dev>
-In-Reply-To: <436779.patch.fb8711debc11@nixpkgs.nixlore.dev>
-References: <436779@nixpkgs.nixlore.dev> <436779.patch.fb8711debc11@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 15:38:09 +0000
+Message-ID: <436779.rc2314248261@nixpkgs.nixlore.dev>
+In-Reply-To: <436779.rc2314243701@nixpkgs.nixlore.dev>
+References: <436779@nixpkgs.nixlore.dev> <436779.rc2314243701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#discussion_r2314243701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#discussion_r2314248261
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -              cond = args ? sha256;
 > +              cond = args ? hash; # simulate old behavior, will always short-circuit here
 
-This does not simulate the old behavior: as you wrote, the condition is always true. I fear that you are changing the behavior, which is not the purpose of this PR.
+That CI failure might be related:
+https://github.com/rocq-community/coq-nix-toolbox/actions/runs/17381908457/job/49341115350#step:8:49
