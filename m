@@ -1,20 +1,19 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (how to approach) the deprecation of `buildComposerProject`
-Date: Mon, 01 Sep 2025 09:05:00 +0000
-Message-ID: <439119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: enable text-input-v3 on Wayland
+Date: Mon, 01 Sep 2025 09:05:08 +0000
+Message-ID: <439070.r3172790201@nixpkgs.nixlore.dev>
+In-Reply-To: <439070@nixpkgs.nixlore.dev>
+References: <439070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439119
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439070#pullrequestreview-3172790201
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`buildComposerProject` has been superseded by `buildComposerProject2`, so it would be good to deprecate the former to ultimately remove it completely. I have no idea how to approach such a thing, but am willing to learn and put in the work.
+Approved.
 
-Any idea how to go about this?
+Work with my niri 25.08.
 
-cc @NixOS/php
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/439119
+Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>
