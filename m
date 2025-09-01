@@ -1,29 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix/deprecate freeform type bad type
-Date: Mon, 01 Sep 2025 15:21:53 +0000
-Message-ID: <439189.rc2314220985@nixpkgs.nixlore.dev>
-In-Reply-To: <439189.rc2314174159@nixpkgs.nixlore.dev>
-References: <439189@nixpkgs.nixlore.dev> <439189.rc2314174159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perf: clean up, fix compliance issue
+Date: Mon, 01 Sep 2025 15:23:59 +0000
+Message-ID: <439229.rc2314224992@nixpkgs.nixlore.dev>
+In-Reply-To: <439229.patch.a972ce86be5b@nixpkgs.nixlore.dev>
+References: <439229@nixpkgs.nixlore.dev> <439229.patch.a972ce86be5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439189#discussion_r2314220985
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439229#discussion_r2314224992
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1449,11 +1449,22 @@ let
-> [...]
->                        };
-> -                      value = abort "(t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type.";
-> +                      value =
-> +                        if lib.oldestSupportedReleaseIsAtLeast 2511 then
-> +                          abort "while accessing option ${showOption loc}: (t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type."
-> +                        else
-> +                          lib.warn
-> +                            "deprecation warning: while accessing option ${showOption loc}: (t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type."
+> diff --git a/pkgs/by-name/pe/perf/package.nix b/pkgs/by-name/pe/perf/package.nix
+> @@ -206,6 +174,5 @@ stdenv.mkDerivation {
+>      mainProgram = "perf";
+>      maintainers = with maintainers; [ tobim ];
+>      platforms = platforms.linux;
 
-This is a niche warning that only triggers if users call it in other circumstances than freeformType.
-The other message gets triggered for that.
-See my commit messages.
+Could set non-redistributable when withLibbfd is enabled?
