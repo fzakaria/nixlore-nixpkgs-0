@@ -1,15 +1,15 @@
-From: "MDM23" <MDM23@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealist: 3.2.4 -> 3.5.3
-Date: Mon, 01 Sep 2025 12:36:28 +0000
-Message-ID: <432234.r3173356371@nixpkgs.nixlore.dev>
-In-Reply-To: <432234@nixpkgs.nixlore.dev>
-References: <432234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nfs-ganesha: Build with Ceph and DBus support
+Date: Mon, 01 Sep 2025 14:52:02 +0000
+Message-ID: <432492.c3242646805@nixpkgs.nixlore.dev>
+In-Reply-To: <432492@nixpkgs.nixlore.dev>
+References: <432492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432234#pullrequestreview-3173356371
-X-GitHub-Login: MDM23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432492#issuecomment-3242646805
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The patches have subject headers. Did you create them locally, or did you download them from some other distro or pull request?
