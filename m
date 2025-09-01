@@ -1,53 +1,128 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zgrab2: unstable-2023-03-23 -> 0.2.0
-Date: Mon, 01 Sep 2025 04:00:08 +0000
-Message-ID: <439061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zgrab2: unstable-2023-03-23 -> 0.2.0
+Date: Mon, 01 Sep 2025 04:00:09 +0000
+Message-ID: <439061.patch.d3a9ac2483c4@nixpkgs.nixlore.dev>
+In-Reply-To: <439061@nixpkgs.nixlore.dev>
+References: <439061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439061/commits/d3a9ac2483c4b196b342ca449c09fa6165d681ae
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../zg/zgrab2/fix-go-version-error.patch      | 46 -------------------
+ pkgs/by-name/zg/zgrab2/package.nix            | 27 ++++-------
+ 2 files changed, 10 insertions(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/zg/zgrab2/fix-go-version-error.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439061
-base-commit: cc764b81ac848f413f52cb3f4529f00119e667db
+diff --git a/pkgs/by-name/zg/zgrab2/fix-go-version-error.patch b/pkgs/by-name/zg/zgrab2/fix-go-version-error.patch
+deleted file mode 100644
+index 797bd542be80..000000000000
+--- a/pkgs/by-name/zg/zgrab2/fix-go-version-error.patch
++++ /dev/null
+@@ -1,46 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index 888f10e..5463ef5 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -1,25 +1,33 @@
+- module github.com/zmap/zgrab2
+-
+--go 1.12
+-+go 1.17
+-
+- require (
+--	github.com/cespare/xxhash/v2 v2.2.0 // indirect
+--	github.com/go-kit/kit v0.10.0 // indirect
+--	github.com/golang/protobuf v1.5.3 // indirect
+- 	github.com/hdm/jarm-go v0.0.7
+- 	github.com/prometheus/client_golang v1.14.0
+--	github.com/prometheus/common v0.42.0 // indirect
+--	github.com/prometheus/procfs v0.9.0 // indirect
+- 	github.com/sirupsen/logrus v1.9.0
+--	github.com/zmap/rc2 v0.0.0-20190804163417-abaa70531248 // indirect
+- 	github.com/zmap/zcrypto v0.0.0-20230310154051-c8b263fd8300
+- 	github.com/zmap/zflags v1.4.0-beta.1.0.20200204220219-9d95409821b6
+- 	golang.org/x/crypto v0.7.0
+- 	golang.org/x/net v0.8.0
+- 	golang.org/x/sys v0.6.0
+- 	golang.org/x/text v0.8.0
+--	google.golang.org/protobuf v1.30.0 // indirect
+- 	gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c
+- 	gopkg.in/mgo.v2 v2.0.0-20190816093944-a6b53ec6cb22
+- 	gopkg.in/yaml.v2 v2.4.0
+- )
+-+
+-+require (
+-+	github.com/beorn7/perks v1.0.1 // indirect
+-+	github.com/cespare/xxhash/v2 v2.2.0 // indirect
+-+	github.com/golang/protobuf v1.5.3 // indirect
+-+	github.com/kr/pretty v0.2.1 // indirect
+-+	github.com/kr/text v0.1.0 // indirect
+-+	github.com/matttproud/golang_protobuf_extensions v1.0.4 // indirect
+-+	github.com/prometheus/client_model v0.3.0 // indirect
+-+	github.com/prometheus/common v0.42.0 // indirect
+-+	github.com/prometheus/procfs v0.9.0 // indirect
+-+	github.com/weppos/publicsuffix-go v0.30.0 // indirect
+-+	github.com/zmap/rc2 v0.0.0-20190804163417-abaa70531248 // indirect
+-+	google.golang.org/protobuf v1.30.0 // indirect
+-+)
+diff --git a/pkgs/by-name/zg/zgrab2/package.nix b/pkgs/by-name/zg/zgrab2/package.nix
+index c0c510ec5f14..2138dd499696 100644
+--- a/pkgs/by-name/zg/zgrab2/package.nix
++++ b/pkgs/by-name/zg/zgrab2/package.nix
+@@ -4,41 +4,34 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule {
++buildGoModule (finalAttrs: {
+   pname = "zgrab2";
+-  version = "unstable-2023-03-23";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zmap";
+     repo = "zgrab2";
+-    rev = "911c86f13080ceae98f8d63d1ae0e85c4a8f7f61";
+-    hash = "sha256-VOWkBM/SziY3jiIaYYWq+LRzG4vKitiscqdIDfRUkYY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9YDrWtSFFzFMN/pp0Kaknie4NMduOb/ZNrP+7MIMT+0=";
+   };
+ 
+-  vendorHash = "sha256-Q3FCqvh4vn64QXqcePhVWTyIHJarI6I4YonH3X/7RhI=";
+-
+-  patches = [
+-    # Without this, we get error messages like:
+-    # vendor/golang.org/x/sys/unix/syscall.go:83:16: unsafe.Slice requires go1.17 or later (-lang was set to go1.16; check go.mod)
+-    # The patch was generated by changing "go 1.12" to "go 1.17" and executing `go mod tidy -compat=1.17`.
+-    ./fix-go-version-error.patch
+-  ];
++  vendorHash = "sha256-8oidWUtSMMm/QMzrTkH07eyyBhCeZ9SUOO1+h1evbac=";
+ 
+   subPackages = [
+     "cmd/zgrab2"
+   ];
+ 
+-  meta = with lib; {
+-    description = "Web application scanner";
++  meta = {
++    description = "Fast Application Layer Scanner";
+     mainProgram = "zgrab2";
+     homepage = "https://github.com/zmap/zgrab2";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       asl20
+       isc
+     ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       fab
+       juliusrickert
+     ];
+   };
+-}
++})
