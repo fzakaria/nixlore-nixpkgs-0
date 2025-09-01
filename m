@@ -1,21 +1,26 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxlint: 1.6.0 -> 1.12.0
-Date: Mon, 01 Sep 2025 11:33:24 +0000
-Message-ID: <431066.r3173294578@nixpkgs.nixlore.dev>
-In-Reply-To: <431066@nixpkgs.nixlore.dev>
-References: <431066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: fix cross-compilation by using host python
+Date: Mon, 01 Sep 2025 21:31:31 +0000
+Message-ID: <431462.rc2314586153@nixpkgs.nixlore.dev>
+In-Reply-To: <431462.patch.4ccc7c3197c6@nixpkgs.nixlore.dev>
+References: <431462@nixpkgs.nixlore.dev> <431462.patch.4ccc7c3197c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431066#pullrequestreview-3173294578
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431462#discussion_r2314586153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+> @@ -51,10 +50,12 @@ stdenv.mkDerivation rec {
+>      rev = version;
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    python3
+> +  ];
 
-LGTM
-
-![](https://raw.githubusercontent.com/onevcat/lgtm-images/master/images/7jp5aOU.jpg)
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Can we set strictDeps to persist this through future updates?
