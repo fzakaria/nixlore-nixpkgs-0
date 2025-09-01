@@ -1,49 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux-rt_6_6: 6.6.87-rt54 -> 6.6.101-rt59
-Date: Mon, 01 Sep 2025 14:20:49 +0000
-Message-ID: <439209.patch.6c506352dbcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Linux kernel updates 2025-09-01
+Date: Mon, 01 Sep 2025 14:22:10 +0000
+Message-ID: <439209.r3173875893@nixpkgs.nixlore.dev>
 In-Reply-To: <439209@nixpkgs.nixlore.dev>
 References: <439209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439209/commits/6c506352dbcb838cbceb7af722702f1085ad4c0c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439209#pullrequestreview-3173875893
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-rt-6.6.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-index 037fb34519e1..5df3a1097066 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-6.6.nix
-@@ -10,7 +10,7 @@
- }@args:
- 
- let
--  version = "6.6.87-rt54"; # updated by ./update-rt.sh
-+  version = "6.6.101-rt59"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in
-@@ -29,7 +29,7 @@ buildLinux (
- 
-     src = fetchurl {
-       url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
--      sha256 = "1iks6msk4cajyy0khyhrwsdl123hr81n67xzdnhlgg6dvb1famw9";
-+      sha256 = "1h71zbqlsxcafrk218s0rip9rdrj0fzqvsl81ndqnlrnjy3g4kwc";
-     };
- 
-     kernelPatches =
-@@ -38,7 +38,7 @@ buildLinux (
-           name = "rt";
-           patch = fetchurl {
-             url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--            sha256 = "0qxfs10y1ndq346gvcmhv0a02bbd3804yn1hvpx3p7bjp91j2as6";
-+            sha256 = "0w71nl8s0npcz6x3qavl5j3vcqwd5wcqx4dj5ck2qs7bzv9kbrwb";
-           };
-         };
-       in
+Diff LGTM, tested 6.17-rc4 (with some extra patches).
+
+Reviewed-by: K900 <K900@users.noreply.github.com>
