@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "DoctorDalek1963" <DoctorDalek1963@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libkrunfw: 4.9.0 -> 4.10.0, libkrun: 1.11.2 -> 1.15.1, krunvm: 0.2.3 -> 0.2.4
-Date: Mon, 01 Sep 2025 20:26:21 +0000
-Message-ID: <439301.c3243211131@nixpkgs.nixlore.dev>
-In-Reply-To: <439301@nixpkgs.nixlore.dev>
-References: <439301@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sunsetr_0.7.1_=E2=86=92_0.7.4?=
+Date: Mon, 01 Sep 2025 20:26:30 +0000
+Message-ID: <439298.c3243211284@nixpkgs.nixlore.dev>
+In-Reply-To: <439298@nixpkgs.nixlore.dev>
+References: <439298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439301#issuecomment-3243211131
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439298#issuecomment-3243211284
+X-GitHub-Login: DoctorDalek1963
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work, it did complain about GPU stuff but it launched anyway and I have a working bash and zsh environment. Even was able to get btop to show up and it says 16 cores are being used out of 128.
+I don't know how NixOS handles systemd sleep scripts, but I'll bump the version number and copy the sleep script to `$out/lib/systemd/system-sleep`.
