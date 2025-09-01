@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tphanir" <tphanir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ibm: 1.81.1 -> 1.82.1
-Date: Mon, 01 Sep 2025 07:56:34 +0000
-Message-ID: <439101.patch.a3ef34ae69c5@nixpkgs.nixlore.dev>
-In-Reply-To: <439101@nixpkgs.nixlore.dev>
-References: <439101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pbc: init at 1.0.0
+Date: Mon, 01 Sep 2025 07:57:25 +0000
+Message-ID: <439102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439101/commits/a3ef34ae69c5c005bb683e4831016e1bf39009ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102
+X-GitHub-Login: tphanir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds the Pairing-Based Cryptography (PBC) library by Stanford. It's a C library for pairing-based cryptosystems widely used in cryptography research and applications.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4493a44f72cb..484fd9f63cae 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -660,13 +660,13 @@
-     "vendorHash": null
-   },
-   "ibm": {
--    "hash": "sha256-llsHIVqRN1yKQnMYA0MIinbUk2TL+NYeI0UlUcpCnN0=",
-+    "hash": "sha256-sNhAq5htdk9cXVCHBfSdePy/On5JqMSoW/fbi2eiqVc=",
-     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
-     "owner": "IBM-Cloud",
-     "repo": "terraform-provider-ibm",
--    "rev": "v1.81.1",
-+    "rev": "v1.82.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-cWfISNNeVPb6BU2V3sLbvlnFKzf3fVniV5Lu1Kpb9f0="
-+    "vendorHash": "sha256-AF93N5v9pzDOoCF3IF4SBprvNZZTR+KQKSN31an7l1g="
-   },
-   "icinga2": {
-     "hash": "sha256-Y/Oq0aTzP+oSKPhHiHY9Leal4HJJm7TNDpcdqkUsCmk=",
+Also adds myself to the maintainers list.
+
+Things done
+
+Built on platform:
+[x] x86_64-linux
+[ ] aarch64-linux
+[ ] x86_64-darwin
+[ ] aarch64-darwin
+
+Tested, as applicable:
+[x] Built with nix-build
+[x] Linked successfully with a sample C program including the library
+[ ] Ran nixpkgs-review
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439102
+base-commit: bbf2f9d4d35a55838a3f74fa020fd221f5811817
