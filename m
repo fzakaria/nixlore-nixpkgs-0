@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.theme-tomorrowkit: drop
-Date: Mon, 01 Sep 2025 10:22:02 +0000
-Message-ID: <438448.closed.1756722122@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 10:22:05 +0000
+Message-ID: <438448.reopened.1756722125@nixpkgs.nixlore.dev>
 In-Reply-To: <438448@nixpkgs.nixlore.dev>
 References: <438448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
