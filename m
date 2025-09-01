@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] holos: 0.104.1 -> 0.104.2
-Date: Mon, 01 Sep 2025 01:50:16 +0000
-Message-ID: <439037.patch.76d36cc0f3a4@nixpkgs.nixlore.dev>
-In-Reply-To: <439037@nixpkgs.nixlore.dev>
-References: <439037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdecl-blocks: fix build
+Date: Mon, 01 Sep 2025 01:52:29 +0000
+Message-ID: <438975.c3240642952@nixpkgs.nixlore.dev>
+In-Reply-To: <438975@nixpkgs.nixlore.dev>
+References: <438975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439037/commits/76d36cc0f3a45695dea0e82500961ab18af65771
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438975#issuecomment-3240642952
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/holos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/holos/package.nix b/pkgs/by-name/ho/holos/package.nix
-index df879231f1b9..ccecde4c412e 100644
---- a/pkgs/by-name/ho/holos/package.nix
-+++ b/pkgs/by-name/ho/holos/package.nix
-@@ -10,16 +10,16 @@
- }:
- buildGoModule rec {
-   pname = "holos";
--  version = "0.104.1";
-+  version = "0.104.2";
- 
-   src = fetchFromGitHub {
-     owner = "holos-run";
-     repo = "holos";
-     rev = "v${version}";
--    hash = "sha256-4LCNKPf+b7O9DHCmOzaI8clCbmikyAAG+6C3I0aQdMg=";
-+    hash = "sha256-FzePCxBnKyEEnJZaKjiignahkGlerdw/j2RfDunQnbc=";
-   };
- 
--  vendorHash = "sha256-FR3H2NS4sEYjGmzIyaUglby98AgDAgbIzl9de8h/cj8=";
-+  vendorHash = "sha256-HbYFQG+iZMP/bcqz0UYduxeFNAAo+e3UUTubblhiNxk=";
- 
-   ldflags = [
-     "-w"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438975`
+Commit: [`c32ddc1d444977bfa7a47a6166b2849f8a7a5bd0`](https://github.com/NixOS/nixpkgs/commit/c32ddc1d444977bfa7a47a6166b2849f8a7a5bd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c32ddc1d444977bfa7a47a6166b2849f8a7a5bd0..pull/438975/head))
+Merge: [`2073066530a725950bc1242f31008bde5ce36baf`](https://github.com/NixOS/nixpkgs/commit/2073066530a725950bc1242f31008bde5ce36baf)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/17365380227
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cdecl-blocks
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cdecl-blocks
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cdecl-blocks
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cdecl-blocks
