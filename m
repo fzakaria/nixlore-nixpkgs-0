@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] klee: 3.1 -> 3.1-unstable-2025-07-11, bump to LLVM 18
-Date: Mon, 01 Sep 2025 19:38:38 +0000
-Message-ID: <435927.merged.1756755518@nixpkgs.nixlore.dev>
-In-Reply-To: <435927@nixpkgs.nixlore.dev>
-References: <435927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {tango-idl, tango-cpp, tango-database, jive}: init
+Date: Mon, 01 Sep 2025 20:45:26 +0000
+Message-ID: <435928.c3243232396@nixpkgs.nixlore.dev>
+In-Reply-To: <435928@nixpkgs.nixlore.dev>
+References: <435928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435927
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435928#issuecomment-3243232396
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c46327d7da6419abb353e6e81dc90e93124d8b3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5825
