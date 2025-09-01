@@ -1,61 +1,61 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib.license: purdueBsd rename to lsof
-Date: Mon, 01 Sep 2025 19:50:05 +0000
-Message-ID: <439307.patch.e85bfdae292e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib.licenses: caossl rename to asl11
+Date: Mon, 01 Sep 2025 19:50:06 +0000
+Message-ID: <439307.patch.7e3c021be1d9@nixpkgs.nixlore.dev>
 In-Reply-To: <439307@nixpkgs.nixlore.dev>
 References: <439307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439307/commits/e85bfdae292e22de132a4e64366696ba911cc143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439307/commits/7e3c021be1d963ce47ac36a7f892b16dc4365f64
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-spdx has marked this as lsof license
+This is just the Apache-1.1 license so make use of it and not some random name
 ---
- lib/licenses.nix                 | 10 +++++-----
- pkgs/by-name/ls/lsof/package.nix |  2 +-
+ lib/licenses.nix                     | 10 +++++-----
+ pkgs/by-name/jx/jxplorer/package.nix |  2 +-
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 830294378eb3..25a46867b30f 100644
+index 25a46867b30f..103e52666bfe 100644
 --- a/lib/licenses.nix
 +++ b/lib/licenses.nix
-@@ -922,6 +922,11 @@ lib.mapAttrs mkLicense (
-       fullName = "Lucent Public License v1.02";
+@@ -152,6 +152,11 @@ lib.mapAttrs mkLicense (
+       fullName = "Artistic License 2.0";
      };
  
-+    lsof = {
-+      spdxId = "lsof";
-+      fullName = "lsof License"; # also known as Purdue BSD-Style License
++    asl11 = {
++      spdxId = "Apache-1.1";
++      fullName = "Apache License 1.1";
 +    };
 +
-     miros = {
-       spdxId = "MirOS";
-       fullName = "MirOS License";
-@@ -1149,11 +1154,6 @@ lib.mapAttrs mkLicense (
-       fullName = "Public Domain";
+     asl20 = {
+       spdxId = "Apache-2.0";
+       fullName = "Apache License 2.0";
+@@ -274,11 +279,6 @@ lib.mapAttrs mkLicense (
+       redistributable = true;
      };
  
--    purdueBsd = {
--      fullName = "Purdue BSD-Style License"; # also known as lsof license
--      url = "https://enterprise.dejacode.com/licenses/public/purdue-bsd";
+-    caossl = {
+-      fullName = "Computer Associates Open Source Licence Version 1.0";
+-      url = "http://jxplorer.org/licence.html";
 -    };
 -
-     prosperity30 = {
-       fullName = "Prosperity-3.0.0";
-       free = false;
-diff --git a/pkgs/by-name/ls/lsof/package.nix b/pkgs/by-name/ls/lsof/package.nix
-index 5c8d02f446fe..f438a33b5465 100644
---- a/pkgs/by-name/ls/lsof/package.nix
-+++ b/pkgs/by-name/ls/lsof/package.nix
-@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
-       socket (IPv6/IPv4/UNIX local), or partition (by opening a file
-       from it).
-     '';
--    license = lib.licenses.purdueBsd;
-+    license = lib.licenses.lsof;
-     maintainers = with lib.maintainers; [ dezgeg ];
-     platforms = lib.platforms.unix;
-   };
+     cal10 = {
+       spdxId = "CAL-1.0";
+       fullName = "Cryptographic Autonomy License version 1.0 (CAL-1.0)";
+diff --git a/pkgs/by-name/jx/jxplorer/package.nix b/pkgs/by-name/jx/jxplorer/package.nix
+index eea1c6a6a7de..e0e324fb3ab8 100644
+--- a/pkgs/by-name/jx/jxplorer/package.nix
++++ b/pkgs/by-name/jx/jxplorer/package.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Java Ldap Browser";
+     homepage = "https://sourceforge.net/projects/jxplorer/";
+-    license = lib.licenses.caossl;
++    license = lib.licenses.asl11;
+     maintainers = with maintainers; [ benwbooth ];
+     platforms = platforms.linux;
+     mainProgram = "jxplorer";
