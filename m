@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
-Date: Mon, 01 Sep 2025 12:40:30 +0000
-Message-ID: <439153.c3242211981@nixpkgs.nixlore.dev>
-In-Reply-To: <439153@nixpkgs.nixlore.dev>
-References: <439153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sus-compiler: 0.2.1 -> 0.3.0-unstable-2025-08-28
+Date: Mon, 01 Sep 2025 12:41:27 +0000
+Message-ID: <439165.c3242214717@nixpkgs.nixlore.dev>
+In-Reply-To: <439165@nixpkgs.nixlore.dev>
+References: <439165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439153#issuecomment-3242211981
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439165#issuecomment-3242214717
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439153`
-Commit: `06977dd4c38f242d799864a7a29837edd2427000`
+Command: `nixpkgs-review pr 439165`
+Commit: `addfa74a71893b9f45b984b31e90ec1e859c8c16`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 22 packages built:
+  :white_check_mark: 1 package built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-xray
-- python312Packages.mypy-boto3-xray.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-xray
-- python313Packages.mypy-boto3-xray.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- sus-compiler
