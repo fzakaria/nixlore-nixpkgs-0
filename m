@@ -1,33 +1,81 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rbw: 1.13.2 -> 1.14.1
-Date: Mon, 01 Sep 2025 19:13:02 +0000
-Message-ID: <439196.c3243123270@nixpkgs.nixlore.dev>
-In-Reply-To: <439196@nixpkgs.nixlore.dev>
-References: <439196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nitrokey-app2: 2.3.5 -> 2.4.1, fix SVG display
+Date: Mon, 01 Sep 2025 19:13:36 +0000
+Message-ID: <439296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439196#issuecomment-3243123270
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439296
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+https://github.com/Nitrokey/nitrokey-app2/releases/tag/v2.4.1
+https://github.com/Nitrokey/nitrokey-app2/releases/tag/v2.4.0
+
+~Cleanup unused/useless Qt apps wrapping, since the program is pure python. Fix the Qt plugin path to restore display of SVG images (finally!) and fix a warning about missing wayland plugin.~
+
+~wrapQtApps only works for C++ applications but not for Python. nitrokey-app2 is purely implemented in Python and uses pyside6 for Qt. As such, only the Python wrapping is needed but no Qt wrapping.~
+
+Fix the wrapping with Qt plugin paths to restore display of SVG icons and to fix a warning about missing wayland plugin.
+
+Closes #438004
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439196`
-Commit: `2b7b6d3b4a3e9ba78bc7c15a05d1db931c75abb7`
+Command: `nixpkgs-review`
+Commit: `87eeb038a08eae265118685aeb1b87e65f19b005`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 2 packages built:
 
-- rbw
-- rofi-rbw
-- rofi-rbw-wayland
-- rofi-rbw-wayland.dist
-- rofi-rbw-x11
-- rofi-rbw-x11.dist
-- rofi-rbw.dist
+- nitrokey-app2
+- nitrokey-app2.dist
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439296
+base-commit: d54b8b2bb50bfe3526822de632600d44c4f01cb3
