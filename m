@@ -1,45 +1,38 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tytools: use finalAttrs
-Date: Mon, 01 Sep 2025 05:25:10 +0000
-Message-ID: <439071.patch.0b9d155f2b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tytools: remove with lib
+Date: Mon, 01 Sep 2025 05:25:11 +0000
+Message-ID: <439071.patch.519811a3ca78@nixpkgs.nixlore.dev>
 In-Reply-To: <439071@nixpkgs.nixlore.dev>
 References: <439071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439071/commits/0b9d155f2b79b6486166189707f8f06b51c792ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439071/commits/519811a3ca78659c49955b9053a3c990dc59e37a
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/embedded/tytools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/embedded/tytools/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/embedded/tytools/default.nix b/pkgs/development/embedded/tytools/default.nix
-index 8f459c038c2a..cbc30ece670c 100644
+index cbc30ece670c..b69880f20822 100644
 --- a/pkgs/development/embedded/tytools/default.nix
 +++ b/pkgs/development/embedded/tytools/default.nix
-@@ -6,14 +6,14 @@
-   qt6,
- }:
+@@ -46,11 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tytools";
-   version = "0.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "Koromix";
-     repo = "rygel";
--    tag = "tytools/${version}";
-+    tag = "tytools/${finalAttrs.version}";
-     hash = "sha256-nQZaNYOTkx79UC0RHencKIQFSYUnQ9resdmmWTmgQxA=";
+-  meta = with lib; {
++  meta = {
+     description = "Collection of tools to manage Teensy boards";
+     homepage = "https://koromix.dev/tytools";
+-    license = licenses.unlicense;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ahuzik ];
++    license = lib.licenses.unlicense;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ ahuzik ];
    };
- 
-@@ -53,4 +53,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ ahuzik ];
-   };
--}
-+})
+ })
