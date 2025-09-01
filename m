@@ -1,102 +1,132 @@
-From: "heitorPB" <heitorPB@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: openvpn
-Date: Mon, 01 Sep 2025 19:20:40 +0000
-Message-ID: <439299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ttfautohint: 1.8.3 -> 1.8.4
+Date: Mon, 01 Sep 2025 19:23:52 +0000
+Message-ID: <439185.c3243136050@nixpkgs.nixlore.dev>
+In-Reply-To: <439185@nixpkgs.nixlore.dev>
+References: <439185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439299
-X-GitHub-Login: heitorPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439185#issuecomment-3243136050
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 439185`
+Commit: `5e293985b7750f59d126923632fe75be989f0239`
 
-I went on to update my system today and OpenVPN failed to build.
+---
+### `x86_64-linux`
 
-### Can Hydra reproduce this build failure?
+  :x: 98 packages failed to build:
 
-No, Hydra cannot reproduce this build failure.
+- advi
+- aporetic
+- apostrophe
+- avrdude
+- avrdudess
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- eb-garamond
+- fastcap
+- fastcap.doc
+- fira-math
+- git-sim
+- git-sim.dist
+- go-away
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- jetbrains-mono
+- klipper-firmware
+- klipper-flash
+- manim (python313Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python313Packages.manim.dist)
+- ne
+- notonoto
+- notonoto-35
+- notonoto-console
+- notonoto-hs
+- notonoto-hs-35
+- notonoto-hs-console
+- nuweb
+- opentx
+- python312Packages.fontmake
+- python312Packages.fontmake.dist
+- python312Packages.gftools
+- python312Packages.gftools.dist
+- python312Packages.manim
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.manim.dist
+- python312Packages.manimgl
+- python312Packages.manimgl.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python312Packages.ttfautohint-py
+- python312Packages.ttfautohint-py.dist
+- python313Packages.fontmake
+- python313Packages.fontmake.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.manim-slides
+- python313Packages.manim-slides.dist
+- python313Packages.manimgl
+- python313Packages.manimgl.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- python313Packages.ttfautohint-py
+- python313Packages.ttfautohint-py.dist
+- qmk
+- qmk.dist
+- ravedude
+- smc-chilanka
+- smc-manjari
+- tests.texlive.allLanguages.etex
+- tests.texlive.allLanguages.latex
+- tests.texlive.allLanguages.luatex
+- tests.texlive.binaries
+- tests.texlive.dvipng.basic
+- tests.texlive.dvisvgm
+- tests.texlive.hyphen-base
+- tests.texlive.shebangs
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- tinygo
+- ttfautohint
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+- yosys-bluespec
+- zettlr
 
-### Link to Hydra build job
+  :white_check_mark: 1 package built:
 
-_No response_
-
-### Relevant log output
-
-```console
-error: builder for '/nix/store/kc4i11qrwlywq1k8wfllvdzap93nrpq6-openvpn-2.6.14.drv' failed with exit code 2;
-       last 25 log lines:
-       >       |         ^~~~~~~~~~~~
-       > ovpn_dco_linux.h:251:9: note: previous definition of 'OVPN_MODE_MP' with type 'enum ovpn_mode'
-       >   251 |         OVPN_MODE_MP,
-       >       |         ^~~~~~~~~~~~
-       > /nix/store/9ly5qx1lbj0q1rcsf1dc0m9n3db6ii60-glibc-2.40-66-dev/include/linux/if_link.h:1995:9: error: redeclaration of enumerator 'IFLA_OVPN_UNSPEC'
-       >  1995 |         IFLA_OVPN_UNSPEC,
-       >       |         ^~~~~~~~~~~~~~~~
-       > ovpn_dco_linux.h:241:9: note: previous definition of 'IFLA_OVPN_UNSPEC' with type 'enum ovpn_ifla_attrs'
-       >   241 |         IFLA_OVPN_UNSPEC = 0,
-       >       |         ^~~~~~~~~~~~~~~~
-       > /nix/store/9ly5qx1lbj0q1rcsf1dc0m9n3db6ii60-glibc-2.40-66-dev/include/linux/if_link.h:1996:9: error: redeclaration of enumerator 'IFLA_OVPN_MODE'
-       >  1996 |         IFLA_OVPN_MODE,
-       >       |         ^~~~~~~~~~~~~~
-       > ovpn_dco_linux.h:242:9: note: previous definition of 'IFLA_OVPN_MODE' with type 'enum ovpn_ifla_attrs'
-       >   242 |         IFLA_OVPN_MODE,
-       >       |         ^~~~~~~~~~~~~~
-       > make[3]: *** [Makefile:786: auth_token.o] Error 1
-       > make[3]: *** [Makefile:786: dco_linux.o] Error 1
-       > make[3]: *** [Makefile:786: error.o] Error 1
-       > make[3]: Leaving directory '/build/openvpn-2.6.14/src/openvpn'
-       > make[2]: *** [Makefile:444: all-recursive] Error 1
-       > make[2]: Leaving directory '/build/openvpn-2.6.14/src'
-       > make[1]: *** [Makefile:623: all-recursive] Error 1
-       > make[1]: Leaving directory '/build/openvpn-2.6.14'
-       > make: *** [Makefile:511: all] Error 2
-       For full logs, run:
-         nix log /nix/store/kc4i11qrwlywq1k8wfllvdzap93nrpq6-openvpn-2.6.14.drv
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.42, NixOS, 25.11 (Xantusia), 25.11.20250819.2007595`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/pxnx7dbr0pz3qpgw2r315wdbb00afdw7-source`
-```
-
-### Notify maintainers
-
-@peterhoeg 
+- ttfautohint-nox
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/439299
+OOMed with 30GiBs of tasty RAM
