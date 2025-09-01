@@ -1,15 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.5 -> 2.4.1
-Date: Mon, 01 Sep 2025 19:15:19 +0000
-Message-ID: <438004.c3243125988@nixpkgs.nixlore.dev>
-In-Reply-To: <438004@nixpkgs.nixlore.dev>
-References: <438004@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vimPlugins.fzf-lua
+Date: Mon, 01 Sep 2025 19:25:32 +0000
+Message-ID: <437688.c3243138212@nixpkgs.nixlore.dev>
+In-Reply-To: <437688@nixpkgs.nixlore.dev>
+References: <437688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438004#issuecomment-3243125988
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437688#issuecomment-3243138212
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please have a look at #439296, which addresses your comments and restores the display of SVG elements (icons), which has been broken for a long time.
+Hydra build is green: https://hydra.nixos.org/build/306586802
+
+@lunik1 can you confirm it's fixed on your end?
