@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-manager: 5.0.0 -> 5.1.0
-Date: Mon, 01 Sep 2025 14:38:12 +0000
-Message-ID: <436985.c3242608887@nixpkgs.nixlore.dev>
-In-Reply-To: <436985@nixpkgs.nixlore.dev>
-References: <436985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-currentuser: 0.8.0 -> 0.9.0
+Date: Mon, 01 Sep 2025 14:57:30 +0000
+Message-ID: <436879.merged.1756738650@nixpkgs.nixlore.dev>
+In-Reply-To: <436879@nixpkgs.nixlore.dev>
+References: <436879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436985#issuecomment-3242608887
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436879
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439216
+Merged into master as 495a9759b0135427d62ccc44006ecda120aa5718.
