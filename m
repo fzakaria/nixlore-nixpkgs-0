@@ -1,54 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/glitchtip: add stateDir option
-Date: Mon, 01 Sep 2025 15:54:41 +0000
-Message-ID: <439241.patch.120cf68ade24@nixpkgs.nixlore.dev>
-In-Reply-To: <439241@nixpkgs.nixlore.dev>
-References: <439241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clickhouse: 25.7.5.34-stable -> 25.8.2.29-lts
+Date: Mon, 01 Sep 2025 15:57:00 +0000
+Message-ID: <439142.c3242813496@nixpkgs.nixlore.dev>
+In-Reply-To: <439142@nixpkgs.nixlore.dev>
+References: <439142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439241/commits/120cf68ade2464680324967920ae2662cf7719d9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439142#issuecomment-3242813496
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ef10ab044b36770b77d89fb5e10b5ea290498a4)
----
- nixos/modules/services/web-apps/glitchtip.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/glitchtip.nix b/nixos/modules/services/web-apps/glitchtip.nix
-index 0fa0e20bb445..553fc4ee44bc 100644
---- a/nixos/modules/services/web-apps/glitchtip.nix
-+++ b/nixos/modules/services/web-apps/glitchtip.nix
-@@ -58,6 +58,12 @@ in
-         default = 8000;
-       };
- 
-+      stateDir = lib.mkOption {
-+        type = lib.types.path;
-+        description = "State directory of glitchtip.";
-+        default = "/var/lib/glitchtip";
-+      };
-+
-       settings = lib.mkOption {
-         description = ''
-           Configuration of GlitchTip. See <https://glitchtip.com/documentation/install#configuration> for more information.
-@@ -189,7 +195,7 @@ in
-           StateDirectory = "glitchtip";
-           EnvironmentFile = cfg.environmentFiles;
-           WorkingDirectory = "${pkg}/lib/glitchtip";
--          BindPaths = [ "/var/lib/glitchtip/uploads:${pkg}/lib/glitchtip/uploads" ];
-+          BindPaths = [ "${cfg.stateDir}/uploads:${pkg}/lib/glitchtip/uploads" ];
- 
-           # hardening
-           AmbientCapabilities = "";
-@@ -281,7 +287,7 @@ in
- 
-     users.groups = lib.mkIf (cfg.group == "glitchtip") { glitchtip = { }; };
- 
--    systemd.tmpfiles.settings.glitchtip."/var/lib/glitchtip/uploads".d = { inherit (cfg) user group; };
-+    systemd.tmpfiles.settings.glitchtip."${cfg.stateDir}/uploads".d = { inherit (cfg) user group; };
- 
-     environment.systemPackages =
-       let
+I tried upgrading this last week and got all manner of compilation errors vs hardening flags with the new WASM lexer.
