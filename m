@@ -1,57 +1,49 @@
-From: "larsjohnsen" <larsjohnsen@users.noreply.github.com>
+From: "Lars-dev-Linux" <you@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/qemu-vm: add assertion to prevent duplicate VLAN MAC addresses
-Date: Mon, 01 Sep 2025 18:23:05 +0000
-Message-ID: <439279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/qemu-vm: add assertion to prevent duplicate VLAN MAC addresses
+Date: Mon, 01 Sep 2025 18:23:06 +0000
+Message-ID: <439279.patch.480d1a0bad7e@nixpkgs.nixlore.dev>
+In-Reply-To: <439279@nixpkgs.nixlore.dev>
+References: <439279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439279/commits/480d1a0bad7eaeb75d1cf5c7f46ad5f5e2df060e
 X-GitHub-Login: larsjohnsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 When multiple network interfaces are configured with the same VLAN ID, they receive identical MAC addresses, causing network issues in some testing scenarios. This assertion prevents such configurations from being created by checking that all VLAN IDs are unique across interfaces.
-
-Resolves #438019
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/virtualisation/qemu-vm.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439279
-base-commit: 9279e53621a12c016dc2707b5e8803a8345fcaa6
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index a35b9101c3d4..22f9da88b539 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -1172,6 +1172,25 @@ in
+             Please enable it in your configuration.
+           '';
+         }
++        {
++          assertion =
++            let
++              vlans = cfg.vlans ++ (lib.mapAttrsToList (_: v: v.vlan) cfg.interfaces);
++              uniqueVlans = lib.unique vlans;
++            in
++            lib.length vlans == lib.length uniqueVlans;
++          message = ''
++            Multiple interfaces cannot have the same VLAN property on a single machine.
++            This would result in duplicate MAC addresses, causing network issues.
++
++            Current interface VLAN properties:
++            ${lib.concatStringsSep "\n" (
++              lib.mapAttrsToList (name: iface: "  ${name}.vlan = ${toString iface.vlan}") cfg.interfaces
++            )}
++
++            Please use unique VLAN values for each interface.
++          '';
++        }
+       ];
+ 
+     warnings = optional (cfg.directBoot.enable && cfg.useBootLoader) ''
