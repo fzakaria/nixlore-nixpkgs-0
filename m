@@ -1,69 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spsdk-mcu-link: 0.6.5 -> 0.6.6
-Date: Mon, 01 Sep 2025 23:44:00 +0000
-Message-ID: <439285.c3243410006@nixpkgs.nixlore.dev>
-In-Reply-To: <439285@nixpkgs.nixlore.dev>
-References: <439285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 14.3.3 -> 14.4.1
+Date: Mon, 01 Sep 2025 23:44:39 +0000
+Message-ID: <439231.c3243410562@nixpkgs.nixlore.dev>
+In-Reply-To: <439231@nixpkgs.nixlore.dev>
+References: <439231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439285#issuecomment-3243410006
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439231#issuecomment-3243410562
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 439285`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17389056903
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.spsdk
-- python312Packages.spsdk-mcu-link
-- python312Packages.spsdk-mcu-link.dist
-- python312Packages.spsdk.dist
-- python313Packages.spsdk
-- python313Packages.spsdk-mcu-link
-- python313Packages.spsdk-mcu-link.dist
-- python313Packages.spsdk.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.spsdk-mcu-link
-- python312Packages.spsdk-mcu-link.dist
-- python313Packages.spsdk-mcu-link
-- python313Packages.spsdk-mcu-link.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.spsdk-mcu-link
-- python312Packages.spsdk-mcu-link.dist
-- python313Packages.spsdk-mcu-link
-- python313Packages.spsdk-mcu-link.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.spsdk
-- python312Packages.spsdk-mcu-link
-- python312Packages.spsdk-mcu-link.dist
-- python312Packages.spsdk.dist
-- python313Packages.spsdk
-- python313Packages.spsdk-mcu-link
-- python313Packages.spsdk-mcu-link.dist
-- python313Packages.spsdk.dist
+@NixOS/nixpkgs-merge-bot merge
