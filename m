@@ -1,19 +1,58 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zigbee2mqtt: evaluation failure
+Subject: =?utf-8?q?[PATCH_0/1]_zulip:_5.12.1_=E2=86=92_5.12.2?=
 Date: Mon, 01 Sep 2025 18:33:15 +0000
-Message-ID: <439276.c3243071439@nixpkgs.nixlore.dev>
-In-Reply-To: <439276@nixpkgs.nixlore.dev>
-References: <439276@nixpkgs.nixlore.dev>
+Message-ID: <439283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439276#issuecomment-3243071439
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439283
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TLDR: Replace `services.zigbee2mqtt.settings.homeassistant = true` with `services.zigbee2mqtt.settings.homeassistant.enable = true`.
+Upgrade the Zulip Desktop client from 5.12.1 to 5.12.2, fixing a crash due to bad translations in five languages.
 
-Oh, that's due to services.zigbee2mqtt.settings.homeassistant being changed in a user unfrendly way. It also confused me when upgrading my system, and I considered writing a bug, but didn't have enough energy.
+- https://github.com/zulip/zulip-desktop/releases/tag/v5.12.2
+- https://github.com/zulip/zulip-desktop/compare/v5.12.1...v5.12.2
 
-This change happened in 1c6b721b62bc45f568e3f218aa0c1322e4d59739 ("nixos/zigbee2mqtt: Update homeassistant setting").
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439283
+base-commit: e5fa40ecc614e8ee3b82860b1a31df87dd265d88
