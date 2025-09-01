@@ -1,129 +1,43 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ci/eval: eval nixosTests.simple
-Date: Mon, 01 Sep 2025 16:55:55 +0000
-Message-ID: <439255.patch.e3f583c5bf44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ci/eval/compare: add 10.rebuild-nixos-tests label
+Date: Mon, 01 Sep 2025 16:55:56 +0000
+Message-ID: <439255.patch.63e6fc4c4324@nixpkgs.nixlore.dev>
 In-Reply-To: <439255@nixpkgs.nixlore.dev>
 References: <439255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255/commits/e3f583c5bf44c1bf8f62ae2e2dae2b65e7ca0500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255/commits/63e6fc4c4324cb39bd60216cda658e4650add631
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't eval all nixos tests, this would be way too expensive. But we
-can evaluate `nixosTests.simple` as an indication whether the nixos test
-driver has changed. If that's the case, this means that *all* NixOS
-tests need to be rebuilt.
+This indicates that the NixOS test-driver changed and all NixOS tests
+have to be rebuilt. It can be used to either re-target to staging or to
+batch this with other similar changes, at least.
 ---
- ci/eval/outpaths.nix | 18 +++++++++++++++---
- nixos/release.nix    | 36 +++++++++++++++++++++++++++++-------
- 2 files changed, 44 insertions(+), 10 deletions(-)
+ ci/eval/compare/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
-index 4efe8d1dc061..b4988e844e8e 100644
---- a/ci/eval/outpaths.nix
-+++ b/ci/eval/outpaths.nix
-@@ -14,7 +14,8 @@
- }:
- let
-   lib = import (path + "/lib");
--  hydraJobs =
-+
-+  nixpkgsJobs =
-     import (path + "/pkgs/top-level/release.nix")
-       # Compromise: accuracy vs. resources needed for evaluation.
-       {
-@@ -59,9 +60,15 @@ let
-           __allowFileset = false;
-         };
-       };
-+
-+  nixosJobs = import (path + "/nixos/release.nix") {
-+    inherit attrNamesOnly;
-+    supportedSystems = if systems == null then [ builtins.currentSystem ] else systems;
-+  };
-+
-   recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
- 
--  # hydraJobs leaves recurseForDerivations as empty attrmaps;
-+  # release-lib leaves recurseForDerivations as empty attrmaps;
-   # that would break nix-env and we also need to recurse everywhere.
-   tweak = lib.mapAttrs (
-     name: val:
-@@ -87,4 +94,9 @@ let
-   ];
- 
- in
--tweak (builtins.removeAttrs hydraJobs blacklist)
-+tweak (
-+  (builtins.removeAttrs nixpkgsJobs blacklist)
-+  // {
-+    nixosTests.simple = nixosJobs.tests.simple;
-+  }
-+)
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 207d76704b5e..c4a9be293743 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -12,6 +12,16 @@ with import ../lib;
-     "aarch64-linux"
-   ],
-   configuration ? { },
-+
-+  # This flag, if set to true, causes the resulting tree of attributes
-+  # to *not* have a ".${system}" suffixed upon every job name like Hydra
-+  # expects. So far, this is only implemented for `tests`.
-+  #
-+  # This flag exists mainly for use by ci/eval/attrpaths.nix; see
-+  # that file for full details.  The exact behavior of this flag
-+  # may change; it should be considered an internal implementation
-+  # detail of ci/eval.
-+  attrNamesOnly ? false,
- }:
- 
- with import ../pkgs/top-level/release-lib.nix { inherit supportedSystems; };
-@@ -31,9 +41,14 @@ let
-     import ./tests/all-tests.nix {
-       inherit system;
-       pkgs = import ./.. { inherit system; };
--      callTest = config: {
--        ${system} = hydraJob config.test;
--      };
-+      callTest =
-+        config:
-+        if attrNamesOnly then
-+          hydraJob config.test
-+        else
-+          {
-+            ${system} = hydraJob config.test;
-+          };
-     }
-     // {
-       # for typechecking of the scripts and evaluation of
-@@ -41,13 +56,20 @@ let
-       allDrivers = import ./tests/all-tests.nix {
-         inherit system;
-         pkgs = import ./.. { inherit system; };
--        callTest = config: {
--          ${system} = hydraJob config.driver;
--        };
-+        callTest =
-+          config:
-+          if attrNamesOnly then
-+            hydraJob config.test
-+          else
-+            {
-+              ${system} = hydraJob config.driver;
-+            };
-       };
-     };
- 
--  allTests = foldAttrs recursiveUpdate { } (map allTestsForSystem supportedSystems);
-+  allTests = foldAttrs recursiveUpdate { } (
-+    map allTestsForSystem (if attrNamesOnly then [ (head supportedSystems) ] else supportedSystems)
-+  );
- 
-   pkgs = import ./.. { system = "x86_64-linux"; };
- 
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index f5c1b1b1dab0..841a3ca8e6d5 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -103,9 +103,15 @@ let
+           // lib.mapAttrs' (
+             kernel: rebuilds: lib.nameValuePair "10.rebuild-${kernel}-stdenv" (lib.elem "stdenv" rebuilds)
+           ) rebuildsByKernel
+-          # Set the "11.by: package-maintainer" label to whether all packages directly
+-          # changed are maintained by the PR's author.
+           // {
++            "10.rebuild-nixos-tests" =
++              lib.elem "nixosTests.simple" (extractPackageNames diffAttrs.rebuilds)
++              &&
++                # Only set this label when no other label with indication for staging has been set.
++                # This avoids confusion whether to target staging or batch this with kernel updates.
++                lib.last (lib.sort lib.lessThan (lib.attrValues rebuildCountByKernel)) <= 500;
++            # Set the "11.by: package-maintainer" label to whether all packages directly
++            # changed are maintained by the PR's author.
+             "11.by: package-maintainer" =
+               maintainers ? ${githubAuthorId}
+               && lib.all (lib.flip lib.elem maintainers.${githubAuthorId}) (
