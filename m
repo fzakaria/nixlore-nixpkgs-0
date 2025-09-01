@@ -1,20 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/radicle: add httpd.aliases option
-Date: Mon, 01 Sep 2025 14:47:39 +0000
-Message-ID: <439220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/radicle: add httpd.aliases option
+Date: Mon, 01 Sep 2025 14:47:40 +0000
+Message-ID: <439220.patch.ad0f2f28ec10@nixpkgs.nixlore.dev>
+In-Reply-To: <439220@nixpkgs.nixlore.dev>
+References: <439220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439220/commits/ad0f2f28ec10f105aaead3e1b71ce91cfd171c47
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #438689.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8b4862c60819d60b48724814d1aea1003b65deda)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439220
-base-commit: b413895be04ec54f236d0e89c29afb7e35e83fc7
+ nixos/modules/services/misc/radicle.nix | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+index b85d4f5aacb7..60fccc094236 100644
+--- a/nixos/modules/services/misc/radicle.nix
++++ b/nixos/modules/services/misc/radicle.nix
+@@ -227,6 +227,16 @@ in
+           default = 8080;
+           description = "The port on which `radicle-httpd` listens.";
+         };
++        aliases = lib.mkOption {
++          type = lib.types.attrsOf lib.types.str;
++          description = "Alias and RID pairs to shorten git clone commands for repositories.";
++          default = { };
++          example = lib.literalExpression ''
++            {
++              heartwood = "rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5";
++            }
++          '';
++        };
+         nginx = lib.mkOption {
+           # Type of a single virtual host, or null.
+           type = lib.types.nullOr (
+@@ -342,7 +352,20 @@ in
+                 description = "Radicle HTTP gateway to radicle-node";
+                 documentation = [ "man:radicle-httpd(1)" ];
+                 serviceConfig = {
+-                  ExecStart = "${lib.getExe' cfg.httpd.package "radicle-httpd"} --listen ${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort} ${lib.escapeShellArgs cfg.httpd.extraArgs}";
++                  ExecStart = lib.escapeShellArgs (
++                    [
++                      (lib.getExe' cfg.httpd.package "radicle-httpd")
++                      "--listen=${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort}"
++                    ]
++                    ++ lib.flatten (
++                      lib.mapAttrsToList (alias: rid: [
++                        "--alias"
++                        alias
++                        rid
++                      ]) cfg.httpd.aliases
++                    )
++                    ++ cfg.httpd.extraArgs
++                  );
+                   Restart = lib.mkDefault "on-failure";
+                   RestartSec = "10";
+                   SocketBindAllow = [ "tcp:${toString cfg.httpd.listenPort}" ];
