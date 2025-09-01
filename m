@@ -1,20 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_jasmin-compiler:_2025.06.0?= =?utf-8?q?_=E2=86=92_2025.06.1?=
-Date: Mon, 01 Sep 2025 19:14:29 +0000
-Message-ID: <439297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2025.06.0_=E2=86=92_2025.06.1?=
+Date: Mon, 01 Sep 2025 19:14:30 +0000
+Message-ID: <439297.patch.a1f1c884f519@nixpkgs.nixlore.dev>
+In-Reply-To: <439297@nixpkgs.nixlore.dev>
+References: <439297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439297/commits/a1f1c884f51938bda6792c37bc8ce45b4d406e24
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #438278.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit de2fd96686b4c39ecdb51a08da402bc7ee8c31f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439297
-base-commit: 7b936b6c804867b0eb87378eefe9b93ced546d8f
+ pkgs/by-name/ja/jasmin-compiler/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
+index ecbba2c2fd0f..c2aae034b044 100644
+--- a/pkgs/by-name/ja/jasmin-compiler/package.nix
++++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jasmin-compiler";
+-  version = "2025.06.0";
++  version = "2025.06.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
+-    hash = "sha256-VjWNvg/aF+omobF8b4YpRwVYM5K/b0GLoe1P/83ilk8=";
++    hash = "sha256-6StC+mnafHMLDCbaz4QqcrT+vK9PIVeh3BizzOH4Wfo=";
+   };
+ 
+   nativeBuildInputs = with ocamlPackages; [
+@@ -47,15 +47,9 @@ stdenv.mkDerivation rec {
+     "out"
+   ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    pushd compiler
+-    dune build @install
+-    dune install --prefix=$bin --libdir=$out/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib
+-    popd
+-    mkdir -p $lib/lib/jasmin/easycrypt
+-    cp eclib/*.ec $lib/lib/jasmin/easycrypt
+-    runHook postInstall
++  preInstall = ''
++    export PREFIX=$lib
++    export DUNE_OPTS="--prefix=$bin --libdir=$out/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib"
+   '';
+ 
+   meta = {
