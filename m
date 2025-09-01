@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pscale: 0.250.0 -> 0.255.0
-Date: Mon, 01 Sep 2025 21:14:51 +0000
-Message-ID: <439335.patch.cbb859c673cc@nixpkgs.nixlore.dev>
-In-Reply-To: <439335@nixpkgs.nixlore.dev>
-References: <439335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 4.2.0 (package only)
+Date: Mon, 01 Sep 2025 21:15:17 +0000
+Message-ID: <439308.rc2314575750@nixpkgs.nixlore.dev>
+In-Reply-To: <439308.patch.ab29c8ea7176@nixpkgs.nixlore.dev>
+References: <439308@nixpkgs.nixlore.dev> <439308.patch.ab29c8ea7176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439335/commits/cbb859c673cce7c6c0b0893d8823cd90df93268d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439308#discussion_r2314575750
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,175 @@
+> [...]
+> +      NordVPN application for Linux.
+> +      This package currently does not support meshnet.
+> +      Additionally, if you enable firewall via `networking.firewall.enable = true;`,
+> +      then you should also set `networking.firewall.checkReversePath = "loose";`.
+> +      Contributions welcome!
+> +    '';
+> +    homepage = "https://github.com/nordsecurity/nordvpn-linux";
+> +    license = lib.licenses.gpl3;
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index c72733bda0bb..81d02236c7fb 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "pscale";
--  version = "0.250.0";
-+  version = "0.255.0";
- 
-   src = fetchFromGitHub {
-     owner = "planetscale";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-5SDdYHfOlPzPwnz0ibW9j6rI74XywnzzIg3SSW0aolg=";
-+    sha256 = "sha256-0caCv8wy4MQ/u9+LKLQEm5agH6UnGnHrJlLAHi4kjKY=";
-   };
- 
--  vendorHash = "sha256-1r5KGYKjABQI2HZETvY80M9Cbza1bsZnf1401MbVE5U=";
-+  vendorHash = "sha256-4xpDVXT8t0UvYh7k0RGgHz4idphgmnjTn1q/aLmLkHU=";
- 
-   ldflags = [
-     "-s"
+Only or Plus?
