@@ -1,24 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebp: set meta.pkgConfigModules
-Date: Mon, 01 Sep 2025 17:06:20 +0000
-Message-ID: <436468.rc2314365071@nixpkgs.nixlore.dev>
-In-Reply-To: <436468.rc2296679493@nixpkgs.nixlore.dev>
-References: <436468@nixpkgs.nixlore.dev> <436468.rc2296679493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsemeeter: 1.2.14 -> 2.0.0
+Date: Mon, 01 Sep 2025 17:54:39 +0000
+Message-ID: <436403.rc2314415878@nixpkgs.nixlore.dev>
+In-Reply-To: <436403.patch.579483f46e9a@nixpkgs.nixlore.dev>
+References: <436403@nixpkgs.nixlore.dev> <436403.patch.579483f46e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436468#discussion_r2314365071
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436403#discussion_r2314415878
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libwebp/package.nix b/pkgs/by-name/li/libwebp/package.nix
-> @@ -79,6 +81,7 @@ stdenv.mkDerivation rec {
->        ;
->      inherit (python3.pkgs) pillow imread;
->      haskell-webp = haskellPackages.webp;
-> +    pkg-config = testers.hasPkgConfigModules { package = libwebp; };
+> diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
+> @@ -52,7 +57,7 @@ python3Packages.buildPythonApplication rec {
+>    passthru.tests.version = callPackage ./version-test.nix { inherit version; };
+>  
+>    meta = {
+> -    description = "Frontend of pulseaudio's routing capabilities, mimicking voicemeeter's workflow";
+> +    description = "A pulseaudio and pipewire audio mixer inspired by voicemeeter";
 
-I see. If *that* is really a question, then yes :)
-
-For me, this is pretty clear: I don't think a big-scale "everything is finalAttrs" migration makes sense, yet. But for packages where this can sensibly be used, it's entirely fine to do it. And everything that uses `finalAttrs.finalPackage` is by definition such a case. `finalAttrs.finalPackage` is *always* better then pulling in `<self>` via arguments.
+```suggestion
+    description = "Pulseaudio and pipewire audio mixer inspired by voicemeeter";
+```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
