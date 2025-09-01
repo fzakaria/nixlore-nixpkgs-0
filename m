@@ -1,33 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.dart-code.dart-code: 3.116.0 -> 3.118.1
-Date: Mon, 01 Sep 2025 12:59:21 +0000
-Message-ID: <439176.patch.e5db7e3aa9b4@nixpkgs.nixlore.dev>
-In-Reply-To: <439176@nixpkgs.nixlore.dev>
-References: <439176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.32.3 -> 1.32.5
+Date: Mon, 01 Sep 2025 13:02:03 +0000
+Message-ID: <439172.c3242288168@nixpkgs.nixlore.dev>
+In-Reply-To: <439172@nixpkgs.nixlore.dev>
+References: <439172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439176/commits/e5db7e3aa9b45f57a88233d010d13c2ee58cd592
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439172#issuecomment-3242288168
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0672df8d87bf..d7e323669d98 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1182,8 +1182,8 @@ let
-         mktplcRef = {
-           name = "dart-code";
-           publisher = "dart-code";
--          version = "3.116.0";
--          hash = "sha256-YhcQXncHzpNS7CupRQMPjFLb5ZKwXmCxR3UfHlhlgYE=";
-+          version = "3.118.1";
-+          hash = "sha256-Ug3rEfM2oh1s9a6BulHmj0++xt+nzT0XcdQ4TuH8xV4=";
-         };
- 
-         meta.license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439172`
+Commit: [`a629f770b5133b6ba0f158badf882796a0b21cc6`](https://github.com/NixOS/nixpkgs/commit/a629f770b5133b6ba0f158badf882796a0b21cc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a629f770b5133b6ba0f158badf882796a0b21cc6..pull/439172/head))
+Merge: [`464481592f87bf61ff53f89f67dc5fcd71c5ce2f`](https://github.com/NixOS/nixpkgs/commit/464481592f87bf61ff53f89f67dc5fcd71c5ce2f)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17378305580
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
