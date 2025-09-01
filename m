@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] perf: clean up, fix compliance issue
-Date: Mon, 01 Sep 2025 15:46:48 +0000
-Message-ID: <439229.rc2314262236@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 15:48:26 +0000
+Message-ID: <439229.rc2314265578@nixpkgs.nixlore.dev>
 In-Reply-To: <439229.rc2314260465@nixpkgs.nixlore.dev>
 References: <439229@nixpkgs.nixlore.dev> <439229.rc2314260465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439229#discussion_r2314262236
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439229#discussion_r2314265578
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  inherit (kernel) version src;
 > +  inherit (linuxHeaders) version src;
 
-I don't think kernel updates should be rebuilding userspace tools — they cause enough rebuilds as it is.  linuxHeaders is our Linux userspace package, and we already use it as the base for e.g. bpftools.
+perf does get fixes in stable kernels though, occasionally
