@@ -1,45 +1,56 @@
-From: "Dominic Wrege" <dominic.wrege001@stud.fh-dortmund.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-bin-unwrapped: 142.0.1 -> 142.0.1-1
-Date: Mon, 01 Sep 2025 17:05:13 +0000
-Message-ID: <439257.patch.317667d7b576@nixpkgs.nixlore.dev>
-In-Reply-To: <439257@nixpkgs.nixlore.dev>
-References: <439257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] haskell.*: Bootstrap & fix on powerpc64
+Date: Mon, 01 Sep 2025 17:08:59 +0000
+Message-ID: <439258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439257/commits/317667d7b576f1010a4adeee62c2455d3681548c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27cada1157e88208ddadefa6351150fbfdabd246)
----
- pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Built `ghc98` and its `ShellCheck` on hardware. Disabling the `hashable` tests on all GHC versions is only speculative, as I only saw it happening when building `ghc98.hashable`.
 
-diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index acd5fa5bfc48..a429b0fd8adb 100644
---- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-@@ -37,7 +37,7 @@ let
- 
-   pname = "librewolf-bin-unwrapped";
- 
--  version = "142.0-1";
-+  version = "142.0.1-1";
- in
- 
- stdenv.mkDerivation {
-@@ -47,9 +47,9 @@ stdenv.mkDerivation {
-     url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
-     hash =
-       {
--        i686-linux = "sha256-2A5pSh2mKKhBiNgAoU4rvNxAm/XjhwZeeyCk6SSetdw=";
--        x86_64-linux = "sha256-dxGDR0Kb+InjCRCKdK6zBhn1qULdK1eQHf7/npPL58w=";
--        aarch64-linux = "sha256-u5eMu+o8Ne3Cvrc+HPv/hFunRpz1F/DOvxZDI65ux0A=";
-+        i686-linux = "sha256-hDB1bo5TCiahFGAOzWLRMxy6hc7whsGbfiJsNxhnXok=";
-+        x86_64-linux = "sha256-ijfsxA9XUZanPUXvOysouJNv7tUoclE1E4PoFOZP/EY=";
-+        aarch64-linux = "sha256-pB+AQropvNw7kCUqeDHPMkDVht4Dl/98tcaszlw3Qj8=";
-       }
-       .${stdenv.hostPlatform.system} or throwSystem;
-   };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] powerpc64-linux (native, ELFv1)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439258
+base-commit: 9aca797cd33a6eace2b0246e92a04cacf0014fe6
