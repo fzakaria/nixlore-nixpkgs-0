@@ -1,27 +1,17 @@
-From: "Aceroph" <Aceroph@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eiffel-studio-bin: init into 19.05
-Date: Mon, 01 Sep 2025 21:35:06 +0000
-Message-ID: <438978.rc2314588130@nixpkgs.nixlore.dev>
-In-Reply-To: <438978.rc2314584530@nixpkgs.nixlore.dev>
-References: <438978@nixpkgs.nixlore.dev> <438978.rc2314584530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitchtip: 5.1.0 -> 5.1.1
+Date: Mon, 01 Sep 2025 21:38:29 +0000
+Message-ID: <438667.r3174507509@nixpkgs.nixlore.dev>
+In-Reply-To: <438667@nixpkgs.nixlore.dev>
+References: <438667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438978#discussion_r2314588130
-X-GitHub-Login: Aceroph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438667#pullrequestreview-3174507509
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ei/eiffel-studio-bin/package.nix b/pkgs/by-name/ei/eiffel-studio-bin/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  lib,
-> +  makeWrapper,
-> +  stdenv,
-> +  xorg,
-> +  build ? "103187",
-> +  libraries ? [ ],
-> +  platform ? "linux-x86-64",
-> +  version ? "19.05",
+Approved.
 
-what does FOD mean? as for build, platform, version and libraries, they should be attrs?
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
