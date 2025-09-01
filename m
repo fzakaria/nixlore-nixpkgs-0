@@ -1,54 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harlequin: fix by relaxing tree-sitter dependency
-Date: Mon, 01 Sep 2025 11:11:43 +0000
-Message-ID: <439148.patch.2875ed1290a2@nixpkgs.nixlore.dev>
-In-Reply-To: <439148@nixpkgs.nixlore.dev>
-References: <439148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bolt-launcher: 0.19.0 -> 0.19.1, add myself to maintainers
+Date: Mon, 01 Sep 2025 11:13:06 +0000
+Message-ID: <439145.c3241967257@nixpkgs.nixlore.dev>
+In-Reply-To: <439145@nixpkgs.nixlore.dev>
+References: <439145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439148/commits/2875ed1290a24a25273b70ff2649117b594a49a8
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439145#issuecomment-3241967257
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harlequin/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index 553a70fcbf36..8ac65c4b9b5c 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -6,6 +6,7 @@
-   nix-update-script,
-   glibcLocales,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
-   withPostgresAdapter ? true,
-   withBigQueryAdapter ? true,
- }:
-@@ -25,6 +26,7 @@ python3Packages.buildPythonApplication rec {
-     "numpy"
-     "pyarrow"
-     "textual"
-+    "tree-sitter"
-     "tree-sitter-sql"
-   ];
- 
-@@ -65,14 +67,11 @@ python3Packages.buildPythonApplication rec {
-     updateScript = nix-update-script { };
-   };
- 
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
--
-   nativeCheckInputs = with python3Packages; [
-     pytest-asyncio
-     pytestCheckHook
-     versionCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
-   disabledTests = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439145`
+Commit: [`92ed6dfe4292188a898333c5dbc8cde31ed53b58`](https://github.com/NixOS/nixpkgs/commit/92ed6dfe4292188a898333c5dbc8cde31ed53b58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92ed6dfe4292188a898333c5dbc8cde31ed53b58..pull/439145/head))
+Merge: [`b7346fa324d8019f1ccc7c9c196839fa8a87b5d0`](https://github.com/NixOS/nixpkgs/commit/b7346fa324d8019f1ccc7c9c196839fa8a87b5d0)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17375806067
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bolt-launcher
