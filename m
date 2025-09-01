@@ -1,45 +1,53 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] pkgs/build-support: fix typos
-Date: Mon, 01 Sep 2025 19:44:33 +0000
-Message-ID: <439306.patch.010527b7d56a@nixpkgs.nixlore.dev>
-In-Reply-To: <439306@nixpkgs.nixlore.dev>
-References: <439306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lib.licenses: some more cleanup
+Date: Mon, 01 Sep 2025 19:50:03 +0000
+Message-ID: <439307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439306/commits/010527b7d56a6b2c7064b89dfd3e8857b87da3bd
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439307
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/default.nix | 2 +-
- pkgs/build-support/fetchhg/default.nix    | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 346a7d64222f..98013dd63c0f 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -676,7 +676,7 @@ stdenvNoCC.mkDerivation {
-     #
-     # Unfortunately, setting -B appears to override the default search
-     # path. Thus, the gcc-specific "../includes-fixed" directory is
--    # now longer searched and glibc's <limits.h> header fails to
-+    # no longer searched and glibc's <limits.h> header fails to
-     # compile, because it uses "#include_next <limits.h>" to find the
-     # limits.h file in ../includes-fixed. To remedy the problem,
-     # another -idirafter is necessary to add that directory again.
-diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
-index 45319bad3f68..7f4ed2ff3e8c 100644
---- a/pkgs/build-support/fetchhg/default.nix
-+++ b/pkgs/build-support/fetchhg/default.nix
-@@ -18,7 +18,7 @@ lib.extendMkDerivation {
-       fetchSubrepos ? false,
-       preferLocalBuild ? true,
-     }:
--    # TODO: statically check if mercurial as the https support if the url starts with https.
-+    # TODO: statically check if mercurial has https support if the url starts with https.
-     {
-       name = "hg-archive" + (lib.optionalString (name != null) "-${name}");
-       builder = ./builder.sh;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439307
+base-commit: 6c46327d7da6419abb353e6e81dc90e93124d8b3
