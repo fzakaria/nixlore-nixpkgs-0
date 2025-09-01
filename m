@@ -1,41 +1,51 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] postgrest: 13.0.5 -> 13.0.6
+Subject: [PATCH 1/2] python3Packages.ytmusicapi: 1.11.0 -> 1.11.1
 Date: Mon, 01 Sep 2025 18:31:15 +0000
-Message-ID: <439281.patch.0420b329f6e5@nixpkgs.nixlore.dev>
-In-Reply-To: <439281@nixpkgs.nixlore.dev>
-References: <439281@nixpkgs.nixlore.dev>
+Message-ID: <439282.patch.fc309ef60dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <439282@nixpkgs.nixlore.dev>
+References: <439282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439281/commits/0420b329f6e5944e8595774769a17003b10ab047
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439282/commits/fc309ef60dc25ac99154ec1c4ebd6abd2a83606a
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://github.com/PostgREST/postgrest/releases/tag/v13.0.6
+Diff: https://github.com/sigma67/ytmusicapi/compare/1.11.0...1.11.1
 
-(cherry picked from commit 8b3d840ac8cf6eaddd714182c9cf3ad4c5f28512)
+Changelog: https://github.com/sigma67/ytmusicapi/releases/tag/1.11.1
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ytmusicapi/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9ed6f173a35a..6235b6d90860 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2799,12 +2799,12 @@ self: super:
-         doJailbreak
-         # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
-         (overrideSrc rec {
--          version = "13.0.5";
-+          version = "13.0.6";
-           src = pkgs.fetchFromGitHub {
-             owner = "PostgREST";
-             repo = "postgrest";
-             rev = "v${version}";
--            hash = "sha256-5gBXQPU1pMwbpL+6DnWzAnilohH0JETNkES6sBP8tdM=";
-+            hash = "sha256-BM7fLW7LYrl+++NVztr407QyAhj2k5zO70iDqSe22dc=";
-           };
-         })
-       ];
+diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
+index 749bca4f0e89..7b6c3da247b6 100644
+--- a/pkgs/development/python-modules/ytmusicapi/default.nix
++++ b/pkgs/development/python-modules/ytmusicapi/default.nix
+@@ -2,23 +2,20 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+   requests,
+   setuptools-scm,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ytmusicapi";
+-  version = "1.11.0";
++  version = "1.11.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "sigma67";
+     repo = "ytmusicapi";
+     tag = version;
+-    hash = "sha256-7GaxWLGmyxy5RlLoqXXmTM67eoIDf9IB3qjohZcNupU=";
++    hash = "sha256-ZgzrXVBvITAW01hgFfFw13BcEVLxxhOzgrJSs+Bn3wg=";
+   };
+ 
+   build-system = [ setuptools-scm ];
