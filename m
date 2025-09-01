@@ -1,15 +1,23 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: add support for release.<version>.hash
-Date: Mon, 01 Sep 2025 15:15:32 +0000
-Message-ID: <436779.c3242711718@nixpkgs.nixlore.dev>
-In-Reply-To: <436779@nixpkgs.nixlore.dev>
-References: <436779@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 15:35:16 +0000
+Message-ID: <436779.rc2314243701@nixpkgs.nixlore.dev>
+In-Reply-To: <436779.patch.fb8711debc11@nixpkgs.nixlore.dev>
+References: <436779@nixpkgs.nixlore.dev> <436779.patch.fb8711debc11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#issuecomment-3242711718
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436779#discussion_r2314243701
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-link to the commit before reverting for future reference https://github.com/NixOS/nixpkgs/commit/2bcd00f35898f173dfac633c4d1d1e42a5974d38
+> diff --git a/pkgs/build-support/coq/meta-fetch/default.nix b/pkgs/build-support/coq/meta-fetch/default.nix
+> @@ -57,7 +58,7 @@ let
+>                };
+>              }
+>              {
+> -              cond = args ? sha256;
+> +              cond = args ? hash; # simulate old behavior, will always short-circuit here
+
+This does not simulate the old behavior: as you wrote, the condition is always true. I fear that you are changing the behavior, which is not the purpose of this PR.
