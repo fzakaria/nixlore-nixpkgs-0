@@ -1,37 +1,32 @@
-From: "Louis Bailleau" <louis13.bailleau@gmail.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 139.0.3405.111 -> 139.0.3405.125
-Date: Mon, 01 Sep 2025 14:56:43 +0000
-Message-ID: <439226.patch.6e4ada68f224@nixpkgs.nixlore.dev>
-In-Reply-To: <439226@nixpkgs.nixlore.dev>
-References: <439226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix/deprecate freeform type bad type
+Date: Mon, 01 Sep 2025 14:57:00 +0000
+Message-ID: <439189.rc2314174159@nixpkgs.nixlore.dev>
+In-Reply-To: <439189.patch.c58629cb7ee6@nixpkgs.nixlore.dev>
+References: <439189@nixpkgs.nixlore.dev> <439189.patch.c58629cb7ee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439226/commits/6e4ada68f224c19a18d358c881b5c5b97d5fa663
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439189#discussion_r2314174159
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b9f4f9b6202dfc0362fdfaab01157abd8fcb07a)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1449,11 +1449,22 @@ let
+> [...]
+>                        };
+> -                      value = abort "(t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type.";
+> +                      value =
+> +                        if lib.oldestSupportedReleaseIsAtLeast 2511 then
+> +                          abort "while accessing option ${showOption loc}: (t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type."
+> +                        else
+> +                          lib.warn
+> +                            "deprecation warning: while accessing option ${showOption loc}: (t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type."
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 2361333a8112..ff626a5f2357 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -162,11 +162,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "139.0.3405.111";
-+  version = "139.0.3405.125";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-1hsvzvaVCDSWGEpqMjsrz7V9Ra+PtoZ//lSXSlmS3FI=";
-+    hash = "sha256-MqJPlFoPiTIReXRhLJGR+nbOVwWcpiHTMr5s+M6KXqE=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+```suggestion
+                            "deprecation warning: while accessing option ${showOption loc}: (t.merge.v2 defs).value must only be accessed when `.headError == null`. This means the type is incorrect and will throw an error on the next release."
+```
+
+Or something like this. "a bug in code that consumes a module system type" isn't really actionable.
+As a user i would like to know that i need to fix my type. This gives the impression that there is nothing to be done from a users side.
