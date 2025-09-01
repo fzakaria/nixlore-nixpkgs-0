@@ -1,15 +1,17 @@
-From: "Eoghanmc22" <Eoghanmc22@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_immich_1.138.1_=E2=86=92_1.140.1?=
-Date: Mon, 01 Sep 2025 21:10:18 +0000
-Message-ID: <436076.c3243259375@nixpkgs.nixlore.dev>
-In-Reply-To: <436076@nixpkgs.nixlore.dev>
-References: <436076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.19.2 -> 0.19.3
+Date: Mon, 01 Sep 2025 23:24:09 +0000
+Message-ID: <436294.r3174571197@nixpkgs.nixlore.dev>
+In-Reply-To: <436294@nixpkgs.nixlore.dev>
+References: <436294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436076#issuecomment-3243259375
-X-GitHub-Login: Eoghanmc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436294#pullrequestreview-3174571197
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Immich [v1.140.1](https://github.com/immich-app/immich/releases/tag/v1.140.1) is now available
+Approved.
+
+Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
