@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.emacs-application-framework: use xdotool when available.
-Date: Mon, 01 Sep 2025 02:57:40 +0000
-Message-ID: <438289.r3171984085@nixpkgs.nixlore.dev>
-In-Reply-To: <438289@nixpkgs.nixlore.dev>
-References: <438289@nixpkgs.nixlore.dev>
+Subject: Re: holos: build failure in restricted environment (Darwin)
+Date: Mon, 01 Sep 2025 03:04:19 +0000
+Message-ID: <438457.c3240729951@nixpkgs.nixlore.dev>
+In-Reply-To: <438457@nixpkgs.nixlore.dev>
+References: <438457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438289#pullrequestreview-3171984085
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438457#issuecomment-3240729951
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@booxter many thanks for reporting this issue and please reopen if you find it is actually unresolved and encounter this again.
+
+https://nixpk.gs/pr-tracker.html?pr=439037
