@@ -1,47 +1,42 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.orjson: 3.10.18 -> 3.11.3
-Date: Mon, 01 Sep 2025 22:25:57 +0000
-Message-ID: <439359.patch.d2c88a8af58d@nixpkgs.nixlore.dev>
-In-Reply-To: <439359@nixpkgs.nixlore.dev>
-References: <439359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mat2: fix broken test
+Date: Mon, 01 Sep 2025 22:26:01 +0000
+Message-ID: <439328.c3243330212@nixpkgs.nixlore.dev>
+In-Reply-To: <439328@nixpkgs.nixlore.dev>
+References: <439328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439359/commits/d2c88a8af58d3d3f466424c59df3ef7b619025c0
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439328#issuecomment-3243330212
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ijl/orjson/blob/3.11.3/CHANGELOG.md
----
- pkgs/development/python-modules/orjson/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
-index 91abafd91202..2525586c7f53 100644
---- a/pkgs/development/python-modules/orjson/default.nix
-+++ b/pkgs/development/python-modules/orjson/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "orjson";
--  version = "3.10.18";
-+  version = "3.11.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,12 +39,12 @@ buildPythonPackage rec {
-     owner = "ijl";
-     repo = "orjson";
-     tag = version;
--    hash = "sha256-gEShQJrqSFMwc9PreRhbup3yE0RySwJtlgXfhDomiIc=";
-+    hash = "sha256-oTrmDYmUHXMKxgxzBIStw7nnWXcyH9ir0ohnbX4bdjU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-vMuqqUfaYFZ1wC3SZBVF7Wq2OUKd7UkdC8GB93QBq8Y=";
-+    hash = "sha256-y6FmK1RR1DAswVoTlnl19CmoYXAco1dY7lpV/KTypzE=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439328`
+Commit: `58ecaf63e4be3fa8f782496bdc58c15e529f7874`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mat2 (python313Packages.mat2)
+- mat2.dist (python313Packages.mat2.dist)
+- metadata-cleaner
+- python312Packages.mat2
+- python312Packages.mat2.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mat2 (python313Packages.mat2)
+- mat2.dist (python313Packages.mat2.dist)
+- metadata-cleaner
+- python312Packages.mat2
+- python312Packages.mat2.dist
