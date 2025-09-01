@@ -1,57 +1,91 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuxpaint: 0.9.32 -> 0.9.35
-Date: Mon, 01 Sep 2025 07:58:29 +0000
-Message-ID: <439103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuxpaint: 0.9.32 -> 0.9.35
+Date: Mon, 01 Sep 2025 07:58:30 +0000
+Message-ID: <439103.patch.fcc5dc94c321@nixpkgs.nixlore.dev>
+In-Reply-To: <439103@nixpkgs.nixlore.dev>
+References: <439103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439103/commits/fcc5dc94c3214d489e7910efdc509567d1e3ab9f
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://tuxpaint.org/docs/CHANGES.php
-
-https://tuxpaint.org/docs/tuxpaint-stamps-CHANGES.php
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tu/tuxpaint/package.nix             | 14 ++++++--------
+ .../by-name/tu/tuxpaint/tuxpaint-completion.diff | 16 ----------------
+ 2 files changed, 6 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/by-name/tu/tuxpaint/tuxpaint-completion.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439103
-base-commit: 690465f008bfeee79cffecf694af3c772e0d280b
+diff --git a/pkgs/by-name/tu/tuxpaint/package.nix b/pkgs/by-name/tu/tuxpaint/package.nix
+index 3063332535c7..27146a18264b 100644
+--- a/pkgs/by-name/tu/tuxpaint/package.nix
++++ b/pkgs/by-name/tu/tuxpaint/package.nix
+@@ -15,6 +15,7 @@
+   libpaper,
+   libpng,
+   librsvg,
++  libxml2,
+   pango,
+   SDL2_gfx,
+   SDL2_image,
+@@ -26,24 +27,20 @@
+ 
+ let
+   stamps = fetchurl {
+-    url = "mirror://sourceforge/project/tuxpaint/tuxpaint-stamps/2024-01-29/tuxpaint-stamps-2024.01.29.tar.gz";
+-    hash = "sha256-GwJx9tqaX7I623tJQYO53iiaApZtYsTLQw2ptBIFlKk=";
++    url = "mirror://sourceforge/project/tuxpaint/tuxpaint-stamps/2025-05-26/tuxpaint-stamps-2025.05.26.tar.gz";
++    hash = "sha256-CfSin4A2yTpkwoE046+u+0udlaCaceaPt1N/PF+ClJ8=";
+   };
+ 
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "0.9.32";
++  version = "0.9.35";
+   pname = "tuxpaint";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/tuxpaint/${finalAttrs.version}/tuxpaint-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-CcziIkFIHcE2D8S8XU2h0xgV16JWO56fohemcrqXS/I=";
++    hash = "sha256-wcGK+RvnfpT9qrLJKCBMTDm6OaxdovRBqvLsq22L0K0=";
+   };
+ 
+-  patches = [
+-    ./tuxpaint-completion.diff
+-  ];
+-
+   postPatch = ''
+     grep -Zlr include.*SDL . | xargs -0 \
+       sed -i -E \
+@@ -70,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libpaper
+     libpng
+     librsvg
++    libxml2
+     pango
+     SDL2
+     SDL2_gfx
+diff --git a/pkgs/by-name/tu/tuxpaint/tuxpaint-completion.diff b/pkgs/by-name/tu/tuxpaint/tuxpaint-completion.diff
+deleted file mode 100644
+index 0824b2becf49..000000000000
+--- a/pkgs/by-name/tu/tuxpaint/tuxpaint-completion.diff
++++ /dev/null
+@@ -1,16 +0,0 @@
+---- tuxpaint-0.9.22/src/tuxpaint-completion.bash~	1970-01-01 01:00:01.000000000 +0100
+-+++ tuxpaint-0.9.22/src/tuxpaint-completion.bash	2018-03-06 10:54:03.437560921 +0100
+-@@ -8,7 +8,6 @@
+- # FIXME: See http://www.debian-administration.org/articles/316 for an intro
+- # to how we should be doing this... -bjk 2009.09.09
+- 
+--have tuxpaint &&
+- _tuxpaint()
+- {
+-         local cur
+-@@ -96,4 +95,4 @@
+-         fi
+- 
+- }
+--[ "${have:-}" ] && complete -F _tuxpaint $filenames tuxpaint
+-+complete -F _tuxpaint $filenames tuxpaint
