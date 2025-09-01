@@ -1,208 +1,79 @@
-From: =?utf-8?q?Markus_Jylh=C3=A4nkangas?= <markus@jylhis.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeal: migrate to pkgs/by-name, use qt6
-Date: Mon, 01 Sep 2025 06:26:59 +0000
-Message-ID: <439086.patch.023cfcc04796@nixpkgs.nixlore.dev>
-In-Reply-To: <439086@nixpkgs.nixlore.dev>
-References: <439086@nixpkgs.nixlore.dev>
+Subject: Build failure: nextpnr
+Date: Mon, 01 Sep 2025 06:39:06 +0000
+Message-ID: <439087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439086/commits/023cfcc04796c171b8649617e0ddfbb68070e767
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439087
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by qt5.qtwebengine being marked vulnerable (#435067):
-- Move package from pkgs/data/documentation to pkgs/by-name/ze/zeal
-- Switch from Qt5 to Qt6 as the default
-- Remove zeal-qt5 and zeal-qt6 variants in favor of single Qt6 version
-- Add aliases for deprecated Qt-specific variants
+### Nixpkgs version
 
-(cherry picked from commit 0e805d89c1af8e75b872d19916bd9e1586ae56f7)
+- Unstable (25.11)
+
+### Steps to reproduce
+
+```sh
+nix build ".#nextpnr" # on any system
+```
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/305825112
+
+### Relevant log output
+
+```console
+https://hydra.nixos.org/build/305825112/nixlog/1
+```
+
+### System metadata
+
+(irrelevant in this case)
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Lix, like Nix) 2.91.3
+System type: aarch64-darwin
+Additional system types: x86_64-darwin
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /Users/carlossless/.config/nix/nix.conf:/Users/carlossless/.nix-profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/carlossless/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/9y7ww890cqap6wn6krwrcl948h28fhz5-lix-2.91.3/share`
+ - nixpkgs: `/nix/store/rpfzds3dr6v1jb0nangrww16717w3yb5-8han14lkbind4nx63hqq3i2sv6fbqiy5-source`
+
+### Notify maintainers
+
+@thoughtpolice 
+
 ---
- pkgs/by-name/ze/zeal/package.nix         | 63 ++++++++++++++++++++
- pkgs/data/documentation/zeal/default.nix | 73 ------------------------
- pkgs/top-level/aliases.nix               |  2 +
- pkgs/top-level/all-packages.nix          |  6 --
- 4 files changed, 65 insertions(+), 79 deletions(-)
- create mode 100644 pkgs/by-name/ze/zeal/package.nix
- delete mode 100644 pkgs/data/documentation/zeal/default.nix
 
-diff --git a/pkgs/by-name/ze/zeal/package.nix b/pkgs/by-name/ze/zeal/package.nix
-new file mode 100644
-index 000000000000..5c410836489c
---- /dev/null
-+++ b/pkgs/by-name/ze/zeal/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  extra-cmake-modules,
-+  pkg-config,
-+  httplib,
-+  libarchive,
-+  libXdmcp,
-+  libpthreadstubs,
-+  xcbutilkeysyms,
-+  qt6,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zeal";
-+  version = "0.7.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "zealdocs";
-+    repo = "zeal";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-9tlo7+namWNWrWVQNqaOvtK4NQIdb0p8qvFrrbUamOo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    httplib
-+    libXdmcp
-+    libarchive
-+    libpthreadstubs
-+    qt6.qtbase
-+    qt6.qtimageformats
-+    qt6.qtwebengine
-+    xcbutilkeysyms
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ZEAL_RELEASE_BUILD" true)
-+  ];
-+
-+  meta = {
-+    description = "Simple offline API documentation browser";
-+    longDescription = ''
-+      Zeal is a simple offline API documentation browser inspired by Dash (macOS
-+      app), available for Linux and Windows.
-+    '';
-+    homepage = "https://zealdocs.org/";
-+    changelog = "https://github.com/zealdocs/zeal/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      peterhoeg
-+    ];
-+    mainProgram = "zeal";
-+    inherit (qt6.qtbase.meta) platforms;
-+  };
-+})
-diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
-deleted file mode 100644
-index dde6f06a4182..000000000000
---- a/pkgs/data/documentation/zeal/default.nix
-+++ /dev/null
-@@ -1,73 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  extra-cmake-modules,
--  pkg-config,
--  httplib,
--  qtbase,
--  qtimageformats,
--  qtwebengine,
--  qtx11extras,
--  libarchive,
--  libXdmcp,
--  libpthreadstubs,
--  wrapQtAppsHook,
--  xcbutilkeysyms,
--}:
--
--let
--  isQt5 = lib.versions.major qtbase.version == "5";
--
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "zeal";
--  version = "0.7.2";
--
--  src = fetchFromGitHub {
--    owner = "zealdocs";
--    repo = "zeal";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-9tlo7+namWNWrWVQNqaOvtK4NQIdb0p8qvFrrbUamOo=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    extra-cmake-modules
--    pkg-config
--    wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    httplib
--    libXdmcp
--    libarchive
--    libpthreadstubs
--    qtbase
--    qtimageformats
--    qtwebengine
--    xcbutilkeysyms
--  ]
--  ++ lib.optionals isQt5 [ qtx11extras ];
--
--  cmakeFlags = [
--    (lib.cmakeBool "ZEAL_RELEASE_BUILD" true)
--  ];
--
--  meta = {
--    description = "Simple offline API documentation browser";
--    longDescription = ''
--      Zeal is a simple offline API documentation browser inspired by Dash (macOS
--      app), available for Linux and Windows.
--    '';
--    homepage = "https://zealdocs.org/";
--    changelog = "https://github.com/zealdocs/zeal/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [
--      peterhoeg
--    ];
--    mainProgram = "zeal";
--    inherit (qtbase.meta) platforms;
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b3906a2f6a62..1c6ab00a9a11 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2117,6 +2117,8 @@ mapAliases {
-   z3_4_8 = throw "'z3_4_8' has been removed in favour of the latest version. Use 'z3'."; # Added 2025-05-18
-   zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
-   zabbix64 = throw "'zabbix64' has been removed because it reached its End of Life. Consider upgrading to 'zabbix70'.";
-+  zeal-qt5 = lib.warnOnInstantiate "'zeal-qt5' has been removed from nixpkgs. Please use 'zeal' instead" zeal; # Added 2025-08-31
-+  zeal-qt6 = lib.warnOnInstantiate "'zeal-qt6' has been renamed to 'zeal'" zeal; # Added 2025-08-31
-   zeroadPackages = recurseIntoAttrs {
-     zeroad = lib.warnOnInstantiate "'zeroadPackages.zeroad' has been renamed to 'zeroad'" zeroad; # Added 2025-03-22
-     zeroad-data = lib.warnOnInstantiate "'zeroadPackages.zeroad-data' has been renamed to 'zeroad-data'" zeroad-data; # Added 2025-03-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 077e1c4c4e1f..013ff1e6090e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11922,12 +11922,6 @@ with pkgs;
-     inherit (plasma5Packages) breeze-icons;
-   };
- 
--  zeal-qt5 = libsForQt5.callPackage ../data/documentation/zeal { };
--  zeal = zeal-qt5;
--  zeal-qt6 = qt6Packages.callPackage ../data/documentation/zeal {
--    qtx11extras = null; # Because it does not exist in qt6
--  };
--
-   ### APPLICATIONS / GIS
- 
-   qgis-ltr = callPackage ../applications/gis/qgis/ltr.nix { };
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439087
