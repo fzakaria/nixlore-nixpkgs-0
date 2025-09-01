@@ -1,19 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.11.3 -> 0.11.4
-Date: Mon, 01 Sep 2025 09:04:15 +0000
-Message-ID: <439114.c3241519254@nixpkgs.nixlore.dev>
-In-Reply-To: <439114@nixpkgs.nixlore.dev>
-References: <439114@nixpkgs.nixlore.dev>
+Subject: (how to approach) the deprecation of `buildComposerProject`
+Date: Mon, 01 Sep 2025 09:05:00 +0000
+Message-ID: <439119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439114#issuecomment-3241519254
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439119
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Changelog: [neovim/neovim@`v0.11.4` (release)](https://github.com/neovim/neovim/releases/tag/v0.11.4)
+`buildComposerProject` has been superseded by `buildComposerProject2`, so it would be good to deprecate the former to ultimately remove it completely. I have no idea how to approach such a thing, but am willing to learn and put in the work.
 
-FYI: those release notes only seem to have installation instructions; no changelog. I'm guessing the changelog is elsewhere.
+Any idea how to go about this?
 
-[Looks like](https://neovim.io/doc/user/news-0.11.html) they only do changelogs for minor versions, not patch versions?
+cc @NixOS/php
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439119
