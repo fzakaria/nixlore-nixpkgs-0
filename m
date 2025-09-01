@@ -1,15 +1,15 @@
-From: "EliRibble" <EliRibble@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glitchtip: Make working directory configurable, and writable
-Date: Mon, 01 Sep 2025 19:27:53 +0000
-Message-ID: <437607.c3243141238@nixpkgs.nixlore.dev>
-In-Reply-To: <437607@nixpkgs.nixlore.dev>
-References: <437607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd-ttf: 0.7 -> 0.8
+Date: Mon, 01 Sep 2025 20:32:08 +0000
+Message-ID: <437997.merged.1756758728@nixpkgs.nixlore.dev>
+In-Reply-To: <437997@nixpkgs.nixlore.dev>
+References: <437997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437607#issuecomment-3243141238
-X-GitHub-Login: EliRibble
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437997
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, reviewed your PR, I agree, it's superior to mine, well done and thanks for letting me know.
+Merged into master as adda76ef727f0f287d651a1e879c5fd0b1839ab6.
