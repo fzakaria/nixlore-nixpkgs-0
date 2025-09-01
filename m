@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim[-unwrapped]: 0.11.3 -> 0.11.4
-Date: Mon, 01 Sep 2025 13:41:29 +0000
-Message-ID: <439114.c3242432039@nixpkgs.nixlore.dev>
-In-Reply-To: <439114@nixpkgs.nixlore.dev>
-References: <439114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg-jj: patch lockfile to fix mismatched NPM/Cargo versions of Tauri
+Date: Mon, 01 Sep 2025 13:41:44 +0000
+Message-ID: <439100.rc2314000716@nixpkgs.nixlore.dev>
+In-Reply-To: <439100.patch.6de5f37cdbbe@nixpkgs.nixlore.dev>
+References: <439100@nixpkgs.nixlore.dev> <439100.patch.6de5f37cdbbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439114#issuecomment-3242432039
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439100#discussion_r2314000716
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is the change log I saw [neovim/neovim@cec0eca](https://github.com/neovim/neovim/commit/cec0ecabd8f47ff81dcb52e8fc9003e365563a84)
+> diff --git a/pkgs/by-name/gg/gg-jj/package.nix b/pkgs/by-name/gg/gg-jj/package.nix
+> @@ -33,10 +33,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +      src
+> +      patches
+> +      ;
+> +    hash = "sha256-ehXGLpCCN+BNqtwjEatcfR0kQHj5WOofTDR5mLSVW0U=";
+>    };
+>  
+> +  patches = [
+> +    ./update-tauri.patch
 
-Applied. All good now I guess.
+Can you link to your upstream patch submission?
