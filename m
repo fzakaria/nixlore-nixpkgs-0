@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
-Date: Mon, 01 Sep 2025 14:01:43 +0000
-Message-ID: <439102.r3173741504@nixpkgs.nixlore.dev>
-In-Reply-To: <439102@nixpkgs.nixlore.dev>
-References: <439102@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_kanidm_1.6.4_=E2=86=92_1.7.3?=
+Date: Mon, 01 Sep 2025 14:01:58 +0000
+Message-ID: <439180.c3242497613@nixpkgs.nixlore.dev>
+In-Reply-To: <439180@nixpkgs.nixlore.dev>
+References: <439180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#pullrequestreview-3173741504
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439180#issuecomment-3242497613
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-A couple more notes. Otherwise looks great, i'll approve this thing
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+This will be resolved when 1.6 is marked EOL.
