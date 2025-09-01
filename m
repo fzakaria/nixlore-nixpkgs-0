@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyradiomics: 3.1.0 -> 3.1.1a3
-Date: Mon, 01 Sep 2025 23:13:01 +0000
-Message-ID: <439228.closed.1756768381@nixpkgs.nixlore.dev>
-In-Reply-To: <439228@nixpkgs.nixlore.dev>
-References: <439228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jp-zip-codes: 0-unstable-2025-08-01 -> 0-unstable-2025-09-01
+Date: Mon, 01 Sep 2025 23:17:37 +0000
+Message-ID: <439161.c3243373686@nixpkgs.nixlore.dev>
+In-Reply-To: <439161@nixpkgs.nixlore.dev>
+References: <439161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439228
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439161#issuecomment-3243373686
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
