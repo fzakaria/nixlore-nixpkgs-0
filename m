@@ -1,56 +1,46 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tun2proxy: 0.7.6 -> 0.7.14
-Date: Mon, 01 Sep 2025 10:10:37 +0000
-Message-ID: <439130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tun2proxy: 0.7.6 -> 0.7.14
+Date: Mon, 01 Sep 2025 10:10:38 +0000
+Message-ID: <439130.patch.c00d01a32d11@nixpkgs.nixlore.dev>
+In-Reply-To: <439130@nixpkgs.nixlore.dev>
+References: <439130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439130/commits/c00d01a32d115a25babbf312c3526c6c7b60ca0d
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tun2proxy/tun2proxy/releases/tag/v0.7.14
-https://github.com/tun2proxy/tun2proxy/compare/v0.7.6...v0.7.14
+Diff: https://diff.rs/tun2proxy/0.7.6/0.7.14
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/tun2proxy/tun2proxy/releases/tag/v0.7.14
 ---
+ pkgs/by-name/tu/tun2proxy/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439130
-base-commit: ae722887cbb28282e08d818bf867318e6fc8859e
+diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
+index 01430fabc31f..c25542d97ec7 100644
+--- a/pkgs/by-name/tu/tun2proxy/package.nix
++++ b/pkgs/by-name/tu/tun2proxy/package.nix
+@@ -6,15 +6,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tun2proxy";
+-  version = "0.7.6";
++  version = "0.7.14";
+ 
+   src = fetchCrate {
+     pname = "tun2proxy";
+     inherit version;
+-    hash = "sha256-hAZZ9pSoIgAb4JYhi9mGHMD4CIjnxVJU00PDsQe6OLY=";
++    hash = "sha256-rrBlCtimcQJ8487X5wxsWVk20v9UK0+0B6HRdzV5Sj0=";
+   };
+ 
+-  cargoHash = "sha256-A/hBV/koIR7gLIZVCoaRk5DI11NZ5HI+xn6qkU+fxaI=";
++  cargoHash = "sha256-73SHsJUvPTvI3kxkpNI2Go11TWyQ8/SckuQBCkWjixA=";
++
++  env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
+ 
+   meta = {
+     homepage = "https://github.com/tun2proxy/tun2proxy";
