@@ -1,51 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] josm: 19423 -> 19439, fix update script
-Date: Mon, 01 Sep 2025 12:18:40 +0000
-Message-ID: <439155.c3242148445@nixpkgs.nixlore.dev>
-In-Reply-To: <439155@nixpkgs.nixlore.dev>
-References: <439155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bakelite: 0.4.2-unstable-2023-05-30 -> 0.4.2-unstable-2024-08-02
+Date: Mon, 01 Sep 2025 12:18:46 +0000
+Message-ID: <439058.r3173418007@nixpkgs.nixlore.dev>
+In-Reply-To: <439058@nixpkgs.nixlore.dev>
+References: <439058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439155#issuecomment-3242148445
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439058#pullrequestreview-3173418007
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The outputs look good and the binaries work on `aarch64-linux` and `x86_64-linux`. No breaking [changes](https://github.com/richfelker/bakelite/compare/65d69e88e0972d1493ebbd9bf9d1bfde36272636...bc79a16b4414702c579143154d94a86666e99b78).
 
-Command: `nixpkgs-review pr 439155`
-Commit: [`baad46eaefe7752b02fcc391c49ba8036165ccdc`](https://github.com/NixOS/nixpkgs/commit/baad46eaefe7752b02fcc391c49ba8036165ccdc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baad46eaefe7752b02fcc391c49ba8036165ccdc..pull/439155/head))
-Merge: [`42e8ea1a7dc3d5a276c2aa55e4ad5452f10f4463`](https://github.com/NixOS/nixpkgs/commit/42e8ea1a7dc3d5a276c2aa55e4ad5452f10f4463)
-
-Logs: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/17377148408
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- josm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- josm
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- josm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- josm
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>
