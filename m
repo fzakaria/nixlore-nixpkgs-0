@@ -1,22 +1,53 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: migrate kmymoney and alkima to by-name
-Date: Mon, 01 Sep 2025 19:01:13 +0000
-Message-ID: <439244.r3174381286@nixpkgs.nixlore.dev>
-In-Reply-To: <439244@nixpkgs.nixlore.dev>
-References: <439244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.typer-shell: 0.2.1 -> 1.0.3
+Date: Mon, 01 Sep 2025 19:01:56 +0000
+Message-ID: <439293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439244#pullrequestreview-3174381286
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439293
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a nice clean-up!
+## Things done
 
-Some questions:
-* Is `kdePackages` documented anywhere? I can't find it in https://nixos.org/manual/nixpkgs/unstable
-* Why the "treewide" in the PR title and in the commit message of 1d626ca62cd80271672301631db352035c7b0c5f? Just 3 files are being changed.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-And a comment:
-* Cool, I didn't know about the `tag` argument, yet. Should probably be documented in [the fetchFromGitLab section](https://nixos.org/manual/nixpkgs/unstable/#fetchfromgitlab) of the Nixpkgs Manual. ([The fetchFromGitHub section](https://nixos.org/manual/nixpkgs/unstable/#fetchfromgithub) does mention and recommend it.)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439293
+base-commit: 1a1c9a244c740aec75726c5aa56e30c49c6ca546
