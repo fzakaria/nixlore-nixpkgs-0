@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-netapp: 13.6.0 -> 13.7.0
-Date: Mon, 01 Sep 2025 16:56:48 +0000
-Message-ID: <439256.patch.e24ed90c9c77@nixpkgs.nixlore.dev>
-In-Reply-To: <439256@nixpkgs.nixlore.dev>
-References: <439256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.2.3 -> 0.2.4
+Date: Mon, 01 Sep 2025 17:00:03 +0000
+Message-ID: <439199.c3242933382@nixpkgs.nixlore.dev>
+In-Reply-To: <439199@nixpkgs.nixlore.dev>
+References: <439199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439256/commits/e24ed90c9c7788709ad391cd744661c3cc321bf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439199#issuecomment-3242933382
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-mgmt-netapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-index f258d99b87db..e1a23a86eb5f 100644
---- a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-netapp";
--  version = "13.6.0";
-+  version = "13.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_netapp";
-     inherit version;
--    hash = "sha256-2ieBtC4NL/6N+ijF+0nxH1LVus3wmAy90Th2GCgt+5U=";
-+    hash = "sha256-A5BeDGy81YdWnVhl44U8r91FUGFADIxotgNAewa1zTo=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439199`
+Commit: `d4e52ac55bbaec78b294de710a97f7d760214ef0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python312Packages.langgraph
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph.dist
