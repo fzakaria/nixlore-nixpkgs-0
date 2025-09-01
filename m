@@ -1,62 +1,44 @@
-From: "Defelo" <mail@defelo.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/radicle: add httpd.aliases option
-Date: Mon, 01 Sep 2025 14:47:40 +0000
-Message-ID: <439220.patch.ad0f2f28ec10@nixpkgs.nixlore.dev>
-In-Reply-To: <439220@nixpkgs.nixlore.dev>
-References: <439220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] top-level/release-outpaths: move to ci/eval & refactor
+Date: Mon, 01 Sep 2025 14:47:49 +0000
+Message-ID: <439221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439220/commits/ad0f2f28ec10f105aaead3e1b71ce91cfd171c47
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439221
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b4862c60819d60b48724814d1aea1003b65deda)
----
- nixos/modules/services/misc/radicle.nix | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+These files are tightly coupled with the code in ci/eval and not used anywhere else. They are subject to the same backporting requirements as the remaining CI code. They are better placed next here.
 
-diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
-index b85d4f5aacb7..60fccc094236 100644
---- a/nixos/modules/services/misc/radicle.nix
-+++ b/nixos/modules/services/misc/radicle.nix
-@@ -227,6 +227,16 @@ in
-           default = 8080;
-           description = "The port on which `radicle-httpd` listens.";
-         };
-+        aliases = lib.mkOption {
-+          type = lib.types.attrsOf lib.types.str;
-+          description = "Alias and RID pairs to shorten git clone commands for repositories.";
-+          default = { };
-+          example = lib.literalExpression ''
-+            {
-+              heartwood = "rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5";
-+            }
-+          '';
-+        };
-         nginx = lib.mkOption {
-           # Type of a single virtual host, or null.
-           type = lib.types.nullOr (
-@@ -342,7 +352,20 @@ in
-                 description = "Radicle HTTP gateway to radicle-node";
-                 documentation = [ "man:radicle-httpd(1)" ];
-                 serviceConfig = {
--                  ExecStart = "${lib.getExe' cfg.httpd.package "radicle-httpd"} --listen ${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort} ${lib.escapeShellArgs cfg.httpd.extraArgs}";
-+                  ExecStart = lib.escapeShellArgs (
-+                    [
-+                      (lib.getExe' cfg.httpd.package "radicle-httpd")
-+                      "--listen=${cfg.httpd.listenAddress}:${toString cfg.httpd.listenPort}"
-+                    ]
-+                    ++ lib.flatten (
-+                      lib.mapAttrsToList (alias: rid: [
-+                        "--alias"
-+                        alias
-+                        rid
-+                      ]) cfg.httpd.aliases
-+                    )
-+                    ++ cfg.httpd.extraArgs
-+                  );
-                   Restart = lib.mkDefault "on-failure";
-                   RestartSec = "10";
-                   SocketBindAllow = [ "tcp:${toString cfg.httpd.listenPort}" ];
+Followed up by some refactoring and cleanup while I was trying to understand the code in these files to the dot.
+
+Best reviewed commit-by-commit.
+
+## Things done
+
+- [x] Tested in my fork.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439221
+base-commit: 46f48b232238e2327f6bc4a6afb3850fd500aa7b
