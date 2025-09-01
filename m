@@ -1,32 +1,20 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calceph: init at 4.0.5
-Date: Mon, 01 Sep 2025 02:18:15 +0000
-Message-ID: <438803.rc2312765200@nixpkgs.nixlore.dev>
-In-Reply-To: <438803.patch.aaf94dac7257@nixpkgs.nixlore.dev>
-References: <438803@nixpkgs.nixlore.dev> <438803.patch.aaf94dac7257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] mattermost: charset fixes
+Date: Mon, 01 Sep 2025 02:19:41 +0000
+Message-ID: <439044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438803#discussion_r2312765200
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439044
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calceph/package.nix b/pkgs/by-name/ca/calceph/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://www.imcce.fr/inpop/calceph/";
+Bot-based backport to `release-25.05`, triggered by a label in #436376.
 
-add changelog
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```suggestion
-    homepage = "https://www.imcce.fr/inpop/calceph/";
-    changelog = "https://gitlab.obspm.fr/imcce_calceph/calceph/-/blob/${src.rev}/NEWS";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439044
+base-commit: af39794d2a7403f0121a02cd11af252c2e7ff3aa
