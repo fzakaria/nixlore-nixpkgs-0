@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: LLVM Propeller
-Date: Mon, 01 Sep 2025 08:37:35 +0000
-Message-ID: <437142.c3241425704@nixpkgs.nixlore.dev>
-In-Reply-To: <437142@nixpkgs.nixlore.dev>
-References: <437142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwidth: drop
+Date: Mon, 01 Sep 2025 10:27:29 +0000
+Message-ID: <437388.c3241811118@nixpkgs.nixlore.dev>
+In-Reply-To: <437388@nixpkgs.nixlore.dev>
+References: <437388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437142#issuecomment-3241425704
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437388#issuecomment-3241811118
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please edit your link to remove `?utm_source=chatgpt.com&pli=1`, thanks.
+Conflict in `aliases.nix`.
