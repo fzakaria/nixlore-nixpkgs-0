@@ -1,15 +1,24 @@
-From: "larsjohnsen" <larsjohnsen@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into assert-network-interface-vlan-unqiue
-Date: Mon, 01 Sep 2025 18:23:07 +0000
-Message-ID: <439279.patch.c5f7ebcb706c@nixpkgs.nixlore.dev>
-In-Reply-To: <439279@nixpkgs.nixlore.dev>
-References: <439279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clickhouse: 25.7.5.34-stable -> 25.8.2.29-lts
+Date: Mon, 01 Sep 2025 18:23:34 +0000
+Message-ID: <439142.rc2314439952@nixpkgs.nixlore.dev>
+In-Reply-To: <439142.rc2314060852@nixpkgs.nixlore.dev>
+References: <439142@nixpkgs.nixlore.dev> <439142.rc2314060852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439279/commits/c5f7ebcb706cb28b0bf0b69eeaf16ea723360b70
-X-GitHub-Login: larsjohnsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439142#discussion_r2314439952
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c5f7ebcb706cb28b0bf0b69eeaf16ea723360b70 is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
+> @@ -1,6 +1,6 @@
+>  import ./generic.nix {
+> -  version = "25.7.5.34-stable";
+> -  hash = "sha256-0+e2QPsn6EZ28j3HE2TYOpJBN9jSl19Ytbvj+124viw=";
+> +  version = "25.8.1.5101-lts";
+
+I think we should only bump this on `lts.nix`, saves some compiling time in Hydra and there'll be a new stable release in... a week anyway? 
+
+The version comparison in `generic.nix` can be dropped too.
