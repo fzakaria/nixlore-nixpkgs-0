@@ -1,15 +1,20 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 6.3.0 -> 6.3.1
-Date: Mon, 01 Sep 2025 22:15:08 +0000
-Message-ID: <439343.merged.1756764908@nixpkgs.nixlore.dev>
-In-Reply-To: <439343@nixpkgs.nixlore.dev>
-References: <439343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] chhoto-url: 6.3.0 -> 6.3.1
+Date: Mon, 01 Sep 2025 22:15:49 +0000
+Message-ID: <439356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439343
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 510968b2acbee22097bb5c32bdec4dc2ec558aa9.
+Bot-based backport to `release-25.05`, triggered by a label in #439343.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439356
+base-commit: 5a534679b08bae8ef973592c11cc7f510e5f0f9f
