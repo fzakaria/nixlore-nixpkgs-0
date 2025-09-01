@@ -1,58 +1,62 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: add uutils-coreutils stdenv (rebased)
-Date: Mon, 01 Sep 2025 22:51:01 +0000
-Message-ID: <439351.c3243350120@nixpkgs.nixlore.dev>
-In-Reply-To: <439351@nixpkgs.nixlore.dev>
-References: <439351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.firedrake-fiat: 2025.4.0 -> 2025.4.1
+Date: Mon, 01 Sep 2025 22:51:41 +0000
+Message-ID: <439362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439351#issuecomment-3243350120
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439362
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 was not able to cross build _with_ uutils: `nix build .#pkgsUutils.pkgsCross.aarch64-multiplatform.hello`
-```
-$ nix log /nix/store/b7cki0sv1r1j87c0b25kgbyh04v9d11j-glibc-2.40-66.drv
-./../include/libc-symbols.h:472:33: error: ‘__EI___memrchr’ aliased to undefined symbol ‘__GI___memrchr’
-  472 |   extern thread __typeof (name) __EI_##name \
-      |                                 ^~~~~
-./../include/libc-symbols.h:468:3: note: in expansion of macro ‘__hidden_ver2’
-  468 |   __hidden_ver2 (, local, internal, name)
-      |   ^~~~~~~~~~~~~
-./../include/libc-symbols.h:476:41: note: in expansion of macro ‘__hidden_ver1’
-  476 | #  define hidden_def(name)              __hidden_ver1(__GI_##name, name, name);
-      |                                         ^~~~~~~~~~~~~
-./../include/libc-symbols.h:557:32: note: in expansion of macro ‘hidden_def’
-  557 | # define libc_hidden_def(name) hidden_def (name)
-      |                                ^~~~~~~~~~
-../sysdeps/x86_64/multiarch/memrchr.c:30:1: note: in expansion of macro ‘libc_hidden_def’
-   30 | libc_hidden_def (__memrchr)
-      | ^~~~~~~~~~~~~~~
-../sysdeps/x86_64/multiarch/memrchr.c:31:24: warning: ‘memrchr’ alias between functions of incompatible types ‘void *(const void *, int,  long unsigned int)’ and ‘void * (*(void))(const void *, int,  size_t)’ {aka ‘void * (*(void))(const void *, int,  long unsigned int)’} [-Wattribute-alias=]
-   31 | weak_alias (__memrchr, memrchr)
-      |                        ^~~~~~~
-./../include/libc-symbols.h:155:26: note: in definition of macro ‘_weak_alias’
-  155 |   extern __typeof (name) aliasname __attribute__ ((weak, alias (#name))) \
-      |                          ^~~~~~~~~
-../sysdeps/x86_64/multiarch/memrchr.c:31:1: note: in expansion of macro ‘weak_alias’
-   31 | weak_alias (__memrchr, memrchr)
-      | ^~~~~~~~~~
-../sysdeps/x86_64/multiarch/memrchr.c:29:44: note: aliased declaration here
-   29 | libc_ifunc_redirected (__redirect_memrchr, __memrchr, IFUNC_SELECTOR ());
-      |                                            ^~~~~~~~~
-./../include/libc-symbols.h:672:25: note: in definition of macro ‘__ifunc_resolver’
-  672 |   __typeof (type_name) *name##_ifunc (__VA_ARGS__)                      \
-      |                         ^~~~
-./../include/libc-symbols.h:710:3: note: in expansion of macro ‘__ifunc_args’
-  710 |   __ifunc_args (type_name, name, expr, init, arg)
-      |   ^~~~~~~~~~~~
-./../include/libc-symbols.h:797:3: note: in expansion of macro ‘__ifunc’
-  797 |   __ifunc (redirected_name, name, expr, void, INIT_ARCH)
-      |   ^~~~~~~
-../sysdeps/x86_64/multiarch/memrchr.c:29:1: note: in expansion of macro ‘libc_ifunc_redirected’
-   29 | libc_ifunc_redirected (__redirect_memrchr, __memrchr, IFUNC_SELECTOR ());
-      | ^~~~~~~~~~~~~~~~~~~~~
-In file included from <command-line>:
-```
+Diff: https://github.com/firedrakeproject/fiat/compare/2025.4.0...2025.4.1
+Changelog: https://github.com/firedrakeproject/fiat/releases/tag/2025.4.1
+
+other changes:
+1. fix pname
+2. add update-script
+
+nixpkgs-review depend on https://github.com/NixOS/nixpkgs/pull/437877
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439362
+base-commit: e040850a7d346e2604a9cbd68208d6818c033334
