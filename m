@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deb: 3.5.1 -> 3.6.1
-Date: Mon, 01 Sep 2025 14:35:17 +0000
-Message-ID: <438796.merged.1756737317@nixpkgs.nixlore.dev>
-In-Reply-To: <438796@nixpkgs.nixlore.dev>
-References: <438796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.planetary-computer: 1.0.0.post0 -> 1.0.0
+Date: Mon, 01 Sep 2025 14:36:36 +0000
+Message-ID: <438794.c3242604434@nixpkgs.nixlore.dev>
+In-Reply-To: <438794@nixpkgs.nixlore.dev>
+References: <438794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438794#issuecomment-3242604434
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f005e0f70612d6efcbadc17896df916497f05fa6.
+`nixpkgs-update` is broken and pushing a bunch of downgrade these days. post0 is indeed a higher version than 1.0.0.
