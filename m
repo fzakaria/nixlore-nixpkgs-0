@@ -1,45 +1,23 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-staging: 10.13 -> 10.14
-Date: Mon, 01 Sep 2025 04:13:18 +0000
-Message-ID: <438838.c3240804608@nixpkgs.nixlore.dev>
-In-Reply-To: <438838@nixpkgs.nixlore.dev>
-References: <438838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: 9.6.1 -> 9.6.5
+Date: Mon, 01 Sep 2025 04:18:19 +0000
+Message-ID: <439036.c3240810466@nixpkgs.nixlore.dev>
+In-Reply-To: <439036@nixpkgs.nixlore.dev>
+References: <439036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438838#issuecomment-3240804608
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439036#issuecomment-3240810466
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 438838`
-Commit: `c485ada958a200b9f4764e9d6da1af26182789c1`
+Command: `nixpkgs-review pr 439036 -p limine -p nixosTests.limine.*`
+Commit: [`80f361be232c62903125a84266f6ce10e03d63c8`](https://github.com/NixOS/nixpkgs/commit/80f361be232c62903125a84266f6ce10e03d63c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80f361be232c62903125a84266f6ce10e03d63c8..pull/439036/head))
+Merge: [`d4ebc9b62219921dcf01d664ce97376af6de31b1`](https://github.com/NixOS/nixpkgs/commit/d4ebc9b62219921dcf01d664ce97376af6de31b1)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- pipelight
-- vinegar
-- vtfedit
-- wine-staging (winePackages.stagingFull)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
-- winePackages.staging
-- winePackages.unstable
-- winePackages.unstableFull
-- wineWow64Packages.staging
-- wineWow64Packages.stagingFull
-- wineWow64Packages.unstable
-- wineWow64Packages.unstableFull
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.unstable
-- wineWowPackages.unstableFull
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17367405890
