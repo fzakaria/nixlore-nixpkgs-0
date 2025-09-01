@@ -1,26 +1,43 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: holos: build failure in restricted environment (Darwin)
-Date: Mon, 01 Sep 2025 02:55:34 +0000
-Message-ID: <438457.c3240718940@nixpkgs.nixlore.dev>
-In-Reply-To: <438457@nixpkgs.nixlore.dev>
-References: <438457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.emacs-application-framework: use xdotool when available.
+Date: Mon, 01 Sep 2025 02:57:34 +0000
+Message-ID: <438289.rc2312794218@nixpkgs.nixlore.dev>
+In-Reply-To: <438289.patch.0c50579dfcbf@nixpkgs.nixlore.dev>
+References: <438289@nixpkgs.nixlore.dev> <438289.patch.0c50579dfcbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438457#issuecomment-3240718940
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438289#discussion_r2312794218
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually it appears either the issue is resolved or the nix sandbox is being incorrectly reported as active in the CI https://github.com/NixOS/nixpkgs/pull/439037#issuecomment-3240716443 . In particular
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix
+> @@ -46,7 +47,8 @@ let
+>        git
+>        nodejs
+>        wmctrl
+> -      xdotool
+> +      (lib.optionals (lib.meta.availableOn stdenv.hostPlatform xdotool)
 
-```sh
-nixpkgs-review -- \
-    pr 439037 \
-    --no-shell \
-    --no-headers \
-    --print-result \
-    --build-args="-L"
+One semantic error: `lib.optionals (..) [ xdotool ]` or `lib.optional (..) xdotool`.  Note the `s` in the function name.
+
+One CI error: please format this file with `nixfmt`.
+
+---
+
+This is technically right.  But putting it one level higher would be easier to read.
+
 ```
-
-succeeds in CI with the nix sandbox enabled on all platforms https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/17366167506/job/49293294279 .
+  otherPackageLists = [
+    (
+      [
+        git
+        nodejs
+        wmctrl
+      ]
+      ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform xdotool) xdotool
+    )
+  ]
+  ++ appOtherDeps;
+```
