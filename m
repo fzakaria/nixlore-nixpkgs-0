@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.qtpbfimageplugin: 4.5 -> 4.7
-Date: Mon, 01 Sep 2025 13:04:56 +0000
-Message-ID: <439179.patch.f19299e2cdad@nixpkgs.nixlore.dev>
-In-Reply-To: <439179@nixpkgs.nixlore.dev>
-References: <439179@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_kanidm_1.6.4_=E2=86=92_1.7.3?=
+Date: Mon, 01 Sep 2025 13:05:21 +0000
+Message-ID: <439180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439179/commits/f19299e2cdad0862a7deddf504c1470a3c188657
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439180
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qtpbfimageplugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/qtpbfimageplugin/default.nix b/pkgs/development/libraries/qtpbfimageplugin/default.nix
-index d69a009f30e4..324dbded0267 100644
---- a/pkgs/development/libraries/qtpbfimageplugin/default.nix
-+++ b/pkgs/development/libraries/qtpbfimageplugin/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qtpbfimageplugin";
--  version = "4.5";
-+  version = "4.7";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "QtPBFImagePlugin";
-     tag = version;
--    hash = "sha256-uhlm2ELRsWwm2V87ANKT9LdhUdlbfu1I8K98npryq2I=";
-+    hash = "sha256-XcHfzBMLCP5ScGz1COpl+kYXzEZATYqvhDfKVS7ona4=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.11)
+
+### Package name
+
+kanidm
+
+### Upstream version
+
+1.7.3
+
+### Nixpkgs version
+
+1.6.4
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Currently, `unstable`'s kanidm points to 1.6.4, which leads to evaluation warnings about it becoming EOL today. According to the documentation at https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ka/kanidm/README.md, it should have been bumped to kanidm_1_7 for unstable and accordingly for the version with secrets provisioning. However, the commit didn't bump any of the two default versions, and neither did any of the follow-up version updates for the 1_7 versions.
+
+### Notify maintainers
+
+@adamcstephens @Flakebi
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439180
