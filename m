@@ -1,27 +1,15 @@
-From: "tphanir" <tphanir@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pbc: init at 1.0.0
-Date: Mon, 01 Sep 2025 14:13:04 +0000
-Message-ID: <439102.rc2314081454@nixpkgs.nixlore.dev>
-In-Reply-To: <439102.rc2314015299@nixpkgs.nixlore.dev>
-References: <439102@nixpkgs.nixlore.dev> <439102.rc2314015299@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-08-24_->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 01 Sep 2025 14:13:17 +0000
+Message-ID: <439205.merged.1756735997@nixpkgs.nixlore.dev>
+In-Reply-To: <439205@nixpkgs.nixlore.dev>
+References: <439205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439102#discussion_r2314081454
-X-GitHub-Login: tphanir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439205
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pb/pbc/package.nix b/pkgs/by-name/pb/pbc/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    LEXLIB = "-lfl";
-> +    ac_cv_lib_fl_yywrap = "yes";
-> +  };
-> +
-> +  meta = {
-> +    description = "Pairing-based cryptography library by Stanford";
-> +    homepage = "https://crypto.stanford.edu/pbc/";
-> +    license = lib.licenses.lgpl3Only;
-
-Yeah
+Merged into release-25.05 as 17096cea47d8ee98a7b4f53ac844865cbd582bce.
