@@ -1,36 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jproperties: 2.1.1 -> 2.1.2
-Date: Mon, 01 Sep 2025 18:53:44 +0000
-Message-ID: <439214.c3243100045@nixpkgs.nixlore.dev>
-In-Reply-To: <439214@nixpkgs.nixlore.dev>
-References: <439214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vips: 8.16.1 -> 8.17.1
+Date: Mon, 01 Sep 2025 18:54:04 +0000
+Message-ID: <439291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439214#issuecomment-3243100045
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #429195.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439214`
-Commit: `d1461bacd2d7031991045e55fb74e5eab8a9575c`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.jproperties
-- python312Packages.jproperties.dist
-- python312Packages.whispers
-- python312Packages.whispers.dist
-- python313Packages.jproperties
-- python313Packages.jproperties.dist
-- whispers (python313Packages.whispers)
-- whispers.dist (python313Packages.whispers.dist)
-- swaggerhole
-- swaggerhole.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/439291
+base-commit: 7b936b6c804867b0eb87378eefe9b93ced546d8f
