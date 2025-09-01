@@ -1,23 +1,15 @@
-From: "yuanw" <yuanw@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.emacs-application-framework: use xdotool when available.
-Date: Mon, 01 Sep 2025 00:38:47 +0000
-Message-ID: <438289.rc2312700078@nixpkgs.nixlore.dev>
-In-Reply-To: <438289.patch.0c50579dfcbf@nixpkgs.nixlore.dev>
-References: <438289@nixpkgs.nixlore.dev> <438289.patch.0c50579dfcbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.3.171 -> 0.3.172
+Date: Mon, 01 Sep 2025 01:27:13 +0000
+Message-ID: <438508.c3240615629@nixpkgs.nixlore.dev>
+In-Reply-To: <438508@nixpkgs.nixlore.dev>
+References: <438508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438289#discussion_r2312700078
-X-GitHub-Login: yuanw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438508#issuecomment-3240615629
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-application-framework/default.nix
-> @@ -46,7 +47,8 @@ let
->        git
->        nodejs
->        wmctrl
-> -      xdotool
-> +      (lib.optionals (lib.meta.availableOn stdenv.hostPlatform xdotool)
-
-i hope this is right level.
+@NixOS/nixpkgs-merge-bot merge
