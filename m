@@ -1,17 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] Collection of improvements for Grav CMS
-Date: Tue, 02 Sep 2025 21:24:05 +0000
-Message-ID: <439676.r3178172599@nixpkgs.nixlore.dev>
-In-Reply-To: <439676@nixpkgs.nixlore.dev>
-References: <439676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyssh: init at 0.2.0
+Date: Tue, 02 Sep 2025 21:25:15 +0000
+Message-ID: <439626.c3246836128@nixpkgs.nixlore.dev>
+In-Reply-To: <439626@nixpkgs.nixlore.dev>
+References: <439626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439676#pullrequestreview-3178172599
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439626#issuecomment-3246836128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rycee <rycee@users.noreply.github.com>
+Can you please squash the commits and rework the commit message to `lazyssh: init at 0.2.0`? Thanks
