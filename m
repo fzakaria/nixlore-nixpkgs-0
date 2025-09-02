@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] api-linter: 1.70.2 -> 1.71.0
-Date: Tue, 02 Sep 2025 18:25:53 +0000
-Message-ID: <439672.patch.dcca72f3e3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <439672@nixpkgs.nixlore.dev>
-References: <439672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_30: 2.30.2 -> 2.30.3
+Date: Tue, 02 Sep 2025 18:26:01 +0000
+Message-ID: <439669.c3246369380@nixpkgs.nixlore.dev>
+In-Reply-To: <439669@nixpkgs.nixlore.dev>
+References: <439669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439672/commits/dcca72f3e3e5965b8fcdae2c5d70d983f16b3718
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439669#issuecomment-3246369380
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/api-linter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/api-linter/package.nix b/pkgs/by-name/ap/api-linter/package.nix
-index 6eeb224c6b88..faa37966618c 100644
---- a/pkgs/by-name/ap/api-linter/package.nix
-+++ b/pkgs/by-name/ap/api-linter/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "api-linter";
--  version = "1.70.2";
-+  version = "1.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "api-linter";
-     tag = "v${version}";
--    hash = "sha256-2ILG+FW+58WnmL5Ts1K32ee0SR15yp9NnEtmEo6r6w8=";
-+    hash = "sha256-WZvaPYiz1pHW6OLl6ahV3/b9RXW6S/c/kbQxJFfAn28=";
-   };
- 
--  vendorHash = "sha256-CHObiSQudxZw5KjimQk8myTsLeQMBZU8SewW4I2dNsw=";
-+  vendorHash = "sha256-KW5+THuV7U09ZV0eShLCDJYDPOM09/bUi7t0WiVx6pk=";
- 
-   subPackages = [ "cmd/api-linter" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439669`
+Commit: `eb274451a5b2e6283e7cda34cee472e63c404b39`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- colmena
+- hydra
+- hydra.doc
+- nix-eval-jobs
+- nix-eval-jobs.dev
+- nix-fast-build
+- nix-fast-build.dist
+- nix-heuristic-gc
+- nix-heuristic-gc.dist
+- nix-inspect
+- nix-plugins
+- nix-unit
+- nixVersions.latest (nixVersions.nix_2_30)
+- nixVersions.latest.dev (nixVersions.nix_2_30.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_30.doc)
+- nixVersions.latest.man (nixVersions.nix_2_30.man)
