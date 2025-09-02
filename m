@@ -1,93 +1,59 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synapse-admin-etkecc: 0.11.1-etke45 -> 0.11.1-etke46
-Date: Tue, 02 Sep 2025 18:54:15 +0000
-Message-ID: <439675.c3246446735@nixpkgs.nixlore.dev>
-In-Reply-To: <439675@nixpkgs.nixlore.dev>
-References: <439675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ifstate: remove manual /var/run creation
+Date: Tue, 02 Sep 2025 18:54:38 +0000
+Message-ID: <439681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439675#issuecomment-3246446735
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439681
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The directory seems to be created by other processes using recent changes in master now. Therefore the manual mkdir is not needed anymore.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+As per the removed code comment, this will probably also be fixed later in pyroute2 directly.
 
-Command: `nixpkgs-review pr 439675`
-Commit: [`3dac25ef77886897bf6eecea0b5d2eb9a6a3450b`](https://github.com/NixOS/nixpkgs/commit/3dac25ef77886897bf6eecea0b5d2eb9a6a3450b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3dac25ef77886897bf6eecea0b5d2eb9a6a3450b..pull/439675/head))
-Merge: [`2574ed97417ba0093218ab460ab42630bb054113`](https://github.com/NixOS/nixpkgs/commit/2574ed97417ba0093218ab460ab42630bb054113)
+The nixos tests were failing because the mkdir failed, because the directory already exists. The tests succeed not without the mkdir, which was not the case before the mkdir was initially added.
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17412894089
+## Things done
 
-Download packages from cache:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-439675-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/61wmz2a84qn8mmndry69rmzb3abwja26-synapse-admin-etkecc-0.11.1-etke46
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-439675-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/hy3wbyfijycjjng1kcyvhync3s87qihw-synapse-admin-etkecc-0.11.1-etke46
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-439675-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/wpm97sdnikh5c89rw5ida00rg810i0qn-synapse-admin-etkecc-0.11.1-etke46
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-439675-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ybrnyafry3x4yn22jqaykskfrg0w1gk1-synapse-admin-etkecc-0.11.1-etke46
-```
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- synapse-admin-etkecc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- synapse-admin-etkecc
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- synapse-admin-etkecc
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- synapse-admin-etkecc
+GitHub: https://github.com/NixOS/nixpkgs/pull/439681
+base-commit: f6c977dcc8ae6d0aa9dca9a3a9b9e2ca40adf9ba
