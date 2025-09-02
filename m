@@ -1,55 +1,39 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fw-fanctrl: 1.0.3 -> 1.0.4
-Date: Tue, 02 Sep 2025 08:48:40 +0000
-Message-ID: <439467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fw-fanctrl: 1.0.3 -> 1.0.4
+Date: Tue, 02 Sep 2025 08:48:41 +0000
+Message-ID: <439467.patch.ff8238a54aca@nixpkgs.nixlore.dev>
+In-Reply-To: <439467@nixpkgs.nixlore.dev>
+References: <439467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439467/commits/ff8238a54aca4e97c0cfbb07238bafe4dfbd9a7c
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-fixes #438395
-
 ---
+ pkgs/by-name/fw/fw-fanctrl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439467
-base-commit: 01c3aaffcd0c6a735d3f3a636d25e12622b3f5cb
+diff --git a/pkgs/by-name/fw/fw-fanctrl/package.nix b/pkgs/by-name/fw/fw-fanctrl/package.nix
+index 172d67e7ad02..0fed7d03f343 100644
+--- a/pkgs/by-name/fw/fw-fanctrl/package.nix
++++ b/pkgs/by-name/fw/fw-fanctrl/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "fw-fanctrl";
+-  version = "1.0.3";
++  version = "1.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TamtamHero";
+     repo = "fw-fanctrl";
+     tag = "v${version}";
+-    hash = "sha256-TDVULNb/oH66/UX20mC89NSx8YPe8mPwNCB9+phavP4=";
++    hash = "sha256-lwuBbyJnWUAXkKemhsdx73fAzO2QX2n81az074hGkzI=";
+   };
+ 
+   build-system = [ python3Packages.setuptools ];
