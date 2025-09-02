@@ -1,118 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lychee: 0.20.0 -> 0.20.1
-Date: Tue, 02 Sep 2025 12:30:33 +0000
-Message-ID: <439466.c3245123722@nixpkgs.nixlore.dev>
-In-Reply-To: <439466@nixpkgs.nixlore.dev>
-References: <439466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pixelmatch: init at 0.3.0 and fix folium
+Date: Tue, 02 Sep 2025 12:32:51 +0000
+Message-ID: <439528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439466#issuecomment-3245123722
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Folium was broken since last staging merge with the mass update of python packages. This pull request fixes it. For this purpose, I added the pixelmatch package because it's a dependency for folium tests.  
 
-Command: `nixpkgs-review pr 439466`
-Commit: [`12a1905020becd9bba10c33855bc8f42be4fd5f2`](https://github.com/NixOS/nixpkgs/commit/12a1905020becd9bba10c33855bc8f42be4fd5f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12a1905020becd9bba10c33855bc8f42be4fd5f2..pull/439466/head))
-Merge: [`947c0eb7e94dbbb03e29274c0f8c8a0327132fc4`](https://github.com/NixOS/nixpkgs/commit/947c0eb7e94dbbb03e29274c0f8c8a0327132fc4)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/17402655641
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- lychee
-- tests.testers.lycheeLinkCheck.fail
-- tests.testers.lycheeLinkCheck.fail-emptyDirectory
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.lycheeLinkCheck.ok
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.testers.lycheeLinkCheck.network
-
-  :white_check_mark: 4 packages built:
-
-- lychee
-- tests.testers.lycheeLinkCheck.fail
-- tests.testers.lycheeLinkCheck.fail-emptyDirectory
-- tests.testers.lycheeLinkCheck.ok
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- lychee
-- tests.testers.lycheeLinkCheck.fail
-- tests.testers.lycheeLinkCheck.fail-emptyDirectory
-- tests.testers.lycheeLinkCheck.ok
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-lychee
-<pre>test stats::tests::test_stats_is_empty ... ok
-test verbosity::test::test_default_log_level ... ok
-test verbosity::test::verify_app ... ok
-test commands::check::tests::test_invalid_url ... FAILED
-
-failures:
-
----- commands::check::tests::test_invalid_url stdout ----
-
-thread &#x27;commands::check::tests::test_invalid_url&#x27; panicked at /nix/build/nix-build-lychee-0.20.1.drv-7493-2268552801/lychee-0.20.1-vendor/system-configuration-0.6.1/src/dynamic_store.rs:154:1:
-Attempted to create a NULL object.
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    commands::check::tests::test_invalid_url
-
-test result: FAILED. 49 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s
-
-error: test failed, to rerun pass `-p lychee --bin lychee`</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- lychee
-- tests.testers.lycheeLinkCheck.fail
-- tests.testers.lycheeLinkCheck.fail-emptyDirectory
-- tests.testers.lycheeLinkCheck.ok
-
----
-
-Error logs: `aarch64-darwin`
-
-lychee
-<pre>test verbosity::test::test_default_log_level ... ok
-test parse::tests::test_parse_remap ... ok
-test verbosity::test::verify_app ... ok
-test commands::check::tests::test_invalid_url ... FAILED
-
-failures:
-
----- commands::check::tests::test_invalid_url stdout ----
-
-thread &#x27;commands::check::tests::test_invalid_url&#x27; panicked at /nix/build/nix-build-lychee-0.20.1.drv-5459-454562709/lychee-0.20.1-vendor/system-configuration-0.6.1/src/dynamic_store.rs:154:1:
-Attempted to create a NULL object.
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    commands::check::tests::test_invalid_url
-
-test result: FAILED. 49 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
-
-error: test failed, to rerun pass `-p lychee --bin lychee`</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/439528
+base-commit: c65a2a6cd2b3c99440c64e58346c19b16eaa0c5b
