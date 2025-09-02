@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2-nightly-2025-08-22 -> 0.2-nightly-2025-09-02
-Date: Tue, 02 Sep 2025 22:01:50 +0000
-Message-ID: <439505.merged.1756850510@nixpkgs.nixlore.dev>
-In-Reply-To: <439505@nixpkgs.nixlore.dev>
-References: <439505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: pin virtualenv to 20.30.0
+Date: Tue, 02 Sep 2025 22:21:38 +0000
+Message-ID: <439521.c3246975140@nixpkgs.nixlore.dev>
+In-Reply-To: <439521@nixpkgs.nixlore.dev>
+References: <439521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439505
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439521#issuecomment-3246975140
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a335f983816df02314890811a80d9777620d56b1.
+> Remove virtualenv from pythonRelaxDeps.
+
+gotcha
