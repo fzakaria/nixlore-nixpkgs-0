@@ -1,17 +1,27 @@
-From: "RichardJActon" <RichardJActon@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crypt4gh: init at 1.7
-Date: Tue, 02 Sep 2025 14:54:34 +0000
-Message-ID: <439484.c3245699555@nixpkgs.nixlore.dev>
-In-Reply-To: <439484@nixpkgs.nixlore.dev>
-References: <439484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: fix build
+Date: Tue, 02 Sep 2025 14:55:15 +0000
+Message-ID: <439514.rc2316350789@nixpkgs.nixlore.dev>
+In-Reply-To: <439514.patch.575a7b2687f2@nixpkgs.nixlore.dev>
+References: <439514@nixpkgs.nixlore.dev> <439514.patch.575a7b2687f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439484#issuecomment-3245699555
-X-GitHub-Login: RichardJActon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439514#discussion_r2316350789
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the PR title guidelines.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
+> @@ -39,10 +54,10 @@ stdenv.mkDerivation {
+> [...]
+>    NIX_LDFLAGS = [ "-ltirpc" ];
+>  
+> -  meta = with lib; {
+> +  meta = {
+>      homepage = "https://www.nvidia.com/object/unix.html";
+>      description = "Settings application for NVIDIA graphics cards";
+> -    license = licenses.unfreeRedistributable;
+> +    license = lib.licenses.mit;
 
-I thought that I had could you clarify?
+is it really MIT?
