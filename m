@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chex: 0.1.90 -> 0.1.91
-Date: Tue, 02 Sep 2025 21:40:39 +0000
-Message-ID: <439372.merged.1756849239@nixpkgs.nixlore.dev>
-In-Reply-To: <439372@nixpkgs.nixlore.dev>
-References: <439372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rlax: 0.1.7 -> 0.1.8
+Date: Tue, 02 Sep 2025 21:41:20 +0000
+Message-ID: <439472.c3246891507@nixpkgs.nixlore.dev>
+In-Reply-To: <439472@nixpkgs.nixlore.dev>
+References: <439472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439472#issuecomment-3246891507
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 513401a2796b6cecf6b09216319b528cc1604239.
+Can't build those, because the dependency `tensorflow-probability` is broken, but I would recommend to merge the update nonetheless.
