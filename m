@@ -1,55 +1,88 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "jasonxue" <jason@xuechunxi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mado: init at 0.3.0
-Date: Tue, 02 Sep 2025 14:06:20 +0000
-Message-ID: <439569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mado: init at 0.3.0
+Date: Tue, 02 Sep 2025 14:06:21 +0000
+Message-ID: <439569.patch.2255d0e133c7@nixpkgs.nixlore.dev>
+In-Reply-To: <439569@nixpkgs.nixlore.dev>
+References: <439569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439569/commits/2255d0e133c7ea0a8e801b77cf02783819666821
 X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **maintainers: add jasonxue1**
-- **mado: init at 0.3.0**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Tom van Dijk <18gatenmaker6@gmail.com>
 ---
+ pkgs/by-name/ma/mado/package.nix | 62 ++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mado/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439569
-base-commit: 27664b5d7a134540bf1b5844acdfe7ad0faa4b28
+diff --git a/pkgs/by-name/ma/mado/package.nix b/pkgs/by-name/ma/mado/package.nix
+new file mode 100644
+index 000000000000..ed691886dc75
+--- /dev/null
++++ b/pkgs/by-name/ma/mado/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  installShellFiles,
++  oniguruma,
++  rust-jemalloc-sys,
++  stdenv,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mado";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "akiomik";
++    repo = "mado";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wAuV4w0dKfUbJVLTdp59/u4y13SPy3wkRfTlpvyE/zY=";
++  };
++
++  cargoHash = "sha256-fkalUnPkjjzhLaACh+WQP4tG5VzZ7wmrh5T1DVgSDwM=";
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    oniguruma
++    rust-jemalloc-sys
++  ];
++
++  env = {
++    RUSTONIG_SYSTEM_LIBONIG = true;
++  };
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd mado \
++      --bash <($out/bin/mado generate-shell-completion bash) \
++      --zsh <($out/bin/mado generate-shell-completion zsh) \
++      --fish <($out/bin/mado generate-shell-completion fish)
++  '';
++
++  checkFlags = [
++    #   # seem to be slightly broken inside of the build sandbox
++    "--skip=check_empty_stdin_with_file"
++    "--skip=check_stdin"
++    "--skip=check_stdin_with_file"
++    "--skip=generate_shell_completion_invalid"
++    "--skip=unknown_command"
++  ];
++
++  meta = {
++    description = "Markdown linter written in Rust";
++    homepage = "https://github.com/akiomik/mado";
++    changelog = "https://github.com/akiomik/mado/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ jasonxue1 ];
++    mainProgram = "mado";
++  };
++})
