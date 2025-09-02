@@ -1,29 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourceHanPackages: move packages to toplevel only
-Date: Tue, 02 Sep 2025 20:18:02 +0000
-Message-ID: <437190.rc2317067082@nixpkgs.nixlore.dev>
-In-Reply-To: <437190.patch.b0c0edfd73e4@nixpkgs.nixlore.dev>
-References: <437190@nixpkgs.nixlore.dev> <437190.patch.b0c0edfd73e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_21: 21.1.0-rc3 -> 21.1.0
+Date: Tue, 02 Sep 2025 20:18:04 +0000
+Message-ID: <437137.c3246665576@nixpkgs.nixlore.dev>
+In-Reply-To: <437137@nixpkgs.nixlore.dev>
+References: <437137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437190#discussion_r2317067082
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437137#issuecomment-3246665576
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11156,7 +11156,7 @@ with pkgs;
->      pretendard-std
->      ;
->  
-> -  sourceHanPackages = dontRecurseIntoAttrs (callPackage ../data/fonts/source-han { });
-> +  sourceHanPackages = recurseIntoAttrs (callPackage ../data/fonts/source-han { });
-
-Seems like `sourceHanPackages` are not even showing up on NixOS search right now.
-
-I'll suggest to remove this line and change the below to:
-
-```
-inherit (callPackage ../data/fonts/source-han { }) source-han-sans source-han-serif ...;
-```
+@ofborg eval
