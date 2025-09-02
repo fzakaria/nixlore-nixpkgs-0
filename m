@@ -1,22 +1,36 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-matrix: drop
-Date: Tue, 02 Sep 2025 19:35:31 +0000
-Message-ID: <439346.rc2316987534@nixpkgs.nixlore.dev>
-In-Reply-To: <439346.patch.6ab871200508@nixpkgs.nixlore.dev>
-References: <439346@nixpkgs.nixlore.dev> <439346.patch.6ab871200508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vencord: 1.12.12 -> 1.12.13
+Date: Tue, 02 Sep 2025 19:35:32 +0000
+Message-ID: <439076.c3246554016@nixpkgs.nixlore.dev>
+In-Reply-To: <439076@nixpkgs.nixlore.dev>
+References: <439076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439346#discussion_r2316987534
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439076#issuecomment-3246554016
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1855,6 +1855,7 @@ mapAliases {
->    phlare = throw "'phlare' has been removed as the upstream project was archived."; # Added 2025-03-27
->    picom-next = picom; # Added 2024-02-13
->    pict-rs_0_3 = throw "pict-rs_0_3 has been removed, as it was an outdated version and no longer compiled"; # Added 2024-08-20
-> +  pidginPackages.purple-matrix = purple-matrix;
+## `nixpkgs-review` result
 
-CI does not like this alias unfortunately.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439076`
+Commit: `396b7653d4b3aff22f7231c291e82f3e2e62a8af`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vencord
+- vencord-web-extension
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vencord
+- vencord-web-extension
