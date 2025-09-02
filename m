@@ -1,72 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cmdstan: 2.36.0 -> 2.37.0
-Date: Tue, 02 Sep 2025 18:20:36 +0000
-Message-ID: <439670.patch.3984e9e2e3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.cmdstanpy: 1.2.5 -> 1.3.0
+Date: Tue, 02 Sep 2025 18:20:37 +0000
+Message-ID: <439670.patch.5bb28f854d68@nixpkgs.nixlore.dev>
 In-Reply-To: <439670@nixpkgs.nixlore.dev>
 References: <439670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670/commits/3984e9e2e3f5192965b1d021165aa2baa20960f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670/commits/5bb28f854d688a9f213c6703ae1c244f731bbb46
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cm/cmdstan/package.nix | 4 ++--
- pkgs/by-name/st/stanc/package.nix   | 7 ++++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/cmdstanpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cm/cmdstan/package.nix b/pkgs/by-name/cm/cmdstan/package.nix
-index 8cb501df30fd..fb1e8e4e54ca 100644
---- a/pkgs/by-name/cm/cmdstan/package.nix
-+++ b/pkgs/by-name/cm/cmdstan/package.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/cmdstanpy/default.nix b/pkgs/development/python-modules/cmdstanpy/default.nix
+index 6a9a2df2a11b..2ac12e0e0196 100644
+--- a/pkgs/development/python-modules/cmdstanpy/default.nix
++++ b/pkgs/development/python-modules/cmdstanpy/default.nix
+@@ -16,14 +16,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "cmdstan";
--  version = "2.36.0";
-+  version = "2.37.0";
+ buildPythonPackage rec {
+   pname = "cmdstanpy";
+-  version = "1.2.5";
++  version = "1.3.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "stan-dev";
-     repo = "cmdstan";
+     repo = "cmdstanpy";
      tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-9Dan86C0nxxxkIXaOSKExY0hngAgWTpL4RlI3rTnBZo=";
-+    hash = "sha256-bKkzzFkMF8+Ufz/EdKLJdB290Fvc2t8b47xB8oPz/sk=";
+-    hash = "sha256-/MiWawB1Y4/eMBHXQLjd+P+Pe8EtsLbGFrzQa1RNf6g=";
++    hash = "sha256-XVviGdJ41mcjCscL3jvcpHi6zMREHsuShGHpnMQX6V8=";
    };
  
-   postPatch = ''
-diff --git a/pkgs/by-name/st/stanc/package.nix b/pkgs/by-name/st/stanc/package.nix
-index 8ac7add6d2ae..a456773dfbc0 100644
---- a/pkgs/by-name/st/stanc/package.nix
-+++ b/pkgs/by-name/st/stanc/package.nix
-@@ -6,7 +6,7 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "stanc";
--  version = "2.36.0";
-+  version = "2.37.0";
- 
-   minimalOCamlVersion = "4.12";
-   duneVersion = "3";
-@@ -14,8 +14,8 @@ ocamlPackages.buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "stan-dev";
-     repo = "stanc3";
--    rev = "v${version}";
--    hash = "sha256-IrpHV00Fn3Nxail4Xgv/8ezclKpyVuQa1F34kF07wwA=";
-+    tag = "v${version}";
-+    hash = "sha256-d+sInQfnlT1gLbtIRPD+LUZgIdl519OrfvgSNYdYeII=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [ menhir ];
-@@ -26,6 +26,7 @@ ocamlPackages.buildDunePackage rec {
-     ppx_deriving
-     fmt
-     yojson
-+    cmdliner
-   ];
- 
-   meta = with lib; {
+   patches = [
