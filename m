@@ -1,38 +1,28 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cage: remove unused systemd dependency
-Date: Tue, 02 Sep 2025 22:53:21 +0000
-Message-ID: <439738.patch.aa725fdeba99@nixpkgs.nixlore.dev>
-In-Reply-To: <439738@nixpkgs.nixlore.dev>
-References: <439738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.3.0 -> 0.4.4
+Date: Tue, 02 Sep 2025 22:55:36 +0000
+Message-ID: <439587.c3247051119@nixpkgs.nixlore.dev>
+In-Reply-To: <439587@nixpkgs.nixlore.dev>
+References: <439587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439738/commits/aa725fdeba9963ed389ff641aaf6209988adda7d
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439587#issuecomment-3247051119
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cage/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cage/package.nix b/pkgs/by-name/ca/cage/package.nix
-index f556a169313c..af84ccaea812 100644
---- a/pkgs/by-name/ca/cage/package.nix
-+++ b/pkgs/by-name/ca/cage/package.nix
-@@ -14,7 +14,6 @@
-   pixman,
-   libxkbcommon,
-   xcbutilwm,
--  systemd,
-   libGL,
-   libX11,
-   xwayland ? null,
-@@ -52,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
-     pixman
-     libxkbcommon
-     xcbutilwm
--    systemd
-     libGL
-     libX11
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439587`
+Commit: `a43631ffd3764d47b3df650c43a694842150ddde`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcat
+- mcat-unwrapped
