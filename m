@@ -1,19 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql.pg_config: sysconfdir not pointing at NixOS configuration's postgresql.conf
-Date: Tue, 02 Sep 2025 18:48:35 +0000
-Message-ID: <436992.c3246431802@nixpkgs.nixlore.dev>
-In-Reply-To: <436992@nixpkgs.nixlore.dev>
-References: <436992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packages-config.nix: remove redundant package sets
+Date: Tue, 02 Sep 2025 19:50:15 +0000
+Message-ID: <436841.c3246590266@nixpkgs.nixlore.dev>
+In-Reply-To: <436841@nixpkgs.nixlore.dev>
+References: <436841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436992#issuecomment-3246431802
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436841#issuecomment-3246590266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should be pointing at the `/nix` dir where `postgresql.conf` is kept.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Could you elaborate why?
-
-Putting the config file into `postgresql`'s store path would mean you'd have to recompile postgresql on every configuration change. That's not desirable, right?
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-436841-to-release-25.05 origin/release-25.05
+cd .worktree/backport-436841-to-release-25.05
+git switch --create backport-436841-to-release-25.05
+git cherry-pick -x 52e38450f49c2739ef0a2c41f9b8ffc7f9d643cc
+```
