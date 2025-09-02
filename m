@@ -1,27 +1,19 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mado: init at 0.3.0
-Date: Tue, 02 Sep 2025 17:00:36 +0000
-Message-ID: <439569.rc2316673962@nixpkgs.nixlore.dev>
-In-Reply-To: <439569.rc2316578410@nixpkgs.nixlore.dev>
-References: <439569@nixpkgs.nixlore.dev> <439569.rc2316578410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update package.nix
+Date: Tue, 02 Sep 2025 17:01:24 +0000
+Message-ID: <439640.c3246121824@nixpkgs.nixlore.dev>
+In-Reply-To: <439640@nixpkgs.nixlore.dev>
+References: <439640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439569#discussion_r2316673962
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439640#issuecomment-3246121824
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mado/package.nix b/pkgs/by-name/ma/mado/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    # seem to be slightly broken inside of the build sandbox
-> +    "--skip=check_empty_stdin_with_file"
-> +    "--skip=check_stdin"
-> +    "--skip=check_stdin_with_file"
-> +    "--skip=generate_shell_completion_invalid"
-> +    "--skip=unknown_command"
-> +  ];
-> +
+In this case you'll likely want to target `master` instead.
 
-Ok, please review again
+Also make sure to read through the contribution guides:
+- https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
