@@ -1,15 +1,33 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iso-image: add support for `boot.loader.efi.installDeviceTree`
-Date: Tue, 02 Sep 2025 20:26:57 +0000
-Message-ID: <439700.c3246689996@nixpkgs.nixlore.dev>
-In-Reply-To: <439700@nixpkgs.nixlore.dev>
-References: <439700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] CONTRIBUTING.md: update acceptable rebuild count
+Date: Tue, 02 Sep 2025 20:27:43 +0000
+Message-ID: <439708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439700#issuecomment-3246689996
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439708
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-boot.specialisation
+Update the guidance on number of rebuilds to reflect current thought on the matter.
+
+> "Around 1000 I'd say"
+
+@mweinelt at https://github.com/NixOS/nixpkgs/pull/433147#issuecomment-3180583081
+
+> I think the gate should be at the 1000 mark, not 500.
+
+@emilazy at https://github.com/NixOS/nixpkgs/issues/439634#issuecomment-3246204101
+
+Along the way, be persnickety about using backticks for the names of branches.
+
+-----
+
+- [x] Fits [CONTRIBUTING.md]. Is [CONTRIBUTING.md]. ➿ 
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439708
+base-commit: 77989c404a30a928a97d801f7fe6621cf9b66e1d
