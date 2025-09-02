@@ -1,15 +1,29 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt:_5.9.1_=E2=86=92_5.9.2?=
-Date: Tue, 02 Sep 2025 09:03:12 +0000
-Message-ID: <439077.merged.1756803792@nixpkgs.nixlore.dev>
-In-Reply-To: <439077@nixpkgs.nixlore.dev>
-References: <439077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai: init at 0.175.0
+Date: Tue, 02 Sep 2025 09:03:33 +0000
+Message-ID: <439443.rc2315419229@nixpkgs.nixlore.dev>
+In-Reply-To: <439443.patch.20f113f1b194@nixpkgs.nixlore.dev>
+References: <439443@nixpkgs.nixlore.dev> <439443.patch.20f113f1b194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439077
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439443#discussion_r2315419229
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 726648b296370c35513f5a7488fe3623f810bf5a.
+> diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  ];
+> +
+> +  versionCheckProgramArg = "--version";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+
+```suggestion
+```
+This is not required for python packages. It is set by default.
