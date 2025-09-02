@@ -1,15 +1,19 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 1.92.40 -> 1.92.42
-Date: Tue, 02 Sep 2025 19:34:30 +0000
-Message-ID: <439651.c3246550748@nixpkgs.nixlore.dev>
-In-Reply-To: <439651@nixpkgs.nixlore.dev>
-References: <439651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: use SBctl from the option
+Date: Tue, 02 Sep 2025 19:42:01 +0000
+Message-ID: <439659.r3177884685@nixpkgs.nixlore.dev>
+In-Reply-To: <439659@nixpkgs.nixlore.dev>
+References: <439659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439651#issuecomment-3246550748
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439659#pullrequestreview-3177884685
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Thanks for catching this!
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
