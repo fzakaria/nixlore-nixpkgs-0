@@ -1,27 +1,31 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: support extraInstallCommands with generic-extlinux-compatible
-Date: Tue, 02 Sep 2025 12:35:00 +0000
-Message-ID: <433128.rc2315950472@nixpkgs.nixlore.dev>
-In-Reply-To: <433128.patch.55cd5738b0a2@nixpkgs.nixlore.dev>
-References: <433128@nixpkgs.nixlore.dev> <433128.patch.55cd5738b0a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiogithubapi: refactor
+Date: Tue, 02 Sep 2025 18:38:55 +0000
+Message-ID: <433227.c3246404890@nixpkgs.nixlore.dev>
+In-Reply-To: <433227@nixpkgs.nixlore.dev>
+References: <433227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433128#discussion_r2315950472
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433227#issuecomment-3246404890
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-> @@ -116,6 +125,9 @@ in
->          + flip concatMapStrings cfg.mirroredBoots (args: ''
->            ${builder} ${builderArgs} -d '${args.path}' -c "$@"
->          '')
-> +        + ''
-> +          ${cfg.extraInstallCommands}
-> +        ''
+## `nixpkgs-review` result
 
-```suggestion
-        + cfg.extraInstallCommands
-```
-Would this also work?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 433227`
+Commit: `63d4351af12f3f3c9d110a2439cd2d3b04bbe28f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.github
+- python312Packages.aiogithubapi
+- python312Packages.aiogithubapi.dist
+- python313Packages.aiogithubapi
+- python313Packages.aiogithubapi.dist
