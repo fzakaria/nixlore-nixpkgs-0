@@ -1,15 +1,17 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] testdisk{,-qt}: 7.1 -> 7.2
-Date: Tue, 02 Sep 2025 13:17:24 +0000
-Message-ID: <438951.merged.1756819044@nixpkgs.nixlore.dev>
-In-Reply-To: <438951@nixpkgs.nixlore.dev>
-References: <438951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faircamp: 1.5.0 -> 1.6.0
+Date: Tue, 02 Sep 2025 13:40:17 +0000
+Message-ID: <438771.r3176623093@nixpkgs.nixlore.dev>
+In-Reply-To: <438771@nixpkgs.nixlore.dev>
+References: <438771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438771#pullrequestreview-3176623093
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2eb5bb508734a5f6a824b82e56dcbf50d3f142c2.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
