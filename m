@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.latest: 2_30 -> 2_31
-Date: Tue, 02 Sep 2025 15:46:40 +0000
-Message-ID: <439326.r3177160582@nixpkgs.nixlore.dev>
-In-Reply-To: <439326@nixpkgs.nixlore.dev>
-References: <439326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastexcel: 0.14.0 -> 0.15.0
+Date: Tue, 02 Sep 2025 15:48:58 +0000
+Message-ID: <439455.r3177174429@nixpkgs.nixlore.dev>
+In-Reply-To: <439455@nixpkgs.nixlore.dev>
+References: <439455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439326#pullrequestreview-3177160582
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439455#pullrequestreview-3177174429
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
