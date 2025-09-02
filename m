@@ -1,15 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] garnet: 1.0.82 -> 1.0.83
-Date: Tue, 02 Sep 2025 22:30:17 +0000
-Message-ID: <438515.merged.1756852217@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 22:31:01 +0000
+Message-ID: <438515.c3247002779@nixpkgs.nixlore.dev>
 In-Reply-To: <438515@nixpkgs.nixlore.dev>
 References: <438515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438515
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438515#issuecomment-3247002779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b6a522e66ff64f3327e3fc858f555f37a4f17a8.
+Successfully created backport PR for `release-25.05`:
+- #439734
