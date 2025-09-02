@@ -1,17 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "mikedlr" <mikedlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.19.2 -> 0.19.3
-Date: Mon, 01 Sep 2025 23:24:09 +0000
-Message-ID: <436294.r3174571197@nixpkgs.nixlore.dev>
-In-Reply-To: <436294@nixpkgs.nixlore.dev>
-References: <436294@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvpn3-25
+Date: Tue, 02 Sep 2025 11:04:28 +0000
+Message-ID: <436147.c3244852348@nixpkgs.nixlore.dev>
+In-Reply-To: <436147@nixpkgs.nixlore.dev>
+References: <436147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436294#pullrequestreview-3174571197
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436147#issuecomment-3244852348
+X-GitHub-Login: mikedlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+@JarvisCraft rebuilding from master confirms that the fix allows my rebuild to work which didn't work before. Thanks.
