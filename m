@@ -1,15 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kb-python: init at 0.30.1
-Date: Tue, 02 Sep 2025 12:49:53 +0000
-Message-ID: <438016.c3245192713@nixpkgs.nixlore.dev>
-In-Reply-To: <438016@nixpkgs.nixlore.dev>
-References: <438016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.islpy: 2025.2.4 -> 2025.2.5
+Date: Tue, 02 Sep 2025 13:01:50 +0000
+Message-ID: <437877.r3176461575@nixpkgs.nixlore.dev>
+In-Reply-To: <437877@nixpkgs.nixlore.dev>
+References: <437877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438016#issuecomment-3245192713
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437877#pullrequestreview-3176461575
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient I think I addressed your comments, but I can't remove the merge block notification.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
