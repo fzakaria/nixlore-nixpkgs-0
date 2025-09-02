@@ -1,29 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] swiftPackages.*: build with the default LLVM version
-Date: Tue, 02 Sep 2025 05:51:53 +0000
-Message-ID: <439408.rc2314978886@nixpkgs.nixlore.dev>
-In-Reply-To: <439408.rc2314965100@nixpkgs.nixlore.dev>
-References: <439408@nixpkgs.nixlore.dev> <439408.rc2314965100@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 05:52:30 +0000
+Message-ID: <439408.rc2314979852@nixpkgs.nixlore.dev>
+In-Reply-To: <439408.rc2314920241@nixpkgs.nixlore.dev>
+References: <439408@nixpkgs.nixlore.dev> <439408.rc2314920241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439408#discussion_r2314978886
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439408#discussion_r2314979852
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
-> @@ -1,13 +1,14 @@
-> [...]
-> +  llvmPackages,
->    swiftPackages,
->    swift,
->    swiftpm,
->    nix-update-script,
->  }:
->  let
-> -  inherit (swiftPackages) stdenv;
+> diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+> @@ -714,14 +733,8 @@ stdenv.mkDerivation {
+>      ln -s $lib/lib/swift $out/lib/swift
+>  
+>      # Swift has a separate resource root from Clang, but locates the Clang
+> -    # resource root via subdir or symlink. Provide a default here, but we also
+> -    # patch Swift to prefer NIX_CC if set.
+> -    #
+> -    # NOTE: We don't symlink directly here, because that'd add a run-time dep
+> -    # on the full Clang compiler to every Swift executable. The copy here is
 
-Yeah. As mentioned in the commit message, SwiftPM should potentially hard‐code Clang for compiling C code or something. But needing a separate `swiftPackages.stdenv` sucks and I consider this more a problem of the way we’re handling SwiftPM currently (e.g. a separate `swift-crypto` package could override the compiler itself, if we had one).
-
-Since all of this is being rewritten – hopefully for 25.11 – I don’t want to try and do more surgery to clean things up, when a lot of the fundamentals have big issues (like the entanglement between the Swift wrapper and `cc-wrapper`). This was just a blocker for removing old LLVMs that already took way more time than I’d like. The fallback option if we don’t like this is to set `swiftPackages.stdenv` to `llvmPackages.stdenv`, but it’s not required for e.g. `swiftformat` or `protoc-gen-swift`, at least.
+good enough for me!
