@@ -1,39 +1,40 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.cmdstanpy: 1.2.5 -> 1.3.0
-Date: Tue, 02 Sep 2025 18:20:37 +0000
-Message-ID: <439670.patch.5bb28f854d68@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.prophet: 1.1.7 -> 1.2.0
+Date: Tue, 02 Sep 2025 18:20:38 +0000
+Message-ID: <439670.patch.4e1d0feefbaa@nixpkgs.nixlore.dev>
 In-Reply-To: <439670@nixpkgs.nixlore.dev>
 References: <439670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670/commits/5bb28f854d688a9f213c6703ae1c244f731bbb46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439670/commits/4e1d0feefbaa11694ce4f05e5832eedf3a64d407
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cmdstanpy/default.nix | 4 ++--
+ pkgs/development/python-modules/prophet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cmdstanpy/default.nix b/pkgs/development/python-modules/cmdstanpy/default.nix
-index 6a9a2df2a11b..2ac12e0e0196 100644
---- a/pkgs/development/python-modules/cmdstanpy/default.nix
-+++ b/pkgs/development/python-modules/cmdstanpy/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/prophet/default.nix b/pkgs/development/python-modules/prophet/default.nix
+index cd49cb2a0442..63b037e2c07a 100644
+--- a/pkgs/development/python-modules/prophet/default.nix
++++ b/pkgs/development/python-modules/prophet/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "cmdstanpy";
--  version = "1.2.5";
-+  version = "1.3.0";
+   pname = "prophet";
+-  version = "1.1.7";
++  version = "1.2.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "stan-dev";
-     repo = "cmdstanpy";
+   disabled = pythonOlder "3.7";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "facebook";
+     repo = "prophet";
      tag = "v${version}";
--    hash = "sha256-/MiWawB1Y4/eMBHXQLjd+P+Pe8EtsLbGFrzQa1RNf6g=";
-+    hash = "sha256-XVviGdJ41mcjCscL3jvcpHi6zMREHsuShGHpnMQX6V8=";
+-    hash = "sha256-94hxpfpZN3yvDUu+kM7Oc2Yu8+z0Gv6zqYRAwKXgHk4=";
++    hash = "sha256-SCd/PhchLbkb63HEEmRlfX2VruLo2jpweRkidgqNzE8=";
    };
  
-   patches = [
+   sourceRoot = "${src.name}/python";
