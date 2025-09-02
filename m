@@ -1,15 +1,16 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-sddm: 1.1.0 -> 1.1.2
-Date: Tue, 02 Sep 2025 12:02:58 +0000
-Message-ID: <431991.merged.1756814578@nixpkgs.nixlore.dev>
-In-Reply-To: <431991@nixpkgs.nixlore.dev>
-References: <431991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-cli: 2.75.0 -> 2.76.0
+Date: Tue, 02 Sep 2025 13:09:29 +0000
+Message-ID: <432016.c3245275805@nixpkgs.nixlore.dev>
+In-Reply-To: <432016@nixpkgs.nixlore.dev>
+References: <432016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431991
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432016#issuecomment-3245275805
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5566371150023711445b894b73479dee623c14ff.
+Been looking a bit at this today. I still can't really figure out why it can't find the modules. Even if we remove the `az self-test` call and add the modules to `pythonImportsCheck` it fails at that step.
+I can see that they are included in the wrapper and they seems to be found in the packages themselves. I wonder if there's some shadowing going on in the `azure.mgmt.resources` module maybe?
