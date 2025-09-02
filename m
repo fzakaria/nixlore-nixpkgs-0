@@ -1,15 +1,34 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alistral: 0.5.13 -> 0.5.14
-Date: Tue, 02 Sep 2025 09:41:19 +0000
-Message-ID: <439468.merged.1756806079@nixpkgs.nixlore.dev>
-In-Reply-To: <439468@nixpkgs.nixlore.dev>
-References: <439468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: use `systemdLibs`, minor cleanup
+Date: Tue, 02 Sep 2025 09:44:26 +0000
+Message-ID: <439122.rc2315538761@nixpkgs.nixlore.dev>
+In-Reply-To: <439122.patch.6fdf69579f43@nixpkgs.nixlore.dev>
+References: <439122@nixpkgs.nixlore.dev> <439122.patch.6fdf69579f43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439468
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439122#discussion_r2315538761
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84d5a8b2beed052a3422c093c605ecbf9ef6d498.
+> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+> @@ -190,13 +191,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      moveToOutput "bin/lastlog2" "$lastlog"
+>      ln -svf "$lastlog/bin/"* $bin/bin/
+> +
+> +    substituteInPlace $lastlog/lib/systemd/system/lastlog2-import.service \
+> +      --replace-fail "/usr/bin/mv" "${lib.getExe' coreutils "mv"}"
+>    ''
+>    + lib.optionalString (withLastlog && systemdSupport) ''
+>      moveToOutput "lib/systemd/system/lastlog2-import.service" "$lastlog"
+
+```suggestion
+  ''
+  + lib.optionalString (withLastlog && systemdSupport) ''
+    moveToOutput "lib/systemd/system/lastlog2-import.service" "$lastlog"
+    substituteInPlace $lastlog/lib/systemd/system/lastlog2-import.service \
+      --replace-fail "/usr/bin/mv" "${lib.getExe' coreutils "mv"}"
+```
+otherwise this breaks
