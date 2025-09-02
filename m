@@ -1,55 +1,96 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik@strid.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] azure-cli: 2.75.0 -> 2.77.0
-Date: Tue, 02 Sep 2025 12:06:01 +0000
-Message-ID: <439522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.azure-mgmt-resource-deployments: int at 1.0.0b1
+Date: Tue, 02 Sep 2025 12:06:02 +0000
+Message-ID: <439522.patch.f542f4d66da3@nixpkgs.nixlore.dev>
+In-Reply-To: <439522@nixpkgs.nixlore.dev>
+References: <439522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439522/commits/f542f4d66da35a62e5a3a4b9175aa74f117d6367
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes https://github.com/NixOS/nixpkgs/issues/437525
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../default.nix                               | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439522
-base-commit: 38ce0cc2cccad6387af8c4dfa447945f84631a60
+diff --git a/pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix b/pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix
+new file mode 100644
+index 000000000000..5eb6019ea839
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-mgmt-resource-deployments/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  azure-mgmt-core,
++  azure-common,
++  isodate,
++  pythonOlder,
++  setuptools,
++  typing-extensions,
++  azure-cli,
++}:
++
++buildPythonPackage rec {
++  pname = "azure-mgmt-resource-deployments";
++  version = "1.0.0b1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    pname = "azure_mgmt_resource_deployments";
++    inherit version;
++    hash = "sha256-c1m0JliCbn5/8T5tuwxJDpX8yV28oiTSuFz3GtdTXx0=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    azure-common
++    azure-mgmt-core
++    isodate
++    typing-extensions
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonNamespaces = [
++    "azure.mgmt.resource.deployments"
++  ];
++
++  pythonImportsCheck = [
++    "azure.mgmt.resource.deployments"
++    "azure.mgmt.resource.deployments.models"
++  ];
++
++  meta = with lib; {
++    description = "Microsoft Azure SDK for Python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/resources/azure-mgmt-resource-deployments";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-resource-deployments_${version}/sdk/resources/azure-mgmt-resource-deployments/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = azure-cli.meta.maintainers;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b3380f86057..af04878e783f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1528,6 +1528,10 @@ self: super: with self; {
+ 
+   azure-mgmt-resource = callPackage ../development/python-modules/azure-mgmt-resource { };
+ 
++  azure-mgmt-resource-deployments =
++    callPackage ../development/python-modules/azure-mgmt-resource-deployments
++      { };
++
+   azure-mgmt-scheduler = callPackage ../development/python-modules/azure-mgmt-scheduler { };
+ 
+   azure-mgmt-search = callPackage ../development/python-modules/azure-mgmt-search { };
