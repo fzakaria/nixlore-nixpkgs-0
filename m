@@ -1,45 +1,43 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.6.11 -> 4.7.1
-Date: Tue, 02 Sep 2025 20:38:47 +0000
-Message-ID: <439710.patch.598cc47786a4@nixpkgs.nixlore.dev>
-In-Reply-To: <439710@nixpkgs.nixlore.dev>
-References: <439710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests-pkcs12: 1.25 -> 1.27
+Date: Tue, 02 Sep 2025 20:39:43 +0000
+Message-ID: <439673.c3246724238@nixpkgs.nixlore.dev>
+In-Reply-To: <439673@nixpkgs.nixlore.dev>
+References: <439673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439710/commits/598cc47786a462bfa5abca7dcc7ca2082fc084ef
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439673#issuecomment-3246724238
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Nerwyn/android-tv-card/compare/4.6.11...4.7.1
----
- .../universal-remote-card/package.nix                       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-index 8ae71f34e648..6a77578cbafb 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-@@ -6,18 +6,18 @@
- 
- buildNpmPackage rec {
-   pname = "universal-remote-card";
--  version = "4.6.11";
-+  version = "4.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-JlP4miJGtOP5738N57xTYgSSGTHAa/JEwCnR8gk/e18=";
-+    hash = "sha256-jwSEBGaXgXHqYJqpWi7aQXx3egoNZuek6gbnPxaAkGY=";
-   };
- 
-   patches = [ ./dont-call-git.patch ];
- 
--  npmDepsHash = "sha256-ALxCA9f1kn73r1f1QhEUg+WEK6CEHvm9lQn4AGG2Js0=";
-+  npmDepsHash = "sha256-khdRkLsLcLRiUx9xlCIoy8x9KThrnhMBsOET3X2+KgI=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439673`
+Commit: `b2c288b08895ed8fd016b01fda75d1b15375895a`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+
+  :white_check_mark: 12 packages built:
+
+- audiness
+- audiness.dist
+- git-dumper
+- git-dumper.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist
+- python312Packages.requests-pkcs12
+- python312Packages.requests-pkcs12.dist
+- python313Packages.pytenable
+- python313Packages.pytenable.dist
+- python313Packages.requests-pkcs12
+- python313Packages.requests-pkcs12.dist
