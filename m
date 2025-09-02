@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apkit: unstable-2022-08-23 -> release_0.2
-Date: Tue, 02 Sep 2025 12:14:53 +0000
-Message-ID: <439525.patch.dbe0e8cf13af@nixpkgs.nixlore.dev>
-In-Reply-To: <439525@nixpkgs.nixlore.dev>
-References: <439525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] SunVox: Fix hash, update archive URL
+Date: Tue, 02 Sep 2025 12:14:55 +0000
+Message-ID: <439506.r3176274425@nixpkgs.nixlore.dev>
+In-Reply-To: <439506@nixpkgs.nixlore.dev>
+References: <439506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439525/commits/dbe0e8cf13af79bd33c295fdb836129868fce9fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439506#pullrequestreview-3176274425
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apkit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/apkit/default.nix b/pkgs/development/python-modules/apkit/default.nix
-index ab07a00ddb46..b64255f2f15c 100644
---- a/pkgs/development/python-modules/apkit/default.nix
-+++ b/pkgs/development/python-modules/apkit/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "apkit";
--  version = "unstable-2022-08-23";
-+  version = "release_0.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
+Checked, launches fine.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
