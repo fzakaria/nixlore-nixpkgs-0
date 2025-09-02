@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "poly2it" <poly2it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.16.1 -> 8.17.1
-Date: Mon, 01 Sep 2025 18:54:05 +0000
-Message-ID: <429195.c3243100461@nixpkgs.nixlore.dev>
-In-Reply-To: <429195@nixpkgs.nixlore.dev>
-References: <429195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.vllm: 0.9.1 -> 0.10.1.1
+Date: Tue, 02 Sep 2025 12:32:14 +0000
+Message-ID: <429117.c3245129192@nixpkgs.nixlore.dev>
+In-Reply-To: <429117@nixpkgs.nixlore.dev>
+References: <429117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429195#issuecomment-3243100461
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429117#issuecomment-3245129192
+X-GitHub-Login: poly2it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439291
+> After discussing with @GaetanLepage we decided to merge.
+> 
+> Flashinfer is broken with cuda and thus breaks vllm.
+> 
+> But vllm was marked as broken on master anyway. Since this PR is net improvement.
+
+It was unmarked as broken. Breakage on unstable!
