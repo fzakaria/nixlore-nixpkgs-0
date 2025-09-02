@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aaaaxy: 1.6.283 -> 1.6.288
-Date: Tue, 02 Sep 2025 06:12:37 +0000
-Message-ID: <439266.merged.1756793557@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 06:12:38 +0000
+Message-ID: <439266.c3243919676@nixpkgs.nixlore.dev>
 In-Reply-To: <439266@nixpkgs.nixlore.dev>
 References: <439266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439266#issuecomment-3243919676
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84b2033f04ce4a0f0dd31eb6321ca6647ef7d461.
+Merge completed (#306934)
