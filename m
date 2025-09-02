@@ -1,17 +1,17 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rbw: 1.13.2 -> 1.14.1
-Date: Tue, 02 Sep 2025 22:32:28 +0000
-Message-ID: <439196.c3247007160@nixpkgs.nixlore.dev>
-In-Reply-To: <439196@nixpkgs.nixlore.dev>
-References: <439196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ip2location-c: 8.6.1 -> 8.7.0
+Date: Tue, 02 Sep 2025 22:39:05 +0000
+Message-ID: <439510.r3178364922@nixpkgs.nixlore.dev>
+In-Reply-To: <439510@nixpkgs.nixlore.dev>
+References: <439510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439196#issuecomment-3247007160
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439510#pullrequestreview-3178364922
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uh, what happened?
+Approved.
 
-I thought nobody see this, so look at https://github.com/NixOS/nixpkgs/pull/439573
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
