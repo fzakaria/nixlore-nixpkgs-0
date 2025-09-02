@@ -1,15 +1,20 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/plymouth: Fix emergency / rescue mode.
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers.tomkoid: add github
 Date: Tue, 02 Sep 2025 07:57:39 +0000
-Message-ID: <439447.merged.1756799859@nixpkgs.nixlore.dev>
-In-Reply-To: <439447@nixpkgs.nixlore.dev>
-References: <439447@nixpkgs.nixlore.dev>
+Message-ID: <439450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439447
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1782471af14ea34111d24b94f15f23a36e3c001b.
+Bot-based backport to `release-25.05`, triggered by a label in #437480.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439450
+base-commit: eee3c7ba2523cd6c6a2c57744175798e87af16b2
