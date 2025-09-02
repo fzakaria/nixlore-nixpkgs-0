@@ -1,32 +1,31 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CI: block PRs targeting master which have too many rebuilds
-Date: Tue, 02 Sep 2025 16:50:33 +0000
-Message-ID: <439634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyssh: init at 0.2.0
+Date: Tue, 02 Sep 2025 16:54:14 +0000
+Message-ID: <439626.rc2316661043@nixpkgs.nixlore.dev>
+In-Reply-To: <439626.patch.f509d54658e5@nixpkgs.nixlore.dev>
+References: <439626@nixpkgs.nixlore.dev> <439626.patch.f509d54658e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439634
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439626#discussion_r2316661043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What it says on the tin: let's block PRs that rebuild too much of the world. 
+> diff --git a/pkgs/by-name/la/lazyssh/package.nix b/pkgs/by-name/la/lazyssh/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  postInstall = ''
+> +    mv $out/bin/cmd $out/bin/lazyssh
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Terminal-based SSH manager inspired by lazydocker and k9s - Written in go";
 
-We can do this through the use of either failing CI action, or a blocking :x: review comment that explains matters. I prefer the second option.
+Opinionated change
 
-# Rationale
-
-It's a problem for Hydra when there are too many rebuilds. (TODO: link to authoritative source as to why this is.) So we attempt to [have about 500 rebuilds](https://github.com/NixOS/nixpkgs/blob/33fc2d127bd01a827296eea8986a4acfa79c9256/CONTRIBUTING.md#changes-causing-mass-rebuilds) as the limit for a single PR to `master` in order to have a regular cadence of builds pushed to cache.nixos.org by Hydra.
-
-There are a few exceptions. The one I know about is the Linux kernel update process. (TODO: link authoritative source on that.)
-
-For PRs with more rebuilds than that, we use [the staging branch](https://github.com/NixOS/nixpkgs/blob/33fc2d127bd01a827296eea8986a4acfa79c9256/CONTRIBUTING.md#staging). Changes to the staging branch are usually less comprehensively tested, since very few folks have access to an idle build farm with sufficient compute to build everything.
-
-Changes are queued there until someone (usually @vcunat) makes a PR to merge things from `staging-next` into `master`. A special jobset on Hydra builds these, and the dedicated folks from the Staging channel monitor it and make targeted fixes directly against `staging-next`.
-
-# See also
-
-- https://github.com/NixOS/nixpkgs/issues/437208
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/439634
+```suggestion
+    description = "Terminal-based SSH manager";
+```
