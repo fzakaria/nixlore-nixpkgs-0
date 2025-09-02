@@ -1,55 +1,83 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "MultisampledNight" <contact@multisamplednight.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.licenses: add a few urls
-Date: Tue, 02 Sep 2025 21:12:34 +0000
-Message-ID: <439719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.licenses: add a few urls
+Date: Tue, 02 Sep 2025 21:12:35 +0000
+Message-ID: <439719.patch.b5adf866292d@nixpkgs.nixlore.dev>
+In-Reply-To: <439719@nixpkgs.nixlore.dev>
+References: <439719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439719/commits/b5adf866292dc3fd21d9389e1f4520838caa02cb
 X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More direct links allow finding the context more easily. Quite minor.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+More direct links allow finding the context more easily.
 ---
+ lib/licenses.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439719
-base-commit: 18b734d63b1651557df3cb54acde9866bd5a0001
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 4e42b57a4b13..c1fc3614fa26 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -77,6 +77,7 @@ lib.mapAttrs mkLicense (
+     afl3 = {
+       spdxId = "AFL-3.0";
+       fullName = "Academic Free License v3.0";
++      url = "https://rosenlaw.com/OSL3.0-explained.htm";
+     };
+ 
+     agpl3Only = {
+@@ -130,11 +131,13 @@ lib.mapAttrs mkLicense (
+     apple-psl20 = {
+       spdxId = "APSL-2.0";
+       fullName = "Apple Public Source License 2.0";
++      url = "https://opensource.apple.com/apsl/";
+     };
+ 
+     arphicpl = {
+       spdxId = "Arphic-1999";
+       fullName = "Arphic Public License";
++      url = "https://ftp.gnu.org/gnu/non-gnu/chinese-fonts-truetype/LICENSE";
+     };
+ 
+     artistic1 = {
+@@ -150,11 +153,13 @@ lib.mapAttrs mkLicense (
+     artistic2 = {
+       spdxId = "Artistic-2.0";
+       fullName = "Artistic License 2.0";
++      url = "https://www.perlfoundation.org/artistic-license-20.html";
+     };
+ 
+     asl20 = {
+       spdxId = "Apache-2.0";
+       fullName = "Apache License 2.0";
++      url = "https://www.apache.org/licenses/LICENSE-2.0";
+     };
+ 
+     bitstreamVera = {
+@@ -180,6 +185,7 @@ lib.mapAttrs mkLicense (
+     boost = {
+       spdxId = "BSL-1.0";
+       fullName = "Boost Software License 1.0";
++      url = "https://www.boost.org/LICENSE_1_0.txt";
+     };
+ 
+     beerware = {
+@@ -190,6 +196,7 @@ lib.mapAttrs mkLicense (
+     blueOak100 = {
+       spdxId = "BlueOak-1.0.0";
+       fullName = "Blue Oak Model License 1.0.0";
++      url = "https://blueoakcouncil.org/license/1.0.0";
+     };
+ 
+     bsd0 = {
+@@ -1143,6 +1150,7 @@ lib.mapAttrs mkLicense (
+     parity70 = {
+       spdxId = "Parity-7.0.0";
+       fullName = "Parity Public License 7.0.0";
++      url = "https://paritylicense.com/versions/7.0.0";
+     };
+ 
+     php301 = {
