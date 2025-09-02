@@ -1,27 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "poly2it" <poly2it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: fix build
-Date: Tue, 02 Sep 2025 17:53:37 +0000
-Message-ID: <438551.rc2316783265@nixpkgs.nixlore.dev>
-In-Reply-To: <438551.rc2316742650@nixpkgs.nixlore.dev>
-References: <438551@nixpkgs.nixlore.dev> <438551.rc2316742650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flashinfer: 0.2.14 -> 0.3.1
+Date: Tue, 02 Sep 2025 18:21:55 +0000
+Message-ID: <438056.c3246358535@nixpkgs.nixlore.dev>
+In-Reply-To: <438056@nixpkgs.nixlore.dev>
+References: <438056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438551#discussion_r2316783265
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438056#issuecomment-3246358535
+X-GitHub-Login: poly2it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix b/pkgs/development/python-modules/rapidocr-onnxruntime/default.nix
-> @@ -64,51 +63,62 @@ buildPythonPackage {
-> [...]
->  
->    postPatch = ''
-> -    mkdir -p rapidocr/models
-> +    mv setup_onnxruntime.py setup.py
-> +    mkdir -p rapidocr_onnxruntime/models
->  
-> -    ln -s ${models}/* rapidocr/models
-> +    ln -s ${models}/* rapidocr_onnxruntime/models
-
-I just take these code from 025ada7b755dd46cc774195bad087df8b14c0b4e.
+This doesn't build with CUDA.
