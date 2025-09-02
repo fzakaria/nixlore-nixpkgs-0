@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.smartthinq-sensors: 0.41.1 -> 0.41.2
-Date: Tue, 02 Sep 2025 16:46:46 +0000
-Message-ID: <439628.merged.1756831606@nixpkgs.nixlore.dev>
-In-Reply-To: <439628@nixpkgs.nixlore.dev>
-References: <439628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] liboprf: 0.8.0 -> 0.9.2; python313Packages.ble-serial: init at 3.0.0
+Date: Tue, 02 Sep 2025 16:47:33 +0000
+Message-ID: <439603.rc2316646698@nixpkgs.nixlore.dev>
+In-Reply-To: <439603.r3177385403@nixpkgs.nixlore.dev>
+References: <439603@nixpkgs.nixlore.dev> <439603.r3177385403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439628
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439603#discussion_r2316646698
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33fc2d127bd01a827296eea8986a4acfa79c9256.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11302,6 +11302,8 @@ with pkgs;
+>      pinentry = pinentry-curses;
+>    };
+>  
+> +  ble-serial = with python3Packages; toPythonApplication ble-serial;
+
+also, I believe the correct way to do this now is just to create an entry in `by-name/bl/ble-serial` with the same line. See https://github.com/NixOS/nixpkgs/pull/434619/files
