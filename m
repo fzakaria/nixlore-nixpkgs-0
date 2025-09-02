@@ -1,15 +1,17 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: 0.19.0 -> 0.19.1
-Date: Tue, 02 Sep 2025 17:07:47 +0000
-Message-ID: <439622.closed.1756832867@nixpkgs.nixlore.dev>
-In-Reply-To: <439622@nixpkgs.nixlore.dev>
-References: <439622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2025-08-06 -> 0-unstable-2025-08-29
+Date: Tue, 02 Sep 2025 17:08:53 +0000
+Message-ID: <439583.r3177446191@nixpkgs.nixlore.dev>
+In-Reply-To: <439583@nixpkgs.nixlore.dev>
+References: <439583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439622
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439583#pullrequestreview-3177446191
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
