@@ -1,15 +1,27 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: Requiring confirmation to leave fresh terminal
-Date: Tue, 02 Sep 2025 07:23:02 +0000
-Message-ID: <439385.c3244101119@nixpkgs.nixlore.dev>
-In-Reply-To: <439385@nixpkgs.nixlore.dev>
-References: <439385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: use `systemdLibs`, minor cleanup
+Date: Tue, 02 Sep 2025 07:26:05 +0000
+Message-ID: <439122.rc2315167647@nixpkgs.nixlore.dev>
+In-Reply-To: <439122.rc2314501801@nixpkgs.nixlore.dev>
+References: <439122@nixpkgs.nixlore.dev> <439122.rc2314501801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439385#issuecomment-3244101119
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439122#discussion_r2315167647
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have used kitty with shellIntegration with fish, bash and nushell and none of them cause the problem, are you sure you don't have any job running in the background as part of your prompt or something?
+> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+> @@ -164,52 +165,46 @@ stdenv.mkDerivation (finalPackage: rec {
+> [...]
+> +    ln -svf "$mount/bin/"* $bin/bin/
+> +
+> +    moveToOutput sbin/swapon "$swap"
+> +    moveToOutput sbin/swapoff "$swap"
+> +    prefix=$swap _moveSbin
+> +    ln -svf "$swap/bin/"* $bin/bin/
+> +  ''
+> +  # moveToOutput "lib/liblastlog2*" "$lastlog"
+
+I will take care of this during the day, no worries
