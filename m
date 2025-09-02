@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: Build with go 1.25
-Date: Mon, 01 Sep 2025 15:55:15 +0000
-Message-ID: <433687.c3242809762@nixpkgs.nixlore.dev>
-In-Reply-To: <433687@nixpkgs.nixlore.dev>
-References: <433687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clippy: fix cross linting
+Date: Tue, 02 Sep 2025 08:15:01 +0000
+Message-ID: <434028.rc2315287637@nixpkgs.nixlore.dev>
+In-Reply-To: <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev> <434028.patch.5c92e9254c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433687#issuecomment-3242809762
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#discussion_r2315287637
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So there is no real reason not to use the latest Go version to compile golangci, but not using the latest version does break linting in 1.25 based projects.
+> diff --git a/pkgs/development/compilers/rust/clippy-wrapper.nix b/pkgs/development/compilers/rust/clippy-wrapper.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +runCommand "${clippy-unwrapped.pname}-wrapper-${clippy-unwrapped.version}"
+> +  {
+> +    preferLocalBuild = true;
+> +    strictDeps = true;
+> +    inherit (clippy-unwrapped) outputs;
+> +
+> +    depsBuildBuild = [ makeWrapper ];
 
-The internals of the compiler sometimes change and that is not covered by that stability guarantee and golangci-lint pokes into some of them.
+Why not nativeBuildInputs like usual?
