@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eiffel-studio-bin: init into 19.05
-Date: Tue, 02 Sep 2025 13:13:35 +0000
-Message-ID: <438978.rc2316057138@nixpkgs.nixlore.dev>
-In-Reply-To: <438978.rc2314583536@nixpkgs.nixlore.dev>
-References: <438978@nixpkgs.nixlore.dev> <438978.rc2314583536@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wayfire_0.9.0_=E2=86=92_0.10.0?=
+Date: Tue, 02 Sep 2025 13:15:20 +0000
+Message-ID: <439031.c3245302206@nixpkgs.nixlore.dev>
+In-Reply-To: <439031@nixpkgs.nixlore.dev>
+References: <439031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438978#discussion_r2316057138
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439031#issuecomment-3245302206
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ei/eiffel-studio-bin/package.nix b/pkgs/by-name/ei/eiffel-studio-bin/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  build ? "103187",
-> +  libraries ? [ ],
-> +  platform ? "linux-x86-64",
-> +  version ? "19.05",
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "eiffelstudio-bin";
+> > > > I got it to build and run I dont have a config, so, we'll wait for review
+> > > 
+> > > 
+> > > what about firedecor? i had issues with it breaking MATE after i marked it as broken
+> > 
+> > 
+> > I don't even know what that is, so I have no clue lmao. Are you available over matrix?
+> 
+> never used it, will download
 
-Then we can replace the bin build with the source build unless there is a very compelling reason that we need both.
+kk, I'm available in the official channel, as well as over dm, my handle is in my profile.
