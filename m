@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.scmrepo: 3.5.1 -> 3.5.2, python313Packages.dvc: 3.61.0 -> 3.63.0
-Date: Tue, 02 Sep 2025 23:01:40 +0000
-Message-ID: <439722.merged.1756854100@nixpkgs.nixlore.dev>
-In-Reply-To: <439722@nixpkgs.nixlore.dev>
-References: <439722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.65.0 -> 0.66.0
+Date: Tue, 02 Sep 2025 23:01:52 +0000
+Message-ID: <439729.c3247060684@nixpkgs.nixlore.dev>
+In-Reply-To: <439729@nixpkgs.nixlore.dev>
+References: <439729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439729#issuecomment-3247060684
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12919e90cf83679b36c5c55e860bc68851e2ccf4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439729`
+Commit: `76dcb151e63696709ed27ff03243337e180d5c3f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trivy
