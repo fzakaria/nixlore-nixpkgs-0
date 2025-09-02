@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdb-pt-dump: 0-unstable-2024-04-01 -> test_binary_images_v1
-Date: Tue, 02 Sep 2025 20:45:38 +0000
-Message-ID: <439714.patch.9cc1bfac6c25@nixpkgs.nixlore.dev>
-In-Reply-To: <439714@nixpkgs.nixlore.dev>
-References: <439714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-admin-etkecc: 0.11.1-etke45 -> 0.11.1-etke46
+Date: Tue, 02 Sep 2025 20:47:58 +0000
+Message-ID: <439675.r3178081226@nixpkgs.nixlore.dev>
+In-Reply-To: <439675@nixpkgs.nixlore.dev>
+References: <439675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439714/commits/9cc1bfac6c254c586285aa8065dd45963049769c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439675#pullrequestreview-3178081226
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdb-pt-dump/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/gdb-pt-dump/default.nix b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-index 26bcc50a1c9f..04a6a4bf60f6 100644
---- a/pkgs/development/python-modules/gdb-pt-dump/default.nix
-+++ b/pkgs/development/python-modules/gdb-pt-dump/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage {
-   pname = "gdb-pt-dump";
--  version = "0-unstable-2024-04-01";
-+  version = "test_binary_images_v1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
