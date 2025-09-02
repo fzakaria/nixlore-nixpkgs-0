@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgeneral: 85 -> 86
-Date: Tue, 02 Sep 2025 20:06:50 +0000
-Message-ID: <439143.merged.1756843610@nixpkgs.nixlore.dev>
-In-Reply-To: <439143@nixpkgs.nixlore.dev>
-References: <439143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] vencord: 1.12.12 -> 1.12.13
+Date: Tue, 02 Sep 2025 20:09:48 +0000
+Message-ID: <439076.r3177959443@nixpkgs.nixlore.dev>
+In-Reply-To: <439076@nixpkgs.nixlore.dev>
+References: <439076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439143
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439076#pullrequestreview-3177959443
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 267e405bb2cf54ff9b4f571a1a30c294d1d802b3.
+Approved.
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
