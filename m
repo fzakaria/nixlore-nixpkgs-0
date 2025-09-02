@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.domainslib: 0.5.1 -> 0.5.2
-Date: Tue, 02 Sep 2025 07:37:58 +0000
-Message-ID: <439445.r3175260445@nixpkgs.nixlore.dev>
-In-Reply-To: <439445@nixpkgs.nixlore.dev>
-References: <439445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.78.3 -> 2.78.8
+Date: Tue, 02 Sep 2025 07:38:51 +0000
+Message-ID: <439423.r3175263042@nixpkgs.nixlore.dev>
+In-Reply-To: <439423@nixpkgs.nixlore.dev>
+References: <439423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439445#pullrequestreview-3175260445
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439423#pullrequestreview-3175263042
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This PR is pure harassment.
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
