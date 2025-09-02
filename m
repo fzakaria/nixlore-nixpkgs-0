@@ -1,24 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
-Date: Mon, 01 Sep 2025 22:20:11 +0000
-Message-ID: <433252.rc2314614252@nixpkgs.nixlore.dev>
-In-Reply-To: <433252.rc2314599498@nixpkgs.nixlore.dev>
-References: <433252@nixpkgs.nixlore.dev> <433252.rc2314599498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frigate: Add preCheckConfig
+Date: Tue, 02 Sep 2025 01:25:58 +0000
+Message-ID: <433539.c3243512488@nixpkgs.nixlore.dev>
+In-Reply-To: <433539@nixpkgs.nixlore.dev>
+References: <433539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2314614252
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433539#issuecomment-3243512488
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
-> @@ -33,7 +35,8 @@ stdenv.mkDerivation rec {
->        url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
->        hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
->      })
-> -  ];
-> +  ]
-> +  ++ lib.optional (withVtk && lib.versionOlder version "7.9.0") ./vtk-draw-conditional-glx.patch;
+`preCheckConfig` is based on prior art from the bird (as `preCheckConfig`) and nftables (as `preCheckRuleset`) modules. If we change here to `checkConfig.preCheck`, it would be backwards-incompatible but also somewhat inconsistent within Nixpkgs. Those are, afaik, the only two such usages within Nixpkgs (searching for `precheck`), so it wouldn’t be too much to change them to be consistent.
 
-If build123d do build on darwin platform, let's keep the patch unconditionally.
+However that would, of course, be backwards-incompatible there as well, and my concern is that there are *a lot* more `checkConfig` options, and if the precedent is to nest then anytime one needs something akin to `preCheckConfig` then a backwards-incompatible change needs to be made. The change could be done in a compatible way, I think, but I wonder if it’s worth it?
