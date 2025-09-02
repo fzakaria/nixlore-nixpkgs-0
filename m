@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ntpd-rs: 1.6.1 -> 1.6.2
-Date: Tue, 02 Sep 2025 21:49:22 +0000
-Message-ID: <439725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntpd-rs: 1.6.1 -> 1.6.2
+Date: Tue, 02 Sep 2025 21:49:23 +0000
+Message-ID: <439725.patch.391ceb505e83@nixpkgs.nixlore.dev>
+In-Reply-To: <439725@nixpkgs.nixlore.dev>
+References: <439725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439725/commits/391ceb505e83a2bbd1e8a410e8b602b697a6dd4a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #439498.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 52c7cdc37ca7854ff2e18758cb8d91c204a00302)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439725
-base-commit: 6c1bf89c1ff4ddb1994d12ae2afd91c7722c9a74
+ pkgs/by-name/nt/ntpd-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
+index 206116639cfd..f45e74a3ec40 100644
+--- a/pkgs/by-name/nt/ntpd-rs/package.nix
++++ b/pkgs/by-name/nt/ntpd-rs/package.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ntpd-rs";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pendulum-project";
+     repo = "ntpd-rs";
+     tag = "v${version}";
+-    hash = "sha256-1GnJFiptSzj5zI8IlcrFjwooujUM9ouzcIgghUEs518=";
++    hash = "sha256-X8nmfG7ZhtB4P6N0ku0Gc9xHOGJFeGTnB1WizZ2X1fk=";
+   };
+ 
+-  cargoHash = "sha256-Wk9KxNgIGDEIEYIl7O+3eamUHuBSBMxZgUob9FryuGI=";
++  cargoHash = "sha256-p3ryAggKR6ylCvaQ8M30OmLyGCL4bOYR/YwqNfAzcAg=";
+ 
+   nativeBuildInputs = [
+     pandoc
