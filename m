@@ -1,26 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] swiftPackages.*: build with the default LLVM version
-Date: Tue, 02 Sep 2025 05:05:38 +0000
-Message-ID: <439408.rc2314920241@nixpkgs.nixlore.dev>
-In-Reply-To: <439408.patch.2153141b5127@nixpkgs.nixlore.dev>
-References: <439408@nixpkgs.nixlore.dev> <439408.patch.2153141b5127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: interrupt test fails on x86_64-linux some of the time
+Date: Tue, 02 Sep 2025 05:06:18 +0000
+Message-ID: <439193.c3243794111@nixpkgs.nixlore.dev>
+In-Reply-To: <439193@nixpkgs.nixlore.dev>
+References: <439193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439408#discussion_r2314920241
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439193#issuecomment-3243794111
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-> @@ -714,14 +733,8 @@ stdenv.mkDerivation {
->      ln -s $lib/lib/swift $out/lib/swift
->  
->      # Swift has a separate resource root from Clang, but locates the Clang
-> -    # resource root via subdir or symlink. Provide a default here, but we also
-> -    # patch Swift to prefer NIX_CC if set.
-> -    #
-> -    # NOTE: We don't symlink directly here, because that'd add a run-time dep
-> -    # on the full Clang compiler to every Swift executable. The copy here is
-
-might be worth keeping this comment around?
+@philiptaron Per the label, this is a Darwin `stdenv` rebuild. Please revert.
