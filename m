@@ -1,50 +1,80 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "SudoWatson" <SudoWatson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-desktop: 2025.8.1 -> 2025.8.2
-Date: Tue, 02 Sep 2025 00:42:16 +0000
-Message-ID: <439384.patch.d1292fcdacdb@nixpkgs.nixlore.dev>
-In-Reply-To: <439384@nixpkgs.nixlore.dev>
-References: <439384@nixpkgs.nixlore.dev>
+Subject: kitty: Requiring confirmation to leave fresh terminal
+Date: Tue, 02 Sep 2025 00:44:32 +0000
+Message-ID: <439385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439384/commits/d1292fcdacdb07be36c9ace289371b0f907aca69
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439385
+X-GitHub-Login: SudoWatson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bitwarden/clients/compare/desktop-v2025.8.1...desktop-v2025.8.2
+### Nixpkgs version
 
-Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2025.8.2
+- Unstable (25.11)
+
+### Describe the bug
+
+Attempting to close Kitty window that is not running a command displays confirmation "Are you sure you want to close this OS Window? It is running: /bin/bash"
+
+### Steps to reproduce
+
+1. Open Kitty
+2. Close kitty via closing window
+3. See confirmation message
+
+### Expected behaviour
+
+Does not show confirmation message when no commands running
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Original issue on Kitty repo: https://github.com/kovidgoyal/kitty/issues/8940
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-56-generic, Linux Mint, 22 (Wilma), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.30.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/q3y16px26526ch2bn8hdyjz8sg1h679n-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+@tex @rvolosatovs @Luflosi @kashw2 @leiserfg 
+
 ---
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index c56bf98bcbb6..81ff4de7323a 100644
---- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -34,13 +34,13 @@ let
- in
- buildNpmPackage' rec {
-   pname = "bitwarden-desktop";
--  version = "2025.8.1";
-+  version = "2025.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "desktop-v${version}";
--    hash = "sha256-8meYZIJQFD2CAfB8DwFrcqkMx2lj2ZRZ7Vsaen+fXb4=";
-+    hash = "sha256-cYSzAdrUvZrYPQ01uPJ6I1yJvTQtdV2rV0GTF6yKVCk=";
-   };
- 
-   patches = [
-@@ -87,7 +87,7 @@ buildNpmPackage' rec {
-     "--ignore-scripts"
-   ];
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-LMUbwrJNW1f9PaxZIY/1QEextfHUizaTcEdPLRUFihM=";
-+  npmDepsHash = "sha256-1SDXXsfyJDMjg4v0i9jDh7Y7m6LXd0vW4g0vRLeDXD8=";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+EDIT: Removed references about only being an issue on "non-NixOS machines" as I've found that to no longer be true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439385
