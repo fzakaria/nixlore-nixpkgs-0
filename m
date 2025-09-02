@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.79 -> 0.80
-Date: Tue, 02 Sep 2025 08:23:44 +0000
-Message-ID: <439381.merged.1756801424@nixpkgs.nixlore.dev>
-In-Reply-To: <439381@nixpkgs.nixlore.dev>
-References: <439381@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bambu-studio_02.02.00.85_=E2=86=92_02.02.01?= =?utf-8?q?.60?=
+Date: Tue, 02 Sep 2025 08:23:53 +0000
+Message-ID: <439444.closed.1756801433@nixpkgs.nixlore.dev>
+In-Reply-To: <439444@nixpkgs.nixlore.dev>
+References: <439444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439381
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439444
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82af1612395add981c19d13e79ecfec569385f99.
+Closed.
