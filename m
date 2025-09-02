@@ -1,12 +1,12 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piv-agent: 0.23.0 -> 0.23.1
-Date: Tue, 02 Sep 2025 22:49:35 +0000
-Message-ID: <439515.r3178383504@nixpkgs.nixlore.dev>
-In-Reply-To: <439515@nixpkgs.nixlore.dev>
-References: <439515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 1.2.0 -> 1.2.1
+Date: Tue, 02 Sep 2025 22:57:23 +0000
+Message-ID: <439458.r3178393094@nixpkgs.nixlore.dev>
+In-Reply-To: <439458@nixpkgs.nixlore.dev>
+References: <439458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439515#pullrequestreview-3178383504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439458#pullrequestreview-3178393094
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
