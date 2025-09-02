@@ -1,21 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 9.1.1 -> 10.0.1
-Date: Tue, 02 Sep 2025 14:45:21 +0000
-Message-ID: <439511.c3245663787@nixpkgs.nixlore.dev>
-In-Reply-To: <439511@nixpkgs.nixlore.dev>
-References: <439511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/haskell/hydra-report: speed up with --no-instantiate
+Date: Tue, 02 Sep 2025 14:47:51 +0000
+Message-ID: <439495.c3245672976@nixpkgs.nixlore.dev>
+In-Reply-To: <439495@nixpkgs.nixlore.dev>
+References: <439495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439511#issuecomment-3245663787
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439495#issuecomment-3245672976
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I wrote this a few moments before it got merged :)
+The GHA runner will give us 4 cores anyway, so might as well use them. We do for Eval as well, and it works well. More probably doesn't make sense.
 
----
+On my machine:
+- 1 worker: ~3 minutes
+- 2 workers: 2:06
+- 3 workers: 1:34
+- 4 workers: 1:23
 
-VM test on `x86_64-linux` passes too, so that's good. Not sure what caused the "❌ nixpkgs-review failed".
-
-fyi @tebriel you can use the merge bot by commenting `@NixOS/nixpkgs-merge-bot merge` on PRs opened by `@r-ryantm` or a committer.
+I went with 3.
