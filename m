@@ -1,34 +1,28 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] parca-debuginfo: add `brancz`/`metalmatze` as maintainers, remove `jnsgruk`
-Date: Tue, 02 Sep 2025 10:50:13 +0000
-Message-ID: <439507.patch.1cabcf798da3@nixpkgs.nixlore.dev>
-In-Reply-To: <439507@nixpkgs.nixlore.dev>
-References: <439507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vunnel: 0.37.0 -> 0.38.0
+Date: Tue, 02 Sep 2025 10:50:58 +0000
+Message-ID: <439500.c3244812887@nixpkgs.nixlore.dev>
+In-Reply-To: <439500@nixpkgs.nixlore.dev>
+References: <439500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439507/commits/1cabcf798da35cb729aaa60bbdd8e2fb08fb98f2
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439500#issuecomment-3244812887
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parca-debuginfo/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/parca-debuginfo/package.nix b/pkgs/by-name/pa/parca-debuginfo/package.nix
-index 3b54ae93e021..ca69726aae46 100644
---- a/pkgs/by-name/pa/parca-debuginfo/package.nix
-+++ b/pkgs/by-name/pa/parca-debuginfo/package.nix
-@@ -27,7 +27,10 @@ buildGoModule rec {
-     changelog = "https://github.com/parca-dev/parca-debuginfo/releases/tag/v${version}";
-     homepage = "https://github.com/parca-dev/parca-debuginfo";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ jnsgruk ];
-+    maintainers = with lib.maintainers; [
-+      brancz
-+      metalmatze
-+    ];
-     platforms = lib.platforms.unix;
-     mainProgram = "parca-debuginfo";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439500`
+Commit: `3b03df2b2ef56fd45b879966143870fb5262fe8a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vunnel
+- vunnel.dist
