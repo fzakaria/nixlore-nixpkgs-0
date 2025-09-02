@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.typecode-libmagic: 21.5.31 -> 1.0.1
-Date: Tue, 02 Sep 2025 05:57:09 +0000
-Message-ID: <439430.patch.85d01de62752@nixpkgs.nixlore.dev>
-In-Reply-To: <439430@nixpkgs.nixlore.dev>
-References: <439430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tp_smapi: 0.44-unstable-2025-05-26 -> 0.45
+Date: Tue, 02 Sep 2025 06:02:16 +0000
+Message-ID: <439420.c3243889297@nixpkgs.nixlore.dev>
+In-Reply-To: <439420@nixpkgs.nixlore.dev>
+References: <439420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439430/commits/85d01de62752485e29fb481572b705ca8572272d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439420#issuecomment-3243889297
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/typecode/libmagic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typecode/libmagic.nix b/pkgs/development/python-modules/typecode/libmagic.nix
-index 170cf39df85a..a004e366b231 100644
---- a/pkgs/development/python-modules/typecode/libmagic.nix
-+++ b/pkgs/development/python-modules/typecode/libmagic.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage rec {
-   pname = "typecode-libmagic";
--  version = "21.5.31";
-+  version = "1.0.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "aboutcode-org";
-     repo = "scancode-plugins";
-     tag = "v${version}";
--    hash = "sha256-nGgFjp1N1IM/Sm4xLJw5WiZncc369/LqNcwFJBS1EQs=";
-+    hash = "sha256-5Wp2/yst+CscTYvVhlHu6pXjCHL4A4zYrciFly9+dFQ=";
-   };
- 
-   sourceRoot = "${src.name}/builtins/typecode_libmagic-linux";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439420`
+Commit: `8890d3b10bfe37f584436f219fa2310b83203e77`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- linuxKernel.packages.linux_5_10.tp_smapi
+- linuxKernel.packages.linux_5_15.tp_smapi
+- linuxKernel.packages.linux_5_4.tp_smapi
+- linuxKernel.packages.linux_6_1.tp_smapi
+- linuxPackages.tp_smapi (linuxKernel.packages.linux_6_12.tp_smapi)
+- linuxKernel.packages.linux_hardened.tp_smapi (linuxKernel.packages.linux_6_12_hardened.tp_smapi)
+- linuxPackages_latest.tp_smapi (linuxKernel.packages.linux_6_16.tp_smapi)
+- linuxKernel.packages.linux_6_6.tp_smapi
+- linuxPackages_latest-libre.tp_smapi (linuxKernel.packages.linux_latest_libre.tp_smapi)
+- linuxPackages-libre.tp_smapi (linuxKernel.packages.linux_libre.tp_smapi)
+- linuxPackages_lqx.tp_smapi (linuxKernel.packages.linux_lqx.tp_smapi)
+- linuxPackages_xanmod.tp_smapi (linuxKernel.packages.linux_xanmod.tp_smapi)
+- linuxPackages_xanmod_latest.tp_smapi (linuxKernel.packages.linux_xanmod_latest.tp_smapi, linuxPackages_xanmod_stable.tp_smapi)
+- linuxPackages_zen.tp_smapi (linuxKernel.packages.linux_zen.tp_smapi)
