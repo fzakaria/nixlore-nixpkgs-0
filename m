@@ -1,12 +1,12 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ulogd: 2.0.8 -> 2.0.9
-Date: Tue, 02 Sep 2025 10:06:11 +0000
-Message-ID: <438830.c3244667635@nixpkgs.nixlore.dev>
-In-Reply-To: <438830@nixpkgs.nixlore.dev>
-References: <438830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] umurmur: 0.3.0 -> 0.3.1
+Date: Tue, 02 Sep 2025 10:07:13 +0000
+Message-ID: <438828.c3244671075@nixpkgs.nixlore.dev>
+In-Reply-To: <438828@nixpkgs.nixlore.dev>
+References: <438828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438830#issuecomment-3244667635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438828#issuecomment-3244671075
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 438830`
-Commit: `849f6c5edeb87a46ef229d298fa1010bbbafd32a`
+Command: `nixpkgs-review pr 438828`
+Commit: `9a007c1f447456e3be2a160b6ea23cf2b5346022`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- ulogd
-- ulogd.doc
-- ulogd.man
+- umurmur
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- ulogd
-- ulogd.doc
-- ulogd.man
+- umurmur
