@@ -1,55 +1,40 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.nix_2_30: 2.30.2 -> 2.30.3
-Date: Tue, 02 Sep 2025 18:19:37 +0000
-Message-ID: <439669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.nix_2_30: 2.30.2 -> 2.30.3
+Date: Tue, 02 Sep 2025 18:19:38 +0000
+Message-ID: <439669.patch.eb274451a5b2@nixpkgs.nixlore.dev>
+In-Reply-To: <439669@nixpkgs.nixlore.dev>
+References: <439669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439669/commits/eb274451a5b2e6283e7cda34cee472e63c404b39
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/NixOS/nix/compare/refs/tags/2.30.2...refs/tags/2.30.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439669
-base-commit: 59a49e8d3e9f561dde331969bcd0c13c8438e623
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 0ce59e8467bb..640320c62bf0 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -151,14 +151,14 @@ lib.makeExtensible (
+       nix_2_29 = addTests "nix_2_29" self.nixComponents_2_29.nix-everything;
+ 
+       nixComponents_2_30 = nixDependencies.callPackage ./modular/packages.nix rec {
+-        version = "2.30.2";
++        version = "2.30.3";
+         inherit maintainers teams;
+         otherSplices = generateSplicesForNixComponents "nixComponents_2_30";
+         src = fetchFromGitHub {
+           owner = "NixOS";
+           repo = "nix";
+           tag = version;
+-          hash = "sha256-U46fAs+j2PfWWqP1zNi1odhnV4030SQ0RoEC8Eah1OQ=";
++          hash = "sha256-kBuwzMgIE9Tmve0Rpp+q+YCsE2mw9d62M/950ViWeJ0=";
+         };
+       };
+ 
