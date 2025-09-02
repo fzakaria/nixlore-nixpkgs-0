@@ -1,34 +1,38 @@
-From: "emilylange" <git@emilylange.de>
+From: "SteelPh0enix" <wojciech_olech@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromium: fix typo in `update.mjs`
+Subject: [PATCH 1/2] Updated stm32cubemx to 6.15.0
 Date: Tue, 02 Sep 2025 21:55:45 +0000
-Message-ID: <439726.patch.f887ecd37802@nixpkgs.nixlore.dev>
-In-Reply-To: <439726@nixpkgs.nixlore.dev>
-References: <439726@nixpkgs.nixlore.dev>
+Message-ID: <439727.patch.33a9a6b27ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <439727@nixpkgs.nixlore.dev>
+References: <439727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439726/commits/f887ecd3780205dfdfe36fdd0ad7427fe23d9508
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439727/commits/33a9a6b27ef280aba56617b85ddf7b2708d647ba
+X-GitHub-Login: SteelPh0enix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's committer, not commiter.
-
-Slipped through 9b4cbadf484fbc1af19349ff48cacfee6ff46fb6.
 ---
- pkgs/applications/networking/browsers/chromium/update.mjs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/st/stm32cubemx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/update.mjs b/pkgs/applications/networking/browsers/chromium/update.mjs
-index 838c07ae6814..9aab0753db78 100755
---- a/pkgs/applications/networking/browsers/chromium/update.mjs
-+++ b/pkgs/applications/networking/browsers/chromium/update.mjs
-@@ -153,7 +153,7 @@ async function get_gitiles_commit_date(base_url, rev) {
-   const response = await (await fetch(url)).text()
-   const json = JSON.parse(response.replace(`)]}'\n`, ''))
+diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
+index b8c9af298ff2..98c7ee39c83d 100644
+--- a/pkgs/by-name/st/stm32cubemx/package.nix
++++ b/pkgs/by-name/st/stm32cubemx/package.nix
+@@ -14,13 +14,13 @@ let
+   iconame = "STM32CubeMX";
+   package = stdenvNoCC.mkDerivation rec {
+     pname = "stm32cubemx";
+-    version = "6.14.0";
++    version = "6.15.0";
  
--  const date = new Date(json.commiter.time)
-+  const date = new Date(json.committer.time)
-   return date.toISOString().split("T")[0]
- }
+     src = fetchzip {
+       url = "https://sw-center.st.com/packs/resource/library/stm32cube_mx_v${
+         builtins.replaceStrings [ "." ] [ "" ] version
+       }-lin.zip";
+-      hash = "sha256-GOvoPyfPdQV/gjveuFpZjueTZD/BYuEWSHgQKBm3o3A=";
++      hash = "sha256-50P+/uvNH3NN1UN+T3RxGgR8QYBIgBDA56mAEU4BipI=";
+       stripRoot = false;
+     };
  
