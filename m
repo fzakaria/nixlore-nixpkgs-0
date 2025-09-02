@@ -1,15 +1,43 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "me-it-is" <me-it-is@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Collection of improvements for Grav CMS
-Date: Tue, 02 Sep 2025 17:44:35 +0000
-Message-ID: <439321.c3246251895@nixpkgs.nixlore.dev>
-In-Reply-To: <439321@nixpkgs.nixlore.dev>
-References: <439321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: fix gpu acceleration
+Date: Tue, 02 Sep 2025 17:45:04 +0000
+Message-ID: <439068.c3246253269@nixpkgs.nixlore.dev>
+In-Reply-To: <439068@nixpkgs.nixlore.dev>
+References: <439068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439321#issuecomment-3246251895
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439068#issuecomment-3246253269
+X-GitHub-Login: me-it-is
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but I don't use this. changes seem appropriate though. Would like to backport the x-xss-protection and php fixes to stable, and version fine to backport as long as there's no breaking changes.
+the way i did it was kinda jank but,
+
+1. clone https://github.com/Gold872/elastic-dashboard
+2. enter devshell
+```
+{
+  flutter,
+  mkShell,
+  jdk17,
+  gcc15,
+  python314,
+}:
+mkShell {
+  buildInputs = [
+    flutter
+    jdk17
+    python314
+  ];
+
+  stdenv.cc = gcc15;
+
+  shellHook = "zsh";
+}
+```
+3. run `flutter build web`
+4. run `cd build/web && python3 ./start_elastic.py`
+5. open another terminal and run `Ladybird http://localhost:5806/ `
+6. repeat step 5 till flutter decides to actually add the canvas (idk why this happens)
+it also only happens after futter automatically bumps some versions in pubspec.lock
