@@ -1,15 +1,15 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wayfire_0.9.0_=E2=86=92_0.10.0?=
-Date: Tue, 02 Sep 2025 08:10:43 +0000
-Message-ID: <439031.c3244262184@nixpkgs.nixlore.dev>
-In-Reply-To: <439031@nixpkgs.nixlore.dev>
-References: <439031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Tue, 02 Sep 2025 08:19:34 +0000
+Message-ID: <438686.merged.1756801174@nixpkgs.nixlore.dev>
+In-Reply-To: <438686@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439031#issuecomment-3244262184
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one issue i ran into when trying to tackle this is that firedecor won't build with wlroots 0.19. it's been abandoned by upstream. but removing it has side effects in MATE since there's references to it.
+Merged into master as 2c4cd11a9e45847f9194a5dbc6f5400634fb68aa.
