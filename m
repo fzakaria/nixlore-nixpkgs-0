@@ -1,116 +1,56 @@
-From: "MiyakoMeow" <110924386+MiyakoMeow@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jportaudio: init at 0-unstable-2026-02-13
-Date: Tue, 02 Sep 2025 18:41:20 +0000
-Message-ID: <439674.patch.1473e44d5c61@nixpkgs.nixlore.dev>
-In-Reply-To: <439674@nixpkgs.nixlore.dev>
-References: <439674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synapse-admin-etkecc: 0.11.1-etke45 -> 0.11.1-etke46
+Date: Tue, 02 Sep 2025 18:41:42 +0000
+Message-ID: <439675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439674/commits/1473e44d5c619d2a26e5f3c030890e8188015d06
-X-GitHub-Login: brightmeows
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439675
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jp/jportaudio/package.nix | 91 ++++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/jp/jportaudio/package.nix
+Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke46
+Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke45...v0.11.1-etke46
 
-diff --git a/pkgs/by-name/jp/jportaudio/package.nix b/pkgs/by-name/jp/jportaudio/package.nix
-new file mode 100644
-index 000000000000..d1c9ae3a5755
---- /dev/null
-+++ b/pkgs/by-name/jp/jportaudio/package.nix
-@@ -0,0 +1,91 @@
-+{
-+  lib,
-+  stdenv,
-+  pkgs,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "jportaudio";
-+  version = "0-unstable-2026-02-13";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "philburk";
-+    repo = "portaudio-java";
-+    rev = "d185a5322ecbe8bd209e14e7341fb73d0c7d2cc3";
-+    hash = "sha256-XG1bJm0hDSF4cE2OvQ5bvN8pmaKwIl9zDlsRCnTXnLc=";
-+  };
-+
-+  nativeBuildInputs = with pkgs; [
-+    cmake
-+    # Prefer Ninja-backed CMake builds if available
-+    # (falls back to Makefiles when ninja is absent)
-+    # Add ninja to leverage standard CMake hooks without manual make calls
-+    ninja
-+    gradle
-+    jdk
-+  ];
-+  buildInputs = with pkgs; [ portaudio ];
-+
-+  env = {
-+    JAVA_HOME = pkgs.jdk.home;
-+    GRADLE_HOME = pkgs.gradle;
-+  };
-+
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_TYPE=Release"
-+  ];
-+
-+  # Use standard CMake phases; run Gradle after native build via postBuild hook
-+  postBuild = ''
-+    : "${"cmakeBuildDir:=build"}"
-+    nativeLibDir="$PWD/native-libs"
-+    mkdir -p "$nativeLibDir"
-+    # Collect built native libraries from CMake build directory only
-+    if [ -d "$cmakeBuildDir" ]; then
-+      find "$cmakeBuildDir" -type f -name '*.so' -exec cp -v -n {} "$nativeLibDir/" \;
-+    fi
-+
-+    export GRADLE_USER_HOME="$(mktemp -d)"
-+    # Run Gradle from source root
-+    sourceRoot="$NIX_BUILD_TOP/source"
-+    ( cd "$sourceRoot" && gradle --no-daemon -Djava.library.path="$nativeLibDir" assemble )
-+  '';
-+
-+  # After CMake install, place built JARs into $out
-+  postInstall = ''
-+    : "${"cmakeBuildDir:=build"}"
-+    sourceRoot="$NIX_BUILD_TOP/source"
-+    mkdir -p "$out/share/java"
-+    if ls "$sourceRoot"/build/libs/*.jar >/dev/null 2>&1; then
-+      cp "$sourceRoot"/build/libs/*.jar "$out/share/java/"
-+    fi
-+
-+    # Ensure unversioned symlink exists if only versioned lib was installed by CMake
-+    if [ ! -e "$out/lib/libjportaudio.so" ]; then
-+      candidate=$(ls "$out"/lib/libjportaudio*.so* 2>/dev/null | sort -V | tail -n1 || true)
-+      ln -s "$(basename "$candidate")" "$out/lib/libjportaudio.so"
-+    fi
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version=branch"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Java wrapper for PortAudio audio library";
-+    homepage = "https://github.com/philburk/portaudio-java";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      MiyakoMeow
-+      ungeskriptet
-+    ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439675
+base-commit: f7f6c96ea7b6d29510edf1482d62f62b1c141090
