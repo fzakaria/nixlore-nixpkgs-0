@@ -1,61 +1,49 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tuned: 2.25.1 -> 2.26.0
-Date: Tue, 02 Sep 2025 21:58:43 +0000
-Message-ID: <439730.patch.96339f4520ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tuned: patch profile scripts
+Date: Tue, 02 Sep 2025 21:58:44 +0000
+Message-ID: <439730.patch.bfefde1afa28@nixpkgs.nixlore.dev>
 In-Reply-To: <439730@nixpkgs.nixlore.dev>
 References: <439730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439730/commits/96339f4520ba5ffeb6c1ec9702174b7f6f185eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439730/commits/bfefde1afa2840f793d4b7e384603af135f94feb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/redhat-performance/tuned/compare/v2.25.1...v2.26.0
-
-Changelog: https://github.com/redhat-performance/tuned/releases/tag/v2.26.0
-(cherry picked from commit 2bafc40b52729cdae8da2ba7565104adeb387480)
+(cherry picked from commit efe1fea3cd9eb9d47f22542a00423b939e25c148)
 ---
- pkgs/by-name/tu/tuned/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/tu/tuned/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/tu/tuned/package.nix b/pkgs/by-name/tu/tuned/package.nix
-index be327670daf8..d58ab8cbf71c 100644
+index d58ab8cbf71c..4a994a43c0f9 100644
 --- a/pkgs/by-name/tu/tuned/package.nix
 +++ b/pkgs/by-name/tu/tuned/package.nix
-@@ -24,7 +24,7 @@
+@@ -48,16 +48,19 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs .
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tuned";
--  version = "2.25.1";
-+  version = "2.26.0";
+     substituteInPlace tuned-gui.py tuned.service tuned/ppd/tuned-ppd.service \
+-      --replace-warn "/usr/sbin/" "$out/bin/"
+-
+-    substituteInPlace tuned-gui.py \
+-      --replace-warn "/usr/share/" "$out/share/"
++      --replace-fail "/usr/sbin/" "$out/bin/"
  
-   outputs = [
-     "out"
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "redhat-performance";
-     repo = "tuned";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MMyYMgdvoAIeLCqUZMoQYsYYbgkXku47nZWq2aowPFg=";
-+    hash = "sha256-tqr8o4rRhN75hXCdsIhFedfWvicmlIFuZjBNKLQgimQ=";
-   };
+     substituteInPlace tuned-gui.desktop \
+-      --replace-warn "/usr/sbin/tuned-gui" "tuned-gui"
++      --replace-fail "/usr/sbin/tuned-gui" "tuned-gui"
  
-   patches = [
-@@ -82,15 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+     substituteInPlace experiments/powertop2tuned.py \
+-      --replace-warn "/usr/sbin/powertop" "${lib.getExe powertop}"
++      --replace-fail "/usr/sbin/powertop" "${lib.getExe powertop}"
++
++    substituteInPlace \
++      tuned/{gtk/tuned_dialog.py,consts.py} tuned-gui.py tuned-adm.bash \
++      $(find profiles/ -type f -executable -name '*.sh') \
++      --replace-warn "/usr/share" "$out/share" \
++      --replace-warn "/usr/lib" "$out/lib"
+   '';
  
-   makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-     "PREFIX="
- 
--    "DATADIR=/share"
--    "DESTDIR=${placeholder "out"}"
--    "KERNELINSTALLHOOKDIR=/lib/kernel/install.d"
-     "PYTHON=${lib.getExe python3Packages.python}"
-     "PYTHON_SITELIB=/${python3Packages.python.sitePackages}"
-     "TMPFILESDIR=/lib/tmpfiles.d"
--    "TUNED_PROFILESDIR=/lib/tuned/profile"
-     "UNITDIR=/lib/systemd/system"
-   ];
- 
+   strictDeps = true;
