@@ -1,19 +1,19 @@
-From: "szkiba" <szkiba@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: 1.1.2 -> 1.1.3
-Date: Tue, 02 Sep 2025 08:21:13 +0000
-Message-ID: <438565.r3175410963@nixpkgs.nixlore.dev>
-In-Reply-To: <438565@nixpkgs.nixlore.dev>
-References: <438565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CONTRIBUTING: review and merge conventions
+Date: Tue, 02 Sep 2025 08:21:34 +0000
+Message-ID: <438686.c3244307867@nixpkgs.nixlore.dev>
+In-Reply-To: <438686@nixpkgs.nixlore.dev>
+References: <438686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438565#pullrequestreview-3175410963
-X-GitHub-Login: szkiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438686#issuecomment-3244307867
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the feedback and constructive discussion everyone!
 
-LGTM
+Now the question is how well the transition period works: Obviously older review comments have not been made with these rules in mind. Also, going forward, not everyone knows about this, yet.
 
-Reviewed-by: szkiba <szkiba@users.noreply.github.com>
+Should we do some kind of announcement to make it easier to see? Maybe a pinned issue? Or maybe even... pinging all committers in here and then locking the thread?
