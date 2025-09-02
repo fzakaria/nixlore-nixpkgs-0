@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-typha: 3.30.2 -> 3.30.3
-Date: Tue, 02 Sep 2025 19:33:02 +0000
-Message-ID: <439698.patch.d13fb30e09b9@nixpkgs.nixlore.dev>
-In-Reply-To: <439698@nixpkgs.nixlore.dev>
-References: <439698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 1.92.40 -> 1.92.42
+Date: Tue, 02 Sep 2025 19:34:30 +0000
+Message-ID: <439651.c3246550748@nixpkgs.nixlore.dev>
+In-Reply-To: <439651@nixpkgs.nixlore.dev>
+References: <439651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439698/commits/d13fb30e09b9978b604f4d654b561f662dbc94d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439651#issuecomment-3246550748
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 7f88ab6e6dd4..caa60413028a 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -14,16 +14,16 @@ builtins.mapAttrs
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "3.30.2";
-+      version = "3.30.3";
- 
-       src = fetchFromGitHub {
-         owner = "projectcalico";
-         repo = "calico";
-         rev = "v${version}";
--        hash = "sha256-UvHrCA/1n9dklcMY1AfNNW5/TtxVdmwmQb2DHEBFZhA=";
-+        hash = "sha256-Z2kYUak/zzO0IsKQyQ6sb3UD4QUZ9+9vGGVfl4qdPF8=";
-       };
- 
--      vendorHash = "sha256-Cp1Eo8Xa4c0o5l6/p+pyHa/t3jMUpgUDDXEAKwS6aCE=";
-+      vendorHash = "sha256-C9sge+xNTsW30PF2wJhRUNI1YEmXInD+xcboCtcC9kc=";
- 
-       inherit doCheck subPackages;
- 
+@ofborg eval
