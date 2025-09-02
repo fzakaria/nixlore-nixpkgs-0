@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crewai: init at 0.175.0
-Date: Tue, 02 Sep 2025 11:23:06 +0000
-Message-ID: <439443.rc2315784632@nixpkgs.nixlore.dev>
-In-Reply-To: <439443.patch.20f113f1b194@nixpkgs.nixlore.dev>
-References: <439443@nixpkgs.nixlore.dev> <439443.patch.20f113f1b194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] why3find: init at 1.2.0
+Date: Tue, 02 Sep 2025 11:23:55 +0000
+Message-ID: <439428.rc2315786172@nixpkgs.nixlore.dev>
+In-Reply-To: <439428.rc2315585364@nixpkgs.nixlore.dev>
+References: <439428@nixpkgs.nixlore.dev> <439428.rc2315585364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439443#discussion_r2315784632
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439428#discussion_r2315786172
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-> @@ -0,0 +1,381 @@
+> diff --git a/pkgs/by-name/wh/why3find/package.nix b/pkgs/by-name/wh/why3find/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    tomli-w
-> +    uv
-> +  ];
+> +}:
 > +
-> +  pythonImportsCheck = [ "crewai" ];
+> +with ocamlPackages;
+> +buildDunePackage {
+> +  pname = "why3find";
+> +  version = "1.2.0";
 > +
-> +  disabledTestPaths = [
-> +    # Ignore tests that require {mem0, chromadb, qdrant, telemetry, security, test_agent}
+> +  src = fetchurl {
 
-You don't explain why though.
+No, this is a bad idea.
