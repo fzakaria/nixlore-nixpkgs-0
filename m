@@ -1,34 +1,40 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: Allow users to set nativeInstallCheckInputs and installCheckInputs
-Date: Tue, 02 Sep 2025 17:55:31 +0000
-Message-ID: <439663.patch.4241178a620a@nixpkgs.nixlore.dev>
-In-Reply-To: <439663@nixpkgs.nixlore.dev>
-References: <439663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_29: 2.29.1 -> 2.29.2
+Date: Tue, 02 Sep 2025 17:59:18 +0000
+Message-ID: <439650.c3246297774@nixpkgs.nixlore.dev>
+In-Reply-To: <439650@nixpkgs.nixlore.dev>
+References: <439650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439663/commits/4241178a620a5a55d32dcfb90a39a24816b6a5ac
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439650#issuecomment-3246297774
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to make consistent with the rest of nixpkgs
----
- pkgs/development/interpreters/python/mk-python-derivation.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index e634df7a1e96..eb8e76101c49 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -377,8 +377,8 @@ let
-       # Python packages don't have a checkPhase, only an installCheckPhase
-       doCheck = false;
-       doInstallCheck = attrs.doCheck or true;
--      nativeInstallCheckInputs = nativeCheckInputs;
--      installCheckInputs = checkInputs;
-+      nativeInstallCheckInputs = nativeCheckInputs ++ attrs.nativeInstallCheckInputs or [ ];
-+      installCheckInputs = checkInputs ++ attrs.installCheckInputs or [ ];
- 
-       inherit dontWrapPythonPrograms;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439650 --package nixVersions.nix_2_29.tests`
+Commit: `aaaf7ce1fa21df1478c71c5e96850bce76567694`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- nixVersions.nix_2_29.tests.misc
+- nixVersions.nix_2_29.tests.nixStatic
+- nixVersions.nix_2_29.tests.nixStatic.dev (nixVersions.nix_2_29.tests.nixStatic.dev.dev, nixVersions.nix_2_29.tests.nixStatic.dev.doc, nixVersions.nix_2_29.tests.nixStatic.dev.man)
+- nixVersions.nix_2_29.tests.nixStatic.doc (nixVersions.nix_2_29.tests.nixStatic.doc.dev, nixVersions.nix_2_29.tests.nixStatic.doc.doc, nixVersions.nix_2_29.tests.nixStatic.doc.man)
+- nixVersions.nix_2_29.tests.nixStatic.man (nixVersions.nix_2_29.tests.nixStatic.man.dev, nixVersions.nix_2_29.tests.nixStatic.man.doc, nixVersions.nix_2_29.tests.nixStatic.man.man)
+- nixVersions.nix_2_29.tests.nixi686
+- nixVersions.nix_2_29.tests.nixi686.dev (nixVersions.nix_2_29.tests.nixi686.dev.dev, nixVersions.nix_2_29.tests.nixi686.dev.doc, nixVersions.nix_2_29.tests.nixi686.dev.man)
+- nixVersions.nix_2_29.tests.nixi686.doc (nixVersions.nix_2_29.tests.nixi686.doc.dev, nixVersions.nix_2_29.tests.nixi686.doc.doc, nixVersions.nix_2_29.tests.nixi686.doc.man)
+- nixVersions.nix_2_29.tests.nixi686.man (nixVersions.nix_2_29.tests.nixi686.man.dev, nixVersions.nix_2_29.tests.nixi686.man.doc, nixVersions.nix_2_29.tests.nixi686.man.man)
+- nixVersions.nix_2_29.tests.nixpkgs-lib
+- nixVersions.nix_2_29.tests.pkg-config
+- nixVersions.nix_2_29.tests.simpleUefiSystemdBoot
+- nixVersions.nix_2_29.tests.srcVersion
+- nixVersions.nix_2_29.tests.upgrade
