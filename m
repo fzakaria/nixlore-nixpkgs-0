@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmsynth: drop
-Date: Tue, 02 Sep 2025 09:16:02 +0000
-Message-ID: <439238.c3244492669@nixpkgs.nixlore.dev>
-In-Reply-To: <439238@nixpkgs.nixlore.dev>
-References: <439238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: use `systemdLibs`, minor cleanup
+Date: Tue, 02 Sep 2025 09:17:23 +0000
+Message-ID: <439122.rc2315454726@nixpkgs.nixlore.dev>
+In-Reply-To: <439122.rc2314501801@nixpkgs.nixlore.dev>
+References: <439122@nixpkgs.nixlore.dev> <439122.rc2314501801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439238#issuecomment-3244492669
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439122#discussion_r2315454726
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems our `lvtk` no longer installs the UI stuff. But that project too is mostly dead upstream...
+> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+> @@ -164,52 +165,46 @@ stdenv.mkDerivation (finalPackage: rec {
+> [...]
+> +    ln -svf "$mount/bin/"* $bin/bin/
+> +
+> +    moveToOutput sbin/swapon "$swap"
+> +    moveToOutput sbin/swapoff "$swap"
+> +    prefix=$swap _moveSbin
+> +    ln -svf "$swap/bin/"* $bin/bin/
+> +  ''
+> +  # moveToOutput "lib/liblastlog2*" "$lastlog"
+
+I pushed a new commit, please let me know if this is OK
