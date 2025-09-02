@@ -1,24 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle{,_7,_8,_9}{,-unwrapped}: remove callPackage from all-packages.nix
-Date: Tue, 02 Sep 2025 00:41:25 +0000
-Message-ID: <436358.rc2314695326@nixpkgs.nixlore.dev>
-In-Reply-To: <436358.rc2296608212@nixpkgs.nixlore.dev>
-References: <436358@nixpkgs.nixlore.dev> <436358.rc2296608212@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop-bin: deprecate?
+Date: Tue, 02 Sep 2025 07:22:34 +0000
+Message-ID: <436458.c3244099839@nixpkgs.nixlore.dev>
+In-Reply-To: <436458@nixpkgs.nixlore.dev>
+References: <436458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436358#discussion_r2314695326
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436458#issuecomment-3244099839
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -219,119 +317,28 @@ rec {
->          // meta;
->      });
->  
-> +  # Calls the generated Gradle package with default arguments.
-> +  gen' = args: callPackage (gen args) { };
-> +in
+Regarding the deprecation of `signal-destop-bin`: A friend told me that upstream does not want / discourages users from using third party builds of signal. If true, that might be a valid reason to keep signal-desktop-bin around for those who want to follow this suggestion.
 
-I thought about this but have to think about the transformation a little more. Probably would be a separate PR.
+However, I didn't find a source for this from the signal project. Am I just bad at searching, or is this more of an urban myth?
