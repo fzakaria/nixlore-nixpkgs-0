@@ -1,28 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 6.0.2 -> 6.1.1, update forks
-Date: Tue, 02 Sep 2025 16:02:22 +0000
-Message-ID: <437129.c3245942109@nixpkgs.nixlore.dev>
-In-Reply-To: <437129@nixpkgs.nixlore.dev>
-References: <437129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] onnxruntime: 1.22.0 -> 1.22.2
+Date: Tue, 02 Sep 2025 16:37:55 +0000
+Message-ID: <437307.c3246054937@nixpkgs.nixlore.dev>
+In-Reply-To: <437307@nixpkgs.nixlore.dev>
+References: <437307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437129#issuecomment-3245942109
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307#issuecomment-3246054937
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437129`
-Commit: `d1ebf90b793c2bca493ec94875bebc2e70a1997a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- materialgram
-- telegram-desktop
+The failure I observed seems to be flaky, was able to build successfully on a retry.
