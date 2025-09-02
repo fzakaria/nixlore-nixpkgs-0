@@ -1,47 +1,31 @@
-From: "Defelo" <mail@defelo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-admin-etkecc: 0.11.1-etke45 -> 0.11.1-etke46
-Date: Tue, 02 Sep 2025 21:15:35 +0000
-Message-ID: <439720.patch.298b99df71b6@nixpkgs.nixlore.dev>
-In-Reply-To: <439720@nixpkgs.nixlore.dev>
-References: <439720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.habiticalib: 0.4.2 -> 0.4.4
+Date: Tue, 02 Sep 2025 21:22:02 +0000
+Message-ID: <439562.c3246826215@nixpkgs.nixlore.dev>
+In-Reply-To: <439562@nixpkgs.nixlore.dev>
+References: <439562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439720/commits/298b99df71b6b89bbea2cc99eb178a94b95eb70d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439562#issuecomment-3246826215
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke46
-Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke45...v0.11.1-etke46
-(cherry picked from commit 3dac25ef77886897bf6eecea0b5d2eb9a6a3450b)
----
- pkgs/by-name/sy/synapse-admin-etkecc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-index 4bb6743d2470..d10e750ba484 100644
---- a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-+++ b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "synapse-admin-etkecc";
--  version = "0.11.1-etke45";
-+  version = "0.11.1-etke46";
- 
-   src = fetchFromGitHub {
-     owner = "etkecc";
-     repo = "synapse-admin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LlwNVlgZl5O9paEGem68FbzAPOfXlLTxZ865vR7qPR8=";
-+    hash = "sha256-jRz4yST/Uqo2lLNKU/5vtP9pw3kLtgi3Btq5LxO2xOA=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-7eSQQdcJkBIbG/0cj0uh02Day+4ph6LMQGIaMPqjpdk=";
-+    hash = "sha256-E9ukVprsM6GAUuWw+5l4PoYQc9VoDh1YgtpCRmCCam0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439562`
+Commit: `dd944b926ece8248c1255f7e45c56e45f03af22c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.habitica
+- python312Packages.habiticalib
+- python312Packages.habiticalib.dist
+- python313Packages.habiticalib
+- python313Packages.habiticalib.dist
