@@ -1,51 +1,21 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-sentry-datasource: fix zipHash
-Date: Tue, 02 Sep 2025 14:44:12 +0000
-Message-ID: <439550.c3245659548@nixpkgs.nixlore.dev>
-In-Reply-To: <439550@nixpkgs.nixlore.dev>
-References: <439550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 9.1.1 -> 10.0.1
+Date: Tue, 02 Sep 2025 14:45:21 +0000
+Message-ID: <439511.c3245663787@nixpkgs.nixlore.dev>
+In-Reply-To: <439511@nixpkgs.nixlore.dev>
+References: <439511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439550#issuecomment-3245659548
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439511#issuecomment-3245663787
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 439550`
-Commit: [`7cdb5002b174d9b0da52aa51a78495fee09f5bd8`](https://github.com/NixOS/nixpkgs/commit/7cdb5002b174d9b0da52aa51a78495fee09f5bd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7cdb5002b174d9b0da52aa51a78495fee09f5bd8..pull/439550/head))
-Merge: [`56bd3860430f7cd14e3c50b2349335b91bf5b30b`](https://github.com/NixOS/nixpkgs/commit/56bd3860430f7cd14e3c50b2349335b91bf5b30b)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17406753806
+Note: I wrote this a few moments before it got merged :)
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+VM test on `x86_64-linux` passes too, so that's good. Not sure what caused the "❌ nixpkgs-review failed".
 
-- grafanaPlugins.grafana-sentry-datasource
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- grafanaPlugins.grafana-sentry-datasource
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- grafanaPlugins.grafana-sentry-datasource
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- grafanaPlugins.grafana-sentry-datasource
+fyi @tebriel you can use the merge bot by commenting `@NixOS/nixpkgs-merge-bot merge` on PRs opened by `@r-ryantm` or a committer.
