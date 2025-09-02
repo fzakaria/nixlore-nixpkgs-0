@@ -1,13 +1,13 @@
-From: "lortane" <lortane@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vital: add desktop entry, set license to unfree
-Date: Mon, 01 Sep 2025 11:48:37 +0000
-Message-ID: <433015.closed.1756727317@nixpkgs.nixlore.dev>
-In-Reply-To: <433015@nixpkgs.nixlore.dev>
-References: <433015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-discovery: 1.30.0 -> 2.0.2
+Date: Tue, 02 Sep 2025 07:45:02 +0000
+Message-ID: <433039.closed.1756799102@nixpkgs.nixlore.dev>
+In-Reply-To: <433039@nixpkgs.nixlore.dev>
+References: <433039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433015
-X-GitHub-Login: lortane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433039
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
