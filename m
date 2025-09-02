@@ -1,87 +1,70 @@
 From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pixelmatch: init at 0.3.0
-Date: Tue, 02 Sep 2025 12:32:52 +0000
-Message-ID: <439528.patch.2aa4bd6d50a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] folium: fix tests
+Date: Tue, 02 Sep 2025 12:32:53 +0000
+Message-ID: <439528.patch.3fc9b782ef7f@nixpkgs.nixlore.dev>
 In-Reply-To: <439528@nixpkgs.nixlore.dev>
 References: <439528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528/commits/2aa4bd6d50a6293e972883ddbdd9e546a17440d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528/commits/3fc9b782ef7f0ab9adeaa3c87a1cb21b13a05180
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pixelmatch/default.nix     | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/pixelmatch/default.nix
+ pkgs/development/python-modules/folium/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
-new file mode 100644
-index 000000000000..03bf5db92d6d
---- /dev/null
-+++ b/pkgs/development/python-modules/pixelmatch/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchgit,
-+  pillow,
-+  poetry-core,
-+  pytestCheckHook,
-+  pytest-benchmark,
-+  pythonOlder,
-+}:
-+let
-+  owner = "whtsky";
-+  repo = "pixelmatch-py";
-+in
-+buildPythonPackage rec {
-+  pname = "pixelmatch";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchgit {
-+    url = "https://github.com/whtsky/pixelmatch-py.git";
-+    tag = "v${version}";
-+    hash = "sha256-xq0LT7v83YRz0baw24iDXiuUxiNPMEsiZNIewsH3JPw=";
-+    fetchLFS = true;
-+  };
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  nativeCheckInputs = [
-+    pillow
-+    pytest-benchmark
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pixelmatch" ];
-+
-+  meta = {
-+    description = "A pixel-level image comparison library";
-+    homepage = "https://github.com/whtsky/pixelmatch-py";
-+    changelog = "https://github.com/whtsky/pixelmatch-py/tree/v${version}#changelog";
-+    license = with lib.licenses; [ isc ];
-+    teams = [ lib.teams.geospatial ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f0135c1ca6d..df4308216d36 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11853,6 +11853,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
+index a63d9626fb87..0527ca262007 100644
+--- a/pkgs/development/python-modules/folium/default.nix
++++ b/pkgs/development/python-modules/folium/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+-  branca,
+   buildPythonPackage,
++  branca,
+   fetchFromGitHub,
+   geodatasets,
+   geopandas,
+@@ -10,6 +10,7 @@
+   numpy,
+   pandas,
+   pillow,
++  pixelmatch,
+   pytestCheckHook,
+   pythonOlder,
+   requests,
+@@ -52,16 +53,16 @@ buildPythonPackage rec {
+     nbconvert
+     pandas
+     pillow
++    pixelmatch
+     pytestCheckHook
++    selenium
+   ];
  
-   pixel-ring = callPackage ../development/python-modules/pixel-ring { };
+   disabledTests = [
+     # Tests require internet connection
+-    "test__repr_png_is_bytes"
+-    "test_geojson"
+-    "test_heat_map_with_weights"
+     "test_json_request"
+-    "test_notebook"
++    # no selenium driver
++    "test__repr_png_is_bytes"
+     "test_valid_png_size"
+     "test_valid_png"
+     # pooch tries to write somewhere it can, and geodatasets does not give us an env var to customize this.
+@@ -69,7 +70,8 @@ buildPythonPackage rec {
+   ];
  
-+  pixelmatch = callPackage ../development/python-modules/pixelmatch { };
-+
-   pizzapi = callPackage ../development/python-modules/pizzapi { };
+   disabledTestPaths = [
+-    # Import issue with selenium.webdriver.common.fedcm
++    # Selenium cannot find chrome driver, even with chromedriver package
++    "tests/snapshots/test_snapshots.py"
+     "tests/selenium"
+   ];
  
-   pjsua2 =
