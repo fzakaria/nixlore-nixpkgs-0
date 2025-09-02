@@ -1,77 +1,27 @@
-From: "jthoward64-lexcelon" <jthoward64-lexcelon@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: swaync: Freeze on Nvidia driver 580
-Date: Tue, 02 Sep 2025 18:43:02 +0000
-Message-ID: <439677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.55 -> 0.16.57
+Date: Tue, 02 Sep 2025 18:45:24 +0000
+Message-ID: <439633.c3246423835@nixpkgs.nixlore.dev>
+In-Reply-To: <439633@nixpkgs.nixlore.dev>
+References: <439633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439677
-X-GitHub-Login: jthoward64-lexcelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439633#issuecomment-3246423835
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Swaync hangs and stops accepting notifications on recent Nvidia drivers, see [swaync#619](https://github.com/ErikReider/SwayNotificationCenter/issues/619#issuecomment-3194545951).
-
-### Steps to reproduce
-
-1. Install swaync on a system running driver 580.76.05
-2. Run notify-send and wait for the notification to fade out
-3. Run notify-send a second time
-
-### Expected behaviour
-
-Swaync doesn't freeze
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-Upstream doesn't have a workable fix for this issue so I was wondering if the nixpkg could (when Nvidia 580 is installed) add the needed environment variables to the wrapper `GSK_RENDERER=gl GTK_DISABLE_VULKAN=1`.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.0-zen1, NixOS, 25.11 (Xantusia), 25.11.20250815.32f313e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/amab8crkp25ncy8q6qxvi9jrws3ak63d-source`
-
-### Notify maintainers
-
-@berbiche @PedroHLC
+Command: `nixpkgs-review pr 439633`
+Commit: `e78d474d695ff136473669c1a82a6553669c0aab`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/439677
+- tigerbeetle
