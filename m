@@ -1,101 +1,69 @@
-From: "jarkad" <jarkad@users.noreply.github.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/atop: atopgpud ERROR: Shared lib 'libnvidia-ml' probably not installed!
-Date: Tue, 02 Sep 2025 17:47:11 +0000
-Message-ID: <439661@nixpkgs.nixlore.dev>
+Subject: vscode-runner: SQLite3 required
+Date: Tue, 02 Sep 2025 17:51:33 +0000
+Message-ID: <439662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439661
-X-GitHub-Login: jarkad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439662
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.11)
+- Stable (25.05)
 
 ### Describe the bug
 
-When I set `programs.atop.atopgpu.enable = true;`, `atopgpu.service` fails to start, because it cannot find `libnvidia-ml.so`.
+Hi, when the vscode-runner package is installed the system will from time to time show a System Notifications popup informing about a "VS Code Runner: SQLite 3 Error" stating that it requires the sqlite3 package to read the VSCode database file. This appears to be caused by some background task, as it is not related to any direct user action and just pops up by its own when. Even when the computer is just left idle for a few hours.
 
 ### Steps to reproduce
 
-1. add to `configuration.nix` the following:
-   ```
-     programs.atop = {
-       enable = true;
-       atopgpu.enable = true;
-     };
-   ```
-2. `nixos-rebuild test`
-3. `systemctl status atopgpu`
+1. Install the vscode-runner package
+2. Wait for multiple hours while logged in on the desktop (or do things, but waiting is enough, just ensure the system doesn't go into standby or lock the screen though).
 
 ### Expected behaviour
 
-The atopgpu dæmon should run.
+No error popup
 
 ### Screenshots
 
-_No response_
+https://github.com/user-attachments/assets/7587d35d-9aa4-4a22-96fe-7649a6da964e
 
 ### Relevant log output
-
 ```console
-$ systemctl status atopgpu.service 
-● atopgpu.service - Atop GPU stats daemon
-     Loaded: loaded (/etc/systemd/system/atopgpu.service; enabled; preset: ignored)
-    Drop-In: /nix/store/qh64wspyd1c8q2dwc9s4xd0wg2sj11bs-system-units/atopgpu.service.d
-             └─overrides.conf
-     Active: active (exited) since Tue 2025-09-02 19:04:46 CEST; 32min ago
- Invocation: 6b837ddebdab441c88d36cc4b6ebd288
-       Docs: man:atopgpud(8)
-    Process: 2198 ExecStart=/nix/store/j864y3p0sb1b88xpiycq8zvccg3052sg-atop-2.12.0/bin/atopgpud (code=exited, status=0/SUCCESS)
-   Main PID: 2198 (code=exited, status=0/SUCCESS)
-         IP: 0B in, 0B out
-         IO: 25.4M read, 0B written
-   Mem peak: 23M
-        CPU: 116ms
 
-Sep 02 19:04:46 lap systemd[1]: Starting Atop GPU stats daemon...
-Sep 02 19:04:46 lap .atopgpud-wrapp[2198]: atopgpud ERROR: Shared lib 'libnvidia-ml' probably not installed!
-Sep 02 19:04:46 lap systemd[1]: Finished Atop GPU stats daemon.
 ```
-
 ### Additional context
 
-This appears to be a repeat of #209416. Strangely, it was already fixed by #209505, but I cannot find its commits in history of `pkgs/development/python-modules/pynvml/default.nix`. It appears that `master` branch was hard-reset at some point, losing that PR in process. I suspect that re-applying that PR should fix the error.
+_No response_
 
 ### System metadata
 
+this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
+  /nix/store/p2mnji2cdxgf6h27hlqzqf7g8f9bqfsi-stdenv-linux
+copying path '/nix/store/p2mnji2cdxgf6h27hlqzqf7g8f9bqfsi-stdenv-linux' from 'https://cache.nixos.org'...
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.41, NixOS, 25.11 (Xantusia), 25.11.20250810.85dbfc7`
+ - host os: `Linux 6.16.4, NixOS, 25.05 (Warbler), 25.05.809186.b4c2c57c31e6`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.3
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/u/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/u/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/u/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/u/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/u/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/jangvcv2iqb6h7dglkp4z4bshnnb47pb-lix-2.91.3/share`
- - nixpkgs: `/nix/store/slg3w6v0p9xvqwp2jmzipmgg99a2ybb5-source`
-
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/3pim0wx1six4f644pznfa2wjbmygwfxi-nixos-25.05/nixos`
 
 ### Notify maintainers
 
-
+@pinage404
 
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-
 ### I assert that this issue is relevant for Nixpkgs
 
 - [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -106,4 +74,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/439661
+GitHub: https://github.com/NixOS/nixpkgs/issues/439662
