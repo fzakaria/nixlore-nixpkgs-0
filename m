@@ -1,38 +1,56 @@
-From: "Fugi" <me@fugi.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 3.4.6 -> 3.4.10
-Date: Tue, 02 Sep 2025 11:53:53 +0000
-Message-ID: <439519.patch.b469b5b9627e@nixpkgs.nixlore.dev>
-In-Reply-To: <439519@nixpkgs.nixlore.dev>
-References: <439519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.msmart-ng: 2025.7.0 -> 2025.9.0; home-assistant-custom-components.midea_ac: 2025.7.0 -> 2025.9.0
+Date: Tue, 02 Sep 2025 11:54:12 +0000
+Message-ID: <439520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439519/commits/b469b5b9627e4b011d606c331d71711ba646c9c1
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439520
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joplin-desktop/release-data.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/mill1000/midea-msmart/releases/tag/2025.9.0
+https://github.com/mill1000/midea-ac-py/releases/tag/2025.9.0
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index abfc3163767d..cd28f9bb5337 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -1,6 +1,6 @@
- {
--  "version": "3.4.6",
--  "hash": "sha256-++9FYxeRVPPesw8ZYH6a2UdYTkaU7sJa8lURqBsYy94=",
-+  "version": "3.4.10",
-+  "hash": "sha256-BN+6Db4I4Rumr4V6scjpnfiYlJ6fkaI3tiqU2fWoZJQ=",
-   "plugins": {
-     "io.github.jackgruber.backup": {
-       "name": "joplin-plugin-backup",
-@@ -15,5 +15,5 @@
-       "npmDepsHash": "sha256-qwhVFSDafTnKihcwZtLK5fS/Nc15e+ezAso47T1LGec="
-     }
-   },
--  "deps_hash": "sha256-j/Ge+OdWQw+Ja9S9D8tjERiO2uifeSa4Za/IyzrIRSw="
-+  "deps_hash": "sha256-7sZX39OtNNPq5RE7+Oj58QqHhcrTY8FOdncKp3b40jQ="
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439520
+base-commit: 235532b46ed9fe9383cd11b7275620cb8a3c0ca6
