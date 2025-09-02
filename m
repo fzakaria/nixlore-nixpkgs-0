@@ -1,12 +1,12 @@
 From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
-Date: Tue, 02 Sep 2025 06:15:13 +0000
-Message-ID: <433252.rc2315019885@nixpkgs.nixlore.dev>
-In-Reply-To: <433252.patch.205d89f72385@nixpkgs.nixlore.dev>
-References: <433252@nixpkgs.nixlore.dev> <433252.patch.205d89f72385@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 06:18:09 +0000
+Message-ID: <433252.rc2315026666@nixpkgs.nixlore.dev>
+In-Reply-To: <433252.rc2315019885@nixpkgs.nixlore.dev>
+References: <433252@nixpkgs.nixlore.dev> <433252.rc2315019885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2315019885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2315026666
 X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # This value is overridable with `overrideAttrs` in `passthru`.
 > +  env.WITH_VTK = withVtk;
 
-The `env` may not be conventional but attribute override for passthru is a pattern that exists in-tree:
-
-https://github.com/NixOS/nixpkgs/blob/737ce9d1930c58a3c4c52eaeda9cab345ad5826b/pkgs/by-name/gl/glib/package.nix#L352-L357
-
-I wanted to express that this was an option in case `tests.withVtk` is desired on `opencascade-occt_7*`.
-
-BTW are you going to pick up maintainership of `opencascade-occt`? It looks like @amiloradovsky is inactive.
+Also, I will keep the `finalAttrs` to avoid using `rec` for accesses of the `version` and `commit` attributes.
