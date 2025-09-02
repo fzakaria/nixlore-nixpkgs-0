@@ -1,17 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calceph: init at 4.0.5
-Date: Tue, 02 Sep 2025 01:08:55 +0000
-Message-ID: <438803.r3174645187@nixpkgs.nixlore.dev>
-In-Reply-To: <438803@nixpkgs.nixlore.dev>
-References: <438803@nixpkgs.nixlore.dev>
+Subject: Re: neovim: Can't copy on wayland (GNOME)
+Date: Tue, 02 Sep 2025 01:10:58 +0000
+Message-ID: <439041.c3243496663@nixpkgs.nixlore.dev>
+In-Reply-To: <439041@nixpkgs.nixlore.dev>
+References: <439041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438803#pullrequestreview-3174645187
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439041#issuecomment-3243496663
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+I believe you pinged the wrong maintainers.
