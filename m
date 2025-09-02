@@ -1,22 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] azure-cli: 2.75.0 -> 2.77.0
-Date: Tue, 02 Sep 2025 16:10:15 +0000
-Message-ID: <439522.rc2316560026@nixpkgs.nixlore.dev>
-In-Reply-To: <439522.rc2316555582@nixpkgs.nixlore.dev>
-References: <439522@nixpkgs.nixlore.dev> <439522.rc2316555582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-08-27 -> 2025-09-02
+Date: Tue, 02 Sep 2025 16:12:54 +0000
+Message-ID: <439504.c3245978212@nixpkgs.nixlore.dev>
+In-Reply-To: <439504@nixpkgs.nixlore.dev>
+References: <439504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439522#discussion_r2316560026
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439504#issuecomment-3245978212
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
-> @@ -9,6 +9,7 @@
->    installShellFiles,
->    python3,
->    writeShellScriptBin,
-> +  symlinkJoin,
+## `nixpkgs-review` result
 
-Thanks, did a test with it and forgot to clean up
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439504`
+Commit: `3ca11776a32ca905431b64cf198a79521ea7f017`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
