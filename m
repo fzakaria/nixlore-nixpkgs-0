@@ -1,23 +1,25 @@
 From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: require GitHub handle (documentation)
-Date: Tue, 02 Sep 2025 00:51:20 +0000
-Message-ID: <437469.c3243476118@nixpkgs.nixlore.dev>
-In-Reply-To: <437469@nixpkgs.nixlore.dev>
-References: <437469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README.md: clarify maintainer removal
+Date: Tue, 02 Sep 2025 00:52:43 +0000
+Message-ID: <437434.c3243477554@nixpkgs.nixlore.dev>
+In-Reply-To: <437434@nixpkgs.nixlore.dev>
+References: <437434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437469#issuecomment-3243476118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437434#issuecomment-3243477554
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's still correct, even after this and #437085; you don't need to be a maintainer to contribute. Although, I wonder if it should now have a caveat, for clarity?
+Just because there were cases where the currently documented process wasn't followed does not mean it's better to extend what's documented. In fact, there are good reasons to assume that the per-package approach is documented this way for good reasons, considering that it seems better suited to the obvious goal of improving package maintenance, or at least getting a more accurate view of which packages are properly maintained:
 
-Currently, serious contribution is more or less impossible when being barred from maintainer rights. Without a corresponding clarification in the documentation, committers are likely to refuse PRs involving new packages just because there is no maintainer entry in `meta`. However, the technically optimal solution for a contribution can involve new packages.
+1. There may be good reasons why maintainer removal criteria are met for one package, while they aren't for other packages of the same maintainer. People often maintain packages they use themselves. Now, if they stop using some of the packages and forget to remove themselves from `meta.maintainers` themselves, it might be justified to remove them through the documented process, but this alone would not indicate any maintenance issue with the other maintained packages.
 
-One example would be the unrolling of git sources involving submodules in order to improve source fetching. Putting all the necessary logic into the package which includes such a git repository is inferior with respect to maintenance and code reuse, so a better solution is to put it into a separate package that can be used by other packages. In this case, @GaetanLepage split the contribution it out into a separate package and generously took the maintenance responsibility. However, this cannot possibly be expected for every contribution, and for the resulting `git-unroll` package, `gm6k` would be a perfectly reasonable addition to the maintainer entry due to upstream authorship.
+2. Contributors with limited time might decide to only maintain packages which rarely need changes, e.g. because the upstream source is rather stable. Think `bzip2`. This should be perfectly fine as long as they react when they are needed. The per-maintainer approach can easily lead to the situation where committers mistakenly think the maintainer does not meet maintainer obligations even though the maintained packages just didn't need attention. Removing or replacing maintainers in such contexts is expected to be detrimental for `nixpkgs` quality because the original maintainers can still assumed to have opted for maintenance because they know the maintained package very well.
 
-Another example are the link paths in `alsa-lib` plugins. A clean and robust solution to related issues is a wrapper _package_ that provides binaries with corrected link paths, `alsa-lib-with-plugins`, which in turn is currently only possible with a maintainer entry. Without the wrapper package, it was necessary to set the link paths from the calling environment, which is tedious for reverse dependencies with executables, and close unfeasible if the reverse dependencies provide shared libraries.
+Switching from a per-package to a per-user process equals a paradigm shift away from "how can we ensure quality in our packages?" towards a "who do we want to be a maintainer?". Such an far-reaching change should involve community consensus, so it would be better to run this through an RFC process if there is sufficient evidence that the change would be beneficial.
 
-In both exemplary cases, limiting contribution to what is possible without adding new packages leads to obvious quality defects. Therefore, I would argue that contributing without maintaining is a rather artificial idea, not really congruent with real life needs.
+However, it's currently not obvious that the change would have any real advantages. The PR also does not state any, it is just built on the observation that there have already been violations of the documented process. It's yet to be shown that the proposed change will also come with advantages. Until then, it may even be considered a disadvantage:
+
+The idea of completely removing a maintainer together with all corresponding references in packages already seems to lead to misguiding incentives. In related PRs, checking whether maintainer obligations have been met sometimes seems to play a minor role. With the help of a script, maintainers are chosen solely based on data from `maintainers/maintainer-list.nix`, which does not include any data related to reaction times to maintainer requests.
