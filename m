@@ -1,27 +1,45 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [25.05] top-level: various improvements to release.nix & co
-Date: Tue, 02 Sep 2025 20:08:07 +0000
-Message-ID: <439705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] packages-config.nix: remove redundant package sets
+Date: Tue, 02 Sep 2025 20:08:08 +0000
+Message-ID: <439705.patch.2d23d2b2acc8@nixpkgs.nixlore.dev>
+In-Reply-To: <439705@nixpkgs.nixlore.dev>
+References: <439705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439705/commits/2d23d2b2acc896f54f18ece3953195cbe5e5479f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports:
-- #405039
-- #430856
-- #436841
-- #437192
-- #437195
-- #437196
+these package set where already recoursed into
 
-The changes worked well, this should not cause any problems.
-
-I'm backporting this, because `release-outpaths.nix` / `release-attrpaths.nix` etc. belong to CI (Eval), thus are always backported. They are relatively tightly coupled to `release.nix`, thus the latter needs some backports as well. To make backporting easier to reason about and result in fewer conflicts, I'll just bring these commits along.
-
+(cherry picked from commit 52e38450f49c2739ef0a2c41f9b8ffc7f9d643cc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439705
-base-commit: d9cfae021d1383b58eb800581d567db11dca13af
+ pkgs/top-level/packages-config.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+index a30f233c32cd..9a40eb9daba6 100644
+--- a/pkgs/top-level/packages-config.nix
++++ b/pkgs/top-level/packages-config.nix
+@@ -11,19 +11,15 @@
+     with super;
+     lib.mapAttrs (_: set: recurseIntoAttrs set) {
+       inherit (super)
+-        agdaPackages
+-        apacheHttpdPackages
+         fusePackages
+         gns3Packages
+         haskellPackages
+-        idrisPackages
+         nodePackages
+         nodePackages_latest
+         platformioPackages
+         rPackages
+         roundcubePlugins
+         sourceHanPackages
+-        zabbix60
+         ;
+ 
+       # Make sure haskell.compiler is included, so alternative GHC versions show up,
