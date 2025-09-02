@@ -1,13 +1,13 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/crowdsec: init module
-Date: Tue, 02 Sep 2025 22:46:03 +0000
-Message-ID: <437310.rc2317343781@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 23:17:14 +0000
+Message-ID: <437310.rc2317386615@nixpkgs.nixlore.dev>
 In-Reply-To: <437310.rc2304315789@nixpkgs.nixlore.dev>
 References: <437310@nixpkgs.nixlore.dev> <437310.rc2304315789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437310#discussion_r2317343781
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437310#discussion_r2317386615
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +            url: option:
 > +            builtins.addErrorContext "`${option}` requires a port to be specified, but we failed to parse a port from '${url}'" (
 
-> The one that @MattSturgeon was referring to. I'm guessing he meant the check function for the URL option, but we don't have a URL option, just a general settingsoption...
+Nah, if we had a `services.crowdsec.listen_uri` option, we could define it as:
 
-I'm sorry but I'm still not really able to follow you. Do you mean with
-> I'm guessing he meant the check function for the URL option
+```nix
+listen_uri = lib.mkOption {
+  description = "...";
+  type = lib.types.strMatching "/regex-for-uri-with-port/";
+}
+```
 
-the `parsePortFromURLOption` function?
+But we don't have such an option (and I don't think we need one at the moment). So I guess we just need to add an assert with a nice message to the `parsePortFromURLOption` function.
