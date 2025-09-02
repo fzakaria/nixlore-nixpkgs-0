@@ -1,55 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freerdp: 3.17.0 -> 3.17.1
-Date: Tue, 02 Sep 2025 12:41:18 +0000
-Message-ID: <439534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freerdp: 3.17.0 -> 3.17.1
+Date: Tue, 02 Sep 2025 12:41:19 +0000
+Message-ID: <439534.patch.5f4214d90186@nixpkgs.nixlore.dev>
+In-Reply-To: <439534@nixpkgs.nixlore.dev>
+References: <439534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439534/commits/5f4214d901866ecd070908a5d322a00784aea54e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/FreeRDP/FreeRDP/compare/3.17.0...3.17.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fr/freerdp/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439534
-base-commit: 83ace34b5ccb83e65a7c1436817254602483ec44
+diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
+index 57621f3c5704..43be3212d56a 100644
+--- a/pkgs/by-name/fr/freerdp/package.nix
++++ b/pkgs/by-name/fr/freerdp/package.nix
+@@ -63,13 +63,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freerdp";
+-  version = "3.17.0";
++  version = "3.17.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeRDP";
+     repo = "FreeRDP";
+-    rev = finalAttrs.version;
+-    hash = "sha256-86RbzRgC93ZOt3MHRKJIRklEuyCQs6tHff5jk++yFok=";
++    tag = finalAttrs.version;
++    hash = "sha256-KAlxpoGOqvHTqKkb/yMrquSckFfMXgbEfxr2IuLPZFQ=";
+   };
+ 
+   postPatch = ''
+@@ -191,8 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
+   );
+ 
+   passthru.tests = {
+-    inherit remmina;
+-    inherit gnome-remote-desktop;
++    inherit remmina gnome-remote-desktop;
+   };
+ 
+   meta = {
