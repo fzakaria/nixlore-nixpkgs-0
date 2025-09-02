@@ -1,27 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dsg22" <dsg22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 9menu: unstable-2021-02-24 -> 1.11, add update script
-Date: Tue, 02 Sep 2025 14:20:20 +0000
-Message-ID: <432501.c3245568186@nixpkgs.nixlore.dev>
-In-Reply-To: <432501@nixpkgs.nixlore.dev>
-References: <432501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nfs-ganesha: Build with Ceph and DBus support
+Date: Tue, 02 Sep 2025 15:53:00 +0000
+Message-ID: <432492.c3245913118@nixpkgs.nixlore.dev>
+In-Reply-To: <432492@nixpkgs.nixlore.dev>
+References: <432492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432501#issuecomment-3245568186
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432492#issuecomment-3245913118
+X-GitHub-Login: dsg22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I suggest moving the V7.0 update to a separate PR. I have tried to update nfs-ganesha myself to V7.0 and there are some complications in building it w/o the monitoring as it also needs `prometheus-cpp-lite` for monitoring, which is not yet packaged (and it does not build with monitoring turned off).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It's strange, I have a nfs-ganesha 7.0 version with prometheus support (tested working) in my nix store, so it definitely got built. prometheus-cpp-lite is the reason I added `fetchSubmodules` in the earlier version, as it's a submodule of ntirpc. But now I just get build errors.
 
-Command: `nixpkgs-review pr 432501`
-Commit: `c4cbd6cf79ae74d389c554d1782c8f61a9679392`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _9menu
+Anyway, I agree the 7.0 change is premature. Looking at the issue tracker there are more people having build issues related to the new monitoring support. I'll wait until that settles down, maybe work with upstream on getting the build fixed if I have time. In the meantime, I've updated this PR with just the Ceph and DBus changes.
