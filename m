@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "metalmatze" <metalmatze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] why3find: init at 1.2.0
-Date: Tue, 02 Sep 2025 11:23:55 +0000
-Message-ID: <439428.rc2315786172@nixpkgs.nixlore.dev>
-In-Reply-To: <439428.rc2315585364@nixpkgs.nixlore.dev>
-References: <439428@nixpkgs.nixlore.dev> <439428.rc2315585364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] parca: add `brancz`/`metalmatze` as maintainers, remove `jnsgruk`
+Date: Tue, 02 Sep 2025 11:27:52 +0000
+Message-ID: <439507.c3244926388@nixpkgs.nixlore.dev>
+In-Reply-To: <439507@nixpkgs.nixlore.dev>
+References: <439507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439428#discussion_r2315786172
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439507#issuecomment-3244926388
+X-GitHub-Login: metalmatze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/why3find/package.nix b/pkgs/by-name/wh/why3find/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +}:
-> +
-> +with ocamlPackages;
-> +buildDunePackage {
-> +  pname = "why3find";
-> +  version = "1.2.0";
-> +
-> +  src = fetchurl {
-
-No, this is a bad idea.
+Thanks for maintaining this package. Happy to move it forward!
