@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.swift: 2.35.0 -> 2.35.1
-Date: Tue, 02 Sep 2025 03:46:28 +0000
-Message-ID: <439412.patch.b0da542382c7@nixpkgs.nixlore.dev>
-In-Reply-To: <439412@nixpkgs.nixlore.dev>
-References: <439412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irqbalance: 1.9.4 -> 1.9.4-unstable-2025-06-10
+Date: Tue, 02 Sep 2025 03:48:22 +0000
+Message-ID: <439411.c3243689302@nixpkgs.nixlore.dev>
+In-Reply-To: <439411@nixpkgs.nixlore.dev>
+References: <439411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439412/commits/b0da542382c7c2f0038cb3ab265409a00714fc8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439411#issuecomment-3243689302
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swift/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested with:
+```
+{ config, lib, pkgs, inputs, ... }:
 
-diff --git a/pkgs/development/python-modules/swift/default.nix b/pkgs/development/python-modules/swift/default.nix
-index 5c6eceb83149..972cc9a8d25f 100644
---- a/pkgs/development/python-modules/swift/default.nix
-+++ b/pkgs/development/python-modules/swift/default.nix
-@@ -24,12 +24,12 @@
- 
- buildPythonPackage rec {
-   pname = "swift";
--  version = "2.35.0";
-+  version = "2.35.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-x8RPQAPOERJShgYPy4uiezkHHSaxhftslEWqD7ShO40=";
-+    hash = "sha256-1C0l2TlXoiFzxaZIAWz3h1cq8f11LcwGi3slpknimHU=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+{
+  disabledModules = [ "services/hardware/irqbalance.nix" ];
+  imports = [
+    "${inputs.irqbalance}/nixos/modules/services/hardware/irqbalance.nix"
+  ];
+  nixpkgs.overlays = [
+    (final: prev: {
+      irqbalance = import inputs.irqbalance {
+        system = pkgs.system;
+      };
+    })
+  ];
+  services.irqbalance.enable = true;
+  services.irqbalance.package = pkgs.irqbalance.irqbalance;
+}
+```
