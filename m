@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] snapcraft: 8.10.2 -> 8.11.2
-Date: Tue, 02 Sep 2025 08:27:25 +0000
-Message-ID: <437557.c3244331056@nixpkgs.nixlore.dev>
-In-Reply-To: <437557@nixpkgs.nixlore.dev>
-References: <437557@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.h1:_1.0.0_=E2=86=92_1.1.0?=
+Date: Tue, 02 Sep 2025 09:07:53 +0000
+Message-ID: <437795.r3175592264@nixpkgs.nixlore.dev>
+In-Reply-To: <437795@nixpkgs.nixlore.dev>
+References: <437795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437557#issuecomment-3244331056
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437795#pullrequestreview-3175592264
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5826
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
