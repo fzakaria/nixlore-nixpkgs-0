@@ -1,55 +1,38 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cage: remove unused systemd dependency
-Date: Tue, 02 Sep 2025 22:53:20 +0000
-Message-ID: <439738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cage: remove unused systemd dependency
+Date: Tue, 02 Sep 2025 22:53:21 +0000
+Message-ID: <439738.patch.aa725fdeba99@nixpkgs.nixlore.dev>
+In-Reply-To: <439738@nixpkgs.nixlore.dev>
+References: <439738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439738/commits/aa725fdeba9963ed389ff641aaf6209988adda7d
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd` isn't a dependency for `cage` - not sure why that ended up in there :man_shrugging:
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/cage/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439738
-base-commit: 9040d4ab9da17e8932036da805c3ec753dfc2464
+diff --git a/pkgs/by-name/ca/cage/package.nix b/pkgs/by-name/ca/cage/package.nix
+index f556a169313c..af84ccaea812 100644
+--- a/pkgs/by-name/ca/cage/package.nix
++++ b/pkgs/by-name/ca/cage/package.nix
+@@ -14,7 +14,6 @@
+   pixman,
+   libxkbcommon,
+   xcbutilwm,
+-  systemd,
+   libGL,
+   libX11,
+   xwayland ? null,
+@@ -52,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pixman
+     libxkbcommon
+     xcbutilwm
+-    systemd
+     libGL
+     libX11
+   ];
