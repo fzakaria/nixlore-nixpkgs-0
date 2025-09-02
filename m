@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] topiary: 0.6.0 -> 0.6.1
-Date: Tue, 02 Sep 2025 13:01:50 +0000
-Message-ID: <439535.merged.1756818110@nixpkgs.nixlore.dev>
-In-Reply-To: <439535@nixpkgs.nixlore.dev>
-References: <439535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grocy: don't set X-XSS-Protection anymore
+Date: Tue, 02 Sep 2025 13:02:33 +0000
+Message-ID: <439344.merged.1756818153@nixpkgs.nixlore.dev>
+In-Reply-To: <439344@nixpkgs.nixlore.dev>
+References: <439344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439535
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439344
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 13748590dc4751e73a03b992dc1a2961a42ea803.
+Merged into master as c979b0e6f0db0c23a3063ad955481f59122b69f1.
