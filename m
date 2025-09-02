@@ -1,27 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multipass: patch working dir base from `/usr/local` to `/var/lib`
-Date: Tue, 02 Sep 2025 08:23:25 +0000
-Message-ID: <439454.c3244315959@nixpkgs.nixlore.dev>
-In-Reply-To: <439454@nixpkgs.nixlore.dev>
-References: <439454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.79 -> 0.80
+Date: Tue, 02 Sep 2025 08:23:38 +0000
+Message-ID: <439381.r3175422252@nixpkgs.nixlore.dev>
+In-Reply-To: <439381@nixpkgs.nixlore.dev>
+References: <439381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439454#issuecomment-3244315959
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439381#pullrequestreview-3175422252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 439454`
-Commit: `50b7c16e5f2cd08363507b9411d7acdfd94a72a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- multipass
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
