@@ -1,36 +1,57 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.zmq: propagate czmq dependency
-Date: Tue, 02 Sep 2025 05:46:46 +0000
-Message-ID: <439428.patch.856908f8ebb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] why3find: init at 1.2.0
+Date: Tue, 02 Sep 2025 05:46:47 +0000
+Message-ID: <439428.patch.81d11d122671@nixpkgs.nixlore.dev>
 In-Reply-To: <439428@nixpkgs.nixlore.dev>
 References: <439428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439428/commits/856908f8ebb51892da131a6786898a95e3c5dfe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439428/commits/81d11d122671bed2b931c9ec8190ee05651bda3c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/zmq/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/wh/why3find/package.nix | 32 ++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/wh/why3find/package.nix
 
-diff --git a/pkgs/development/ocaml-modules/zmq/default.nix b/pkgs/development/ocaml-modules/zmq/default.nix
-index 003181044329..af8c78cb9938 100644
---- a/pkgs/development/ocaml-modules/zmq/default.nix
-+++ b/pkgs/development/ocaml-modules/zmq/default.nix
-@@ -15,10 +15,9 @@ buildDunePackage rec {
-     hash = "sha256-tetCmVg27/WHZ+HMwKZVHCrHTzWAlKwkAjNDibB1+6g=";
-   };
- 
--  buildInputs = [
--    czmq
--    dune-configurator
--  ];
-+  buildInputs = [ dune-configurator ];
+diff --git a/pkgs/by-name/wh/why3find/package.nix b/pkgs/by-name/wh/why3find/package.nix
+new file mode 100644
+index 000000000000..95458e0deb5b
+--- /dev/null
++++ b/pkgs/by-name/wh/why3find/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchurl,
++  ocamlPackages,
++  why3,
++}:
 +
-+  propagatedBuildInputs = [ czmq ];
- 
-   meta = {
-     description = "ZeroMQ bindings for OCaml";
++with ocamlPackages;
++buildDunePackage {
++  pname = "why3find";
++  version = "1.2.0";
++
++  src = fetchurl {
++    url = "https://git.frama-c.com/-/project/1056/uploads/043312a7a70961338479016ac535c706/why3find-1.2.0.tbz";
++    hash = "sha256-eslkMBo0i0+Oy8jW9eRNuyGXuwkV6eeYcxZm5MfgA6w=";
++  };
++
++  propagatedBuildInputs = [
++    dune-site
++    terminal_size
++    why3
++    yojson
++    zmq
++  ];
++
++  meta = {
++    description = "Why3 Package Manager";
++    homepage = "https://git.frama-c.com/pub/why3find";
++    license = lib.licenses.lgpl21Only;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
