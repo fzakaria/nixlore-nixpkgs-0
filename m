@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argon: 2.0.25 -> 2.0.26
-Date: Tue, 02 Sep 2025 22:47:03 +0000
-Message-ID: <439736.patch.aa4a8993e2bb@nixpkgs.nixlore.dev>
-In-Reply-To: <439736@nixpkgs.nixlore.dev>
-References: <439736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdl3: 3.2.20 -> 3.2.22; disable runtime library loading
+Date: Tue, 02 Sep 2025 22:48:29 +0000
+Message-ID: <439652.rc2317346692@nixpkgs.nixlore.dev>
+In-Reply-To: <439652.rc2317340737@nixpkgs.nixlore.dev>
+References: <439652@nixpkgs.nixlore.dev> <439652.rc2317340737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439736/commits/aa4a8993e2bb5d8fa93bc5fdf7a4852a3f311343
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439652#discussion_r2317346692
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -160,7 +143,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    ++ lib.optionals ibusSupport [
+> +      # sdl3 only uses some constants of the ibus headers
+> +      # it never actually loads the library
+> +      # thus, it also does not have to care about gtk integration,
+> +      # so using ibusMinimal avoids an unnecessarily large closure here.
+> +      ibusMinimal
+> +    ]
+> +    ++ lib.optional waylandSupport zenity;
 
-diff --git a/pkgs/by-name/ar/argon/package.nix b/pkgs/by-name/ar/argon/package.nix
-index 5be8406da410..4480dd0e86a3 100644
---- a/pkgs/by-name/ar/argon/package.nix
-+++ b/pkgs/by-name/ar/argon/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "argon";
--  version = "2.0.25";
-+  version = "2.0.26";
- 
-   src = fetchFromGitHub {
-     owner = "argon-rbx";
-     repo = "argon";
-     tag = version;
--    hash = "sha256-nQdh263qFS3seazdoNxme7SxQ7aJsRmFdoyfsZMDjw0=";
-+    hash = "sha256-3IftPWrBETU7zJLaB9uTrc08c37XGmFPPArzrlIFG3Q=";
-   };
- 
--  cargoHash = "sha256-s3/i7RnwadgGBg0lZmttxpLC/hZUba+PGc8WD30aAQI=";
-+  cargoHash = "sha256-60BQ7PsKATq5jX5DqCGdOx3xvRzwm5TAM1RtKuPy49M=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+indeed, good catch: https://github.com/libsdl-org/SDL/blob/d14cbd7b509c986708e03708096015c4023099f6/src/dialog/unix/SDL_zenitydialog.c#L350
+And we even patch sdl to use an absolute path for that.
