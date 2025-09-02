@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] open-webui: fix build
-Date: Tue, 02 Sep 2025 17:33:49 +0000
-Message-ID: <438551.rc2316742650@nixpkgs.nixlore.dev>
-In-Reply-To: <438551.patch.3f31d64ddf68@nixpkgs.nixlore.dev>
-References: <438551@nixpkgs.nixlore.dev> <438551.patch.3f31d64ddf68@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 17:53:37 +0000
+Message-ID: <438551.rc2316783265@nixpkgs.nixlore.dev>
+In-Reply-To: <438551.rc2316742650@nixpkgs.nixlore.dev>
+References: <438551@nixpkgs.nixlore.dev> <438551.rc2316742650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438551#discussion_r2316742650
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438551#discussion_r2316783265
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    ln -s ${models}/* rapidocr/models
 > +    ln -s ${models}/* rapidocr_onnxruntime/models
 
-Why not
-```suggestion
-    ln -s ${models} rapidocr_onnxruntime/models
-```
-and remove `mkdir`?
+I just take these code from 025ada7b755dd46cc774195bad087df8b14c0b4e.
