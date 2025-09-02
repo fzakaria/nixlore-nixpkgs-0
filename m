@@ -1,21 +1,92 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: fix build
-Date: Tue, 02 Sep 2025 16:08:54 +0000
-Message-ID: <438551.c3245964905@nixpkgs.nixlore.dev>
-In-Reply-To: <438551@nixpkgs.nixlore.dev>
-References: <438551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.questionary: 2.1.0 -> 2.1.1
+Date: Tue, 02 Sep 2025 16:36:29 +0000
+Message-ID: <438375.c3246050713@nixpkgs.nixlore.dev>
+In-Reply-To: <438375@nixpkgs.nixlore.dev>
+References: <438375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438551#issuecomment-3245964905
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438375#issuecomment-3246050713
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please do that. Versioned attributes are not allowed in python-packages.nix.
-In fact, I suggest we add a new package python3Packages.rapidocr and revert https://github.com/NixOS/nixpkgs/commit/ea9aaaf8d322b05a12fe3339d403fde6a4020476 and maybe https://github.com/NixOS/nixpkgs/commit/f36ece2a4790ef1862708d33aa32c88f77e9bd30.
-Make sure to add passthru.skipBulkUpdate and # nixpkgs-update: no auto update so rapidocr-onnxruntime isn't updated again in the future.
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@pluiedev @dotlambda
+Command: `nixpkgs-review pr 438375`
+Commit: `1928a543f93415fa5c6b3138fd74d0af0aa772da`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- maubot
+- maubot.dist
+- python312Packages.maubot
+- python312Packages.maubot.dist
+- python313Packages.maubot
+- python313Packages.maubot.dist
+
+  :x: 6 packages failed to build:
+
+- python312Packages.qiling
+- python312Packages.qiling.dist
+- python313Packages.atopile
+- python313Packages.atopile.dist
+- python313Packages.qiling
+- python313Packages.qiling.dist
+
+  :white_check_mark: 48 packages built:
+
+- audible-cli
+- audible-cli.dist
+- beatprints
+- beatprints.dist
+- bump-my-version (python313Packages.bump-my-version)
+- bump-my-version.dist (python313Packages.bump-my-version.dist)
+- commitizen (python313Packages.commitizen)
+- commitizen.dist (python313Packages.commitizen.dist)
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- harlequin
+- harlequin.dist
+- myjwt (python313Packages.myjwt)
+- myjwt.dist (python313Packages.myjwt.dist)
+- phase-cli
+- phase-cli.dist
+- python312Packages.bump-my-version
+- python312Packages.bump-my-version.dist
+- python312Packages.commitizen
+- python312Packages.commitizen.dist
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.myjwt
+- python312Packages.myjwt.dist
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.questionary
+- python312Packages.questionary.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.questionary
+- python313Packages.questionary.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- tockloader
+- tockloader.dist
+- trak
+- trak.dist
