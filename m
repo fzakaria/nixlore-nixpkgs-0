@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf-git-sh: 0-unstable-2025-07-10 -> 0-unstable-2025-08-31
-Date: Tue, 02 Sep 2025 15:56:56 +0000
-Message-ID: <439607.patch.1cc8fbe53154@nixpkgs.nixlore.dev>
-In-Reply-To: <439607@nixpkgs.nixlore.dev>
-References: <439607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hii: init at 1.1.5
+Date: Tue, 02 Sep 2025 15:57:16 +0000
+Message-ID: <439604.rc2316526277@nixpkgs.nixlore.dev>
+In-Reply-To: <439604.rc2316496597@nixpkgs.nixlore.dev>
+References: <439604@nixpkgs.nixlore.dev> <439604.rc2316496597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439607/commits/1cc8fbe53154c4d4394e9bcecc45669ccbc0e5af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439604#discussion_r2316526277
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzf-git-sh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/hi/hii/package.nix b/pkgs/by-name/hi/hii/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +buildGoModule {
+> +  pname = "hii";
+> +  version = "1.1.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nmeum";
+> +    repo = "hii";
+> +    rev = "6c07f4955a85eb32fcc0589238d5a00c1a8722f2";
 
-diff --git a/pkgs/by-name/fz/fzf-git-sh/package.nix b/pkgs/by-name/fz/fzf-git-sh/package.nix
-index cef62cca45cb..7899c70f5a71 100644
---- a/pkgs/by-name/fz/fzf-git-sh/package.nix
-+++ b/pkgs/by-name/fz/fzf-git-sh/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fzf-git-sh";
--  version = "0-unstable-2025-07-10";
-+  version = "0-unstable-2025-08-31";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = "fzf-git.sh";
--    rev = "79e10ccaa8b3bddff95cd1dcb44b0c30a39da71f";
--    hash = "sha256-5+rV3l1Jdy28IxGLMdmj0heLxmmpRwwobyg9sjdBRco=";
-+    rev = "2eef6bf288bf19a6402784a63336f06f87d9a584";
-+    hash = "sha256-r3b05erlNGw3GQq/nMPqTHRroGEFmhufpiXqaIhQGTA=";
-   };
- 
-   dontBuild = true;
+no, recent commit updates girc but does not tag
