@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-log: 7.2.0 -> 7.2.1
-Date: Tue, 02 Sep 2025 15:45:59 +0000
-Message-ID: <439553.r3177158127@nixpkgs.nixlore.dev>
-In-Reply-To: <439553@nixpkgs.nixlore.dev>
-References: <439553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.latest: 2_30 -> 2_31
+Date: Tue, 02 Sep 2025 15:46:40 +0000
+Message-ID: <439326.r3177160582@nixpkgs.nixlore.dev>
+In-Reply-To: <439326@nixpkgs.nixlore.dev>
+References: <439326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439553#pullrequestreview-3177158127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439326#pullrequestreview-3177160582
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
