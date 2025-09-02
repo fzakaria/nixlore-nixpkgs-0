@@ -1,17 +1,19 @@
-From: "jasonxue1" <jasonxue1@users.noreply.github.com>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rbw: 1.13.2 -> 1.14.1
-Date: Tue, 02 Sep 2025 17:23:48 +0000
-Message-ID: <439573.c3246196649@nixpkgs.nixlore.dev>
-In-Reply-To: <439573@nixpkgs.nixlore.dev>
-References: <439573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.55 -> 0.16.57
+Date: Tue, 02 Sep 2025 17:24:00 +0000
+Message-ID: <439633.r3177498778@nixpkgs.nixlore.dev>
+In-Reply-To: <439633@nixpkgs.nixlore.dev>
+References: <439633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439573#issuecomment-3246196649
-X-GitHub-Login: jasonxue1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439633#pullrequestreview-3177498778
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please don't remove them as maintainer without their explicit consent. Update looks fine.
+Approved.
 
-Ok, modified.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
