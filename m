@@ -1,51 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mpdris2: modernize
-Date: Tue, 02 Sep 2025 07:05:59 +0000
-Message-ID: <439442.c3244055484@nixpkgs.nixlore.dev>
-In-Reply-To: <439442@nixpkgs.nixlore.dev>
-References: <439442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] util-linux: use `systemdLibs`, minor cleanup
+Date: Tue, 02 Sep 2025 07:06:48 +0000
+Message-ID: <439122.rc2315123245@nixpkgs.nixlore.dev>
+In-Reply-To: <439122.rc2314501801@nixpkgs.nixlore.dev>
+References: <439122@nixpkgs.nixlore.dev> <439122.rc2314501801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439442#issuecomment-3244055484
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439122#discussion_r2315123245
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+> @@ -164,52 +165,46 @@ stdenv.mkDerivation (finalPackage: rec {
+> [...]
+> +    ln -svf "$mount/bin/"* $bin/bin/
+> +
+> +    moveToOutput sbin/swapon "$swap"
+> +    moveToOutput sbin/swapoff "$swap"
+> +    prefix=$swap _moveSbin
+> +    ln -svf "$swap/bin/"* $bin/bin/
+> +  ''
+> +  # moveToOutput "lib/liblastlog2*" "$lastlog"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 439442`
-Commit: [`2e39028130c2444d69469cb487b4584e03c320e4`](https://github.com/NixOS/nixpkgs/commit/2e39028130c2444d69469cb487b4584e03c320e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e39028130c2444d69469cb487b4584e03c320e4..pull/439442/head))
-Merge: [`e1a467848c504f10fb2a87c70cf6a93bffdca4f4`](https://github.com/NixOS/nixpkgs/commit/e1a467848c504f10fb2a87c70cf6a93bffdca4f4)
-
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17395753119
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpdris2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpdris2
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mpdris2
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mpdris2
+Oh, i likely just forgot to remove that line, oops! Sorry.
+I tried moving this to the lastlog output, but that would make the pc file fail to find the lastlog shared objects, which would break programs downstream of `util-linux`. So while `util-linux` builds either way, we *can not* actually move this to the lastlog output.
