@@ -1,19 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylandpp: 1.0.0 -> 1.0.1
-Date: Tue, 02 Sep 2025 08:13:48 +0000
-Message-ID: <438237.r3175377992@nixpkgs.nixlore.dev>
-In-Reply-To: <438237@nixpkgs.nixlore.dev>
-References: <438237@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: roslyn-ls
+Date: Tue, 02 Sep 2025 08:32:55 +0000
+Message-ID: <438429.c3244349562@nixpkgs.nixlore.dev>
+In-Reply-To: <438429@nixpkgs.nixlore.dev>
+References: <438429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438237#pullrequestreview-3175377992
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438429#issuecomment-3244349562
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, thanks!
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/439459
