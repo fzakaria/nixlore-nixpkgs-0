@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "hellodword" <hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: Plastic SCM (Unity)
-Date: Tue, 02 Sep 2025 12:28:09 +0000
-Message-ID: <437154.c3245114115@nixpkgs.nixlore.dev>
-In-Reply-To: <437154@nixpkgs.nixlore.dev>
-References: <437154@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openjdk8_headless
+Date: Tue, 02 Sep 2025 13:02:05 +0000
+Message-ID: <437102.c3245242113@nixpkgs.nixlore.dev>
+In-Reply-To: <437102@nixpkgs.nixlore.dev>
+References: <437102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437154#issuecomment-3245114115
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437102#issuecomment-3245242113
+X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @iedame you can just add the `4.workflow: auto-close` label to package requests and the CI will do everything for you. Please coordinate with us in #425040 before adding the label to large groups of issues.
-
-Alright, thank you! Will do.
+@matteo-pacini How about giving it a try and creating a PR?
