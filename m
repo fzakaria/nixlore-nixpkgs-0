@@ -1,34 +1,19 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/plymouth: Pull ask-password in sysinit
-Date: Tue, 02 Sep 2025 07:41:08 +0000
-Message-ID: <439447.patch.73c52fbf7b90@nixpkgs.nixlore.dev>
-In-Reply-To: <439447@nixpkgs.nixlore.dev>
-References: <439447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop gm6k
+Date: Tue, 02 Sep 2025 07:41:20 +0000
+Message-ID: <439407.r3175270404@nixpkgs.nixlore.dev>
+In-Reply-To: <439407@nixpkgs.nixlore.dev>
+References: <439407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439447/commits/73c52fbf7b90113e478dec5816bb5ac254bd49e6
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439407#pullrequestreview-3175270404
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This mirrors 'systemd-ask-password-console.path'
----
- nixos/modules/system/boot/plymouth.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 69666edf5890..e111c89f964c 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -190,8 +190,8 @@ in
-     systemd.services.plymouth-poweroff.wantedBy = [ "poweroff.target" ];
-     systemd.services.plymouth-reboot.wantedBy = [ "reboot.target" ];
-     systemd.services.plymouth-read-write.wantedBy = [ "sysinit.target" ];
--    systemd.services.systemd-ask-password-plymouth.wantedBy = [ "multi-user.target" ];
--    systemd.paths.systemd-ask-password-plymouth.wantedBy = [ "multi-user.target" ];
-+    systemd.services.systemd-ask-password-plymouth.wantedBy = [ "sysinit.target" ];
-+    systemd.paths.systemd-ask-password-plymouth.wantedBy = [ "sysinit.target" ];
- 
-     # Prevent Plymouth taking over the screen during system updates.
-     systemd.services.plymouth-start.restartIfChanged = false;
+In https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3228801371 they were given the choice. He made it clear in the following comments that he's not going to add github data to his maintainer entry.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
