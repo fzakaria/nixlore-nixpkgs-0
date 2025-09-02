@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 0.4.0-unstable-2025-08-19 -> 0.4.0-unstable-2025-08-31
-Date: Tue, 02 Sep 2025 13:37:30 +0000
-Message-ID: <439558.patch.7511ac15e39b@nixpkgs.nixlore.dev>
-In-Reply-To: <439558@nixpkgs.nixlore.dev>
-References: <439558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beammp-launcher: init at 2.7.0
+Date: Tue, 02 Sep 2025 13:38:58 +0000
+Message-ID: <439559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439558/commits/7511ac15e39bb77e3f52b26f364f1bd3dbccba18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Created derivation for [**BeamMP Launcher**](https://github.com/BeamMP/BeamMP-Launcher), a launcher for the BeamMP mod for BeamNG.drive.
 
-diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
-index b2131feb003f..509b98358904 100644
---- a/pkgs/by-name/ch/chirp/package.nix
-+++ b/pkgs/by-name/ch/chirp/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "chirp";
--  version = "0.4.0-unstable-2025-08-19";
-+  version = "0.4.0-unstable-2025-08-31";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kk7ds";
-     repo = "chirp";
--    rev = "0705a4c61e11f952ef1bcdb282f22a74dc72782f";
--    hash = "sha256-gUiSuulthiEC94SuXfGzuDDrf2dYTsJLsAjtjAsTIPY=";
-+    rev = "906d7ec8b2e09f53710e1ef9616d58f8270841e2";
-+    hash = "sha256-lsB8m9qn+pJp8tBekOo2DnQQrjF5P+NizdWaj0HaYPU=";
-   };
- 
-   nativeBuildInputs = [
+Based on previous work of:
+- @invertedEcho, at PR #413940
+- @the-furry-hubofeverything, at https://github.com/the-furry-hubofeverything/hubble-systems/commit/9b3d4585f2b4cc2bb0bef99c50cf65da4d76641a
+- @Andy3153 (me), at https://github.com/Andy3153/my-nixpkgs/commit/1243bc018538b67056b951d52adda6993375b7ce
+
+BeamMP currently has some problems with their SSL certificates (https://github.com/BeamMP/BeamMP-Launcher/issues/186), so, until things are fixed on their side, in order to test this program, you have to resort to a hack. The way I test is like this: https://github.com/Andy3153/nixos-rice/commit/78eddffc7ddb76d112ce3a2f23ea7f0436d51566. Hashes might change for that cert.
+
+I already tested/played with this setup for hours, so I can say it works.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439559
+base-commit: b48fdaf267b0231e1a601c8f2e596ed110c1fce5
