@@ -1,23 +1,48 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: update acceptable rebuild count
-Date: Tue, 02 Sep 2025 21:59:14 +0000
-Message-ID: <439708.rc2317260419@nixpkgs.nixlore.dev>
-In-Reply-To: <439708.rc2317093358@nixpkgs.nixlore.dev>
-References: <439708@nixpkgs.nixlore.dev> <439708.rc2317093358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libuuu: 1.5.222 -> 1.5.233
+Date: Tue, 02 Sep 2025 21:59:26 +0000
+Message-ID: <439706.c3246926307@nixpkgs.nixlore.dev>
+In-Reply-To: <439706@nixpkgs.nixlore.dev>
+References: <439706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439708#discussion_r2317260419
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439706#issuecomment-3246926307
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -492,7 +492,7 @@ In addition, major package version updates with breaking changes are also accept
->  
->  Which changes cause mass rebuilds is not formally defined.
->  In order to help the decision, CI automatically assigns [`rebuild` labels](https://github.com/NixOS/nixpkgs/labels?q=rebuild) to pull requests based on the number of packages they cause rebuilds for.
-> -As a rule of thumb, if the number of rebuilds is **over 500**, it can be considered a mass rebuild.
-> +As a rule of thumb, if the number of rebuilds is **1000 or more**, the pull request meets the definition of causing a mass rebuild.
+## `nixpkgs-review` result
 
-I've put some other words here to see if we'll hit unity with them.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439706`
+Commit: `fb664dde804bc1ccfa053c4847f536452bf934a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.libuuu
+- python312Packages.libuuu.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python313Packages.libuuu
+- python313Packages.libuuu.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.libuuu
+- python312Packages.libuuu.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python313Packages.libuuu
+- python313Packages.libuuu.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
