@@ -1,17 +1,27 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add default-enabled waylandSupport to the wrapper
-Date: Tue, 02 Sep 2025 08:12:58 +0000
-Message-ID: <439451.c3244271624@nixpkgs.nixlore.dev>
-In-Reply-To: <439451@nixpkgs.nixlore.dev>
-References: <439451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai: init at 0.175.0
+Date: Tue, 02 Sep 2025 08:13:29 +0000
+Message-ID: <439443.rc2315283586@nixpkgs.nixlore.dev>
+In-Reply-To: <439443.rc2315254066@nixpkgs.nixlore.dev>
+References: <439443@nixpkgs.nixlore.dev> <439443.rc2315254066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439451#issuecomment-3244271624
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439443#discussion_r2315283586
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why not add xclip as well?
+> diff --git a/pkgs/by-name/cr/crewai/package.nix b/pkgs/by-name/cr/crewai/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  ];
+> +
+> +  dontUsePythonImportsCheck = true;
+> +  pythonImportsCheck = [ "crewai" ];
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
 
-that could probably be a seperate PR
+Please, don't mark threads as resolved before they actually are. As of right now, this has not been addressed.
