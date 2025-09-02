@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 9.1.1 -> 10.0.1
-Date: Tue, 02 Sep 2025 14:42:46 +0000
-Message-ID: <439511.merged.1756824166@nixpkgs.nixlore.dev>
-In-Reply-To: <439511@nixpkgs.nixlore.dev>
-References: <439511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: add missing default to domain
+Date: Tue, 02 Sep 2025 14:43:31 +0000
+Message-ID: <439217.r3176894709@nixpkgs.nixlore.dev>
+In-Reply-To: <439217@nixpkgs.nixlore.dev>
+References: <439217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439511
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439217#pullrequestreview-3176894709
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e2191d43fd7e99138013a592218ae88e12ae066.
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
