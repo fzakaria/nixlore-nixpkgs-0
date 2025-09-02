@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freenet: 01501 -> 01503
-Date: Mon, 01 Sep 2025 22:41:16 +0000
-Message-ID: <428022.merged.1756766476@nixpkgs.nixlore.dev>
-In-Reply-To: <428022@nixpkgs.nixlore.dev>
-References: <428022@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gstreamer_1.26.0_=E2=86=92_1.26.4?=
+Date: Tue, 02 Sep 2025 00:30:37 +0000
+Message-ID: <427976.c3243454827@nixpkgs.nixlore.dev>
+In-Reply-To: <427976@nixpkgs.nixlore.dev>
+References: <427976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428022
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/427976#issuecomment-3243454827
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7b6f4938d4abf43e8f1f9d514d5d3e820237655.
+Don't forget to tag maintainers so they see your issue :) 
+
+Also 1.26.3 is now in nixpkgs anyways
