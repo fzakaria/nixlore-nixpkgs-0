@@ -1,13 +1,13 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opencascade-occt: add optional vtk dependency
-Date: Tue, 02 Sep 2025 03:46:21 +0000
-Message-ID: <433252.rc2314844678@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 05:02:14 +0000
+Message-ID: <433252.rc2314916486@nixpkgs.nixlore.dev>
 In-Reply-To: <433252.rc2314808167@nixpkgs.nixlore.dev>
 References: <433252@nixpkgs.nixlore.dev> <433252.rc2314808167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2314844678
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433252#discussion_r2314916486
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +  vtk,
 > +  withVtk ? false,
 
-done except I used let recursion to do the override
+The best solution is to use finalAttrs.finalPackages.override which involve some changes in src attribute.
+Or just simply add opencascade-occt in input args and use it in passthru attribute.
