@@ -1,77 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add default-enabled waylandSupport to the wrapper
-Date: Tue, 02 Sep 2025 09:44:45 +0000
-Message-ID: <439451.c3244589870@nixpkgs.nixlore.dev>
-In-Reply-To: <439451@nixpkgs.nixlore.dev>
-References: <439451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuist: 4.53.4 -> 4.79.7
+Date: Tue, 02 Sep 2025 09:46:37 +0000
+Message-ID: <439146.c3244596356@nixpkgs.nixlore.dev>
+In-Reply-To: <439146@nixpkgs.nixlore.dev>
+References: <439146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439451#issuecomment-3244589870
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439146#issuecomment-3244596356
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439451`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17399210497
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- gnvim
-- lunarvim
-- neovide
-- neovim-qt
-- neovim-remote
-- neovim-remote.dist
-- nvimpager
-- spacevim
-- vim-startuptime
+Command: `nixpkgs-review pr 439146`
+Commit: `ba7595f57203010ab72fcdc557b387ffa14c660d`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 1 package built:
 
-- gnvim
-- lunarvim
-- neovide
-- neovim-qt
-- neovim-remote
-- neovim-remote.dist
-- nvimpager
-- spacevim
-- vim-startuptime
+- tuist
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `x86_64-darwin`
 
-  :x: 7 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- gnvim
-- lunarvim
-- neovide
-- neovim-qt
-- nvimpager
-- spacevim
-- vim-startuptime
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 7 packages failed to build:
-
-- gnvim
-- lunarvim
-- neovide
-- neovim-qt
-- nvimpager
-- spacevim
-- vim-startuptime
+- tuist
