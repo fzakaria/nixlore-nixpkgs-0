@@ -1,55 +1,37 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mpdris2: modernize
-Date: Tue, 02 Sep 2025 06:54:59 +0000
-Message-ID: <439442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mpdris2: make use of buildPythonApplication's wrapping
+Date: Tue, 02 Sep 2025 06:55:00 +0000
+Message-ID: <439442.patch.ac46d7278e60@nixpkgs.nixlore.dev>
+In-Reply-To: <439442@nixpkgs.nixlore.dev>
+References: <439442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439442/commits/ac46d7278e60b92d73455d4f2d9e9deb1ff1ada8
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 originally the executable was wrapped twice
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mp/mpdris2/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439442
-base-commit: 82af1612395add981c19d13e79ecfec569385f99
+diff --git a/pkgs/by-name/mp/mpdris2/package.nix b/pkgs/by-name/mp/mpdris2/package.nix
+index 05935093bfb1..74c2a0f3dcf5 100644
+--- a/pkgs/by-name/mp/mpdris2/package.nix
++++ b/pkgs/by-name/mp/mpdris2/package.nix
+@@ -47,6 +47,13 @@ python3.pkgs.buildPythonApplication rec {
+     pygobject3
+   ];
+ 
++  # Python builder already uses makeWrapper, so we disable the hook
++  # and add its args to the existing ones for Python:
++  # https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-common-issues-double-wrapped
++  dontWrapGApps = true;
++
++  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
++
+   patches = [ ./fix-gettext-0.25.patch ];
+ 
+   meta = with lib; {
