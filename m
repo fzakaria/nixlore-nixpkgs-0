@@ -1,28 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] snapcraft: 8.10.2 -> 8.11.2
-Date: Tue, 02 Sep 2025 19:07:33 +0000
-Message-ID: <437557.rc2316930889@nixpkgs.nixlore.dev>
-In-Reply-To: <437557.patch.ca9a00feb850@nixpkgs.nixlore.dev>
-References: <437557@nixpkgs.nixlore.dev> <437557.patch.ca9a00feb850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.138.1 -> 1.140.1
+Date: Tue, 02 Sep 2025 19:15:24 +0000
+Message-ID: <437776.c3246503699@nixpkgs.nixlore.dev>
+In-Reply-To: <437776@nixpkgs.nixlore.dev>
+References: <437776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437557#discussion_r2316930889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437776#issuecomment-3246503699
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
-> @@ -59,6 +59,8 @@ python312Packages.buildPythonApplication rec {
->        --replace-fail 'arch_linker_path = Path(arch_config.dynamic_linker)' \
->        'return str(Path("${glibc}/lib/ld-linux-x86-64.so.2"))'
-> 
-> +    substituteInPlace pyproject.toml --replace-fail 'setuptools>=69.0,<80.9.0' 'setuptools'
-> +
->      substituteInPlace pyproject.toml --replace-fail 'gnupg' 'python-gnupg'
+I think I prefer not using `pnpmWorkspaces` because that let's us use a single `pnpmDeps` for all immich-related packages.
 
-```suggestion
-    substituteInPlace pyproject.toml \
-      --replace-fail 'setuptools>=69.0,<80.9.0' 'setuptools' \
-      --replace-fail 'gnupg' 'python-gnupg'
-```
+> Also, I noticed you removed the `open-api/typescript-sdk` derivation, is there a reason for that?
+
+I find running `pnpm --filter @immich/sdk build` in addition to whatever we're building simpler than copying around files. The latter also seems more fragile.
