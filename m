@@ -1,19 +1,23 @@
-From: "oystercafe" <oystercafe@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upcloud-cli: 3.21.0 -> 3.22.0
-Date: Tue, 02 Sep 2025 10:20:59 +0000
-Message-ID: <438816.r3175881925@nixpkgs.nixlore.dev>
-In-Reply-To: <438816@nixpkgs.nixlore.dev>
-References: <438816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SunVox: Fix hash, update archive URL
+Date: Tue, 02 Sep 2025 10:31:09 +0000
+Message-ID: <438979.r3175925497@nixpkgs.nixlore.dev>
+In-Reply-To: <438979@nixpkgs.nixlore.dev>
+References: <438979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438816#pullrequestreview-3175881925
-X-GitHub-Login: oystercafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438979#pullrequestreview-3175925497
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! Nice switch to go125 specifically too
+`nixpkgs-review` seems borked for me right now, so this'll have to do:
 
-Reviewed-by: oystercafe <oystercafe@users.noreply.github.com>
+https://github.com/user-attachments/assets/29b5c9f4-25a1-42e8-aaa2-f2aad5a90774
+
+LGTM, thanks!
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
