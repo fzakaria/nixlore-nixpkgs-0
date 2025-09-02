@@ -1,17 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: build with --enable-default-pie configure option
-Date: Tue, 02 Sep 2025 18:55:40 +0000
-Message-ID: <439314.c3246450287@nixpkgs.nixlore.dev>
-In-Reply-To: <439314@nixpkgs.nixlore.dev>
-References: <439314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/eval/compare: add 10.rebuild-nixos-tests label
+Date: Tue, 02 Sep 2025 18:57:01 +0000
+Message-ID: <439255.rc2316907564@nixpkgs.nixlore.dev>
+In-Reply-To: <439255.rc2316732920@nixpkgs.nixlore.dev>
+References: <439255@nixpkgs.nixlore.dev> <439255.rc2316732920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3246450287
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255#discussion_r2316907564
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's an interesting question we've not really encountered before. I guess the whole "hardening flags" mechanism was built around just that - hardening "flags" that had to be added to the invocation. It's not really a "flag" anymore if it's built-in. It would actually take a bit of refactoring of `add-hardening.sh` to be able to handle an option that adds flags when it's **dis**abled.
+> diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
+> @@ -90,4 +94,9 @@ let
+>    ];
+>  
+>  in
+> -tweak (builtins.removeAttrs hydraJobs blacklist)
+> +tweak (
+> +  (builtins.removeAttrs nixpkgsJobs blacklist)
+> +  // {
+> +    nixosTests.simple = nixosJobs.tests.simple;
 
-I don't think I have a strong opinion, my only concern being how this might affect more obscure architectures/platforms/stdenvs.
+I would +1 a real "neutral" test, whether that is `simple` actually made simple or something else. Something that does basically just `machine.succeed("echo 'hello world'")`.
+
+The `simple` test is certainly not sufficient to smoke-test systemd. It is decent enough for smoke-testing qemu itself, but for that any test would work. I personally don't see a real need for a minimal test, but if anyone would *want* a minimal test, we can move the current `simple` test to be named `minimal` (or similar, indicating its intended to be small) and create a new (more neutral) `simple` test.
+
+We have `nixosTests.systemd` as a systemd smoke test. There is some more things going on there, but it should be run on any change to systemd anyways, rebuilds be damned. I at least wouldn't feel confident opening/merging any PR without running that.
