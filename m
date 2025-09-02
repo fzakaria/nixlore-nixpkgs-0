@@ -1,20 +1,23 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmsynth: drop
-Date: Tue, 02 Sep 2025 09:10:22 +0000
-Message-ID: <439238.c3244474285@nixpkgs.nixlore.dev>
-In-Reply-To: <439238@nixpkgs.nixlore.dev>
-References: <439238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mpdris2: modernize
+Date: Tue, 02 Sep 2025 09:10:24 +0000
+Message-ID: <439442.rc2315436672@nixpkgs.nixlore.dev>
+In-Reply-To: <439442.rc2315356004@nixpkgs.nixlore.dev>
+References: <439442@nixpkgs.nixlore.dev> <439442.rc2315356004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439238#issuecomment-3244474285
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439442#discussion_r2315436672
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone know why it doesn't build anymore?
-I get:
-```
-Package lvtk-gtkui-1 was not found in the pkg-config search path.
-```
-But I haven't figured out yet what caused that change.
+> diff --git a/pkgs/by-name/mp/mpdris2/package.nix b/pkgs/by-name/mp/mpdris2/package.nix
+> @@ -40,21 +40,28 @@ python3.pkgs.buildPythonApplication rec {
+>      libnotify
+>    ];
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [
+> +  propagatedBuildInputs = with python3Packages; [
+
+yes.
