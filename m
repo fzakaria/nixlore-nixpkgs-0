@@ -1,29 +1,17 @@
-From: "Yaya" <github@uwu.is>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chunkfs: add yayayayaka to maintainers
-Date: Tue, 02 Sep 2025 12:53:19 +0000
-Message-ID: <439539.patch.05ca0642647b@nixpkgs.nixlore.dev>
-In-Reply-To: <439539@nixpkgs.nixlore.dev>
-References: <439539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 0.5.29 -> 0.6.3
+Date: Tue, 02 Sep 2025 12:55:39 +0000
+Message-ID: <439533.r3176434224@nixpkgs.nixlore.dev>
+In-Reply-To: <439533@nixpkgs.nixlore.dev>
+References: <439533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439539/commits/05ca0642647b87001a5f4cc9a46e1458470b0f49
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439533#pullrequestreview-3176434224
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chunkfs/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ch/chunkfs/package.nix b/pkgs/by-name/ch/chunkfs/package.nix
-index 5b7dd92b1745..1709df4f5fb9 100644
---- a/pkgs/by-name/ch/chunkfs/package.nix
-+++ b/pkgs/by-name/ch/chunkfs/package.nix
-@@ -35,5 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://chunkfs.florz.de";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ yayayayaka ];
-   };
- })
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
