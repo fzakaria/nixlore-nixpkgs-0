@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-hijack: 3.7.3 -> 3.7.4
-Date: Tue, 02 Sep 2025 09:28:30 +0000
-Message-ID: <439479.patch.b3123ac57927@nixpkgs.nixlore.dev>
-In-Reply-To: <439479@nixpkgs.nixlore.dev>
-References: <439479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-protocols: 0-unstable-2025-08-12 -> 0-unstable-2025-09-01
+Date: Tue, 02 Sep 2025 09:28:38 +0000
+Message-ID: <439476.r3175681794@nixpkgs.nixlore.dev>
+In-Reply-To: <439476@nixpkgs.nixlore.dev>
+References: <439476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439479/commits/b3123ac579272913e597156c5cb804572d5a8d0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439476#pullrequestreview-3175681794
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-hijack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-hijack/default.nix b/pkgs/development/python-modules/django-hijack/default.nix
-index 872f77d95671..b887daf5c631 100644
---- a/pkgs/development/python-modules/django-hijack/default.nix
-+++ b/pkgs/development/python-modules/django-hijack/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-hijack";
--  version = "3.7.3";
-+  version = "3.7.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django-hijack";
-     repo = "django-hijack";
-     tag = version;
--    hash = "sha256-0Ix8bTOt+5Bzvbx0OrgxvQU/t9IaZlq7gLtCeVPR2qc=";
-+    hash = "sha256-0gcrV1mlodnX79vZUVAIzJaOqM+WpIy0uH4Y/Cmu2lM=";
-   };
- 
-   build-system = [
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
