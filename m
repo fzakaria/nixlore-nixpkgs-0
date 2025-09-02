@@ -1,55 +1,87 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pixelmatch: init at 0.3.0 and fix folium
-Date: Tue, 02 Sep 2025 12:32:51 +0000
-Message-ID: <439528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pixelmatch: init at 0.3.0
+Date: Tue, 02 Sep 2025 12:32:52 +0000
+Message-ID: <439528.patch.2aa4bd6d50a6@nixpkgs.nixlore.dev>
+In-Reply-To: <439528@nixpkgs.nixlore.dev>
+References: <439528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439528/commits/2aa4bd6d50a6293e972883ddbdd9e546a17440d2
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Folium was broken since last staging merge with the mass update of python packages. This pull request fixes it. For this purpose, I added the pixelmatch package because it's a dependency for folium tests.  
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pixelmatch/default.nix     | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pixelmatch/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439528
-base-commit: c65a2a6cd2b3c99440c64e58346c19b16eaa0c5b
+diff --git a/pkgs/development/python-modules/pixelmatch/default.nix b/pkgs/development/python-modules/pixelmatch/default.nix
+new file mode 100644
+index 000000000000..03bf5db92d6d
+--- /dev/null
++++ b/pkgs/development/python-modules/pixelmatch/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchgit,
++  pillow,
++  poetry-core,
++  pytestCheckHook,
++  pytest-benchmark,
++  pythonOlder,
++}:
++let
++  owner = "whtsky";
++  repo = "pixelmatch-py";
++in
++buildPythonPackage rec {
++  pname = "pixelmatch";
++  version = "0.3.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchgit {
++    url = "https://github.com/whtsky/pixelmatch-py.git";
++    tag = "v${version}";
++    hash = "sha256-xq0LT7v83YRz0baw24iDXiuUxiNPMEsiZNIewsH3JPw=";
++    fetchLFS = true;
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  nativeCheckInputs = [
++    pillow
++    pytest-benchmark
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pixelmatch" ];
++
++  meta = {
++    description = "A pixel-level image comparison library";
++    homepage = "https://github.com/whtsky/pixelmatch-py";
++    changelog = "https://github.com/whtsky/pixelmatch-py/tree/v${version}#changelog";
++    license = with lib.licenses; [ isc ];
++    teams = [ lib.teams.geospatial ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4f0135c1ca6d..df4308216d36 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11853,6 +11853,8 @@ self: super: with self; {
+ 
+   pixel-ring = callPackage ../development/python-modules/pixel-ring { };
+ 
++  pixelmatch = callPackage ../development/python-modules/pixelmatch { };
++
+   pizzapi = callPackage ../development/python-modules/pizzapi { };
+ 
+   pjsua2 =
