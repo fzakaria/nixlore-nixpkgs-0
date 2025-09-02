@@ -1,53 +1,64 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/plymouth: Fix emergency / rescue mode.
-Date: Tue, 02 Sep 2025 07:41:06 +0000
-Message-ID: <439447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/plymouth: Fix rescue / emergency mode not quitting plymouth
+Date: Tue, 02 Sep 2025 07:41:07 +0000
+Message-ID: <439447.patch.825442f5cde7@nixpkgs.nixlore.dev>
+In-Reply-To: <439447@nixpkgs.nixlore.dev>
+References: <439447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439447/commits/825442f5cde7f62ae293f8b577bedad92fe2ef5e
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/system/boot/plymouth.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439447
-base-commit: 332898122ec2b13425697f0d28fe1906f34ae176
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 3e93bf0433a7..69666edf5890 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -75,6 +75,20 @@ let
+         exit 1
+     fi
+   '';
++
++  # 'emergency.serivce' and 'rescue.service' have
++  # 'ExecStartPre=-plymouth quit --wait', but 'plymouth' is not on
++  # their 'ExecSearchPath'. We could set 'ExecSearchPath', but it
++  # overrides 'DefaultEnvironment=PATH=...', which is trouble for the
++  # initrd shell. It's simpler to just reset 'ExecStartPre' with an
++  # empty string and then set it to exactly what we want.
++  preStartQuitFixup = {
++    serviceConfig.ExecStartPre = [
++      ""
++      "${plymouth}/bin/plymouth quit --wait"
++    ];
++  };
++
+ in
+ 
+ {
+@@ -182,6 +196,9 @@ in
+     # Prevent Plymouth taking over the screen during system updates.
+     systemd.services.plymouth-start.restartIfChanged = false;
+ 
++    systemd.services.rescue = preStartQuitFixup;
++    systemd.services.emergency = preStartQuitFixup;
++
+     boot.initrd.systemd = {
+       extraBin.plymouth = "${plymouth}/bin/plymouth"; # for the recovery shell
+       storePaths = [
+@@ -190,6 +207,10 @@ in
+         "${plymouth}/sbin/plymouthd"
+       ];
+       packages = [ plymouth ]; # systemd units
++
++      services.rescue = preStartQuitFixup;
++      services.emergency = preStartQuitFixup;
++
+       contents = {
+         # Files
+         "/etc/plymouth/plymouthd.conf".source = configFile;
