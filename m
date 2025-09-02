@@ -1,15 +1,34 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] chunksync: add yayayayaka to maintainers
-Date: Tue, 02 Sep 2025 17:03:58 +0000
-Message-ID: <439638.merged.1756832638@nixpkgs.nixlore.dev>
-In-Reply-To: <439638@nixpkgs.nixlore.dev>
-References: <439638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 02 Sep 2025 17:04:12 +0000
+Message-ID: <439595.c3246129810@nixpkgs.nixlore.dev>
+In-Reply-To: <439595@nixpkgs.nixlore.dev>
+References: <439595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439638
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439595#issuecomment-3246129810
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 1a396c7b60d52fae29537221ae68835ac0b3777c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439595`
+Commit: `8875178e916f864923cf2fc3eaeb2bc80441e4f6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- deltachat-desktop
+- electron-chromedriver_37
+- electron_37
+- electron_37-bin
+- element-desktop
+- teams-for-linux
+- vrcx
+- zulip
