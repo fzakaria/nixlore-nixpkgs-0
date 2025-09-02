@@ -1,12 +1,12 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] electron_37-bin: 37.3.1 -> 37.4.0
-Date: Tue, 02 Sep 2025 15:16:40 +0000
-Message-ID: <439595.patch.7face7bbccbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] electron-chromedriver_37: 37.3.1 -> 37.4.0
+Date: Tue, 02 Sep 2025 15:16:41 +0000
+Message-ID: <439595.patch.d71075dd80c0@nixpkgs.nixlore.dev>
 In-Reply-To: <439595@nixpkgs.nixlore.dev>
 References: <439595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439595/commits/7face7bbccbc0bc1d34bd3def747d0bd702eb6bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439595/commits/d71075dd80c0c24cd983a6619350f6b8fddcf7a8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +15,31 @@ Content-Transfer-Encoding: 8bit
 - Changelog: https://github.com/electron/electron/releases/tag/v37.4.0
 - Diff: https://github.com/electron/electron/compare/refs/tags/v37.3.1...v37.4.0
 
-(cherry picked from commit d5cda477ca7b8ebbfc843164b734a6274d989b1a)
+(cherry picked from commit b9a145801d96c60077e016b9f0fd16ab3329b0d0)
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ .../tools/electron/chromedriver/info.json          | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 23a86c7e8289..41a3452a5e06 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index e09b5434c789..26f1f2e26350 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
 @@ -45,13 +45,13 @@
      },
      "37": {
          "hashes": {
--            "aarch64-darwin": "7f390efeca2d2153e29c5ea13305915fb3f853b2a4e9a00be07183c6e09ac6de",
--            "aarch64-linux": "c5c8ec46d9e291cd9dddb40c635d947d0f17873739f93b069e75b4bdadd75f5d",
--            "armv7l-linux": "0871625623efb0edbb4d93ec9e036e01837f9d9ffaf4f1c05ae95f30ff823987",
+-            "aarch64-darwin": "f6e9c5bdf45d3e17ef90036265a190e55fb2c15c840c2f898f7b503882dcbdac",
+-            "aarch64-linux": "db0b310b297cb3c38655ca2d91c892e463f6e73d45b1487aa5f7271dd5f54315",
+-            "armv7l-linux": "e4cc211fc92da230acbf2139333051a105a97f7a6a52ace5b0f289bcffcf1ce4",
 -            "headers": "1a5wfjjf68mcbsq2lxxsrhgni5ia4dcv1pfzmgw3wm10gbyb0wzi",
--            "x86_64-darwin": "0a6a55de6c49d6eb929f01632701bd25f7e515d7b4042614dd5a1ec6c079f3f3",
--            "x86_64-linux": "9c379b91f7ff65311f2b040299ee95c137fcb8e7e1bef87f9225d608cf579548"
-+            "aarch64-darwin": "dade2ff2cadb0f7136c5c2808ac67768ca5430448aab75c1476c2d3442f7413e",
-+            "aarch64-linux": "622c23c9bbc62226c7aea75e0f10d19776e4b03ff04b709c20eba8e14eecac7d",
-+            "armv7l-linux": "161399f83f1e790ec7c9b404f81538afcde4466f17c644dfbc870db92003c27a",
+-            "x86_64-darwin": "473bae1c5226e2b1b7cebe71a2f983955e886d65683b00d302850071026e0bdb",
+-            "x86_64-linux": "6f59f1b86c4538bdf7857fa90afd3f459a8f32bc600480774ae4dc50fc89208c"
++            "aarch64-darwin": "67546d1baf32b5db330ed6292e6bfa4c043d19c5aea2cdfc32f294b1bfef0670",
++            "aarch64-linux": "caad0c4a238555be7ffacdd36a34af3ad769dbdce3bd3ed79567cc08b2ae70f8",
++            "armv7l-linux": "d9188dbaa8e825a1ab025f652d8e558c68d1a6516bd5113c28fb25553e72a99a",
 +            "headers": "1zghwn2kfv5an37m0mnqqcv6hb0q376mj2zrqxqyrjz6fpb5rnqr",
-+            "x86_64-darwin": "f111eedf4e0931c9caf396fc219487b124e2086be3ceaa77b541b0034c4beb8d",
-+            "x86_64-linux": "83230e0fb8506da154e946579835cf468f05ec3f7ae0fb09a420c54ec129d7ce"
++            "x86_64-darwin": "2bab145390ce194f9fea82c421594f93b12b462e3b53a5115633f160345219f7",
++            "x86_64-linux": "8fc352ffa0bfcc7f977dce3ec066a4a77198c584292ff066b611b6259367bcf4"
          },
 -        "version": "37.3.1"
 +        "version": "37.4.0"
