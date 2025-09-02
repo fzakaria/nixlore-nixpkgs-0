@@ -1,45 +1,119 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_29: 2.29.1 -> 2.29.2
-Date: Tue, 02 Sep 2025 17:30:01 +0000
-Message-ID: <439650.patch.aaaf7ce1fa21@nixpkgs.nixlore.dev>
-In-Reply-To: <439650@nixpkgs.nixlore.dev>
-References: <439650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] petsc: 3.23.5 -> 3.23.6
+Date: Tue, 02 Sep 2025 17:31:50 +0000
+Message-ID: <439571.c3246219381@nixpkgs.nixlore.dev>
+In-Reply-To: <439571@nixpkgs.nixlore.dev>
+References: <439571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439650/commits/aaaf7ce1fa21df1478c71c5e96850bce76567694
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439571#issuecomment-3246219381
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/refs/tags/2.29.1...refs/tags/2.29.2
+## `nixpkgs-review` result
 
-No changelog found; this release includes backports to Nix 2.29 branch from late June through August.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439571`
+Commit: [`59082c0526a66c2ac9d69f09341e8f7a807e7b62`](https://github.com/NixOS/nixpkgs/commit/59082c0526a66c2ac9d69f09341e8f7a807e7b62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/59082c0526a66c2ac9d69f09341e8f7a807e7b62..pull/439571/head))
+Merge: [`62964a688914f620933b9fe72b2adafb05cbd6ea`](https://github.com/NixOS/nixpkgs/commit/62964a688914f620933b9fe72b2adafb05cbd6ea)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/17409925686
+
 ---
- pkgs/tools/package-management/nix/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 0ce59e8467bb..745a4a2abd3d 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -136,15 +136,15 @@ lib.makeExtensible (
-         self_attribute_name = "nix_2_28";
-       };
- 
--      nixComponents_2_29 = nixDependencies.callPackage ./modular/packages.nix {
--        version = "2.29.1";
-+      nixComponents_2_29 = nixDependencies.callPackage ./modular/packages.nix rec {
-+        version = "2.29.2";
-         inherit maintainers teams;
-         otherSplices = generateSplicesForNixComponents "nixComponents_2_29";
-         src = fetchFromGitHub {
-           owner = "NixOS";
-           repo = "nix";
--          rev = "2.29.1";
--          hash = "sha256-rCL3l4t20jtMeNjCq6fMaTzWvBKgj+qw1zglLrniRfY=";
-+          tag = version;
-+          hash = "sha256-50p2sG2RFuRnlS1/Vr5et0Rt+QDgfpNE2C2WWRztnbQ=";
-         };
-       };
- 
+  :x: 2 packages failed to build:
+
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+
+  :white_check_mark: 20 packages built:
+
+- dolfinx
+- getdp
+- petsc
+- pflotran
+- precice
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+
+  :white_check_mark: 20 packages built:
+
+- dolfinx
+- getdp
+- petsc
+- pflotran
+- precice
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python312Packages.fenics-dolfinx
+- python312Packages.fenics-dolfinx.dist
+
+  :white_check_mark: 19 packages built:
+
+- dolfinx
+- petsc
+- pflotran
+- precice
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.fenics-dolfinx
+- python313Packages.fenics-dolfinx.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc
