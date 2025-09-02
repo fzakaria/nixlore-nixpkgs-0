@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-hijack: 3.7.3 -> 3.7.4
-Date: Tue, 02 Sep 2025 16:22:01 +0000
-Message-ID: <439479.merged.1756830121@nixpkgs.nixlore.dev>
-In-Reply-To: <439479@nixpkgs.nixlore.dev>
-References: <439479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] swiftPackages.*: build with the default LLVM version
+Date: Tue, 02 Sep 2025 16:22:17 +0000
+Message-ID: <439408.c3246009174@nixpkgs.nixlore.dev>
+In-Reply-To: <439408@nixpkgs.nixlore.dev>
+References: <439408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439479
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439408#issuecomment-3246009174
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08846d0aa16a94e2977c2d3fb8c6f4312f3b3865.
+Failures seem clearly like existing issues or sandbox problems. I think this is good to merge.
