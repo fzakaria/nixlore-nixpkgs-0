@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: require GitHub handle (enforce via CI)
-Date: Tue, 02 Sep 2025 01:45:25 +0000
-Message-ID: <437085.c3243536493@nixpkgs.nixlore.dev>
-In-Reply-To: <437085@nixpkgs.nixlore.dev>
-References: <437085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop gm6k
+Date: Tue, 02 Sep 2025 02:55:16 +0000
+Message-ID: <437082.c3243626092@nixpkgs.nixlore.dev>
+In-Reply-To: <437082@nixpkgs.nixlore.dev>
+References: <437082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437085#issuecomment-3243536493
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437082#issuecomment-3243626092
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zeuner Among the people with commit access, _everybody_ who was asked has agreed that we should do this. This is so uncontroversial among committers that there isn't even any justification for involving the Steering Committee. Unless a number of committers come out against this, the decision is settled. It's time to stop arguing now (not just here, but also in https://github.com/NixOS/nixpkgs/pull/439407, https://github.com/NixOS/nixpkgs/pull/437469#issuecomment-3243476118 and in your revert PR: https://github.com/NixOS/nixpkgs/pull/439389) and move on to focus on other things.
+This is the second time you’ve used incredibly dubious veiled legal threats to try and derail a requirement that affects [no active maintainer other than you](https://github.com/NixOS/nixpkgs/pull/437085#issue-3355238037) and that there has been strong consensus for across multiple PRs? At this point I think this is more a matter for @NixOS/moderation, frankly…
+
+There’s no reasonable argument for the link between your maintainer entry and GitHub account being private, considering your extensive participation in public discussion about that link across multiple years. Your argument that the GDPR entitles you to unilaterally hold up both being invited to amend your maintainer entry to meet a new requirement, and dropping your maintainer entry as it does not meet that requirement, is absurd and disruptive.
