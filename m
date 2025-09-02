@@ -1,34 +1,22 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spoolman: init service
-Date: Mon, 01 Sep 2025 20:21:42 +0000
-Message-ID: <435272.rc2314538031@nixpkgs.nixlore.dev>
-In-Reply-To: <435272.rc2313287309@nixpkgs.nixlore.dev>
-References: <435272@nixpkgs.nixlore.dev> <435272.rc2313287309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seafile: drop
+Date: Tue, 02 Sep 2025 04:24:58 +0000
+Message-ID: <435059.rc2314878401@nixpkgs.nixlore.dev>
+In-Reply-To: <435059.rc2293903635@nixpkgs.nixlore.dev>
+References: <435059@nixpkgs.nixlore.dev> <435059.rc2293903635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435272#discussion_r2314538031
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435059#discussion_r2314878401
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/spoolman.nix b/nixos/modules/services/misc/spoolman.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +in
-> +{
-> +
-> +  options.services.spoolman = {
-> +
-> +    enable = lib.mkEnableOption "Spoolman, a filament spool inventory management system.";
-> +
-> +    environment = lib.mkOption {
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -109,6 +109,10 @@
+>  
+>  - The Pocket ID module ([`services.pocket-id`][#opt-services.pocket-id.enable]) and package (`pocket-id`) has been updated to 1.0.0. Some environment variables have been changed or removed, see the [migration guide](https://pocket-id.org/docs/setup/migrate-to-v1/).
+>  
+> +- `services.seafile` has been removed, as non-docker installations are no longer supported as of major version 13.
 
-> more examples and a link to upstream documentation would be helpful here, otherwise it feels a bit redundant to using systemd.services.spoolman.environment directly
-
-You got a point!
-I've added an example as well as a link to the documentation.
-
-If you still find it redundant, I will remove services.spoolman.environment.
-
-Thank you!!
+I don't feel comfortable approving this, as I really don't approve of "upstream only supporting docker" as a reason for us to abandon a package, but I've dismissed my review as to not block this.
