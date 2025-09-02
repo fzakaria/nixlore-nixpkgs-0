@@ -1,21 +1,20 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayfire: 0.9.0 -> 0.10.0
-Date: Tue, 02 Sep 2025 12:09:01 +0000
-Message-ID: <439439.rc2315886407@nixpkgs.nixlore.dev>
-In-Reply-To: <439439.patch.1c1009114f15@nixpkgs.nixlore.dev>
-References: <439439@nixpkgs.nixlore.dev> <439439.patch.1c1009114f15@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] interstellar: init at 0.9.3
+Date: Tue, 02 Sep 2025 12:09:43 +0000
+Message-ID: <439524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439439#discussion_r2315886407
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
-> @@ -56,11 +60,14 @@ stdenv.mkDerivation (finalAttrs: {
->      wayland-protocols
->      xorg.xcbutilwm
->      nlohmann_json
+Bot-based backport to `release-25.05`, triggered by a label in #416560.
 
-I don't think nlohmann_json is used anymore in 0.10.0
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439524
+base-commit: 6e362e9a38a459a438f7e4d49492f710af0e28f9
