@@ -1,62 +1,43 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/lxqt: small edits in the nix expression
-Date: Tue, 02 Sep 2025 12:48:02 +0000
-Message-ID: <439536.patch.52ce3a5ee92f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/lxqt: add option: iconThemePackage
+Date: Tue, 02 Sep 2025 12:48:03 +0000
+Message-ID: <439536.patch.6f06052a50cd@nixpkgs.nixlore.dev>
 In-Reply-To: <439536@nixpkgs.nixlore.dev>
 References: <439536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439536/commits/52ce3a5ee92f71bb5ab5282d683e409089e87657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439536/commits/6f06052a50cdf3beac3e3969ff90d3e8ca238e51
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/lxqt.nix       | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ nixos/modules/services/x11/desktop-managers/lxqt.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
-index 7651275c3ee2..ae680754fa5f 100644
+index ae680754fa5f..6bd6da834b65 100644
 --- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
 +++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
-@@ -9,8 +9,7 @@
- with lib;
+@@ -22,6 +22,12 @@ in
  
- let
--  xcfg = config.services.xserver;
--  cfg = xcfg.desktopManager.lxqt;
-+  cfg = config.services.xserver.desktopManager.lxqt;
+     services.xserver.desktopManager.lxqt.enable = mkEnableOption "the LXQt desktop manager";
  
- in
- 
-@@ -21,16 +20,13 @@ in
- 
-   options = {
- 
--    services.xserver.desktopManager.lxqt.enable = mkOption {
--      type = types.bool;
--      default = false;
--      description = "Enable the LXQt desktop manager";
--    };
-+    services.xserver.desktopManager.lxqt.enable = mkEnableOption "the LXQt desktop manager";
- 
++    services.xserver.desktopManager.lxqt.iconThemePackage =
++      lib.mkPackageOption pkgs [ "kdePackages" "breeze-icons" ] { }
++      // {
++        description = "The package that provides a default icon theme.";
++      };
++
      environment.lxqt.excludePackages = mkOption {
-+      type = with lib.types; listOf package;
+       type = with lib.types; listOf package;
        default = [ ];
--      example = literalExpression "[ pkgs.lxqt.qterminal ]";
--      type = types.listOf types.package;
-+      defaultText = lib.literalExpression "[ ]";
-+      example = lib.literalExpression "with pkgs; [ lxqt.qterminal ]";
-       description = "Which LXQt packages to exclude from the default environment";
-     };
+@@ -57,6 +63,7 @@ in
+     environment.systemPackages =
+       pkgs.lxqt.preRequisitePackages
+       ++ pkgs.lxqt.corePackages
++      ++ [ cfg.iconThemePackage ]
+       ++ (utils.removePackagesByName pkgs.lxqt.optionalPackages config.environment.lxqt.excludePackages);
  
-@@ -69,7 +65,7 @@ in
-     programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
- 
-     # virtual file systems support for PCManFM-QT
--    services.gvfs.enable = true;
-+    services.gvfs.enable = mkDefault true;
- 
-     services.upower.enable = config.powerManagement.enable;
- 
+     # Link some extra directories in /run/current-system/software/share
