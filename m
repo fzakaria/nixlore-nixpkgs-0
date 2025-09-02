@@ -1,15 +1,23 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aider-chat: ImportError: cannot import name '_imaging' from 'PIL'
-Date: Tue, 02 Sep 2025 08:10:57 +0000
-Message-ID: <437839.c3244262931@nixpkgs.nixlore.dev>
-In-Reply-To: <437839@nixpkgs.nixlore.dev>
-References: <437839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkkc: drop
+Date: Tue, 02 Sep 2025 08:23:28 +0000
+Message-ID: <437721.rc2315312867@nixpkgs.nixlore.dev>
+In-Reply-To: <437721.patch.689bb003be33@nixpkgs.nixlore.dev>
+References: <437721@nixpkgs.nixlore.dev> <437721.patch.689bb003be33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437839#issuecomment-3244262931
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437721#discussion_r2315312867
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for your report! I can’t reproduce the issue in the latest nixpkgs 1782471af14ea34111d24b94f15f23a36e3c001b on aarch64-darwin. Could you please check again and share more details?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2553,7 +2553,7 @@ with pkgs;
+>  
+>      hangul = callPackage ../tools/inputmethods/ibus-engines/ibus-hangul { };
+>  
+> -    kkc = callPackage ../tools/inputmethods/ibus-engines/ibus-kkc { };
+> +    kkc = throw "ibus-engines.kkc has been removed as it depending on libkkc which was removed"; # added 2025-08-28
+
+A throw must be behind a `config.allowAliases` guard.
