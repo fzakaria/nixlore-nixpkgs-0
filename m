@@ -1,17 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.opencv: Fails to evaluate in nixpkgs-review with local evaluation
-Date: Tue, 02 Sep 2025 19:44:05 +0000
-Message-ID: <439496.c3246574107@nixpkgs.nixlore.dev>
-In-Reply-To: <439496@nixpkgs.nixlore.dev>
-References: <439496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: fix build
+Date: Tue, 02 Sep 2025 19:56:30 +0000
+Message-ID: <439514.rc2317026775@nixpkgs.nixlore.dev>
+In-Reply-To: <439514.patch.575a7b2687f2@nixpkgs.nixlore.dev>
+References: <439514@nixpkgs.nixlore.dev> <439514.patch.575a7b2687f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439496#issuecomment-3246574107
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439514#discussion_r2317026775
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately we need to ignore broken packages, because a lot of these have some other asserts or throws behind that, so we can't eval them.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
+> @@ -19,8 +21,21 @@ stdenv.mkDerivation {
+>      inherit sha256;
+>    };
+>  
+> -  nativeBuildInputs = [ m4 ];
+> -  buildInputs = [ libtirpc ];
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +    export LIBRARY_PATH="${glibc}/lib"
 
-https://github.com/nix-community/nix-eval-jobs/pull/379#issuecomment-3244806892 could help. Switching CI to `nix-eval-jobs` seams doable now, in which case we could catch each error separately - and thus also try evaluating broken packages.
+Can we not use `env` for this?
