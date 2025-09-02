@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2025.8.0 -> 2025.8.1
-Date: Tue, 02 Sep 2025 18:19:54 +0000
-Message-ID: <436884.c3246353239@nixpkgs.nixlore.dev>
-In-Reply-To: <436884@nixpkgs.nixlore.dev>
-References: <436884@nixpkgs.nixlore.dev>
+Subject: Re: postgresql.pg_config: sysconfdir not pointing at NixOS configuration's postgresql.conf
+Date: Tue, 02 Sep 2025 18:48:35 +0000
+Message-ID: <436992.c3246431802@nixpkgs.nixlore.dev>
+In-Reply-To: <436992@nixpkgs.nixlore.dev>
+References: <436992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436884#issuecomment-3246353239
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436992#issuecomment-3246431802
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/commit/2aceb56606ec8afec5f49c92e140c8050a6ccbe5
+> This should be pointing at the `/nix` dir where `postgresql.conf` is kept.
+
+Could you elaborate why?
+
+Putting the config file into `postgresql`'s store path would mean you'd have to recompile postgresql on every configuration change. That's not desirable, right?
