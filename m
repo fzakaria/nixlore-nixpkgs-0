@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: pin virtualenv to 20.30.0
-Date: Tue, 02 Sep 2025 16:40:02 +0000
-Message-ID: <439521.rc2316630685@nixpkgs.nixlore.dev>
-In-Reply-To: <439521.patch.7603691b5cc3@nixpkgs.nixlore.dev>
-References: <439521@nixpkgs.nixlore.dev> <439521.patch.7603691b5cc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feroxbuster: 2.11.0 -> 2.12.0
+Date: Tue, 02 Sep 2025 16:44:46 +0000
+Message-ID: <439502.merged.1756831486@nixpkgs.nixlore.dev>
+In-Reply-To: <439502@nixpkgs.nixlore.dev>
+References: <439502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439521#discussion_r2316630685
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
-> @@ -11,6 +11,17 @@ let
->      {
->        poetry = self.callPackage ./unwrapped.nix { };
-> 
-> +      # Poetry 2.1.4 officially requires virtualenv >=20.26.6, <20.33.0
-> +      # otherwise will be incompatible with python312
-
-It would be nice to link to https://github.com/python-poetry/poetry/issues/10490
+Merged into master as f669703301086f43dae7a11f86e650d00de65ca2.
