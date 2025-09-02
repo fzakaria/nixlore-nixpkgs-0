@@ -1,23 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "RichardJActon" <RichardJActon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/haskell/hydra-report: speed up with --no-instantiate
-Date: Tue, 02 Sep 2025 14:47:51 +0000
-Message-ID: <439495.c3245672976@nixpkgs.nixlore.dev>
-In-Reply-To: <439495@nixpkgs.nixlore.dev>
-References: <439495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crypt4gh: init at 1.7
+Date: Tue, 02 Sep 2025 14:52:41 +0000
+Message-ID: <439484.c3245692161@nixpkgs.nixlore.dev>
+In-Reply-To: <439484@nixpkgs.nixlore.dev>
+References: <439484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439495#issuecomment-3245672976
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439484#issuecomment-3245692161
+X-GitHub-Login: RichardJActon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GHA runner will give us 4 cores anyway, so might as well use them. We do for Eval as well, and it works well. More probably doesn't make sense.
+> You also need to add yourself to the maintainers list (in a separate commit in this PR)
 
-On my machine:
-- 1 worker: ~3 minutes
-- 2 workers: 2:06
-- 3 workers: 1:34
-- 4 workers: 1:23
-
-I went with 3.
+Thank you for the comments, I'll work on making these changes. A commit adding me to the maintainers file is pending in another PR https://github.com/NixOS/nixpkgs/pull/424810.
