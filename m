@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_31: 2.31.0 -> 2.31.1
-Date: Tue, 02 Sep 2025 18:59:26 +0000
-Message-ID: <439678.c3246460303@nixpkgs.nixlore.dev>
-In-Reply-To: <439678@nixpkgs.nixlore.dev>
-References: <439678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nero-umu: 1.1.3 -> 1.1.4
+Date: Tue, 02 Sep 2025 18:59:51 +0000
+Message-ID: <439642.c3246461389@nixpkgs.nixlore.dev>
+In-Reply-To: <439642@nixpkgs.nixlore.dev>
+References: <439642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439678#issuecomment-3246460303
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439642#issuecomment-3246461389
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439678`
-Commit: `e4b834e655e0ccfe08a351599c8b057a0e2b998b`
+Command: `nixpkgs-review pr 439642 --package nero-umu`
+Commit: `32571c8233268d12b86c377214dfa5365f5fee42`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- nixVersions.nix_2_31
-- nixVersions.nix_2_31.dev
-- nixVersions.nix_2_31.doc
-- nixVersions.nix_2_31.man
+- nero-umu
