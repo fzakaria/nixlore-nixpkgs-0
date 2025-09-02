@@ -1,21 +1,53 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 9.1.1 -> 10.0.1
-Date: Tue, 02 Sep 2025 18:25:47 +0000
-Message-ID: <439511.c3246368807@nixpkgs.nixlore.dev>
-In-Reply-To: <439511@nixpkgs.nixlore.dev>
-References: <439511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crypt4gh: init at 1.7
+Date: Tue, 02 Sep 2025 18:39:33 +0000
+Message-ID: <439484.c3246407644@nixpkgs.nixlore.dev>
+In-Reply-To: <439484@nixpkgs.nixlore.dev>
+References: <439484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439511#issuecomment-3246368807
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439484#issuecomment-3246407644
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: I wrote this a few moments before it got merged :)
-> 
-> VM test on `x86_64-linux` passes too, so that's good. Not sure what caused the "❌ nixpkgs-review failed".
-> 
-> fyi @tebriel you can use the merge bot by commenting `@NixOS/nixpkgs-merge-bot merge` on PRs opened by `@r-ryantm` or a committer.
+## `nixpkgs-review` result
 
-I contribute to this file enough I should probably add myself to the maintainers file to do this, thanks!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439484`
+Commit: [`8aa45679b5c390e39a9001d91878ab422bab7157`](https://github.com/NixOS/nixpkgs/commit/8aa45679b5c390e39a9001d91878ab422bab7157) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8aa45679b5c390e39a9001d91878ab422bab7157..pull/439484/head))
+Merge: [`05bb790bdb94dd00ce947f2dd5aaad42e92bc202`](https://github.com/NixOS/nixpkgs/commit/05bb790bdb94dd00ce947f2dd5aaad42e92bc202)
+
+Logs: https://github.com/RossSmyth/nixpkgs-review-gha/actions/runs/17412545542
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- crypt4gh (python313Packages.crypt4gh)
+- crypt4gh.dist (python313Packages.crypt4gh.dist)
+- python312Packages.crypt4gh
+- python312Packages.crypt4gh.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- crypt4gh (python313Packages.crypt4gh)
+- crypt4gh.dist (python313Packages.crypt4gh.dist)
+- python312Packages.crypt4gh
+- python312Packages.crypt4gh.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- crypt4gh (python313Packages.crypt4gh)
+- crypt4gh.dist (python313Packages.crypt4gh.dist)
+- python312Packages.crypt4gh
+- python312Packages.crypt4gh.dist
