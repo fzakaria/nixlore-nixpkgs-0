@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bup: 0.33.7 -> 0.33.8
-Date: Tue, 02 Sep 2025 08:32:28 +0000
-Message-ID: <434979.c3244348205@nixpkgs.nixlore.dev>
-In-Reply-To: <434979@nixpkgs.nixlore.dev>
-References: <434979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: simplify airgap images passthru
+Date: Tue, 02 Sep 2025 11:11:25 +0000
+Message-ID: <434812.r3176075827@nixpkgs.nixlore.dev>
+In-Reply-To: <434812@nixpkgs.nixlore.dev>
+References: <434812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434979#issuecomment-3244348205
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434812#pullrequestreview-3176075827
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439461
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
