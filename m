@@ -1,102 +1,41 @@
-From: "emilylange" <git@emilylange.de>
+From: "SteelPh0enix" <wojciech_olech@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chromium: prepare for M140
+Subject: [PATCH 2/2] Fixed icon extraction from STM32CubeMX package
 Date: Tue, 02 Sep 2025 21:55:46 +0000
-Message-ID: <439726.patch.12a28a2fc11a@nixpkgs.nixlore.dev>
-In-Reply-To: <439726@nixpkgs.nixlore.dev>
-References: <439726@nixpkgs.nixlore.dev>
+Message-ID: <439727.patch.e06204e57265@nixpkgs.nixlore.dev>
+In-Reply-To: <439727@nixpkgs.nixlore.dev>
+References: <439727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439726/commits/12a28a2fc11a7508e403aed5be212a3c5a731dcf
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439727/commits/e06204e572658eaf4e6f2f2ea0ad063ec491f2c8
+X-GitHub-Login: SteelPh0enix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/common.nix   | 33 ++++++++++---------
- .../chromium/patches/chromium-140-rust.patch  | 21 ++++++++++++
- 2 files changed, 39 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch
+ pkgs/by-name/st/stm32cubemx/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index e7e05416dfa8..f4de63a0bb49 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -477,10 +477,17 @@ let
-       # Rebased variant of patch to build M126+ with LLVM 17.
-       # staging-next will bump LLVM to 18, so we will be able to drop this soon.
-       ./patches/chromium-126-llvm-17.patch
-+    ]
-+    ++ lib.optionals (!chromiumVersionAtLeast "140") [
-       # Partial revert of https://github.com/chromium/chromium/commit/3687976b0c6d36cf4157419a24a39f6770098d61
-       # allowing us to use our rustc and our clang.
-       ./patches/chromium-129-rust.patch
-     ]
-+    ++ lib.optionals (chromiumVersionAtLeast "140") [
-+      # Rebased variant of the patch above due to
-+      # https://chromium-review.googlesource.com/c/chromium/src/+/6665907
-+      ./patches/chromium-140-rust.patch
-+    ]
-     ++ lib.optionals (!ungoogled && !chromiumVersionAtLeast "136") [
-       # Note: We since use LLVM v19.1+ on unstable *and* release-24.11 for all version and as such
-       # no longer need this patch. We opt to arbitrarily limit it to versions prior to M136 just
-@@ -547,21 +554,17 @@ let
-     ];
+diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
+index 98c7ee39c83d..1e79086142a7 100644
+--- a/pkgs/by-name/st/stm32cubemx/package.nix
++++ b/pkgs/by-name/st/stm32cubemx/package.nix
+@@ -61,16 +61,15 @@ let
+       EOF
+       chmod +x $out/bin/${pname}
  
-     postPatch =
--      lib.optionalString (!isElectron)
--        # TODO: reuse mkGnFlags for this
--        (
--          if (chromiumVersionAtLeast "136") then
--            ''
--              cp ${./files/gclient_args.gni} build/config/gclient_args.gni
--              chmod u+w build/config/gclient_args.gni
--              echo 'checkout_mutter = false' >> build/config/gclient_args.gni
--              echo 'checkout_glic_e2e_tests = false' >> build/config/gclient_args.gni
--            ''
--          else
--            ''
--              ln -s ${./files/gclient_args.gni} build/config/gclient_args.gni
--            ''
--        )
-+      # TODO: reuse mkGnFlags for this
-+      # TODO: reflow
-+      lib.optionalString (!isElectron) ''
-+        cp ${./files/gclient_args.gni} build/config/gclient_args.gni
-+        chmod u+w build/config/gclient_args.gni
-+        echo 'checkout_mutter = false' >> build/config/gclient_args.gni
-+        echo 'checkout_glic_e2e_tests = false' >> build/config/gclient_args.gni
-+      ''
-+      + lib.optionalString (!isElectron && chromiumVersionAtLeast "140") ''
-+        echo 'checkout_clusterfuzz_data = false' >> build/config/gclient_args.gni
-+      ''
-       + lib.optionalString (!isElectron) ''
- 
-         echo 'LASTCHANGE=${upstream-info.DEPS."src".rev}-refs/tags/${version}@{#0}' > build/util/LASTCHANGE
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch
-new file mode 100644
-index 000000000000..42990884fa11
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch
-@@ -0,0 +1,21 @@
-+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-+index 77b02f76d2845fdf1a9429f704e59b8f7ab42993..e6ce3abe9872f415a9ef1cfc76f7267e7e44e1c9 100644
-+--- a/build/config/compiler/BUILD.gn
-++++ b/build/config/compiler/BUILD.gn
-+@@ -1917,16 +1917,6 @@ config("runtime_library") {
-+     configs += [ "//build/config/c++:runtime_library" ]
-+   }
-+ 
-+-  # Rust and C++ both provide intrinsics for LLVM to call for math operations. We
-+-  # want to use the C++ intrinsics, not the ones in the Rust compiler_builtins
-+-  # library. The Rust symbols are marked as weak, so that they can be replaced by
-+-  # the C++ symbols. This config ensures the C++ symbols exist and are strong in
-+-  # order to cause that replacement to occur by explicitly linking in clang's
-+-  # compiler-rt library.
-+-  if (is_clang && !is_cronet_build) {
-+-    configs += [ "//build/config/clang:compiler_builtins" ]
-+-  }
-+-
-+   # TODO(crbug.com/40570904): Come up with a better name for is POSIX + Fuchsia
-+   # configuration.
-+   if (is_posix || is_fuchsia) {
+-      icotool --extract $out/opt/STM32CubeMX/help/${iconame}.ico
+       fdupes -dN . > /dev/null
+       ls
+       for size in 16 24 32 48 64 128 256; do
+         mkdir -pv $out/share/icons/hicolor/"$size"x"$size"/apps
+         if [ $size -eq 256 ]; then
+-          mv ${iconame}_*_"$size"x"$size"x32.png \
++          cp $out/opt/STM32CubeMX/help/${iconame}.png \
+             $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
+         else
+-          convert -resize "$size"x"$size" ${iconame}_*_256x256x32.png \
++          magick $out/opt/STM32CubeMX/help/${iconame}.png -resize "$size"x"$size" \
+             $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
+         fi
+       done;
