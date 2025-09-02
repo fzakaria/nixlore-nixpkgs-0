@@ -1,21 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: build with --enable-default-pie configure option
-Date: Tue, 02 Sep 2025 21:16:38 +0000
-Message-ID: <439314.c3246814721@nixpkgs.nixlore.dev>
-In-Reply-To: <439314@nixpkgs.nixlore.dev>
-References: <439314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] warp-plus: 1.2.5 -> 1.2.6-unstable-2025-08-13
+Date: Tue, 02 Sep 2025 21:17:28 +0000
+Message-ID: <439417.c3246816401@nixpkgs.nixlore.dev>
+In-Reply-To: <439417@nixpkgs.nixlore.dev>
+References: <439417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3246814721
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439417#issuecomment-3246816401
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We have a few instances of `hardeningDisable = [ "pie" ];` in the tree. Have you tested those? If they’re no longer necessary, it would be good to remove them beforehand. If they are necessary, then we either need to migrate them to another scheme or make the `hardeningDisable` set the appropriate flag to disable it.
+This is how I learn `paveloom` has left... :(
 
-The packages I could identify that set `hardeningDisable = [ "pie" ]` build on this branch, despite that being a no-op. End result bin comparison:
-
-https://gist.github.com/LunNova/00645ba8a7890a5b59b7519611847adc
-
-Skipped `codd` because it doesn't build in master, didn't build all the different kernel packages to save time.
+LGTM
