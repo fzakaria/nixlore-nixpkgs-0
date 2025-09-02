@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lobster: 2025.2 -> 2025.3
-Date: Tue, 02 Sep 2025 13:16:47 +0000
-Message-ID: <436866.merged.1756819007@nixpkgs.nixlore.dev>
-In-Reply-To: <436866@nixpkgs.nixlore.dev>
-References: <436866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbjni: drop
+Date: Tue, 02 Sep 2025 14:07:44 +0000
+Message-ID: <436628.r3176745577@nixpkgs.nixlore.dev>
+In-Reply-To: <436628@nixpkgs.nixlore.dev>
+References: <436628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436866
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436628#pullrequestreview-3176745577
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaff8c16d7fc04991cac6245bee1baa31f72b1e1.
+Approved.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
