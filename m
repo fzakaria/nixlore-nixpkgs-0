@@ -1,63 +1,27 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: require GitHub handle
-Date: Tue, 02 Sep 2025 08:10:35 +0000
-Message-ID: <439453.patch.2f2221f44c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <439453@nixpkgs.nixlore.dev>
-References: <439453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg-jj: patch lockfile to fix mismatched NPM/Cargo versions of Tauri
+Date: Tue, 02 Sep 2025 08:11:05 +0000
+Message-ID: <439100.rc2315276811@nixpkgs.nixlore.dev>
+In-Reply-To: <439100.patch.6de5f37cdbbe@nixpkgs.nixlore.dev>
+References: <439100@nixpkgs.nixlore.dev> <439100.patch.6de5f37cdbbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439453/commits/2f2221f44c6e2d91f9ffd9484105337c2b83a6a1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439100#discussion_r2315276811
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the scale of Nixpkgs, actively maintaining a package is only possible
-with integration into CI. To be able to be pinged for review requests,
-the maintainer must have a GitHub handle, which:
-- Leads to an invitation to the NixOS org, which comes with additional
-privileges.
-- Allows to request the maintainer for review as a member of this org.
-- Automatically requests the maintainer for review in CI.
+> diff --git a/pkgs/by-name/gg/gg-jj/package.nix b/pkgs/by-name/gg/gg-jj/package.nix
+> @@ -33,10 +34,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    # Remove after https://github.com/gulbanana/gg/pull/68 is released
+> +    (fetchpatch {
+> +      url = "https://github.com/gulbanana/gg/commit/627de4bd148229a1feb327262b9f0b2a75077ed3.patch";
+> +      hash = "sha256-V7mGU8a4o1WVRpBzdAEvXhkvMGLmgrMi77fou0nvYFg=";
+> +    })
 
-Currently, the GitHub handle is not strictly enforced. This leads to
-some new maintainers accidentally forgetting to set these. We can avoid
-these mistakes and enforce them via CI.
-
-(cherry picked from commit 568b19f6568997c6a90b81a562f7d55197d610b7)
----
- lib/tests/maintainer-module.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
-
-diff --git a/lib/tests/maintainer-module.nix b/lib/tests/maintainer-module.nix
-index ef8dd935da32..b4d01b837dc3 100644
---- a/lib/tests/maintainer-module.nix
-+++ b/lib/tests/maintainer-module.nix
-@@ -7,6 +7,12 @@ in
-     name = lib.mkOption {
-       type = types.str;
-     };
-+    github = lib.mkOption {
-+      type = types.str;
-+    };
-+    githubId = lib.mkOption {
-+      type = types.ints.unsigned;
-+    };
-     email = lib.mkOption {
-       type = types.nullOr types.str;
-       default = null;
-@@ -15,14 +21,6 @@ in
-       type = types.nullOr types.str;
-       default = null;
-     };
--    github = lib.mkOption {
--      type = types.nullOr types.str;
--      default = null;
--    };
--    githubId = lib.mkOption {
--      type = types.nullOr types.ints.unsigned;
--      default = null;
--    };
-     keys = lib.mkOption {
-       type = types.listOf (
-         types.submodule {
+Since it's not upstream yet, the patch should be remain vendored per pkgs/README.md.
