@@ -1,15 +1,26 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] niri: 25.05.1 -> 25.08
-Date: Tue, 02 Sep 2025 21:35:41 +0000
-Message-ID: <438660.c3246879201@nixpkgs.nixlore.dev>
-In-Reply-To: <438660@nixpkgs.nixlore.dev>
-References: <438660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lxde: drop scope and migrate to by-name
+Date: Tue, 02 Sep 2025 21:35:48 +0000
+Message-ID: <438741.rc2317226282@nixpkgs.nixlore.dev>
+In-Reply-To: <438741.patch.e85dba0ea924@nixpkgs.nixlore.dev>
+References: <438741@nixpkgs.nixlore.dev> <438741.patch.e85dba0ea924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438660#issuecomment-3246879201
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438741#discussion_r2317226282
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really want this update, but it's unclear to me whether this is a major update. Niri has a config stability policy so I guess, we are fine?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1471,6 +1471,25 @@ mapAliases {
+>    lumail = throw "'lumail' has been removed since its upstream is unavailable"; # Added 2025-05-07
+>    lv_img_conv = throw "'lv_img_conv' has been removed from nixpkgs as it is broken"; # Added 2024-06-18
+>    lxd = lib.warnOnInstantiate "lxd has been renamed to lxd-lts" lxd-lts; # Added 2024-04-01
+> +
+> +  lxde = {
+
+Getting these eval errors may be confusing as it doesn't instruct you to look for `lxde.*`, how about rephrasing all the `throw`s to
+```
+foo = throw "'lxde.foo' has been moved to top-level, use 'foo' directly.";
+```
