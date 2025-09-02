@@ -1,38 +1,102 @@
-From: "SteelPh0enix" <wojciech_olech@hotmail.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Updated stm32cubemx to 6.15.0
-Date: Tue, 02 Sep 2025 21:55:45 +0000
-Message-ID: <439727.patch.33a9a6b27ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <439727@nixpkgs.nixlore.dev>
-References: <439727@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] chromium: prepare for M140
+Date: Tue, 02 Sep 2025 21:55:46 +0000
+Message-ID: <439726.patch.12a28a2fc11a@nixpkgs.nixlore.dev>
+In-Reply-To: <439726@nixpkgs.nixlore.dev>
+References: <439726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439727/commits/33a9a6b27ef280aba56617b85ddf7b2708d647ba
-X-GitHub-Login: SteelPh0enix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439726/commits/12a28a2fc11a7508e403aed5be212a3c5a731dcf
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stm32cubemx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/common.nix   | 33 ++++++++++---------
+ .../chromium/patches/chromium-140-rust.patch  | 21 ++++++++++++
+ 2 files changed, 39 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch
 
-diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
-index b8c9af298ff2..98c7ee39c83d 100644
---- a/pkgs/by-name/st/stm32cubemx/package.nix
-+++ b/pkgs/by-name/st/stm32cubemx/package.nix
-@@ -14,13 +14,13 @@ let
-   iconame = "STM32CubeMX";
-   package = stdenvNoCC.mkDerivation rec {
-     pname = "stm32cubemx";
--    version = "6.14.0";
-+    version = "6.15.0";
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index e7e05416dfa8..f4de63a0bb49 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -477,10 +477,17 @@ let
+       # Rebased variant of patch to build M126+ with LLVM 17.
+       # staging-next will bump LLVM to 18, so we will be able to drop this soon.
+       ./patches/chromium-126-llvm-17.patch
++    ]
++    ++ lib.optionals (!chromiumVersionAtLeast "140") [
+       # Partial revert of https://github.com/chromium/chromium/commit/3687976b0c6d36cf4157419a24a39f6770098d61
+       # allowing us to use our rustc and our clang.
+       ./patches/chromium-129-rust.patch
+     ]
++    ++ lib.optionals (chromiumVersionAtLeast "140") [
++      # Rebased variant of the patch above due to
++      # https://chromium-review.googlesource.com/c/chromium/src/+/6665907
++      ./patches/chromium-140-rust.patch
++    ]
+     ++ lib.optionals (!ungoogled && !chromiumVersionAtLeast "136") [
+       # Note: We since use LLVM v19.1+ on unstable *and* release-24.11 for all version and as such
+       # no longer need this patch. We opt to arbitrarily limit it to versions prior to M136 just
+@@ -547,21 +554,17 @@ let
+     ];
  
-     src = fetchzip {
-       url = "https://sw-center.st.com/packs/resource/library/stm32cube_mx_v${
-         builtins.replaceStrings [ "." ] [ "" ] version
-       }-lin.zip";
--      hash = "sha256-GOvoPyfPdQV/gjveuFpZjueTZD/BYuEWSHgQKBm3o3A=";
-+      hash = "sha256-50P+/uvNH3NN1UN+T3RxGgR8QYBIgBDA56mAEU4BipI=";
-       stripRoot = false;
-     };
+     postPatch =
+-      lib.optionalString (!isElectron)
+-        # TODO: reuse mkGnFlags for this
+-        (
+-          if (chromiumVersionAtLeast "136") then
+-            ''
+-              cp ${./files/gclient_args.gni} build/config/gclient_args.gni
+-              chmod u+w build/config/gclient_args.gni
+-              echo 'checkout_mutter = false' >> build/config/gclient_args.gni
+-              echo 'checkout_glic_e2e_tests = false' >> build/config/gclient_args.gni
+-            ''
+-          else
+-            ''
+-              ln -s ${./files/gclient_args.gni} build/config/gclient_args.gni
+-            ''
+-        )
++      # TODO: reuse mkGnFlags for this
++      # TODO: reflow
++      lib.optionalString (!isElectron) ''
++        cp ${./files/gclient_args.gni} build/config/gclient_args.gni
++        chmod u+w build/config/gclient_args.gni
++        echo 'checkout_mutter = false' >> build/config/gclient_args.gni
++        echo 'checkout_glic_e2e_tests = false' >> build/config/gclient_args.gni
++      ''
++      + lib.optionalString (!isElectron && chromiumVersionAtLeast "140") ''
++        echo 'checkout_clusterfuzz_data = false' >> build/config/gclient_args.gni
++      ''
+       + lib.optionalString (!isElectron) ''
  
+         echo 'LASTCHANGE=${upstream-info.DEPS."src".rev}-refs/tags/${version}@{#0}' > build/util/LASTCHANGE
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch
+new file mode 100644
+index 000000000000..42990884fa11
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/chromium-140-rust.patch
+@@ -0,0 +1,21 @@
++diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
++index 77b02f76d2845fdf1a9429f704e59b8f7ab42993..e6ce3abe9872f415a9ef1cfc76f7267e7e44e1c9 100644
++--- a/build/config/compiler/BUILD.gn
+++++ b/build/config/compiler/BUILD.gn
++@@ -1917,16 +1917,6 @@ config("runtime_library") {
++     configs += [ "//build/config/c++:runtime_library" ]
++   }
++ 
++-  # Rust and C++ both provide intrinsics for LLVM to call for math operations. We
++-  # want to use the C++ intrinsics, not the ones in the Rust compiler_builtins
++-  # library. The Rust symbols are marked as weak, so that they can be replaced by
++-  # the C++ symbols. This config ensures the C++ symbols exist and are strong in
++-  # order to cause that replacement to occur by explicitly linking in clang's
++-  # compiler-rt library.
++-  if (is_clang && !is_cronet_build) {
++-    configs += [ "//build/config/clang:compiler_builtins" ]
++-  }
++-
++   # TODO(crbug.com/40570904): Come up with a better name for is POSIX + Fuchsia
++   # configuration.
++   if (is_posix || is_fuchsia) {
