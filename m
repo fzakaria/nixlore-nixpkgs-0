@@ -1,17 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql16Packages.pgvecto-rs with gcc.arch set
-Date: Tue, 02 Sep 2025 11:08:33 +0000
-Message-ID: <433251.c3244864261@nixpkgs.nixlore.dev>
-In-Reply-To: <433251@nixpkgs.nixlore.dev>
-References: <433251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules: support extraInstallCommands with generic-extlinux-compatible
+Date: Tue, 02 Sep 2025 12:35:00 +0000
+Message-ID: <433128.rc2315950472@nixpkgs.nixlore.dev>
+In-Reply-To: <433128.patch.55cd5738b0a2@nixpkgs.nixlore.dev>
+References: <433128@nixpkgs.nixlore.dev> <433128.patch.55cd5738b0a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433251#issuecomment-3244864261
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433128#discussion_r2315950472
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pleune Vectorchord 0.5.1 has fixed this issue: https://github.com/tensorchord/VectorChord/releases/tag/0.5.1
-It is already possible to use Immich with Vectorchord in NixOS unstable (25.11).
-There's already a PR to update vectorchord in nixpkgs, but we're dependent on Immich supporting the new version: https://github.com/NixOS/nixpkgs/pull/436031
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
+> @@ -116,6 +125,9 @@ in
+>          + flip concatMapStrings cfg.mirroredBoots (args: ''
+>            ${builder} ${builderArgs} -d '${args.path}' -c "$@"
+>          '')
+> +        + ''
+> +          ${cfg.extraInstallCommands}
+> +        ''
+
+```suggestion
+        + cfg.extraInstallCommands
+```
+Would this also work?
