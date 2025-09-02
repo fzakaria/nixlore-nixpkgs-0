@@ -1,15 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luci-go: 0-unstable-2024-10-31 -> 0-unstable-2025-08-26
-Date: Tue, 02 Sep 2025 03:54:25 +0000
-Message-ID: <437389.closed.1756785265@nixpkgs.nixlore.dev>
-In-Reply-To: <437389@nixpkgs.nixlore.dev>
-References: <437389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers.tomkoid: add github
+Date: Tue, 02 Sep 2025 07:52:12 +0000
+Message-ID: <437480.c3244203387@nixpkgs.nixlore.dev>
+In-Reply-To: <437480@nixpkgs.nixlore.dev>
+References: <437480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437389
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437480#issuecomment-3244203387
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Got a response in https://github.com/NixOS/nixpkgs/pull/261671#discussion_r2314968208, which reads:
+
+> Not sure why I left out my GitHub ID, please feel free to reapply the commit. Apologies for the delayed reply, I was on vacation.
+
+Will drop the drop and keep the reapply.
