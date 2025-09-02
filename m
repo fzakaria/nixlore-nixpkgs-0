@@ -1,20 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] chunkfs: add yayayayaka to maintainers
-Date: Tue, 02 Sep 2025 16:57:50 +0000
-Message-ID: <439637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chunkfs: add yayayayaka to maintainers
+Date: Tue, 02 Sep 2025 16:57:51 +0000
+Message-ID: <439637.patch.b0d16ddd0986@nixpkgs.nixlore.dev>
+In-Reply-To: <439637@nixpkgs.nixlore.dev>
+References: <439637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439637/commits/b0d16ddd09865f26d4f94ca9cc14f23b6ed02615
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #439539.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 05ca0642647b87001a5f4cc9a46e1458470b0f49)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439637
-base-commit: a8f5ff5d858c6fc9ec9db02e73f7843ad3adfddb
+ pkgs/by-name/ch/chunkfs/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ch/chunkfs/package.nix b/pkgs/by-name/ch/chunkfs/package.nix
+index 5b7dd92b1745..1709df4f5fb9 100644
+--- a/pkgs/by-name/ch/chunkfs/package.nix
++++ b/pkgs/by-name/ch/chunkfs/package.nix
+@@ -35,5 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "http://chunkfs.florz.de";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ yayayayaka ];
+   };
+ })
