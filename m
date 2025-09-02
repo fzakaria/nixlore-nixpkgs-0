@@ -1,15 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox_4_3: 4.3.5 -> 4.3.7
-Date: Tue, 02 Sep 2025 06:58:14 +0000
-Message-ID: <437967.merged.1756796294@nixpkgs.nixlore.dev>
-In-Reply-To: <437967@nixpkgs.nixlore.dev>
-References: <437967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated nodePackages.aws-cdk to version 1.1027.0
+Date: Tue, 02 Sep 2025 06:58:31 +0000
+Message-ID: <437579.r3175135063@nixpkgs.nixlore.dev>
+In-Reply-To: <437579@nixpkgs.nixlore.dev>
+References: <437579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437967
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437579#pullrequestreview-3175135063
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97d71870a37b6b31b4daa5618a73401fc3d0be9c.
+Changes requested.
+
+Please look at the [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md) for how to name the commit and pr. It should be `nodePackages.aws-cdk: 2.1004.0 -> 2.1027.0`
