@@ -1,43 +1,43 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tpm-tools: use finalAttrs
-Date: Tue, 02 Sep 2025 04:51:01 +0000
-Message-ID: <439418.patch.ba74bf68a25b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tpm-tools: remove with lib
+Date: Tue, 02 Sep 2025 04:51:02 +0000
+Message-ID: <439418.patch.7fe40d5d5f58@nixpkgs.nixlore.dev>
 In-Reply-To: <439418@nixpkgs.nixlore.dev>
 References: <439418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439418/commits/ba74bf68a25be83cd265a3de3ae7147568b5d1df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439418/commits/7fe40d5d5f588cd6344881db9feddb16a82df01a
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tp/tpm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tp/tpm-tools/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/tp/tpm-tools/package.nix b/pkgs/by-name/tp/tpm-tools/package.nix
-index 062e2258a313..d6ee0a09135d 100644
+index d6ee0a09135d..4fa309f49244 100644
 --- a/pkgs/by-name/tp/tpm-tools/package.nix
 +++ b/pkgs/by-name/tp/tpm-tools/package.nix
-@@ -9,12 +9,12 @@
-   perl,
- }:
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     opencryptoki
+   ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tpm-tools";
-   version = "1.3.9.2";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/trousers/tpm-tools/${version}/tpm-tools-${version}.tar.gz";
-+    url = "mirror://sourceforge/trousers/tpm-tools/${finalAttrs.version}/tpm-tools-${finalAttrs.version}.tar.gz";
-     hash = "sha256-ivg3lJouwwsZU4msiisxvEn+MVBQdRt9TQ1DK/eBKpc=";
+-  meta = with lib; {
++  meta = {
+     description = "Management tools for TPM hardware";
+     longDescription = ''
+       tpm-tools is an open-source package designed to enable user and
+@@ -45,8 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+       Module (TPM), similar to a smart card environment.
+     '';
+     homepage = "https://sourceforge.net/projects/trousers/files/tpm-tools/";
+-    license = licenses.cpl10;
+-    maintainers = [ maintainers.ak ];
+-    platforms = platforms.unix;
++    license = lib.licenses.cpl10;
++    maintainers = [ lib.maintainers.ak ];
++    platforms = lib.platforms.unix;
    };
- 
-@@ -49,4 +49,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.ak ];
-     platforms = platforms.unix;
-   };
--}
-+})
+ })
