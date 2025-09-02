@@ -1,19 +1,27 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_kanidm_1.6.4_=E2=86=92_1.7.3?=
-Date: Tue, 02 Sep 2025 05:38:10 +0000
-Message-ID: <439180.c3243845972@nixpkgs.nixlore.dev>
-In-Reply-To: <439180@nixpkgs.nixlore.dev>
-References: <439180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] easyrsa: 3.2.3 -> 3.2.4
+Date: Tue, 02 Sep 2025 05:38:22 +0000
+Message-ID: <439363.c3243846305@nixpkgs.nixlore.dev>
+In-Reply-To: <439363@nixpkgs.nixlore.dev>
+References: <439363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439180#issuecomment-3243845972
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439363#issuecomment-3243846305
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that you still have a system on 23.11 (!) this could indeed affect you if you were try and update that system.
+## `nixpkgs-review` result
 
-It's on `unstable-small`, 23.11 is just the stateVersion, which is what kanidm checks for in the snippet you linked.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also, for that particular system, the database changes wouldn't be relevant from my understanding, as it just runs the client.
+Command: `nixpkgs-review pr 439363`
+Commit: `f4b2746db8a895f4bb72e523e3a657d1346c25c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- easyrsa
