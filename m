@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.82 -> 1.0.83
-Date: Tue, 02 Sep 2025 22:31:01 +0000
-Message-ID: <438515.c3247002779@nixpkgs.nixlore.dev>
-In-Reply-To: <438515@nixpkgs.nixlore.dev>
-References: <438515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x86info: drop
+Date: Tue, 02 Sep 2025 22:50:05 +0000
+Message-ID: <438089.r3178384203@nixpkgs.nixlore.dev>
+In-Reply-To: <438089@nixpkgs.nixlore.dev>
+References: <438089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438515#issuecomment-3247002779
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438089#pullrequestreview-3178384203
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #439734
+Approved.
+
+It doesn't even work on my 10-year-old x86_64 machine...
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
