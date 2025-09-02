@@ -1,17 +1,30 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.num:_1.1_=E2=86=92_1.6?=
-Date: Tue, 02 Sep 2025 09:00:42 +0000
-Message-ID: <439295.r3175565601@nixpkgs.nixlore.dev>
-In-Reply-To: <439295@nixpkgs.nixlore.dev>
-References: <439295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai: init at 0.175.0
+Date: Tue, 02 Sep 2025 09:01:20 +0000
+Message-ID: <439443.rc2315413255@nixpkgs.nixlore.dev>
+In-Reply-To: <439443.patch.20f113f1b194@nixpkgs.nixlore.dev>
+References: <439443@nixpkgs.nixlore.dev> <439443.patch.20f113f1b194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439295#pullrequestreview-3175565601
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439443#discussion_r2315413255
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/crewai/package.nix b/pkgs/by-name/cr/crewai/package.nix
+> @@ -0,0 +1,10 @@
+> [...]
+> +  versionCheckHook,
+> +}:
+> +
+> +python3Packages.toPythonApplication python3Packages.crewai // {
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
+> +  doInstallCheck = true;
+> +}
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+```suggestion
+{ python3Packages }: with python3Packages; toPythonApplication crewai;
+```
+`versionCheckHook` already runs in the python derivation.
