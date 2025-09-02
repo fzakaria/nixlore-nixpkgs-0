@@ -1,15 +1,19 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.20.7 -> 0.21.0
-Date: Tue, 02 Sep 2025 15:17:35 +0000
-Message-ID: <439582.merged.1756826255@nixpkgs.nixlore.dev>
-In-Reply-To: <439582@nixpkgs.nixlore.dev>
-References: <439582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.05] spotify-player: 0.20.5 -> 0.21.0
+Date: Tue, 02 Sep 2025 15:24:08 +0000
+Message-ID: <439596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439596
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27d9c3abbd660b005648dab6489efe36c578c414.
+Backport of #421731, #429054 and #439582.
+
+Needs to be backported, because Spotify's API changed and spotify-player doesn't currently work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439596
+base-commit: 4bdac60bfe32c41103ae500ddf894c258291dd61
