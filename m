@@ -1,17 +1,49 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_lib/types:_fix_either_lazy_value_regression_in_?= =?utf-8?q?case_of_non-matching_v=E2=80=A6?=
-Date: Tue, 02 Sep 2025 08:26:04 +0000
-Message-ID: <438558.c3244326606@nixpkgs.nixlore.dev>
-In-Reply-To: <438558@nixpkgs.nixlore.dev>
-References: <438558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readeck: 0.19.2 -> 0.20.1
+Date: Tue, 02 Sep 2025 08:26:16 +0000
+Message-ID: <438563.c3244327239@nixpkgs.nixlore.dev>
+In-Reply-To: <438563@nixpkgs.nixlore.dev>
+References: <438563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438558#issuecomment-3244326606
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438563#issuecomment-3244327239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/97
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 438563`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17397442111
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readeck
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readeck
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readeck
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- readeck
