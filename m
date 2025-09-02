@@ -1,15 +1,49 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.20-unstable-2025-04-01 -> 0.0.20
-Date: Tue, 02 Sep 2025 08:53:38 +0000
-Message-ID: <438308.c3244417274@nixpkgs.nixlore.dev>
-In-Reply-To: <438308@nixpkgs.nixlore.dev>
-References: <438308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivictpp: 1.1.0 -> 1.3.0
+Date: Tue, 02 Sep 2025 10:50:39 +0000
+Message-ID: <438507.c3244812049@nixpkgs.nixlore.dev>
+In-Reply-To: <438507@nixpkgs.nixlore.dev>
+References: <438507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438308#issuecomment-3244417274
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438507#issuecomment-3244812049
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have my legion laptop anymore but if someone that do would be willing to test this we can get this merged
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438507`
+Commit: `27ed5e6c1b05ce8f923149a1625f26d0cc94369a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vivictpp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vivictpp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vivictpp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vivictpp
