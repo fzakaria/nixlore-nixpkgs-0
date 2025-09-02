@@ -1,23 +1,35 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mpdris2: modernize
-Date: Tue, 02 Sep 2025 09:11:19 +0000
-Message-ID: <439442.rc2315438752@nixpkgs.nixlore.dev>
-In-Reply-To: <439442.rc2315356004@nixpkgs.nixlore.dev>
-References: <439442@nixpkgs.nixlore.dev> <439442.rc2315356004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mat2: fix broken test
+Date: Tue, 02 Sep 2025 09:11:21 +0000
+Message-ID: <439328.r3175603591@nixpkgs.nixlore.dev>
+In-Reply-To: <439328@nixpkgs.nixlore.dev>
+References: <439328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439442#discussion_r2315438752
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439328#pullrequestreview-3175603591
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpdris2/package.nix b/pkgs/by-name/mp/mpdris2/package.nix
-> @@ -40,21 +40,28 @@ python3.pkgs.buildPythonApplication rec {
->      libnotify
->    ];
->  
-> -  propagatedBuildInputs = with python3.pkgs; [
-> +  propagatedBuildInputs = with python3Packages; [
+Approved.
 
-mkay, this does work, pushing
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `16dfcab9b6191f7984da06762474c79e8cbf42fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mat2 (python313Packages.mat2)
+- mat2.dist (python313Packages.mat2.dist)
+- metadata-cleaner
+- python312Packages.mat2
+- python312Packages.mat2.dist
+
+Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
