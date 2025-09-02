@@ -1,27 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] liboprf: 0.8.0 -> 0.9.2; python313Packages.ble-serial: init at 3.0.0
-Date: Tue, 02 Sep 2025 16:46:13 +0000
-Message-ID: <439603.rc2316643988@nixpkgs.nixlore.dev>
-In-Reply-To: <439603.patch.9fb9c969033e@nixpkgs.nixlore.dev>
-References: <439603@nixpkgs.nixlore.dev> <439603.patch.9fb9c969033e@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 16:46:20 +0000
+Message-ID: <439603.r3177380752@nixpkgs.nixlore.dev>
+In-Reply-To: <439603@nixpkgs.nixlore.dev>
+References: <439603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439603#discussion_r2316643988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439603#pullrequestreview-3177380752
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ble-serial/default.nix b/pkgs/development/python-modules/ble-serial/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      bless
-> +    ];
-> +  };
-> +
-> +  pythonImportsCheck = [
-> +    "ble_serial"
-> +  ];
-> +
-
-add pytestCheckHook
+Changes requested.
