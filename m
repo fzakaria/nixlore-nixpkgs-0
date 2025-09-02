@@ -1,25 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI: block PRs targeting master which have too many rebuilds
-Date: Tue, 02 Sep 2025 20:32:56 +0000
-Message-ID: <439634.c3246705888@nixpkgs.nixlore.dev>
-In-Reply-To: <439634@nixpkgs.nixlore.dev>
-References: <439634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: update acceptable rebuild count
+Date: Tue, 02 Sep 2025 20:33:47 +0000
+Message-ID: <439708.rc2317099814@nixpkgs.nixlore.dev>
+In-Reply-To: <439708.rc2317093358@nixpkgs.nixlore.dev>
+References: <439708@nixpkgs.nixlore.dev> <439708.rc2317093358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439634#issuecomment-3246705888
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439708#discussion_r2317099814
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We’d need a permanent override for special cases; we’ve merged large security builds to `master` before. I guess the dismissable blocking review serves this purpose.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -492,7 +492,7 @@ In addition, major package version updates with breaking changes are also accept
+>  
+>  Which changes cause mass rebuilds is not formally defined.
+>  In order to help the decision, CI automatically assigns [`rebuild` labels](https://github.com/NixOS/nixpkgs/labels?q=rebuild) to pull requests based on the number of packages they cause rebuilds for.
+> -As a rule of thumb, if the number of rebuilds is **over 500**, it can be considered a mass rebuild.
+> +As a rule of thumb, if the number of rebuilds is **1000 or more**, the pull request meets the definition of causing a mass rebuild.
 
-Yes, that's why it's my preference. Unlike a CI failure, it allows for a human to be in the loop, while still automating significant toil. And it makes suspicious look suspicious: dismissing a rebuild count :x: very much needs a reason.
- 
-> Even with an override, I think the gate should be at the 1000 mark, not 500. I don’t think the judgement call involved warrants a blocking comment before that point.
-
-[Let's update it](https://github.com/NixOS/nixpkgs/pull/439708) in `CONTRIBUTING.md`, then.
-
-> This is something already on my agenda.
-
-Love to hear that. What's there is already quite powerful and this will make it even more so.
+Yes, I believe that this change will lead to worse decisions on average. There is a difference between a rule of thumb and a limit-unless-you-are-sure-you-know-what-you-are-doing.
