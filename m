@@ -1,19 +1,17 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.5 -> 2.4.1, fix SVG display
-Date: Tue, 02 Sep 2025 06:26:11 +0000
-Message-ID: <439296.r3175042155@nixpkgs.nixlore.dev>
-In-Reply-To: <439296@nixpkgs.nixlore.dev>
-References: <439296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: replace `util-linux` with `util-linuxMinimal`
+Date: Tue, 02 Sep 2025 06:33:07 +0000
+Message-ID: <439435.c3243972092@nixpkgs.nixlore.dev>
+In-Reply-To: <439435@nixpkgs.nixlore.dev>
+References: <439435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439296#pullrequestreview-3175042155
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439435#issuecomment-3243972092
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Also a good change. I did this for k3s and k8s, it is worth it for podman too.
 
-ah thanks! works fine and can confirm the svgs are back now!
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+Previously: #407810 and #421985
