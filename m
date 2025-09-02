@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] azure-cli: 2.75.0 -> 2.77.0
-Date: Tue, 02 Sep 2025 16:08:28 +0000
-Message-ID: <439522.rc2316555582@nixpkgs.nixlore.dev>
-In-Reply-To: <439522.patch.286615174c6b@nixpkgs.nixlore.dev>
-References: <439522@nixpkgs.nixlore.dev> <439522.patch.286615174c6b@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 16:10:15 +0000
+Message-ID: <439522.rc2316560026@nixpkgs.nixlore.dev>
+In-Reply-To: <439522.rc2316555582@nixpkgs.nixlore.dev>
+References: <439522@nixpkgs.nixlore.dev> <439522.rc2316555582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439522#discussion_r2316555582
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439522#discussion_r2316560026
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    writeShellScriptBin,
 > +  symlinkJoin,
 
-```suggestion
-```
-Seems unused.
+Thanks, did a test with it and forgot to clean up
