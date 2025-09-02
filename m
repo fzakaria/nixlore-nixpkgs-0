@@ -1,27 +1,28 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tradingview: 2.9.6 -> 2.12.0
-Date: Tue, 02 Sep 2025 06:22:17 +0000
-Message-ID: <439393.c3243946712@nixpkgs.nixlore.dev>
-In-Reply-To: <439393@nixpkgs.nixlore.dev>
-References: <439393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs*: remove http-parser dependency
+Date: Tue, 02 Sep 2025 06:22:19 +0000
+Message-ID: <439353.rc2315033636@nixpkgs.nixlore.dev>
+In-Reply-To: <439353.patch.d566fed62e46@nixpkgs.nixlore.dev>
+References: <439353@nixpkgs.nixlore.dev> <439353.patch.d566fed62e46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439393#issuecomment-3243946712
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439353#discussion_r2315033636
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+> @@ -99,16 +98,12 @@ let
+> [...]
+>  
+>    sharedLibDeps = {
+>      inherit openssl zlib libuv;
+>    }
+> -  // (lib.optionalAttrs useSharedHttpParser {
+> -    inherit http-parser;
+> -  })
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439393`
-Commit: `e49221f6f14646b63a42c07471fafee2aa07e989`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tradingview
+```suggestion
+```
