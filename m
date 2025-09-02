@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: add configureNginx option
-Date: Tue, 02 Sep 2025 16:18:03 +0000
-Message-ID: <427898.merged.1756829883@nixpkgs.nixlore.dev>
-In-Reply-To: <427898@nixpkgs.nixlore.dev>
-References: <427898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
+Date: Tue, 02 Sep 2025 17:59:56 +0000
+Message-ID: <427944.c3246299382@nixpkgs.nixlore.dev>
+In-Reply-To: <427944@nixpkgs.nixlore.dev>
+References: <427944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#issuecomment-3246299382
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da5d2048897c7ff7349fd954bf2d203b0f1d10fd.
+Current status: waiting for #438399, #438685 and #439056 to get merged first, with intent to rebase on top and redo a full review run and testing.
