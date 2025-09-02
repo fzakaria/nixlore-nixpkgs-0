@@ -1,17 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nextpnr
-Date: Tue, 02 Sep 2025 18:43:02 +0000
-Message-ID: <439087.c3246417761@nixpkgs.nixlore.dev>
-In-Reply-To: <439087@nixpkgs.nixlore.dev>
-References: <439087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 9.1.1 -> 10.0.1
+Date: Tue, 02 Sep 2025 18:44:37 +0000
+Message-ID: <439511.c3246421683@nixpkgs.nixlore.dev>
+In-Reply-To: <439511@nixpkgs.nixlore.dev>
+References: <439511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439087#issuecomment-3246417761
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439511#issuecomment-3246421683
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'd favor reverting.
-
-Also, just a wild opinion, and I am not sure if there's any stated policy regarding this, but for me, it would make sense to treat dependent packages in nixpkgs as first-class citizens and hold back updates, or at least add a package override to keep the old version if the updated package causes failures down the line.
+oh right, my bad. I did not compare the actual list and simply assumed because of the timing and whatnot 😅
