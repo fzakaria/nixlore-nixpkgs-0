@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunsetr: 0.7.1 -> 0.8.0
-Date: Tue, 02 Sep 2025 20:45:07 +0000
-Message-ID: <439320.merged.1756845907@nixpkgs.nixlore.dev>
-In-Reply-To: <439320@nixpkgs.nixlore.dev>
-References: <439320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sunsetr_0.7.1_=E2=86=92_0.7.4?=
+Date: Tue, 02 Sep 2025 20:45:08 +0000
+Message-ID: <439298.closed.1756845908@nixpkgs.nixlore.dev>
+In-Reply-To: <439298@nixpkgs.nixlore.dev>
+References: <439298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439298
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b756fc4279fd694169a5cf6fa3b58e374a5490d.
+Closed.
