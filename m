@@ -1,27 +1,65 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] swiftPackages.*: build with the default LLVM version
-Date: Tue, 02 Sep 2025 05:54:09 +0000
-Message-ID: <439408.rc2314982063@nixpkgs.nixlore.dev>
-In-Reply-To: <439408.rc2314950061@nixpkgs.nixlore.dev>
-References: <439408@nixpkgs.nixlore.dev> <439408.rc2314950061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toxic: 0.16.0 -> 0.16.1
+Date: Tue, 02 Sep 2025 05:56:24 +0000
+Message-ID: <439424.c3243878086@nixpkgs.nixlore.dev>
+In-Reply-To: <439424@nixpkgs.nixlore.dev>
+References: <439424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439408#discussion_r2314982063
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439424#issuecomment-3243878086
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-> @@ -1,43 +1,21 @@
-> [...]
-> -    #
-> -    # The following selects the correct Clang version, matching the version
-> -    # used in Swift.
-> -    inherit (swiftLlvmPackages) clang;
-> -
-> -    # Overrides that create a useful environment for swift packages, allowing
-> -    # packaging with `swiftPackages.callPackage`.
-> -    inherit (clang) bintools;
 
-Mostly I say this because (assuming I am understanding this correctly) `stdenv` will change but `swiftPackages.stdenv` will still eval, while `swiftPackages.clang` and `swiftPackages.bintools` are totally gone. But it sounds like nothing _should_ have been using them, so I'm happy.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439424`
+Commit: `85b4943d943e500f7867b4f670c58956f8214fb8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- libtoxcore
+- qtox
+- ratox
+- toxic
+- toxvpn
+- tuntox
+- utox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- libtoxcore
+- qtox
+- ratox
+- toxic
+- toxvpn
+- tuntox
+- utox
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- libtoxcore
+- toxvpn
+- tuntox
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- libtoxcore
+- toxvpn
+- tuntox
