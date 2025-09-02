@@ -1,30 +1,29 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "MortenSlingsby" <MortenSlingsby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Tue, 02 Sep 2025 07:35:30 +0000
-Message-ID: <433247.c3244145012@nixpkgs.nixlore.dev>
-In-Reply-To: <433247@nixpkgs.nixlore.dev>
-References: <433247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.arro3: Init at 0.5.1
+Date: Tue, 02 Sep 2025 08:13:26 +0000
+Message-ID: <433369.rc2315283462@nixpkgs.nixlore.dev>
+In-Reply-To: <433369.rc2311114238@nixpkgs.nixlore.dev>
+References: <433369@nixpkgs.nixlore.dev> <433369.rc2311114238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#issuecomment-3244145012
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433369#discussion_r2315283462
+X-GitHub-Login: MortenSlingsby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -905,6 +905,12 @@ self: super: with self; {
+> [...]
+>    arris-tg2492lg = callPackage ../development/python-modules/arris-tg2492lg { };
+>  
+> +  arro3-compute = (callPackage ../development/python-modules/arro3 { }).arro3-compute;
+> +
+> +  arro3-core = (callPackage ../development/python-modules/arro3 { }).arro3-core;
+> +
+> +  arro3-io = (callPackage ../development/python-modules/arro3 { }).arro3-io;
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tthanks for the explaination, appreciated :)  
 
-Command: `nixpkgs-review pr 433247 --package-regex .*build123d`
-Commit: `783290e74c55c2caf800ce815e7ea39cdc90467f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.build123d
-- python312Packages.build123d.dist
-- python313Packages.build123d
-- python313Packages.build123d.dist
+Will leave as is for now then
