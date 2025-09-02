@@ -1,13 +1,13 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfrida-core: init at 17.2.17
-Date: Tue, 02 Sep 2025 22:58:02 +0000
-Message-ID: <439737.c3247054662@nixpkgs.nixlore.dev>
-In-Reply-To: <439737@nixpkgs.nixlore.dev>
-References: <439737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.scmrepo: 3.5.1 -> 3.5.2, python313Packages.dvc: 3.61.0 -> 3.63.0
+Date: Tue, 02 Sep 2025 22:58:57 +0000
+Message-ID: <439722.c3247056186@nixpkgs.nixlore.dev>
+In-Reply-To: <439722@nixpkgs.nixlore.dev>
+References: <439722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439737#issuecomment-3247054662
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439722#issuecomment-3247056186
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,41 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439737`
-Commit: `910164afa1c189fa252809e2df20c47b66b5e4ee`
+Command: `nixpkgs-review pr 439722`
+Commit: `4af197344cb6942cd947dbab0f41cf36054e25d1`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 30 packages built:
 
-- libfrida-core
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python313Packages.dvc.dist)
+- python312Packages.dvc
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.gto
+- python312Packages.gto.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.scmrepo
+- python312Packages.scmrepo.dist
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-hdfs.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+- python313Packages.gto
+- python313Packages.gto.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.scmrepo
+- python313Packages.scmrepo.dist
