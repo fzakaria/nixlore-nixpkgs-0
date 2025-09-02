@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] element-{web-unwrapped,desktop}: 1.11.109 -> 1.11.110
-Date: Tue, 02 Sep 2025 21:46:24 +0000
-Message-ID: <439724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] element-unwrapped: 1.11.109 -> 1.11.110
+Date: Tue, 02 Sep 2025 21:46:25 +0000
+Message-ID: <439724.patch.b63a14c79386@nixpkgs.nixlore.dev>
+In-Reply-To: <439724@nixpkgs.nixlore.dev>
+References: <439724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439724/commits/b63a14c793864217bae871ed80658ceb4b37c430
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #437622.
+Release notes: https://github.com/element-hq/element-web/releases/tag/v1.11.110
+Full changelog: https://github.com/element-hq/element-web/compare/v1.11.109...v1.11.110
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 997f41082f28f87e61327e629005d77e9b294c30)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439724
-base-commit: 6c1bf89c1ff4ddb1994d12ae2afd91c7722c9a74
+ pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+index 6df28701db00..e10c1bf0187b 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+@@ -1,7 +1,7 @@
+ {
+-  "version" = "1.11.109";
++  "version" = "1.11.110";
+   "hashes" = {
+-    "webSrcHash" = "sha256-TTpaRMSi5YX95ZwfQA0XVLO52oPCu9VU0+dVylEQwhU=";
+-    "webYarnHash" = "sha256-9HU2k6EX8v3JfPt8HYlLuSnkt7Y12f6AiNXB2e0lDWM=";
++    "webSrcHash" = "sha256-9NOotUTcB2S6SSH620Em0YOwy6mxrWhChqdOZj0Leu0=";
++    "webYarnHash" = "sha256-TimQp6qcgszOuxRUOsN0Ey+pVVUGbEC6aRJ5gYXZ3dg=";
+   };
+ }
