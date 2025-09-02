@@ -1,46 +1,20 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-admin-etkecc: 0.11.1-etke45 -> 0.11.1-etke46
-Date: Tue, 02 Sep 2025 18:41:43 +0000
-Message-ID: <439675.patch.3dac25ef7788@nixpkgs.nixlore.dev>
-In-Reply-To: <439675@nixpkgs.nixlore.dev>
-References: <439675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] Collection of improvements for Grav CMS
+Date: Tue, 02 Sep 2025 18:42:12 +0000
+Message-ID: <439676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439675/commits/3dac25ef77886897bf6eecea0b5d2eb9a6a3450b
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke46
-Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke45...v0.11.1-etke46
----
- pkgs/by-name/sy/synapse-admin-etkecc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #439321.
 
-diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-index 4bb6743d2470..d10e750ba484 100644
---- a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-+++ b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "synapse-admin-etkecc";
--  version = "0.11.1-etke45";
-+  version = "0.11.1-etke46";
- 
-   src = fetchFromGitHub {
-     owner = "etkecc";
-     repo = "synapse-admin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LlwNVlgZl5O9paEGem68FbzAPOfXlLTxZ865vR7qPR8=";
-+    hash = "sha256-jRz4yST/Uqo2lLNKU/5vtP9pw3kLtgi3Btq5LxO2xOA=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-7eSQQdcJkBIbG/0cj0uh02Day+4ph6LMQGIaMPqjpdk=";
-+    hash = "sha256-E9ukVprsM6GAUuWw+5l4PoYQc9VoDh1YgtpCRmCCam0=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439676
+base-commit: c370743bb648ff9ac566b5e04c97e386dec1ac82
