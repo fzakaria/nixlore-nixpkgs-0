@@ -1,19 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crypt4gh: init at 1.7
-Date: Tue, 02 Sep 2025 18:39:34 +0000
-Message-ID: <439484.r3177706906@nixpkgs.nixlore.dev>
-In-Reply-To: <439484@nixpkgs.nixlore.dev>
-References: <439484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Collection of improvements for Grav CMS
+Date: Tue, 02 Sep 2025 18:39:38 +0000
+Message-ID: <439321.c3246407937@nixpkgs.nixlore.dev>
+In-Reply-To: <439321@nixpkgs.nixlore.dev>
+References: <439321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439484#pullrequestreview-3177706906
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439321#issuecomment-3246407937
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
