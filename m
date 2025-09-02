@@ -1,105 +1,56 @@
-From: "Andy3153" <andy3153@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beammp-launcher: init at 2.7.0
-Date: Tue, 02 Sep 2025 13:38:59 +0000
-Message-ID: <439559.patch.65f42173f170@nixpkgs.nixlore.dev>
-In-Reply-To: <439559@nixpkgs.nixlore.dev>
-References: <439559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.filelock: 3.18.0 -> 3.19.1
+Date: Tue, 02 Sep 2025 13:43:18 +0000
+Message-ID: <439560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559/commits/65f42173f17014e6255fd8806e52595de61a1bb0
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-beammp-launcher: hardcode derivation attributes
+Changelog: https://github.com/tox-dev/filelock/releases/tag/3.19.0
+Changelog: https://github.com/tox-dev/filelock/releases/tag/3.19.1
 
-beammp-launcher: use finalAttrs instead of rec
+## Things done
 
-beammp-launcher: used `strictDeps` to better determine dependencies
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-beammp-launcher: 2.5.1 -> 2.6.3
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-beammp-launcher: 2.6.3 -> 2.6.4
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-beammp-launcher: 2.6.4 -> 2.7.0
 ---
- pkgs/by-name/be/beammp-launcher/package.nix | 69 +++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/be/beammp-launcher/package.nix
 
-diff --git a/pkgs/by-name/be/beammp-launcher/package.nix b/pkgs/by-name/be/beammp-launcher/package.nix
-new file mode 100644
-index 000000000000..6ef83abe354b
---- /dev/null
-+++ b/pkgs/by-name/be/beammp-launcher/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  lib,
-+  copyDesktopItems,
-+  installShellFiles,
-+  makeDesktopItem,
-+
-+  cmake,
-+  curl,
-+  httplib,
-+  nlohmann_json,
-+  openssl,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "beammp-launcher";
-+  version = "2.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "BeamMP";
-+    repo = "BeamMP-Launcher";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+qdDGOLds2j00BRijFAZ8DMrnjvigs+z+w9+wbitJno=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    installShellFiles
-+
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    httplib
-+    nlohmann_json
-+    openssl
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      categories = [ "Game" ];
-+      comment = "Launcher for the BeamMP mod for BeamNG.drive";
-+      desktopName = "BeamMP-Launcher";
-+      exec = "BeamMP-Launcher";
-+      name = "BeamMP-Launcher";
-+      terminal = true;
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    installBin "BeamMP-Launcher"
-+    copyDesktopItems
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Launcher for the BeamMP mod for BeamNG.drive";
-+    homepage = "https://github.com/BeamMP/BeamMP-Launcher";
-+    license = lib.licenses.agpl3Only;
-+    mainProgram = "BeamMP-Launcher";
-+    maintainers = [ lib.maintainers.Andy3153 ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439560
+base-commit: c17f995873e0fb9b2a135bc90f73c71f26aeab38
