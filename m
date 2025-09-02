@@ -1,15 +1,17 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "peret" <peret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: poetry: poetry (2.1.4) packaged with incompatible virtualenv version (20.33.1)
-Date: Tue, 02 Sep 2025 11:28:05 +0000
-Message-ID: <439512.c3244927003@nixpkgs.nixlore.dev>
-In-Reply-To: <439512@nixpkgs.nixlore.dev>
-References: <439512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-disk-usage: 0.21.0 -> 0.21.1
+Date: Tue, 02 Sep 2025 11:28:43 +0000
+Message-ID: <439401.r3176123678@nixpkgs.nixlore.dev>
+In-Reply-To: <439401@nixpkgs.nixlore.dev>
+References: <439401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439512#issuecomment-3244927003
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439401#pullrequestreview-3176123678
+X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's only one version of virtualenv in nixpkgs (20.33.1). virtualenv likely needs to be overriden/pinned
+Approved.
+
+Reviewed-by: peret <peret@users.noreply.github.com>
