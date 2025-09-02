@@ -1,41 +1,77 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "jthoward64-lexcelon" <jthoward64-lexcelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] grav: 1.7.48 -> 1.7.49.2
-Date: Tue, 02 Sep 2025 18:42:15 +0000
-Message-ID: <439676.patch.93e89bea69e6@nixpkgs.nixlore.dev>
-In-Reply-To: <439676@nixpkgs.nixlore.dev>
-References: <439676@nixpkgs.nixlore.dev>
+Subject: swaync: Freeze on Nvidia driver 580
+Date: Tue, 02 Sep 2025 18:43:02 +0000
+Message-ID: <439677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439676/commits/93e89bea69e62c18be4970814b2ead905d0a0fe4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439677
+X-GitHub-Login: jthoward64-lexcelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7f6c96ea7b6d29510edf1482d62f62b1c141090)
----
- pkgs/by-name/gr/grav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gr/grav/package.nix b/pkgs/by-name/gr/grav/package.nix
-index c351065280d9..a8ed7792743b 100644
---- a/pkgs/by-name/gr/grav/package.nix
-+++ b/pkgs/by-name/gr/grav/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "1.7.48";
-+  version = "1.7.49.2";
- in
- stdenvNoCC.mkDerivation {
-   pname = "grav";
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/getgrav/grav/releases/download/${version}/grav-admin-v${version}.zip";
--    hash = "sha256-e8WpdO0n3pY4Ajs1fvMkMI+CrR6uMitswvYS5rxal4g=";
-+    hash = "sha256-Yu7uFoim12pe4OT/dSsQVcZ6nyYGKWLJbsfLFtI05Z8=";
-   };
- 
-   patches = [
+- Unstable (25.11)
+
+### Describe the bug
+
+Swaync hangs and stops accepting notifications on recent Nvidia drivers, see [swaync#619](https://github.com/ErikReider/SwayNotificationCenter/issues/619#issuecomment-3194545951).
+
+### Steps to reproduce
+
+1. Install swaync on a system running driver 580.76.05
+2. Run notify-send and wait for the notification to fade out
+3. Run notify-send a second time
+
+### Expected behaviour
+
+Swaync doesn't freeze
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Upstream doesn't have a workable fix for this issue so I was wondering if the nixpkg could (when Nvidia 580 is installed) add the needed environment variables to the wrapper `GSK_RENDERER=gl GTK_DISABLE_VULKAN=1`.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.16.0-zen1, NixOS, 25.11 (Xantusia), 25.11.20250815.32f313e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/amab8crkp25ncy8q6qxvi9jrws3ak63d-source`
+
+### Notify maintainers
+
+@berbiche @PedroHLC
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439677
