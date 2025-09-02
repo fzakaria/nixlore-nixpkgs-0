@@ -1,43 +1,31 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tpm-tools: remove with lib
-Date: Tue, 02 Sep 2025 04:51:02 +0000
-Message-ID: <439418.patch.7fe40d5d5f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tpm-tools: fix libopencryptoki.so
+Date: Tue, 02 Sep 2025 04:51:03 +0000
+Message-ID: <439418.patch.3410cc904208@nixpkgs.nixlore.dev>
 In-Reply-To: <439418@nixpkgs.nixlore.dev>
 References: <439418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439418/commits/7fe40d5d5f588cd6344881db9feddb16a82df01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439418/commits/3410cc904208b79b12cc77a165c41e69f9fbfa3c
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tp/tpm-tools/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/tp/tpm-tools/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/tp/tpm-tools/package.nix b/pkgs/by-name/tp/tpm-tools/package.nix
-index d6ee0a09135d..4fa309f49244 100644
+index 4fa309f49244..666ad64a6a5f 100644
 --- a/pkgs/by-name/tp/tpm-tools/package.nix
 +++ b/pkgs/by-name/tp/tpm-tools/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     opencryptoki
-   ];
+@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -R po_/* po/
+     touch po/Makefile.in.in
+     touch m4/Makefile.am
++    substituteInPlace include/tpm_pkcs11.h \
++      --replace-fail "libopencryptoki.so" "${opencryptoki}/lib/opencryptoki/libopencryptoki.so"
+   '';
  
--  meta = with lib; {
-+  meta = {
-     description = "Management tools for TPM hardware";
-     longDescription = ''
-       tpm-tools is an open-source package designed to enable user and
-@@ -45,8 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
-       Module (TPM), similar to a smart card environment.
-     '';
-     homepage = "https://sourceforge.net/projects/trousers/files/tpm-tools/";
--    license = licenses.cpl10;
--    maintainers = [ maintainers.ak ];
--    platforms = platforms.unix;
-+    license = lib.licenses.cpl10;
-+    maintainers = [ lib.maintainers.ak ];
-+    platforms = lib.platforms.unix;
-   };
- })
+   nativeBuildInputs = [
