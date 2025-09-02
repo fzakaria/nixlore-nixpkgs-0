@@ -1,30 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SteelPh0enix" <SteelPh0enix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chromium,chromedriver: 139.0.7258.154 -> 140.0.7339.80
+Subject: [PATCH 0/2] stm32cubemx: 6.14.0 -> 6.15.0
 Date: Tue, 02 Sep 2025 21:55:44 +0000
-Message-ID: <439726@nixpkgs.nixlore.dev>
+Message-ID: <439727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439726
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439727
+X-GitHub-Login: SteelPh0enix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-https://developer.chrome.com/blog/new-in-chrome-140
-
-https://developer.chrome.com/release-notes/140
-
-https://chromereleases.googleblog.com/2025/09/stable-channel-update-for-desktop.html
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -48,5 +42,12 @@ https://chromereleases.googleblog.com/2025/09/stable-channel-update-for-desktop.
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439726
-base-commit: 6752813cf4b3a97651647c55d1930469bd94213e
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439727
+base-commit: 9ccc64a936a7e696e619d8c5f600843d0348bae3
