@@ -1,41 +1,61 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.homematicip_local: 1.85.2 -> 1.86.0
-Date: Tue, 02 Sep 2025 16:42:48 +0000
-Message-ID: <439629.patch.24452a9e2009@nixpkgs.nixlore.dev>
-In-Reply-To: <439629@nixpkgs.nixlore.dev>
-References: <439629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1453 -> 3.0.1454
+Date: Tue, 02 Sep 2025 16:43:40 +0000
+Message-ID: <439615.c3246071128@nixpkgs.nixlore.dev>
+In-Reply-To: <439615@nixpkgs.nixlore.dev>
+References: <439615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439629/commits/24452a9e2009267cdf659aa7a8e44dc5a7a816a7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439615#issuecomment-3246071128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/1.85.2...1.86.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/1.86.0/changelog.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439615`
+Commit: `a28c98e867be6db4df891f1d2b880d5f40e271f3`
+
 ---
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index c7b9cd9b766c..c83d1a0087aa 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "1.85.2";
-+  version = "1.86.0";
- 
-   src = fetchFromGitHub {
-     owner = "SukramJ";
-     repo = "custom_homematic";
-     tag = version;
--    hash = "sha256-uhSpWD7L1T345PjfAgywdscbHKVLKlzUVCG88HaKAac=";
-+    hash = "sha256-QGQVSx6yPfT178GAPPbfiOMuEJ6aPFc0SUp5vO9AYUQ=";
-   };
- 
-   postPatch = ''
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+open-webui
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built open_webui-0.6.25-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/open_webui-0.6.25...OK
+Repacking wheel as ./open_webui-0.6.25-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for open_webui-0.6.25-py3-none-any.whl
+  - rapidocr-onnxruntime not installed</pre>
