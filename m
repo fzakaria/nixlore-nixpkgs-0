@@ -1,15 +1,15 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wayfire_0.9.0_=E2=86=92_0.10.0?=
-Date: Tue, 02 Sep 2025 23:48:25 +0000
-Message-ID: <439031.c3247165614@nixpkgs.nixlore.dev>
-In-Reply-To: <439031@nixpkgs.nixlore.dev>
-References: <439031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpaw: mark as broken on aarch64-darwin
+Date: Tue, 02 Sep 2025 23:57:57 +0000
+Message-ID: <438998.c3247178409@nixpkgs.nixlore.dev>
+In-Reply-To: <438998@nixpkgs.nixlore.dev>
+References: <438998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439031#issuecomment-3247165614
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438998#issuecomment-3247178409
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fmbearmf My homeserver just shit itself, so it will be a minute before I can get in contact.
+@sheepforce I suspect the fix is to use `${lib.getDev libxc}/include` for the include path, `lib.getLib` for the library path, etc. instead of constructing paths by appending.
