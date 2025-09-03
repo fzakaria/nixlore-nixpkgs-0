@@ -1,19 +1,19 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.3.0 -> 0.4.4
-Date: Wed, 03 Sep 2025 09:57:52 +0000
-Message-ID: <439587.r3179891693@nixpkgs.nixlore.dev>
-In-Reply-To: <439587@nixpkgs.nixlore.dev>
-References: <439587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hedgedoc: fix eval
+Date: Wed, 03 Sep 2025 09:58:29 +0000
+Message-ID: <439781.r3179893820@nixpkgs.nixlore.dev>
+In-Reply-To: <439781@nixpkgs.nixlore.dev>
+References: <439781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439587#pullrequestreview-3179891693
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439781#pullrequestreview-3179893820
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested basic functionality.
+Evaluation succeeds and the service is working again for me.
 
-Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
+Reviewed-by: B4dM4n <B4dM4n@users.noreply.github.com>
