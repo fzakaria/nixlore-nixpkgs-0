@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "MelihDarcanxyz" <MelihDarcanxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mapclassify: disable tests depending on an internet connection
-Date: Wed, 03 Sep 2025 16:34:43 +0000
-Message-ID: <439902.c3249966483@nixpkgs.nixlore.dev>
-In-Reply-To: <439902@nixpkgs.nixlore.dev>
-References: <439902@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-rapidocr-onnxruntime
+Date: Wed, 03 Sep 2025 16:37:37 +0000
+Message-ID: <439898.c3249974669@nixpkgs.nixlore.dev>
+In-Reply-To: <439898@nixpkgs.nixlore.dev>
+References: <439898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439902#issuecomment-3249966483
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439898#issuecomment-3249974669
+X-GitHub-Login: MelihDarcanxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mmhh actually, seeing the nixpkgs-review progress, I should rebase that on #439528
+Hi @LunNova thanks a lot. I'm just asking to understand, shouldn't Hydra also fail in those cases?
