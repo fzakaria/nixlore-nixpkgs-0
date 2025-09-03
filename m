@@ -1,27 +1,21 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: add uutils-coreutils stdenv (rebased)
-Date: Wed, 03 Sep 2025 23:00:23 +0000
-Message-ID: <439351.rc2320425550@nixpkgs.nixlore.dev>
-In-Reply-To: <439351.rc2319461935@nixpkgs.nixlore.dev>
-References: <439351@nixpkgs.nixlore.dev> <439351.rc2319461935@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvpn
+Date: Wed, 03 Sep 2025 23:37:20 +0000
+Message-ID: <439299.c3251133539@nixpkgs.nixlore.dev>
+In-Reply-To: <439299@nixpkgs.nixlore.dev>
+References: <439299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439351#discussion_r2320425550
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439299#issuecomment-3251133539
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/variants.nix b/pkgs/top-level/variants.nix
-> @@ -90,6 +90,22 @@ self: super: {
-> [...]
-> +        overlays = [
-> +          (self': super': {
-> +            pkgsUutils = super';
-> +          })
-> +        ]
-> +        ++ overlays;
-> +        ${if stdenv.hostPlatform == stdenv.buildPlatform then "localSystem" else "crossSystem"} = {
-> +          config = lib.systems.parse.tripleFromSystem (makeMuslParsedPlatform stdenv.hostPlatform.parsed);
+> [@fmbearmf](https://github.com/fmbearmf) I still have this issue on nixos-unstable.
+> 
+> I have `openvpn` and `networkmanager-openvpn` in `environment.systemPackages`, no overrides for these.
+> 
+> I also have `awsvpnclient` from `github:ymatsiuk/awsvpnclient`, maybe that's the culprit? But there was no update from it in a while, what changed?
 
-inherited from @SuperSandro2000's PR, will take a closer look.
+if you're using flakes, can you try updating your nixpkgs input? (and if not, update the channel).
