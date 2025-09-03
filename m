@@ -1,36 +1,48 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.regex: fix homepage and license
-Date: Wed, 03 Sep 2025 00:15:12 +0000
-Message-ID: <439748.patch.b3f1614a9779@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.regex: set pyproject = true
+Date: Wed, 03 Sep 2025 00:15:13 +0000
+Message-ID: <439748.patch.48da58cef040@nixpkgs.nixlore.dev>
 In-Reply-To: <439748@nixpkgs.nixlore.dev>
 References: <439748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439748/commits/b3f1614a9779f98fd09dbf3637c4ff8b882f6a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439748/commits/48da58cef040182fa40d1418aabaf8b78a86ecda
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/regex/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/regex/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-index df4590459ed5..6f80c6add76d 100644
+index 6f80c6add76d..4de467cc8a8d 100644
 --- a/pkgs/development/python-modules/regex/default.nix
 +++ b/pkgs/development/python-modules/regex/default.nix
-@@ -26,8 +26,11 @@ buildPythonPackage rec {
+@@ -3,21 +3,21 @@
+   buildPythonPackage,
+   fetchPypi,
+   python,
+-  pythonOlder,
++  setuptools,
+ }:
  
-   meta = with lib; {
-     description = "Alternative regular expression module, to replace re";
--    homepage = "https://bitbucket.org/mrabarnett/mrab-regex";
--    license = licenses.psfl;
-+    homepage = "https://github.com/mrabarnett/mrab-regex";
-+    license = [
-+      licenses.asl20
-+      licenses.cnri-python
-+    ];
-     maintainers = [ ];
+ buildPythonPackage rec {
+   pname = "regex";
+   version = "2025.7.34";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.6";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-nq2XZSF6/QSoaCLfzU7SdH3+Qm6IfaQTsV/wrCRX4ho=";
    };
- }
+ 
++  build-system = [ setuptools ];
++
+   checkPhase = ''
+     ${python.interpreter} -m unittest
+   '';
