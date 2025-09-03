@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: fix eval
-Date: Wed, 03 Sep 2025 10:02:05 +0000
-Message-ID: <439781.merged.1756893725@nixpkgs.nixlore.dev>
-In-Reply-To: <439781@nixpkgs.nixlore.dev>
-References: <439781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium,chromedriver: 139.0.7258.154 -> 140.0.7339.80
+Date: Wed, 03 Sep 2025 10:04:50 +0000
+Message-ID: <439726.merged.1756893890@nixpkgs.nixlore.dev>
+In-Reply-To: <439726@nixpkgs.nixlore.dev>
+References: <439726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439726
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c1ee6995a2a84c7f33e29fd93fadec2562fdf4.
+Merged into master as ba27f2bde5f5d4122cbf7a5f587ca2de1a0fd172.
