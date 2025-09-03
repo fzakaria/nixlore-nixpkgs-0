@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.torchmetrics: 1.8.1 -> 1.8.2
-Date: Wed, 03 Sep 2025 21:10:17 +0000
-Message-ID: <439862.r3182514584@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 21:10:23 +0000
+Message-ID: <439862.merged.1756933823@nixpkgs.nixlore.dev>
 In-Reply-To: <439862@nixpkgs.nixlore.dev>
 References: <439862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439862#pullrequestreview-3182514584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439862
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 83c35f37b363815b55af01db81e51af252b0c1bf.
