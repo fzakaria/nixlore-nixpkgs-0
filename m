@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tm-drtina" <tm-drtina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pgcli
-Date: Wed, 03 Sep 2025 12:25:04 +0000
-Message-ID: <439812.c3249032725@nixpkgs.nixlore.dev>
-In-Reply-To: <439812@nixpkgs.nixlore.dev>
-References: <439812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.greynoise: fix build
+Date: Wed, 03 Sep 2025 12:26:30 +0000
+Message-ID: <439835.c3249037560@nixpkgs.nixlore.dev>
+In-Reply-To: <439835@nixpkgs.nixlore.dev>
+References: <439835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439812#issuecomment-3249032725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439835#issuecomment-3249037560
+X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/439828
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439835`
+Commit: `ce2252d6434acf88d618ab4aaeaf830efd305a8c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.greynoise
+- python312Packages.greynoise.dist
+- python313Packages.greynoise
+- python313Packages.greynoise.dist
