@@ -1,21 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql-backup: add backupAllExcept option
-Date: Wed, 03 Sep 2025 06:48:11 +0000
-Message-ID: <437170.c3247902621@nixpkgs.nixlore.dev>
-In-Reply-To: <437170@nixpkgs.nixlore.dev>
-References: <437170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/javascript: Warn against the use of mkYarnPackage
+Date: Wed, 03 Sep 2025 07:03:12 +0000
+Message-ID: <437223.c3247949302@nixpkgs.nixlore.dev>
+In-Reply-To: <437223@nixpkgs.nixlore.dev>
+References: <437223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437170#issuecomment-3247902621
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437223#issuecomment-3247949302
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have recently introduced [`pgdumpAllOptions`](https://github.com/NixOS/nixpkgs/pull/438371) and [`pg_dumpall`](https://www.postgresql.org/docs/current/app-pg-dumpall.html) has this option:
+Thanks for the refinement :). I approve this changes @winterqt (but can't merge from my phone). Please merge this.
 
-> `--exclude-database=pattern`
+On 27 August 2025 0:23:07 GMT+03:00, Winter ***@***.***> wrote:
+>@winterqt requested your review on: NixOS/nixpkgs#437223 doc/javascript: Warn against the use of mkYarnPackage.
 >
-> Do not dump databases whose name matches pattern.
-
-Does that solve it already?
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/437223#event-19356012779
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>
