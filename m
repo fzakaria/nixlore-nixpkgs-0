@@ -1,15 +1,15 @@
 From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages_13: init at 13.0.0
-Date: Wed, 03 Sep 2025 23:44:40 +0000
-Message-ID: <437093.c3251143803@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 23:44:46 +0000
+Message-ID: <437093.closed.1756943086@nixpkgs.nixlore.dev>
 In-Reply-To: <437093@nixpkgs.nixlore.dev>
 References: <437093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437093#issuecomment-3251143803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437093
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favour of https://github.com/NixOS/nixpkgs/pull/437723
+Closed without merging.
