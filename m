@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mailman: add package option
-Date: Wed, 03 Sep 2025 17:59:44 +0000
-Message-ID: <427455.rc2319777773@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 22:45:58 +0000
+Message-ID: <427455.rc2320403337@nixpkgs.nixlore.dev>
 In-Reply-To: <427455.rc2223268757@nixpkgs.nixlore.dev>
 References: <427455@nixpkgs.nixlore.dev> <427455.rc2223268757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427455#discussion_r2319777773
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427455#discussion_r2320403337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      packageSet = lib.mkPackageOption pkgs "mailmanPackages" { } // {
 > +        type = lib.types.raw;
 
-Still feel like this should be attrs.
+I changed it to attrs 😅
