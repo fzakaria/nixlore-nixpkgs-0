@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] ocamlPackages: fix some eval issues
-Date: Wed, 03 Sep 2025 08:07:34 +0000
-Message-ID: <439778.merged.1756886854@nixpkgs.nixlore.dev>
-In-Reply-To: <439778@nixpkgs.nixlore.dev>
-References: <439778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk8_headless: build fix
+Date: Wed, 03 Sep 2025 08:08:46 +0000
+Message-ID: <439709.merged.1756886926@nixpkgs.nixlore.dev>
+In-Reply-To: <439709@nixpkgs.nixlore.dev>
+References: <439709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439778
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439709
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 0e6684e6c5755325f801bda1751a8a4038145d7d.
+Merged into master as 0514a0ae411d9d6110c3f3cb329cde2d216de70b.
