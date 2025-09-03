@@ -1,34 +1,37 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ramalama: disable flaky test case
-Date: Wed, 03 Sep 2025 01:33:28 +0000
-Message-ID: <439758.patch.7345911857a4@nixpkgs.nixlore.dev>
-In-Reply-To: <439758@nixpkgs.nixlore.dev>
-References: <439758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] previous: init at 3.9
+Date: Wed, 03 Sep 2025 01:34:19 +0000
+Message-ID: <439581.rc2317548610@nixpkgs.nixlore.dev>
+In-Reply-To: <439581.patch.b0abc42b7fbb@nixpkgs.nixlore.dev>
+References: <439581@nixpkgs.nixlore.dev> <439581.patch.b0abc42b7fbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439758/commits/7345911857a415a7d3f6f960846e0ac5cc08c785
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439581#discussion_r2317548610
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ramalama/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/pr/previous/package.nix b/pkgs/by-name/pr/previous/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "NeXT Computer emulator (Previous) built from SVN trunk";
+> +    homepage = "https://sourceforge.net/projects/previous/";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ tesuji ];
+> +    platforms = platforms.linux;
+> +    mainProgram = "previous";
+> +  };
 
-diff --git a/pkgs/by-name/ra/ramalama/package.nix b/pkgs/by-name/ra/ramalama/package.nix
-index 53e60e549b97..b100c3f78eb8 100644
---- a/pkgs/by-name/ra/ramalama/package.nix
-+++ b/pkgs/by-name/ra/ramalama/package.nix
-@@ -71,6 +71,11 @@ python3.pkgs.buildPythonApplication rec {
-     python3.pkgs.pytestCheckHook
-   ];
- 
-+  # Enable when https://github.com/containers/ramalama/pull/1891 is released
-+  disabledTests = [
-+    "test_ollama_model_pull"
-+  ];
-+
-   passthru = {
-     tests = {
-       withoutPodman = ramalama.override {
+```suggestion
+  meta = {
+    description = "NeXT computer hardware emulator";
+    homepage = "https://previous.unixdude.net/";
+    downloadPage = "https://sourceforge.net/projects/previous/";
+    license = lib.licenses.gpl2Plus;
+    maintainers = with lib.maintainers; [ tesuji ];
+    platforms = lib.platforms.linux;
+    mainProgram = "previous";
+  };
+```
