@@ -1,25 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/javascript: Warn against the use of mkYarnPackage
-Date: Wed, 03 Sep 2025 07:03:12 +0000
-Message-ID: <437223.c3247949302@nixpkgs.nixlore.dev>
-In-Reply-To: <437223@nixpkgs.nixlore.dev>
-References: <437223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages: fix some eval issues
+Date: Wed, 03 Sep 2025 07:22:34 +0000
+Message-ID: <437201.c3248006681@nixpkgs.nixlore.dev>
+In-Reply-To: <437201@nixpkgs.nixlore.dev>
+References: <437201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437223#issuecomment-3247949302
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437201#issuecomment-3248006681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the refinement :). I approve this changes @winterqt (but can't merge from my phone). Please merge this.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-On 27 August 2025 0:23:07 GMT+03:00, Winter ***@***.***> wrote:
->@winterqt requested your review on: NixOS/nixpkgs#437223 doc/javascript: Warn against the use of mkYarnPackage.
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/437223#event-19356012779
->You are receiving this because your review was requested.
->
->Message ID: ***@***.***>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-437201-to-release-25.05 origin/release-25.05
+cd .worktree/backport-437201-to-release-25.05
+git switch --create backport-437201-to-release-25.05
+git cherry-pick -x 9494f24765d6f69de6e6bc9a030acebd8195462e 6eec03acff37b43a7b4da3bac4dcde5f759a7f66 ab0b16dd05b55be93a259d16118578257784208a
+```
