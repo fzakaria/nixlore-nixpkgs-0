@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] venera: 1.4.6 -> 1.5.0
-Date: Wed, 03 Sep 2025 19:32:28 +0000
-Message-ID: <439878.merged.1756927948@nixpkgs.nixlore.dev>
-In-Reply-To: <439878@nixpkgs.nixlore.dev>
-References: <439878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: run nixfmt
+Date: Wed, 03 Sep 2025 19:32:45 +0000
+Message-ID: <439949.c3250514187@nixpkgs.nixlore.dev>
+In-Reply-To: <439949@nixpkgs.nixlore.dev>
+References: <439949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439878
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439949#issuecomment-3250514187
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 026ab521b496feea06a45c3773f87f76a4bf320d.
+this town ain't big enough for both our PRs!
