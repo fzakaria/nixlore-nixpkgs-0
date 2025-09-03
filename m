@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] swiftPackages.*: build with the default LLVM version
-Date: Wed, 03 Sep 2025 00:28:37 +0000
-Message-ID: <439408.r3178558718@nixpkgs.nixlore.dev>
-In-Reply-To: <439408@nixpkgs.nixlore.dev>
-References: <439408@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvpn
+Date: Wed, 03 Sep 2025 00:52:04 +0000
+Message-ID: <439299.c3247269436@nixpkgs.nixlore.dev>
+In-Reply-To: <439299@nixpkgs.nixlore.dev>
+References: <439299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439408#pullrequestreview-3178558718
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439299#issuecomment-3247269436
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+@heitorPB do you still have this issue? and if so, how are you referencing it in your config (are you overriding any attributes, etc.)
