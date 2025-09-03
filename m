@@ -1,104 +1,75 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {crystal_1_14,crystal_1_15,crystal_1_16,crystal_1_17}: bump LLVM; crystal_1_11: drop
-Date: Wed, 03 Sep 2025 17:52:54 +0000
-Message-ID: <439928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] {crystal_1_14,crystal_1_15,crystal_1_16,crystal_1_17}: bump LLVM
+Date: Wed, 03 Sep 2025 17:52:55 +0000
+Message-ID: <439928.patch.886d371ce756@nixpkgs.nixlore.dev>
+In-Reply-To: <439928@nixpkgs.nixlore.dev>
+References: <439928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439928/commits/886d371ce756f98bcb334a954d51af4b38cca1dc
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following up on https://github.com/NixOS/nixpkgs/pull/437526#discussion_r2304022147 for the bumps.
+See:
 
-LLVM 15 is being removed for the 25.11 release. ~~`ahk_x11` is the only casualty here; hopefully the issues with supported Crystal versions can be worked out, or in the worst case the changes for newer LLVM support from later versions of Crystal could be backported to the 1.11 codebase?~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `c0a8ca9803645de3fd491c8f3ea00513870e87b7`
-
+* <https://github.com/crystal-lang/crystal/blob/1.14.1/src/llvm/ext/llvm-versions.txt>
+* <https://github.com/crystal-lang/crystal/blob/1.15.1/src/llvm/ext/llvm-versions.txt>
+* <https://github.com/crystal-lang/crystal/blob/1.16.3/src/llvm/ext/llvm-versions.txt>
+* <https://github.com/crystal-lang/crystal/blob/1.17.1/src/llvm/ext/llvm-versions.txt>
 ---
-### `x86_64-linux`
+ pkgs/development/compilers/crystal/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-  :fast_forward: 1 package marked as broken and skipped:
-
-- ahk_x11
-
-  :white_check_mark: 30 packages built:
-
-- ameba
-- ameba-ls
-- amqpcat
-- blahaj
-- collision
-- crystal
-- crystal.bin
-- crystal.lib
-- crystal2nix
-- crystal_1_14
-- crystal_1_14.bin
-- crystal_1_14.lib
-- crystal_1_15
-- crystal_1_15.bin
-- crystal_1_15.lib
-- crystal_1_17
-- crystal_1_17.bin
-- crystal_1_17.lib
-- crystalline
-- gi-crystal
-- icr
-- invidious
-- kakoune-cr
-- lucky-cli
-- mint
-- oq
-- rtfm
-- shards
-- thicket
-- tmuxPlugins.fingers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439928
-base-commit: d54b8b2bb50bfe3526822de632600d44c4f01cb3
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 3a575396c71b..4d85f7b815c3 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -17,7 +17,9 @@
+   libyaml,
+   libffi,
+   llvmPackages_15,
+-  llvmPackages_18,
++  llvmPackages_19,
++  llvmPackages_20,
++  llvmPackages_21,
+   makeWrapper,
+   openssl,
+   pcre2,
+@@ -308,7 +310,7 @@ rec {
+     version = "1.14.1";
+     sha256 = "sha256-cQWK92BfksOW8GmoXn4BmPGJ7CLyLAeKccOffQMh5UU=";
+     binary = binaryCrystal_1_10;
+-    llvmPackages = llvmPackages_18;
++    llvmPackages = llvmPackages_19;
+     doCheck = false; # Some compiler spec problems on x86-64_linux with the .0 release
+   };
+ 
+@@ -316,7 +318,7 @@ rec {
+     version = "1.15.1";
+     sha256 = "sha256-L/Q8yZdDq/wn4kJ+zpLfi4pxznAtgjxTCbLnEiCC2K0=";
+     binary = binaryCrystal_1_10;
+-    llvmPackages = llvmPackages_18;
++    llvmPackages = llvmPackages_19;
+     doCheck = false;
+   };
+ 
+@@ -324,7 +326,7 @@ rec {
+     version = "1.16.3";
+     sha256 = "sha256-U9H1tHUMyDNicZnXzEccDki5bGXdV0B2Wu2PyCksPVI=";
+     binary = binaryCrystal_1_10;
+-    llvmPackages = llvmPackages_18;
++    llvmPackages = llvmPackages_20;
+     doCheck = false;
+   };
+ 
+@@ -332,7 +334,7 @@ rec {
+     version = "1.17.1";
+     sha256 = "sha256-+wHhozPhpIsfQy1Lw+V48zvuWCfXzT4IC9KA1AU/DLw=";
+     binary = binaryCrystal_1_10;
+-    llvmPackages = llvmPackages_18;
++    llvmPackages = llvmPackages_21;
+     doCheck = false;
+   };
+ 
