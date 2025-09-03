@@ -1,19 +1,26 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 20.15.1 -> 20.15.2
-Date: Wed, 03 Sep 2025 16:30:11 +0000
-Message-ID: <439490.r3181426017@nixpkgs.nixlore.dev>
-In-Reply-To: <439490@nixpkgs.nixlore.dev>
-References: <439490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/eval/compare: add 10.rebuild-nixos-tests label
+Date: Wed, 03 Sep 2025 16:45:19 +0000
+Message-ID: <439255.rc2319537366@nixpkgs.nixlore.dev>
+In-Reply-To: <439255.rc2316732920@nixpkgs.nixlore.dev>
+References: <439255@nixpkgs.nixlore.dev> <439255.rc2316732920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439490#pullrequestreview-3181426017
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255#discussion_r2319537366
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
+> @@ -90,4 +94,9 @@ let
+>    ];
+>  
+>  in
+> -tweak (builtins.removeAttrs hydraJobs blacklist)
+> +tweak (
+> +  (builtins.removeAttrs nixpkgsJobs blacklist)
+> +  // {
+> +    nixosTests.simple = nixosJobs.tests.simple;
 
-This breaks asterisk 18.
-I posted [a new pull request](https://github.com/NixOS/nixpkgs/pull/439904) that contains the commit from here, amended with a proper fix for asterisk 18.
-I suggest to merge that pull request instead and close the pull request at hand.
+I dropped the minimal profile from the simple test. I don't fully understand the implications and had a bit of a hard time writing up the commit message. Does it make sense this way for our goal here?
