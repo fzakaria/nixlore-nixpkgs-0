@@ -1,64 +1,68 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] neutronclient: add alias, fetch source from github
-Date: Wed, 03 Sep 2025 20:28:38 +0000
-Message-ID: <439968.patch.a966cd5a5a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] magnumclient: 4.8.1 -> 4.9.0
+Date: Wed, 03 Sep 2025 20:28:39 +0000
+Message-ID: <439968.patch.0e8a08b80545@nixpkgs.nixlore.dev>
 In-Reply-To: <439968@nixpkgs.nixlore.dev>
 References: <439968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439968/commits/a966cd5a5a4a29ba4b74bd468bec636f38eb06b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439968/commits/0e8a08b80545e5220c61321f657e03cb9fa08ecb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-neutronclient/default.nix | 13 ++++++++-----
- pkgs/top-level/all-packages.nix                     |  1 +
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/python-magnumclient/default.nix    | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-neutronclient/default.nix b/pkgs/development/python-modules/python-neutronclient/default.nix
-index 9124ab84071e..0a75d7196e10 100644
---- a/pkgs/development/python-modules/python-neutronclient/default.nix
-+++ b/pkgs/development/python-modules/python-neutronclient/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   setuptools,
-   # Build and Runtime
+diff --git a/pkgs/development/python-modules/python-magnumclient/default.nix b/pkgs/development/python-modules/python-magnumclient/default.nix
+index a20e7f524343..4e8ebe83e953 100644
+--- a/pkgs/development/python-modules/python-magnumclient/default.nix
++++ b/pkgs/development/python-modules/python-magnumclient/default.nix
+@@ -6,8 +6,8 @@
+   fetchFromGitHub,
+   fixtures,
+   keystoneauth1,
++  openstacksdk,
+   openstackdocstheme,
+-  os-client-config,
+   osc-lib,
+   oslo-i18n,
+   oslo-log,
+@@ -18,7 +18,6 @@
    pbr,
-@@ -36,12 +36,15 @@ buildPythonPackage rec {
-   version = "11.6.0";
+   prettytable,
+   python-openstackclient,
+-  pythonOlder,
+   requests-mock,
+   requests,
+   setuptools,
+@@ -30,16 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-magnumclient";
+-  version = "4.8.1";
++  version = "4.9.0";
    pyproject = true;
  
--  src = fetchPypi {
--    pname = "python_neutronclient";
--    inherit version;
--    hash = "sha256-PGlYCI0YyGdqEKv52UuNvxqYR0HLuYhVTyFogHl+By8=";
-+  src = fetchFromGitHub {
-+    owner = "openstack";
-+    repo = "python-neutronclient";
-+    tag = version;
-+    hash = "sha256-nz7KiFe8IWJypGCjFgrEgGTEsC0xlW3YG/QRNJUzcpc=";
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "openstack";
+     repo = "python-magnumclient";
+     tag = version;
+-    hash = "sha256-rXLJnvGc5VHkHghCoBLRhARwl3hhS/oI2VOsGWfESkM=";
++    hash = "sha256-Ok211QgvsKqkotXrC4HwMyonLv7LzuCjs2hjruGDEvY=";
    };
  
-+  env.PBR_VERSION = version;
-+
-   build-system = [
-     setuptools
-     pbr
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e6905f92645..de64e0732e44 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8691,6 +8691,7 @@ with pkgs;
-   magnumclient = with python313Packages; toPythonApplication python-magnumclient;
-   manilaclient = with python313Packages; toPythonApplication python-manilaclient;
-   mistralclient = with python313Packages; toPythonApplication python-mistralclient;
-+  neutronclient = with python313Packages; toPythonApplication python-neutronclient;
-   swiftclient = with python313Packages; toPythonApplication python-swiftclient;
-   troveclient = with python313Packages; toPythonApplication python-troveclient;
-   watcherclient = with python313Packages; toPythonApplication python-watcherclient;
+   env.PBR_VERSION = version;
+@@ -60,7 +57,7 @@ buildPythonPackage rec {
+     cryptography
+     decorator
+     keystoneauth1
+-    os-client-config
++    openstacksdk
+     osc-lib
+     oslo-i18n
+     oslo-log
