@@ -1,53 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gui-for-clash: 1.9.8 -> 1.9.10; gui-for-singbox: 1.9.8 -> 1.9.9
-Date: Wed, 03 Sep 2025 12:18:28 +0000
-Message-ID: <439833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gui-for-clash,gui-for-singbox: set hydraPlatforms
+Date: Wed, 03 Sep 2025 12:18:29 +0000
+Message-ID: <439833.patch.0f96d433e199@nixpkgs.nixlore.dev>
+In-Reply-To: <439833@nixpkgs.nixlore.dev>
+References: <439833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439833/commits/0f96d433e1997137423488161ed7db4ab2bfd364
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gu/gui-for-clash/package.nix   | 1 +
+ pkgs/by-name/gu/gui-for-singbox/package.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439833
-base-commit: f2a2de23f4fb2d6c0c6bfd27bc9891630798bae9
+diff --git a/pkgs/by-name/gu/gui-for-clash/package.nix b/pkgs/by-name/gu/gui-for-clash/package.nix
+index ffa7591ef6d5..e2b88bcf1874 100644
+--- a/pkgs/by-name/gu/gui-for-clash/package.nix
++++ b/pkgs/by-name/gu/gui-for-clash/package.nix
+@@ -27,6 +27,7 @@ let
+ 
+   metaCommon = {
+     homepage = "https://github.com/GUI-for-Cores/GUI.for.Clash";
++    hydraPlatforms = [ ]; # https://gui-for-cores.github.io/guide/#note
+     license = with lib.licenses; [ gpl3Plus ];
+     maintainers = with lib.maintainers; [ ];
+   };
+diff --git a/pkgs/by-name/gu/gui-for-singbox/package.nix b/pkgs/by-name/gu/gui-for-singbox/package.nix
+index 17127d567eb7..85d54946515d 100644
+--- a/pkgs/by-name/gu/gui-for-singbox/package.nix
++++ b/pkgs/by-name/gu/gui-for-singbox/package.nix
+@@ -27,6 +27,7 @@ let
+ 
+   metaCommon = {
+     homepage = "https://github.com/GUI-for-Cores/GUI.for.SingBox";
++    hydraPlatforms = [ ]; # https://gui-for-cores.github.io/guide/#note
+     license = with lib.licenses; [ gpl3Plus ];
+     maintainers = with lib.maintainers; [ ];
+   };
