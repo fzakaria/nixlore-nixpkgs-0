@@ -1,31 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: fix build
-Date: Wed, 03 Sep 2025 19:27:46 +0000
-Message-ID: <439514.c3250501057@nixpkgs.nixlore.dev>
-In-Reply-To: <439514@nixpkgs.nixlore.dev>
-References: <439514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] netpeek: init at 0.2.3.1
+Date: Wed, 03 Sep 2025 19:34:07 +0000
+Message-ID: <439154.c3250517886@nixpkgs.nixlore.dev>
+In-Reply-To: <439154@nixpkgs.nixlore.dev>
+References: <439154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439514#issuecomment-3250501057
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439154#issuecomment-3250517886
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 439514`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/17443935544
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+Closed in favor of #439950 which inits at v0.2.4
