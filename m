@@ -1,15 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xrizer: 0.2 -> 0.3
-Date: Wed, 03 Sep 2025 07:10:21 +0000
-Message-ID: <430623.c3247970685@nixpkgs.nixlore.dev>
-In-Reply-To: <430623@nixpkgs.nixlore.dev>
-References: <430623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: drop `donteatoreo` from maintainers
+Date: Wed, 03 Sep 2025 07:40:02 +0000
+Message-ID: <430967.c3248064492@nixpkgs.nixlore.dev>
+In-Reply-To: <430967@nixpkgs.nixlore.dev>
+References: <430967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430623#issuecomment-3247970685
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430967#issuecomment-3248064492
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we could also sneak in a `touch $out/lib/xrizer/bin/version.txt`? Not a big thing, just prevents Steam from clobbering the file on startup.
+* https://github.com/NixOS/nixpkgs/pull/439774
