@@ -1,24 +1,17 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anubis: add support for a dedicated RuntimeDirectory per instance
-Date: Wed, 03 Sep 2025 13:24:58 +0000
-Message-ID: <437667.rc2318975560@nixpkgs.nixlore.dev>
-In-Reply-To: <437667.rc2313135055@nixpkgs.nixlore.dev>
-References: <437667@nixpkgs.nixlore.dev> <437667.rc2313135055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 1.7.1 -> 1.8.0
+Date: Wed, 03 Sep 2025 13:54:08 +0000
+Message-ID: <437982.r3180794385@nixpkgs.nixlore.dev>
+In-Reply-To: <437982@nixpkgs.nixlore.dev>
+References: <437982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437667#discussion_r2318975560
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437982#pullrequestreview-3180794385
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
-> @@ -245,6 +263,25 @@ in
->    };
-> 
->    config = lib.mkIf (enabledInstances != { }) {
-> +    warnings = [
-> +      "RuntimeDirectory is going to be migrated from `anubis` to `anubis/anubis-<instance name>`, update BIND and METRICS_BIND to /run/anubis/anubis-<instance name>"
-> +    ];
+Approved.
 
-Uhh. Good question... I never worked with backports, and I'm not confident I can figure out what to do here. I was meaning to ask in Matrix today, but matrix.org is down the whole day lol. I guess we can ask @soopyc @nullcubee ?
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
