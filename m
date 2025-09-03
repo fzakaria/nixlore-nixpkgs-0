@@ -1,40 +1,22 @@
-From: "Defelo" <mail@defelo.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-admin-etkecc: 0.11.1-etke46 -> 0.11.1-etke47
-Date: Wed, 03 Sep 2025 12:29:23 +0000
-Message-ID: <439838.patch.936419471d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <439838@nixpkgs.nixlore.dev>
-References: <439838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {signal-desktop-bin, vscode, github-desktop}: use `systemdLibs`
+Date: Wed, 03 Sep 2025 12:29:28 +0000
+Message-ID: <439824.r3180411487@nixpkgs.nixlore.dev>
+In-Reply-To: <439824@nixpkgs.nixlore.dev>
+References: <439824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439838/commits/936419471d3a170facdf95cecf8315eb5b59669c
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439824#pullrequestreview-3180411487
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/etkecc/synapse-admin/releases/tag/v0.11.1-etke47
-Diff: https://github.com/etkecc/synapse-admin/compare/v0.11.1-etke46...v0.11.1-etke47
----
- pkgs/by-name/sy/synapse-admin-etkecc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-index d10e750ba484..72fff5363ebf 100644
---- a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-+++ b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
-@@ -17,13 +17,13 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "synapse-admin-etkecc";
--  version = "0.11.1-etke46";
-+  version = "0.11.1-etke47";
- 
-   src = fetchFromGitHub {
-     owner = "etkecc";
-     repo = "synapse-admin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jRz4yST/Uqo2lLNKU/5vtP9pw3kLtgi3Btq5LxO2xOA=";
-+    hash = "sha256-pf8g61jKj7nQXgEED3RGZiLHSvoBsYNo+M1cMsRCWnw=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
+The PR's base branch is set to `staging`, but 15 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto d96dab0c5060914217221532c796bcd02de44ea5 9b579d9385b9fcf949d48df6b0bf772a3525d074
+  git push --force-with-lease
+  ```
