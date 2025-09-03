@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix src.hash
-Date: Wed, 03 Sep 2025 19:26:16 +0000
-Message-ID: <439893.c3250497178@nixpkgs.nixlore.dev>
-In-Reply-To: <439893@nixpkgs.nixlore.dev>
-References: <439893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gromacs: 2025.2 -> 2025.3
+Date: Wed, 03 Sep 2025 19:26:37 +0000
+Message-ID: <439854.merged.1756927597@nixpkgs.nixlore.dev>
+In-Reply-To: <439854@nixpkgs.nixlore.dev>
+References: <439854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439893#issuecomment-3250497178
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439854
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They really should stop retagging, IIRC this has been far from the first time they did this...
-
-In this particular case the tag was manually created before the release, which our update script used, and then the current tag was recreated by their release process. Changing our update script to only look for Github releases of Zed instead of nix-update's normal behavior of scanning for tags might be one solution.
+Merged into master as d016b2f05c6dfdc4d3a4276d0c229903e13bc6e1.
