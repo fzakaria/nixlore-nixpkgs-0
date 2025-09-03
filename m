@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] envoy: switch default WASM runtime to wasmtime
-Date: Wed, 03 Sep 2025 21:11:39 +0000
-Message-ID: <435633.merged.1756933899@nixpkgs.nixlore.dev>
-In-Reply-To: <435633@nixpkgs.nixlore.dev>
-References: <435633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.190.0 -> 3.192.0
+Date: Wed, 03 Sep 2025 21:26:15 +0000
+Message-ID: <435677.r3182567969@nixpkgs.nixlore.dev>
+In-Reply-To: <435677@nixpkgs.nixlore.dev>
+References: <435677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435633
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435677#pullrequestreview-3182567969
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b62edf0070057c1d331e42383ac6f29dd86e190b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
