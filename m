@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.66.0 -> 7.68.0
-Date: Wed, 03 Sep 2025 08:53:12 +0000
-Message-ID: <437968.c3248304295@nixpkgs.nixlore.dev>
-In-Reply-To: <437968@nixpkgs.nixlore.dev>
-References: <437968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] healthchecks: 3.9 -> 3.11, drop phaer from maintainers
+Date: Wed, 03 Sep 2025 09:44:02 +0000
+Message-ID: <438013.r3179845366@nixpkgs.nixlore.dev>
+In-Reply-To: <438013@nixpkgs.nixlore.dev>
+References: <438013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437968#issuecomment-3248304295
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438013#pullrequestreview-3179845366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-437968-to-release-25.05 origin/release-25.05
-cd .worktree/backport-437968-to-release-25.05
-git switch --create backport-437968-to-release-25.05
-git cherry-pick -x 26b7cfccad0123da5b1182f039ed52d9d8cdda27
-```
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
