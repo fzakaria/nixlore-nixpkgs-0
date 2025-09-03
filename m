@@ -1,35 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cflib: unbreak, relax build dep
-Date: Wed, 03 Sep 2025 14:55:25 +0000
-Message-ID: <439883.patch.2853952480dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cfclient: unbreak, relax build dep
+Date: Wed, 03 Sep 2025 14:55:26 +0000
+Message-ID: <439883.patch.90a7733d6f4c@nixpkgs.nixlore.dev>
 In-Reply-To: <439883@nixpkgs.nixlore.dev>
 References: <439883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439883/commits/2853952480dc2dfd745de4fef8896a0704f53791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439883/commits/90a7733d6f4c00d822caf62569707db0385a2788
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/305641879
 ---
- pkgs/development/python-modules/cflib/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/cf/cfclient/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/cflib/default.nix b/pkgs/development/python-modules/cflib/default.nix
-index a76c9568643d..b5a8ec105851 100644
---- a/pkgs/development/python-modules/cflib/default.nix
-+++ b/pkgs/development/python-modules/cflib/default.nix
-@@ -34,7 +34,10 @@ buildPythonPackage rec {
-     setuptools-scm
+diff --git a/pkgs/by-name/cf/cfclient/package.nix b/pkgs/by-name/cf/cfclient/package.nix
+index d744757fe5d5..6443e83082d6 100644
+--- a/pkgs/by-name/cf/cfclient/package.nix
++++ b/pkgs/by-name/cf/cfclient/package.nix
+@@ -37,6 +37,7 @@ python3Packages.buildPythonApplication rec {
+   pythonRelaxDeps = [
+     "numpy"
+     "pyqt6"
++    "pyzmq"
+     "vispy"
    ];
  
--  pythonRelaxDeps = [ "numpy" ];
-+  pythonRelaxDeps = [
-+    "numpy"
-+    "packaging"
-+  ];
- 
-   dependencies = [
-     libusb-package
