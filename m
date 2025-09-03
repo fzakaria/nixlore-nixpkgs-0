@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vgmtools: 0.1-unstable-2025-04-05 -> 0.1-unstable-2025-08-20
-Date: Wed, 03 Sep 2025 23:00:41 +0000
-Message-ID: <440010.patch.1ad80189f38a@nixpkgs.nixlore.dev>
-In-Reply-To: <440010@nixpkgs.nixlore.dev>
-References: <440010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] barbicanclient: 7.1.0 -> 7.2.0, mistralclient: 5.4.0 -> 6.0.0, magnumclient: 4.8.1 -> 4.9.0
+Date: Wed, 03 Sep 2025 23:02:39 +0000
+Message-ID: <439968.merged.1756940559@nixpkgs.nixlore.dev>
+In-Reply-To: <439968@nixpkgs.nixlore.dev>
+References: <439968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440010/commits/1ad80189f38a56d296731fe88649e065fbade4be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439968
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vg/vgmtools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vg/vgmtools/package.nix b/pkgs/by-name/vg/vgmtools/package.nix
-index 787a17f71af9..f71bec903e13 100644
---- a/pkgs/by-name/vg/vgmtools/package.nix
-+++ b/pkgs/by-name/vg/vgmtools/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "vgmtools";
--  version = "0.1-unstable-2025-04-05";
-+  version = "0.1-unstable-2025-08-20";
- 
-   src = fetchFromGitHub {
-     owner = "vgmrips";
-     repo = "vgmtools";
--    rev = "cd9fb6c0693b28ea2c18511aa6416637bc5c91f6";
--    hash = "sha256-mdHGK2hru7F66lHQtEMpvys8ZzMQMGyzxvPj625bvn8=";
-+    rev = "7e071f9fff11031e6bbe3ccc73d180be08727804";
-+    hash = "sha256-GTdMLDGVAeV4aIrnKYc/NE1FVU5DS1TspeTcx4qwUQA=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 631ebd8b0cec0a84c8a3678711b3af1b6390875d.
