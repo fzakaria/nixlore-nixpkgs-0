@@ -1,56 +1,32 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gromacs: 2025.2 -> 2025.3
-Date: Wed, 03 Sep 2025 13:11:50 +0000
-Message-ID: <439854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gromacs: fix typo in pkgconfig-2025.patch
+Date: Wed, 03 Sep 2025 13:11:51 +0000
+Message-ID: <439854.patch.2040bacbae49@nixpkgs.nixlore.dev>
+In-Reply-To: <439854@nixpkgs.nixlore.dev>
+References: <439854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439854/commits/2040bacbae492eb0b85348a3626725271e0eebab
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://manual.gromacs.org/documentation/2025.3/release-notes/2025/2025.3.html
-
-## Things done
-Fixed a typo in the pkg-config-2025 patch
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../science/molecular-dynamics/gromacs/pkgconfig-2025.patch   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439854
-base-commit: 3d38f08f7afdcd638be9c01baa82fde602549640
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch
+index f5f5e117ed24..246ffb898b66 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch
+@@ -30,7 +30,7 @@ index af9b5a6dc0..5f58d549bf 100644
+ @@ -1,5 +1,4 @@
+ -prefix=@CMAKE_INSTALL_PREFIX@
+ -libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+-+libdir=@CMAKE_INSTALL_FULL_LIBDIR
+- 
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
++
+  Name: libgromacs@GMX_LIBS_SUFFIX@
+  Description: Gromacs library
