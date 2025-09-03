@@ -1,68 +1,23 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: 1.0.98 -> 1.0.102
-Date: Wed, 03 Sep 2025 05:50:50 +0000
-Message-ID: <439767.patch.3110f700459f@nixpkgs.nixlore.dev>
-In-Reply-To: <439767@nixpkgs.nixlore.dev>
-References: <439767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cling: 1.0 -> 1.2
+Date: Wed, 03 Sep 2025 05:59:24 +0000
+Message-ID: <439741.c3247790263@nixpkgs.nixlore.dev>
+In-Reply-To: <439741@nixpkgs.nixlore.dev>
+References: <439741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439767/commits/3110f700459fc0fca4a6e8e62a5e4e6e988c52e1
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439741#issuecomment-3247790263
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #439427
+> I hope that some of the stuff in https://github.com/NixOS/nixpkgs/pull/439740 can be of use in future to potentially simplify the derivation here and make it more robust to changes in our wrappers (e.g. we’re moving to using the system libc++ on Darwin, which might require adjustments here).
 
-Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
----
- pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Huh. I think that if `clangStdenv` remains a reasonable clang/llvm toolchain, the current version will still work?
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 5430f4df97b4..eaf1c8bc753f 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -6,13 +6,13 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "@anthropic-ai/claude-code": "^1.0.98"
-+        "@anthropic-ai/claude-code": "^1.0.102"
-       }
-     },
-     "node_modules/@anthropic-ai/claude-code": {
--      "version": "1.0.98",
--      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.98.tgz",
--      "integrity": "sha512-IV193Eh8STdRcN3VkNcojPIlLnQPch+doBVrDSEV1rPPePISy7pzHFZL0Eg7zIPj9gHkHV1D2s0RMMwzVXJThA==",
-+      "version": "1.0.102",
-+      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.102.tgz",
-+      "integrity": "sha512-UIC6qNgKNZi1nLTf1bQvxNfd74xIAqJjIx6vggh3bJOMtuXBiFwrfPk1Pdf9CayYgwZYXgSmxYYaASt6i6ficQ==",
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-         "claude": "cli.js"
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 21cfe04287fa..5d9eeaed355e 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "claude-code";
--  version = "1.0.98";
-+  version = "1.0.102";
- 
-   nodejs = nodejs_20; # required for sandboxed Nix builds on Darwin
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
--    hash = "sha256-Dkaj97FuRp6LmZgsmzKRX9PKp7bzvUj7rUD3b/5CxtU=";
-+    hash = "sha256-l7KiRp+V/eFVV6n1pv7tZv/VjXXWGPJnIcnicO5DGfA=";
-   };
- 
--  npmDepsHash = "sha256-rcULDhcHZm16LKzceIu6gRH/Q1HBCpIJFfZRMVkhiiQ=";
-+  npmDepsHash = "sha256-iiimBp5GrSeabpN0nsp6vxFom7r4wNbWxiREfLeYs9w=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+I wasn't familiar with `mkLLVMPackages` before, that looks interesting. This package is a tricky one to iterate on though, as constantly rebuilding Clang can take a long time.
+
+I'm not sure I understand what this part is doing, it looks like it's trying to pretend Cling is a compiler?
+
+https://github.com/emilazy/nixpkgs/blob/9b370d7a3d2bdf28067bc258b50260052e242573/pkgs/by-name/cl/cling/package.nix#L87-L89
