@@ -1,15 +1,15 @@
 From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ustreamer: add withPython option
-Date: Wed, 03 Sep 2025 10:01:59 +0000
-Message-ID: <430471.c3248564697@nixpkgs.nixlore.dev>
-In-Reply-To: <430471@nixpkgs.nixlore.dev>
-References: <430471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luma-core: init at 2.5.1
+Date: Wed, 03 Sep 2025 10:03:31 +0000
+Message-ID: <430477.c3248571477@nixpkgs.nixlore.dev>
+In-Reply-To: <430477@nixpkgs.nixlore.dev>
+References: <430477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430471#issuecomment-3248564697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430477#issuecomment-3248571477
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it ok now for you, @MatthewCroughan ?
+Is this now ok for you @acid-bong  ?
