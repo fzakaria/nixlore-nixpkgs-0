@@ -1,49 +1,17 @@
-From: "XYenon" <i@xyenon.bid>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.pywebview: fix build on darwin
-Date: Wed, 03 Sep 2025 04:57:51 +0000
-Message-ID: <439766.patch.6b13435275cd@nixpkgs.nixlore.dev>
-In-Reply-To: <439766@nixpkgs.nixlore.dev>
-References: <439766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jportaudio: init at 0-unstable-2025-10-24
+Date: Wed, 03 Sep 2025 04:58:47 +0000
+Message-ID: <439674.r3178926305@nixpkgs.nixlore.dev>
+In-Reply-To: <439674@nixpkgs.nixlore.dev>
+References: <439674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439766/commits/6b13435275cd2bae81d37a50d7c259accd8f2c11
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439674#pullrequestreview-3178926305
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pywebview/default.nix            | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/pywebview/default.nix b/pkgs/development/python-modules/pywebview/default.nix
-index ff19b1a035ed..e222b552addb 100644
---- a/pkgs/development/python-modules/pywebview/default.nix
-+++ b/pkgs/development/python-modules/pywebview/default.nix
-@@ -9,6 +9,12 @@
-   qtpy,
-   six,
-   typing-extensions,
-+  stdenv,
-+  pyobjc-core,
-+  pyobjc-framework-Cocoa,
-+  pyobjc-framework-Quartz,
-+  pyobjc-framework-Security,
-+  pyobjc-framework-WebKit,
- }:
- 
- buildPythonPackage rec {
-@@ -32,6 +38,13 @@ buildPythonPackage rec {
-     qtpy
-     six
-     typing-extensions
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    pyobjc-core
-+    pyobjc-framework-Cocoa
-+    pyobjc-framework-Quartz
-+    pyobjc-framework-Security
-+    pyobjc-framework-WebKit
-   ];
- 
-   pythonImportsCheck = [ "webview" ];
+Moin. Here's a couple of tips and must-haves. Make sure to keep only two commits: new maintainer, then new package
