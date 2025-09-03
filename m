@@ -1,30 +1,37 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/53] torque: make use of lib.licenses
-Date: Wed, 03 Sep 2025 21:24:32 +0000
-Message-ID: <439982.patch.0cbf4b21018d@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/53] ttf2pt1: make use of lib.licenses
+Date: Wed, 03 Sep 2025 21:24:33 +0000
+Message-ID: <439982.patch.d1fd12866891@nixpkgs.nixlore.dev>
 In-Reply-To: <439982@nixpkgs.nixlore.dev>
 References: <439982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982/commits/0cbf4b21018d21c0f8682cdc34aa1a2b2a00c3f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982/commits/d1fd12866891a7813aa3787398aa4f6deef9386f
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/torque/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/tt/ttf2pt1/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/to/torque/package.nix b/pkgs/by-name/to/torque/package.nix
-index 49210ab7179a..55162d324708 100644
---- a/pkgs/by-name/to/torque/package.nix
-+++ b/pkgs/by-name/to/torque/package.nix
-@@ -94,6 +94,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/adaptivecomputing/torque";
-     description = "Resource management system for submitting and controlling jobs on supercomputers, clusters, and grids";
-     platforms = platforms.linux;
--    license = "TORQUEv1.1";
-+    license = lib.licenses.torque11;
+diff --git a/pkgs/by-name/tt/ttf2pt1/package.nix b/pkgs/by-name/tt/ttf2pt1/package.nix
+index 67f27ccb9bd3..c04bd07949c1 100644
+--- a/pkgs/by-name/tt/ttf2pt1/package.nix
++++ b/pkgs/by-name/tt/ttf2pt1/package.nix
+@@ -47,7 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "True Type to Postscript Type 3 converter, fpdf";
+     homepage = "https://ttf2pt1.sourceforge.net/index.html";
+-    license = "ttf2pt1";
++    license = with lib.licenses; [
++      gpl2Plus
++      {
++        fullName = "ttf2pt1 License";
++        url = "https://git.altlinux.org/gears/t/ttf2pt1.git?p=ttf2pt1.git;a=blob;f=ttf2pt1/COPYRIGHT;h=75e8f38e5a7638ee7d23892c86442ddcc35f4761;hb=f3cdb9f16159edf8115dc81520be9af791e846b2";
++      }
++    ];
+     platforms = lib.platforms.linux;
    };
- }
+ })
