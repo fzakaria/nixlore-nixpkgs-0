@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ratakor
-Date: Wed, 03 Sep 2025 14:57:01 +0000
-Message-ID: <439859.merged.1756911421@nixpkgs.nixlore.dev>
-In-Reply-To: <439859@nixpkgs.nixlore.dev>
-References: <439859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.140 -> 0.3.142
+Date: Wed, 03 Sep 2025 14:58:02 +0000
+Message-ID: <439844.c3249616017@nixpkgs.nixlore.dev>
+In-Reply-To: <439844@nixpkgs.nixlore.dev>
+References: <439844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439859
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439844#issuecomment-3249616017
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 999424146abef7b59d79ce182f265672d997db22.
+@NixOS/nixpkgs-merge-bot merge
