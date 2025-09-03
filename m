@@ -1,93 +1,53 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergiraf: 0.13.0 -> 0.14.0
-Date: Wed, 03 Sep 2025 13:36:26 +0000
-Message-ID: <439852.c3249294157@nixpkgs.nixlore.dev>
-In-Reply-To: <439852@nixpkgs.nixlore.dev>
-References: <439852@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] {kicad, timeshift}: use `util-linuxMinimal`, refactor, cleanup
+Date: Wed, 03 Sep 2025 13:38:24 +0000
+Message-ID: <439857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439852#issuecomment-3249294157
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439857
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 439852`
-Commit: [`eb3fc50e0bbd6e59bda2e16f7f4d3c6505acb827`](https://github.com/NixOS/nixpkgs/commit/eb3fc50e0bbd6e59bda2e16f7f4d3c6505acb827) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb3fc50e0bbd6e59bda2e16f7f4d3c6505acb827..pull/439852/head))
-Merge: [`5c1ff4524d7c8be40ed1c2d42f88d7007601cc18`](https://github.com/NixOS/nixpkgs/commit/5c1ff4524d7c8be40ed1c2d42f88d7007601cc18)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17434480660
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-439852-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/kc7hfacbmh4wlxb7wg6bfkjjc7gdk0hb-mergiraf-0.14.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-439852-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/lv9855zhcsys5aps770gzwq62whyg779-mergiraf-0.14.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-439852-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/9mzd9dyy83l0d0wp4s6211qm6q267mf9-mergiraf-0.14.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-439852-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/57ziv0k6s7lzpnvf3f496zyqglkq3ic9-mergiraf-0.14.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mergiraf
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mergiraf
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mergiraf
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mergiraf
+GitHub: https://github.com/NixOS/nixpkgs/pull/439857
+base-commit: c9a3a473d50be544ab2496d87daab916fb2d35ca
