@@ -1,15 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.rocm-core: fix find_package(rocm-core)
-Date: Wed, 03 Sep 2025 20:17:23 +0000
-Message-ID: <438685.c3250642310@nixpkgs.nixlore.dev>
-In-Reply-To: <438685@nixpkgs.nixlore.dev>
-References: <438685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.30.0 -> 1.32.0
+Date: Wed, 03 Sep 2025 20:18:42 +0000
+Message-ID: <438991.r3182301309@nixpkgs.nixlore.dev>
+In-Reply-To: <438991@nixpkgs.nixlore.dev>
+References: <438991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438685#issuecomment-3250642310
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438991#pullrequestreview-3182301309
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah - rerun already in progress
+Approved.
+
+wow, they are pumping out releases
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
