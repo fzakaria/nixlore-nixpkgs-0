@@ -1,25 +1,22 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_h2o:_2.3.0-rolling-2025-08-22_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2025-09-05?=
-Date: Wed, 03 Sep 2025 14:59:21 +0000
-Message-ID: <437033.rc2319263947@nixpkgs.nixlore.dev>
-In-Reply-To: <437033.rc2317077192@nixpkgs.nixlore.dev>
-References: <437033@nixpkgs.nixlore.dev> <437033.rc2317077192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresqlPackages.documentdb{,_distributed}: init at 0.108-0-unstable-2025-08-27
+Date: Wed, 03 Sep 2025 15:21:46 +0000
+Message-ID: <436566.c3249710019@nixpkgs.nixlore.dev>
+In-Reply-To: <436566@nixpkgs.nixlore.dev>
+References: <436566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437033#discussion_r2319263947
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436566#issuecomment-3249710019
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-> @@ -23,13 +23,13 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "h2o";
-> -  version = "2.3.0-rolling-2025-08-22";
-> +  version = "2.3.0-rolling-2025-08-29";
+Dropped the required dependency stuff. All good points.
+The separate PR can also implement the suggested `shared_preload_libraries` stuff too.
 
-I already had this discussion here about “rolling”: here <https://github.com/NixOS/nixpkgs/pull/433400> & here <https://discourse.nixos.org/t/unstable-stable-versioning-semantics-for-trunk-based-maintainence-mode-packages/68103/>
+I'm interested on thoughts on the `_distributed` copy too. I was aiming to avoid rebuilding the same thing and would be more important after the required dependency stuff.
 
-There aren’t updates every day; there hasn’t been since 2025-08-29 (it is 2025-09-03). The maintainer occasionally does short bursts of blocks where they will merge a few patches by day for 1–4 days on average—then there will be a drought of several days/weeks with no activity. I don’t really care what the non-human’s schedule is; if there are rolling updates, anyone could review & merge at any point.
+I also need to package the rust gateway/proxy that exposes the mongo compatible API. That can go in a separate PR if we want.
+
+(And there's the ferretdb fork of documentdb pg extension which we'll want for the time being with ferretdb v2 we can do with an overrideAttrs.)
