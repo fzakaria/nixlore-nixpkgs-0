@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-25.05] slack: add prince213 to maintainers, clean up, 4.45.64 -> 4.45.69
-Date: Wed, 03 Sep 2025 23:26:44 +0000
-Message-ID: <440012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] slack: add prince213 to maintainers
+Date: Wed, 03 Sep 2025 23:26:45 +0000
+Message-ID: <440012.patch.b962f24c1a98@nixpkgs.nixlore.dev>
+In-Reply-To: <440012@nixpkgs.nixlore.dev>
+References: <440012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440012/commits/b962f24c1a98265dd1f8ea7e80ed81641a76fb2a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #438246.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f19395ed10d2dca99fd945676e60e06fd0a2f371)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/440012
-base-commit: debc5f2cfc2e939a19ecca6f676208e2437c9ddd
+ pkgs/by-name/sl/slack/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
+index 6259f4dfee21..595a5f809420 100644
+--- a/pkgs/by-name/sl/slack/package.nix
++++ b/pkgs/by-name/sl/slack/package.nix
+@@ -91,6 +91,7 @@ let
+     license = licenses.unfree;
+     maintainers = with maintainers; [
+       mmahut
++      prince213
+       teutat3s
+     ];
+     platforms = [
