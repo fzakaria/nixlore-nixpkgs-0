@@ -1,16 +1,29 @@
-From: "jfreuden" <jfreuden@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: add libdrm to the wrapper to fix GPU stats on AMD GPUs
-Date: Wed, 03 Sep 2025 08:51:51 +0000
-Message-ID: <439782.c3248298266@nixpkgs.nixlore.dev>
-In-Reply-To: <439782@nixpkgs.nixlore.dev>
-References: <439782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kclvm: fix build
+Date: Wed, 03 Sep 2025 08:53:06 +0000
+Message-ID: <439686.c3248303958@nixpkgs.nixlore.dev>
+In-Reply-To: <439686@nixpkgs.nixlore.dev>
+References: <439686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439782#issuecomment-3248298266
-X-GitHub-Login: jfreuden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439686#issuecomment-3248303958
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this works for me on `nixos-unstable` for x86_64 and an AMD 780M Integrated GPU
-https://github.com/user-attachments/assets/2975496d-a66b-4c5e-b68a-d9de0332d74d
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439686`
+Commit: `853401413bc3a98b6d1c7263f2fd3192ef975131`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kcl
+- kclvm
+- kclvm_cli
