@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "akunito" <akunito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-top: fix build with gettext 0.25
-Date: Wed, 03 Sep 2025 03:47:57 +0000
-Message-ID: <437463.merged.1756871277@nixpkgs.nixlore.dev>
-In-Reply-To: <437463@nixpkgs.nixlore.dev>
-References: <437463@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: i3ipc (Python)
+Date: Wed, 03 Sep 2025 05:55:48 +0000
+Message-ID: <437058.c3247783989@nixpkgs.nixlore.dev>
+In-Reply-To: <437058@nixpkgs.nixlore.dev>
+References: <437058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437463
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437058#issuecomment-3247783989
+X-GitHub-Login: akunito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c37de9b4fdcfc9190c6ba3217f25d80dbfcf8cda.
+is it merged right? 
+I just tried and I keep having the same error.
