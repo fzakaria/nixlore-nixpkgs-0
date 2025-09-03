@@ -1,53 +1,50 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.resurrect: unstable-2022-05-01 -> unstable-2023-03-06
-Date: Wed, 03 Sep 2025 12:26:56 +0000
-Message-ID: <439837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.resurrect: unstable-2022-05-01 -> unstable-2023-03-06
+Date: Wed, 03 Sep 2025 12:26:57 +0000
+Message-ID: <439837.patch.ab642819f4c9@nixpkgs.nixlore.dev>
+In-Reply-To: <439837@nixpkgs.nixlore.dev>
+References: <439837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439837/commits/ab642819f4c9e7195d8b44d38b729bc5a6e6b6b8
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439837
-base-commit: f2a2de23f4fb2d6c0c6bfd27bc9891630798bae9
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 9eefc01cd093..33ef1c8e352c 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -644,12 +644,12 @@ in
+ 
+   resurrect = mkTmuxPlugin {
+     pluginName = "resurrect";
+-    version = "unstable-2022-05-01";
++    version = "unstable-2023-03-06";
+     src = fetchFromGitHub {
+       owner = "tmux-plugins";
+       repo = "tmux-resurrect";
+-      rev = "ca6468e2deef11efadfe3a62832ae67742505432";
+-      hash = "sha256-wl9/5XvFq+AjV8CwYgIZjPOE0/kIuEYBNQqNDidjNFo=";
++      rev = "cff343cf9e81983d3da0c8562b01616f12e8d548";
++      hash = "sha256-2ZM23RQps2XO2OYX9NTZj5yIUZEv4ggYzjrJ9RxxLLg=";
+       fetchSubmodules = true;
+     };
+     meta = {
+@@ -675,7 +675,10 @@ in
+       '';
+       license = lib.licenses.mit;
+       platforms = lib.platforms.unix;
+-      maintainers = with lib.maintainers; [ ronanmacf ];
++      maintainers = with lib.maintainers; [
++        ronanmacf
++        DieracDelta
++      ];
+     };
+   };
+ 
