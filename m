@@ -1,17 +1,44 @@
-From: "vunnyso" <vunnyso@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opera: init at 121.0.5600.50
-Date: Wed, 03 Sep 2025 09:55:52 +0000
-Message-ID: <439788.c3248544288@nixpkgs.nixlore.dev>
-In-Reply-To: <439788@nixpkgs.nixlore.dev>
-References: <439788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: 2.49.0 -> 2.49.1
+Date: Wed, 03 Sep 2025 09:55:59 +0000
+Message-ID: <439780.c3248544715@nixpkgs.nixlore.dev>
+In-Reply-To: <439780@nixpkgs.nixlore.dev>
+References: <439780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439788#issuecomment-3248544288
-X-GitHub-Login: vunnyso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439780#issuecomment-3248544715
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The browser is a security-related package. I don’t think this browser meets the requirement for timely updates as outlined in https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package . I suggest closing this PR.
+## `nixpkgs-review` result
 
-Thanks @qzylinra, If you review the Opera releases available at https://get.geo.opera.com/pub/opera/desktop/, you will notice that there are several releases every month.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439780`
+Commit: `f0ee59531ac84ab236983fad496f099ffd79ad92`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+- python312Packages.syne-tune
+- python312Packages.syne-tune.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.ray
+- python313Packages.ray.dist
+- python313Packages.syne-tune
+- python313Packages.syne-tune.dist
