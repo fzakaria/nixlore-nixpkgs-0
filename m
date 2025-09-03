@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] mattermostLatest: 10.11.1 -> 10.11.2
-Date: Wed, 03 Sep 2025 19:37:00 +0000
-Message-ID: <439951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermostLatest: 10.11.1 -> 10.11.2
+Date: Wed, 03 Sep 2025 19:37:01 +0000
+Message-ID: <439951.patch.8ac9934a03c9@nixpkgs.nixlore.dev>
+In-Reply-To: <439951@nixpkgs.nixlore.dev>
+References: <439951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439951/commits/8ac9934a03c9921223539dae10e4357d933b5491
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #437937.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5309a6ecce2bdaae1045faf913fcdcf6b113d061)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439951
-base-commit: 2b2cd28bd1a55268c18bfcb72e47676893d28c9b
+ pkgs/by-name/ma/mattermostLatest/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
+index 21467244b2a9..cdf9b2a73fc6 100644
+--- a/pkgs/by-name/ma/mattermostLatest/package.nix
++++ b/pkgs/by-name/ma/mattermostLatest/package.nix
+@@ -11,8 +11,8 @@ mattermost.override {
+     # and make sure the version regex is up to date here.
+     # Ensure you also check ../mattermost/package.nix for ESR releases.
+     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
+-    version = "10.11.1";
+-    srcHash = "sha256-iWznWqnsPDcq9hZqnPHCxqsOJESolVWDC6413hitFpk=";
++    version = "10.11.2";
++    srcHash = "sha256-lqMdH7jvnO6Z+dP+DHbxeM4iHU6EoJ3/bx8t/oJau0Q=";
+     vendorHash = "sha256-Lqa463LLy41aaRbrtJFclfOj55vLjK4pWFAFLzX3TJE=";
+     npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
+     lockfileOverlay = ''
