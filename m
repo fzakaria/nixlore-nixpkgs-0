@@ -1,31 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/yubikey-manager: add missing package option
-Date: Wed, 03 Sep 2025 22:45:12 +0000
-Message-ID: <440007.patch.ebf7f1c86b16@nixpkgs.nixlore.dev>
-In-Reply-To: <440007@nixpkgs.nixlore.dev>
-References: <440007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beammp-launcher: init at 2.7.0
+Date: Wed, 03 Sep 2025 22:48:07 +0000
+Message-ID: <439559.rc2320407347@nixpkgs.nixlore.dev>
+In-Reply-To: <439559.rc2319817192@nixpkgs.nixlore.dev>
+References: <439559@nixpkgs.nixlore.dev> <439559.rc2319817192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440007/commits/ebf7f1c86b16ac509edfb85bcbce626dcbbec12b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#discussion_r2320407347
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/yubikey-manager.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/be/beammp-launcher/package.nix b/pkgs/by-name/be/beammp-launcher/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +
+> +    cmake
+> +    curl
+> +    httplib
+> +    nlohmann_json
+> +    openssl
 
-diff --git a/nixos/modules/programs/yubikey-manager.nix b/nixos/modules/programs/yubikey-manager.nix
-index 1dc2b15e202c..3f38beabf474 100644
---- a/nixos/modules/programs/yubikey-manager.nix
-+++ b/nixos/modules/programs/yubikey-manager.nix
-@@ -12,6 +12,8 @@ in
-   options = {
-     programs.yubikey-manager = {
-       enable = lib.mkEnableOption "yubikey-manager";
-+
-+      package = lib.mkPackageOption pkgs "yubikey-manager" { };
-     };
-   };
- 
+Wow. I didn't even know about `strictDeps`. Honestly I assumed, based on how Nix is in general, that something like that would be the default.
+
+Anyways, it just made me add `copyDesktopItems` to `nativeBuildInputs`, and move everything but `installShellFiles` and `cmake` from `nativeBuildInputs` to `buildInputs`, because CMake would not even see the dependencies if I didn't move them to `buildInputs`. How's that even possible? AFAIK CMake doesn't check for runtime deps, only build time deps.
+
+Also, am I meant to keep `strictDeps = true` inside the derivation? Currently I left it in there.
