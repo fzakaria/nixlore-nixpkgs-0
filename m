@@ -1,15 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdl3: 3.2.20 -> 3.2.22; disable runtime library loading
-Date: Wed, 03 Sep 2025 16:19:09 +0000
-Message-ID: <439652.merged.1756916349@nixpkgs.nixlore.dev>
-In-Reply-To: <439652@nixpkgs.nixlore.dev>
-References: <439652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] bs-manager: 1.5.3 -> 1.5.4
+Date: Wed, 03 Sep 2025 16:19:29 +0000
+Message-ID: <439901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439652
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439901
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 610c93f4d188885c2fa4edad9614072b9db0f52e.
+Bot-based backport to `release-25.05`, triggered by a label in #439030.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439901
+base-commit: d6844007b5b6e398cf1fe16fd295767a27d49acf
