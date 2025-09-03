@@ -1,19 +1,41 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
-Date: Wed, 03 Sep 2025 18:02:56 +0000
-Message-ID: <439871.c3250236552@nixpkgs.nixlore.dev>
-In-Reply-To: <439871@nixpkgs.nixlore.dev>
-References: <439871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.proxmox: v3.0.2-rc01 -> v3.0.2-rc04
+Date: Wed, 03 Sep 2025 18:04:10 +0000
+Message-ID: <439929.c3250239900@nixpkgs.nixlore.dev>
+In-Reply-To: <439929@nixpkgs.nixlore.dev>
+References: <439929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#issuecomment-3250236552
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439929#issuecomment-3250239900
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, but there are a bunch of plugins that don't update regularly, or look at PRs frequently enough.
+## `nixpkgs-review` result
 
-For example:
-- https://github.com/fennewald/nu_plugin_net/pull/32
-- https://github.com/devyn/nu_plugin_dbus/pull/12
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439929`
+Commit: `e92212a5255d452a50213299c8a2a133bef12d64`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.proxmox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.proxmox
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- terraform-providers.proxmox
