@@ -1,24 +1,32 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.proxmox: v3.0.2-rc01 -> v3.0.2-rc04
-Date: Wed, 03 Sep 2025 17:57:01 +0000
-Message-ID: <439929.r3181832940@nixpkgs.nixlore.dev>
-In-Reply-To: <439929@nixpkgs.nixlore.dev>
-References: <439929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cflib: unbreak, relax build dep
+Date: Wed, 03 Sep 2025 17:57:04 +0000
+Message-ID: <439883.c3250220322@nixpkgs.nixlore.dev>
+In-Reply-To: <439883@nixpkgs.nixlore.dev>
+References: <439883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439929#pullrequestreview-3181832940
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439883#issuecomment-3250220322
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+## `nixpkgs-review` result
 
-This pull request updates the Proxmox Terraform provider from version v3.0.2-rc01 to v3.0.2-rc04, including necessary hash updates for the new version.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Updates provider version from v3.0.2-rc01 to v3.0.2-rc04
-- Updates corresponding hash and vendorHash values for the new release
+Command: `nixpkgs-review pr 439883 --extra-nixpkgs-config '{  }'`
+Commit: `90a7733d6f4c00d822caf62569707db0385a2788`
 
 ---
+### `x86_64-linux`
 
-**Tip:** Customize your code reviews with copilot-instructions.md. Create the file </NixOS/nixpkgs/new/master/.github?filename=copilot-instructions.md> or learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 6 packages built:
+
+- cfclient
+- cfclient.dist
+- python312Packages.cflib
+- python312Packages.cflib.dist
+- python313Packages.cflib
+- python313Packages.cflib.dist
