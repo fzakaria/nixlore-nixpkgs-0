@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix src.hash
-Date: Wed, 03 Sep 2025 17:27:16 +0000
-Message-ID: <439893.c3250137919@nixpkgs.nixlore.dev>
-In-Reply-To: <439893@nixpkgs.nixlore.dev>
-References: <439893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mapclassify: disable tests depending on an internet connection
+Date: Wed, 03 Sep 2025 17:27:19 +0000
+Message-ID: <439902.c3250138036@nixpkgs.nixlore.dev>
+In-Reply-To: <439902@nixpkgs.nixlore.dev>
+References: <439902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439893#issuecomment-3250137919
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439902#issuecomment-3250138036
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They really should stop retagging, IIRC this has been far from the first time they did this...
+diff lgtm without trying the build
