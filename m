@@ -1,35 +1,31 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: update all packages
-Date: Wed, 03 Sep 2025 14:42:16 +0000
-Message-ID: <439288.r3181021218@nixpkgs.nixlore.dev>
-In-Reply-To: <439288@nixpkgs.nixlore.dev>
-References: <439288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: fix build
+Date: Wed, 03 Sep 2025 14:52:17 +0000
+Message-ID: <439514.rc2319244199@nixpkgs.nixlore.dev>
+In-Reply-To: <439514.patch.575a7b2687f2@nixpkgs.nixlore.dev>
+References: <439514@nixpkgs.nixlore.dev> <439514.patch.575a7b2687f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439288#pullrequestreview-3181021218
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439514#discussion_r2319244199
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
+> @@ -39,10 +50,10 @@ stdenv.mkDerivation {
+> [...]
+> -  meta = with lib; {
+> -    homepage = "https://www.nvidia.com/object/unix.html";
+> -    description = "Settings application for NVIDIA graphics cards";
+> -    license = licenses.unfreeRedistributable;
+> +  meta = {
+> +    homepage = "https://github.com/NVIDIA/nvidia-persistenced";
+> +    description = "NVIDIA driver persistence daemon";
+> +    license = lib.licenses.mit;
 
-LGTM, `nix-build -A k3s.tests`, `nix-build -A k3s_1_32.tests`, and `nix-build -A k3s_1_31.tests` appeared to complete successfully.
+These cosmetic/changes unrelated to the "build fix" should be in a separate commit. 
 
-## `nixpkgs-review` result
+Also we should really add an explanation for this in the commit message, especially the license check. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439288`
-Commit: `bf96d584ce42086f702b719e2ab785a1171c88fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- k3s
-- k3s_1_31
-- k3s_1_32
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Otherwise LGTM.
