@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/networking: nixos-rebuild switch fails with useNetworkd
-Date: Wed, 03 Sep 2025 22:33:10 +0000
-Message-ID: <439934.c3251018519@nixpkgs.nixlore.dev>
-In-Reply-To: <439934@nixpkgs.nixlore.dev>
-References: <439934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Pass OC_PASS and NC_PASS environment variables to nextcloud-occ
+Date: Wed, 03 Sep 2025 22:35:51 +0000
+Message-ID: <439771.r3182744993@nixpkgs.nixlore.dev>
+In-Reply-To: <439771@nixpkgs.nixlore.dev>
+References: <439771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439934#issuecomment-3251018519
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439771#pullrequestreview-3182744993
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wiki.nixos.org/wiki/Systemd/networkd#network-online.target
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
