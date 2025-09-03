@@ -1,55 +1,41 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Augustin Trancart" <augustin.trancart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.mapclassify: disable tests depending on an internet connection
-Date: Wed, 03 Sep 2025 16:21:37 +0000
-Message-ID: <439902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.mapclassify: disable tests depending on an internet connection
+Date: Wed, 03 Sep 2025 16:21:38 +0000
+Message-ID: <439902.patch.4858a62b11cb@nixpkgs.nixlore.dev>
+In-Reply-To: <439902@nixpkgs.nixlore.dev>
+References: <439902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439902/commits/4858a62b11cbd3798f6d38dea87366ae242460cf
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-this fixes mapclassify build
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/mapclassify/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439902
-base-commit: aa4ecde9fb395ebf9beea6c1c30fe2be21feb78c
+diff --git a/pkgs/development/python-modules/mapclassify/default.nix b/pkgs/development/python-modules/mapclassify/default.nix
+index ef30592b9b66..2ce7804f896b 100644
+--- a/pkgs/development/python-modules/mapclassify/default.nix
++++ b/pkgs/development/python-modules/mapclassify/default.nix
+@@ -48,10 +48,16 @@ buildPythonPackage rec {
+ 
+   # requires network access
+   disabledTestPaths = [
++    # this module does http requests *at import time*
+     "mapclassify/tests/test_greedy.py"
++    # depends on remote data
+     "mapclassify/tests/test_rgba.py"
+-    # Abort trap: 6
+-    "mapclassify/tests/test_mapclassify.py"
++  ];
++
++  disabledTests = [
++    # depends on remote datasets
++    "test_legendgram_map"
++    "test_legendgram_most_recent_cmap"
+   ];
+ 
+   pythonImportsCheck = [ "mapclassify" ];
