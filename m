@@ -1,19 +1,31 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] immich: 1.138.1 -> 1.140.1
-Date: Wed, 03 Sep 2025 18:55:01 +0000
-Message-ID: <439920.r3182018618@nixpkgs.nixlore.dev>
-In-Reply-To: <439920@nixpkgs.nixlore.dev>
-References: <439920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: fix src.hash
+Date: Wed, 03 Sep 2025 18:55:24 +0000
+Message-ID: <439893.c3250394406@nixpkgs.nixlore.dev>
+In-Reply-To: <439893@nixpkgs.nixlore.dev>
+References: <439893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439920#pullrequestreview-3182018618
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439893#issuecomment-3250394406
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+GUI is functional.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+## `nixpkgs-review` result
 
-Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439893`
+Commit: `ff106fe63c8b4b15feac38f53133f0bcff6d2fee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
