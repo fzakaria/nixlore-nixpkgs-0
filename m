@@ -1,27 +1,35 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: workaround of release circle
-Date: Wed, 03 Sep 2025 17:28:50 +0000
-Message-ID: <438943.rc2319699673@nixpkgs.nixlore.dev>
-In-Reply-To: <438943.rc2319107764@nixpkgs.nixlore.dev>
-References: <438943@nixpkgs.nixlore.dev> <438943.rc2319107764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] jetty_12: 12.0.21 -> 12.1.0
+Date: Wed, 03 Sep 2025 17:42:58 +0000
+Message-ID: <438699.r3181786025@nixpkgs.nixlore.dev>
+In-Reply-To: <438699@nixpkgs.nixlore.dev>
+References: <438699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438943#discussion_r2319699673
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438699#pullrequestreview-3181786025
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-> @@ -29,13 +29,13 @@ assert lib.assertMsg (trayStyle >= 1 && trayStyle <= 3) "Tray style must be with
-> [...]
-> +  version = "5.63.1";
-> 
->    src = fetchFromGitHub {
->      owner = "cucumber-sp";
->      repo = "yandex-music-linux";
-> -    rev = "v${version}";
-> -    hash = "sha256-/PpIlje7wXHTEI/ymbPsX3k7uYNKMrcjHrmfnr6QNo4=";
-> +    rev = "a2d9c7a0e52fe46582f1225ddb33eaf47f06fec2";
+Approved.
 
-Ok! Thank you! =)
+Thanks for dealing with it, I did not saw the notification about the automatic backport failure.
+
+"Builds", changelog is OK for a backport.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438699`
+Commit: `7089c8bdffe604a9d28056e32744122843a965d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetty (jetty_12)
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
