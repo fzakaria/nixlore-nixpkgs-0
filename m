@@ -1,46 +1,18 @@
-From: "DJ_Laser" <90146620+DJ-Laser@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scdl: Add ffmpeg as a dependency of scdl
-Date: Wed, 03 Sep 2025 03:30:49 +0000
-Message-ID: <439763.patch.a06090e94a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <439763@nixpkgs.nixlore.dev>
-References: <439763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.201.8 -> 0.202.5
+Date: Wed, 03 Sep 2025 03:31:11 +0000
+Message-ID: <439757.c3247562200@nixpkgs.nixlore.dev>
+In-Reply-To: <439757@nixpkgs.nixlore.dev>
+References: <439757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439763/commits/a06090e94a6a197545ffe23b538a0887c271a3a4
-X-GitHub-Login: DJ-Laser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439757#issuecomment-3247562200
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scdl/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/sc/scdl/package.nix b/pkgs/by-name/sc/scdl/package.nix
-index 81109ab74801..38e2c25dc41c 100644
---- a/pkgs/by-name/sc/scdl/package.nix
-+++ b/pkgs/by-name/sc/scdl/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchPypi,
-+  ffmpeg-headless,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -27,6 +28,15 @@ python3Packages.buildPythonApplication rec {
-     filelock
-   ];
- 
-+  # Ensure ffmpeg is available in $PATH:
-+  makeWrapperArgs =
-+    let
-+      packagesToBinPath = [ ffmpeg-headless ];
-+    in
-+    [
-+      ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"''
-+    ];
-+
-   # No tests in repository
-   doCheck = false;
- 
+nix-build was successful! Marking this PR as ready for review.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/17420259434)
