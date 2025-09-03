@@ -1,56 +1,36 @@
-From: "Ratakor" <Ratakor@users.noreply.github.com>
+From: "Ratakor" <ratakor@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add ratakor
-Date: Wed, 03 Sep 2025 13:40:08 +0000
-Message-ID: <439859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add ratakor
+Date: Wed, 03 Sep 2025 13:40:09 +0000
+Message-ID: <439859.patch.ffaa700c6306@nixpkgs.nixlore.dev>
+In-Reply-To: <439859@nixpkgs.nixlore.dev>
+References: <439859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439859/commits/ffaa700c630686deea074b1f89a49cb7e094216f
 X-GitHub-Login: Ratakor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself (@ratakor) to the maintainer list.
-Related PR #433847.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439859
-base-commit: 4df19283cdf16c34ed5e47d35ab94feaf3baa432
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a46d85828993..23a3287c8cee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21325,6 +21325,13 @@
+     githubId = 23345803;
+     name = "Szymon Scholz";
+   };
++  ratakor = {
++    name = "Ratakor";
++    github = "ratakor";
++    githubId = 45130910;
++    email = "ratakor@disroot.org";
++    keys = [ { fingerprint = "B60F 8F80 D6CD C5D2 58CF  14C3 241B 1CBE 567B 287E"; } ];
++  };
+   ratcornu = {
+     email = "ratcornu+programmation@skaven.org";
+     github = "RatCornu";
