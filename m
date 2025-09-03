@@ -1,12 +1,12 @@
 From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beammp-launcher: init at 2.7.0
-Date: Wed, 03 Sep 2025 22:17:34 +0000
-Message-ID: <439559.rc2320345050@nixpkgs.nixlore.dev>
-In-Reply-To: <439559.rc2319819316@nixpkgs.nixlore.dev>
-References: <439559@nixpkgs.nixlore.dev> <439559.rc2319819316@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 22:18:01 +0000
+Message-ID: <439559.rc2320345648@nixpkgs.nixlore.dev>
+In-Reply-To: <439559.rc2319819554@nixpkgs.nixlore.dev>
+References: <439559@nixpkgs.nixlore.dev> <439559.rc2319819554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#discussion_r2320345050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#discussion_r2320345648
 X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/be/beammp-launcher/package.nix b/pkgs/by-name/be/beammp-launcher/package.nix
 > @@ -0,0 +1,62 @@
 > [...]
-> +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      categories = [ "Game" ];
-> +      comment = meta.description;
-> +      desktopName = meta.mainProgram;
-> +      exec = meta.mainProgram;
 > +      name = meta.mainProgram;
+> +      terminal = true;
+> +    })
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    installBin ${meta.mainProgram}
 
-Done all the hardcoding.
+Done.
