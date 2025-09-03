@@ -1,31 +1,31 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/53] libofx: switch license to gpl2Only
-Date: Wed, 03 Sep 2025 21:24:15 +0000
-Message-ID: <439982.patch.ca822778fd39@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/53] mpage: switch license to gpl2Plus
+Date: Wed, 03 Sep 2025 21:24:16 +0000
+Message-ID: <439982.patch.55406d35ab5a@nixpkgs.nixlore.dev>
 In-Reply-To: <439982@nixpkgs.nixlore.dev>
 References: <439982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982/commits/ca822778fd39c1323d576ce6b361c5c66239fc25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982/commits/55406d35ab5aaad0318be38746fade54a9bcefe0
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libofx/package.nix | 2 +-
+ pkgs/by-name/mp/mpage/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libofx/package.nix b/pkgs/by-name/li/libofx/package.nix
-index 7511ea6b63da..a5cbe80e7bf2 100644
---- a/pkgs/by-name/li/libofx/package.nix
-+++ b/pkgs/by-name/li/libofx/package.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Opensource implementation of the Open Financial eXchange specification";
-     homepage = "https://libofx.sourceforge.net/";
--    license = "LGPL";
-+    license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
+diff --git a/pkgs/by-name/mp/mpage/package.nix b/pkgs/by-name/mp/mpage/package.nix
+index ef6cfa8e381d..3f247a65a37a 100644
+--- a/pkgs/by-name/mp/mpage/package.nix
++++ b/pkgs/by-name/mp/mpage/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+       ISO 8859.1 to print 8-bit characters.
+     '';
+ 
+-    license = "liberal"; # a non-copyleft license, see `Copyright' file
++    license = lib.licenses.gpl2Plus;
+     homepage = "http://www.mesa.nl/pub/mpage/";
+     platforms = lib.platforms.all;
    };
