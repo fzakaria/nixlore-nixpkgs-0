@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.12.1 -> 0.12.2
-Date: Wed, 03 Sep 2025 11:03:09 +0000
-Message-ID: <439702.merged.1756897389@nixpkgs.nixlore.dev>
-In-Reply-To: <439702@nixpkgs.nixlore.dev>
-References: <439702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Pass OC_PASS and NC_PASS environment variables to nextcloud-occ
+Date: Wed, 03 Sep 2025 11:05:29 +0000
+Message-ID: <439771.r3180133523@nixpkgs.nixlore.dev>
+In-Reply-To: <439771@nixpkgs.nixlore.dev>
+References: <439771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439702
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439771#pullrequestreview-3180133523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bceca72b21826348023f7c92c3751c9aecbca793.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
