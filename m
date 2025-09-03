@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: Build with go 1.25
-Date: Wed, 03 Sep 2025 09:48:37 +0000
-Message-ID: <433687.merged.1756892917@nixpkgs.nixlore.dev>
-In-Reply-To: <433687@nixpkgs.nixlore.dev>
-References: <433687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clippy: fix cross linting
+Date: Wed, 03 Sep 2025 18:00:57 +0000
+Message-ID: <434028.r3181849779@nixpkgs.nixlore.dev>
+In-Reply-To: <434028@nixpkgs.nixlore.dev>
+References: <434028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434028#pullrequestreview-3181849779
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f29c71a26f20c830b3708d02bfa62fb1890354a.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
