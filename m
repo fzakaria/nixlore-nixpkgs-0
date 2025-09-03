@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kqr" <kqr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] malcontent: 0.13.0 -> 0.13.1
-Date: Wed, 03 Sep 2025 10:42:52 +0000
-Message-ID: <439802.patch.6f0b1c661dff@nixpkgs.nixlore.dev>
-In-Reply-To: <439802@nixpkgs.nixlore.dev>
-References: <439802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] le: init at 1.16.8
+Date: Wed, 03 Sep 2025 10:45:36 +0000
+Message-ID: <439801.c3248714968@nixpkgs.nixlore.dev>
+In-Reply-To: <439801@nixpkgs.nixlore.dev>
+References: <439801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439802/commits/6f0b1c661dffa0e3ead9f66545baf4b4f7bb18fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439801#issuecomment-3248714968
+X-GitHub-Login: kqr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/malcontent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I may be having trouble interpreting the CONTRIBUTING.md here and appreciate guidance. It says
 
-diff --git a/pkgs/development/libraries/malcontent/default.nix b/pkgs/development/libraries/malcontent/default.nix
-index 764096e323ca..4bd029ffed57 100644
---- a/pkgs/development/libraries/malcontent/default.nix
-+++ b/pkgs/development/libraries/malcontent/default.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "malcontent";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "pwithnall";
-     repo = "malcontent";
-     rev = version;
--    hash = "sha256-DVoTJrpXk5AoRMz+TxEP3NIAA/OOGRzZurLyGp0UBUo=";
-+    hash = "sha256-ekRi4yXu8u8t1AjyS3bD6tdqqnqtKyI6yZs+28LnfRY=";
-   };
- 
-   patches = [
+> To avoid having to download and build potentially many derivations, at the expense of using a potentially outdated version, you can base the branch off the commit of your NixOS installation
+
+which I did, but then under branch conventions we also have
+
+> Can the change be implemented the same way on the master and release branches? Yes: Use the master branch.
+
+which suggests I should base the branch on master.
+
+Is the implied workflow here to build the thing against nixos-25.05 and then rebase against master for the PR?
