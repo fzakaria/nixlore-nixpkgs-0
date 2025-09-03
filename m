@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.1.5 -> 2.1.6
-Date: Wed, 03 Sep 2025 11:19:20 +0000
-Message-ID: <439713.c3248818453@nixpkgs.nixlore.dev>
-In-Reply-To: <439713@nixpkgs.nixlore.dev>
-References: <439713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lunatask: 2.1.5 -> 2.1.6
+Date: Wed, 03 Sep 2025 11:20:34 +0000
+Message-ID: <439815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439713#issuecomment-3248818453
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-25.05`, triggered by a label in #439713.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439815
+base-commit: c2a6926346465765503606aa6d868a797fb106c3
