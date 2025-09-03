@@ -1,17 +1,52 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-telegram: fix build
-Date: Wed, 03 Sep 2025 20:38:31 +0000
-Message-ID: <439918.r3182380142@nixpkgs.nixlore.dev>
-In-Reply-To: <439918@nixpkgs.nixlore.dev>
-References: <439918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
+Date: Wed, 03 Sep 2025 20:38:44 +0000
+Message-ID: <439836.c3250713571@nixpkgs.nixlore.dev>
+In-Reply-To: <439836@nixpkgs.nixlore.dev>
+References: <439836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439918#pullrequestreview-3182380142
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439836#issuecomment-3250713571
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439836`
+Commit: `d386a526463f143cb71d5b3c1a6ef686f62c3270`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-neptune
+- python312Packages.mypy-boto3-neptune.dist
+- python312Packages.mypy-boto3-workmail
+- python312Packages.mypy-boto3-workmail.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ec2.dist
+- python313Packages.mypy-boto3-neptune
+- python313Packages.mypy-boto3-neptune.dist
+- python313Packages.mypy-boto3-workmail
+- python313Packages.mypy-boto3-workmail.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
