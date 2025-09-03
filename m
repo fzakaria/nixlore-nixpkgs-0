@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gr-framework: drop
-Date: Tue, 02 Sep 2025 20:44:13 +0000
-Message-ID: <436630.merged.1756845853@nixpkgs.nixlore.dev>
-In-Reply-To: <436630@nixpkgs.nixlore.dev>
-References: <436630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.11.4 -> 1.11.5
+Date: Wed, 03 Sep 2025 00:00:09 +0000
+Message-ID: <436715.c3247181341@nixpkgs.nixlore.dev>
+In-Reply-To: <436715@nixpkgs.nixlore.dev>
+References: <436715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436630
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436715#issuecomment-3247181341
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9df5894044803bd9f38743149a7da602924a9f07.
+@NixOS/nixpkgs-merge-bot merge
