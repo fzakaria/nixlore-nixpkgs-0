@@ -1,27 +1,33 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixVersions.nix_2_31: init at 2.31.0
-Date: Wed, 03 Sep 2025 19:00:17 +0000
-Message-ID: <437584.rc2319913461@nixpkgs.nixlore.dev>
-In-Reply-To: <437584.rc2319480377@nixpkgs.nixlore.dev>
-References: <437584@nixpkgs.nixlore.dev> <437584.rc2319480377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermostLatest: 10.11.1 -> 10.11.2
+Date: Wed, 03 Sep 2025 19:36:06 +0000
+Message-ID: <437937.r3182153085@nixpkgs.nixlore.dev>
+In-Reply-To: <437937@nixpkgs.nixlore.dev>
+References: <437937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584#discussion_r2319913461
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437937#pullrequestreview-3182153085
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/dependencies.nix b/pkgs/tools/package-management/nix/dependencies.nix
-> @@ -8,7 +8,20 @@ regular@{
-> [...]
-> +        (attrs: {
-> +          # Increase the initial mark stack size to avoid stack
-> +          # overflows, since these inhibit parallel marking (see
-> +          # GC_mark_some()). To check whether the mark stack is too
-> +          # small, run Nix with GC_PRINT_STATS=1 and look for messages
-> +          # such as `Mark stack overflow`, `No room to copy back mark
-> +          # stack`, and `Grew mark stack to ... frames`.
-> +          NIX_CFLAGS_COMPILE = "-DINITIAL_MARK_STACK_SIZE=1048576";
+Approved.
 
-- #439943
+Done a quick test, it looks fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437937`
+Commit: `5309a6ecce2bdaae1045faf913fcdcf6b113d061`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mattermostLatest
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
