@@ -1,71 +1,60 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf-git-sh: add support for fish
-Date: Wed, 03 Sep 2025 19:52:08 +0000
-Message-ID: <439958.patch.74e12b29abe1@nixpkgs.nixlore.dev>
-In-Reply-To: <439958@nixpkgs.nixlore.dev>
-References: <439958@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_youtrack_2025.1.86199_=E2=86=92_2025.2.94372?=
+Date: Wed, 03 Sep 2025 19:53:56 +0000
+Message-ID: <439959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439958/commits/74e12b29abe19eb110d95fcef42f85ba72a6424c
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439959
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for fish via `fzf-git.fish`.
----
- pkgs/by-name/fz/fzf-git-sh/package.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fz/fzf-git-sh/package.nix b/pkgs/by-name/fz/fzf-git-sh/package.nix
-index 7899c70f5a71..380441e36dc7 100644
---- a/pkgs/by-name/fz/fzf-git-sh/package.nix
-+++ b/pkgs/by-name/fz/fzf-git-sh/package.nix
-@@ -14,6 +14,7 @@
-   util-linux,
-   xdg-utils,
-   zsh,
-+  fish,
-   unstableGitUpdater,
- }:
- 
-@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   dontBuild = true;
-+  doInstallCheck = true;
- 
-   postPatch = ''
-     sed -i \
-@@ -50,17 +52,30 @@ stdenv.mkDerivation rec {
-       -e "s,__fzf_git=.*BASH_SOURCE.*,__fzf_git=$out/share/${pname}/fzf-git.sh," \
-       -e "/__fzf_git=.*readlink.*/d" \
-       fzf-git.sh
-+
-+    sed -i \
-+      -e "s,\bbash\b,${bash}/bin/bash," \
-+      -e "s,\''$fzf_git_sh_path\b,$out/share/${pname}," \
-+      fzf-git.fish
-   '';
- 
-   installPhase = ''
-     install -D fzf-git.sh $out/share/${pname}/fzf-git.sh
-+    install -D fzf-git.fish $out/share/${pname}/fzf-git.fish
-+  '';
-+
-+  # Smoke test
-+  installCheckPhase = ''
-+    export HOME=$(mktemp -d)
-+    ${bash}/bin/bash -c "source $out/share/${pname}/fzf-git.sh"
-+    ${fish}/bin/fish -c "source $out/share/${pname}/fzf-git.fish"
-   '';
- 
-   passthru.updateScript = unstableGitUpdater { };
- 
-   meta = with lib; {
-     homepage = "https://github.com/junegunn/fzf-git.sh";
--    description = "Bash and zsh key bindings for Git objects, powered by fzf";
-+    description = "Bash, zsh and fish key bindings for Git objects, powered by fzf";
-     license = licenses.mit;
-     maintainers = with maintainers; [ deejayem ];
-     platforms = platforms.all;
+- Unstable (25.11)
+
+### Package name
+
+youtrack
+
+### Upstream version
+
+2025.2.94372
+
+### Nixpkgs version
+
+2025.1.86199
+
+### Changelog
+
+https://blog.jetbrains.com/youtrack/2025/07/youtrack-adds-more-design-improvements
+
+### Additional context
+
+Since the 2025.1 release, youtrack is [no longer distributed through ZIP](https://www.jetbrains.com/help/youtrack/server/youtrack-zip.html) download (the method currently in use to create youtrack derivation). Thus, this issue is as much a request to update youtrack than to hopefully find a new way to package youtrack (I wonder if it's even possible since JetBrains is going for a docker only approach 🤷)!
+
+### Notify maintainers
+
+cc @balsoft @leona-ya 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439959
