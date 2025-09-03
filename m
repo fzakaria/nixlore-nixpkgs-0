@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpeek: 0.2.3.1 -> 0.2.4
-Date: Wed, 03 Sep 2025 19:25:26 +0000
-Message-ID: <439159.c3250494826@nixpkgs.nixlore.dev>
-In-Reply-To: <439159@nixpkgs.nixlore.dev>
-References: <439159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-get: 0.5.0 -> 0.6.1
+Date: Wed, 03 Sep 2025 19:25:36 +0000
+Message-ID: <439230.c3250495358@nixpkgs.nixlore.dev>
+In-Reply-To: <439230@nixpkgs.nixlore.dev>
+References: <439230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439159#issuecomment-3250494826
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439230#issuecomment-3250495358
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-439159-to-release-25.05 origin/release-25.05
-cd .worktree/backport-439159-to-release-25.05
-git switch --create backport-439159-to-release-25.05
-git cherry-pick -x 0bf644ad2ff94aabdd04d0d565fbfe3b346d037f
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439230`
+Commit: `84fb53cbf8a7c2c30f25dcfc76d5cbe3221e1659`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-get
