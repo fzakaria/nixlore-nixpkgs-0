@@ -1,15 +1,25 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-awesome: 6.7.2 -> 7.0.1
-Date: Wed, 03 Sep 2025 01:58:09 +0000
-Message-ID: <434766.c3247420107@nixpkgs.nixlore.dev>
-In-Reply-To: <434766@nixpkgs.nixlore.dev>
-References: <434766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Wed, 03 Sep 2025 02:30:40 +0000
+Message-ID: <434941.rc2317603689@nixpkgs.nixlore.dev>
+In-Reply-To: <434941.rc2314865045@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev> <434941.rc2314865045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434766#issuecomment-3247420107
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#discussion_r2317603689
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Font awesome 7.0.1 has just [been released](https://github.com/FortAwesome/Font-Awesome/releases/tag/7.0.1)
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -129,7 +129,8 @@ assert withGpm -> stdenv.hostPlatform.isLinux;
+>  assert withImageMagick -> (withX || withNS);
+>  assert withNS -> stdenv.hostPlatform.isDarwin && !(withX || variant == "macport");
+>  assert withPgtk -> withGTK3 && !withX;
+> -assert withXwidgets -> !noGui && (withGTK3 || withPgtk);
+> +assert withXwidgets -> !noGui && (withGTK3 || withPgtk || withNS || variant == "macport");
+
+I did not pay too much attention because it touches the Darwin ecosystem.
+
+Indeed, I see no reason to remove `!noGui` as done above. Per consistency we should keep it in both.
