@@ -1,45 +1,27 @@
-From: "Defelo" <mail@defelo.de>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mergiraf: 0.13.0 -> 0.14.0
-Date: Wed, 03 Sep 2025 13:08:18 +0000
-Message-ID: <439852.patch.eb3fc50e0bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <439852@nixpkgs.nixlore.dev>
-References: <439852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2025.1.2.12 -> 2025.1.3.7
+Date: Wed, 03 Sep 2025 13:08:44 +0000
+Message-ID: <439843.c3249188825@nixpkgs.nixlore.dev>
+In-Reply-To: <439843@nixpkgs.nixlore.dev>
+References: <439843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439852/commits/eb3fc50e0bbd6e59bda2e16f7f4d3c6505acb827
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439843#issuecomment-3249188825
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/mergiraf/mergiraf/releases/tag/v0.14.0
-Diff: https://codeberg.org/mergiraf/mergiraf/compare/v0.13.0...v0.14.0
----
- pkgs/by-name/me/mergiraf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/mergiraf/package.nix b/pkgs/by-name/me/mergiraf/package.nix
-index a79bd7c99340..7284c7f3da77 100644
---- a/pkgs/by-name/me/mergiraf/package.nix
-+++ b/pkgs/by-name/me/mergiraf/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mergiraf";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "mergiraf";
-     repo = "mergiraf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MPmpS4iLur05jkSUrGl6NCtzRO/8Pch9pRNuT6psNRo=";
-+    hash = "sha256-ad5A3d/E1PyfI1/vKdHmiVcDokPSiGoMfg1eXKCbhtA=";
-   };
- 
--  cargoHash = "sha256-nT9HsG9eRBf4mRr7fqmRSQVI+yz+yr7wKCSQHG5JtD4=";
-+  cargoHash = "sha256-8zOEFGkrlyaZMRbTzFVk3CujC1LlAxKqGslwZyjXoKw=";
- 
-   nativeCheckInputs = [ git ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439843`
+Commit: `08c9942315bdb933d5a765b2a6563b997a237ff7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- android-studio (androidStudioPackages.stable)
