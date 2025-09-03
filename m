@@ -1,23 +1,24 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] e2fsprogs: move scripts to separate output
-Date: Wed, 03 Sep 2025 19:15:57 +0000
-Message-ID: <431959.c3250468701@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 19:25:11 +0000
+Message-ID: <431959.c3250494026@nixpkgs.nixlore.dev>
 In-Reply-To: <431959@nixpkgs.nixlore.dev>
 References: <431959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431959#issuecomment-3250468701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431959#issuecomment-3250494026
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke on aarch64-darwin.  (and probably also x86_64-darwin)
+Ah, here:
 ```
-error: output '/nix/store/48vv4bgqrgc5l3gffv0v87kqdczlzhd7-e2fsprogs-1.47.3-bin' is not allowed to refer to the following paths:
-         /nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3
+/nix/store/5mfndzkv95w41y8jpk0zw3jwnb81w5h6-e2fsprogs-1.47.3-bin
+└───bin/badblocks: ….h.................../nix/store/cwdz2vy0kkc17aw2s1b3sw7wspy8rs7j-gettext-0.25.1/lib/libintl.8.dy…
+    → /nix/store/cwdz2vy0kkc17aw2s1b3sw7wspy8rs7j-gettext-0.25.1
+    └───bin/autopoint: …#!/nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3/bin/sh.#.# Copyright…
+        → /nix/store/k385hp16fsc8llfacr3phmmwnlfymdrz-bash-5.3p3
 ```
 
-/cc `staging-next` where this is a blocker now: https://github.com/NixOS/nixpkgs/pull/438642
-
-EDIT: preliminary look suggests that there is no direct dependency between those two paths, i.e. there's only a transitive one (and I don't know how to find it well).
+Obtained by removing the check and then running `nix why-depends --precise` on the pair of paths.
