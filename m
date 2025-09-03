@@ -1,85 +1,101 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bumps: use pyproject, add missing deps, unbreak
-Date: Wed, 03 Sep 2025 21:25:04 +0000
-Message-ID: <439969.c3250860740@nixpkgs.nixlore.dev>
-In-Reply-To: <439969@nixpkgs.nixlore.dev>
-References: <439969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua-unstable: 0.17.0-dev.2 -> 0.17.0-rc.1
+Date: Wed, 03 Sep 2025 21:25:25 +0000
+Message-ID: <439972.c3250861609@nixpkgs.nixlore.dev>
+In-Reply-To: <439972@nixpkgs.nixlore.dev>
+References: <439972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439969#issuecomment-3250860740
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439972#issuecomment-3250861609
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 439969 --extra-nixpkgs-config '{  }'`
-Commit: `3f07b746d1e404dbe2808624157ae44c01a9cea3`
+Command: `nixpkgs-review pr 439972 -a uiua-unstable.tests`
+Commit: [`468b74ed2c8bc61349b5635a753347993fad8cbc`](https://github.com/NixOS/nixpkgs/commit/468b74ed2c8bc61349b5635a753347993fad8cbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/468b74ed2c8bc61349b5635a753347993fad8cbc..pull/439972/head))
+Merge: [`83f345193efcfe3436d86acec5c3aa638b8732c8`](https://github.com/NixOS/nixpkgs/commit/83f345193efcfe3436d86acec5c3aa638b8732c8)
 
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17445876121
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-439972-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/nxr1knj66abrpgx681g4kf2hv8a5iwyb-uiua-0.17.0-rc.1 \
+  /nix/store/rxhg2agmdd68kpkjqyzyqggkc510icl5-uiua-test-run
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-439972-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/3p258284vqmi1j585pwqzz4g5c65byhs-uiua-0.17.0-rc.1 \
+  /nix/store/4rl3dgkcaa96afznxwqhxz5k5092b24z-uiua-test-run
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-439972-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/01slpg48j1qp3l360k8wilfm592qy7zy-uiua-0.17.0-rc.1 \
+  /nix/store/9k8xals24s7phgayar89gvizf551vbxh-uiua-test-run
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-439972-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vqdr8ir6kfyb00dlzr46cklz8f8vnc0y-uiua-0.17.0-rc.1 \
+  /nix/store/znbn4vqmc8wfdihd3r4a26xrai0s4ksi-uiua-test-run
+```
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.sasmodels
-- python312Packages.sasmodels.dist
-- python313Packages.sasmodels
-- python313Packages.sasmodels.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.bumps
-- python312Packages.bumps.dist
-- python313Packages.bumps
-- python313Packages.bumps.dist
+- uiua-unstable
+- uiua-unstable.tests.run
 
 ---
+### `aarch64-linux`
 
-Error logs: `x86_64-linux`
+  :white_check_mark: 2 packages built:
 
-python312Packages.sasmodels
-<pre>Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
+- uiua-unstable
+- uiua-unstable.tests.run
 
-Traceback (most recent call last):
-  File &quot;/nix/store/fchziciizl7dmxlh4xdzqhfp0giklq6y-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_impl.py&quot;, line 402, in _call_hook
-    raise BackendUnavailable(
-pyproject_hooks._impl.BackendUnavailable: Cannot import &#x27;hatchling.build&#x27;
+---
+### `x86_64-darwin` (sandbox = true)
 
-ERROR Backend &#x27;hatchling.build&#x27; is not available.</pre>
+  :white_check_mark: 2 packages built:
 
-python313Packages.sasmodels
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
+- uiua-unstable
+- uiua-unstable.tests.run
 
-Traceback (most recent call last):
-  File &quot;/nix/store/nrl3lkmlqsxf2v2wk50kffbk1v8zl8vv-python3.13-pyproject-hooks-1.2.0/lib/python3.13/site-packages/pyproject_hooks/_impl.py&quot;, line 402, in _call_hook
-    raise BackendUnavailable(
-    ...&lt;4 lines&gt;...
-    )
-pyproject_hooks._impl.BackendUnavailable: Cannot import &#x27;hatchling.build&#x27;
+---
+### `aarch64-darwin` (sandbox = true)
 
-ERROR Backend &#x27;hatchling.build&#x27; is not available.</pre>
+  :white_check_mark: 2 packages built:
+
+- uiua-unstable
+- uiua-unstable.tests.run
