@@ -1,55 +1,94 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mpl-typst: add typst to closure, unbreak
-Date: Wed, 03 Sep 2025 16:09:47 +0000
-Message-ID: <439897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mpl-typst: add typst to closure, unbreak
+Date: Wed, 03 Sep 2025 16:09:48 +0000
+Message-ID: <439897.patch.6b62a8fba22a@nixpkgs.nixlore.dev>
+In-Reply-To: <439897@nixpkgs.nixlore.dev>
+References: <439897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439897/commits/6b62a8fba22ac1af710abbcbd1a29e8a9eaf0a9e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/305648285
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/mpl-typst/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439897
-base-commit: ff8fc45dea8a3a8420006ebf6346f7c37efe77d9
+diff --git a/pkgs/development/python-modules/mpl-typst/default.nix b/pkgs/development/python-modules/mpl-typst/default.nix
+index c2d0d1ffc697..47f092e89fa0 100644
+--- a/pkgs/development/python-modules/mpl-typst/default.nix
++++ b/pkgs/development/python-modules/mpl-typst/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   buildPythonPackage,
+   setuptools,
+@@ -8,6 +9,7 @@
+   pytestCheckHook,
+   pillow,
+   nix-update-script,
++  typst,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,6 +24,14 @@ buildPythonPackage rec {
+     hash = "sha256-lkO4BTo3duNAsppTjteeBuzgSJL/UnKVW2QXgrfVrqM=";
+   };
+ 
++  postPatch = ''
++    # make hermetic
++    substituteInPlace mpl_typst/config.py \
++      --replace-fail \
++        "get_typst_compiler(name: str, default=Path('typst'))" \
++        "get_typst_compiler(name: str, default=Path('${lib.getExe typst}'))"
++  '';
++
+   build-system = [
+     setuptools
+   ];
+@@ -36,11 +46,25 @@ buildPythonPackage rec {
+     numpy
+   ];
+ 
++  pytestFlagsArray = [ "-v" ];
++
+   pythonImportsCheck = [
+     "mpl_typst"
+     "mpl_typst.as_default"
+   ];
+ 
++  disabledTests = [
++    # runs typst and gets "error: failed to download package"
++    "test_draw_path"
++    "test_draw_image_lenna"
++    "test_draw_image_spy"
++  ];
++
++  disabledTestPaths = lib.optional stdenv.hostPlatform.isDarwin [
++    # fatal error when matplotlib creates a canvas
++    "mpl_typst/backend_test.py"
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 989f26ad914b..879c025a2cb7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9635,7 +9635,9 @@ self: super: with self; {
+ 
+   mpl-scatter-density = callPackage ../development/python-modules/mpl-scatter-density { };
+ 
+-  mpl-typst = callPackage ../development/python-modules/mpl-typst { };
++  mpl-typst = callPackage ../development/python-modules/mpl-typst {
++    inherit (pkgs) typst;
++  };
+ 
+   mplcursors = callPackage ../development/python-modules/mplcursors { };
+ 
