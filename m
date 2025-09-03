@@ -1,27 +1,25 @@
-From: "rharish101" <rharish101@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/crowdsec: init module
-Date: Wed, 03 Sep 2025 06:41:05 +0000
-Message-ID: <437310.rc2317919340@nixpkgs.nixlore.dev>
-In-Reply-To: <437310.rc2304315789@nixpkgs.nixlore.dev>
-References: <437310@nixpkgs.nixlore.dev> <437310.rc2304315789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql-backup: add backupAllExcept option
+Date: Wed, 03 Sep 2025 06:42:53 +0000
+Message-ID: <437170.rc2317924834@nixpkgs.nixlore.dev>
+In-Reply-To: <437170.patch.628be02a27e2@nixpkgs.nixlore.dev>
+References: <437170@nixpkgs.nixlore.dev> <437170.patch.628be02a27e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437310#discussion_r2317919340
-X-GitHub-Login: rharish101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437170#discussion_r2317924834
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -0,0 +1,959 @@
-> [...]
-> +
-> +      users.groups.${cfg.group} = lib.mapAttrs (name: lib.mkDefault) { };
-> +
-> +      networking.firewall.allowedTCPPorts =
-> +        let
-> +          parsePortFromURLOption =
-> +            url: option:
-> +            builtins.addErrorContext "`${option}` requires a port to be specified, but we failed to parse a port from '${url}'" (
+> diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
+> @@ -169,6 +180,10 @@ in
+>            }
+>          ];
+>  
+> +        services.postgresqlBackup.databases = lib.mkIf (cfg.backupAllExcept != [ ]) (
+> +          lib.filter (db: lib.any (x: db != x) cfg.backupAllExcept) config.services.postgresql.databases
 
-Then let's ignore it. I wasn't the one who suggested it anyway 😅.
+```suggestion
+          lib.subtractLists cfg.backupAllExcept config.services.postgresql.databases
+```
