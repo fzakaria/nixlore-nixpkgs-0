@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-macros-plugin: 1.0.5 -> 1.3.9
-Date: Wed, 03 Sep 2025 02:34:51 +0000
-Message-ID: <439723.r3178754797@nixpkgs.nixlore.dev>
-In-Reply-To: <439723@nixpkgs.nixlore.dev>
-References: <439723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses: add a few urls
+Date: Wed, 03 Sep 2025 02:55:21 +0000
+Message-ID: <439719.c3247507078@nixpkgs.nixlore.dev>
+In-Reply-To: <439719@nixpkgs.nixlore.dev>
+References: <439719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439723#pullrequestreview-3178754797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439719#issuecomment-3247507078
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Typo in commit message: as instead of at
+Entirely fine by me! Haven't found any docs on that
