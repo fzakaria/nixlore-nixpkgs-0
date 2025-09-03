@@ -1,15 +1,34 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kine: 0.13.18 -> 0.13.19
+Subject: [PATCH 28/53] tahoe-lafs: make use of lib.licenses
 Date: Wed, 03 Sep 2025 21:24:29 +0000
-Message-ID: <439803.merged.1756934669@nixpkgs.nixlore.dev>
-In-Reply-To: <439803@nixpkgs.nixlore.dev>
-References: <439803@nixpkgs.nixlore.dev>
+Message-ID: <439982.patch.9b4e80b20c61@nixpkgs.nixlore.dev>
+In-Reply-To: <439982@nixpkgs.nixlore.dev>
+References: <439982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439803
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982/commits/9b4e80b20c6126db14d4138b14900773100ea120
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38292544833f7e7fb70a8464b3fc67e93f26777a.
+---
+ pkgs/by-name/ta/tahoe-lafs/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ta/tahoe-lafs/package.nix b/pkgs/by-name/ta/tahoe-lafs/package.nix
+index 5680ce76fd7d..7d8f4d3a089c 100644
+--- a/pkgs/by-name/ta/tahoe-lafs/package.nix
++++ b/pkgs/by-name/ta/tahoe-lafs/package.nix
+@@ -163,7 +163,10 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://tahoe-lafs.org/";
+     license = [
+       lib.licenses.gpl2Plus # or
+-      "TGPPLv1+"
++      {
++        fullName = "Transitive Grace Period Public Licence version 1.0";
++        url = "https://github.com/tahoe-lafs/tahoe-lafs/blob/master/COPYING.TGPPL.rst";
++      }
+     ];
+     maintainers = with lib.maintainers; [ MostAwesomeDude ];
+     platforms = lib.platforms.linux;
