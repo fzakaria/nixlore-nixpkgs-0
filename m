@@ -1,47 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-node: 1.3.0 -> 1.4.0
-Date: Wed, 03 Sep 2025 13:02:56 +0000
-Message-ID: <439851.patch.f507e80eb2cb@nixpkgs.nixlore.dev>
-In-Reply-To: <439851@nixpkgs.nixlore.dev>
-References: <439851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rbw: 1.13.2 -> 1.14.1
+Date: Wed, 03 Sep 2025 13:04:00 +0000
+Message-ID: <439573.r3180581805@nixpkgs.nixlore.dev>
+In-Reply-To: <439573@nixpkgs.nixlore.dev>
+References: <439573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439851/commits/f507e80eb2cb5c06ea9a511a780e2a4393c723d0
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439573#pullrequestreview-3180581805
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-node/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-index fbdb2eebfa64..83afa3b0755f 100644
---- a/pkgs/by-name/ra/radicle-node/package.nix
-+++ b/pkgs/by-name/ra/radicle-node/package.nix
-@@ -21,13 +21,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-node";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.xyz";
-     repo = "z3gqcJUoA1n9HaHKufZs5FCSGazv5";
-     tag = "releases/${finalAttrs.version}";
--    hash = "sha256-0gK+fM/YGGpxlcR1HQixbLK0/sv+HH29h6ajEP2w2pI=";
-+    hash = "sha256-e5Zelu3g8m9u5NtyABkIV4wOed9cq58xSaxginoDb2Q=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse HEAD > $out/.git_head
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-qLRFZXbVbsgMyXiljsb8lOBCDZKa17LcxWuPaUYSG70=";
-+  cargoHash = "sha256-64SDz0wHKcp/tPGDDOlCRFr3Z1q6cWOafhP0howSFhA=";
- 
-   env.RADICLE_VERSION = finalAttrs.version;
- 
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
