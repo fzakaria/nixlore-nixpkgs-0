@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_rebuild-ng:_can=E2=80=99t_rebuild_with_--target-host_on_Mac?= =?utf-8?q?OS?=
-Date: Wed, 03 Sep 2025 19:21:56 +0000
-Message-ID: <439945.c3250485312@nixpkgs.nixlore.dev>
-In-Reply-To: <439945@nixpkgs.nixlore.dev>
-References: <439945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_zulip:_5.12.1_=E2=86=92_5.?= =?utf-8?q?12.2?=
+Date: Wed, 03 Sep 2025 19:22:46 +0000
+Message-ID: <439947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439945#issuecomment-3250485312
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please run with `nix run nixpkgs#nixos-rebuild-ng` instead otherwise you will get `nixos-rebuild` legacy (the fact that it is loading `nixos-rebuild-ng` eventually is probably because of re-exec, but I think that ends up being the issue).
+Bot-based backport to `release-25.05`, triggered by a label in #439283.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439947
+base-commit: 2b2cd28bd1a55268c18bfcb72e47676893d28c9b
