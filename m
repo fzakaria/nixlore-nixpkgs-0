@@ -1,80 +1,34 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bumps: use pyproject, add missing deps, unbreak
-Date: Wed, 03 Sep 2025 20:29:11 +0000
-Message-ID: <439969.patch.3f07b746d1e4@nixpkgs.nixlore.dev>
-In-Reply-To: <439969@nixpkgs.nixlore.dev>
-References: <439969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.echo: use pyproject, unbreak, enable tests
+Date: Wed, 03 Sep 2025 20:30:34 +0000
+Message-ID: <439962.c3250680433@nixpkgs.nixlore.dev>
+In-Reply-To: <439962@nixpkgs.nixlore.dev>
+References: <439962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439969/commits/3f07b746d1e404dbe2808624157ae44c01a9cea3
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439962#issuecomment-3250680433
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bumps/default.nix          | 39 ++++++++++++++++++-
- 1 file changed, 37 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/bumps/default.nix b/pkgs/development/python-modules/bumps/default.nix
-index c9ffdad6bb8f..7dc667b511ab 100644
---- a/pkgs/development/python-modules/bumps/default.nix
-+++ b/pkgs/development/python-modules/bumps/default.nix
-@@ -3,20 +3,55 @@
-   buildPythonPackage,
-   fetchPypi,
-   pythonOlder,
-+  setuptools,
-+  versioningit,
-+  numpy,
-+  scipy,
-+  h5py,
-+  dill,
-+  matplotlib,
-+  blinker,
-+  aiohttp,
-+  python,
-+  plotly,
-+  python-socketio,
- }:
- 
- buildPythonPackage rec {
-   pname = "bumps";
-   version = "1.0.2";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-YfnBA1rCD05B4XOS611qgi4ab3xKoYs108mwhj/I+sg=";
-   };
- 
-+  pythonRemoveDeps = [
-+    "mpld3" # not packaged
-+  ];
-+
-+  build-system = [
-+    setuptools
-+    versioningit
-+  ];
-+
-+  dependencies = [
-+    numpy
-+    scipy
-+    h5py
-+    dill
-+    matplotlib
-+    blinker
-+    aiohttp
-+    python
-+    plotly
-+    python-socketio
-+    # mpld3 # not packaged
-+  ];
-+
-   # Module has no tests
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439962 --extra-nixpkgs-config '{  }'`
+Commit: `795a54c58eaff565d3f700ee4ede0bdd84aa9c3d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.echo
+- python312Packages.echo.dist
+- python312Packages.glueviz
+- python312Packages.glueviz.dist
+- python313Packages.echo
+- python313Packages.echo.dist
+- python313Packages.glueviz
+- python313Packages.glueviz.dist
