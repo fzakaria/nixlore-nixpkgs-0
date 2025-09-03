@@ -1,23 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.12.1 -> 0.12.2
-Date: Wed, 03 Sep 2025 11:01:51 +0000
-Message-ID: <439702.r3180120641@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 11:03:09 +0000
+Message-ID: <439702.merged.1756897389@nixpkgs.nixlore.dev>
 In-Reply-To: <439702@nixpkgs.nixlore.dev>
 References: <439702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439702#pullrequestreview-3180120641
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439702
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I checked the diff.
-
-https://github.com/ErikReider/SwayNotificationCenter/compare/v0.12.1...v0.12.2
-
-No changes to the building process. No new dependencies in the sources as well.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Merged into master as bceca72b21826348023f7c92c3751c9aecbca793.
