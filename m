@@ -1,54 +1,57 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gclient2nix: update, fix for electron_38
-Date: Wed, 03 Sep 2025 21:46:07 +0000
-Message-ID: <439990.patch.809204b893f6@nixpkgs.nixlore.dev>
-In-Reply-To: <439990@nixpkgs.nixlore.dev>
-References: <439990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] catch2_3: 3.9.1 -> 3.10.0
+Date: Wed, 03 Sep 2025 21:47:23 +0000
+Message-ID: <439991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439990/commits/809204b893f6a24aa4b82fbbaa5172863580b70a
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439991
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes error:
+Diff: https://github.com/catchorg/Catch2/compare/v3.9.1...v3.10.0
 
-```
-File "/nix/store/x95xf16qsvblyxgcag1fqmrsqm7px6rk-depot_tools-452fe3b/gclient_eval.py", line 643, in _convert
-    raise ValueError('invalid "and" operand %r (inside %r)' %
-ValueError: invalid "and" operand 'checkout_riscv64' (inside 'checkout_linux and checkout_riscv64 and non_git_source')
-```
+Changelog: https://github.com/catchorg/Catch2/blob/v3.10.0/docs/release-notes.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/gc/gclient2nix/gclient2nix.py | 2 +-
- pkgs/by-name/gc/gclient2nix/package.nix    | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gc/gclient2nix/gclient2nix.py b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
-index b443ee6000ca..e24cdce9be96 100755
---- a/pkgs/by-name/gc/gclient2nix/gclient2nix.py
-+++ b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
-@@ -91,7 +91,7 @@ class Repo:
-                 },
-                 **{
-                 f"checkout_{arch}": True
--                for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64", "ppc"]
-+                for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64", "ppc", "riscv64"]
-                 },
-             },
-             "",
-diff --git a/pkgs/by-name/gc/gclient2nix/package.nix b/pkgs/by-name/gc/gclient2nix/package.nix
-index f3df6a2c5a01..660062a0c3b1 100644
---- a/pkgs/by-name/gc/gclient2nix/package.nix
-+++ b/pkgs/by-name/gc/gclient2nix/package.nix
-@@ -68,8 +68,8 @@ runCommand "gclient2nix"
-     # substitutions
-     depot_tools_checkout = fetchgit {
-       url = "https://chromium.googlesource.com/chromium/tools/depot_tools";
--      rev = "452fe3be37f78fbecefa1b4b0d359531bcd70d0d";
--      hash = "sha256-8IiJOm0FLa/u1Vd96tb33Ruj4IUTCeYgBpTk88znhPw=";
-+      rev = "fa63ec7437108dcb3a611c6a6c5f3d96771e9581";
-+      hash = "sha256-hRIwhIdRF2GbyXbpOdi/lla+/XYM+gKosoK+T+kYYu0=";
-     };
- 
-     passthru = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439991
+base-commit: ddcddd7b09a417ca9a88899f4bd43a8edb72308d
