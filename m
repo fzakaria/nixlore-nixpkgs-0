@@ -1,79 +1,45 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "fmbearmf" <77757734+fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mate.mate-wayland-session: 1.28.3 -> 1.28.4
-Date: Wed, 03 Sep 2025 13:39:06 +0000
-Message-ID: <439858.patch.04865fae77dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/mate: Remove reference to firedecor plugin
+Date: Wed, 03 Sep 2025 13:39:07 +0000
+Message-ID: <439858.patch.55b37926f0aa@nixpkgs.nixlore.dev>
 In-Reply-To: <439858@nixpkgs.nixlore.dev>
 References: <439858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439858/commits/04865fae77dd3fc37b6ce35b8dc9445fe12b9f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439858/commits/55b37926f0aaf46e94094b55b51fc0efa50ae541
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-wayland-session/compare/v1.28.3...v1.28.4
+Not needed by latest mate-wayland-session.
 ---
- nixos/tests/mate-wayland.nix                        |  2 +-
- pkgs/desktops/mate/mate-wayland-session/default.nix | 13 +++++--------
- 2 files changed, 6 insertions(+), 9 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md    | 2 ++
+ nixos/modules/services/x11/desktop-managers/mate.nix | 1 -
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/mate-wayland.nix b/nixos/tests/mate-wayland.nix
-index c2e0ee1feaf7..b5856facd2ac 100644
---- a/nixos/tests/mate-wayland.nix
-+++ b/nixos/tests/mate-wayland.nix
-@@ -56,7 +56,7 @@
-           machine.succeed(f"{cmd} | grep 'SSH_AUTH_SOCK' | grep 'gcr'")
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index da007f063797..56d6c14646cf 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -196,6 +196,8 @@
  
-       with subtest("Check if Wayfire config is properly configured"):
--          for i in ["button_style = mate", "firedecor", "mate-wayland-components.sh"]:
-+          for i in ["autostart_wf_shell = false", "mate-wayland-components.sh"]:
-               machine.wait_until_succeeds(f"cat /home/${user.name}/.config/mate/wayfire.ini | grep '{i}'")
+ - `services.nextcloud.configureRedis` now defaults to `true` in accordance with upstream recommendations to have caching for file locking. See the [upstream doc](https://docs.nextcloud.com/server/31/admin_manual/configuration_files/files_locking_transactional.html) for further details.
  
-       with subtest("Check if Wayfire has ever coredumped"):
-diff --git a/pkgs/desktops/mate/mate-wayland-session/default.nix b/pkgs/desktops/mate/mate-wayland-session/default.nix
-index 51dafef9f939..53601672c1b3 100644
---- a/pkgs/desktops/mate/mate-wayland-session/default.nix
-+++ b/pkgs/desktops/mate/mate-wayland-session/default.nix
-@@ -7,20 +7,20 @@
-   glib,
-   mate-polkit,
-   mate-notification-daemon,
-+  mate-settings-daemon,
-   wayfire,
--  wayfirePlugins,
-   gitUpdater,
- }:
++- mate-wayland-session 1.28.4 is now using the default wayfire decorator instead of firedecor, thus `services.xserver.desktopManager.mate.enableWaylandSession` is no longer shipping firedecor. If you are experiencing broken window decorations after upgrade, backup and remove `~/.config/mate/wayfire.ini` and re-login.
++
+ - `services.gitea` supports sending notifications with sendmail again. To do this, activate the parameter `services.gitea.mailerUseSendmail` and configure SMTP server.
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mate-wayland-session";
--  version = "1.28.3";
-+  version = "1.28.4";
+ - Revamp of the ACME certificate acquisication and renewal process to help scale systems with lots (100+) of certificates.
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index 74cbca78e6b2..b72461a75938 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -114,7 +114,6 @@ in
+     })
+     (mkIf cfg.enableWaylandSession {
+       programs.wayfire.enable = true;
+-      programs.wayfire.plugins = [ pkgs.wayfirePlugins.firedecor ];
  
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-     repo = "mate-wayland-session";
-     rev = "v${version}";
--    hash = "sha256-sUAq2BylsvjYn8Lt+nm4yIfVhzIEefxKZYnhJnuxjs0=";
-+    hash = "sha256-jcYkiJOo1k0bMP/LkBW+QIrSyoj6qi8zZMTxqmuNQd0=";
-   };
+       environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${pkgs.mate.mate-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
  
-   nativeBuildInputs = [
-@@ -33,15 +33,12 @@ stdenvNoCC.mkDerivation rec {
-     substituteInPlace session/mate-wayland-components.sh \
-       --replace-fail "polkit-mate-authentication-agent-1" "${mate-polkit}/libexec/polkit-mate-authentication-agent-1" \
-       --replace-fail "mate-notification-daemon" "${mate-notification-daemon}/libexec/mate-notification-daemon" \
-+      --replace-fail "mate-settings-daemon" "${mate-settings-daemon}/libexec/mate-settings-daemon" \
-       --replace-fail "cat /usr/bin/blueman-applet" "command -v blueman-applet" \
-       --replace-fail "cat /usr/bin/gnome-keyring-daemon" "command -v gnome-keyring-daemon"
- 
--    # Ensure wayfire.ini is writable, as this script tries to modify it later.
-     substituteInPlace session/mate-wayland.sh \
--      --replace-fail "cp /usr/share/doc/wayfire/examples/wayfire.ini" "cp --no-preserve=mode,ownership ${wayfire.src}/wayfire.ini" \
--      --replace-fail "/usr/share/doc/wayfire/examples/wayfire.ini" "${wayfire.src}/wayfire.ini" \
--      --replace-fail "/usr/lib/x86_64-linux-gnu/wayfire/libfiredecor.so" "${wayfirePlugins.firedecor}/lib/wayfire/libfiredecor.so" \
--      --replace-fail "/usr/share/doc/firedecor/firedecor.config" "$out/share/doc/firedecor/firedecor.config"
-+      --replace-fail "/usr/share/doc/wayfire/examples/wayfire.ini" "${wayfire.src}/wayfire.ini"
-   '';
- 
-   passthru = {
