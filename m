@@ -1,23 +1,48 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "mschneiderwng" <mschneiderwng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: renovate
-Date: Wed, 03 Sep 2025 13:40:10 +0000
-Message-ID: <439811.c3249307828@nixpkgs.nixlore.dev>
-In-Reply-To: <439811@nixpkgs.nixlore.dev>
-References: <439811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auto-multiple-choice: add missing dependency
+Date: Wed, 03 Sep 2025 13:42:09 +0000
+Message-ID: <439860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439811#issuecomment-3249307828
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439860
+X-GitHub-Login: mschneiderwng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (context is your PR comment)
-> 
-> > Afaict this backport broke renovate.
-> > 
-> > https://hydra.nixos.org/job/nixos/release-25.05/nixpkgs.renovate.x86_64-linux
-> 
-> I reverted 3cbc983bef50df92e753ba7742b34e07473b50b2 and `renovate` still fails to build, it's unrelated to this PR, but I'm investigating the cause
+The package auto-multiple-choice was missing a perl runtime dependency. The binary `auto-multiple-choice` failed to start. 
 
-Oh, I am sorry. It was the first related change I found and the timing matched. But I had not confirmed it.
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439860
+base-commit: 4df19283cdf16c34ed5e47d35ab94feaf3baa432
