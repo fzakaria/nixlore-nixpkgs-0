@@ -1,36 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "corps-fini" <corps-fini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.138.1 -> 1.140.1
-Date: Wed, 03 Sep 2025 02:30:37 +0000
-Message-ID: <437776.c3247470258@nixpkgs.nixlore.dev>
-In-Reply-To: <437776@nixpkgs.nixlore.dev>
-References: <437776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: add support for a dedicated RuntimeDirectory per instance
+Date: Wed, 03 Sep 2025 04:19:22 +0000
+Message-ID: <437667.rc2317715442@nixpkgs.nixlore.dev>
+In-Reply-To: <437667.rc2313901534@nixpkgs.nixlore.dev>
+References: <437667@nixpkgs.nixlore.dev> <437667.rc2313901534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437776#issuecomment-3247470258
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437667#discussion_r2317715442
+X-GitHub-Login: corps-fini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/anubis.nix b/nixos/tests/anubis.nix
+> @@ -81,39 +162,62 @@
+> [...]
+> -    machine.fail('cat /run/current-system/etc/systemd/system/anubis-tcp.service | grep "USER_DEFINED_INSTANCE"')
+> +        # Instance-specific user-specified environment variables.
+> +        machine.succeed('cat /run/current-system/etc/systemd/system/anubis.service | grep "USER_DEFINED_INSTANCE"')
+> +        machine.fail('cat /run/current-system/etc/systemd/system/anubis-tcp.service | grep "USER_DEFINED_INSTANCE"')
+>  
+> -    # Make sure defaults don't overwrite themselves
+> -    machine.succeed('cat /run/current-system/etc/systemd/system/anubis.service | grep "DIFFICULTY=5"')
+> -    machine.succeed('cat /run/current-system/etc/systemd/system/anubis-tcp.service | grep "DIFFICULTY=3"')
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 437776 --package nixosTests.immich --package nixosTests.immich-vectorchord-migration`
-Commit: `d5daefcfe2c4fa3e255602e62bd688256902a50a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.immich
-- nixosTests.immich-vectorchord-migration
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.immich
-- nixosTests.immich-vectorchord-migration
+The test used to pass but it was not correctly setup : the instance with the empty name and the instance `unix-upstream` were sharing the same `BIND` and `METRICS_BIND` by relying on the default option. The only unix socket configured was `TARGET` but it has nothing to do with the runtime directory of the instance.  
+Without the fix, if you change the filename of `"unix-upstream".settings.BIND` and set it accordingly in nginx, the test should fail.  
+Actually the tests could have captured it by returning a specific value per instance and asserting it.  
+I'm fine adding restart(s) in the test but I'm not sure it really adds value.
