@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ray: 2.49.0 -> 2.49.1
-Date: Wed, 03 Sep 2025 11:47:47 +0000
-Message-ID: <439780.r3180259225@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 11:48:32 +0000
+Message-ID: <439780.merged.1756900112@nixpkgs.nixlore.dev>
 In-Reply-To: <439780@nixpkgs.nixlore.dev>
 References: <439780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439780#pullrequestreview-3180259225
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439780
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as 4ad1d66eb548bf1e3ab85b70d5d98dabcbee17ff.
