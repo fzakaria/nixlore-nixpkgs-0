@@ -1,16 +1,27 @@
-From: "akunito" <akunito@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: i3ipc (Python)
-Date: Wed, 03 Sep 2025 05:55:48 +0000
-Message-ID: <437058.c3247783989@nixpkgs.nixlore.dev>
-In-Reply-To: <437058@nixpkgs.nixlore.dev>
-References: <437058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/crowdsec: init module
+Date: Wed, 03 Sep 2025 06:41:05 +0000
+Message-ID: <437310.rc2317919340@nixpkgs.nixlore.dev>
+In-Reply-To: <437310.rc2304315789@nixpkgs.nixlore.dev>
+References: <437310@nixpkgs.nixlore.dev> <437310.rc2304315789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437058#issuecomment-3247783989
-X-GitHub-Login: akunito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437310#discussion_r2317919340
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it merged right? 
-I just tried and I keep having the same error.
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,959 @@
+> [...]
+> +
+> +      users.groups.${cfg.group} = lib.mapAttrs (name: lib.mkDefault) { };
+> +
+> +      networking.firewall.allowedTCPPorts =
+> +        let
+> +          parsePortFromURLOption =
+> +            url: option:
+> +            builtins.addErrorContext "`${option}` requires a port to be specified, but we failed to parse a port from '${url}'" (
+
+Then let's ignore it. I wasn't the one who suggested it anyway 😅.
