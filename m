@@ -1,19 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] semtools: init at 1.2.0
-Date: Wed, 03 Sep 2025 15:42:49 +0000
-Message-ID: <439804.r3181241290@nixpkgs.nixlore.dev>
-In-Reply-To: <439804@nixpkgs.nixlore.dev>
-References: <439804@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 15:44:07 +0000
+Message-ID: <439804.rc2319387502@nixpkgs.nixlore.dev>
+In-Reply-To: <439804.rc2319379264@nixpkgs.nixlore.dev>
+References: <439804@nixpkgs.nixlore.dev> <439804.rc2319379264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439804#pullrequestreview-3181241290
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439804#discussion_r2319387502
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/se/semtools/package.nix b/pkgs/by-name/se/semtools/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Semantic search and document parsing tools for the command line";
+> +    homepage = "https://github.com/run-llama/semtools";
+> +    changelog = "https://github.com/run-llama/semtools/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.all;
 
-Else those 2 nitpicks, this drv looks great to me. You already ran nixpkgs-review, so no point in doing that myself 😅 . Basic functionality of the CLIs are working.
-
-Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
+TIL
