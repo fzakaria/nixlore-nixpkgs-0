@@ -1,42 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-2 -> 7.1.2-3
-Date: Wed, 03 Sep 2025 17:26:10 +0000
-Message-ID: <439922.patch.b2acd60d48ad@nixpkgs.nixlore.dev>
-In-Reply-To: <439922@nixpkgs.nixlore.dev>
-References: <439922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 20.15.1 -> 20.15.2
+Date: Wed, 03 Sep 2025 17:26:55 +0000
+Message-ID: <439904.c3250135794@nixpkgs.nixlore.dev>
+In-Reply-To: <439904@nixpkgs.nixlore.dev>
+References: <439904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439922/commits/b2acd60d48ad603d4a4f01aa5787b66a9f9af0e1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439904#issuecomment-3250135794
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-2...7.1.2-3
+Flagging as security related, it fixes CVE-2025-57767.
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit ebd488603d8158a9054037e028ab7acd833ec3da)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index f1de6998866b..1c0ad490eab1 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-2";
-+  version = "7.1.2-3";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-bQzHZGTr3dl8G7cMSjC5Is+H/7pnRtqgp/rvYZeJDu0=";
-+    hash = "sha256-L4apUdF1VJXSVqWAyjYFG/4qDJoJ0ObmSOpd90kqXsU=";
-   };
- 
-   outputs = [
+https://www.asterisk.org/asterisk-news/asterisk-security-releases-20-15-2-21-10-2-and-22-5-2/
