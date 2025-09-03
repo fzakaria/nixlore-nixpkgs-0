@@ -1,48 +1,50 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] buildah: use `makeBinaryWrapper`
-Date: Wed, 03 Sep 2025 09:03:33 +0000
-Message-ID: <439789.patch.ae8511b3fd97@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] buildah: use `finalAttrs` pattern
+Date: Wed, 03 Sep 2025 09:03:34 +0000
+Message-ID: <439789.patch.714f9ce6264d@nixpkgs.nixlore.dev>
 In-Reply-To: <439789@nixpkgs.nixlore.dev>
 References: <439789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439789/commits/ae8511b3fd97cbb394e4c4ca86c5c7bcc5103cd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439789/commits/714f9ce6264d27966571ae632e416af5b5910bc0
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/buildah/wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/buildah/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/buildah/wrapper.nix b/pkgs/development/tools/buildah/wrapper.nix
-index 01aa02dffa84..d0d43b94d82f 100644
---- a/pkgs/development/tools/buildah/wrapper.nix
-+++ b/pkgs/development/tools/buildah/wrapper.nix
-@@ -1,7 +1,7 @@
- {
-   buildah-unwrapped,
-   runCommand,
--  makeWrapper,
-+  makeBinaryWrapper,
-   symlinkJoin,
-   lib,
-   stdenv,
-@@ -63,14 +63,14 @@ runCommand buildah-unwrapped.name
-     ];
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 7d30542ccec9..65c43aefa0b5 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -16,14 +16,14 @@
+   buildah,
+ }:
  
-     nativeBuildInputs = [
--      makeWrapper
-+      makeBinaryWrapper
-     ];
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "buildah";
+   version = "1.41.4";
  
-   }
-   ''
-     ln -s ${buildah-unwrapped.man} $man
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "buildah";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-8I8njiMayfpodX2rj8MqYIhah3lvMgOY+agwlPYPij0=";
+   };
  
--    mkdir -p $out/bin
-+    mkdir -p $out
-     ln -s ${buildah-unwrapped}/share $out/share
-     makeWrapper ${buildah-unwrapped}/bin/buildah $out/bin/buildah \
-       --set CONTAINERS_HELPER_BINARY_DIR ${helpersBin}/bin \
+@@ -84,8 +84,8 @@ buildGoModule rec {
+     description = "Tool which facilitates building OCI images";
+     mainProgram = "buildah";
+     homepage = "https://buildah.io/";
+-    changelog = "https://github.com/containers/buildah/releases/tag/v${version}";
++    changelog = "https://github.com/containers/buildah/releases/tag/v${finalAttrs.version}";
+     license = licenses.asl20;
+     teams = [ teams.podman ];
+   };
+-}
++})
