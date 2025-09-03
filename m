@@ -2,14 +2,14 @@ From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytorch-pfn-extras: 0.8.3 -> 0.8.4
 Date: Wed, 03 Sep 2025 04:22:25 +0000
-Message-ID: <439457.c3247634714@nixpkgs.nixlore.dev>
+Message-ID: <439457.closed.1756873345@nixpkgs.nixlore.dev>
 In-Reply-To: <439457@nixpkgs.nixlore.dev>
 References: <439457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439457#issuecomment-3247634714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439457
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done in https://github.com/NixOS/nixpkgs/pull/439475
+Closed without merging.
