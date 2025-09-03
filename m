@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlinkhub: 0.6.1 -> 0.6.2
-Date: Wed, 03 Sep 2025 11:36:19 +0000
-Message-ID: <439822.patch.0d61b5f1ac65@nixpkgs.nixlore.dev>
-In-Reply-To: <439822@nixpkgs.nixlore.dev>
-References: <439822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager: 5.7.2 -> 5.8.0
+Date: Wed, 03 Sep 2025 11:39:06 +0000
+Message-ID: <439813.c3248875073@nixpkgs.nixlore.dev>
+In-Reply-To: <439813@nixpkgs.nixlore.dev>
+References: <439813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439822/commits/0d61b5f1ac6582d890d64b0cee61362a707effad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439813#issuecomment-3248875073
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openlinkhub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
-index 50b82019effe..bf7c145f497a 100644
---- a/pkgs/by-name/op/openlinkhub/package.nix
-+++ b/pkgs/by-name/op/openlinkhub/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "openlinkhub";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "jurkovic-nikola";
-     repo = "OpenLinkHub";
-     tag = version;
--    hash = "sha256-kEbJwCAs2gTNs0z8A3kOl1O4HQ4L5+urTo+hLh6vOPM=";
-+    hash = "sha256-fmWfHJ6alB+UlHlUrwMQ/npv7SuMjAz5hT0UGhB7O/E=";
-   };
- 
-   proxyVendor = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439813`
+Commit: [`f7efb2825b99a9edd5bf494ea2a42b60c750ea96`](https://github.com/NixOS/nixpkgs/commit/f7efb2825b99a9edd5bf494ea2a42b60c750ea96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7efb2825b99a9edd5bf494ea2a42b60c750ea96..pull/439813/head))
+Merge: [`2f6c174cc6083c2cc107e5972992f63f75ddb3c1`](https://github.com/NixOS/nixpkgs/commit/2f6c174cc6083c2cc107e5972992f63f75ddb3c1)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17432005271
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager.dist
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager.dist
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager.dist
