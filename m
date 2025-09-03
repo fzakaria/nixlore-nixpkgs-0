@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
-Date: Wed, 03 Sep 2025 15:02:29 +0000
-Message-ID: <437208.c3249632840@nixpkgs.nixlore.dev>
-In-Reply-To: <437208@nixpkgs.nixlore.dev>
-References: <437208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] onnxruntime: 1.22.0 -> 1.22.2
+Date: Wed, 03 Sep 2025 16:14:23 +0000
+Message-ID: <437307.c3249903382@nixpkgs.nixlore.dev>
+In-Reply-To: <437307@nixpkgs.nixlore.dev>
+References: <437307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3249632840
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437307#issuecomment-3249903382
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another kernel rebuild merged to `master` out of sync with the cycle: https://github.com/NixOS/nixpkgs/pull/430035.
+Any chance we can get a more recent protobuf version?
 
-(Just tracking the frequency.)
+https://github.com/NixOS/nixpkgs/pull/436579#issuecomment-3249884599
