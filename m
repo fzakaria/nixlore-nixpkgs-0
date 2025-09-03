@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: patch away absolute paths from GYP script
-Date: Wed, 03 Sep 2025 06:21:11 +0000
-Message-ID: <439433.c3247835647@nixpkgs.nixlore.dev>
-In-Reply-To: <439433@nixpkgs.nixlore.dev>
-References: <439433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] k3s: update all packages
+Date: Wed, 03 Sep 2025 06:23:00 +0000
+Message-ID: <439288.c3247839503@nixpkgs.nixlore.dev>
+In-Reply-To: <439288@nixpkgs.nixlore.dev>
+References: <439288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439433#issuecomment-3247835647
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439288#issuecomment-3247839503
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🎉   https://hydra.nixos.org/build/306639327
+K3s stopped to write packaged addons to `/var/lib/rancher/k3s/server/manifests` so tests are failing. Changing this to draft until we figured out what's happening
