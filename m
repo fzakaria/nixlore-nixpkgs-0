@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] snapcraft: 8.10.2 -> 8.11.2
-Date: Wed, 03 Sep 2025 13:10:35 +0000
-Message-ID: <437557.merged.1756905035@nixpkgs.nixlore.dev>
-In-Reply-To: <437557@nixpkgs.nixlore.dev>
-References: <437557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: add support for a dedicated RuntimeDirectory per instance
+Date: Wed, 03 Sep 2025 13:24:58 +0000
+Message-ID: <437667.rc2318975560@nixpkgs.nixlore.dev>
+In-Reply-To: <437667.rc2313135055@nixpkgs.nixlore.dev>
+References: <437667@nixpkgs.nixlore.dev> <437667.rc2313135055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437557
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437667#discussion_r2318975560
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d38f08f7afdcd638be9c01baa82fde602549640.
+> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
+> @@ -245,6 +263,25 @@ in
+>    };
+> 
+>    config = lib.mkIf (enabledInstances != { }) {
+> +    warnings = [
+> +      "RuntimeDirectory is going to be migrated from `anubis` to `anubis/anubis-<instance name>`, update BIND and METRICS_BIND to /run/anubis/anubis-<instance name>"
+> +    ];
+
+Uhh. Good question... I never worked with backports, and I'm not confident I can figure out what to do here. I was meaning to ask in Matrix today, but matrix.org is down the whole day lol. I guess we can ask @soopyc @nullcubee ?
