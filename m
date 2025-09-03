@@ -1,45 +1,122 @@
-From: "fmbearmf" <77757734+fmbearmf@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/mate: Remove reference to firedecor plugin
-Date: Wed, 03 Sep 2025 13:39:07 +0000
-Message-ID: <439858.patch.55b37926f0aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] wayfirePlugins.firedecor: Remove
+Date: Wed, 03 Sep 2025 13:39:08 +0000
+Message-ID: <439858.patch.d864446d8aae@nixpkgs.nixlore.dev>
 In-Reply-To: <439858@nixpkgs.nixlore.dev>
 References: <439858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439858/commits/55b37926f0aaf46e94094b55b51fc0efa50ae541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439858/commits/d864446d8aaed62100780ba93a708175ada1bffe
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not needed by latest mate-wayland-session.
+It will also FTBFS with wayfire 0.10.
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md    | 2 ++
- nixos/modules/services/x11/desktop-managers/mate.nix | 1 -
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ .../window-managers/wayfire/firedecor.nix     | 66 -------------------
+ .../window-managers/wayfire/plugins.nix       | 10 ++-
+ 2 files changed, 8 insertions(+), 68 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/wayfire/firedecor.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index da007f063797..56d6c14646cf 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -196,6 +196,8 @@
+diff --git a/pkgs/applications/window-managers/wayfire/firedecor.nix b/pkgs/applications/window-managers/wayfire/firedecor.nix
+deleted file mode 100644
+index f0fbd1f85cd1..000000000000
+--- a/pkgs/applications/window-managers/wayfire/firedecor.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  boost,
+-  glib,
+-  libGL,
+-  libinput,
+-  librsvg,
+-  libxkbcommon,
+-  udev,
+-  wayfire,
+-  xcbutilwm,
+-  mate,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "firedecor";
+-  version = "2023-10-23";
+-
+-  src = fetchFromGitHub {
+-    owner = "mntmn";
+-    repo = "Firedecor";
+-    rev = finalAttrs.version;
+-    hash = "sha256-7or8HkmIZnLpXEZzUhJ3u8SIPfIQFgn32Ju/5OzK06Y=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    boost
+-    glib
+-    libGL
+-    libinput
+-    librsvg
+-    libxkbcommon
+-    udev
+-    wayfire
+-    xcbutilwm
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace src/firedecor-theme.cpp \
+-      --replace-fail "/usr/share" "/run/current-system/sw/share"
+-  '';
+-
+-  env = {
+-    PKG_CONFIG_WAYFIRE_PLUGINDIR = "${placeholder "out"}/lib/wayfire";
+-    PKG_CONFIG_WAYFIRE_METADATADIR = "${placeholder "out"}/share/wayfire/metadata";
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/mntmn/Firedecor";
+-    description = "Advanced window decoration plugin for the Wayfire window manager";
+-    license = licenses.mit;
+-    inherit (mate.mate-wayland-session.meta) teams;
+-    inherit (wayfire.meta) platforms;
+-  };
+-})
+diff --git a/pkgs/applications/window-managers/wayfire/plugins.nix b/pkgs/applications/window-managers/wayfire/plugins.nix
+index 5675e53b7e33..d456058c245c 100644
+--- a/pkgs/applications/window-managers/wayfire/plugins.nix
++++ b/pkgs/applications/window-managers/wayfire/plugins.nix
+@@ -1,4 +1,8 @@
+-{ lib, pkgs }:
++{
++  config,
++  lib,
++  pkgs,
++}:
  
- - `services.nextcloud.configureRedis` now defaults to `true` in accordance with upstream recommendations to have caching for file locking. See the [upstream doc](https://docs.nextcloud.com/server/31/admin_manual/configuration_files/files_locking_transactional.html) for further details.
- 
-+- mate-wayland-session 1.28.4 is now using the default wayfire decorator instead of firedecor, thus `services.xserver.desktopManager.mate.enableWaylandSession` is no longer shipping firedecor. If you are experiencing broken window decorations after upgrade, backup and remove `~/.config/mate/wayfire.ini` and re-login.
-+
- - `services.gitea` supports sending notifications with sendmail again. To do this, activate the parameter `services.gitea.mailerUseSendmail` and configure SMTP server.
- 
- - Revamp of the ACME certificate acquisication and renewal process to help scale systems with lots (100+) of certificates.
-diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-index 74cbca78e6b2..b72461a75938 100644
---- a/nixos/modules/services/x11/desktop-managers/mate.nix
-+++ b/nixos/modules/services/x11/desktop-managers/mate.nix
-@@ -114,7 +114,6 @@ in
-     })
-     (mkIf cfg.enableWaylandSession {
-       programs.wayfire.enable = true;
--      programs.wayfire.plugins = [ pkgs.wayfirePlugins.firedecor ];
- 
-       environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = "${pkgs.mate.mate-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
- 
+ lib.makeScope pkgs.newScope (
+   self:
+@@ -6,7 +10,6 @@ lib.makeScope pkgs.newScope (
+     inherit (self) callPackage;
+   in
+   {
+-    firedecor = callPackage ./firedecor.nix { };
+     focus-request = callPackage ./focus-request.nix { };
+     wayfire-plugins-extra = callPackage ./wayfire-plugins-extra.nix { };
+     wayfire-shadows = callPackage ./wayfire-shadows.nix { };
+@@ -16,3 +19,6 @@ lib.makeScope pkgs.newScope (
+     wwp-switcher = callPackage ./wwp-switcher.nix { };
+   }
+ )
++// lib.optionalAttrs config.allowAliases {
++  firedecor = throw "wayfirePlugins.firedecor has been removed as it is unmaintained and no longer used by mate-wayland-session."; # Added 2025-09-03
++}
