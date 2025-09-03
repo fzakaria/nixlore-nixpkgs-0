@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 2.52.0 -> 2.53.0
-Date: Wed, 03 Sep 2025 20:22:05 +0000
-Message-ID: <439235.merged.1756930925@nixpkgs.nixlore.dev>
-In-Reply-To: <439235@nixpkgs.nixlore.dev>
-References: <439235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pixel-font-builder: 0.0.37 -> 0.0.39
+Date: Wed, 03 Sep 2025 20:22:51 +0000
+Message-ID: <439334.r3182316868@nixpkgs.nixlore.dev>
+In-Reply-To: <439334@nixpkgs.nixlore.dev>
+References: <439334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439334#pullrequestreview-3182316868
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7c5db0be877e74f0c1c91357008f3a335a985d3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
