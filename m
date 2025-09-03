@@ -1,17 +1,27 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iw: 6.9 -> 6.17
-Date: Wed, 03 Sep 2025 22:15:47 +0000
-Message-ID: <439849.r3182687430@nixpkgs.nixlore.dev>
-In-Reply-To: <439849@nixpkgs.nixlore.dev>
-References: <439849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beammp-launcher: init at 2.7.0
+Date: Wed, 03 Sep 2025 22:17:19 +0000
+Message-ID: <439559.rc2320344743@nixpkgs.nixlore.dev>
+In-Reply-To: <439559.rc2319818471@nixpkgs.nixlore.dev>
+References: <439559@nixpkgs.nixlore.dev> <439559.rc2319818471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439849#pullrequestreview-3182687430
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#discussion_r2320344743
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/beammp-launcher/package.nix b/pkgs/by-name/be/beammp-launcher/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  cmake,
+> +  curl,
+> +  httplib,
+> +  nlohmann_json,
+> +  openssl,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Done. But I am curious, why's this preferred? Consistency, or is there any benefit?
