@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] barbicanclient: 7.1.0 -> 7.2.0, mistralclient: 5.4.0 -> 6.0.0, magnumclient: 4.8.1 -> 4.9.0
-Date: Wed, 03 Sep 2025 23:02:39 +0000
-Message-ID: <439968.merged.1756940559@nixpkgs.nixlore.dev>
-In-Reply-To: <439968@nixpkgs.nixlore.dev>
-References: <439968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
+Date: Wed, 03 Sep 2025 23:08:44 +0000
+Message-ID: <439791.c3251083128@nixpkgs.nixlore.dev>
+In-Reply-To: <439791@nixpkgs.nixlore.dev>
+References: <439791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791#issuecomment-3251083128
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 631ebd8b0cec0a84c8a3678711b3af1b6390875d.
+Hi @proux01, I saw you've been working on Coq packages recently. Any chance you could take a look at this?
+
+I was also wondering if you'd be able to tell me why version 9.0 packages don't seem to work the same way. I showed above how to run a console with packages using version 8.20. But if I try the same command using the default `coq`/`coqPackages`, which uses 9.0, there's a problem importing the package:
+
+```
+> nix run --impure --expr 'with import ./. {}; jupyter-console.withSingleKernel ((coq-kernel).definitionWithPackages (with coqPackages; [bignums stdlib]))'        
+Jupyter console 6.6.3
+
+The Rocq Prover, version 9.0.0
+compiled with OCaml 4.14.2
+
+In [1]: Require Import Bignums.BigN.BigN.
+Out[1]: 
+Error: Findlib error: coq-bignums.plugin not found in:
+/nix/store/6kgrx4jf5v02nimblj7v93h2zjsr0mm7-rocq-9.0.0/lib/coq/../rocq-runtime/..
+/nix/store/4692qc6ajb1v3d0vqiflip5yxl8f594c-ocaml4.14.2-findlib-1.9.8/lib/ocaml/4.14.2/site-lib
+```
