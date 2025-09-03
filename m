@@ -1,55 +1,39 @@
-From: "rafalb8" <rafalb8@users.noreply.github.com>
+From: "Rafalb8" <rafalb8@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vintagestory: add vsmodinstall-handler
-Date: Wed, 03 Sep 2025 07:09:47 +0000
-Message-ID: <439773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add vsmodinstall-handler
+Date: Wed, 03 Sep 2025 07:09:48 +0000
+Message-ID: <439773.patch.9f28f25dac04@nixpkgs.nixlore.dev>
+In-Reply-To: <439773@nixpkgs.nixlore.dev>
+References: <439773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439773/commits/9f28f25dac04c67114f5baa3da42b779ca3f433e
 X-GitHub-Login: rafalb8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added desktop entry for Vintage Story 1-click Mod Install Handler, based on [Vintage Story - AUR](https://aur.archlinux.org/packages/vintagestory).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vi/vintagestory/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439773
-base-commit: ab3a78d536c55f00966811ffffd8a87b74159f18
+diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
+index dec4ab0b33b3..58760acab935 100644
+--- a/pkgs/by-name/vi/vintagestory/package.nix
++++ b/pkgs/by-name/vi/vintagestory/package.nix
+@@ -62,6 +62,16 @@ stdenv.mkDerivation rec {
+       comment = "Innovate and explore in a sandbox world";
+       categories = [ "Game" ];
+     })
++
++    (makeDesktopItem {
++      name = "vsmodinstall-handler";
++      desktopName = "Vintage Story 1-click Mod Install Handler";
++      comment = "Handler for vintagestorymodinstall:// URI scheme";
++      exec = "vintagestory -i %u";
++      mimeTypes = [ "x-scheme-handler/vintagestorymodinstall" ];
++      noDisplay = true;
++      terminal = false;
++    })
+   ];
+ 
+   installPhase = ''
