@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.llvmlite: 0.44.0 -> 0.45.0rc1; python313Packages.numba: 0.61.2 -> 0.62.0rc1
-Date: Wed, 03 Sep 2025 01:11:26 +0000
-Message-ID: <437152.merged.1756861886@nixpkgs.nixlore.dev>
-In-Reply-To: <437152@nixpkgs.nixlore.dev>
-References: <437152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-top: fix build with gettext 0.25
+Date: Wed, 03 Sep 2025 03:47:57 +0000
+Message-ID: <437463.merged.1756871277@nixpkgs.nixlore.dev>
+In-Reply-To: <437463@nixpkgs.nixlore.dev>
+References: <437463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437152
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437463
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4418b62fb2644f961520785b4f0821b1e82daa32.
+Merged into master as c37de9b4fdcfc9190c6ba3217f25d80dbfcf8cda.
