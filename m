@@ -1,55 +1,55 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wn: fix build, add missing test deps
-Date: Wed, 03 Sep 2025 14:32:03 +0000
-Message-ID: <439874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wn: fix build, add missing test deps
+Date: Wed, 03 Sep 2025 14:32:04 +0000
+Message-ID: <439874.patch.64958a23d49b@nixpkgs.nixlore.dev>
+In-Reply-To: <439874@nixpkgs.nixlore.dev>
+References: <439874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439874/commits/64958a23d49bd23d075a6f48afcc1d495a55cc82
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/305658569
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/wn/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439874
-base-commit: 33d95fc71031eb4a1943c8cdcea3fe95aaba0910
+diff --git a/pkgs/development/python-modules/wn/default.nix b/pkgs/development/python-modules/wn/default.nix
+index 6637038c34a5..fed2a7662bee 100644
+--- a/pkgs/development/python-modules/wn/default.nix
++++ b/pkgs/development/python-modules/wn/default.nix
+@@ -3,10 +3,12 @@
+   buildPythonPackage,
+   fetchPypi,
+   pytestCheckHook,
++  pytest-benchmark,
+   pythonOlder,
+   hatchling,
+   httpx,
+   tomli,
++  starlette,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -28,7 +30,17 @@ buildPythonPackage rec {
+     tomli
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies.web = [
++    starlette
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-benchmark
++  ]
++  ++ optional-dependencies.web;
++
++  pytestFlags = [ "--benchmark-disable" ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
