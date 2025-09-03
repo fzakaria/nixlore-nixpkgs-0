@@ -1,39 +1,61 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluidsynth: 2.4.7 -> 2.4.8
-Date: Wed, 03 Sep 2025 21:38:01 +0000
-Message-ID: <439988.patch.04a9c31ebfc2@nixpkgs.nixlore.dev>
-In-Reply-To: <439988@nixpkgs.nixlore.dev>
-References: <439988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: fix `failed to change directory` error on startup
+Date: Wed, 03 Sep 2025 21:42:03 +0000
+Message-ID: <439989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439988/commits/04a9c31ebfc297006cc31a64ccc67cefbcdb3bd3
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439989
+X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/FluidSynth/fluidsynth/releases/tag/v2.4.8
----
- pkgs/by-name/fl/fluidsynth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Opencode is giving the error:
+```
+Error: Failed to change directory to /nix/store/4sppwfm02d88gfih4113zblr4jic4jp7-opencode-0.6.3/bin/opencode
+```
+at startup (at least on darwin).
 
-diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
-index 2e146cd53ad8..fbc52c9cf68c 100644
---- a/pkgs/by-name/fl/fluidsynth/package.nix
-+++ b/pkgs/by-name/fl/fluidsynth/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fluidsynth";
--  version = "2.4.7";
-+  version = "2.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "FluidSynth";
-     repo = "fluidsynth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z7DIX8KpPdtEHEMoxH7ewW32aXm27gfmWPZawwITyRQ=";
-+    hash = "sha256-rOPoRV0NWrlFZohqQ76gnXvt4/ryEI4nSlX+mNW+qf8=";
-   };
- 
-   outputs = [
+This PR fixes this issue.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439989
+base-commit: f5606187f088beff10b001bf11eda01715f71a36
