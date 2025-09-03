@@ -1,99 +1,62 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django_5_1: 5.1.11 -> 5.1.12; python3Packages.django_5_2: 5.2.5 -> 5.2.6
-Date: Wed, 03 Sep 2025 21:49:52 +0000
-Message-ID: <439973.c3250925388@nixpkgs.nixlore.dev>
-In-Reply-To: <439973@nixpkgs.nixlore.dev>
-References: <439973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
+Date: Wed, 03 Sep 2025 21:50:03 +0000
+Message-ID: <439994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439973#issuecomment-3250925388
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes #438494.
+Fixes #431292.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It's a -bin variant of Floorp, which previously we built from source. Upstream became pretty much unfeasible to build from source starting with the 12.x release line, so let's replace it with a `-bin` variant.
 
-Command: `nixpkgs-review pr 439973`
-Commit: `45959c8c0aff56f77c089172249719fd0edd437d`
+Long-term this makes it also a lot easier on maintenance and Hydra, both resource and time-wise.
+
+I have no macOS device(s), so would be heavily appreciated if someone could test that.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- netbox_4_1
-- netbox_4_2
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 68 packages built:
-
-- authentik
-- froide (python313Packages.froide)
-- froide-govplan
-- froide-govplan.dist
-- froide.dist (python313Packages.froide.dist)
-- glitchtip
-- healthchecks
-- lasuite-docs
-- lasuite-docs.dist
-- lasuite-meet
-- lasuite-meet.dist
-- netbox (netbox_4_3)
-- paperless-ngx
-- paperless-ngx.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.django_5 (python312Packages.django_5_2)
-- python312Packages.django_5.dist (python312Packages.django_5_2.dist)
-- python312Packages.django_5_1
-- python312Packages.django_5_1.dist
-- python312Packages.froide
-- python312Packages.froide.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python313Packages.django_5 (python313Packages.django_5_2)
-- python313Packages.django_5.dist (python313Packages.django_5_2.dist)
-- python313Packages.django_5_1
-- python313Packages.django_5_1.dist
-- python313Packages.netbox-attachments
-- python313Packages.netbox-attachments.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-contract
-- python313Packages.netbox-contract.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-floorplan-plugin
-- python313Packages.netbox-floorplan-plugin.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-napalm-plugin
-- python313Packages.netbox-napalm-plugin.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
-- python313Packages.netbox-topology-views
-- python313Packages.netbox-topology-views.dist
-- weblate
-- weblate.dist
-- weblate.static
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439994
+base-commit: ce089d3d5004f1d54441f6a79797c3bb1b431510
