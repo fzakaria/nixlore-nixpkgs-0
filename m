@@ -1,68 +1,44 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
-Date: Wed, 03 Sep 2025 14:23:49 +0000
-Message-ID: <439871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nushell: 0.106.1 -> 0.107.0
+Date: Wed, 03 Sep 2025 14:23:50 +0000
+Message-ID: <439871.patch.06e88d7e8050@nixpkgs.nixlore.dev>
+In-Reply-To: <439871@nixpkgs.nixlore.dev>
+References: <439871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871/commits/06e88d7e805091d941c442f7ab37e5dd0d2836b8
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.nushell.sh/blog/2025-09-02-nushell_0_107_0.html
-
-Update plugins:
-- hcl
-- semver
-- skim
-
-Mark plugin packages as broken:
-- highlight
-- units
-
-closes https://github.com/NixOS/nixpkgs/issues/439911
-
-Resolved #450157
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/shells/nushell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439871
-base-commit: c83b8c4caef9f4813c19b5d4c3ed9fb0251a4dfe
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 20c148a8788c..f17d4dbfe750 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -23,7 +23,7 @@ let
+   # NOTE: when updating this to a new non-patch version, please also try to
+   # update the plugins. Plugins only work if they are compiled for the same
+   # major/minor version.
+-  version = "0.106.1";
++  version = "0.107.0";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "nushell";
+@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage {
+     owner = "nushell";
+     repo = "nushell";
+     tag = version;
+-    hash = "sha256-VrGsdO7RiTlf8JK3MBMcgj0z4cWUklDwikMN5Pu6JQI=";
++    hash = "sha256-ghBuqkiVHvPxD4zBpvL6NG+qL54SD/aLZNZqWUK4a28=";
+   };
+ 
+-  cargoHash = "sha256-GSpR54QGiY9Yrs/A8neoKK6hMvSr3ORtNnwoz4GGprY=";
++  cargoHash = "sha256-HQy6maPKxreYPLni0/XETF/EEJqGGcpAurzf+QTVX18=";
+ 
+   nativeBuildInputs = [
+     pkg-config
