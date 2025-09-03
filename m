@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postfix: add a package option and use it treewide
-Date: Wed, 03 Sep 2025 14:00:38 +0000
-Message-ID: <427452.merged.1756908038@nixpkgs.nixlore.dev>
-In-Reply-To: <427452@nixpkgs.nixlore.dev>
-References: <427452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: add package option
+Date: Wed, 03 Sep 2025 17:59:44 +0000
+Message-ID: <427455.rc2319777773@nixpkgs.nixlore.dev>
+In-Reply-To: <427455.rc2223268757@nixpkgs.nixlore.dev>
+References: <427455@nixpkgs.nixlore.dev> <427455.rc2223268757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427452
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427455#discussion_r2319777773
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d67f797c5bb2557fe2ce9b5d8802480220665691.
+> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+> @@ -117,6 +114,10 @@ in
+>          description = "Enable Mailman on this host. Requires an active MTA on the host (e.g. Postfix).";
+>        };
+>  
+> +      packageSet = lib.mkPackageOption pkgs "mailmanPackages" { } // {
+> +        type = lib.types.raw;
+
+Still feel like this should be attrs.
