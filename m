@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
-Date: Wed, 03 Sep 2025 12:38:48 +0000
-Message-ID: <439840.patch.1c82bfde5c5d@nixpkgs.nixlore.dev>
-In-Reply-To: <439840@nixpkgs.nixlore.dev>
-References: <439840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.resurrect: unstable-2022-05-01 -> unstable-2023-03-06
+Date: Wed, 03 Sep 2025 12:39:15 +0000
+Message-ID: <439837.c3249083430@nixpkgs.nixlore.dev>
+In-Reply-To: <439837@nixpkgs.nixlore.dev>
+References: <439837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439840/commits/1c82bfde5c5d33cdce0ad5cfe3c19868df1045ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439837#issuecomment-3249083430
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tmdbsimple/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tmdbsimple/default.nix b/pkgs/development/python-modules/tmdbsimple/default.nix
-index d629e66ac1ce..62bc15089725 100644
---- a/pkgs/development/python-modules/tmdbsimple/default.nix
-+++ b/pkgs/development/python-modules/tmdbsimple/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "tmdbsimple";
--  version = "2.9.2-unstable-2025-01-07";
-+  version = "2.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439837`
+Commit: `ab642819f4c9e7195d8b44d38b729bc5a6e6b6b8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tmuxPlugins.resurrect
