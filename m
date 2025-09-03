@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivictpp: 1.1.0 -> 1.3.0
-Date: Wed, 03 Sep 2025 19:33:41 +0000
-Message-ID: <438507.merged.1756928021@nixpkgs.nixlore.dev>
-In-Reply-To: <438507@nixpkgs.nixlore.dev>
-References: <438507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rocmPackages.rocminfo: don't propagate python3
+Date: Wed, 03 Sep 2025 20:04:20 +0000
+Message-ID: <438399.r3182255292@nixpkgs.nixlore.dev>
+In-Reply-To: <438399@nixpkgs.nixlore.dev>
+References: <438399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438507
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438399#pullrequestreview-3182255292
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 158605b61d6dcd7287afb5d9ffbff971d4a1d550.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
