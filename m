@@ -1,15 +1,24 @@
-From: "clhodapp" <clhodapp@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make 'marked as insecure, refusing to evaluate' eval errors' cause more obvious
-Date: Wed, 03 Sep 2025 02:10:57 +0000
-Message-ID: <438881.c3247441547@nixpkgs.nixlore.dev>
-In-Reply-To: <438881@nixpkgs.nixlore.dev>
-References: <438881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbsdmux: 24.1.1 -> 25.8
+Date: Wed, 03 Sep 2025 05:42:54 +0000
+Message-ID: <438658.r3179021169@nixpkgs.nixlore.dev>
+In-Reply-To: <438658@nixpkgs.nixlore.dev>
+References: <438658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438881#issuecomment-3247441547
-X-GitHub-Login: clhodapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438658#pullrequestreview-3179021169
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth: adding `--trace` to my command at least let me run down what I was installing that was pulling this insecure dependency in. In my case, it was `jellyfin-media-player`
+Approved.
+
+- [x] builds on NixOS unstable
+```
+$ ./bin/usbsdmux /dev/sg0 get
+dut
+```
+- [x] binaries work in so far that a usbsdmux is detected correctly
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
