@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: run nixfmt
-Date: Wed, 03 Sep 2025 19:29:54 +0000
-Message-ID: <439949.closed.1756927794@nixpkgs.nixlore.dev>
-In-Reply-To: <439949@nixpkgs.nixlore.dev>
-References: <439949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1201 -> 1.0.1241
+Date: Wed, 03 Sep 2025 19:30:14 +0000
+Message-ID: <439764.merged.1756927814@nixpkgs.nixlore.dev>
+In-Reply-To: <439764@nixpkgs.nixlore.dev>
+References: <439764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439949
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439764
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f4eac5f50053ff1defca3393a53675d9d6371a82.
