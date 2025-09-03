@@ -1,32 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.aotriton: 0.9.2b -> 0.10b
-Date: Wed, 03 Sep 2025 20:33:55 +0000
-Message-ID: <439056.rc2320123487@nixpkgs.nixlore.dev>
-In-Reply-To: <439056.rc2319898467@nixpkgs.nixlore.dev>
-References: <439056@nixpkgs.nixlore.dev> <439056.rc2319898467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyscraper: 3.17.4 -> 3.17.5
+Date: Wed, 03 Sep 2025 20:34:52 +0000
+Message-ID: <439404.r3182364531@nixpkgs.nixlore.dev>
+In-Reply-To: <439404@nixpkgs.nixlore.dev>
+References: <439404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439056#discussion_r2320123487
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439404#pullrequestreview-3182364531
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/aotriton/default.nix b/pkgs/development/rocm-modules/6/aotriton/default.nix
-> @@ -2,226 +2,161 @@
-> [...]
-> +  # tests are intended to be ran manually as test/ python scripts and need accelerator
-> +  doCheck = false;
-> +  doInstallCheck = false;
-> +
-> +  cmakeFlags = [
-> +    "-Wno-dev"
-> +    "-DVENV_DIR=/build/venv"
-> +    "-DVENV_BIN_PYTHON=/build/venv/bin/python"
+Approved.
 
-maybe? 
-```nix
-  preConfigure = ''
-    cmakeFlagsArray+=( foo bar baz )
-  '';
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
