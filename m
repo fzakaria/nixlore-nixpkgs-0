@@ -1,17 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stamina: fix tests
-Date: Wed, 03 Sep 2025 06:20:59 +0000
-Message-ID: <439516.r3179099191@nixpkgs.nixlore.dev>
-In-Reply-To: <439516@nixpkgs.nixlore.dev>
-References: <439516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: patch away absolute paths from GYP script
+Date: Wed, 03 Sep 2025 06:21:11 +0000
+Message-ID: <439433.c3247835647@nixpkgs.nixlore.dev>
+In-Reply-To: <439433@nixpkgs.nixlore.dev>
+References: <439433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439516#pullrequestreview-3179099191
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439433#issuecomment-3247835647
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mbalatsko <mbalatsko@users.noreply.github.com>
+🎉   https://hydra.nixos.org/build/306639327
