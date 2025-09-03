@@ -1,27 +1,15 @@
-From: "Flokkq" <Flokkq@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] timr-tui: initialize at 1.4.0
-Date: Wed, 03 Sep 2025 19:44:35 +0000
-Message-ID: <439946.c3250544502@nixpkgs.nixlore.dev>
-In-Reply-To: <439946@nixpkgs.nixlore.dev>
-References: <439946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/overlays: mention that final/prev are used
+Date: Wed, 03 Sep 2025 19:46:53 +0000
+Message-ID: <439953.c3250550591@nixpkgs.nixlore.dev>
+In-Reply-To: <439953@nixpkgs.nixlore.dev>
+References: <439953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439946#issuecomment-3250544502
-X-GitHub-Login: Flokkq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439953#issuecomment-3250550591
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439946`
-Commit: `6b78f04bc9fa095ee0784415c7028bc22ea08a6f`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- timr-tui
+I think we should just replace `self`/`super`, or at least say that they're old-fashioned.
