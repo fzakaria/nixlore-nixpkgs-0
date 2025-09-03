@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_28: 2.28.4 -> 2.28.5
-Date: Wed, 03 Sep 2025 12:57:39 +0000
-Message-ID: <439645.c3249145712@nixpkgs.nixlore.dev>
-In-Reply-To: <439645@nixpkgs.nixlore.dev>
-References: <439645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 25.2.1 -> 25.2.2
+Date: Wed, 03 Sep 2025 12:57:59 +0000
+Message-ID: <439847.merged.1756904279@nixpkgs.nixlore.dev>
+In-Reply-To: <439847@nixpkgs.nixlore.dev>
+References: <439847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439645#issuecomment-3249145712
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439847
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the `nixStatic` fix is effective for x86_64-linux but not for Darwin or for aarch64-linux. Sad, but the moment of Nix 2.28 is already passing away.
+Merged into master as 88d903bd72abba24291aaf297e68619bb5f263fa.
