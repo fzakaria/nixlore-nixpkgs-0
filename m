@@ -1,55 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goreleaser: 2.11.2 -> 2.12.0
-Date: Wed, 03 Sep 2025 11:23:10 +0000
-Message-ID: <439816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goreleaser: 2.11.2 -> 2.12.0
+Date: Wed, 03 Sep 2025 11:23:11 +0000
+Message-ID: <439816.patch.9867f48786ca@nixpkgs.nixlore.dev>
+In-Reply-To: <439816@nixpkgs.nixlore.dev>
+References: <439816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439816/commits/9867f48786ca71a6e6fe22497f94730e88b40bd4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/goreleaser/goreleaser/compare/v2.11.2...v2.12.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/go/goreleaser/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439816
-base-commit: 8d33cce4fb5ccbb6ce9fcc9f0928d1dd18f59c23
+diff --git a/pkgs/by-name/go/goreleaser/package.nix b/pkgs/by-name/go/goreleaser/package.nix
+index ed834abe1a14..b114dfc8e426 100644
+--- a/pkgs/by-name/go/goreleaser/package.nix
++++ b/pkgs/by-name/go/goreleaser/package.nix
+@@ -1,25 +1,25 @@
+ {
+   stdenv,
+   lib,
+-  buildGoModule,
++  buildGo125Module,
+   fetchFromGitHub,
+   installShellFiles,
+   buildPackages,
+   testers,
+   goreleaser,
+ }:
+-buildGoModule rec {
++buildGo125Module rec {
+   pname = "goreleaser";
+-  version = "2.11.2";
++  version = "2.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "goreleaser";
+     repo = "goreleaser";
+     rev = "v${version}";
+-    hash = "sha256-rGlkzTIOG7CXivV3gq9TsYo9bVgznF/0Cln2+89175I=";
++    hash = "sha256-z3yYC6NQ6Y5NbsFsvYnx/+X1rU7Gs8dSXaQZ0KCyiis=";
+   };
+ 
+-  vendorHash = "sha256-A9C0CXfICVU0lXDPA1XP/Tu9Fgq2qStybZR4nMrnIDs=";
++  vendorHash = "sha256-GcG/VkX9XkAkNAwt5XX14FWAZutSuSOOyl7/Yjwxrfk=";
+ 
+   ldflags = [
+     "-s"
