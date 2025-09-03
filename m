@@ -1,31 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildah: replace `util-linux` with `util-linuxMinimal`
-Date: Wed, 03 Sep 2025 09:08:32 +0000
-Message-ID: <439789.c3248368569@nixpkgs.nixlore.dev>
-In-Reply-To: <439789@nixpkgs.nixlore.dev>
-References: <439789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] caddy: clean up withPlugins logic and support replacement
+Date: Wed, 03 Sep 2025 09:13:36 +0000
+Message-ID: <439790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439789#issuecomment-3248368569
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #433072.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439789`
-Commit: `0b934f24f605855c3db0d94242f57a84ecce562c`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- buildah
-- buildah-unwrapped
-- buildah-unwrapped.man
-- buildah.man
-- krunvm
+GitHub: https://github.com/NixOS/nixpkgs/pull/439790
+base-commit: 9aea62f77fc1260be6d1ec525287176d4eed1bfe
