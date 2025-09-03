@@ -1,33 +1,45 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gromacs: 2025.2 -> 2025.3
-Date: Wed, 03 Sep 2025 13:11:52 +0000
-Message-ID: <439854.patch.4e2bd8d34ca4@nixpkgs.nixlore.dev>
-In-Reply-To: <439854@nixpkgs.nixlore.dev>
-References: <439854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-postfix-exporter: 0.12.1 -> 0.14.0
+Date: Wed, 03 Sep 2025 13:12:32 +0000
+Message-ID: <439819.c3249203831@nixpkgs.nixlore.dev>
+In-Reply-To: <439819@nixpkgs.nixlore.dev>
+References: <439819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439854/commits/4e2bd8d34ca4ad173db02413ce67d3f9b17d32d2
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439819#issuecomment-3249203831
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/gromacs/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-index f13c5487a4bf..31d4b31dc56c 100644
---- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-@@ -53,8 +53,8 @@ let
-       }
-     else
-       {
--        version = "2025.2";
--        hash = "sha256-DfCfnUWpnvAOZrm6qUk6J+kGgTdjo7bHZyIXxmtD6hE=";
-+        version = "2025.3";
-+        hash = "sha256-i9/KAmjz8Qp8o8BuWbYvc+oCQgxnIRwP85EvMteDPGU=";
-       };
- 
- in
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439819`
+Commit: [`833078a35a3780d46c38e031cfea52d34453f51d`](https://github.com/NixOS/nixpkgs/commit/833078a35a3780d46c38e031cfea52d34453f51d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/833078a35a3780d46c38e031cfea52d34453f51d..pull/439819/head))
+Merge: [`8d8f5a824bccdf7cf8b41577ad8a4ce9f33ea803`](https://github.com/NixOS/nixpkgs/commit/8d8f5a824bccdf7cf8b41577ad8a4ce9f33ea803)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17434392425
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-postfix-exporter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-postfix-exporter
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
