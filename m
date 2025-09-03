@@ -1,15 +1,30 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "svistoi" <svistoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: powerline
-Date: Wed, 03 Sep 2025 00:30:36 +0000
-Message-ID: <437660.closed.1756859436@nixpkgs.nixlore.dev>
-In-Reply-To: <437660@nixpkgs.nixlore.dev>
-References: <437660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.138.1 -> 1.140.1
+Date: Wed, 03 Sep 2025 01:36:22 +0000
+Message-ID: <437776.c3247390499@nixpkgs.nixlore.dev>
+In-Reply-To: <437776@nixpkgs.nixlore.dev>
+References: <437776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437660
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437776#issuecomment-3247390499
+X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 437776`
+Commit: `d5daefcfe2c4fa3e255602e62bd688256902a50a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
