@@ -1,21 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quartus-prime-lite: Questa fails to launch on x86_64-linux
-Date: Wed, 03 Sep 2025 17:00:22 +0000
-Message-ID: <439664.c3250046545@nixpkgs.nixlore.dev>
-In-Reply-To: <439664@nixpkgs.nixlore.dev>
-References: <439664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iso-image: add support for `boot.loader.efi.installDeviceTree`
+Date: Wed, 03 Sep 2025 17:01:08 +0000
+Message-ID: <439700.c3250049840@nixpkgs.nixlore.dev>
+In-Reply-To: <439700@nixpkgs.nixlore.dev>
+References: <439700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439664#issuecomment-3250046545
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439700#issuecomment-3250049840
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Update: I got it to run by finding the unwrapped executable and running it with `steam-run`.
-> 
-> ```
-> LM_LICENSE_FILE=/path/to/license steam-run /nix/store/818mnmqnb8sphl9z1nsrcgmwmgy38f18-quartus-prime-lite-unwrapped-23.1std.1.993/questa_fse/bin/vsim
-> ```
-
-Good! Then we are much closer to a fix :-)
+It sounds like the concern here is with putting the option in the `efi` option attr path. Would `boot.loader.installDeviceTree` work out better in your opinion? Since it is not strictly tied to efi. I haven't read over the entire grub dtb PR yet, but it sounds like if you install the dtb to /boot instead of depending on /nix/store being available at this point in time (same as what's done for kernel and initrd, IIRC), then the option being at that generic attr path fits better.
