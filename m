@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jql: 8.0.7 -> 8.0.8
-Date: Wed, 03 Sep 2025 21:09:30 +0000
-Message-ID: <439867.merged.1756933770@nixpkgs.nixlore.dev>
-In-Reply-To: <439867@nixpkgs.nixlore.dev>
-References: <439867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchmetrics: 1.8.1 -> 1.8.2
+Date: Wed, 03 Sep 2025 21:10:17 +0000
+Message-ID: <439862.r3182514584@nixpkgs.nixlore.dev>
+In-Reply-To: <439862@nixpkgs.nixlore.dev>
+References: <439862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439862#pullrequestreview-3182514584
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33cedc89925e6c4dad20cac279fe690757100e25.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
