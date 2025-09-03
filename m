@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-pfn-extras: 0.8.3 -> 0.8.4
-Date: Wed, 03 Sep 2025 04:22:25 +0000
-Message-ID: <439457.closed.1756873345@nixpkgs.nixlore.dev>
-In-Reply-To: <439457@nixpkgs.nixlore.dev>
-References: <439457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: patch away absolute paths from GYP script
+Date: Wed, 03 Sep 2025 04:28:25 +0000
+Message-ID: <439433.merged.1756873705@nixpkgs.nixlore.dev>
+In-Reply-To: <439433@nixpkgs.nixlore.dev>
+References: <439433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439457
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439433
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-next as 3cbf88f89d9ebe207e8693080c6d087c9e70b3fc.
