@@ -1,75 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.stamina: modernize
-Date: Wed, 03 Sep 2025 11:57:12 +0000
-Message-ID: <439826.patch.3fa223ce45c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dnsrecon: 1.4.0 -> 1.5.1
+Date: Wed, 03 Sep 2025 11:57:13 +0000
+Message-ID: <439826.patch.8c9174bb2443@nixpkgs.nixlore.dev>
 In-Reply-To: <439826@nixpkgs.nixlore.dev>
 References: <439826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439826/commits/3fa223ce45c019d14c9efe268e80c4cf1cb0f62f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439826/commits/8c9174bb2443e09b94b72fd6ae294349dd18f7cb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/darkoperator/dnsrecon/releases/tag/1.5.1
 ---
- .../python-modules/stamina/default.nix        | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/by-name/dn/dnsrecon/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stamina/default.nix b/pkgs/development/python-modules/stamina/default.nix
-index e05ab044df99..f21ad8209c6a 100644
---- a/pkgs/development/python-modules/stamina/default.nix
-+++ b/pkgs/development/python-modules/stamina/default.nix
-@@ -1,18 +1,15 @@
- {
-   lib,
-+  anyio,
-   buildPythonPackage,
-+  dirty-equals,
-   fetchFromGitHub,
--
-   hatch-fancy-pypi-readme,
-   hatch-vcs,
-   hatchling,
--
--  dirty-equals,
-+  pytestCheckHook,
-   tenacity,
-   typing-extensions,
--
--  anyio,
--  pytestCheckHook,
- }:
+diff --git a/pkgs/by-name/dn/dnsrecon/package.nix b/pkgs/by-name/dn/dnsrecon/package.nix
+index d6be4da92d9c..44d0d3496c1a 100644
+--- a/pkgs/by-name/dn/dnsrecon/package.nix
++++ b/pkgs/by-name/dn/dnsrecon/package.nix
+@@ -6,21 +6,29 @@
  
- buildPythonPackage rec {
-@@ -27,25 +24,25 @@ buildPythonPackage rec {
-     hash = "sha256-TehGqR3vbjLNByHZE2+Ytq52dpEpiL6+7TRUKwXcC1M=";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dnsrecon";
+-  version = "1.4.0";
++  version = "1.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "darkoperator";
+     repo = "dnsrecon";
+     tag = version;
+-    hash = "sha256-uBb19JNlbevwqFSNzLzUmmDw063Hl7RPbu453tYZ3Gc=";
++    hash = "sha256-RX7A/vF19wTcvm+kP4ynarzGY+pUIj84zQJIM3tO/2M=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-fancy-pypi-readme
-     hatch-vcs
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     tenacity
-     typing-extensions
-   ];
- 
--  pythonImportsCheck = [ "stamina" ];
--
-   nativeCheckInputs = [
-+    anyio
-     dirty-equals
-     pytestCheckHook
--    anyio
-   ];
- 
-+  pythonImportsCheck = [ "stamina" ];
++  pythonRelaxDeps = true;
 +
-   meta = with lib; {
-     description = "Production-grade retries for Python";
-     homepage = "https://github.com/hynek/stamina";
+   build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies = with python3.pkgs; [
+     dnspython
+     loguru
++    httpx
++    fastapi
++    uvicorn
++    slowapi
++    stamina
++    ujson
+     lxml
+     netaddr
+     requests
