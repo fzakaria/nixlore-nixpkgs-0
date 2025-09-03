@@ -1,52 +1,51 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.greynoise: fix build
-Date: Wed, 03 Sep 2025 12:20:22 +0000
-Message-ID: <439835.patch.ce2252d6434a@nixpkgs.nixlore.dev>
-In-Reply-To: <439835@nixpkgs.nixlore.dev>
-References: <439835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semtools: init at 1.2.0
+Date: Wed, 03 Sep 2025 12:20:28 +0000
+Message-ID: <439804.c3249017175@nixpkgs.nixlore.dev>
+In-Reply-To: <439804@nixpkgs.nixlore.dev>
+References: <439804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439835/commits/ce2252d6434acf88d618ab4aaeaf830efd305a8c
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439804#issuecomment-3249017175
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/greynoise/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/greynoise/default.nix b/pkgs/development/python-modules/greynoise/default.nix
-index 935b0220e619..0b9631179569 100644
---- a/pkgs/development/python-modules/greynoise/default.nix
-+++ b/pkgs/development/python-modules/greynoise/default.nix
-@@ -9,6 +9,7 @@
-   click-default-group,
-   click-repl,
-   dict2xml,
-+  hatchling,
-   jinja2,
-   more-itertools,
-   requests,
-@@ -21,7 +22,7 @@
- buildPythonPackage rec {
-   pname = "greynoise";
-   version = "3.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -32,7 +33,11 @@ buildPythonPackage rec {
-     hash = "sha256-wJDO666HC3EohfR+LbG5F0Cp/eL7q4kXniWhJfc7C3s=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-     click
-     ansimarkup
-     cachetools
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 439804`
+Commit: [`de18751069670f77c3ea62d64ea19e0e3cee7a1c`](https://github.com/NixOS/nixpkgs/commit/de18751069670f77c3ea62d64ea19e0e3cee7a1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de18751069670f77c3ea62d64ea19e0e3cee7a1c..pull/439804/head))
+Merge: [`4c6bdc87988b6460307b4b57a1e8432d34e79cb2`](https://github.com/NixOS/nixpkgs/commit/4c6bdc87988b6460307b4b57a1e8432d34e79cb2)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/17432709165
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- semtools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- semtools
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- semtools
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- semtools
