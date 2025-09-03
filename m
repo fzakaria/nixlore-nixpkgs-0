@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proggyfonts: Bad Homepage Link
-Date: Wed, 03 Sep 2025 17:54:07 +0000
-Message-ID: <438444.closed.1756922047@nixpkgs.nixlore.dev>
-In-Reply-To: <438444@nixpkgs.nixlore.dev>
-References: <438444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butterfly: 2.3.3 -> 2.3.4
+Date: Wed, 03 Sep 2025 19:19:18 +0000
+Message-ID: <438312.closed.1756927158@nixpkgs.nixlore.dev>
+In-Reply-To: <438312@nixpkgs.nixlore.dev>
+References: <438312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438444
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438312
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
