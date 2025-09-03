@@ -1,33 +1,1017 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "MelihDarcanxyz" <MelihDarcanxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: fix tests on machines with more than 256 cores
-Date: Wed, 03 Sep 2025 21:58:48 +0000
-Message-ID: <439998.patch.ad5cdf4a3568@nixpkgs.nixlore.dev>
-In-Reply-To: <439998@nixpkgs.nixlore.dev>
-References: <439998@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-torch-geometric
+Date: Wed, 03 Sep 2025 21:58:51 +0000
+Message-ID: <439992.c3250947104@nixpkgs.nixlore.dev>
+In-Reply-To: <439992@nixpkgs.nixlore.dev>
+References: <439992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439998/commits/ad5cdf4a3568b2d82fc5af9c4adf90893ce3b909
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439992#issuecomment-3250947104
+X-GitHub-Login: MelihDarcanxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 3d3c8a0afdd1..98040c2ebcb2 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -315,6 +315,10 @@ python.pkgs.buildPythonApplication rec {
-     export HOME=$(mktemp -d)
-     export XDG_DATA_DIRS="${liberation_ttf}/share:$XDG_DATA_DIRS"
-     export PAPERLESS_NLTK_DIR=${passthru.nltkDataDir}
-+    # Limit threads per worker based on NIX_BUILD_CORES, capped at 256
-+    # ocrmypdf has an internal limit of 256 jobs and will fail with more:
-+    # https://github.com/ocrmypdf/OCRmyPDF/blob/66308c281306302fac3470f587814c3b212d0c40/src/ocrmypdf/cli.py#L234
-+    export PAPERLESS_THREADS_PER_WORKER=$(( NIX_BUILD_CORES > 256 ? 256 : NIX_BUILD_CORES ))
-   '';
- 
-   disabledTests = [
+```
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[last-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[cat-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[max-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_pna[lstm-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[None-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[last-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[cat-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[max-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-None-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-batch_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-None-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-None-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-None-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-None-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-leaky_relu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-leaky_relu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-leaky_relu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-leaky_relu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-relu_-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-relu_-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-relu_-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-relu_-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-elu-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-elu-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-elu-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-elu-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-act4-0.0-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-act4-0.0-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-act4-0.5-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_edge_cnn[lstm-layer_norm-act4-0.5-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_jit [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[None-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[None-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[last-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[last-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[cat-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[cat-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[max-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[max-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[lstm-None] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_one_layer_gnn[lstm-8] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_batch[BatchNorm] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_batch[GraphNorm] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_batch[InstanceNorm] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_batch[LayerNorm] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_basic_gnn_inference[None] [33mSKIPPED[0m
+test/nn/models/test_basic_gnn.py::test_basic_gnn_inference[last] [33mSKIPPED[0m
+test/nn/models/test_basic_gnn.py::test_compile_basic[cpu] [33mSKIPPED[0m (Fast
+test run)
+test/nn/models/test_basic_gnn.py::test_packaging [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_onnx [33mSKIPPED[0m (Packages
+{'onnxruntime', 'onnx'} not found)
+test/nn/models/test_basic_gnn.py::test_trim_to_layer [33mSKIPPED[0m (Package
+pyg_lib not found)
+test/nn/models/test_basic_gnn.py::test_compile_graph_breaks[GCN-cpu] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_compile_graph_breaks[GraphSAGE-cpu] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_compile_graph_breaks[GIN-cpu] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_compile_graph_breaks[GAT-cpu] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_compile_graph_breaks[EdgeCNN-cpu] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_compile_graph_breaks[PNA-cpu] [32mPASSED[0m
+test/nn/models/test_basic_gnn.py::test_basic_gnn_cache [33mSKIPPED[0m (Package
+pyg_lib not found)
+test/nn/models/test_correct_and_smooth.py::test_correct_and_smooth [32mPASSED[0m
+test/nn/models/test_deep_graph_infomax.py::test_infomax[cpu] [32mPASSED[0m
+test/nn/models/test_deep_graph_infomax.py::test_infomax_predefined_model[cpu] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[True-block_tuple0] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[True-block_tuple1] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[True-block_tuple2] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[True-block_tuple3] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[False-block_tuple0] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[False-block_tuple1] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[False-block_tuple2] [32mPASSED[0m
+test/nn/models/test_deepgcn.py::test_deepgcn[False-block_tuple3] [32mPASSED[0m
+test/nn/models/test_dimenet.py::test_dimenet_modules [32mPASSED[0m
+test/nn/models/test_dimenet.py::test_dimenet[DimeNet] [33mSKIPPED[0m (Package
+torch-cluster not found)
+test/nn/models/test_dimenet.py::test_dimenet[DimeNetPlusPlus] [33mSKIPPED[0m
+test/nn/models/test_g_retriever.py::test_g_retriever [33mSKIPPED[0m (Packages
+{'sentencepiece', 'accelerate', 'transformers'} not found)
+test/nn/models/test_gnnff.py::test_gnnff [33mSKIPPED[0m (Package torch-cluster
+not found)
+test/nn/models/test_graph_mixer.py::test_node_encoder [32mPASSED[0m
+test/nn/models/test_graph_mixer.py::test_link_encoder [32mPASSED[0m
+test/nn/models/test_graph_mixer.py::test_latest_k_edge_attr [32mPASSED[0m
+test/nn/models/test_jumping_knowledge.py::test_jumping_knowledge [32mPASSED[0m
+test/nn/models/test_jumping_knowledge.py::test_hetero_jumping_knowledge [32mPASSED[0m
+test/nn/models/test_label_prop.py::test_label_prop [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0.0001-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0.0001-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0.0001-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0-0.0001-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0.0001-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0.0001-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0.0001-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[0.25-0.0001-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0.0001-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0.0001-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0.0001-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_ranking[alpha2-0.0001-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0.25-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0.25-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0.25-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[0.25-True-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[alpha2-False-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[alpha2-False-64] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[alpha2-True-32] [32mPASSED[0m
+test/nn/models/test_lightgcn.py::test_lightgcn_link_prediction[alpha2-True-64] [32mPASSED[0m
+test/nn/models/test_linkx.py::test_linkx[1] [32mPASSED[0m
+test/nn/models/test_linkx.py::test_linkx[2] [32mPASSED[0m
+test/nn/models/test_mask_label.py::test_mask_label [32mPASSED[0m
+test/nn/models/test_mask_label.py::test_ratio_mask [32mPASSED[0m
+test/nn/models/test_meta.py::test_meta_layer [32mPASSED[0m
+test/nn/models/test_meta.py::test_meta_layer_example [32mPASSED[0m
+test/nn/models/test_metapath2vec.py::test_metapath2vec[cpu] [32mPASSED[0m
+test/nn/models/test_metapath2vec.py::test_metapath2vec_empty_edges [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[False-False-batch_norm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[False-False-None] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[False-True-batch_norm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[False-True-None] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[True-False-batch_norm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[True-False-None] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[True-True-batch_norm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp[True-True-None] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_batch[BatchNorm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_batch[GraphNorm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_batch[InstanceNorm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_batch[LayerNorm] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_mlp_return_emb [32mPASSED[0m
+test/nn/models/test_mlp.py::test_fine_grained_mlp[False] [32mPASSED[0m
+test/nn/models/test_mlp.py::test_fine_grained_mlp[True] [32mPASSED[0m
+test/nn/models/test_neural_fingerprint.py::test_neural_fingerprint[None] [32mPASSED[0m
+test/nn/models/test_neural_fingerprint.py::test_neural_fingerprint[batch1] [32mPASSED[0m
+test/nn/models/test_node2vec.py::test_node2vec[1.0-1.0-cpu] [33mSKIPPED[0m
+test/nn/models/test_node2vec.py::test_node2vec[0.5-1.0-cpu] [33mSKIPPED[0m
+test/nn/models/test_pmlp.py::test_pmlp [32mPASSED[0m
+test/nn/models/test_re_net.py::test_re_net [32mPASSED[0m
+test/nn/models/test_rect.py::test_rect [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_forward_inverse[2] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_forward_inverse[4] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_forward_inverse[8] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_forward_inverse[16] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_backward[2] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_backward[4] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_backward[8] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_backward[16] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_multi_backward[2] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_multi_backward[4] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_multi_backward[8] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_multi_backward[16] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_diable[2] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_diable[4] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_diable[8] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_diable[16] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_with_args[2] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_with_args[4] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_with_args[8] [32mPASSED[0m
+test/nn/models/test_rev_gnn.py::test_revgnn_with_args[16] [32mPASSED[0m
+test/nn/models/test_schnet.py::test_schnet[False-False] [33mSKIPPED[0m (Package
+ase not found)
+test/nn/models/test_schnet.py::test_schnet[False-True] [33mSKIPPED[0m (Package
+ase not found)
+test/nn/models/test_schnet.py::test_schnet[True-False] [33mSKIPPED[0m (Package
+ase not found)
+test/nn/models/test_schnet.py::test_schnet[True-True] [33mSKIPPED[0m (Package
+ase not found)
+test/nn/models/test_schnet.py::test_schnet_batch [33mSKIPPED[0m (Package
+torch_cluster not found)
+test/nn/models/test_signed_gcn.py::test_signed_gcn [32mPASSED[0m
+test/nn/models/test_tgn.py::test_tgn[0.0] [32mPASSED[0m
+test/nn/models/test_tgn.py::test_tgn[1.0] [32mPASSED[0m
+test/nn/models/test_visnet.py::test_visnet[kwargs0] [33mSKIPPED[0m (Package
+torch_cluster not found)
+test/nn/models/test_visnet.py::test_visnet[kwargs1] [33mSKIPPED[0m (Package
+torch_cluster not found)
+test/nn/nlp/test_llm.py::test_llm [33mSKIPPED[0m (Packages {'accelerate',
+'transformers'} not found)
+test/nn/nlp/test_sentence_transformer.py::test_sentence_transformer[mean-None-cpu] [33mSKIPPED[0m
+test/nn/nlp/test_sentence_transformer.py::test_sentence_transformer[mean-1-cpu] [33mSKIPPED[0m
+test/nn/nlp/test_sentence_transformer.py::test_sentence_transformer[last-None-cpu] [33mSKIPPED[0m
+test/nn/nlp/test_sentence_transformer.py::test_sentence_transformer[last-1-cpu] [33mSKIPPED[0m
+test/nn/nlp/test_sentence_transformer.py::test_sentence_transformer[cls-None-cpu] [33mSKIPPED[0m
+test/nn/nlp/test_sentence_transformer.py::test_sentence_transformer[cls-1-cpu] [33mSKIPPED[0m
+test/nn/norm/test_batch_norm.py::test_batch_norm[True-cpu] [32mPASSED[0m
+test/nn/norm/test_batch_norm.py::test_batch_norm[False-cpu] [32mPASSED[0m
+test/nn/norm/test_batch_norm.py::test_batch_norm_single_element [32mPASSED[0m
+test/nn/norm/test_batch_norm.py::test_hetero_batch_norm[True-cpu] [32mPASSED[0m
+test/nn/norm/test_batch_norm.py::test_hetero_batch_norm[False-cpu] [32mPASSED[0m
+test/nn/norm/test_diff_group_norm.py::test_diff_group_norm [32mPASSED[0m
+test/nn/norm/test_diff_group_norm.py::test_group_distance_ratio [32mPASSED[0m
+test/nn/norm/test_graph_norm.py::test_graph_norm [32mPASSED[0m
+test/nn/norm/test_graph_size_norm.py::test_graph_size_norm [32mPASSED[0m
+test/nn/norm/test_instance_norm.py::test_instance_norm[True] [32mPASSED[0m
+test/nn/norm/test_instance_norm.py::test_instance_norm[False] [32mPASSED[0m
+test/nn/norm/test_layer_norm.py::test_layer_norm[graph-True-cpu] [32mPASSED[0m
+test/nn/norm/test_layer_norm.py::test_layer_norm[graph-False-cpu] [32mPASSED[0m
+test/nn/norm/test_layer_norm.py::test_layer_norm[node-True-cpu] [32mPASSED[0m
+test/nn/norm/test_layer_norm.py::test_layer_norm[node-False-cpu] [32mPASSED[0m
+test/nn/norm/test_layer_norm.py::test_hetero_layer_norm[False-cpu] [32mPASSED[0m
+test/nn/norm/test_layer_norm.py::test_hetero_layer_norm[True-cpu] [32mPASSED[0m
+test/nn/norm/test_mean_subtraction_norm.py::test_mean_subtraction_norm [32mPASSED[0m
+test/nn/norm/test_msg_norm.py::test_message_norm [32mPASSED[0m
+test/nn/norm/test_pair_norm.py::test_pair_norm[False] [32mPASSED[0m
+test/nn/norm/test_pair_norm.py::test_pair_norm[True] [32mPASSED[0m
+test/nn/pool/connect/test_filter_edges.py::test_filter_edges [32mPASSED[0m
+test/nn/pool/select/test_select_topk.py::test_topk_ratio [32mPASSED[0m
+test/nn/pool/select/test_select_topk.py::test_select_topk[None] [32mPASSED[0m
+test/nn/pool/select/test_select_topk.py::test_select_topk[2.0] [32mPASSED[0m
+test/nn/pool/test_approx_knn.py::test_approx_knn [33mSKIPPED[0m (Package
+pynndescent not found)
+test/nn/pool/test_approx_knn.py::test_approx_knn_graph [33mSKIPPED[0m (Package
+pynndescent not found)
+test/nn/pool/test_avg_pool.py::test_avg_pool_x [32mPASSED[0m
+test/nn/pool/test_avg_pool.py::test_avg_pool [32mPASSED[0m
+test/nn/pool/test_avg_pool.py::test_avg_pool_neighbor_x [32mPASSED[0m
+test/nn/pool/test_cluster_pool.py::test_cluster_pooling[tanh] [33mSKIPPED[0m
+test/nn/pool/test_cluster_pool.py::test_cluster_pooling[sigmoid] [33mSKIPPED[0m
+test/nn/pool/test_cluster_pool.py::test_cluster_pooling[log_softmax] [33mSKIPPED[0m
+test/nn/pool/test_consecutive.py::test_consecutive_cluster [32mPASSED[0m
+test/nn/pool/test_decimation.py::test_decimation_basic [32mPASSED[0m
+test/nn/pool/test_decimation.py::test_decimation_single_cloud [32mPASSED[0m
+test/nn/pool/test_decimation.py::test_decimation_almost_empty [32mPASSED[0m
+test/nn/pool/test_edge_pool.py::test_compute_edge_score_softmax [32mPASSED[0m
+test/nn/pool/test_edge_pool.py::test_compute_edge_score_tanh [32mPASSED[0m
+test/nn/pool/test_edge_pool.py::test_compute_edge_score_sigmoid [32mPASSED[0m
+test/nn/pool/test_edge_pool.py::test_edge_pooling [32mPASSED[0m
+test/nn/pool/test_glob.py::test_global_pool [32mPASSED[0m
+test/nn/pool/test_glob.py::test_permuted_global_pool [32mPASSED[0m
+test/nn/pool/test_glob.py::test_dense_global_pool [32mPASSED[0m
+test/nn/pool/test_graclus.py::test_graclus [33mSKIPPED[0m (Package
+torch_cluster not found)
+test/nn/pool/test_knn.py::test_l2[2-cpu] [33mSKIPPED[0m (Package faiss not
+found)
+test/nn/pool/test_knn.py::test_mips[2-cpu] [33mSKIPPED[0m (Package faiss not
+found)
+test/nn/pool/test_knn.py::test_approx_l2[None-2-cpu] [33mSKIPPED[0m (Package
+faiss not found)
+test/nn/pool/test_knn.py::test_approx_l2[100-2-cpu] [33mSKIPPED[0m (Package
+faiss not found)
+test/nn/pool/test_knn.py::test_approx_mips[None-2-cpu] [33mSKIPPED[0m (Package
+faiss not found)
+test/nn/pool/test_knn.py::test_approx_mips[100-2-cpu] [33mSKIPPED[0m (Package
+faiss not found)
+test/nn/pool/test_knn.py::test_mips_exclude[50-cpu] [33mSKIPPED[0m (Package
+faiss not found)
+test/nn/pool/test_max_pool.py::test_max_pool_x [32mPASSED[0m
+test/nn/pool/test_max_pool.py::test_max_pool [32mPASSED[0m
+test/nn/pool/test_max_pool.py::test_max_pool_neighbor_x [32mPASSED[0m
+test/nn/pool/test_mem_pool.py::test_mem_pool [32mPASSED[0m
+test/nn/pool/test_pan_pool.py::test_pan_pooling [33mSKIPPED[0m (Package
+torch_sparse not found)
+test/nn/pool/test_pool.py::test_radius_graph_jit [33mSKIPPED[0m (Package
+torch_cluster not found)
+test/nn/pool/test_sag_pool.py::test_sag_pooling [32mPASSED[0m
+test/nn/pool/test_topk_pool.py::test_filter_adj [32mPASSED[0m
+test/nn/pool/test_topk_pool.py::test_topk_pooling [32mPASSED[0m
+test/nn/pool/test_voxel_grid.py::test_voxel_grid [33mSKIPPED[0m (Package
+torch_cluster not found)
+test/nn/pool/test_voxel_grid.py::test_single_voxel_grid [33mSKIPPED[0m (Package
+torch_cluster not found)
+test/nn/test_compile_basic.py::test_torch_compile[cpu] [33mSKIPPED[0m (Fast
+test run)
+test/nn/test_compile_conv.py::test_compile_conv[GCNConv-cpu] [33mSKIPPED[0m
+test/nn/test_compile_conv.py::test_compile_conv[SAGEConv-cpu] [33mSKIPPED[0m
+test/nn/test_compile_conv.py::test_compile_conv_edge_index[GCNConv-cpu] [33mSKIPPED[0m
+test/nn/test_compile_conv.py::test_compile_conv_edge_index[SAGEConv-cpu] [33mSKIPPED[0m
+test/nn/test_compile_dynamic.py::test_dynamic_torch_compile[cpu] [33mSKIPPED[0m
+test/nn/test_data_parallel.py::test_data_parallel_single_gpu [33mSKIPPED[0m
+test/nn/test_data_parallel.py::test_data_parallel_multi_gpu [33mSKIPPED[0m (No
+multiple GPUs)
+test/nn/test_encoding.py::test_positional_encoding[cpu] [32mPASSED[0m
+test/nn/test_encoding.py::test_temporal_encoding[cpu] [32mPASSED[0m
+test/nn/test_fvcore.py::test_fvcore [33mSKIPPED[0m (Package fvcore not found)
+test/nn/test_fx.py::test_dropout [32mPASSED[0m
+test/nn/test_inits.py::test_inits [32mPASSED[0m
+test/nn/test_inits.py::test_reset [32mPASSED[0m
+test/nn/test_model_hub.py::test_model_init [33mSKIPPED[0m (Package
+huggingface_hub not found)
+test/nn/test_model_hub.py::test_save_pretrained [33mSKIPPED[0m (Package
+huggingface_hub not found)
+test/nn/test_model_hub.py::test_save_pretrained_internal [33mSKIPPED[0m
+test/nn/test_model_hub.py::test_save_pretrained_with_push_to_hub [33mSKIPPED[0m
+test/nn/test_model_hub.py::test_from_pretrained [33mSKIPPED[0m (Package
+huggingface_hub not found)
+test/nn/test_model_hub.py::test_from_pretrained_internal [33mSKIPPED[0m
+test/nn/test_model_summary.py::test_summary_basic [33mSKIPPED[0m (Package
+tabulate not found)
+test/nn/test_model_summary.py::test_summary_with_sparse_tensor [33mSKIPPED[0m
+test/nn/test_model_summary.py::test_lazy_gcn [33mSKIPPED[0m (Package tabulate
+not found)
+test/nn/test_model_summary.py::test_summary_with_max_depth [33mSKIPPED[0m
+test/nn/test_model_summary.py::test_summary_with_leaf_module [33mSKIPPED[0m
+test/nn/test_model_summary.py::test_summary_with_reusing_layers [33mSKIPPED[0m
+test/nn/test_model_summary.py::test_summary_with_to_hetero_model [33mSKIPPED[0m
+test/nn/test_model_summary.py::test_summary_with_module_dict_model [33mSKIPPED[0m
+test/nn/test_model_summary.py::test_summary_with_jit_model [33mSKIPPED[0m
+test/nn/test_module_dict.py::test_internal_external_key_conversion [32mPASSED[0m
+test/nn/test_module_dict.py::test_dot_syntax_keys [32mPASSED[0m
+test/nn/test_module_dict.py::test_tuple_keys [32mPASSED[0m
+test/nn/test_module_dict.py::test_reserved_keys [32mPASSED[0m
+test/nn/test_parameter_dict.py::test_internal_external_key_conversion [32mPASSED[0m
+test/nn/test_parameter_dict.py::test_dot_syntax_keys [32mPASSED[0m
+test/nn/test_parameter_dict.py::test_tuple_keys [32mPASSED[0m
+test/nn/test_parameter_dict.py::test_reserved_keys [32mPASSED[0m
+test/nn/test_reshape.py::test_reshape [32mPASSED[0m
+test/nn/test_resolver.py::test_activation_resolver [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple0] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple1] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple2] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple3] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple4] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple5] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple6] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple7] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple8] [32mPASSED[0m
+test/nn/test_resolver.py::test_aggregation_resolver[aggr_tuple9] [32mPASSED[0m
+test/nn/test_resolver.py::test_multi_aggregation_resolver [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple0] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple1] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple2] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple3] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple4] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple5] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple6] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple7] [32mPASSED[0m
+test/nn/test_resolver.py::test_normalization_resolver[norm_tuple8] [32mPASSED[0m
+test/nn/test_resolver.py::test_optimizer_resolver [32mPASSED[0m
+test/nn/test_resolver.py::test_lr_scheduler_resolver[scheduler_args0] [32mPASSED[0m
+test/nn/test_resolver.py::test_lr_scheduler_resolver[scheduler_args1] [32mPASSED[0m
+test/nn/test_resolver.py::test_lr_scheduler_resolver[scheduler_args2] [32mPASSED[0m
+test/nn/test_resolver.py::test_lr_scheduler_resolver[scheduler_args3] [32mPASSED[0m
+test/nn/test_resolver.py::test_lr_scheduler_resolver[scheduler_args4] [32mPASSED[0m
+test/nn/test_resolver.py::test_lr_scheduler_resolver[scheduler_args5] [32mPASSED[0m
+test/nn/test_resolver.py::test_lr_scheduler_resolver[scheduler_args6] [32mPASSED[0m
+test/nn/test_sequential.py::test_sequential_basic [32mPASSED[0m
+test/nn/test_sequential.py::test_sequential_jit [32mPASSED[0m
+test/nn/test_sequential.py::test_sequential_tracable [32mPASSED[0m
+test/nn/test_sequential.py::test_sequential_with_multiple_return_values [32mPASSED[0m
+test/nn/test_sequential.py::test_sequential_with_ordered_dict [32mPASSED[0m
+test/nn/test_sequential.py::test_sequential_to_hetero [31mFAILED[0m
+test/nn/test_to_fixed_size_transformer.py::test_to_fixed_size [31mFAILED[0m
+test/nn/test_to_hetero_module.py::test_to_hetero_linear[Linear0] [32mPASSED[0m
+test/nn/test_to_hetero_module.py::test_to_hetero_linear[Linear1] [32mPASSED[0m
+test/nn/test_to_hetero_module.py::test_to_hetero_message_passing [32mPASSED[0m
+test/nn/test_to_hetero_transformer.py::test_to_hetero_basic [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_to_hetero_with_gcn [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_to_hetero_with_basic_model [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_to_hetero_and_rgcn_equal_output [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_graph_level_to_hetero [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_hetero_transformer_self_loop_error [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_to_hetero_validate [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_to_hetero_on_static_graphs [31mFAILED[0m
+test/nn/test_to_hetero_transformer.py::test_to_hetero_lazy_cuda [33mSKIPPED[0m
+test/nn/test_to_hetero_with_bases_transformer.py::test_to_hetero_with_bases [31mFAILED[0m
+test/nn/test_to_hetero_with_bases_transformer.py::test_to_hetero_with_bases_and_rgcn_equal_output [31mFAILED[0m
+test/nn/test_to_hetero_with_bases_transformer.py::test_to_hetero_with_bases_validate [31mFAILED[0m
+test/nn/test_to_hetero_with_bases_transformer.py::test_to_hetero_with_bases_on_static_graphs [31mFAILED[0m
+test/nn/test_to_hetero_with_bases_transformer.py::test_to_hetero_with_bases_save [31mFAILED[0m
+test/nn/unpool/test_knn_interpolate.py::test_knn_interpolate [33mSKIPPED[0m
+test/profile/test_benchmark.py::test_benchmark [33mSKIPPED[0m (Package tabulate
+not found)
+test/profile/test_profile.py::test_timeit[cpu] [32mPASSED[0m
+test/profile/test_profile.py::test_profileit_cuda [33mSKIPPED[0m (Package
+pytorch_memlab not found)
+test/profile/test_profile.py::test_profileit_xpu [33mSKIPPED[0m (XPU not
+available)
+test/profile/test_profile.py::test_torch_profile[cpu] [33mSKIPPED[0m (No
+internet connection)
+test/profile/test_profile.py::test_xpu_profile[False] [33mSKIPPED[0m (No
+internet connection)
+test/profile/test_profile.py::test_xpu_profile[True] [33mSKIPPED[0m (No
+internet connection)
+test/profile/test_profile_utils.py::test_count_parameters [32mPASSED[0m
+test/profile/test_profile_utils.py::test_get_model_size [32mPASSED[0m
+test/profile/test_profile_utils.py::test_get_data_size [32mPASSED[0m
+test/profile/test_profile_utils.py::test_get_data_size_with_sparse_tensor [33mSKIPPED[0m
+test/profile/test_profile_utils.py::test_get_cpu_memory_from_gc [32mPASSED[0m
+test/profile/test_profile_utils.py::test_get_gpu_memory_from_gc [33mSKIPPED[0m
+test/profile/test_profile_utils.py::test_get_gpu_memory_from_nvidia_smi [33mSKIPPED[0m
+test/profile/test_profile_utils.py::test_get_gpu_memory_from_ipex [33mSKIPPED[0m
+test/profile/test_profile_utils.py::test_bytes_function [32mPASSED[0m
+test/profile/test_profiler.py::test_profiler[cpu] [32mPASSED[0m
+test/sampler/test_sampler_base.py::test_homogeneous_num_neighbors [32mPASSED[0m
+test/sampler/test_sampler_base.py::test_heterogeneous_num_neighbors_list [32mPASSED[0m
+test/sampler/test_sampler_base.py::test_heterogeneous_num_neighbors_dict_and_default [32mPASSED[0m
+test/sampler/test_sampler_base.py::test_heterogeneous_num_neighbors_empty_dict [32mPASSED[0m
+test/sampler/test_sampler_base.py::test_homogeneous_to_bidirectional [32mPASSED[0m
+test/sampler/test_sampler_base.py::test_heterogeneous_to_bidirectional [32mPASSED[0m
+test/test_config_mixin.py::test_config_mixin [32mPASSED[0m
+test/test_config_store.py::test_to_dataclass [32mPASSED[0m
+test/test_config_store.py::test_map_annotation [32mPASSED[0m
+test/test_config_store.py::test_register [32mPASSED[0m
+test/test_config_store.py::test_fill_config_store [32mPASSED[0m
+test/test_config_store.py::test_hydra_config_store [33mSKIPPED[0m (Package
+hydra not found)
+test/test_debug.py::test_debug [32mPASSED[0m
+test/test_edge_index.py::test_basic[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_basic[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_identity[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_identity[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_identity[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_identity[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sparse_tensor[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sparse_tensor[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_set_tuple_item [32mPASSED[0m
+test/test_edge_index.py::test_validate [32mPASSED[0m
+test/test_edge_index.py::test_undirected[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_undirected[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_fill_cache_[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_fill_cache_[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_fill_cache_[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_fill_cache_[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_clone[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_clone[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_clone[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_clone[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_function[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_function[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_function[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_function[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_cpu_cuda[int64] [33mSKIPPED[0m (CUDA not
+available)
+test/test_edge_index.py::test_cpu_cuda[int32] [33mSKIPPED[0m (CUDA not
+available)
+test/test_edge_index.py::test_share_memory[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_share_memory[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_pin_memory[int64] [33mSKIPPED[0m (CUDA not
+available)
+test/test_edge_index.py::test_pin_memory[int32] [33mSKIPPED[0m (CUDA not
+available)
+test/test_edge_index.py::test_contiguous[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_contiguous[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sort_by[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sort_by[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sort_by[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sort_by[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_cat[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_cat[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_cat[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_cat[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_flip[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_flip[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_flip[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_flip[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_index_select[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_index_select[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_index_select[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_index_select[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_narrow[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_narrow[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_narrow[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_narrow[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_getitem[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_getitem[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_getitem[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_getitem[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_select[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_select[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_unbind[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_unbind[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_dense[None-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_dense[None-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_dense[value_dtype1-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_dense[value_dtype1-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_sparse_coo[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_sparse_coo[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_sparse_csr[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_sparse_csr[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_sparse_csc[int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_sparse_csc[int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_to_sparse_tensor[cpu] [33mSKIPPED[0m (Package
+torch_sparse not found)
+test/test_edge_index.py::test_add[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_add[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_add[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_add[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sub[directed-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sub[directed-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sub[undirected-int64-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_sub[undirected-int32-cpu] [32mPASSED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed--sum-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed--mean-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed--amin-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed--amax-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed--add-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed--min-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed--max-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed-transpose-sum-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed-transpose-mean-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed-transpose-amin-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed-transpose-amax-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed-transpose-add-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed-transpose-min-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[directed-transpose-max-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[undirected--sum-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[undirected--mean-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[undirected--amin-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[undirected--amax-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[undirected--add-cpu] [33mSKIPPED[0m
+test/test_edge_index.py::test_torch_sparse_spmm[undirected--min-cpu] [33mSKIPPED[0m
+```
