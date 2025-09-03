@@ -1,34 +1,38 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reflex: 0.8.7 -> 0.8.9
+Subject: [PATCH 6/6] buildah: remove `with lib;` from `meta`
 Date: Wed, 03 Sep 2025 09:03:37 +0000
-Message-ID: <439787.c3248346614@nixpkgs.nixlore.dev>
-In-Reply-To: <439787@nixpkgs.nixlore.dev>
-References: <439787@nixpkgs.nixlore.dev>
+Message-ID: <439789.patch.079138ff48ef@nixpkgs.nixlore.dev>
+In-Reply-To: <439789@nixpkgs.nixlore.dev>
+References: <439789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439787#issuecomment-3248346614
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439789/commits/079138ff48ef04677c65326a4b791ddc67ce908d
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439787 --extra-nixpkgs-config '{  }'`
-Commit: `abb1c34f9ffc3ea945b6dc72c065f16a70e84985`
-
 ---
-### `x86_64-linux`
+ pkgs/development/tools/buildah/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 8 packages built:
-
-- python312Packages.reflex
-- python312Packages.reflex-chakra
-- python312Packages.reflex-chakra.dist
-- python312Packages.reflex.dist
-- python313Packages.reflex
-- python313Packages.reflex-chakra
-- python313Packages.reflex-chakra.dist
-- python313Packages.reflex.dist
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 816d01d30ba5..9dcab589024c 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -75,12 +75,12 @@ buildGoModule (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tool which facilitates building OCI images";
+     mainProgram = "buildah";
+     homepage = "https://buildah.io/";
+     changelog = "https://github.com/containers/buildah/releases/tag/v${finalAttrs.version}";
+-    license = licenses.asl20;
+-    teams = [ teams.podman ];
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.podman ];
+   };
+ })
