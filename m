@@ -1,15 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nfs-ganesha: Build with Ceph and DBus support
-Date: Wed, 03 Sep 2025 19:21:36 +0000
-Message-ID: <432492.merged.1756927296@nixpkgs.nixlore.dev>
-In-Reply-To: <432492@nixpkgs.nixlore.dev>
-References: <432492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqtt-exporter: 1.7.0 -> 1.8.1-1
+Date: Wed, 03 Sep 2025 21:19:07 +0000
+Message-ID: <432469.c3250845421@nixpkgs.nixlore.dev>
+In-Reply-To: <432469@nixpkgs.nixlore.dev>
+References: <432469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432492
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432469#issuecomment-3250845421
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea1e61bbf89e13d046733a44475d1415c3d85ac7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432469`
+Commit: `ece741069f0729c33dad6e9a78d56fec3efaf04a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mqtt-exporter
+- mqtt-exporter.dist
