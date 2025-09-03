@@ -1,129 +1,67 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caddy: clean up withPlugins logic and support replacement
-Date: Wed, 03 Sep 2025 09:13:37 +0000
-Message-ID: <439790.patch.18b5f8c2a591@nixpkgs.nixlore.dev>
-In-Reply-To: <439790@nixpkgs.nixlore.dev>
-References: <439790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
+Date: Wed, 03 Sep 2025 09:15:49 +0000
+Message-ID: <439791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439790/commits/18b5f8c2a59184aad6681b6b84fc55cadffa0427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63b06645110ef2949968b9b76e05d4c3180ecab8)
----
- pkgs/by-name/ca/caddy/plugins.nix | 82 +++++++++++++++++++++----------
- 1 file changed, 55 insertions(+), 27 deletions(-)
+This deals with two issues affecting `coq-kernel`:
 
-diff --git a/pkgs/by-name/ca/caddy/plugins.nix b/pkgs/by-name/ca/caddy/plugins.nix
-index e46a98167eae..2b0910f848ba 100644
---- a/pkgs/by-name/ca/caddy/plugins.nix
-+++ b/pkgs/by-name/ca/caddy/plugins.nix
-@@ -29,6 +29,7 @@ in
- {
-   plugins,
-   hash ? fakeHash,
-+  doInstallCheck ? true,
- }:
- 
- let
-@@ -83,43 +84,70 @@ caddy.overrideAttrs (
- 
-     # xcaddy built output always uses pseudo-version number
-     # we enforce user provided plugins are present and have matching tags here
--    doInstallCheck = true;
-+    inherit doInstallCheck;
-     installCheckPhase = ''
-       runHook preInstallCheck
- 
-+      declare -A modules errors
-       ${toShellVar "notfound" pluginsSorted}
- 
--      while read kind module version; do
--        [[ "$kind" = "dep" ]] || continue
--        module="''${module}@''${version}"
--        for i in "''${!notfound[@]}"; do
--          if [[ ''${notfound[i]} = ''${module} ]]; then
--            unset 'notfound[i]'
--          fi
--        done
-+      # put build info that we care about into `modules` list
-+      while read -r kind module version _; do
-+        case "$kind" in
-+          'dep'|'=>')
-+            modules[$module]=$version
-+            ;;
-+          *)
-+            # we only care about 'dep' and '=>' directives for now
-+            ;;
-+        esac
-       done < <($out/bin/caddy build-info)
- 
--      if (( ''${#notfound[@]} )); then
--        for plugin in "''${notfound[@]}"; do
--          base=''${plugin%@*}
--          specified=''${plugin#*@}
--          found=0
--
--          while read kind module expected; do
--            [[ "$kind" = "dep" && "$module" = "$base" ]] || continue
--            echo "Plugin \"$base\" have incorrect tag:"
--            echo "  specified: \"$base@$specified\""
--            echo "  got: \"$base@$expected\""
--            found=1
--          done < <($out/bin/caddy build-info)
--
--          if (( found == 0 )); then
--            echo "Plugin \"$base\" not found in build:"
--            echo "  specified: \"$base@$specified\""
--            echo "  plugin does not exist in the xcaddy build output, open an issue in nixpkgs or upstream"
-+      # compare build-time (Nix side) against runtime (Caddy side)
-+      for spec in "''${notfound[@]}"; do
-+        if [[ $spec == *=* ]]; then
-+            # orig=repl_mod@repl_ver
-+            orig=''${spec%%=*}
-+            repl=''${spec#*=}
-+            repl_mod=''${repl%@*}
-+            repl_ver=''${repl#*@}
-+
-+            if [[ -z ''${modules[$orig]} ]]; then
-+                errors[$spec]="plugin \"$spec\" with replacement not found in build info:\n  reason: \"$orig\" missing"
-+            elif [[ -z ''${modules[$repl_mod]} ]]; then
-+                errors[$spec]="plugin \"$spec\" with replacement not found in build info:\n  reason: \"$repl_mod\" missing"
-+            elif [[ "''${modules[$repl_mod]}" != "$repl_ver" ]]; then
-+                errors[$spec]="plugin \"$spec\" have incorrect tag:\n  specified: \"$spec\"\n  got: \"$orig=$repl_mod@''${modules[$repl_mod]}\""
-+            fi
-+        else
-+          # mod@ver
-+          mod=''${spec%@*}
-+          ver=''${spec#*@}
-+
-+          if [[ -z ''${modules[$mod]} ]]; then
-+              errors[$spec]="plugin \"$spec\" not found in build info"
-+          elif [[ "''${modules[$mod]}" != "$ver" ]]; then
-+              errors[$spec]="plugin \"$spec\" have incorrect tag:\n  specified: \"$spec\"\n  got: \"$mod@''${modules[$mod]}\""
-           fi
-+        fi
-+      done
-+
-+      # print errors if any
-+      if [[ ''${#errors[@]} -gt 0 ]]; then
-+        for spec in "''${!errors[@]}"; do
-+          printf "Error: ''${errors[$spec]}\n" >&2
-         done
- 
-+        echo "Tips:"
-+        echo "If:"
-+        echo "  - you are using module replacement (e.g. \`plugin1=plugin2@version\`)"
-+        echo "  - the provided Caddy plugin is under a repository's subdirectory, and \`go.{mod,sum}\` files are not in that subdirectory"
-+        echo "  - you have custom build logic or other advanced use cases"
-+        echo "Please consider:"
-+        echo "  - set \`doInstallCheck = false\`"
-+        echo "  - write your own \`installCheckPhase\` and override the default script"
-+        echo "If you are sure this error is caused by packaging, or by caddy/xcaddy, raise an issue with upstream or nixpkgs"
-+
-         exit 1
-       fi
- 
+1. `python3` changed from `python312` to `python313`, which isn't compatible with one of the dependencies. This PR specifically imports `python312`, and also makes the launcher the default output of this package, so automated checks should catch breakage like this in the future.
+2. Coq 9.0 came out, along with a change to a new name, Rocq. Nixpkgs currently contains a number of Coq package sets, both from before version 9.0 and after. This PR adds support for either.
+
+To test it with packages, I'd recommend using `coq_8_20`, like this (in the Nixpkgs checkout root):
+```
+nix run --impure --expr 'with import ./. {}; jupyter-console.withSingleKernel ((coq-kernel.override { coq = coq_8_20; }).definitionWithPackages (with coqPackages_8_20; [bignums stdlib]))'
+```
+Then you can run a simple proof to make sure the `bignums` package is working:
+```
+Require Import Bignums.BigN.BigN.
+Check (BigN.add_comm 1 2).
+```
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439791
+base-commit: 9c8df65624169d369fe7055e4c073649d93504fa
