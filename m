@@ -1,18 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.bluetooth-adapters: 2.0.0 -> 2.1.0
-Date: Wed, 03 Sep 2025 17:48:24 +0000
-Message-ID: <439926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.duden: 0.19.1 -> 0.19.2
+Date: Wed, 03 Sep 2025 17:49:27 +0000
+Message-ID: <439927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439926
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439927
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-adapters/compare/v2.0.0...v2.1.0
-
-Changelog: https://github.com/bluetooth-devices/bluetooth-adapters/blob/v2.1.0/CHANGELOG.md
+https://github.com/radomirbosak/duden/releases/tag/0.19.2
 
 ## Things done
 
@@ -26,7 +24,7 @@ Changelog: https://github.com/bluetooth-devices/bluetooth-adapters/blob/v2.1.0/C
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -53,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439926
-base-commit: caaf456205a2771b2a1e902faeb8370650b1b894
+GitHub: https://github.com/NixOS/nixpkgs/pull/439927
+base-commit: ec22338b2ca49f82beb1a53fb86ad7766fe412d7
