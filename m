@@ -1,34 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] licenses: add CNRI-Python
-Date: Wed, 03 Sep 2025 00:15:11 +0000
-Message-ID: <439748.patch.e3ffeb20ce36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.regex: fix homepage and license
+Date: Wed, 03 Sep 2025 00:15:12 +0000
+Message-ID: <439748.patch.b3f1614a9779@nixpkgs.nixlore.dev>
 In-Reply-To: <439748@nixpkgs.nixlore.dev>
 References: <439748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439748/commits/e3ffeb20ce3666cee184bd39dea61772b13dc3b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439748/commits/b3f1614a9779f98fd09dbf3637c4ff8b882f6a48
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/regex/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index d5cab5fbcbf4..e0d143fd4278 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -466,6 +466,11 @@ lib.mapAttrs mkLicense (
-       fullName = "Common Public License 1.0";
-     };
+diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
+index df4590459ed5..6f80c6add76d 100644
+--- a/pkgs/development/python-modules/regex/default.nix
++++ b/pkgs/development/python-modules/regex/default.nix
+@@ -26,8 +26,11 @@ buildPythonPackage rec {
  
-+    cnri-python = {
-+      spdxId = "CNRI-Python";
-+      fullName = "CNRI Python License";
-+    };
-+
-     cronyx = {
-       spdxId = "Cronyx";
-       fullName = "Cronyx License";
+   meta = with lib; {
+     description = "Alternative regular expression module, to replace re";
+-    homepage = "https://bitbucket.org/mrabarnett/mrab-regex";
+-    license = licenses.psfl;
++    homepage = "https://github.com/mrabarnett/mrab-regex";
++    license = [
++      licenses.asl20
++      licenses.cnri-python
++    ];
+     maintainers = [ ];
+   };
+ }
