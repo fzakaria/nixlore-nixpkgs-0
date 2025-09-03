@@ -1,15 +1,23 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: check man pages during build
-Date: Wed, 03 Sep 2025 22:44:34 +0000
-Message-ID: <438409.c3251039874@nixpkgs.nixlore.dev>
-In-Reply-To: <438409@nixpkgs.nixlore.dev>
-References: <438409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] slack: add prince213 to maintainers, clean up, 4.45.64 -> 4.45.69
+Date: Wed, 03 Sep 2025 23:24:12 +0000
+Message-ID: <438246.rc2320465416@nixpkgs.nixlore.dev>
+In-Reply-To: <438246.rc2313334948@nixpkgs.nixlore.dev>
+References: <438246@nixpkgs.nixlore.dev> <438246.rc2313334948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438409#issuecomment-3251039874
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438246#discussion_r2320465416
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin build fix here: https://github.com/NixOS/nixpkgs/pull/439995
+> diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
+> @@ -228,12 +228,12 @@ let
+>  
+>      nativeBuildInputs = [ undmg ];
+>  
+> -    sourceRoot = "Slack.app";
+> +    sourceRoot = ".";
+
+Ok, so basically this change is a no-op then?
