@@ -1,51 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] healthchecks: 3.9 -> 3.11, drop phaer from maintainers
-Date: Wed, 03 Sep 2025 09:52:55 +0000
-Message-ID: <438013.c3248534266@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 10:18:14 +0000
+Message-ID: <438013.merged.1756894694@nixpkgs.nixlore.dev>
 In-Reply-To: <438013@nixpkgs.nixlore.dev>
 References: <438013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438013#issuecomment-3248534266
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438013
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 438013`
-Commit: [`571bba13f7d73d20c9a8c73f166e880c01c02275`](https://github.com/NixOS/nixpkgs/commit/571bba13f7d73d20c9a8c73f166e880c01c02275) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/571bba13f7d73d20c9a8c73f166e880c01c02275..pull/438013/head))
-Merge: [`617fe5b30576991238a6393a13761735ab43c516`](https://github.com/NixOS/nixpkgs/commit/617fe5b30576991238a6393a13761735ab43c516)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17429577452
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- healthchecks
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- healthchecks
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- healthchecks
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- healthchecks
+Merged into master as 0f973abbd1fc85354bcf301d797217dc00d8eaf4.
