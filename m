@@ -1,35 +1,42 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] procps: add missing phase hooks
-Date: Wed, 03 Sep 2025 12:17:57 +0000
-Message-ID: <439832.patch.ec8cebbdc94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] procps: use `systemdLibs`
+Date: Wed, 03 Sep 2025 12:17:58 +0000
+Message-ID: <439832.patch.c6e588c6caf9@nixpkgs.nixlore.dev>
 In-Reply-To: <439832@nixpkgs.nixlore.dev>
 References: <439832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439832/commits/ec8cebbdc94fddab2c7d0a7a5368d14f87aec77f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439832/commits/c6e588c6caf9682f0b8eddedc35b1887210a72d5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/procps-ng/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/procps-ng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index f162cf0cfd00..03ce13abe1bc 100644
+index 03ce13abe1bc..027806f45225 100644
 --- a/pkgs/os-specific/linux/procps-ng/default.nix
 +++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -54,8 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+@@ -8,8 +8,8 @@
  
-   installPhase = lib.optionalString watchOnly ''
-+    runHooks preInstall
-+
-     install -m 0755 -D src/watch $out/bin/watch
-     install -m 0644 -D man/watch.1 $out/share/man/man1/watch.1
-+
-+    runHooks postInstall
-   '';
+   # `ps` with systemd support is able to properly report different
+   # attributes like unit name, so we want to have it on linux.
+-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  systemd,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
++  systemdLibs,
  
-   # no obvious exec in documented arguments; haven't trawled source
+   # procps is mostly Linux-only. Most commands require a running Linux
+   # system (or very similar like that found in Cygwin). The one
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-IocNb+skeK22F85PCaeHrdry0mDFqKp7F9iJqWLF5C4=";
+   };
+ 
+-  buildInputs = [ ncurses ] ++ lib.optionals withSystemd [ systemd ];
++  buildInputs = [ ncurses ] ++ lib.optionals withSystemd [ systemdLibs ];
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
