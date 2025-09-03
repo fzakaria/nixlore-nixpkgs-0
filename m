@@ -1,51 +1,53 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] boehmgc: add initialMarkStackSize overrideable parameter
-Date: Wed, 03 Sep 2025 18:58:59 +0000
-Message-ID: <439943.patch.441705f190fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixDependencies.boehmgc: use overrides to set initialMarkStackSize
+Date: Wed, 03 Sep 2025 18:59:00 +0000
+Message-ID: <439943.patch.021f672ff8c3@nixpkgs.nixlore.dev>
 In-Reply-To: <439943@nixpkgs.nixlore.dev>
 References: <439943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439943/commits/441705f190fd566629133238ab30d2d09e6c83d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439943/commits/021f672ff8c385dd4f798b4b8beeb0ca0fe9efe8
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boehmgc/package.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../package-management/nix/dependencies.nix   | 24 +++++++++----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/bo/boehmgc/package.nix b/pkgs/by-name/bo/boehmgc/package.nix
-index 145c34612b26..5755e462fad4 100644
---- a/pkgs/by-name/bo/boehmgc/package.nix
-+++ b/pkgs/by-name/bo/boehmgc/package.nix
-@@ -7,6 +7,15 @@
-   enableLargeConfig ? false,
-   enableMmap ? true,
-   enableStatic ? false,
-+  # Allows derivation users to increase the initial mark stack size to avoid stack overflows,
-+  # since these inhibit parallel marking (see `GC_mark_some()` in `mark.c`.)
-+  #
-+  # Run Nix with the `GC_PRINT_STATS=1` environment set to check if the mark stack is too small.
-+  # Look for messages such as `Mark stack overflow`, `No room to copy back mark stack`, and
-+  # `Grew mark stack to ... frames`.
-+  #
-+  # If this parameter is set to `null`, the default from upstream is used, which is 4096 as of 8.2.8
-+  initialMarkStackSize ? null,
-   nixVersions,
- }:
+diff --git a/pkgs/tools/package-management/nix/dependencies.nix b/pkgs/tools/package-management/nix/dependencies.nix
+index 82f844f82887..7edd594c487a 100644
+--- a/pkgs/tools/package-management/nix/dependencies.nix
++++ b/pkgs/tools/package-management/nix/dependencies.nix
+@@ -8,19 +8,17 @@ regular@{
  
-@@ -57,7 +66,11 @@ stdenv.mkDerivation (finalAttrs: {
-         "NO_SOFT_VDB"
-       );
- 
--      cflagsExtra = noSoftVDB;
-+      initialMarkStackSizeFlag = lib.optionals (initialMarkStackSize != null) [
-+        "INITIAL_MARK_STACK_SIZE=${toString initialMarkStackSize}"
-+      ];
+ {
+   scopeFunction = scope: {
+-    boehmgc =
+-      (regular.boehmgc.override {
+-        enableLargeConfig = true;
+-      }).overrideAttrs
+-        (attrs: {
+-          # Increase the initial mark stack size to avoid stack
+-          # overflows, since these inhibit parallel marking (see
+-          # GC_mark_some()). To check whether the mark stack is too
+-          # small, run Nix with GC_PRINT_STATS=1 and look for messages
+-          # such as `Mark stack overflow`, `No room to copy back mark
+-          # stack`, and `Grew mark stack to ... frames`.
+-          NIX_CFLAGS_COMPILE = "-DINITIAL_MARK_STACK_SIZE=1048576";
+-        });
++    boehmgc = regular.boehmgc.override {
++      enableLargeConfig = true;
 +
-+      cflagsExtra = noSoftVDB ++ initialMarkStackSizeFlag;
-     in
-     lib.optionals (cflagsExtra != [ ]) [
-       "CFLAGS_EXTRA=${lib.concatMapStringsSep " " defineFlag cflagsExtra}"
++      # Increase the initial mark stack size to avoid stack overflows, since these inhibit parallel
++      # marking (see `GC_mark_some()` in `mark.c`).
++      #
++      # Run Nix with `GC_PRINT_STATS=1` set to see if the mark stack is too small.
++      # Look for messages such as `Mark stack overflow`, `No room to copy back mark stack`, and
++      # `Grew mark stack to ... frames`.
++      initialMarkStackSize = 1048576;
++    };
+ 
+     aws-sdk-cpp =
+       (regular.aws-sdk-cpp.override {
