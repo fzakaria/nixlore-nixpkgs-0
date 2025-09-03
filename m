@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: build with --enable-default-pie configure option
-Date: Wed, 03 Sep 2025 20:49:38 +0000
-Message-ID: <439314.c3250746942@nixpkgs.nixlore.dev>
-In-Reply-To: <439314@nixpkgs.nixlore.dev>
-References: <439314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] k3s: update all packages
+Date: Wed, 03 Sep 2025 21:10:51 +0000
+Message-ID: <439288.c3250818230@nixpkgs.nixlore.dev>
+In-Reply-To: <439288@nixpkgs.nixlore.dev>
+References: <439288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439314#issuecomment-3250746942
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439288#issuecomment-3250818230
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> my only concern being how this might affect more obscure architectures/platforms/stdenvs.
+> Can you rebase?
 
-@risicle do you have an idea of a good set of weird stdenvs to test?
+Done
