@@ -1,29 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysterium-node: init at 1.35.4
-Date: Wed, 03 Sep 2025 18:10:52 +0000
-Message-ID: <439658.rc2319808789@nixpkgs.nixlore.dev>
-In-Reply-To: <439658.patch.efe29d85ea31@nixpkgs.nixlore.dev>
-References: <439658@nixpkgs.nixlore.dev> <439658.patch.efe29d85ea31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_28: 2.28.4 -> 2.28.5
+Date: Wed, 03 Sep 2025 18:11:34 +0000
+Message-ID: <439645.merged.1756923094@nixpkgs.nixlore.dev>
+In-Reply-To: <439645@nixpkgs.nixlore.dev>
+References: <439645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439658#discussion_r2319808789
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439645
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/my/mysterium-node/package.nix b/pkgs/by-name/my/mysterium-node/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "mysterium-node";
-> +  version = "1.35.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mysteriumnetwork";
-> +    repo = "node";
-> +    rev = version;
-
-```suggestion
-    tag = version;
-```
+Merged into master as df976bd993985c1c52b31ecd24e8378eea2f1ece.
