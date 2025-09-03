@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tropf" <tropf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxpy: 1.7.1 -> 1.7.2
-Date: Wed, 03 Sep 2025 22:36:21 +0000
-Message-ID: <436709.merged.1756938981@nixpkgs.nixlore.dev>
-In-Reply-To: <436709@nixpkgs.nixlore.dev>
-References: <436709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4brains: init at 1.1.0
+Date: Wed, 03 Sep 2025 22:38:18 +0000
+Message-ID: <436597.c3251028392@nixpkgs.nixlore.dev>
+In-Reply-To: <436597@nixpkgs.nixlore.dev>
+References: <436597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436709
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436597#issuecomment-3251028392
+X-GitHub-Login: tropf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fc65f41f9d19e0491ad325ce3402b8b09a98c10.
+Had a brief discussion w/ @SuperSandro2000 about patches in-tree vs out-of-tree.
+In favor of maintainability I've moved the patches back in-tree; otherwise any other maintainer would have to copy them back into the tree before doing anything.
+(And their 4K size is not large enough to worry about.)
