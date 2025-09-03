@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: move scripts to separate output
-Date: Wed, 03 Sep 2025 19:36:19 +0000
-Message-ID: <431959.c3250523691@nixpkgs.nixlore.dev>
-In-Reply-To: <431959@nixpkgs.nixlore.dev>
-References: <431959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
+Date: Wed, 03 Sep 2025 20:15:38 +0000
+Message-ID: <431871.merged.1756930538@nixpkgs.nixlore.dev>
+In-Reply-To: <431871@nixpkgs.nixlore.dev>
+References: <431871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431959#issuecomment-3250523691
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a suspicion... `libintl` is provided by `glibc` on linux, while on darwin it is pulled from `gettext`. Probably the best fix is to just ignore the disallowed requisites on darwin until we have a better solution (likely adding a dedicated `lib` output for `gettext`)
+Merged into master as 6cf423db940d739681b9454dbe49c9007822851b.
