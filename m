@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_zulip:_5.12.1_=E2=86=92_5.?= =?utf-8?q?12.2?=
-Date: Wed, 03 Sep 2025 19:22:46 +0000
-Message-ID: <439947@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_zulip:_5.12.1_=E2=86=92_5.12.2?=
+Date: Wed, 03 Sep 2025 19:22:47 +0000
+Message-ID: <439947.patch.ac3330b0265f@nixpkgs.nixlore.dev>
+In-Reply-To: <439947@nixpkgs.nixlore.dev>
+References: <439947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439947/commits/ac3330b0265ff20eb72d259f8a2fecd20bf0295d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #439283.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit a221895f3d93c9b645824b3aaacdd22220d93d9a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/439947
-base-commit: 2b2cd28bd1a55268c18bfcb72e47676893d28c9b
+ pkgs/by-name/zu/zulip/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zu/zulip/package.nix b/pkgs/by-name/zu/zulip/package.nix
+index 0ed9a5429972..c3cc29806fc9 100644
+--- a/pkgs/by-name/zu/zulip/package.nix
++++ b/pkgs/by-name/zu/zulip/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "zulip";
+-  version = "5.12.1";
++  version = "5.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "zulip";
+     repo = "zulip-desktop";
+     tag = "v${version}";
+-    hash = "sha256-YuiPf/ciSm0nBlF8U55EkPSTz+RI148QKOFv6FmYRD0=";
++    hash = "sha256-+OS3Fw4Z1ZOzXou1sK39AUFLI78nUl4UBVYA3SNH7I0=";
+   };
+ 
+-  npmDepsHash = "sha256-RNXhDV0b1FZglIS5UsTn6YboJ4Au1/CZVtRz1BvcP2E=";
++  npmDepsHash = "sha256-5qjBZfl9kse97y5Mru4RF4RLTbojoXeUp84I/bOHEcw=";
+   makeCacheWritable = true;
+ 
+   env = {
