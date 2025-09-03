@@ -1,19 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.30.0 -> 1.32.0
-Date: Wed, 03 Sep 2025 20:18:42 +0000
-Message-ID: <438991.r3182301309@nixpkgs.nixlore.dev>
-In-Reply-To: <438991@nixpkgs.nixlore.dev>
-References: <438991@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: php83Extensions.fileinfo
+Date: Wed, 03 Sep 2025 20:40:52 +0000
+Message-ID: <438882.c3250720272@nixpkgs.nixlore.dev>
+In-Reply-To: <438882@nixpkgs.nixlore.dev>
+References: <438882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438991#pullrequestreview-3182301309
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438882#issuecomment-3250720272
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-wow, they are pumping out releases
-
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+If so, it might be worth filing a bugreport upstream.
