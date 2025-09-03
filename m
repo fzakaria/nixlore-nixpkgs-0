@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/32] azure-cli-extensions.datamigration: 1.0.0b5 -> 1.0.0b6
-Date: Wed, 03 Sep 2025 14:37:22 +0000
-Message-ID: <439875.patch.65a94c208258@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/32] azure-cli-extensions.storage-blob-preview: 1.0.0b1 -> 1.0.0b3
+Date: Wed, 03 Sep 2025 14:37:23 +0000
+Message-ID: <439875.patch.7b340cdb21be@nixpkgs.nixlore.dev>
 In-Reply-To: <439875@nixpkgs.nixlore.dev>
 References: <439875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439875/commits/65a94c208258d568bc1385cb3a2c499e822db12a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439875/commits/7b340cdb21becaaeedee623d3de315313be9d6a1
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index c2fe0226ec06..dad72252781e 100644
+index dad72252781e..d9326731d063 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -323,9 +323,9 @@
+@@ -1016,9 +1016,9 @@
    },
-   "datamigration": {
-     "pname": "datamigration",
--    "version": "1.0.0b5",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/datamigration-1.0.0b5-py3-none-any.whl",
--    "hash": "sha256-0ZcMgeoUIB5M+e3qrdnkerWj5jiRd3SDfyQJKip+SBI=",
-+    "version": "1.0.0b6",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/datamigration-1.0.0b6-py3-none-any.whl",
-+    "hash": "sha256-4YPJCSMBr+10f+FRQtOiqwbhE6POAHpYFQcdESJppzg=",
-     "description": "Microsoft Azure Command-Line Tools DataMigrationManagementClient Extension"
+   "storage-blob-preview": {
+     "pname": "storage-blob-preview",
+-    "version": "1.0.0b1",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_blob_preview-1.0.0b1-py2.py3-none-any.whl",
+-    "hash": "sha256-H/5FHkFlfI8ooiq+44c3HRHO3YDS5Sz8vtCtrAqRe0E=",
++    "version": "1.0.0b3",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_blob_preview-1.0.0b3-py2.py3-none-any.whl",
++    "hash": "sha256-88MkEV7z+bGUJXxv16lu14Xj8uRh2wWTji1O3nswYq8=",
+     "description": "Microsoft Azure Command-Line Tools Storage-blob-preview Extension"
    },
-   "dataprotection": {
+   "storage-discovery": {
