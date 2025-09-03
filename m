@@ -1,133 +1,85 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ahk_x11: 1.0.4-unstable-2025-01-30 -> 1.0.5-unstable-2025-09-04
-Date: Wed, 03 Sep 2025 17:52:56 +0000
-Message-ID: <439928.patch.5d8cb800f4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] crystal_1_11: drop
+Date: Wed, 03 Sep 2025 17:52:57 +0000
+Message-ID: <439928.patch.48c2a4e44078@nixpkgs.nixlore.dev>
 In-Reply-To: <439928@nixpkgs.nixlore.dev>
 References: <439928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439928/commits/5d8cb800f4cbe811e0601d4a5fd3656b92329fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439928/commits/48c2a4e44078ae665aec1eddc0b1f4e562c0e7d1
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ulysses Zhan <UlyssesZhan@gmail.com>
+LLVM 15 is being removed for the 25.11 release.
 ---
- pkgs/by-name/ah/ahk_x11/package.nix | 18 +++++++++++-------
- pkgs/by-name/ah/ahk_x11/shards.nix  | 12 ++++++------
- 2 files changed, 17 insertions(+), 13 deletions(-)
+ pkgs/development/compilers/crystal/default.nix | 15 +--------------
+ pkgs/top-level/aliases.nix                     |  1 +
+ pkgs/top-level/all-packages.nix                |  1 -
+ 3 files changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/ah/ahk_x11/package.nix b/pkgs/by-name/ah/ahk_x11/package.nix
-index f31fe47f1127..1750d7cafdc0 100644
---- a/pkgs/by-name/ah/ahk_x11/package.nix
-+++ b/pkgs/by-name/ah/ahk_x11/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
--  crystal_1_11,
-+  crystal,
-   copyDesktopItems,
-   gtk3,
-   libxkbcommon,
-@@ -11,6 +11,8 @@
-   openbox,
-   xvfb-run,
-   xdotool,
-+  nix-update-script,
-+  versionCheckHook,
- 
-   buildDevTarget ? false, # the dev version prints debug info
- }:
-@@ -18,7 +20,7 @@
- # NOTICE: AHK_X11 from this package does not support compiling scripts into portable executables.
- let
-   pname = "ahk_x11";
--  version = "1.0.4-unstable-2025-01-30"; # 1.0.4 cannot build on Crystal 1.12 or below.
-+  version = "1.0.5-unstable-2025-09-04";
- 
-   inherit (xorg)
-     libXinerama
-@@ -27,9 +29,6 @@ let
-     libXi
-     ;
- 
--  # See upstream README. Crystal 1.11 or below is needed to work around phil294/AHK_X11#89.
--  crystal = crystal_1_11;
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 4d85f7b815c3..367a08aa87cb 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -16,7 +16,6 @@
+   libxml2,
+   libyaml,
+   libffi,
+-  llvmPackages_15,
+   llvmPackages_19,
+   llvmPackages_20,
+   llvmPackages_21,
+@@ -170,11 +169,7 @@ let
+         export threads=$NIX_BUILD_CORES
+         export CRYSTAL_CACHE_DIR=$TMP
+         export MACOSX_DEPLOYMENT_TARGET=10.11
 -
- in
- crystal.buildCrystalPackage {
-   inherit pname version;
-@@ -37,8 +36,8 @@ crystal.buildCrystalPackage {
-   src = fetchFromGitHub {
-     owner = "phil294";
-     repo = "AHK_X11";
--    rev = "66eb5208d95f4239822053c7d35f32bc62d57573"; # tag = version;
--    hash = "sha256-KzD5ExYPRYgsYO+/hlnoQpBJwokjaK5lYL2kobI2XQ0=";
-+    rev = "f5375887dec3953c4cb3d78271821645bc3840f2";
-+    hash = "sha256-GTcbwCVWnC+KP2qLArEUIUMs5S0vpkA4gJHQpWP1TNg=";
-     fetchSubmodules = true;
+-        # Available since 1.13.0 https://github.com/crystal-lang/crystal/pull/14574
+-        if [[ -f src/SOURCE_DATE_EPOCH ]]; then
+-          export SOURCE_DATE_EPOCH="$(<src/SOURCE_DATE_EPOCH)"
+-        fi
++        export SOURCE_DATE_EPOCH="$(<src/SOURCE_DATE_EPOCH)"
+       '';
+ 
+       strictDeps = true;
+@@ -298,14 +293,6 @@ rec {
+     };
    };
  
-@@ -100,6 +99,11 @@ crystal.buildCrystalPackage {
-   # I don't know how to fix it for xvfb and openbox.
-   doCheck = false;
+-  # When removing this version, also remove checks for src/SOURCE_DATE_EPOCH existence
+-  crystal_1_11 = generic {
+-    version = "1.11.2";
+-    sha256 = "sha256-BBEDWqFtmFUNj0kuGBzv71YHO3KjxV4d2ySTCD4HhLc=";
+-    binary = binaryCrystal_1_10;
+-    llvmPackages = llvmPackages_15;
+-  };
+-
+   crystal_1_14 = generic {
+     version = "1.14.1";
+     sha256 = "sha256-cQWK92BfksOW8GmoXn4BmPGJ7CLyLAeKccOffQMh5UU=";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 217b22bcb254..790d34557566 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -652,6 +652,7 @@ mapAliases {
+   crystal_1_7 = throw "'crystal_1_7' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
+   crystal_1_8 = throw "'crystal_1_8' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
+   crystal_1_9 = throw "'crystal_1_9' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
++  crystal_1_11 = throw "'crystal_1_11' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-09-04
+   crystal_1_12 = throw "'crystal_1_12' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-19
+   clash-geoip = throw "'clash-geoip' has been removed. Consider using 'dbip-country-lite' instead."; # added 2024-10-19
+   clash-verge = throw "'clash-verge' has been removed, as it was broken and unmaintained. Consider using 'clash-verge-rev' or 'clash-nyanpasu' instead"; # Added 2024-09-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 49ce7b0dea97..56cf0a515911 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4720,7 +4720,6 @@ with pkgs;
+   corretto21 = javaPackages.compiler.corretto21;
  
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "AutoHotkey for X11";
-     homepage = "https://phil294.github.io/AHK_X11";
-diff --git a/pkgs/by-name/ah/ahk_x11/shards.nix b/pkgs/by-name/ah/ahk_x11/shards.nix
-index ade3b370c53b..d7e82bf7b980 100644
---- a/pkgs/by-name/ah/ahk_x11/shards.nix
-+++ b/pkgs/by-name/ah/ahk_x11/shards.nix
-@@ -6,17 +6,17 @@
-   };
-   cron_parser = {
-     url = "https://github.com/kostya/cron_parser.git";
--    tag = "v0.4.0";
-+    rev = "v0.4.0";
-     sha256 = "17fgg2nvyx99v05l10h6cnxfr7swz8yaxhmnk4l47kg2spi8w90a";
-   };
-   future = {
-     url = "https://github.com/crystal-community/future.cr.git";
--    tag = "v1.0.0";
-+    rev = "v1.0.0";
-     sha256 = "1mji2djkrf4vxgs432kgkzxx54ybzk636789k2vsws3sf14l74i8";
-   };
-   gi-crystal = {
-     url = "https://github.com/hugopl/gi-crystal.git";
--    tag = "v0.22.1";
-+    rev = "v0.22.1";
-     sha256 = "1bwsr5i6cmvnc72qdnmq4v6grif1hahrc7s6js2ivdrfix72flyg";
-   };
-   gtk3 = {
-@@ -26,7 +26,7 @@
-   };
-   harfbuzz = {
-     url = "https://github.com/hugopl/harfbuzz.cr.git";
--    tag = "v0.2.0";
-+    rev = "v0.2.0";
-     sha256 = "06wgqxwyib5416yp53j2iwcbr3bl4jjxb1flm7z103l365par694";
-   };
-   notify = {
-@@ -36,12 +36,12 @@
-   };
-   pango = {
-     url = "https://github.com/hugopl/pango.cr.git";
--    tag = "v0.3.1";
-+    rev = "v0.3.1";
-     sha256 = "0xlf127flimnll875mcq92q7xsi975rrgdpcpmnrwllhdhfx9qmv";
-   };
-   tasker = {
-     url = "https://github.com/spider-gazelle/tasker.git";
--    tag = "v2.1.4";
-+    rev = "v2.1.4";
-     sha256 = "0254sl279nrw5nz43dz5gm89ah1zrw5bvxfma81navpx5gfg9pyb";
-   };
-   x11 = {
+   inherit (callPackage ../development/compilers/crystal { })
+-    crystal_1_11
+     crystal_1_14
+     crystal_1_15
+     crystal_1_16
