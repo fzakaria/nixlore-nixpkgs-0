@@ -1,67 +1,60 @@
-From: =?utf-8?q?Alexandru_Scvor=C8=9Bov?= <code@scvalex.net>
+From: "jasonxue1" <jasonxue1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 1.3.0->1.4.1
-Date: Wed, 03 Sep 2025 17:11:33 +0000
-Message-ID: <439912.patch.0c9b2d0bc766@nixpkgs.nixlore.dev>
-In-Reply-To: <439912@nixpkgs.nixlore.dev>
-References: <439912@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_codex_0.27.0_=E2=86=92_0.29.0?=
+Date: Wed, 03 Sep 2025 17:11:48 +0000
+Message-ID: <439913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439912/commits/0c9b2d0bc766ed055a3ad2cbe44d856b695168c2
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439913
+X-GitHub-Login: jasonxue1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-tuwunel/doctest-fix.patch | 13 +++++++++++++
- pkgs/by-name/ma/matrix-tuwunel/package.nix       | 10 +++++++---
- 2 files changed, 20 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ma/matrix-tuwunel/doctest-fix.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/doctest-fix.patch b/pkgs/by-name/ma/matrix-tuwunel/doctest-fix.patch
-new file mode 100644
-index 000000000000..18c47bdde3e3
---- /dev/null
-+++ b/pkgs/by-name/ma/matrix-tuwunel/doctest-fix.patch
-@@ -0,0 +1,13 @@
-+diff --git i/src/core/utils/debug.rs w/src/core/utils/debug.rs
-+index 31163a54..859dd9a9 100644
-+--- i/src/core/utils/debug.rs
-++++ w/src/core/utils/debug.rs
-+@@ -28,7 +28,7 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+ /// use tuwunel_core::utils::debug::slice_truncated;
-+ ///
-+ /// #[tracing::instrument(fields(foos = slice_truncated(foos, 42)))]
-+-/// fn bar(foos: &[&str]);
-++/// fn bar(foos: &[&str]) { }
-+ /// ```
-+ pub fn slice_truncated<T: fmt::Debug>(
-+ 	slice: &[T],
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index f51d689da539..d997594e2435 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -85,16 +85,20 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "1.3.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RuvGoXe/O48mQ4/rN+fh2N1NZ4uhvdtI1q4tRM/bRSE=";
-+    hash = "sha256-41oQfqdsHjm3fBaG+y+Q7eru7LzSIwOc6K5A29Jmt2c=";
-   };
- 
--  cargoHash = "sha256-LwVJe9EqBT7x7eBTzvo4Lu1geNI7CWpsIDNWL8AAg+U=";
-+  cargoHash = "sha256-bTLKsWsma+a4ZD5ujJJ0xYvk769umIsTNE21KUTJj0U=";
-+
-+  patches = [
-+    ./doctest-fix.patch
-+  ];
- 
-   nativeBuildInputs = [
-     pkg-config
+- Unstable (25.11)
+
+### Package name
+
+codex
+
+### Upstream version
+
+0.29.0
+
+### Nixpkgs version
+
+0.27.0
+
+### Changelog
+
+https://github.com/openai/codex/releases/tag/rust-v0.29.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@malob @delafthi
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/439913
