@@ -1,48 +1,25 @@
-From: "0qln" <0qln@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nuget-to-json: cannot handle custom feeds
-Date: Wed, 03 Sep 2025 10:07:54 +0000
-Message-ID: <439338.c3248589401@nixpkgs.nixlore.dev>
-In-Reply-To: <439338@nixpkgs.nixlore.dev>
-References: <439338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] azure-cli: 2.75.0 -> 2.77.0
+Date: Wed, 03 Sep 2025 10:24:19 +0000
+Message-ID: <439522.rc2318523831@nixpkgs.nixlore.dev>
+In-Reply-To: <439522.rc2317907290@nixpkgs.nixlore.dev>
+References: <439522@nixpkgs.nixlore.dev> <439522.rc2317907290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439338#issuecomment-3248589401
-X-GitHub-Login: 0qln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439522#discussion_r2318523831
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I have executed the nuget-to-json command from a different cwd now, and I get a different error:
-```
-curl: (22) The requested URL returned error: 401
-```
+> diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+> @@ -138,6 +139,37 @@ let
+>          done
+>        '';
+>    };
+> +
+> +  azure-mgmt-resource-all = py.pkgs.buildPythonPackage {
 
-I have edited the for loop at line 32 now:
-```
-for index in "${sources[@]}"; do
-    if [[ -d "$index" ]]; then
-        continue
-    fi
+I'm not sure if it makes sense as a general package, but maybe it does? There is likely a cleaner solution that this somewhere.
 
-    remote_sources+=("$index")
-
-    echo "run curl: $index"
-    base_address=$(
-        curl --compressed --netrc-optional -fsSL "$index" |
-            jq -r '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"'
-    )
-    if [[ ! "$base_address" == */ ]]; then
-        base_address="$base_address/"
-    fi
-    base_addresses[$index]="$base_address"
-done
-```
-
-output:
-```
-run curl: https://api.nuget.org/v3/index.json
-run curl: https://pkgs.dev.azure.com/unicornde/_packaging/unicornde/nuget/v3/index.json
-curl: (22) The requested URL returned error: 401
-```
-
-so my guess is that nuget-to-json is having problems with the azure authentication? at least that would explain why it works for "nuget.bepinex.dev" and not for "pkgs.dev.azure.com"
+I'll add a comment at least.
