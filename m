@@ -1,18 +1,15 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
-Date: Wed, 03 Sep 2025 17:24:38 +0000
-Message-ID: <439871.c3250128955@nixpkgs.nixlore.dev>
-In-Reply-To: <439871@nixpkgs.nixlore.dev>
-References: <439871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smtp4dev: 3.8.6 -> 3.9.0, add version check
+Date: Wed, 03 Sep 2025 17:24:43 +0000
+Message-ID: <439599.merged.1756920283@nixpkgs.nixlore.dev>
+In-Reply-To: <439599@nixpkgs.nixlore.dev>
+References: <439599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#issuecomment-3250128955
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439599
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d prefer to wait a little while so the plugins have time to update, and we won’t need to mark them all as broken.
-
-This PR could also include plugin updates.
-See comment above nushell version.
+Merged into master as aab3b0a74f1ae719005419101e08cae4e94e9bb5.
