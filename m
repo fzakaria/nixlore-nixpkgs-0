@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] php84: 8.4.11 -> 8.4.12
-Date: Wed, 03 Sep 2025 22:07:46 +0000
-Message-ID: <440000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php84: 8.4.11 -> 8.4.12
+Date: Wed, 03 Sep 2025 22:07:47 +0000
+Message-ID: <440000.patch.b791e737f4a8@nixpkgs.nixlore.dev>
+In-Reply-To: <440000@nixpkgs.nixlore.dev>
+References: <440000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440000/commits/b791e737f4a88ab10253f01f582f51e00d9857b8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #438883.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.4.12
+(cherry picked from commit 459de06328ab03b0e36241e1797dada3bb529e7a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/440000
-base-commit: debc5f2cfc2e939a19ecca6f676208e2437c9ddd
+ pkgs/development/interpreters/php/8.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/8.4.nix b/pkgs/development/interpreters/php/8.4.nix
+index 1591c2c5aad9..3f45bf634d80 100644
+--- a/pkgs/development/interpreters/php/8.4.nix
++++ b/pkgs/development/interpreters/php/8.4.nix
+@@ -4,8 +4,8 @@ let
+   base = callPackage ./generic.nix (
+     _args
+     // {
+-      version = "8.4.11";
+-      hash = "sha256-LDnHW1TfibARlbcq0O4fzUkMcdsYvFK81h+y/7V7Jvo=";
++      version = "8.4.12";
++      hash = "sha256-Lr1TgusJDWAwh9pkntId5ksHlha8mgKrvFMribF+NGg=";
+     }
+   );
+ in
