@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchmetrics: 1.8.1 -> 1.8.2
-Date: Wed, 03 Sep 2025 14:28:29 +0000
-Message-ID: <439862.c3249502730@nixpkgs.nixlore.dev>
-In-Reply-To: <439862@nixpkgs.nixlore.dev>
-References: <439862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stamina: fix build, add missing test dependency
+Date: Wed, 03 Sep 2025 14:29:08 +0000
+Message-ID: <439866.c3249505290@nixpkgs.nixlore.dev>
+In-Reply-To: <439866@nixpkgs.nixlore.dev>
+References: <439866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439862#issuecomment-3249502730
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439866#issuecomment-3249505290
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,45 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439862`
-Commit: `6895ccd6169c96959655839dd9fc76d9d5a9aea2`
+Command: `nixpkgs-review pr 439866 --extra-nixpkgs-config '{  }'`
+Commit: `531d55515d6ddbe698bc1bd3ae5f80eb5dd95aed`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 34 packages built:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.fastmri
-- python312Packages.fastmri.dist
-- python312Packages.finetuning-scheduler
-- python312Packages.finetuning-scheduler.dist
-- python312Packages.gluonts
-- python312Packages.gluonts.dist
-- python312Packages.lightning
-- python312Packages.lightning.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.lightning
-- python313Packages.lightning.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.torchmetrics
-- python313Packages.torchmetrics.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+- python312Packages.stamina
+- python312Packages.stamina.dist
+- python313Packages.stamina
+- python313Packages.stamina.dist
