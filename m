@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opera: init at 121.0.5600.50
-Date: Wed, 03 Sep 2025 09:41:32 +0000
-Message-ID: <439788.rc2318403470@nixpkgs.nixlore.dev>
-In-Reply-To: <439788.patch.513c4f61b0db@nixpkgs.nixlore.dev>
-References: <439788@nixpkgs.nixlore.dev> <439788.patch.513c4f61b0db@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 09:41:57 +0000
+Message-ID: <439788.c3248498224@nixpkgs.nixlore.dev>
+In-Reply-To: <439788@nixpkgs.nixlore.dev>
+References: <439788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439788#discussion_r2318403470
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439788#issuecomment-3248498224
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opera/package.nix b/pkgs/by-name/op/opera/package.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +    homepage = "https://www.opera.com";
-> +    description = "Faster, safer and smarter web browser";
-> +    platforms = [ "x86_64-linux" ];
-> +    license = licenses.unfree;
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    maintainers = with maintainers; [ vunnyso ];
-> +  };
-> +}
-
-```suggestion
-})
-```
+The browser is a security-related package. I don’t think this browser meets the requirement for timely updates as outlined in https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package . I suggest closing this PR.
