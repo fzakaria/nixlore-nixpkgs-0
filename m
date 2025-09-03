@@ -1,33 +1,55 @@
-From: "Frede Braendstrup" <frederikbraendstrup@gmail.com>
+From: "rafalb8" <rafalb8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.perfanno-nvim: remove gperf dependency
-Date: Wed, 03 Sep 2025 07:01:13 +0000
-Message-ID: <439772.patch.c9e5d6c3d8ce@nixpkgs.nixlore.dev>
-In-Reply-To: <439772@nixpkgs.nixlore.dev>
-References: <439772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vintagestory: add vsmodinstall-handler
+Date: Wed, 03 Sep 2025 07:09:47 +0000
+Message-ID: <439773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439772/commits/c9e5d6c3d8ce34f7086808d24f010cec64c8fe04
-X-GitHub-Login: FredeHoey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439773
+X-GitHub-Login: rafalb8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gperf is not a hard dependency, and it would be incorrect to require
-gperf be installed via nix on a non nixos system.
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 --
- 1 file changed, 2 deletions(-)
+Added desktop entry for Vintage Story 1-click Mod Install Handler, based on [Vintage Story - AUR](https://aur.archlinux.org/packages/vintagestory).
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index a6b3d06c1468..55e24275b3ce 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2910,8 +2910,6 @@ assertNoAdditions {
-   });
- 
-   perfanno-nvim = super.perfanno-nvim.overrideAttrs (old: {
--    dependencies = [ gperf ];
--
-     meta = old.meta // {
-       maintainers = with lib.maintainers; [ fredeb ];
-     };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439773
+base-commit: ab3a78d536c55f00966811ffffd8a87b74159f18
