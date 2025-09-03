@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "geodic" <th3geodic@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdin-cli: 4.10.0 -> 4.11.0
+Subject: [PATCH 1/2] maintainers: add geodic
 Date: Wed, 03 Sep 2025 11:27:08 +0000
-Message-ID: <439817.patch.bfccd78e36fe@nixpkgs.nixlore.dev>
-In-Reply-To: <439817@nixpkgs.nixlore.dev>
-References: <439817@nixpkgs.nixlore.dev>
+Message-ID: <439818.patch.cbba9e0b9fa3@nixpkgs.nixlore.dev>
+In-Reply-To: <439818@nixpkgs.nixlore.dev>
+References: <439818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439817/commits/bfccd78e36fe03c2e2463e8c799862d931d71665
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439818/commits/cbba9e0b9fa33aed8a1f22daf05cf476b26b6aba
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 990383a00eea7ca96baf25f3687cd5e17b40143e)
+(cherry picked from commit 6fd17cd59ca8249bdf5766197e48001cbe5776db)
 ---
- pkgs/by-name/cr/crowdin-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/cr/crowdin-cli/package.nix b/pkgs/by-name/cr/crowdin-cli/package.nix
-index b598c38674be..9f50efe6b9a7 100644
---- a/pkgs/by-name/cr/crowdin-cli/package.nix
-+++ b/pkgs/by-name/cr/crowdin-cli/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "crowdin-cli";
--  version = "4.10.0";
-+  version = "4.11.0";
- 
-   src = fetchurl {
-     url = "https://github.com/crowdin/crowdin-cli/releases/download/${finalAttrs.version}/crowdin-cli.zip";
--    hash = "sha256-xvDF9vptkGXkPSHntPrNX0Z4pYmS6Bu4jEswTk/4uhE=";
-+    hash = "sha256-5nQq/p6Zd/CC9Qqwwxk3Cu3CoCL2eNgNGHVC3pRGnVI=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c841ad38cbc9..fb8f13dd9491 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9604,6 +9604,13 @@
+     githubId = 6905586;
+     keys = [ { fingerprint = "386E D1BF 848A BB4A 6B4A  3C45 FC83 907C 125B C2BC"; } ];
    };
- 
-   nativeBuildInputs = [
++  geodic = {
++    name = "geodic";
++    email = "th3geodic@proton.me";
++    matrix = "@geodic:matrix.org";
++    github = "geodic";
++    githubId = 64704703;
++  };
+   geoffreyfrogeye = {
+     name = "Geoffrey Frogeye";
+     email = "geoffrey@frogeye.fr";
