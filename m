@@ -1,61 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: rofi 1.7.9.1 -> 2.0.0
-Date: Wed, 03 Sep 2025 11:17:55 +0000
-Message-ID: <439814@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pgcli
+Date: Wed, 03 Sep 2025 11:18:45 +0000
+Message-ID: <439812.c3248816813@nixpkgs.nixlore.dev>
+In-Reply-To: <439812@nixpkgs.nixlore.dev>
+References: <439812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439814
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439812#issuecomment-3248816813
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.11)
-
-### Package name
-
-rofi
-
-### Upstream version
-
-2.0.0
-
-### Nixpkgs version
-
-1.7.9.1
-
-### Changelog
-
-https://github.com/davatorium/rofi/releases/tag/2.0.0
-
-### Additional context
-
-- Wayland support added
-- autotools build support removed
-
-### Notify maintainers
-
-@bew 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/439814
+Workaround is to override the package to set `doCheck` to false.
