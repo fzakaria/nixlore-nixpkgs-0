@@ -1,41 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] catch2_3: 3.9.1 -> 3.10.0
-Date: Wed, 03 Sep 2025 21:47:24 +0000
-Message-ID: <439991.patch.800d264bed4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] catch2_3: add spdlog to passthru.tests
+Date: Wed, 03 Sep 2025 21:47:25 +0000
+Message-ID: <439991.patch.7c2b1111657f@nixpkgs.nixlore.dev>
 In-Reply-To: <439991@nixpkgs.nixlore.dev>
 References: <439991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439991/commits/800d264bed4ea94235d0de1e205768fe15fb83f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439991/commits/7c2b1111657f951ce551fd69473bd9c3d9ad0682
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/catchorg/Catch2/compare/v3.9.1...v3.10.0
-
-Changelog: https://github.com/catchorg/Catch2/blob/v3.10.0/docs/release-notes.md
+see https://github.com/NixOS/nixpkgs/pull/435366#issuecomment-3255581683
 ---
- pkgs/by-name/ca/catch2_3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/catch2_3/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ca/catch2_3/package.nix b/pkgs/by-name/ca/catch2_3/package.nix
-index 7bc475e22559..9723df51be9a 100644
+index 9723df51be9a..58cb11c64144 100644
 --- a/pkgs/by-name/ca/catch2_3/package.nix
 +++ b/pkgs/by-name/ca/catch2_3/package.nix
-@@ -8,13 +8,13 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   python3,
++  spdlog,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "catch2";
--  version = "3.9.1";
-+  version = "3.10.0";
+@@ -55,6 +56,10 @@ stdenv.mkDerivation rec {
+     python3
+   ];
  
-   src = fetchFromGitHub {
-     owner = "catchorg";
-     repo = "Catch2";
-     tag = "v${version}";
--    hash = "sha256-mkNdjbnSf8bprZ9QMYTlfMM4KBPH0v7njWzqUF/jk84=";
-+    hash = "sha256-eeqqzHMeXLRiXzbY+ay8gJ/YDuxDj3f6+d6eXA1uZHE=";
-   };
- 
-   postPatch = ''
++  passthru.tests = {
++    inherit spdlog;
++  };
++
+   meta = {
+     description = "Modern, C++-native, test framework for unit-tests";
+     homepage = "https://github.com/catchorg/Catch2";
