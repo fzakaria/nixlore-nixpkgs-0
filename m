@@ -1,15 +1,26 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Contracts RFC 189
-Date: Tue, 02 Sep 2025 16:41:11 +0000
-Message-ID: <432529.c3246064216@nixpkgs.nixlore.dev>
-In-Reply-To: <432529@nixpkgs.nixlore.dev>
-References: <432529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nfs-ganesha: Build with Ceph and DBus support
+Date: Wed, 03 Sep 2025 08:36:58 +0000
+Message-ID: <432492.rc2318220847@nixpkgs.nixlore.dev>
+In-Reply-To: <432492.patch.49abca3fdee3@nixpkgs.nixlore.dev>
+References: <432492@nixpkgs.nixlore.dev> <432492.patch.49abca3fdee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#issuecomment-3246064216
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432492#discussion_r2318220847
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-given @roberth mentioned the idea of combining them at #428084, perhaps they'd be in a better position to comment on how they envisioned it.
+> diff --git a/pkgs/by-name/nf/nfs-ganesha/package.nix b/pkgs/by-name/nf/nfs-ganesha/package.nix
+> @@ -52,7 +70,8 @@ stdenv.mkDerivation rec {
+>      bison
+>      flex
+>      sphinx
+> -  ];
+> +  ]
+> +  ++ lib.optional useDbus dbus.dev;
+
+```suggestion
+  ++ lib.optional useDbus dbus;
+```
