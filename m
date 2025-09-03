@@ -1,40 +1,32 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slint-viewer: 1.12.1 -> 1.13.0
-Date: Wed, 03 Sep 2025 15:31:50 +0000
-Message-ID: <439892.patch.8fa3ca887fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <439892@nixpkgs.nixlore.dev>
-References: <439892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cflib: unbreak, relax build dep
+Date: Wed, 03 Sep 2025 15:33:21 +0000
+Message-ID: <439883.c3249749548@nixpkgs.nixlore.dev>
+In-Reply-To: <439883@nixpkgs.nixlore.dev>
+References: <439883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439892/commits/8fa3ca887fc02354ba30333c369207b5a9ee1aef
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439883#issuecomment-3249749548
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slint-viewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```diff
+diff --git a/pkgs/by-name/cf/cfclient/package.nix b/pkgs/by-name/cf/cfclient/package.nix
+index d744757fe5d5..4645786cb68c 100644
+--- a/pkgs/by-name/cf/cfclient/package.nix
++++ b/pkgs/by-name/cf/cfclient/package.nix
+@@ -38,6 +38,7 @@ python3Packages.buildPythonApplication rec {
+     "numpy"
+     "pyqt6"
+     "vispy"
++    "pyzmq"
+   ];
+ 
+   dependencies = with python3Packages; [
+-- 
+2.50.1
+```
 
-diff --git a/pkgs/by-name/sl/slint-viewer/package.nix b/pkgs/by-name/sl/slint-viewer/package.nix
-index 1f5a2fa7703d..b38ca14ca7e6 100644
---- a/pkgs/by-name/sl/slint-viewer/package.nix
-+++ b/pkgs/by-name/sl/slint-viewer/package.nix
-@@ -9,14 +9,14 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "slint-viewer";
--  version = "1.12.1";
-+  version = "1.13.0";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-xto9oj4ObRxXT29Qi+6HMnVvu0qK+RkTgTm7xlHOk3w=";
-+    hash = "sha256-KasOZia9bIgMi+haXYMbu+fRrM5ZLtaC4rwHZEQOtcY=";
-   };
- 
--  cargoHash = "sha256-xcWVkZu4AMTnp6E3JqquDVJ+/gKr7T2Csq5KDHN64nA=";
-+  cargoHash = "sha256-0NuwxRR2BrA9j0uKYfDVFyDZEtx1byRVnLB3TZbAAP0=";
- 
-   buildInputs = [
-     qt6.qtbase
+is also needed to get the client to build also.
