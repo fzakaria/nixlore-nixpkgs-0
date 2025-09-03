@@ -1,17 +1,29 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nushell: 0.106.1 -> 0.107.0, nushellPlugins.*: update
-Date: Wed, 03 Sep 2025 18:13:43 +0000
-Message-ID: <439871.c3250268675@nixpkgs.nixlore.dev>
-In-Reply-To: <439871@nixpkgs.nixlore.dev>
-References: <439871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beammp-launcher: init at 2.7.0
+Date: Wed, 03 Sep 2025 18:15:11 +0000
+Message-ID: <439559.rc2319817192@nixpkgs.nixlore.dev>
+In-Reply-To: <439559.patch.65f42173f170@nixpkgs.nixlore.dev>
+References: <439559@nixpkgs.nixlore.dev> <439559.patch.65f42173f170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439871#issuecomment-3250268675
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#discussion_r2319817192
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could decide to patch them. Trivial when only a version bump is needed and could be automated. 
+> diff --git a/pkgs/by-name/be/beammp-launcher/package.nix b/pkgs/by-name/be/beammp-launcher/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +
+> +    cmake
+> +    curl
+> +    httplib
+> +    nlohmann_json
+> +    openssl
 
-But for now, maybe wait a week or two.
+some of these probably need to go in `buildInputs` instead.
+
+I recommend enabling `strictDeps = true;` and finagling with the position of each input until it builds.
