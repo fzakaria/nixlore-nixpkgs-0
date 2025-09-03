@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "caffineehacker" <caffineehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixVersions.nix_2_31: init at 2.31.0
-Date: Wed, 03 Sep 2025 16:23:01 +0000
-Message-ID: <437584.rc2319489036@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 16:35:07 +0000
+Message-ID: <437584.rc2319516308@nixpkgs.nixlore.dev>
 In-Reply-To: <437584.rc2319480377@nixpkgs.nixlore.dev>
 References: <437584@nixpkgs.nixlore.dev> <437584.rc2319480377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584#discussion_r2319489036
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437584#discussion_r2319516308
+X-GitHub-Login: caffineehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # stack`, and `Grew mark stack to ... frames`.
 > +          NIX_CFLAGS_COMPILE = "-DINITIAL_MARK_STACK_SIZE=1048576";
 
-I cherry-picked the upstream commit but I agree that we should not use overrideAttrs (and ideally not use overrides) here.
+Thanks for the quick response! I don't have time at the moment to create a PR, but will do so tonight (just to use env. for now, not avoiding overrideAttrs overall) if no one else gets to it first.
