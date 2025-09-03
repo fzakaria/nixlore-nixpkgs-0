@@ -1,53 +1,66 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] semtools: init at 1.2.0
-Date: Wed, 03 Sep 2025 10:52:44 +0000
-Message-ID: <439804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] semtools: init at 1.2.0
+Date: Wed, 03 Sep 2025 10:52:45 +0000
+Message-ID: <439804.patch.fcea3563e6d7@nixpkgs.nixlore.dev>
+In-Reply-To: <439804@nixpkgs.nixlore.dev>
+References: <439804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439804/commits/fcea3563e6d7f0cd60eebd698408c8c443e1fc53
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/se/semtools/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/se/semtools/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439804
-base-commit: 2906e0d47ca316b289987c9a4d45e5dadf8a0cc0
+diff --git a/pkgs/by-name/se/semtools/package.nix b/pkgs/by-name/se/semtools/package.nix
+new file mode 100644
+index 000000000000..01d6722dd0da
+--- /dev/null
++++ b/pkgs/by-name/se/semtools/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  openssl,
++  pkg-config,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "semtools";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "run-llama";
++    repo = "semtools";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wpOKEESM3uG9m/EqWnF2uXITbrwIhwe2MSA0FN7Fu+w=";
++  };
++
++  cargoHash = "sha256-irLhwlNnB3G63WUGV2wo+LQGQgNHYzu/vb/RM/G6Fdc=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
++
++  checkFlags = lib.optionals (stdenv.hostPlatform.system == "x86_64-darwin") [
++    # https://github.com/run-llama/semtools/issues/17
++    "--skip=tests::test_search_result_context_calculation"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Semantic search and document parsing tools for the command line";
++    homepage = "https://github.com/run-llama/semtools";
++    changelog = "https://github.com/run-llama/semtools/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.amadejkastelic ];
++  };
++})
