@@ -1,17 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymatgen: add moyopy dependency
-Date: Wed, 03 Sep 2025 15:04:22 +0000
-Message-ID: <439861.r3181111712@nixpkgs.nixlore.dev>
-In-Reply-To: <439861@nixpkgs.nixlore.dev>
-References: <439861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudcheck: unbreak, relax build dep
+Date: Wed, 03 Sep 2025 15:04:36 +0000
+Message-ID: <439880.c3249641187@nixpkgs.nixlore.dev>
+In-Reply-To: <439880@nixpkgs.nixlore.dev>
+References: <439880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439861#pullrequestreview-3181111712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439880#issuecomment-3249641187
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439880 --extra-nixpkgs-config '{  }'`
+Commit: `b74104ba5a0185622dad5a03967ba57202322158`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cloudcheck (python313Packages.cloudcheck)
+- cloudcheck.dist (python313Packages.cloudcheck.dist)
+- python312Packages.cloudcheck
+- python312Packages.cloudcheck.dist
