@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresolv: 3.16.5 -> 3.17.0
-Date: Tue, 02 Sep 2025 23:11:01 +0000
-Message-ID: <426835.merged.1756854661@nixpkgs.nixlore.dev>
-In-Reply-To: <426835@nixpkgs.nixlore.dev>
-References: <426835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.systemtap: 5.2 -> 5.3
+Date: Wed, 03 Sep 2025 12:17:13 +0000
+Message-ID: <426769.merged.1756901833@nixpkgs.nixlore.dev>
+In-Reply-To: <426769@nixpkgs.nixlore.dev>
+References: <426769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426835
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d2c87a04d6a4e7261a5c396e1b77e32e235dab57.
+Merged into staging as 6b4399190a05a9830f302ce3d5a3688c8fd42eea.
