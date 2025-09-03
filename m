@@ -1,15 +1,15 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.55 -> 0.16.57
-Date: Wed, 03 Sep 2025 01:21:07 +0000
-Message-ID: <439633.c3247347474@nixpkgs.nixlore.dev>
-In-Reply-To: <439633@nixpkgs.nixlore.dev>
-References: <439633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 0.9.5 -> 0.9.8
+Date: Wed, 03 Sep 2025 01:21:11 +0000
+Message-ID: <439611.c3247347711@nixpkgs.nixlore.dev>
+In-Reply-To: <439611@nixpkgs.nixlore.dev>
+References: <439611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439633#issuecomment-3247347474
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439611#issuecomment-3247347711
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nwjsmith - I'm puzzled why the merge bot never recognises your merge commands. Do you have any guesses why?
+@NixOS/nixpkgs-merge-bot merge
