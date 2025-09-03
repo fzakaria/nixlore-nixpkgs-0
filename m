@@ -1,40 +1,40 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libdnf: use util-linux instead of libsmartcols
-Date: Wed, 03 Sep 2025 20:28:25 +0000
-Message-ID: <439967.patch.dbb2c294eecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] microdnf: use util-linux instead of libsmartcols
+Date: Wed, 03 Sep 2025 20:28:26 +0000
+Message-ID: <439967.patch.f79c7f1f5783@nixpkgs.nixlore.dev>
 In-Reply-To: <439967@nixpkgs.nixlore.dev>
 References: <439967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439967/commits/dbb2c294eecf29f842b6d5d64fb063d6588e72d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439967/commits/f79c7f1f5783474df1248d296ba79b7087089852
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libdnf/package.nix | 4 ++--
+ pkgs/by-name/mi/microdnf/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdnf/package.nix b/pkgs/by-name/li/libdnf/package.nix
-index 37a904e477af..300593dbc6f6 100644
---- a/pkgs/by-name/li/libdnf/package.nix
-+++ b/pkgs/by-name/li/libdnf/package.nix
-@@ -10,7 +10,7 @@
-   check,
-   json_c,
-   libmodulemd,
+diff --git a/pkgs/by-name/mi/microdnf/package.nix b/pkgs/by-name/mi/microdnf/package.nix
+index db9d8910f39f..989eeeed5cbf 100644
+--- a/pkgs/by-name/mi/microdnf/package.nix
++++ b/pkgs/by-name/mi/microdnf/package.nix
+@@ -8,7 +8,7 @@
+   pkg-config,
+   glib,
+   libpeas,
 -  libsmartcols,
 +  util-linux,
-   sqlite,
-   librepo,
-   libyaml,
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-     cppunit
-     openssl
-     json_c
+   help2man,
+   zchunk,
+   pcre2,
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     libdnf
+     glib
+     libpeas
 -    libsmartcols
 +    util-linux
-     libyaml
-     libmodulemd
      zchunk
+     pcre2.dev
+   ];
