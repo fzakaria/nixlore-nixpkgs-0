@@ -1,21 +1,28 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.9.4 -> 7.1
-Date: Wed, 03 Sep 2025 15:19:04 +0000
-Message-ID: <439685.r3181172436@nixpkgs.nixlore.dev>
-In-Reply-To: <439685@nixpkgs.nixlore.dev>
-References: <439685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ospd-openvas: unbreak, relax build dep
+Date: Wed, 03 Sep 2025 15:20:11 +0000
+Message-ID: <439885.c3249704563@nixpkgs.nixlore.dev>
+In-Reply-To: <439885@nixpkgs.nixlore.dev>
+References: <439885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439685#pullrequestreview-3181172436
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439885#issuecomment-3249704563
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-It builds and seems to work on `x86_64-linux`. The changes look reasonable as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-On a tangentially-related note, most folks draft instead of close the PR after making the base branch mistake. This should have the advantage of being able to undraft after the force push instead of having to open a new PR.
+Command: `nixpkgs-review pr 439885 --extra-nixpkgs-config '{  }'`
+Commit: `03deadf1ad6f7e82a59ace582f83b3861c76fd6d`
 
-Reviewed-by: alois31 <alois31@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ospd-openvas
+- ospd-openvas.dist
