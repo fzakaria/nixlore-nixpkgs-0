@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.55 -> 0.16.57
-Date: Wed, 03 Sep 2025 01:20:14 +0000
-Message-ID: <439633.c3247344609@nixpkgs.nixlore.dev>
-In-Reply-To: <439633@nixpkgs.nixlore.dev>
-References: <439633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 0.9.5 -> 0.9.8
+Date: Wed, 03 Sep 2025 01:20:53 +0000
+Message-ID: <439611.r3178653364@nixpkgs.nixlore.dev>
+In-Reply-To: <439611@nixpkgs.nixlore.dev>
+References: <439611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439633#issuecomment-3247344609
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439611#pullrequestreview-3178653364
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
