@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2025-08-20 -> 0-unstable-2025-08-29
-Date: Wed, 03 Sep 2025 21:02:48 +0000
-Message-ID: <439932.merged.1756933368@nixpkgs.nixlore.dev>
-In-Reply-To: <439932@nixpkgs.nixlore.dev>
-References: <439932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.181 -> 580.82.09
+Date: Wed, 03 Sep 2025 21:03:04 +0000
+Message-ID: <439793.c3250795990@nixpkgs.nixlore.dev>
+In-Reply-To: <439793@nixpkgs.nixlore.dev>
+References: <439793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439932
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439793#issuecomment-3250795990
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b157e862ea8747c3a7ccf4b92c987f2c7097be09.
+Let's not rush this time, wait for more testers.
