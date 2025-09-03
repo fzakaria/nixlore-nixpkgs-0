@@ -1,55 +1,36 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] azure-cli-extensions: update package set
-Date: Wed, 03 Sep 2025 14:37:08 +0000
-Message-ID: <439875@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] azure-cli-extensions.arize-ai: init at 1.0.0
+Date: Wed, 03 Sep 2025 14:37:09 +0000
+Message-ID: <439875.patch.542ca4dbda22@nixpkgs.nixlore.dev>
+In-Reply-To: <439875@nixpkgs.nixlore.dev>
+References: <439875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439875/commits/542ca4dbda22060e81e77158e5f405fb10a892f5
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update after https://github.com/NixOS/nixpkgs/pull/439522
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/439875
-base-commit: 231bf43f72ff6cbc22bfb4f3ba4249cba5ef8375
+diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
+index 4d0a3bd11a51..4423f6e3d523 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-generated.json
++++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
+@@ -111,6 +111,13 @@
+     "hash": "sha256-Mw/R8ZdL7OFtySTjU3MbHw9EA6WONuM0dwXwHb2/A9E=",
+     "description": "Microsoft Azure Command-Line Tools Arcgateway Extension"
+   },
++  "arize-ai": {
++    "pname": "arize-ai",
++    "version": "1.0.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/arize_ai-1.0.0-py3-none-any.whl",
++    "hash": "sha256-re+iMmNO+fYl5j5oTGy4vm6OHATHytv5TIaYl2k6fVg=",
++    "description": "Microsoft Azure Command-Line Tools ArizeAi Extension"
++  },
+   "astronomer": {
+     "pname": "astronomer",
+     "version": "1.0.1",
