@@ -1,47 +1,55 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnf5: 5.2.16.0 -> 5.2.17.0
-Date: Wed, 03 Sep 2025 14:35:52 +0000
-Message-ID: <439721.c3249531997@nixpkgs.nixlore.dev>
-In-Reply-To: <439721@nixpkgs.nixlore.dev>
-References: <439721@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] azure-cli-extensions: update package set
+Date: Wed, 03 Sep 2025 14:37:08 +0000
+Message-ID: <439875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439721#issuecomment-3249531997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439875
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+update after https://github.com/NixOS/nixpkgs/pull/439522
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 439721`
-Commit: [`238aa3504117b86b602e52b51f8241aa5ca6ced3`](https://github.com/NixOS/nixpkgs/commit/238aa3504117b86b602e52b51f8241aa5ca6ced3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/238aa3504117b86b602e52b51f8241aa5ca6ced3..pull/439721/head))
-Merge: [`55e83eaed3d39d4d9b285520181a8d6788346639`](https://github.com/NixOS/nixpkgs/commit/55e83eaed3d39d4d9b285520181a8d6788346639)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/17436522114
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dnf5
-- dnf5.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dnf5
-- dnf5.man
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/439875
+base-commit: 231bf43f72ff6cbc22bfb4f3ba4249cba5ef8375
