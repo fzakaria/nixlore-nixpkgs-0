@@ -1,17 +1,29 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyfetch: 2.0.1 -> 2.0.2
-Date: Thu, 04 Sep 2025 12:43:01 +0000
-Message-ID: <440136.r3185065683@nixpkgs.nixlore.dev>
-In-Reply-To: <440136@nixpkgs.nixlore.dev>
-References: <440136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
+Date: Thu, 04 Sep 2025 12:43:07 +0000
+Message-ID: <440120.rc2321989697@nixpkgs.nixlore.dev>
+In-Reply-To: <440120.patch.ab8952ce7262@nixpkgs.nixlore.dev>
+References: <440120@nixpkgs.nixlore.dev> <440120.patch.ab8952ce7262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440136#pullrequestreview-3185065683
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2321989697
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ir-datasets/default.nix b/pkgs/development/python-modules/ir-datasets/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  pname = "ir-datasets";
+> +  version = "0.5.11";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "allenai";
+> +    repo = "ir_datasets";
+> +    rev = "v${version}";
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```
