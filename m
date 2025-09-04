@@ -1,17 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verve: init at 0.3.2
-Date: Thu, 04 Sep 2025 08:13:57 +0000
-Message-ID: <439762.r3183980839@nixpkgs.nixlore.dev>
-In-Reply-To: <439762@nixpkgs.nixlore.dev>
-References: <439762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: fix darwin build
+Date: Thu, 04 Sep 2025 08:15:57 +0000
+Message-ID: <439995.rc2321234308@nixpkgs.nixlore.dev>
+In-Reply-To: <439995.rc2320825128@nixpkgs.nixlore.dev>
+References: <439995@nixpkgs.nixlore.dev> <439995.rc2320825128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439762#pullrequestreview-3183980839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439995#discussion_r2321234308
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+> @@ -162,7 +163,11 @@ buildGoModule rec {
+> [...]
+>  
+>    doInstallCheck = true;
+> -  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +    writableTmpDirAsHomeHook
+> +  ];
+> +  versionCheckKeepEnvironment = [ "HOME" ];
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Yes, without this `versionCheckHook` won't pass any environment variables to tested command
