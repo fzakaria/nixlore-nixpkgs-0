@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusePackages: eval and build
-Date: Thu, 04 Sep 2025 12:37:42 +0000
-Message-ID: <437198.c3253501683@nixpkgs.nixlore.dev>
-In-Reply-To: <437198@nixpkgs.nixlore.dev>
-References: <437198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages: move emcasPackages back to all-packages.nix
+Date: Thu, 04 Sep 2025 12:44:49 +0000
+Message-ID: <437197.rc2321996048@nixpkgs.nixlore.dev>
+In-Reply-To: <437197.rc2321915840@nixpkgs.nixlore.dev>
+References: <437197@nixpkgs.nixlore.dev> <437197.rc2321915840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437198#issuecomment-3253501683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437197#discussion_r2321996048
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440146
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11476,6 +11476,8 @@ with pkgs;
+>    emacs-nox = emacs30-nox;
+>    emacs-pgtk = emacs30-pgtk;
+>  
+> +  emacsPackages = recurseIntoAttrs emacs.pkgs;
+
+Was planning to do a sweep through nixpkgs at some point later to add them everywhere!
