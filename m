@@ -1,48 +1,71 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/53] python313Packages.aiohasupervisor: 0.3.1 -> 0.3.2
-Date: Thu, 04 Sep 2025 14:03:38 +0000
-Message-ID: <440176.patch.dc275e2be01b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/53] python3Packages.bluetooth-adapters: 2.0.0 -> 2.1.0
+Date: Thu, 04 Sep 2025 14:03:39 +0000
+Message-ID: <440176.patch.8f3fe3a3777c@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/dc275e2be01b5e1ceaff507c651019cc6adfcaf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/8f3fe3a3777ce47eab9b45634e375041a8d7585a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-libs/python-supervisor-client/releases/tag/0.3.2
----
- pkgs/development/python-modules/aiohasupervisor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Bluetooth-Devices/bluetooth-adapters/compare/v2.0.0...v2.1.0
 
-diff --git a/pkgs/development/python-modules/aiohasupervisor/default.nix b/pkgs/development/python-modules/aiohasupervisor/default.nix
-index 53fb2a4e4c72..cfd285cb18c8 100644
---- a/pkgs/development/python-modules/aiohasupervisor/default.nix
-+++ b/pkgs/development/python-modules/aiohasupervisor/default.nix
-@@ -17,7 +17,7 @@
+Changelog: https://github.com/bluetooth-devices/bluetooth-adapters/blob/v2.1.0/CHANGELOG.md
+---
+ .../python-modules/bluetooth-adapters/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index cef044feb4af..b0d0e9d2cf5e 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohasupervisor";
--  version = "0.3.1";
-+  version = "0.3.2";
+   pname = "bluetooth-adapters";
+-  version = "2.0.0";
++  version = "2.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -26,13 +26,13 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-supervisor-client";
-     tag = version;
--    hash = "sha256-CrcLyG8fpThYHFHH2w+UAlGxuqwpUCWsYUx2gaW9RLw=";
-+    hash = "sha256-LR3ZZD7TLpvCGVSx27tSxa7H2A06JBPBCH2yHGvqV84=";
+   disabled = pythonOlder "3.9";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "bluetooth-adapters";
+     tag = "v${version}";
+-    hash = "sha256-0WZ6M/e5HLG1jS635Ir9eSGUW/2+YdU0tfszt+gM/qo=";
++    hash = "sha256-euAyVSBmlMsPMUnxn8L7p0n939TQe4id+JTtUk4pHIY=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
--      --replace-fail 'setuptools>=68.0,<79.1' setuptools
-+      --replace-fail "setuptools>=68.0,<80.10" "setuptools"
-   '';
+   outputs = [
+@@ -40,8 +40,11 @@ buildPythonPackage rec {
+   ];
  
-   build-system = [ setuptools ];
+   build-system = [
+-    myst-parser
+     poetry-core
++  ];
++
++  nativeBuildInputs = [
++    myst-parser
+     sphinx-rtd-theme
+     sphinxHook
+   ];
+@@ -65,11 +68,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "bluetooth_adapters" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tools to enumerate and find Bluetooth Adapters";
+     homepage = "https://github.com/Bluetooth-Devices/bluetooth-adapters";
+     changelog = "https://github.com/bluetooth-devices/bluetooth-adapters/blob/${src.tag}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    teams = [ teams.home-assistant ];
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.home-assistant ];
+   };
+ }
