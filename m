@@ -1,27 +1,21 @@
-From: "yash-garg" <yash-garg@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 25.8.0 -> 25.9.0
-Date: Thu, 04 Sep 2025 04:32:08 +0000
-Message-ID: <440038.c3251796676@nixpkgs.nixlore.dev>
-In-Reply-To: <440038@nixpkgs.nixlore.dev>
-References: <440038@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: NVIDIA version 570.181
+Date: Thu, 04 Sep 2025 04:34:11 +0000
+Message-ID: <440006.c3251800310@nixpkgs.nixlore.dev>
+In-Reply-To: <440006@nixpkgs.nixlore.dev>
+References: <440006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440038#issuecomment-3251796676
-X-GitHub-Login: yash-garg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440006#issuecomment-3251800310
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+As a note, the file appears to still be available at regional subdomains. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://us.download.nvidia.com/XFree86/Linux-x86_64/570.181/NVIDIA-Linux-x86_64-570.181.run
 
-Command: `nixpkgs-review pr 440038`
-Commit: `93dcd4eec9b6f40bd50e65ee4ec13c7939c8cb7d`
+https://uk.download.nvidia.com/XFree86/Linux-x86_64/570.181/NVIDIA-Linux-x86_64-570.181.run
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- actual-server
+It remains to be seen if this will continue to be the case.
