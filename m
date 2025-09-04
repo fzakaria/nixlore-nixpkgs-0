@@ -1,29 +1,58 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval/compare: add 10.rebuild-nixos-tests label
-Date: Thu, 04 Sep 2025 19:21:04 +0000
-Message-ID: <439255.rc2323248918@nixpkgs.nixlore.dev>
-In-Reply-To: <439255.patch.63e6fc4c4324@nixpkgs.nixlore.dev>
-References: <439255@nixpkgs.nixlore.dev> <439255.patch.63e6fc4c4324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.scikit-fuzzy: 0.4.2-unstable-2023-09-14 -> 0.5.0
+Date: Thu, 04 Sep 2025 19:23:13 +0000
+Message-ID: <439371.c3255270951@nixpkgs.nixlore.dev>
+In-Reply-To: <439371@nixpkgs.nixlore.dev>
+References: <439371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255#discussion_r2323248918
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439371#issuecomment-3255270951
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-> @@ -103,9 +103,14 @@ let
-> [...]
-> -          # Set the "11.by: package-maintainer" label to whether all packages directly
-> -          # changed are maintained by the PR's author.
->            // {
-> +            "10.rebuild-nixos-tests" =
-> +              lib.elem "nixosTests.simple" (extractPackageNames diffAttrs.rebuilds) &&
-> +              # Only set this label when no other label with indication for staging has been set.
-> +              # This avoids confusion whether to target staging or batch this with kernel updates.
-> +              lib.last (lib.sort lib.lessThan (lib.attrValues rebuildCountByKernel)) <= 500;
+## `nixpkgs-review` result
 
-I added this in the last push, which addresses https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3254874018.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@emilazy like this?
+Command: `nixpkgs-review pr 439371`
+Commit: `6de73170344481cfcd908c6af8bb6310f2e1648c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- intensity-normalization (python313Packages.intensity-normalization)
+- intensity-normalization.dist (python313Packages.intensity-normalization.dist)
+- python312Packages.intensity-normalization
+- python312Packages.intensity-normalization.dist
+- python312Packages.scikit-fuzzy
+- python312Packages.scikit-fuzzy.dist
+- python313Packages.scikit-fuzzy
+- python313Packages.scikit-fuzzy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- intensity-normalization (python313Packages.intensity-normalization)
+- intensity-normalization.dist (python313Packages.intensity-normalization.dist)
+- python312Packages.intensity-normalization
+- python312Packages.intensity-normalization.dist
+- python312Packages.scikit-fuzzy
+- python312Packages.scikit-fuzzy.dist
+- python313Packages.scikit-fuzzy
+- python313Packages.scikit-fuzzy.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.scikit-fuzzy
+- python312Packages.scikit-fuzzy.dist
+- python313Packages.scikit-fuzzy
+- python313Packages.scikit-fuzzy.dist
