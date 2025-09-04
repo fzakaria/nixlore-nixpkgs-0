@@ -1,27 +1,29 @@
-From: "tsheinen" <tsheinen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] irtt: init at 0.9.1
-Date: Thu, 04 Sep 2025 20:57:28 +0000
-Message-ID: <440150.rc2323534596@nixpkgs.nixlore.dev>
-In-Reply-To: <440150.rc2322299622@nixpkgs.nixlore.dev>
-References: <440150@nixpkgs.nixlore.dev> <440150.rc2322299622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate pcl/rtabmap from qt5 to qt6
+Date: Thu, 04 Sep 2025 21:05:59 +0000
+Message-ID: <440182.c3255672058@nixpkgs.nixlore.dev>
+In-Reply-To: <440182@nixpkgs.nixlore.dev>
+References: <440182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440150#discussion_r2323534596
-X-GitHub-Login: tsheinen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440182#issuecomment-3255672058
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/irtt/package.nix b/pkgs/by-name/ir/irtt/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-Mxdvb1d44dag1/jKjSVAzqYBed/lylyamgwQwj9THl4=";
-> +
-> +  meta = {
-> +    description = "Measures round-trip time, one-way delay and other metrics using UDP";
-> +    homepage = "https://github.com/heistp/irtt";
-> +    license = lib.licenses.gpl2Plus;
+> > Maybe that's a stupid question, but why not also overriding `vtk` in `pcl`'s main derivation?
+> 
+> This is a migration of the deleted line in all-packages.nix
+> 
+> ```
+>   rtabmap = callPackage ../by-name/rt/rtabmap/package.nix {
+>     pcl = pcl.override { vtk = vtkWithQt5; };
+>   };
+> ```
+> 
+> I tried to let pcl use vtkWithQt6 by default, however this will broke downstream package cloudcompare. So pcl should use vtk by default.
+> 
+> Note pcl propagate vtk (i am not sure about the propagation), if it propagate vtkWithQt6, all downstream packages relying on pcl will need to use qt6 otherwire findPackage(VTK REQUIRED) will fail during cmakeConfigurePhase.
 
-Ah, i see -- I guess that makes sense? thanks for pointing it out!
+Ok, thanks for the explanation.
