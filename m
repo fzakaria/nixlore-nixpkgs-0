@@ -1,57 +1,51 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vtk: 9.5.0 -> 9.5.1
-Date: Thu, 04 Sep 2025 12:35:08 +0000
-Message-ID: <440142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vtk: 9.5.0 -> 9.5.1
+Date: Thu, 04 Sep 2025 12:35:09 +0000
+Message-ID: <440142.patch.38f909f32e89@nixpkgs.nixlore.dev>
+In-Reply-To: <440142@nixpkgs.nixlore.dev>
+References: <440142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440142/commits/38f909f32e89f5e7dead3d914747eadc086a039a
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.kitware.com/vtk/vtk/-/compare/v9.5.0...v9.5.1
-
 Changelog: https://docs.vtk.org/en/latest/release_details/9.5.html
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/vtk/default.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440142
-base-commit: 8bf7613673cf499cba1905b80250fb21789130af
+diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
+index 5418f6f97dee..1d7779db9ca5 100644
+--- a/pkgs/development/libraries/vtk/default.nix
++++ b/pkgs/development/libraries/vtk/default.nix
+@@ -7,24 +7,7 @@ let
+ in
+ {
+   vtk_9_5 = mkVtk {
+-    version = "9.5.0";
+-    sourceSha256 = "sha256-BK6GJGuVV8a2GvvFNKbfCZJE+8jzk3+C5rwFcJU6+H0=";
+-    patches = [
+-      # https://gitlab.kitware.com/vtk/vtk/-/issues/19699
+-      (fetchpatch2 {
+-        url = "https://gitlab.kitware.com/vtk/vtk/-/commit/6b4f7b853675c63e4831c366ca8f78e320c1bfb5.diff";
+-        hash = "sha256-hWJc5RxW6iK+W/rTxp2GUWKcm/2+oxbP5nVZ0EUSKHE=";
+-      })
+-      # https://gitlab.kitware.com/vtk/vtk/-/issues/19705
+-      (fetchpatch2 {
+-        url = "https://gitlab.kitware.com/vtk/vtk/-/commit/ce10dfe82ffa19c8108885625a6f8b3f980bed3b.diff";
+-        hash = "sha256-kyPM0whL4WeaV27sNM1fbbs5kwMYn+9E561HtvnwHRc=";
+-      })
+-      # https://gitlab.kitware.com/vtk/vtk/-/merge_requests/12262
+-      (fetchpatch2 {
+-        url = "https://gitlab.kitware.com/vtk/vtk/-/commit/c0e0f793e6adf740f5b1c91ac330afdbc2a03b72.diff";
+-        hash = "sha256-BinSv8sPqpAEcgkn8trnCPv2snR9MGcA8rkVflAhc5w=";
+-      })
+-    ];
++    version = "9.5.1";
++    sourceSha256 = "sha256-FEQ2YcewldBbTjdvs/QGE/Fz40/J1GWCNOnsHWJKYY8=";
+   };
+ }
