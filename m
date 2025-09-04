@@ -1,70 +1,83 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] wavm: drop
-Date: Thu, 04 Sep 2025 23:24:17 +0000
-Message-ID: <440273.patch.e9c5e33a3f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] qrscan: drop
+Date: Thu, 04 Sep 2025 23:24:18 +0000
+Message-ID: <440273.patch.76b0460b599a@nixpkgs.nixlore.dev>
 In-Reply-To: <440273@nixpkgs.nixlore.dev>
 References: <440273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/e9c5e33a3f2908ad90b0b3ecd4f19399b1d2f648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/76b0460b599a75c067e4d9fbba1c3898399622ef
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wavm/package.nix | 32 --------------------------------
- pkgs/top-level/aliases.nix       |  1 +
- 2 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/by-name/wa/wavm/package.nix
+ pkgs/by-name/qr/qrscan/package.nix | 45 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 45 deletions(-)
+ delete mode 100644 pkgs/by-name/qr/qrscan/package.nix
 
-diff --git a/pkgs/by-name/wa/wavm/package.nix b/pkgs/by-name/wa/wavm/package.nix
+diff --git a/pkgs/by-name/qr/qrscan/package.nix b/pkgs/by-name/qr/qrscan/package.nix
 deleted file mode 100644
-index d56fba46cb56..000000000000
---- a/pkgs/by-name/wa/wavm/package.nix
+index bd4a3f528bc2..000000000000
+--- a/pkgs/by-name/qr/qrscan/package.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
+-  clang_15,
 -  lib,
--  llvmPackages_12,
+-  rustPlatform,
 -  fetchFromGitHub,
--  cmake,
+-  stdenv,
 -}:
 -
--llvmPackages_12.stdenv.mkDerivation (finalAttrs: {
--  pname = "wavm";
--  version = "2022-05-14";
+-rustPlatform.buildRustPackage rec {
+-  pname = "qrscan";
+-  version = "0.1.9";
 -
 -  src = fetchFromGitHub {
--    owner = "WAVM";
--    repo = "WAVM";
--    rev = "nightly/${finalAttrs.version}";
--    hash = "sha256-SHz+oOOkwvVZucJYFSyZc3MnOAy1VatspmZmOAXYAWA=";
+-    owner = "sayanarijit";
+-    repo = "qrscan";
+-    rev = "v${version}";
+-    hash = "sha256-nAUZUE7NppsCAV8UyR8+OkikT4nJtnamsSVeyNz21EQ=";
 -  };
 -
 -  nativeBuildInputs = [
--    cmake
--    llvmPackages_12.llvm
+-    (rustPlatform.bindgenHook.overrideAttrs {
+-      libclang = clang_15.cc.lib;
+-    })
+-  ];
+-
+-  cargoHash = "sha256-hBDB/Cp8JTk9hF3qDBCb7LicUZdpXHm2i2dsuw5geO4=";
+-
+-  checkFlags = [
+-    # requires filesystem write access
+-    "--skip=tests::test_export_files"
+-    "--skip=tests::test_scan_from_stdin"
+-    "--skip=tests::test_scan_jpeg_file"
+-    "--skip=tests::test_scan_no_content"
+-    "--skip=tests::test_scan_png_file"
 -  ];
 -
 -  meta = with lib; {
--    description = "WebAssembly Virtual Machine";
--    mainProgram = "wavm";
--    homepage = "https://wavm.github.io";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ ereslibre ];
--    platforms = platforms.unix;
+-    description = "Scan a QR code in the terminal using the system camera or a given image";
+-    mainProgram = "qrscan";
+-    homepage = "https://github.com/sayanarijit/qrscan";
+-    license = licenses.mit;
+-    broken = stdenv.hostPlatform.isDarwin;
+-    maintainers = [ maintainers.sayanarijit ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3411546b016d..fad65e2c5450 100644
+index fad65e2c5450..7ef17f7c2217 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2525,6 +2525,7 @@ mapAliases {
-   ### W ###
-   w_scan = throw "'w_scan' has been removed due to lack of upstream maintenance"; # Added 2025-08-29
-   wakatime = wakatime-cli; # 2024-05-30
-+  wavm = throw "wavm has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
-   wal_e = throw "wal_e was removed as it is unmaintained upstream and depends on the removed boto package; upstream recommends using wal-g or pgbackrest"; # Added 2024-09-22
-   wapp = tclPackages.wapp; # Added 2024-10-02
-   wavebox = throw "'wavebox' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-06-24
+@@ -2078,6 +2078,7 @@ mapAliases {
+   qcachegrind = throw "'qcachegrind' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
+   qflipper = qFlipper; # Added 2022-02-11
+   qnial = throw "'qnial' has been removed due to failing to build and being unmaintained"; # Added 2025-06-26
++  qrscan = throw "qrscan has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-19
+   qscintilla = libsForQt5.qscintilla; # Added 2023-09-20
+   qscintilla-qt6 = qt6Packages.qscintilla; # Added 2023-09-20
+   qt-video-wlr = throw "'qt-video-wlr' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
