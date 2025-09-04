@@ -1,52 +1,49 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] draco: minimize inputs
-Date: Thu, 04 Sep 2025 06:54:38 +0000
-Message-ID: <440070.patch.d08104f5730a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] draco: update maintainers
+Date: Thu, 04 Sep 2025 06:54:39 +0000
+Message-ID: <440070.patch.4f5c50df5581@nixpkgs.nixlore.dev>
 In-Reply-To: <440070@nixpkgs.nixlore.dev>
 References: <440070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440070/commits/d08104f5730af2f75e6dd72d34c3d1882071d932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440070/commits/4f5c50df55816520f124ef1a388778729c0a82bc
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dr/draco/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/dr/draco/package.nix  | 4 +++-
+ pkgs/by-name/dr/draco/tinygltf.nix | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/dr/draco/package.nix b/pkgs/by-name/dr/draco/package.nix
-index e2f5ff3c4dcb..06d9cc5f4223 100644
+index 06d9cc5f4223..796b3a3f20e8 100644
 --- a/pkgs/by-name/dr/draco/package.nix
 +++ b/pkgs/by-name/dr/draco/package.nix
-@@ -24,12 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "google";
-     repo = "draco";
-     rev = finalAttrs.version;
--    hash = "sha256-p0Mn4kGeBBKL7Hoz4IBgb6Go6MdkgE7WZgxAnt1tE/0=";
--    fetchSubmodules = true;
-+    hash = "sha256-Y1bwBFe3bCklZN2+TBs6mhqDKQjrezMiT5zXlPFuMew=";
+@@ -70,7 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://google.github.io/draco/";
+     changelog = "https://github.com/google/draco/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ jansol ];
++    maintainers = with lib.maintainers; [
++      yzx9
++    ];
+     platforms = lib.platforms.all;
    };
- 
-   # ld: unknown option: --start-group
--  postPatch = ''
-+  postPatch = lib.optional stdenv.hostPlatform.isDarwin ''
-     substituteInPlace cmake/draco_targets.cmake \
-       --replace-fail "^Clang" "^AppleClang"
-   '';
-@@ -37,12 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     python3
-+    gtest
-   ];
- 
--  buildInputs = [
--    gtest
--  ]
--  ++ lib.optionals withTranscoder [
-+  buildInputs = lib.optionals withTranscoder [
-     eigen
-     ghc_filesystem
-     tinygltf
+ })
+diff --git a/pkgs/by-name/dr/draco/tinygltf.nix b/pkgs/by-name/dr/draco/tinygltf.nix
+index 035cb6d56103..4a3ea6e52b6b 100644
+--- a/pkgs/by-name/dr/draco/tinygltf.nix
++++ b/pkgs/by-name/dr/draco/tinygltf.nix
+@@ -22,7 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Header only C++11 tiny glTF 2.0 library";
+     homepage = "https://github.com/syoyo/tinygltf";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ jansol ];
++    maintainers = with lib.maintainers; [
++      yzx9
++    ];
+     platforms = lib.platforms.all;
+   };
+ })
