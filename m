@@ -1,40 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lxml: 6.0.0 -> 6.0.1
-Date: Thu, 04 Sep 2025 13:19:18 +0000
-Message-ID: <440160.patch.b54968e301e9@nixpkgs.nixlore.dev>
-In-Reply-To: <440160@nixpkgs.nixlore.dev>
-References: <440160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
+Date: Thu, 04 Sep 2025 13:20:23 +0000
+Message-ID: <440120.rc2322132058@nixpkgs.nixlore.dev>
+In-Reply-To: <440120.patch.5925c1f79982@nixpkgs.nixlore.dev>
+References: <440120@nixpkgs.nixlore.dev> <440120.patch.5925c1f79982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440160/commits/b54968e301e9f8d61a366cd6dd1753fbc1b81741
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2322132058
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lxml/lxml/blob/lxml-6.0.1/CHANGES.txt
----
- pkgs/development/python-modules/lxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/warc3-wet/default.nix b/pkgs/development/python-modules/warc3-wet/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Python 3 library for reading and writing warc files";
+> +    homepage = "https://github.com/Willian-Zhang/warc3";
+> +    license = lib.licenses.gpl2Only;
+> +    maintainers = with lib.maintainers; [ gurjaka ];
+> +    mainProgram = "warc";
 
-diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-index de73a2010d1c..fee77d75aa2e 100644
---- a/pkgs/development/python-modules/lxml/default.nix
-+++ b/pkgs/development/python-modules/lxml/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "lxml";
--  version = "6.0.0";
-+  version = "6.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lxml";
-     repo = "lxml";
-     tag = "lxml-${version}";
--    hash = "sha256-e1Lhtn8cjuDWkBV29icIqe0CJ59Ab05hBGMa+eRBzAw=";
-+    hash = "sha256-iY47nhAbA8ScnjmK2/7lVCBP8f65v1zOs3TcgQULlQ0=";
-   };
- 
-   build-system = [
+```suggestion
+```
+again here
