@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/53] python3Packages.zigpy: 0.82.2 -> 0.82.3
-Date: Thu, 04 Sep 2025 14:04:01 +0000
-Message-ID: <440176.patch.520cb486ff9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/53] python3Packages.zha: 0.0.68 -> 0.0.70
+Date: Thu, 04 Sep 2025 14:04:02 +0000
+Message-ID: <440176.patch.87c8ca879f17@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/520cb486ff9c64584112587b02abd22cffbaf14e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/87c8ca879f17bbde115196be2d4fe189332c2177
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy/releases/tag/0.82.3
+https://github.com/zigpy/zha/releases/tag/0.0.70
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ pkgs/development/python-modules/zha/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 073565b0b0c3..f0eeb2c1d38d 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -25,14 +25,14 @@
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index cfc6479eb9b8..511204eb95cb 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.82.2";
-+  version = "0.82.3";
+   pname = "zha";
+-  version = "0.0.68";
++  version = "0.0.70";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.12";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zigpy";
+     repo = "zha";
      tag = version;
--    hash = "sha256-j1gB5+UCseakfkqgA7hmm7qCchIN/BIAAZTdy7mKztM=";
-+    hash = "sha256-q93qJFQep+7M+R0t7n/qyOG81o5UKHs6DPwJK2BbZB4=";
+-    hash = "sha256-NgUUzNfC1XngU5RBfbKpt/o8hu7XRXOUaDUb7OjSJJc=";
++    hash = "sha256-NrCA0KPD363Pyg+KBcZ6dVonP+GrE3TytSuV6wNnBYA=";
    };
  
    postPatch = ''
