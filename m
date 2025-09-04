@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.10.15 -> 0.10.16
-Date: Thu, 04 Sep 2025 07:17:52 +0000
-Message-ID: <439810.c3252261053@nixpkgs.nixlore.dev>
-In-Reply-To: <439810@nixpkgs.nixlore.dev>
-References: <439810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_28: 2.28.4 -> 2.28.5
+Date: Thu, 04 Sep 2025 07:20:49 +0000
+Message-ID: <439645.c3252269934@nixpkgs.nixlore.dev>
+In-Reply-To: <439645@nixpkgs.nixlore.dev>
+References: <439645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439810#issuecomment-3252261053
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439645#issuecomment-3252269934
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Successfully created backport PR for `release-25.05`:
+- #440074
