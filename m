@@ -1,55 +1,51 @@
-From: "neil-lobo" <neil-lobo@users.noreply.github.com>
+From: "neil-lobo" <neil_edward_lobo@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatterino: fix audio for linux
-Date: Thu, 04 Sep 2025 04:10:31 +0000
-Message-ID: <440048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatterino{2,7}: patch elf rpath with libpulseaudio
+Date: Thu, 04 Sep 2025 04:10:32 +0000
+Message-ID: <440048.patch.bbe4974cda93@nixpkgs.nixlore.dev>
+In-Reply-To: <440048@nixpkgs.nixlore.dev>
+References: <440048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440048/commits/bbe4974cda93e630e0c504479cb754f7526a3611
 X-GitHub-Login: neil-lobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added libpulseaudio to RUNPATH so miniaudio can load it at runtime.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+add pulseaudio to RUNPATH so miniaudio is able to load it
 ---
+ pkgs/by-name/ch/chatterino2/common.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440048
-base-commit: 6b64d134ff1ed6d809b471654b584e4335d55e1e
+diff --git a/pkgs/by-name/ch/chatterino2/common.nix b/pkgs/by-name/ch/chatterino2/common.nix
+index 3f45d34812a9..e9f0c519bbc2 100644
+--- a/pkgs/by-name/ch/chatterino2/common.nix
++++ b/pkgs/by-name/ch/chatterino2/common.nix
+@@ -10,6 +10,8 @@
+   libnotify,
+   libavif,
+   kdePackages,
++  autoPatchelfHook,
++  libpulseaudio,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -17,7 +19,8 @@ stdenv.mkDerivation {
+     cmake
+     pkg-config
+     kdePackages.wrapQtAppsHook
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+ 
+   buildInputs =
+     (with kdePackages; [
+@@ -38,6 +41,8 @@ stdenv.mkDerivation {
+     ]
+     ++ lib.optional enableAvifSupport libavif;
+ 
++  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [ libpulseaudio ];
++
+   preConfigure = ''
+     if [[ -f "$src/GIT_HASH" ]]; then
+       export GIT_HASH="$(cat $src/GIT_HASH)"
