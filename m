@@ -1,15 +1,31 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] venera: update src.hash
-Date: Thu, 04 Sep 2025 12:20:58 +0000
-Message-ID: <440018.merged.1756988458@nixpkgs.nixlore.dev>
-In-Reply-To: <440018@nixpkgs.nixlore.dev>
-References: <440018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ee: init at 1.5.2
+Date: Thu, 04 Sep 2025 12:22:03 +0000
+Message-ID: <440047.r3184961781@nixpkgs.nixlore.dev>
+In-Reply-To: <440047@nixpkgs.nixlore.dev>
+References: <440047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440047#pullrequestreview-3184961781
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 189dacd132bd36fe51b59e605055e146336e01d0.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440047`
+Commit: `d3410cf27e8970ef21e63a7a72985f4195333101`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ee
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
