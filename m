@@ -1,29 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: update all packages
-Date: Thu, 04 Sep 2025 16:50:17 +0000
-Message-ID: <439288.c3254588908@nixpkgs.nixlore.dev>
-In-Reply-To: <439288@nixpkgs.nixlore.dev>
-References: <439288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.aotriton: 0.9.2b -> 0.10b
+Date: Thu, 04 Sep 2025 16:55:25 +0000
+Message-ID: <439056.r3186217996@nixpkgs.nixlore.dev>
+In-Reply-To: <439056@nixpkgs.nixlore.dev>
+References: <439056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439288#issuecomment-3254588908
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439056#pullrequestreview-3186217996
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks. Would like a second opinion though.
 
-Command: `nixpkgs-review pr 439288`
-Commit: `5b918c8e92724d43fefaa57d4c9db70e461b1a72`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- k3s (k3s_1_33)
-- k3s_1_31
-- k3s_1_32
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
