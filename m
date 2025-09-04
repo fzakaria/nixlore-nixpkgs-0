@@ -1,16 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_cron: 1.6.5 -> 1.6.6
+Subject: [PATCH 1/1] postgresqlPackages.pg_cron: 1.6.5 -> 1.6.6
 Date: Thu, 04 Sep 2025 08:20:45 +0000
-Message-ID: <440084.c3252466759@nixpkgs.nixlore.dev>
-In-Reply-To: <440084@nixpkgs.nixlore.dev>
-References: <440084@nixpkgs.nixlore.dev>
+Message-ID: <440088.patch.4fb01d18f405@nixpkgs.nixlore.dev>
+In-Reply-To: <440088@nixpkgs.nixlore.dev>
+References: <440088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440084#issuecomment-3252466759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440088/commits/4fb01d18f40501c57a8f7dc7beb07d8567f5c15b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440088
+Release Notes:
+https://github.com/citusdata/pg_cron/releases/tag/v1.6.6
+
+Now supports PostgreSQL 18.
+
+(cherry picked from commit 2fa114f97288c42331ae651279974190e18cdd9b)
+---
+ pkgs/servers/sql/postgresql/ext/pg_cron.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_cron.nix b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+index 1345dc4b1051..bb5dca058bfe 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_cron.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_cron.nix
+@@ -7,13 +7,13 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "pg_cron";
+-  version = "1.6.5";
++  version = "1.6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "citusdata";
+     repo = "pg_cron";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Llksil7Fk7jvJJmCpfCN0Qm2b2I4J1VOA7/ibytO+KM=";
++    hash = "sha256-N6lLmfegUeHCpwXztMifTRvajlVLyxL0j+8edouKIOQ=";
+   };
+ 
+   meta = {
