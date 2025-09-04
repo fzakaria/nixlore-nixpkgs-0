@@ -1,28 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
-Date: Thu, 04 Sep 2025 13:14:07 +0000
-Message-ID: <440120.rc2322108948@nixpkgs.nixlore.dev>
-In-Reply-To: <440120.patch.5925c1f79982@nixpkgs.nixlore.dev>
-References: <440120@nixpkgs.nixlore.dev> <440120.patch.5925c1f79982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal-update.yaml Warp-Terminal auto update and rebuild.
+Date: Thu, 04 Sep 2025 13:14:58 +0000
+Message-ID: <440135.c3253667161@nixpkgs.nixlore.dev>
+In-Reply-To: <440135@nixpkgs.nixlore.dev>
+References: <440135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2322108948
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440135#issuecomment-3253667161
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/warc3-wet/default.nix b/pkgs/development/python-modules/warc3-wet/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    repo = "warc3";
-> +    rev = "a882c486c2bd1a0768713cdb89bdb879d8b966d5";
-> +    hash = "sha256-YR8JOrWPKagvMl8YOeG/OgozzyMQm8BfvwwYI9Xh5EI=";
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +    wheel
-
-```suggestion
-```
+Closing as "won't do".
