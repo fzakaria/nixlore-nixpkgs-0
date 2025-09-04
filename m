@@ -1,19 +1,25 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs*: remove http-parser dependency
-Date: Thu, 04 Sep 2025 12:59:41 +0000
-Message-ID: <439353.c3253594677@nixpkgs.nixlore.dev>
-In-Reply-To: <439353@nixpkgs.nixlore.dev>
-References: <439353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: fix typos in md files
+Date: Thu, 04 Sep 2025 13:00:41 +0000
+Message-ID: <439306.rc2322055464@nixpkgs.nixlore.dev>
+In-Reply-To: <439306.patch.64fb0fc99b32@nixpkgs.nixlore.dev>
+References: <439306@nixpkgs.nixlore.dev> <439306.patch.64fb0fc99b32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439353#issuecomment-3253594677
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439306#discussion_r2322055464
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do we not need [llhttp](https://github.com/nodejs/llhttp)?
-> 
-> see the pr 252068 I linked above and llhttp references in [nodejs](https://github.com/search?q=repo%3Anodejs%2Fnode%20llhttp&type=code)
+> diff --git a/nixos/modules/services/web-apps/ocis.md b/nixos/modules/services/web-apps/ocis.md
+> @@ -33,7 +33,7 @@ A very basic configuration may look like this:
+>  
+>  This will start the oCIS server and make it available at `https://localhost:9200`
+>  
+> -However to make this configuration work you will need generate a configuration.
+> +However to make this configuration work you will need to generate a configuration.
 
-I have #401454 which should address this, ~but it would need #439939 and #439731 to land first~
+```suggestion
+However, to make this configuration work, you will need to generate a configuration.
+```
