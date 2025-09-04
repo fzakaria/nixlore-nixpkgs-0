@@ -1,37 +1,61 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlykey: migrate to buildNpmPackage
-Date: Thu, 04 Sep 2025 08:39:54 +0000
-Message-ID: <440092.patch.70c8650ae1ad@nixpkgs.nixlore.dev>
-In-Reply-To: <440092@nixpkgs.nixlore.dev>
-References: <440092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gephgui-wry: init at `a85a632`
+Date: Thu, 04 Sep 2025 08:40:33 +0000
+Message-ID: <440093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440092/commits/70c8650ae1ad9bfe294e0346a0c9f2d488c042ee
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440093
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The new geph GUI. This package is added to facilitate the removal of the now-unavailable geph5-client-gui.
+## TODOs
+- [ ] Fix the issue where the connection cannot be started
+- [ ] Use stable tags instead of 0-unstable... (Maybe communicate with upstream? Seems somewhat difficult)
+- [ ] Check if pac-real is necessary
+- [ ] Ensure nix-update-script can update versions normally
+- [ ] Perhaps add packaging support for macOS and even Windows?
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/tools/security/onlykey/default.nix       |  119 +-
- pkgs/tools/security/onlykey/generate.sh       |    5 -
- pkgs/tools/security/onlykey/node-packages.nix | 6952 -----------------
- pkgs/tools/security/onlykey/onlykey.nix       |   33 -
- pkgs/tools/security/onlykey/package.json      |    3 -
- pkgs/top-level/all-packages.nix               |    2 +-
- 6 files changed, 60 insertions(+), 7054 deletions(-)
- delete mode 100755 pkgs/tools/security/onlykey/generate.sh
- delete mode 100644 pkgs/tools/security/onlykey/node-packages.nix
- delete mode 100644 pkgs/tools/security/onlykey/onlykey.nix
- delete mode 100644 pkgs/tools/security/onlykey/package.json
 
-[nixlore: this patch is 266029 bytes, so its hunks are left out. The file headers below are complete.]
+Add a :+1: [reaction] to [pull requests you find important].
 
-diff --git a/pkgs/tools/security/onlykey/default.nix b/pkgs/tools/security/onlykey/default.nix
-diff --git a/pkgs/tools/security/onlykey/generate.sh b/pkgs/tools/security/onlykey/generate.sh
-diff --git a/pkgs/tools/security/onlykey/node-packages.nix b/pkgs/tools/security/onlykey/node-packages.nix
-diff --git a/pkgs/tools/security/onlykey/onlykey.nix b/pkgs/tools/security/onlykey/onlykey.nix
-diff --git a/pkgs/tools/security/onlykey/package.json b/pkgs/tools/security/onlykey/package.json
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/70c8650ae1ad9bfe294e0346a0c9f2d488c042ee.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440093
+base-commit: 36beb2ffd82eb61e2278cd50f1e385d29f56a379
