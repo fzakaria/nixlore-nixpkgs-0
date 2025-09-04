@@ -1,73 +1,187 @@
 From: "Scott Stephens" <stephens.js@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] nixos/tpm2: improve module options documentation
-Date: Thu, 04 Sep 2025 21:31:14 +0000
-Message-ID: <440251.patch.2b8e3c647e4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] nixos/tpm2: add manual entry
+Date: Thu, 04 Sep 2025 21:31:15 +0000
+Message-ID: <440251.patch.db83ec4e2ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <440251@nixpkgs.nixlore.dev>
 References: <440251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251/commits/2b8e3c647e4f5dbe79174fbfbb807d9671b915dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251/commits/db83ec4e2ab3788c64d9468da80af7c78bd5991f
 X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/tpm2.nix | 27 +++++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
+ nixos/doc/manual/redirects.json |  24 +++++++
+ nixos/modules/security/tpm2.md  | 116 ++++++++++++++++++++++++++++++++
+ nixos/modules/security/tpm2.nix |   1 +
+ 3 files changed, 141 insertions(+)
+ create mode 100644 nixos/modules/security/tpm2.md
 
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 297956be881b..65538f95d773 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1,4 +1,28 @@
+ {
++  "module-security-tpm2": [
++    "index.html#module-security-tpm2"
++  ],
++  "module-security-tpm2-introduction": [
++    "index.html#module-security-tpm2-introduction"
++  ],
++  "module-security-tpm2-introduction-hli": [
++    "index.html#module-security-tpm2-introduction-hli"
++  ],
++  "module-security-tpm2-introduction-resourcemanagers": [
++    "index.html#module-security-tpm2-introduction-resourcemanagers"
++  ],
++  "module-security-tpm2-introduction-softwarearchitecture": [
++    "index.html#module-security-tpm2-introduction-softwarearchitecture"
++  ],
++  "module-security-tpm2-introduction-softwarearchitecture-tcti": [
++    "index.html#module-security-tpm2-introduction-softwarearchitecture-tcti"
++  ],
++  "module-security-tpm2-nixosmodule": [
++    "index.html#module-security-tpm2-nixosmodule"
++  ],
++  "module-security-tpm2-nixosmodule-fapiconfiguration": [
++    "index.html#module-security-tpm2-nixosmodule-fapiconfiguration"
++  ],
+   "module-boot-plymouth-tpm2-totp": [
+     "index.html#module-boot-plymouth-tpm2-totp"
+   ],
+diff --git a/nixos/modules/security/tpm2.md b/nixos/modules/security/tpm2.md
+new file mode 100644
+index 000000000000..4fff715ab039
+--- /dev/null
++++ b/nixos/modules/security/tpm2.md
+@@ -0,0 +1,116 @@
++# TPM2 {#module-security-tpm2}
++
++## Introduction {#module-security-tpm2-introduction}
++
++The `tpm2` module allows configuration of a number of programs and services associated with the use of a Trusted Platform Module (TPM).
++A TPM is a hardware or firmware device that can be useful for security purposes.
++One thing you can do with a TPM is to instruct it to create cryptographic keys which reside inside the TPM hardware, and which cannot be exported, not even to the computer hosting the TPM.
++To make those keys useful, the TPM also exposes operations that you can perform using the keys.
++So for instance, you can instruct the TPM to encrypt a piece of data using a cryptographic key protected by the TPM, or cryptographically sign a piece of data using a cryptographic key protected by the TPM.
++
++A key stored directly on the TPM is called a resident key.
++Because the TPM has very limited storage, it's common to work with another kind of key, called a wrapped key.
++When you instruct the TPM to create a wrapped key, it creates a new key, encrypts the secret material using a key stored directly on the TPM, and returns the encrypted secret material along with some metadata to the user, in a file called the key context.
++The TPM also supports operations where you provide it with the key context along with whatever you want to encrypt or sign, and it will unwrap the key and do the operation.
++
++Another important concept is attestation.
++The idea is that the user of a TPM may want to prove to a third party that a particular key is protected by the TPM hardware.
++This is typically done by the manufacturer or distributor of the TPM hardware prior to distribution to the end user, and involves creating a resident key on the TPM, along with a certificate for that key signed by the manufacturer's or distributor's key.
++The user can then provide the certificate to the third party along with the public portion of the resident key to prove that the key is protected by the TPM.
++
++Most physical TPMs come with one resident key that also has a certificate.
++This key is known as the Endorsement Key, or EK, and the certificate is known as the EK Certificate.
++For applications where you want to be able to prove properties of a key to third parties, you will want a key that is wrapped by the EK.
++Such keys are described as residing in the Endorsement Hierarchy.
++If you do not require attestation, you will generally wrap your keys with the storage root key (SRK).
++Such keys are described as residing in the Storage Hierarchy, or the Owners Hierarchy.
++
++### Software Architecture {#module-security-tpm2-introduction-softwarearchitecture}
++
++#### TCTI {#module-security-tpm2-introduction-softwarearchitecture-tcti}
++
++TPM hardware uses a binary protocol called the TPM Command Transmission Interface, or TCTI, to communicate with the host computer.
++The TPM kernel driver exposes a character device, typically `/dev/tpm0`, and one way of interacting with the TPM is to read and write the TCTI protocol to that device.
++Of course doing that directly in your own code would be quite laborious, and there are a number of software libraries and programs that can help you do it.
++The lowest level of these is C library called ESAPI, located inside the `tpm2-tss` package.
++
++#### Resource Managers {#module-security-tpm2-introduction-resourcemanagers}
++
++Another thing you need to know is that the TPM is a stateful device: operations can affect its state, and it's common to perform a sequence of operations where early operations modify the state, and later operations depend on that state to do other operations.
++For instance, you may load a wrapped key to a particular storage location, then do an encryption operation using that loaded key.
++This makes multi-user access challenging, as two users may modify the state in incompatible ways.
++The solution to this is to use a resource manager.
++The resource manager can handle multiple different sessions, keep track of the accumulated state of each session, and load and unload state as necessary to interleave multiple different sessions.
++There are two resource managers available in the software stack surrounding the TPM: a kernel-space resource manager, and a user-space resource manager.
++
++The kernel-space resource manager is exposed via the tpmrm subsystem.
++You can see more info about that subsystem in the sysfs at `/sys/class/tpmrm`.
++In a typical system you will also see a `/dev/tpmrm0` device, but it is possible to give it a different name.
++
++The user-space resource manager is contained in the `tpm2-abrmd` package.
++It is also frequently referred to as `tabrmd`.
++
++Both resource managers are designed so that they use the same TCTI protocol as a raw tpm device.
++For the kernel RM, you access it via a character device (typically `/dev/tpmrm0`).
++For the userspace RM, you access it over DBUS.
++It is common to refer to a component that is on the "receiving" or "server" side of the TCTI protocol as "a TCTI".
++So the raw tpm character device, the kernel RM, and `tabrmd` are all "TCTIs".
++
++The ESAPI library speaks the client side of the TCTI protocol, and can be connected to any server TCTI.
++All of the other libraries or programs that work with TPM all use ESAPI under the hood, and so a common characteristic among all these libraries is that you will find you need to configure them in some way as to which TCTI they should be talking to.
++
++#### Higher Level Interfaces {#module-security-tpm2-introduction-hli}
++
++As alluded to previously, there are a number of ways of speaking the client side TCTI that all amount to wrappers around ESAPI. They include:
++* FAPI - a C library with an easier API for managing cryptographic algorithms and keys, contained in the `tpm2-tss` package.
++* pytss - a python library that wraps ESAPI and FAPI. Contained in the `tpm2-pytss` package.
++* tpm2 tools - a command line interface exposed through the programs `tpm2`, which roughly corresponds to the ESAPI, and `tss2` which roughly corresponds to FAPI. Contained in the `tpm2-tools` package.
++* pkcs11 - libraries that wrap TPM functionality into a pkcs11 interface. There are variants for the ESAPI, and the FAPI. See the `tpm2-pkcs11`, `tpm2-pkcs11-esapi` and `tpm2-pkcs11-fapi` packages.
++* TPM2 OpenSSL - an OpenSSL provider allowing openssl to use the TPM as its cryptographic engine.
++
++
++## Using the tpm2 NixOS module {#module-security-tpm2-nixosmodule}
++
++A typical configuration is:
++```
++security.tpm2 = {
++    enable = true;
++    abrmd.enable = true;
++    pkcs11.enable = true;
++
++    tctiEnvironment.enable = true;
++    tctiEnvironment.interface = "tabrmd";
++}
++```
++`enable = true;` is required for any tpm functionality other than the raw character device and kernel resource manager to be available.
++
++`abrmd.enable = true;` causes the tpm2-abrmd program (the user-space resource manager) to run as a systemd service.
++Generally you want this because the user-space resource manager gets more frequent updates than the kernel-space RM, and there aren't any kernel RM features that are unavailable in the user-space RM.
++
++`pkcs11.enable = true;` makes the PKCS11 tool and libraries available in the system path.
++Generally you want this because it's unlikely to cause problems and it's required by one of the more common TPM use cases, which is protecting an ssh key using the TPM.
++
++`tctiEnvironment.enable = true;` and `tctiEnvironment.interface = "tabrmd";` causes the TPM2TOOLS_TCTI and TPM2_PKCS11_TCTI environment variables to be set properly to use the user-space resource manager.
++In other words, it configures all users to use the user-space resource manager for tpm2 tools and tpm2 pkcs11 by default.
++
++### FAPI Configuration {#module-security-tpm2-nixosmodule-fapiconfiguration}
++
++A reasonable FAPI config file is shipped by default and available in `/etc/tpm2-tss/fapi-config.json`.
++The `tss2` command line utility in `tpm2-tools` will use this file by default.
++If you wish to customize it, you can do so like this:
++
++```
++security.tpm2.fapi = {
++    profileName = "P_RSA2048SHA256";
++};
++```
++
++This example changes the cryptographic profile from the default P_ECCP256SHA256 to P_RSA2048SHA256.
++The profiles specify a number of algorithmic details, but the short version is that P_ECCP256SHA256 uses elliptic curve cryptography over the NIST P256 curve and SHA256 for hashes, while P_RSA2048SHA256 uses RSA 2048 bit keys and SHA256 for hashes.
++
++Probably the most likely option you may want to use in the FAPI config would be `ekCertLess`.
++If set to `null` (the default) or `false`, then FAPI calls will fail if the TPM does not have an EK certificate.
++Most TPMs that come with physical computers will have an EK cert, so the default setting would not be a problem.
++However, virtual TPMs may not have an EK certificate.
++For instance, the Nitro TPM provided on some Amazon Web Services virtual machines does not come with an EK Cert.
++In such cases, you may wish to set `ekCertLess = true;` so that FAPI is usable without an EK cert.
 diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-index c69f903923b7..f0d357d7b489 100644
+index f0d357d7b489..9e3572123820 100644
 --- a/nixos/modules/security/tpm2.nix
 +++ b/nixos/modules/security/tpm2.nix
-@@ -190,10 +190,18 @@ in
+@@ -387,5 +387,6 @@ in
+     ]
+   );
  
-       tcti = lib.mkOption {
-         description = ''
--          The TCTI interface which will be used.
-+          The TCTI which will be used.
-+
-+          An empty string indicates no TCTI is specified by the FAPI config.
-+
-+          If not specified in the FAPI config it can be specified by environment
-+          variable (TPM2TOOLS_TCTI, TPM2_PKCS11_TCTI, etc) or a TCTI will be chosen
-+          by the FAPI library by searching for tabrmd, device, and mssim TCTIs in
-+          that order.
-         '';
-         type = lib.types.str;
-         default = "";
-+        example = "device:/dev/tpmrm0";
-       };
- 
-       systemPcrs = lib.mkOption {
-@@ -214,7 +222,17 @@ in
- 
-       ekCertLess = lib.mkOption {
-         description = ''
--          A switch to disable certificate verification.
-+          A switch to disable Endorsement Key (EK) certificate verification.
-+
-+          A value of null indicates that the generated fapi config file does not
-+          contain a ek_cert_less key. The effect of not having that key at all is
-+          the same as setting its value to false.
-+
-+          A value of false means that the tss2 cli will not work if there is no
-+          EK Cert installed, or if the installed EK Cert can't be validated.
-+
-+          A value of true means that the tss2 cli will work even if there's no EK
-+          cert installed.
-         '';
-         type = lib.types.nullOr lib.types.bool;
-         default = null;
-@@ -223,6 +241,11 @@ in
-       ekFingerprint = lib.mkOption {
-         description = ''
-           The fingerprint of the endorsement key.
-+
-+          A value of null means that you have chosen not to specify the expected
-+          fingerprint of the EK. You can still have an endorsement key, it just
-+          won't get checked to see if it's fingerprint matches a particular value
-+          before being used.
-         '';
-         type = lib.types.nullOr lib.types.str;
-         default = null;
++  meta.doc = ./tpm2.md;
+   meta.maintainers = with lib.maintainers; [ lschuermann ];
+ }
