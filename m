@@ -1,15 +1,15 @@
-From: "ithinuel" <ithinuel@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] promptfoo: 0.79.0 -> 0.117.4
-Date: Thu, 04 Sep 2025 06:22:23 +0000
-Message-ID: <429871.c3252102765@nixpkgs.nixlore.dev>
-In-Reply-To: <429871@nixpkgs.nixlore.dev>
-References: <429871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: 0.9.74 -> 0.9.76
+Date: Thu, 04 Sep 2025 15:11:13 +0000
+Message-ID: <429616.c3254177901@nixpkgs.nixlore.dev>
+In-Reply-To: <429616@nixpkgs.nixlore.dev>
+References: <429616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429871#issuecomment-3252102765
-X-GitHub-Login: ithinuel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429616#issuecomment-3254177901
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm `nix run "github:06kellyjac/nixpkgs/update/promptfoo/0.79.0"#promptfoo` works 👍
+Not much activity in orjail project, I suggest removal
