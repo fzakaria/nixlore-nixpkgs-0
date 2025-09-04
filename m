@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_h2o:_2.3.0-rolling-2025-08-22_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2025-09-05?=
-Date: Thu, 04 Sep 2025 10:12:35 +0000
-Message-ID: <437033.c3252942372@nixpkgs.nixlore.dev>
-In-Reply-To: <437033@nixpkgs.nixlore.dev>
-References: <437033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 2.2.0 -> 2.2.1
+Date: Thu, 04 Sep 2025 10:58:37 +0000
+Message-ID: <436571.merged.1756983517@nixpkgs.nixlore.dev>
+In-Reply-To: <436571@nixpkgs.nixlore.dev>
+References: <436571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437033#issuecomment-3252942372
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436571
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There has been another wave of commits (including things like fixing the Apple macOS build). Rebased as well.
+Merged into master as 39846fc0fc9ef6657612895b05dbd2aad0a619ee.
