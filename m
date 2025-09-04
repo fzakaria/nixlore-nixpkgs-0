@@ -1,19 +1,30 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astal.source: 0-unstable-2025-08-11 -> 0-unstable-2025-08-29
-Date: Thu, 04 Sep 2025 13:03:34 +0000
-Message-ID: <440081.r3185168963@nixpkgs.nixlore.dev>
-In-Reply-To: <440081@nixpkgs.nixlore.dev>
-References: <440081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
+Date: Thu, 04 Sep 2025 13:04:49 +0000
+Message-ID: <440120.rc2322071391@nixpkgs.nixlore.dev>
+In-Reply-To: <440120.patch.3e0de910e23f@nixpkgs.nixlore.dev>
+References: <440120@nixpkgs.nixlore.dev> <440120.patch.3e0de910e23f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440081#pullrequestreview-3185168963
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2322071391
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/unlzw3/default.nix b/pkgs/development/python-modules/unlzw3/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      pytest
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [
+> +    "unlzw3"
+> +  ];
+> +
 
-Approved automatically following the successful run of `nixpkgs-review`.
+```suggestion
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+  nativeChecksInputs = [ pytestCheckHook ];
+```
