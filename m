@@ -1,30 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
-Date: Thu, 04 Sep 2025 13:04:49 +0000
-Message-ID: <440120.rc2322071391@nixpkgs.nixlore.dev>
-In-Reply-To: <440120.patch.3e0de910e23f@nixpkgs.nixlore.dev>
-References: <440120@nixpkgs.nixlore.dev> <440120.patch.3e0de910e23f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] radicle-node: 1.3.0 -> 1.4.0
+Date: Thu, 04 Sep 2025 13:05:41 +0000
+Message-ID: <440138.r3185180790@nixpkgs.nixlore.dev>
+In-Reply-To: <440138@nixpkgs.nixlore.dev>
+References: <440138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2322071391
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440138#pullrequestreview-3185180790
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unlzw3/default.nix b/pkgs/development/python-modules/unlzw3/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +      pytest
-> +    ];
-> +  };
-> +
-> +  pythonImportsCheck = [
-> +    "unlzw3"
-> +  ];
-> +
+Approved.
 
-```suggestion
-
-  nativeChecksInputs = [ pytestCheckHook ];
-```
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
