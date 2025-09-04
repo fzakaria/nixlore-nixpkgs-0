@@ -1,29 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
-Date: Thu, 04 Sep 2025 12:42:13 +0000
-Message-ID: <440120.rc2321986075@nixpkgs.nixlore.dev>
-In-Reply-To: <440120.patch.ecea1924ef62@nixpkgs.nixlore.dev>
-References: <440120@nixpkgs.nixlore.dev> <440120.patch.ecea1924ef62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] fusePackages: remove from search
+Date: Thu, 04 Sep 2025 12:42:22 +0000
+Message-ID: <440146.merged.1756989742@nixpkgs.nixlore.dev>
+In-Reply-To: <440146@nixpkgs.nixlore.dev>
+References: <440146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2321986075
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440146
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flake8-builtins/default.nix b/pkgs/development/python-modules/flake8-builtins/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    flake8
-> +  ];
-> +
-> +  optional-dependencies = {
-> +    test = [
-> +      pytest
-> +    ];
-> +  };
-
-This is not required, since we are running tests via the `pytestCheckHook`
-```suggestion
-```
+Merged into release-25.05 as 89bb8ffdc169247eda92ca1b006fe8abe1fe82d8.
