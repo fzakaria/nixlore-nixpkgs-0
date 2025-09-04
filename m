@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [25.05] linux_6_15: remove, zfs: 2.3.3 -> 2.3.4, linux_6_12_hardened: v6.12.34-hardened1 -> v6.12.43-hardened1
-Date: Thu, 04 Sep 2025 10:46:50 +0000
-Message-ID: <438965.c3253070111@nixpkgs.nixlore.dev>
-In-Reply-To: <438965@nixpkgs.nixlore.dev>
-References: <438965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ncps: 0.2.0 -> 0.3.0 with checkPhase fixes
+Date: Thu, 04 Sep 2025 10:58:07 +0000
+Message-ID: <438680.c3253123476@nixpkgs.nixlore.dev>
+In-Reply-To: <438680@nixpkgs.nixlore.dev>
+References: <438680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438965#issuecomment-3253070111
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438680#issuecomment-3253123476
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right, the commit ID changed on merge, hence the commit check failed.
+@kalbasit Hey, may I ask you if it's planned to backport this update to `25.05`? Thank you + KR
