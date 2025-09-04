@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/53] python3Packages.airos: 0.2.11 -> 0.4.4
-Date: Thu, 04 Sep 2025 14:03:41 +0000
-Message-ID: <440176.patch.02b32c0ddd5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/53] python3Packages.habluetooth: 4.0.2 -> 5.3.0
+Date: Thu, 04 Sep 2025 14:03:42 +0000
+Message-ID: <440176.patch.5fd960b7eebf@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/02b32c0ddd5b5c4b200e8d7d1ce8777600c035f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/5fd960b7eebf3392d36ac5c1e875b70091073317
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CoMPaTech/python-airos/releases/tag/v0.4.4
+https://github.com/Bluetooth-Devices/habluetooth/blob/v5.3.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/airos/default.nix | 4 ++--
+ pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airos/default.nix b/pkgs/development/python-modules/airos/default.nix
-index 612cc3414af7..ca06f3d6b85a 100644
---- a/pkgs/development/python-modules/airos/default.nix
-+++ b/pkgs/development/python-modules/airos/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
+index b491a740e1d4..80bf0676e230 100644
+--- a/pkgs/development/python-modules/habluetooth/default.nix
++++ b/pkgs/development/python-modules/habluetooth/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "airos";
--  version = "0.2.11";
-+  version = "0.4.4";
+   pname = "habluetooth";
+-  version = "4.0.2";
++  version = "5.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "CoMPaTech";
-     repo = "python-airos";
+   disabled = pythonOlder "3.11";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "habluetooth";
      tag = "v${version}";
--    hash = "sha256-rPgrnLMcqUDd1+WL6uwb5Umu3a844B301l+O/GEyCGA=";
-+    hash = "sha256-ngKe1hAVC1CRDSX0iTl/3wvpb61c0OFbU468CtjEbSU=";
+-    hash = "sha256-82eV76oY/exkHbhZt3OaifOoKxN2D6npstvfBDVgszw=";
++    hash = "sha256-9T6GvNHHxOpoPkN1Blyd/ErqYFei5UcaKQbd5gog6qM=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
