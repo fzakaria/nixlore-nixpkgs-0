@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airos: 0.2.11 -> 0.4.3
-Date: Thu, 04 Sep 2025 12:06:59 +0000
-Message-ID: <438073.closed.1756987619@nixpkgs.nixlore.dev>
-In-Reply-To: <438073@nixpkgs.nixlore.dev>
-References: <438073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.biomejs.biome: 2025.2.72227 -> 2025.7.41733
+Date: Thu, 04 Sep 2025 12:14:17 +0000
+Message-ID: <438442.merged.1756988057@nixpkgs.nixlore.dev>
+In-Reply-To: <438442@nixpkgs.nixlore.dev>
+References: <438442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438442
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0a6959f60df37b4e68b09df2aab1cd8515bd55f2.
