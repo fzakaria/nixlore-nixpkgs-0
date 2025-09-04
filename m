@@ -1,41 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/53] python3Packages.python-matter-server: 8.0.0 -> 8.1.0
-Date: Thu, 04 Sep 2025 14:03:52 +0000
-Message-ID: <440176.patch.6b572d12fecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/53] python313Packages.pyvicare: 2.50.0 -> 2.51.0
+Date: Thu, 04 Sep 2025 14:03:53 +0000
+Message-ID: <440176.patch.0006532ab7af@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/6b572d12fecf29ffcebc1fe085b7c3ba570848aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/0006532ab7af070b4cf642489a9c2e77ce2ca741
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/8.1.0
+Diff: https://github.com/openviess/PyViCare/compare/2.50.0...2.51.0
+
+Changelog: https://github.com/openviess/PyViCare/releases/tag/2.51.0
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
+ pkgs/development/python-modules/pyvicare/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index d93f37732779..326dadcfd733 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -57,7 +57,7 @@ in
+diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
+index cda00704fac7..169bfd9dc06a 100644
+--- a/pkgs/development/python-modules/pyvicare/default.nix
++++ b/pkgs/development/python-modules/pyvicare/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "8.0.0";
-+  version = "8.1.0";
+   pname = "pyvicare";
+-  version = "2.50.0";
++  version = "2.51.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
+   src = fetchFromGitHub {
+     owner = "openviess";
+     repo = "PyViCare";
      tag = version;
--    hash = "sha256-9dMcofwvGYBnI+9y7D+TDwz+uLgBVhcS4iVU7AUqclI=";
-+    hash = "sha256-g6C0QbnDA6+DMD0a5oWMSGWY4ZXUDJAXSmD05DmHPqI=";
+-    hash = "sha256-RV82dsr3asZKlgURfUdcYoaLFqSvvvLJCvZiH0CYGpk=";
++    hash = "sha256-WKu9f59Fc0i4MoGGaTP8s94pD4cYNrQvDt2kyQZ+f1U=";
    };
  
-   patches = [
+   postPatch = ''
