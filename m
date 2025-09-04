@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cling: 1.0 -> 1.2-unstable-2025-09-01
-Date: Thu, 04 Sep 2025 23:20:37 +0000
-Message-ID: <439740.closed.1757028037@nixpkgs.nixlore.dev>
-In-Reply-To: <439740@nixpkgs.nixlore.dev>
-References: <439740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino: fix audio for linux
+Date: Thu, 04 Sep 2025 23:21:43 +0000
+Message-ID: <440048.rc2323737116@nixpkgs.nixlore.dev>
+In-Reply-To: <440048.rc2321240048@nixpkgs.nixlore.dev>
+References: <440048@nixpkgs.nixlore.dev> <440048.rc2321240048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439740
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440048#discussion_r2323737116
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ch/chatterino2/common.nix b/pkgs/by-name/ch/chatterino2/common.nix
+> @@ -54,4 +55,11 @@ stdenv.mkDerivation {
+> [...]
+>    '';
+> +
+> +  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    OLD_LIBS=`patchelf --print-rpath $out/bin/.chatterino-wrapped | tr ':' '\n'`
+> +    NEW_LIBS=`echo -e "${lib.makeLibraryPath [ libpulseaudio ]}\n$OLD_LIBS" | uniq`
+> +    RPATH=`echo "$NEW_LIBS" | tr '\n' ':'`
+> +    patchelf --set-rpath $RPATH $out/bin/.chatterino-wrapped
+> +  '';
+
+You have to put this for Linux only of course
