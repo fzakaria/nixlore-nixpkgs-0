@@ -1,65 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/53] Revert "python3Packages.python-tado: 0.18.15 -> 0.19.2"
-Date: Thu, 04 Sep 2025 14:04:22 +0000
-Message-ID: <440176.patch.e10b7c144580@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/53] Revert "python3Packages.pyvesync: 2.1.18 -> 2.18"
+Date: Thu, 04 Sep 2025 14:04:23 +0000
+Message-ID: <440176.patch.982c1565d187@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/e10b7c1445805b1831bace5803c0f92caca1dcc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/982c1565d187be53dd1f79f32e02ad91073750f8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f001ecef6e818eceac5dfbd3c8d5b6b6a5def628.
+This reverts commit ef4eac459c6be5aefc0b2ae7a57abbafa335f48a.
 
-This breaks the home-assistant tests for the tado integration.
+Bad upstream tag.
 ---
- .../development/python-modules/python-tado/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pyvesync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
-index 7ef8016aad0f..7cde7aa3d8e6 100644
---- a/pkgs/development/python-modules/python-tado/default.nix
-+++ b/pkgs/development/python-modules/python-tado/default.nix
-@@ -2,35 +2,33 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-   pytest-cov-stub,
-   pytest-mock,
--  pytest-socket,
-   pytestCheckHook,
-   requests,
-   responses,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
+index 70e1197a90a2..fbc5ae395b98 100644
+--- a/pkgs/development/python-modules/pyvesync/default.nix
++++ b/pkgs/development/python-modules/pyvesync/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "python-tado";
--  version = "0.19.2";
-+  version = "0.18.15";
+   pname = "pyvesync";
+-  version = "2.18";
++  version = "2.1.18";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "wmalgadey";
-     repo = "PyTado";
+   disabled = pythonOlder "3.6";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "webdjoe";
+     repo = "pyvesync";
      tag = version;
--    hash = "sha256-me62VPjKU+vh0vo4Fl86sEse1QZYD2zDpxchSiUcxTY=";
-+    hash = "sha256-FUnD5JVS816XQYqXGSDnypqcYuKVhEeFIFcENf8BkcU=";
+-    hash = "sha256-bcjFa/6GgWk9UZLaB+oUOWVb6b7o0kKB2jzHr9I48eI=";
++    hash = "sha256-p46QVjJ8MzvsAu9JAQo4XN+z96arWLoJakdT81ITasU=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [ requests ];
- 
-   nativeCheckInputs = [
-     pytest-cov-stub
-     pytest-mock
--    pytest-socket
-     pytestCheckHook
-     responses
-   ];
+   build-system = [ setuptools ];
