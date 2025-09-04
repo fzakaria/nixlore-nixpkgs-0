@@ -1,79 +1,86 @@
 From: "Gurjaka" <esartia.gurika@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python313Packages.trec-car-tools: init at unstable-2025-08-31
-Date: Thu, 04 Sep 2025 11:11:28 +0000
-Message-ID: <440120.patch.75fb178d55cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python313Packages.flake8-builtins: init at 3.0.0
+Date: Thu, 04 Sep 2025 11:11:29 +0000
+Message-ID: <440120.patch.ecea1924ef62@nixpkgs.nixlore.dev>
 In-Reply-To: <440120@nixpkgs.nixlore.dev>
 References: <440120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/75fb178d55cc651f5ab0b0a44522d6fdb826d1e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/ecea1924ef62fb5e2d57cf945cc50816dc2378e0
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trec-car-tools/default.nix | 40 +++++++++++++++++++
+ .../flake8-builtins/default.nix               | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/trec-car-tools/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flake8-builtins/default.nix
 
-diff --git a/pkgs/development/python-modules/trec-car-tools/default.nix b/pkgs/development/python-modules/trec-car-tools/default.nix
+diff --git a/pkgs/development/python-modules/flake8-builtins/default.nix b/pkgs/development/python-modules/flake8-builtins/default.nix
 new file mode 100644
-index 000000000000..4ba79f59f8ee
+index 000000000000..5b8012a90365
 --- /dev/null
-+++ b/pkgs/development/python-modules/trec-car-tools/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/flake8-builtins/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
++  # Build system
 +  buildPythonPackage,
-+  setuptools,
-+  cbor,
-+  numpy,
++  hatchling,
 +  fetchFromGitHub,
++  # Dependencies
++  flake8,
++  pytest,
++  pytestCheckHook,
 +}:
-+buildPythonPackage {
-+  pname = "trec-car-tools";
-+  version = "2.6-unstable-2025-08-31";
++buildPythonPackage rec {
++  pname = "flake8-builtins";
++  version = "3.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Gurjaka";
-+    repo = "trec-car-tools";
-+    rev = "45c13c29d9729b201e09cf8ae5327cf25217d2ed";
-+    hash = "sha256-bivSQOSDC3v4Ex/XAHSqjiwKai24h0rcxa6+BpcefOM=";
++    owner = "gforcada";
++    repo = "flake8-builtins";
++    tag = version;
++    hash = "sha256-5fgtbEp9yAEdNoi1zVDfPzm+/+7I2DnuzY6dOsQEkw4=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    hatchling
 +  ];
 +
 +  dependencies = [
-+    cbor
-+    numpy
++    flake8
 +  ];
 +
 +  pythonImportsCheck = [
-+    "trec_car"
++    "flake8_builtins"
 +  ];
 +
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlags = [ "run_tests.py" ];
++
 +  meta = {
-+    description = "Tools for working with the TREC CAR dataset";
-+    homepage = "https://github.com/Gurjaka/trec-car-tools";
-+    license = lib.licenses.bsd3;
++    description = "Check for python builtins being used as variables or parameters";
++    homepage = "https://github.com/gforcada/flake8-builtins";
++    changelog = "https://github.com/gforcada/flake8-builtins/blob/${src.rev}/CHANGES.rst";
++    license = lib.licenses.gpl2Only;
 +    maintainers = with lib.maintainers; [ gurjaka ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee78ffe7ac19..86da973b1543 100644
+index 86da973b1543..ab9c3c044558 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18542,6 +18542,8 @@ self: super: with self; {
+@@ -5227,6 +5227,8 @@ self: super: with self; {
  
-   travispy = callPackage ../development/python-modules/travispy { };
+   flake8-bugbear = callPackage ../development/python-modules/flake8-bugbear { };
  
-+  trec-car-tools = callPackage ../development/python-modules/trec-car-tools { };
++  flake8-builtins = callPackage ../development/python-modules/flake8-builtins { };
 +
-   trectools = callPackage ../development/python-modules/trectools { };
+   flake8-class-newline = callPackage ../development/python-modules/flake8-class-newline { };
  
-   tree-sitter = callPackage ../development/python-modules/tree-sitter { };
+   flake8-debugger = callPackage ../development/python-modules/flake8-debugger { };
