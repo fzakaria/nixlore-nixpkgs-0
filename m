@@ -1,106 +1,94 @@
 From: "Gurjaka" <esartia.gurika@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python313Packages.ir-datasets: init at 0.5.11
-Date: Thu, 04 Sep 2025 11:11:34 +0000
-Message-ID: <440120.patch.ab8952ce7262@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python313Packages.flag-embedding: init at 1.3.5
+Date: Thu, 04 Sep 2025 11:11:35 +0000
+Message-ID: <440120.patch.aaba2cd45e39@nixpkgs.nixlore.dev>
 In-Reply-To: <440120@nixpkgs.nixlore.dev>
 References: <440120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/ab8952ce726226926e01fc331e5925187b0aee69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/aaba2cd45e39f8b24d5db5f31fc2aa5b8a01ae2a
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ir-datasets/default.nix    | 67 +++++++++++++++++++
+ .../python-modules/flag-embedding/default.nix | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/ir-datasets/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flag-embedding/default.nix
 
-diff --git a/pkgs/development/python-modules/ir-datasets/default.nix b/pkgs/development/python-modules/ir-datasets/default.nix
+diff --git a/pkgs/development/python-modules/flag-embedding/default.nix b/pkgs/development/python-modules/flag-embedding/default.nix
 new file mode 100644
-index 000000000000..237997c09289
+index 000000000000..b94a0570eb20
 --- /dev/null
-+++ b/pkgs/development/python-modules/ir-datasets/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/flag-embedding/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  # Build system
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  wheel,
 +  # Dependencies
-+  beautifulsoup4,
-+  ijson,
-+  inscriptis,
-+  lxml,
-+  lz4,
-+  numpy,
-+  pyarrow,
-+  pyyaml,
-+  requests,
-+  tqdm,
-+  trec-car-tools,
-+  unlzw3,
-+  warc3-wet,
-+  warc3-wet-clueweb,
-+  zlib-state,
++  transformers,
++  datasets,
++  accelerate,
++  sentence-transformers,
++  peft,
++  sentencepiece,
++  protobuf,
++  ir-datasets,
 +}:
 +buildPythonPackage rec {
-+  pname = "ir-datasets";
-+  version = "0.5.11";
++  pname = "flag-embedding";
++  version = "1.3.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "allenai";
-+    repo = "ir_datasets";
++    owner = "FlagOpen";
++    repo = "FlagEmbedding";
 +    tag = "v${version}";
-+    hash = "sha256-9RNTs6WiwmFc7LG2LGZuRxUMLHw2RePELCZx/7IF5cQ=";
++    hash = "sha256-8W0tezt0MUIyQgeq8r10biGiR8ePmDgiJCBD7oudHuQ=";
 +  };
 +
 +  build-system = [
 +    setuptools
-+    wheel
 +  ];
 +
 +  dependencies = [
-+    beautifulsoup4
-+    ijson
-+    inscriptis
-+    lxml
-+    lz4
-+    numpy
-+    pyarrow
-+    pyyaml
-+    requests
-+    tqdm
-+    trec-car-tools
-+    unlzw3
-+    warc3-wet
-+    warc3-wet-clueweb
-+    zlib-state
++    transformers
++    datasets
++    accelerate
++    sentence-transformers
++    peft
++    sentencepiece
++    protobuf
++    ir-datasets
++  ];
++
++  pythonImportsCheck = [
++    "FlagEmbedding"
 +  ];
 +
 +  meta = {
-+    description = "Provides a common interface to many IR ranking datasets";
-+    homepage = "https://ir-datasets.com/";
-+    license = lib.licenses.asl20;
++    description = "Retrieval and Retrieval-augmented LLMs";
++    homepage = "http://www.bge-model.com";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ gurjaka ];
-+    mainProgram = "ir_datasets";
++    mainProgram = "flag-embedding";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfce7f8d6e41..2a37a74ea9af 100644
+index 2a37a74ea9af..69132ca0b172 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7229,6 +7229,8 @@ self: super: with self; {
+@@ -5221,6 +5221,8 @@ self: super: with self; {
  
-   ipyxact = callPackage ../development/python-modules/ipyxact { };
+   fjaraskupan = callPackage ../development/python-modules/fjaraskupan { };
  
-+  ir-datasets = callPackage ../development/python-modules/ir-datasets { };
++  flag-embedding = callPackage ../development/python-modules/flag-embedding { };
 +
-   irc = callPackage ../development/python-modules/irc { };
+   flake8 = callPackage ../development/python-modules/flake8 { };
  
-   ircrobots = callPackage ../development/python-modules/ircrobots { };
+   flake8-blind-except = callPackage ../development/python-modules/flake8-blind-except { };
