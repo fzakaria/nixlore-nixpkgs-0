@@ -1,37 +1,30 @@
-From: "sini" <sini@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-persistenced
-Date: Thu, 04 Sep 2025 19:12:07 +0000
-Message-ID: <437066.c3255218751@nixpkgs.nixlore.dev>
-In-Reply-To: <437066@nixpkgs.nixlore.dev>
-References: <437066@nixpkgs.nixlore.dev>
+Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
+Date: Thu, 04 Sep 2025 20:57:35 +0000
+Message-ID: <437208.c3255637225@nixpkgs.nixlore.dev>
+In-Reply-To: <437208@nixpkgs.nixlore.dev>
+References: <437208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437066#issuecomment-3255218751
-X-GitHub-Login: sini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3255637225
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rolled forward from nixos-unstable to master but I'm still getting the same build failure when setting the nvidia package like this:
-```
-nvidiaPackage = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-        version = "580.65.06";
-        sha256_64bit = "sha256-BLEIZ69YXnZc+/3POe1fS9ESN1vrqwFy6qGHxqpQJP8=";
-        sha256_aarch64 = "sha256-4CrNwNINSlQapQJr/dsbm0/GvGSuOwT/nLnIknAM+cQ=";
-        openSha256 = "sha256-BKe6LQ1ZSrHUOSoV6UCksUE0+TIa0WcCHZv4lagfIgA=";
-        settingsSha256 = "sha256-9PWmj9qG/Ms8Ol5vLQD3Dlhuw4iaFtVHNC0hSyMCU24=";
-        persistencedSha256 = "sha256-ETRfj2/kPbKYX1NzE0dGr/ulMuzbICIpceXdCRDkAxA=";
-      };
-...
-      hardware.nvidia = {
-        forceFullCompositionPipeline = true;
-        modesetting.enable = true;
-        powerManagement.enable = true;
-        open = true;
-        nvidiaSettings = false;
-        nvidiaPersistenced = true;
-        package = nvidiaPackage;
-      };
-```
+Hi, still haven't caught up with all the convo but from what I'm getting:
 
-Edit: Its possible that this error still exists for me due to my kernel choice from a third  party flake. I'll look in to that.
+- The purpose is to batch any changes that rebuild the nixos tests but at the same time don't cause mass rebuilds of other packages. (Those that cause mass rebuilds go to staging/staging-next, most recurrent change being kernel updates)
+- The idea would be to merge that branch alongside merges of kernel updates (so kernel updates would likely go to that branch and then a PR to the main branch) but this doesn't seem to be a point of contention/details can be worked out latter.
+- The previous process would require a CI label to indicate that nixos tests would be rebuilt and ideally be part of the CI workflow to help get those changes on that branch.
+
+The main point of contention I'm percieving is more about naming and maintainer experience and avoiding confusion with staging.
+
+RE: -updates, maybe the hidden detail is that it is a merge queue that batches the updates and help stabilization and since this is related to nixos tests + the format for stable releases being {release,staging}-25.05-* a proposal could be:
+
+- `nixos-test-rebuild-batch`
+- `release-25.05-nixos-test-rebuild-batch`
+- `release-24.11-nixos-test-rebuild-batch`
+- etc
+
+Seems like it would be better to have a more verbose name to avoid confusion about the purpose and usage rather than a shorter/concise name + discoverability/usage being driven by CI label + CI check.
