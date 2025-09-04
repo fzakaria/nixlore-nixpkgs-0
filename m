@@ -1,75 +1,79 @@
 From: "Gurjaka" <esartia.gurika@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python313Packages.warc3-wet-clueweb: init at unstable-2020-12-07
-Date: Thu, 04 Sep 2025 11:11:32 +0000
-Message-ID: <440120.patch.8efe6dc4f8c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python313Packages.zlib-state: init at 0.1.9
+Date: Thu, 04 Sep 2025 11:11:33 +0000
+Message-ID: <440120.patch.98f1dab167d9@nixpkgs.nixlore.dev>
 In-Reply-To: <440120@nixpkgs.nixlore.dev>
 References: <440120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/8efe6dc4f8c72b4cb5aea6564c4ec85f0bcb3d8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/98f1dab167d9cdc3b3de9f3cae8503c0d743f68a
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../warc3-wet-clueweb/default.nix             | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/warc3-wet-clueweb/default.nix
+ .../python-modules/zlib-state/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zlib-state/default.nix
 
-diff --git a/pkgs/development/python-modules/warc3-wet-clueweb/default.nix b/pkgs/development/python-modules/warc3-wet-clueweb/default.nix
+diff --git a/pkgs/development/python-modules/zlib-state/default.nix b/pkgs/development/python-modules/zlib-state/default.nix
 new file mode 100644
-index 000000000000..9c20a9ce51de
+index 000000000000..98c7c13a3f72
 --- /dev/null
-+++ b/pkgs/development/python-modules/warc3-wet-clueweb/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/zlib-state/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  setuptools,
 +  fetchFromGitHub,
++  zlib,
 +  pytestCheckHook,
 +}:
-+buildPythonPackage {
-+  pname = "warc3-wet-clueweb";
-+  version = "2.5-unstable-2020-12-07";
++buildPythonPackage rec {
++  pname = "zlib-state";
++  version = "0.1.9";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "gurjaka";
-+    repo = "warc3-clueweb";
-+    rev = "c9ccfe1b312924abee118528782fe11ea7a0701c";
-+    hash = "sha256-UH9CUPb3vNWC+wJSA1+aCnG113y0yu/ZISHMgllk0Es=";
++    owner = "seanmacavaney";
++    repo = "zlib-state";
++    rev = "v${version}";
++    hash = "sha256-KOlBBJ9ivRjocftSYAGGHiViAcvAXWBv34FgMOKwu2s=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [
-+    "warc3_wet_clueweb09"
-+  ];
++  nativeBuildInputs = [ zlib ];
++
++  # Tell setuptools where to find zlib
++  buildInputs = [ zlib ];
++
++  pythonImportsCheck = [ "zlib_state" ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
++  pytestFlags = [ "test/test.py" ];
++
 +  meta = {
-+    description = "Python 3 library for reading and writing warc files";
-+    homepage = "https://github.com/seanmacavaney/warc3-clueweb";
-+    license = lib.licenses.gpl2Only;
++    description = "Low-level interface to the zlib library that enables capturing the decoding state";
++    homepage = "https://github.com/seanmacavaney/zlib-state";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ gurjaka ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b63f60a4791..fa0c69ff5599 100644
+index fa0c69ff5599..dfce7f8d6e41 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19784,6 +19784,8 @@ self: super: with self; {
+@@ -20444,6 +20444,8 @@ self: super: with self; {
  
-   warc3-wet = callPackage ../development/python-modules/warc3-wet { };
+   zlib-ng = callPackage ../development/python-modules/zlib-ng { inherit (pkgs) zlib-ng; };
  
-+  warc3-wet-clueweb = callPackage ../development/python-modules/warc3-wet-clueweb { };
++  zlib-state = callPackage ../development/python-modules/zlib-state { };
 +
-   warcio = callPackage ../development/python-modules/warcio { };
+   zm-py = callPackage ../development/python-modules/zm-py { };
  
-   ward = callPackage ../development/python-modules/ward { };
+   zodb = callPackage ../development/python-modules/zodb { };
