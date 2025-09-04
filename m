@@ -1,28 +1,29 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zuban: init at 0.0.21
-Date: Thu, 04 Sep 2025 14:40:05 +0000
-Message-ID: <440133.rc2322426592@nixpkgs.nixlore.dev>
-In-Reply-To: <440133.patch.97a073c33043@nixpkgs.nixlore.dev>
-References: <440133@nixpkgs.nixlore.dev> <440133.patch.97a073c33043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.38.5 -> 1.41.2
+Date: Thu, 04 Sep 2025 14:48:29 +0000
+Message-ID: <440179.c3254091633@nixpkgs.nixlore.dev>
+In-Reply-To: <440179@nixpkgs.nixlore.dev>
+References: <440179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440133#discussion_r2322426592
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440179#issuecomment-3254091633
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -28905,4 +28911,4 @@
->    };
->    # keep-sorted end
->  }
-> -# Keep the list alphabetically sorted.
-> +# Keep the list alphabetically sorted.
+I can upgrade it to latest version. nix-update moon
 
-CI is still failing on this.
-Need to fixup the commit and run:
+Correct hashes:
+```nix
+ version = "1.40.1";
 
-```
-nix-shell --run treefmt
+  src = fetchFromGitHub {
+    owner = "moonrepo";
+    repo = "moon";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-oH/sQrHsfmO0JHOcA9axdAU2fXAACoE0WarNRiChc7I=";
+  };
+
+  cargoHash = "sha256-BUNaljRlZa3yTU+SMtxJRKhWEGUAg4Eo9p5d/tD56SI=";
 ```
