@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: 0.6.3 -> 0.6.4
-Date: Thu, 04 Sep 2025 20:13:23 +0000
-Message-ID: <440242.c3255448334@nixpkgs.nixlore.dev>
-In-Reply-To: <440242@nixpkgs.nixlore.dev>
-References: <440242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: use writableTmpDirAsHomeHook when pulling Helm charts
+Date: Thu, 04 Sep 2025 20:28:09 +0000
+Message-ID: <440157.c3255509882@nixpkgs.nixlore.dev>
+In-Reply-To: <440157@nixpkgs.nixlore.dev>
+References: <440157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440242#issuecomment-3255448334
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440157#issuecomment-3255509882
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+CC @marcusramberg
