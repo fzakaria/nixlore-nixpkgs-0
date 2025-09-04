@@ -1,56 +1,148 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "qwqawawow" <eihqnh@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sftool: init at 0.1.13; sftool-gui: init at 1.0.2
-Date: Thu, 04 Sep 2025 01:30:02 +0000
-Message-ID: <440026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sftool: init at 0.1.13; sftool-gui: init at 1.0.2
+Date: Thu, 04 Sep 2025 01:30:03 +0000
+Message-ID: <440026.patch.19393acb7c4e@nixpkgs.nixlore.dev>
+In-Reply-To: <440026@nixpkgs.nixlore.dev>
+References: <440026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440026/commits/19393acb7c4ecd492169c7ccc16281f71e5029ba
 X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add sftool https://github.com/OpenSiFli/sftool
-add sftool-gui https://github.com/OpenSiFli/sftool-gui
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sf/sftool-gui/package.nix | 75 ++++++++++++++++++++++++++
+ pkgs/by-name/sf/sftool/package.nix     | 40 ++++++++++++++
+ 2 files changed, 115 insertions(+)
+ create mode 100644 pkgs/by-name/sf/sftool-gui/package.nix
+ create mode 100644 pkgs/by-name/sf/sftool/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440026
-base-commit: e5ebe9be24b627a5e6e07e10886c2047b5e3666f
+diff --git a/pkgs/by-name/sf/sftool-gui/package.nix b/pkgs/by-name/sf/sftool-gui/package.nix
+new file mode 100644
+index 000000000000..24c5f55d0336
+--- /dev/null
++++ b/pkgs/by-name/sf/sftool-gui/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  cargo-tauri,
++  glib-networking,
++  nodejs,
++  libgudev,
++  systemdLibs,
++  pnpm,
++  openssl,
++  nix-update-script,
++  pkg-config,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++  autoPatchelfHook,
++  fetchFromGitHub,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "sftool-gui";
++  version = "1.0.2";
++  src = fetchFromGitHub {
++    owner = "OpenSiFli";
++    repo = "sftool-gui";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-FD3eQN4Uto4q7gdyfK5KUyZJ5ZiIJeUKkqaCZRWdQNo=";
++  };
++
++  cargoHash = "sha256-XAU3ru+TxUo99OQwcXNLJ8gzBOZUkC8UCAApz7M/QTM=";
++  cargoRoot = "src-tauri";
++
++  pnpmDeps = pnpm.fetchDeps {
++    fetcherVersion = 2;
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-gamgu9koBf+JLDswi3eGXRZybF8UiYE8CoifpQCgLaI=";
++  };
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    pnpm.configHook
++    nodejs
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    wrapGAppsHook4
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    openssl
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    glib-networking # Most Tauri apps need networking
++    webkitgtk_4_1
++    libgudev
++    systemdLibs
++  ];
++
++  # Set our Tauri source directory
++  # And make sure we build there too
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  passthru = {
++    inherit (finalAttrs) pnpmDeps;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Download tool for the SiFli family of chips";
++    homepage = "https://github.com/OpenSiFli/sftool-gui";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ eihqnh ];
++    mainProgram = "sftool";
++  };
++})
+diff --git a/pkgs/by-name/sf/sftool/package.nix b/pkgs/by-name/sf/sftool/package.nix
+new file mode 100644
+index 000000000000..b120150aa26c
+--- /dev/null
++++ b/pkgs/by-name/sf/sftool/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  pkg-config,
++  rustPlatform,
++  stdenv,
++  systemdLibs,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "sftool";
++  version = "0.1.13";
++  src = fetchFromGitHub {
++    owner = "OpenSiFli";
++    repo = "sftool";
++    tag = finalAttrs.version;
++    hash = "sha256-/5RVBWHrZpPK2R4khnvZAnFyMfSZStCnQO5g7Ao9Ck4=";
++  };
++
++  cargoHash = "sha256-fteBYld3JzsTn/KMy5w/6Ts7x1PsYmi8zhBvgYVw5os=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    systemdLibs # libudev-sys
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Download tool for the SiFli family of chips";
++    homepage = "https://github.com/OpenSiFli/sftool";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ eihqnh ];
++    mainProgram = "sftool";
++  };
++})
