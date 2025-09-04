@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/53] home-assistant-custom-components.prometheus_sensor: 1.1.2 -> 1.1.3
-Date: Thu, 04 Sep 2025 14:04:09 +0000
-Message-ID: <440176.patch.726eb346bef3@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/53] home-assistant-custom-components.solis-sensor: 3.13.0 -> 3.13.1
+Date: Thu, 04 Sep 2025 14:04:10 +0000
+Message-ID: <440176.patch.90483a70c7b3@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/726eb346bef32cd4f17bae37ecdd940ea132680d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/90483a70c7b3600531519f2f30de16b583b07a7d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mweinelt/ha-prometheus-sensor/blob/1.1.3/CHANGELOG.md
+https://github.com/hultenvp/solis-sensor/releases/tag/v3.13.1
 ---
- .../custom-components/prometheus_sensor/package.nix           | 4 ++--
+ .../home-assistant/custom-components/solis-sensor/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-index ea72242000a7..76d064d5ad0d 100644
---- a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
+index bc7b725cba64..2f5440bd6051 100644
+--- a/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/solis-sensor/package.nix
+@@ -9,13 +9,13 @@
  buildHomeAssistantComponent rec {
-   owner = "mweinelt";
-   domain = "prometheus_sensor";
--  version = "1.1.2";
-+  version = "1.1.3";
+   owner = "hultenvp";
+   domain = "solis";
+-  version = "3.13.0";
++  version = "3.13.1";
  
    src = fetchFromGitHub {
-     owner = "mweinelt";
-     repo = "ha-prometheus-sensor";
-     tag = version;
--    hash = "sha256-+28mMvzNKVInknnDh++YolXR+/b1wsve1VEn4olR7Fs=";
-+    hash = "sha256-d13KJXgRPWrR2ilpEgZbVS/a6/y7DBRdEiGLpBaBsPc=";
+     owner = "hultenvp";
+     repo = "solis-sensor";
+     rev = "v${version}";
+-    hash = "sha256-LkfuBnX825miTCsYZZf7gkybV8tb7bQvk5IlC0wMmsY=";
++    hash = "sha256-BhZqJVzNTCZ6XmqR7i6a7bMqk/6V+HXvtqOX4HiYqok=";
    };
  
-   meta = with lib; {
+   dependencies = [ aiofiles ];
