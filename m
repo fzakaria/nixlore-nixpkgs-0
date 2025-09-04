@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqtt-exporter: 1.7.0 -> 1.8.1-1
-Date: Wed, 03 Sep 2025 21:19:27 +0000
-Message-ID: <432469.merged.1756934367@nixpkgs.nixlore.dev>
-In-Reply-To: <432469@nixpkgs.nixlore.dev>
-References: <432469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fex: update to qt6, make qt optional
+Date: Thu, 04 Sep 2025 08:28:43 +0000
+Message-ID: <432411.r3184029694@nixpkgs.nixlore.dev>
+In-Reply-To: <432411@nixpkgs.nixlore.dev>
+References: <432411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432469
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432411#pullrequestreview-3184029694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2479a1e8f2a3a4e47945936bb1bee002175cc258.
+Approved.
+
+Lgtm
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
