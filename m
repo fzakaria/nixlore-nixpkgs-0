@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages: move emcasPackages back to all-packages.nix
-Date: Thu, 04 Sep 2025 15:03:26 +0000
-Message-ID: <437197.c3254148498@nixpkgs.nixlore.dev>
-In-Reply-To: <437197@nixpkgs.nixlore.dev>
-References: <437197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzel: 1.13.0 -> 1.13.1
+Date: Thu, 04 Sep 2025 15:18:47 +0000
+Message-ID: <437395.c3254205103@nixpkgs.nixlore.dev>
+In-Reply-To: <437395@nixpkgs.nixlore.dev>
+References: <437395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437197#issuecomment-3254148498
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437395#issuecomment-3254205103
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have made all my points about this and will now disengage from this PR - can't provide any new input anymore.
+^ Bump!
+
+We need this one. The `dmenu` option is not working with arbitrary input.
