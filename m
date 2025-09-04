@@ -1,31 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci/eval/compare: add 10.rebuild-nixos-tests label
-Date: Thu, 04 Sep 2025 16:16:22 +0000
-Message-ID: <439255.rc2322711474@nixpkgs.nixlore.dev>
-In-Reply-To: <439255.rc2322492739@nixpkgs.nixlore.dev>
-References: <439255@nixpkgs.nixlore.dev> <439255.rc2322492739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] k3s: update all packages
+Date: Thu, 04 Sep 2025 16:48:57 +0000
+Message-ID: <439288.c3254585083@nixpkgs.nixlore.dev>
+In-Reply-To: <439288@nixpkgs.nixlore.dev>
+References: <439288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255#discussion_r2322711474
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439288#issuecomment-3254585083
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/release.nix b/nixos/release.nix
-> @@ -31,23 +41,35 @@ let
-> [...]
-> +        callTest =
-> +          config:
-> +          if attrNamesOnly then
-> +            hydraJob config.test
-> +          else
-> +            {
-> +              ${system} = hydraJob config.driver;
-> +            };
+## `nixpkgs-review` result
 
-Ah right, should've checked what we're doing on the nixpkgs-side.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm not too happy about this still, but if there's precedence for this approach, then I'm OK with keeping this consistent and a refactor following up.
+Command: `nixpkgs-review pr 439288`
+Commit: `5b918c8e92724d43fefaa57d4c9db70e461b1a72`
 
-In this case the API breakage shouldn't be too bad anyways since the only way to discover these parameters is by reading the source-code anyways, so people would have to blatantly ignore the comment.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- k3s
+- k3s_1_31
+- k3s_1_32
+- log4brains
+- postgresql13Packages.pg_ivm
+- postgresql14Packages.pg_ivm
+- postgresql15Packages.pg_ivm
+- postgresql16Packages.pg_ivm
+- postgresql17Packages.pg_ivm
+- postgresql18Packages.pg_ivm
+
+`nixpkgs-review` seems to be including packages from master in the build.
