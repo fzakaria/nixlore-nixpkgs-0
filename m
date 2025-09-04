@@ -1,17 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/nextcloud: Pass OC_PASS and NC_PASS environment variables to nextcloud-occ
-Date: Thu, 04 Sep 2025 06:30:41 +0000
-Message-ID: <440004.r3183651470@nixpkgs.nixlore.dev>
-In-Reply-To: <440004@nixpkgs.nixlore.dev>
-References: <440004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iso-image: add support for `boot.loader.efi.installDeviceTree`
+Date: Thu, 04 Sep 2025 06:35:06 +0000
+Message-ID: <439700.c3252136278@nixpkgs.nixlore.dev>
+In-Reply-To: <439700@nixpkgs.nixlore.dev>
+References: <439700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440004#pullrequestreview-3183651470
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439700#issuecomment-3252136278
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> the grub-related changes in https://github.com/NixOS/nixpkgs/pull/403746 can point to the new option. Does that sound good?
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+LGTM, should i split the grub part from https://github.com/NixOS/nixpkgs/pull/403746 to a seperate pr which does not involve changes in linux kernel. This seperate pr will not include nixosTest.device-tree.{systemd-boot,grub} as it require specifying deviceTree {blob, source} directly in deviceTree module.
