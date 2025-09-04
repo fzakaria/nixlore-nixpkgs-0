@@ -1,84 +1,20 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dart: 3.8.2 -> 3.9.2, fvm: 3.2.1 -> 4.0.0-beta.1, shopware-cli: set __darwinAllowLocalNetworking
-Date: Thu, 04 Sep 2025 12:15:23 +0000
-Message-ID: <440103.c3253413830@nixpkgs.nixlore.dev>
-In-Reply-To: <440103@nixpkgs.nixlore.dev>
-References: <440103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] discord-canary: 0.0.745 -> 0.0.748
+Date: Thu, 04 Sep 2025 12:15:37 +0000
+Message-ID: <440137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440103#issuecomment-3253413830
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #440129.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440103`
-Commit: `9df2b1f22870627e2fae4ab947a31b9111c4f5db`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 26 packages built:
-
-- adw-gtk3
-- dart
-- dart-sass
-- dart-sass.pubcache
-- domine
-- domine.pubcache
-- fvm
-- fvm.pubcache
-- homer
-- jekyll
-- jsonnet
-- jsonnet.doc
-- mealie
-- mealie.dist
-- melos
-- melos.pubcache
-- protoc-gen-dart
-- protoc-gen-dart.pubcache
-- quarto
-- quartoMinimal
-- rstudio
-- rstudioWrapper
-- shopware-cli
-- unsure
-- unsure.pubcache
-- voicevox
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 26 packages built:
-
-- adw-gtk3
-- dart
-- dart-sass
-- dart-sass.pubcache
-- domine
-- domine.pubcache
-- fvm
-- fvm.pubcache
-- homer
-- jekyll
-- jsonnet
-- jsonnet.doc
-- mealie
-- mealie.dist
-- melos
-- melos.pubcache
-- protoc-gen-dart
-- protoc-gen-dart.pubcache
-- quarto
-- quartoMinimal
-- rstudio
-- rstudioWrapper
-- shopware-cli
-- unsure
-- unsure.pubcache
-- voicevox
+GitHub: https://github.com/NixOS/nixpkgs/pull/440137
+base-commit: 7847fafd4af607f932b2d70fe47ce83d1c4261f5
