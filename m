@@ -1,54 +1,56 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gammaray: 3.1.0 -> 3.2.2
-Date: Thu, 04 Sep 2025 13:22:44 +0000
-Message-ID: <440161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gammaray: 3.1.0 -> 3.2.2
+Date: Thu, 04 Sep 2025 13:22:45 +0000
+Message-ID: <440161.patch.a92bf8043857@nixpkgs.nixlore.dev>
+In-Reply-To: <440161@nixpkgs.nixlore.dev>
+References: <440161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440161/commits/a92bf8043857c958bec6ecca18822fd6966e25ba
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/KDAB/GammaRay/releases/tag/v3.2.2
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/tools/gammaray/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440161
-base-commit: ac435fe5f5fcb5e807f510ba6c56dbc7fc656407
+diff --git a/pkgs/development/tools/gammaray/default.nix b/pkgs/development/tools/gammaray/default.nix
+index c499416a7766..6b75b06e578e 100644
+--- a/pkgs/development/tools/gammaray/default.nix
++++ b/pkgs/development/tools/gammaray/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   qttools,
+@@ -24,23 +23,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gammaray";
+-  version = "3.1.0";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "KDAB";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-mJw9yckbkFVYZlcakai/hH/gAD0xOQir5JqGMNnB/dE=";
++    hash = "sha256-tQZg8i83TGUvl2BgYrv2kMEzZZI9SXKr5DQhqJ2nBrU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-build-for-Qt-6_9.patch";
+-      url = "https://github.com/KDAB/GammaRay/commit/750195c8172bc7c2e805cbf28d3993d65c17b5a0.patch";
+-      hash = "sha256-HQLOOkNmrGMoBDAK5am/NePnAF3Jsa5F0WyUjaJ2tYw=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
