@@ -1,21 +1,19 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
-Date: Thu, 04 Sep 2025 14:31:13 +0000
-Message-ID: <439791.c3254020338@nixpkgs.nixlore.dev>
-In-Reply-To: <439791@nixpkgs.nixlore.dev>
-References: <439791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.18.0 -> 1.19.1
+Date: Thu, 04 Sep 2025 14:34:44 +0000
+Message-ID: <440029.c3254034744@nixpkgs.nixlore.dev>
+In-Reply-To: <440029@nixpkgs.nixlore.dev>
+References: <440029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791#issuecomment-3254020338
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440029#issuecomment-3254034744
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following works:
+New sharding feature has been added
 
-```
-> nix-shell -p coq_9_0 coqPackages_9_0.bignums coq_9_0.ocamlPackages.findlib
-```
+https://github.com/meilisearch/meilisearch/releases/tag/v1.19.0
 
-but it does not work in the jupyter-console. @thomasjm are you setting the OCAMLPATH env variable for findlib?
+Nothing breaking
