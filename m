@@ -1,17 +1,15 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rime-wanxiang: remove buildPhase and close to upstream
-Date: Thu, 04 Sep 2025 14:35:17 +0000
-Message-ID: <437189.r3185663095@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 14:38:06 +0000
+Message-ID: <437189.merged.1756996686@nixpkgs.nixlore.dev>
 In-Reply-To: <437189@nixpkgs.nixlore.dev>
 References: <437189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437189#pullrequestreview-3185663095
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437189
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rc-zb <rc-zb@users.noreply.github.com>
+Merged into master as 126ca3676e1268e224a85a63fb7e88ae078addda.
