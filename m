@@ -1,22 +1,75 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: fix build
-Date: Thu, 04 Sep 2025 07:34:00 +0000
-Message-ID: <439514.c3252313742@nixpkgs.nixlore.dev>
-In-Reply-To: <439514@nixpkgs.nixlore.dev>
-References: <439514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.firedrake-fiat: 2025.4.0 -> 2025.4.1
+Date: Thu, 04 Sep 2025 07:46:51 +0000
+Message-ID: <439362.c3252357321@nixpkgs.nixlore.dev>
+In-Reply-To: <439362@nixpkgs.nixlore.dev>
+References: <439362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439514#issuecomment-3252313742
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439362#issuecomment-3252357321
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure why nixpkgs-review doesn't pick the package up.
+## `nixpkgs-review` result
 
-here it is, on x86_64-linux
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```console
-$ nix build -f . linuxPackages.nvidia_x11.persistenced --arg config '{allowUnfree = true;}' --print-out-paths --no-link
-/nix/store/5v613w924d60bxxq8jhmsqqqhljkwzx7-nvidia-persistenced-570.181
-```
+Command: `nixpkgs-review pr 439362`
+Commit: [`9d949bfed91b77768cf223062d4bf5798ce2bf79`](https://github.com/NixOS/nixpkgs/commit/9d949bfed91b77768cf223062d4bf5798ce2bf79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d949bfed91b77768cf223062d4bf5798ce2bf79..pull/439362/head))
+Merge: [`b1200e0d1afff1bffe34b72e1987adbe7274a7bd`](https://github.com/NixOS/nixpkgs/commit/b1200e0d1afff1bffe34b72e1987adbe7274a7bd)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/17456100691
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.firedrake
+- python312Packages.firedrake-fiat
+- python312Packages.firedrake-fiat.dist
+- python312Packages.firedrake.dist
+- python313Packages.firedrake
+- python313Packages.firedrake-fiat
+- python313Packages.firedrake-fiat.dist
+- python313Packages.firedrake.dist
