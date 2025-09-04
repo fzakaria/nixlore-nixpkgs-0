@@ -1,82 +1,139 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] bfc: drop
-Date: Thu, 04 Sep 2025 23:24:12 +0000
-Message-ID: <440273.patch.8ee0bc5c9459@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] ikos: drop
+Date: Thu, 04 Sep 2025 23:24:13 +0000
+Message-ID: <440273.patch.28307989c6ac@nixpkgs.nixlore.dev>
 In-Reply-To: <440273@nixpkgs.nixlore.dev>
 References: <440273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/8ee0bc5c94593fcd2003736a776221a6c0de4027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/28307989c6ac740aa448cbefbf37929b0d85ec2b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bf/bfc/package.nix | 44 ---------------------------------
- pkgs/top-level/aliases.nix      |  1 +
- 2 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/by-name/bf/bfc/package.nix
+ .../tools/analysis/ikos/default.nix           | 84 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  5 --
+ 3 files changed, 1 insertion(+), 89 deletions(-)
+ delete mode 100644 pkgs/development/tools/analysis/ikos/default.nix
 
-diff --git a/pkgs/by-name/bf/bfc/package.nix b/pkgs/by-name/bf/bfc/package.nix
+diff --git a/pkgs/development/tools/analysis/ikos/default.nix b/pkgs/development/tools/analysis/ikos/default.nix
 deleted file mode 100644
-index a1fcf0e730a4..000000000000
---- a/pkgs/by-name/bf/bfc/package.nix
+index f4ff446abe59..000000000000
+--- a/pkgs/development/tools/analysis/ikos/default.nix
 +++ /dev/null
-@@ -1,44 +0,0 @@
+@@ -1,84 +0,0 @@
 -{
--  lib,
--  rustPlatform,
--  fetchFromGitHub,
--  llvmPackages_13,
--  libxml2,
--  ncurses,
--  zlib,
 -  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  cmake,
+-  boost,
+-  tbb,
+-  gmp,
+-  llvm,
+-  clang,
+-  sqlite,
+-  python3,
+-  ocamlPackages,
+-  mpfr,
+-  ppl,
+-  doxygen,
+-  graphviz,
 -}:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "bfc";
--  version = "1.12.0";
+-stdenv.mkDerivation rec {
+-  pname = "ikos";
+-  version = "3.5";
 -
 -  src = fetchFromGitHub {
--    owner = "Wilfred";
--    repo = "bfc";
--    rev = version;
--    hash = "sha256-5pcvwCtXWEexvV3TS62dZ6Opg8ANP2L8B0Z8u/OQENU=";
+-    owner = "NASA-SW-VnV";
+-    repo = "ikos";
+-    rev = "v${version}";
+-    hash = "sha256-kqgGD0plTW0N30kD7Y8xOvGODplJbi37Wh6yYAkzNKI=";
 -  };
 -
--  cargoHash = "sha256-S8Fy0PRSUftljcX34Sj8MmlPW7Oob2yayPUA1RRxf8E=";
--
--  buildInputs = [
--    libxml2
--    ncurses
--    zlib
+-  nativeBuildInputs = [
+-    cmake
+-    python3.pkgs.setuptools
+-    python3.pkgs.wheel
+-    python3.pkgs.build
+-    python3.pkgs.installer
+-    python3.pkgs.wrapPython
 -  ];
 -
--  env.LLVM_SYS_130_PREFIX = llvmPackages_13.llvm.dev;
+-  buildInputs = [
+-    boost
+-    tbb
+-    gmp
+-    clang
+-    llvm
+-    sqlite
+-    python3
+-    ocamlPackages.apron
+-    mpfr
+-    ppl
+-    doxygen
+-    graphviz
+-  ];
 -
--  # process didn't exit successfully: <...> SIGSEGV
--  doCheck = false;
+-  propagatedBuildInputs = [
+-    python3.pkgs.pygments
+-  ];
+-
+-  cmakeFlags = [
+-    "-DAPRON_ROOT=${ocamlPackages.apron}"
+-    "-DINSTALL_PYTHON_VIRTUALENV=off"
+-    "-DPYTHON_VENV_EXECUTABLE=${python3}/bin/python"
+-  ];
+-
+-  postBuild = ''
+-    make doc
+-    ${python3}/bin/python -m build --no-isolation --outdir dist/ --wheel analyzer/python
+-  '';
+-
+-  postInstall = ''
+-    ${python3}/bin/python -m installer --prefix "$out" dist/*.whl
+-  '';
+-
+-  postFixup = ''
+-    wrapPythonPrograms
+-  '';
 -
 -  meta = with lib; {
--    description = "Industrial-grade brainfuck compiler";
--    mainProgram = "bfc";
--    homepage = "https://bfc.wilfred.me.uk";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ figsoda ];
--    broken = stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux;
+-    homepage = "https://github.com/NASA-SW-VnV/ikos";
+-    description = "Static analyzer for C/C++ based on the theory of Abstract Interpretation";
+-    license = licenses.nasa13;
+-    maintainers = with maintainers; [ atnnn ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d5aa0f5221bb..5c82fd070729 100644
+index 5c82fd070729..e5e5252b7911 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -514,6 +514,7 @@ mapAliases {
-   beatsabermodmanager = throw "'beatsabermodmanager' has been removed due to lack of upstream maintainenance. Consider using 'bs-manager' instead"; # Added 2025-03-18
-   betterbird = throw "betterbird has been removed as there were insufficient maintainer resources to keep up with security updates"; # Added 2024-10-25
-   betterbird-unwrapped = throw "betterbird has been removed as there were insufficient maintainer resources to keep up with security updates"; # Added 2024-10-25
-+  bfc = throw "bfc has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
-   bibata-extra-cursors = throw "bibata-cursors has been removed as it was broken"; # Added 2024-07-15
-   bitbucket-server-cli = throw "bitbucket-server-cli has been removed due to lack of maintenance upstream."; # Added 2025-05-27
-   bitcoin-abc = throw "bitcoin-abc has been removed due to a lack of maintanance"; # Added 2025-06-17
+@@ -1180,6 +1180,7 @@ mapAliases {
+   ib-controller = throw "ib-controller has been removed from nixpkgs as it was broken"; # Added 2024-07-15
+   ibm-sw-tpm2 = throw "ibm-sw-tpm2 has been removed, as it was broken"; # Added 2025-08-25
+   icuReal = throw "icuReal has been removed from nixpkgs as a mistake"; # Added 2025-02-18
++  ikos = throw "ikos has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
+   imagemagick7Big = throw "'imagemagick7Big' has been renamed to/replaced by 'imagemagickBig'"; # Converted to throw 2024-10-17
+   imagemagick7 = throw "'imagemagick7' has been renamed to/replaced by 'imagemagick'"; # Converted to throw 2024-10-17
+   imagemagick7_light = throw "'imagemagick7_light' has been renamed to/replaced by 'imagemagick_light'"; # Converted to throw 2024-10-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01d2e437f5d9..d0f4324a0e98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6863,11 +6863,6 @@ with pkgs;
+   iaca_3_0 = callPackage ../development/tools/iaca/3.0.nix { };
+   iaca = iaca_3_0;
+ 
+-  ikos = callPackage ../development/tools/analysis/ikos {
+-    inherit (llvmPackages_14) stdenv clang llvm;
+-    tbb = tbb_2022;
+-  };
+-
+   include-what-you-use = callPackage ../development/tools/analysis/include-what-you-use {
+     llvmPackages = llvmPackages_20;
+   };
