@@ -1,21 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chickenPackages.chickenEggs: update
-Date: Thu, 04 Sep 2025 15:11:52 +0000
-Message-ID: <439007.c3254180161@nixpkgs.nixlore.dev>
-In-Reply-To: <439007@nixpkgs.nixlore.dev>
-References: <439007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce multiple versions of ZLS
+Date: Thu, 04 Sep 2025 15:21:06 +0000
+Message-ID: <438854.c3254213541@nixpkgs.nixlore.dev>
+In-Reply-To: <438854@nixpkgs.nixlore.dev>
+References: <438854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439007#issuecomment-3254180161
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438854#issuecomment-3254213541
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think these kind of Eval failures only appear when allowing to evaluate broken packages. Aka, I get it when I do this:
+> I think that zls versions should all be in one "zls" directory like zig rather than separated, that should also make updating zls package easier.
 
-```
-NIXPKGS_ALLOW_BROKEN=1 nix-build -A chickenPackages.chickenEggs.glut --argstr system aarch64-darwin
-```
-
-We can't eval broken packages. Not sure whether it was possible in the past. In any case, `nixpkgs-review` tries to do that on local eval (?).
+Makes sense to me. Newest change shares nix expressions between 0.14 and 0.15
