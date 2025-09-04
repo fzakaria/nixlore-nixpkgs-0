@@ -1,161 +1,43 @@
 From: "Scott Stephens" <stephens.js@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] nixos/tpm2: add fapi options section
-Date: Thu, 04 Sep 2025 21:31:07 +0000
-Message-ID: <440251.patch.1d1e46f47822@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] tpm2-tss: change default path of fapi config file
+Date: Thu, 04 Sep 2025 21:31:08 +0000
+Message-ID: <440251.patch.fa63c18d8835@nixpkgs.nixlore.dev>
 In-Reply-To: <440251@nixpkgs.nixlore.dev>
 References: <440251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251/commits/1d1e46f47822e8d9c380ca40f570418eb26492d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251/commits/fa63c18d8835ac59e4cfa478d6eac31dcfe8177b
 X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows a user to generate a fapi-config.json file and links
-/etc/tpm2-tss/fapi-config.json to it.
----
- nixos/modules/security/tpm2.nix | 116 ++++++++++++++++++++++++++++++++
- 1 file changed, 116 insertions(+)
+The default path is hard-coded at compile time. Previously it pointed to
+a location inside the nix store, which made it necessary to use
+environment variables to specify the path to a user-specified file.
 
-diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-index 915850fcedf3..68975b22cf28 100644
---- a/nixos/modules/security/tpm2.nix
-+++ b/nixos/modules/security/tpm2.nix
-@@ -24,6 +24,27 @@ let
-     }
-   '';
- 
-+  fapiConfig = (
-+    pkgs.writeText "fapi-config.json" (
-+      builtins.toJSON (
-+        {
-+          profile_name = cfg.fapi.profileName;
-+          profile_dir = cfg.fapi.profileDir;
-+          user_dir = cfg.fapi.userDir;
-+          system_dir = cfg.fapi.systemDir;
-+          tcti = cfg.fapi.tcti;
-+          system_pcrs = cfg.fapi.systemPcrs;
-+          log_dir = cfg.fapi.logDir;
-+          firmware_log_file = cfg.fapi.firmwareLogFile;
-+          ima_log_file = cfg.fapi.imaLogFile;
-+        }
-+        // lib.optionalAttrs (cfg.fapi.ekCertLess != null) {
-+          ek_cert_less = if cfg.fapi.ekCertLess then "yes" else "no";
-+        }
-+        // lib.optionalAttrs (cfg.fapi.ekFingerprint != null) { ek_fingerprint = cfg.fapi.ekFingerprint; }
-+      )
-+    )
-+  );
- in
- {
-   options.security.tpm2 = {
-@@ -132,6 +153,97 @@ in
-         default = "bus_name=com.intel.tss2.Tabrmd";
-       };
-     };
-+
-+    fapi = {
-+      profileName = lib.mkOption {
-+        description = ''
-+          Name of the default cryptographic profile chosen from the profile_dir directory.
-+        '';
-+        type = lib.types.str;
-+        default = "P_ECCP256SHA256";
-+      };
-+
-+      profileDir = lib.mkOption {
-+        description = ''
-+          Directory that contains all cryptographic profiles known to FAPI.
-+        '';
-+        type = lib.types.str;
-+        default = "${pkgs.tpm2-tss}/etc/tpm2-tss/fapi-profiles/";
-+        defaultText = lib.literalExpression "\${pkgs.tpm2-tss}/etc/fapi-profiles/";
-+      };
-+
-+      userDir = lib.mkOption {
-+        description = ''
-+          The directory where user objects are stored.
-+        '';
-+        type = lib.types.str;
-+        default = "~/.local/share/tpm2-tss/user/keystore/";
-+      };
-+
-+      systemDir = lib.mkOption {
-+        description = ''
-+          The directory where system objects, policies, and imported objects are stored.
-+        '';
-+        type = lib.types.str;
-+        default = "/var/lib/tpm2-tss/keystore";
-+      };
-+
-+      tcti = lib.mkOption {
-+        description = ''
-+          The TCTI interface which will be used.
-+        '';
-+        type = lib.types.str;
-+        default = "";
-+      };
-+
-+      systemPcrs = lib.mkOption {
-+        description = ''
-+          The PCR registers which are used by the system.
-+        '';
-+        type = lib.types.listOf lib.types.int;
-+        default = [ ];
-+      };
-+
-+      logDir = lib.mkOption {
-+        description = ''
-+          The directory for the event log.
-+        '';
-+        type = lib.types.str;
-+        default = "/var/log/tpm2-tss/eventlog/";
-+      };
-+
-+      ekCertLess = lib.mkOption {
-+        description = ''
-+          A switch to disable certificate verification.
-+        '';
-+        type = lib.types.nullOr lib.types.bool;
-+        default = null;
-+      };
-+
-+      ekFingerprint = lib.mkOption {
-+        description = ''
-+          The fingerprint of the endorsement key.
-+        '';
-+        type = lib.types.nullOr lib.types.str;
-+        default = null;
-+      };
-+
-+      firmwareLogFile = lib.mkOption {
-+        description = ''
-+          The binary bios measurements.
-+        '';
-+        type = lib.types.str;
-+        default = "/sys/kernel/security/tpm0/binary_bios_measurements";
-+      };
-+
-+      imaLogFile = lib.mkOption {
-+        description = ''
-+          The binary IMA measurements (Integrity Measurement Architecture).
-+        '';
-+        type = lib.types.str;
-+        default = "/sys/kernel/security/ima/binary_runtime_measurements";
-+      };
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable (
-@@ -186,6 +298,10 @@ in
- 
-         services.dbus.packages = lib.singleton cfg.abrmd.package;
-       })
-+
-+      {
-+        environment.etc."tpm2-tss/fapi-config.json".source = fapiConfig;
-+      }
-     ]
-   );
- 
+The nature of the config file is such that it's not possible to specify
+one that works for every system this package may be installed in, so
+user-configuration is usually necessary.
+
+The default is now /etc/tpm2-tss/fapi-config.json, which
+is more compatible with non-nixos config conventions. NixOS
+compatibility is now accomplished by linking from the well-known
+location to a config file in the nix store.
+---
+ pkgs/development/libraries/tpm2-tss/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 10c68cad19c3..524a3c1a8657 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -113,6 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
+         --replace-fail '"libtpms.so"' '"${libtpms.out}/lib/libtpms.so"' \
+         --replace-fail '"libtpms.so.0"' '"${libtpms.out}/lib/libtpms.so.0"'
+     done
++    substituteInPlace src/tss2-fapi/ifapi_config.c \
++      --replace-fail 'SYSCONFDIR' '"/etc"'
+   ''
+   # tcti tests rely on mocking function calls, which appears not to be supported
+   # on clang
