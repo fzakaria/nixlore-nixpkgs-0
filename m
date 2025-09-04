@@ -1,43 +1,78 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] python313Packages.nextdns: 4.0.0 -> 4.1.0
-Date: Thu, 04 Sep 2025 14:03:49 +0000
-Message-ID: <440176.patch.d6cbb4057c97@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] python3Packages.mastodon-py: 2.0.1 -> 2.1.3
+Date: Thu, 04 Sep 2025 14:03:50 +0000
+Message-ID: <440176.patch.b7e69f4e6542@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/d6cbb4057c9760f61fd6f6ecf56ec8e26669d715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/b7e69f4e6542432c1980731290de2d0138035f8c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/nextdns/compare/refs/tags/4.0.0...refs/tags/4.1.0
-
-Changelog: https://github.com/bieniu/nextdns/releases/tag/4.1.0
+https://github.com/halcy/Mastodon.py/blob/v2.1.3/CHANGELOG.rst
 ---
- pkgs/development/python-modules/nextdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mastodon-py/default.nix    | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nextdns/default.nix b/pkgs/development/python-modules/nextdns/default.nix
-index 81304c6d9d4e..fa61b3889a03 100644
---- a/pkgs/development/python-modules/nextdns/default.nix
-+++ b/pkgs/development/python-modules/nextdns/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/mastodon-py/default.nix b/pkgs/development/python-modules/mastodon-py/default.nix
+index 5d4a9cb16761..db379ce76706 100644
+--- a/pkgs/development/python-modules/mastodon-py/default.nix
++++ b/pkgs/development/python-modules/mastodon-py/default.nix
+@@ -5,6 +5,7 @@
+   blurhash,
+   cryptography,
+   decorator,
++  grapheme,
+   http-ece,
+   python-dateutil,
+   python-magic,
+@@ -19,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "nextdns";
--  version = "4.0.0";
-+  version = "4.1.0";
+   pname = "mastodon-py";
+-  version = "2.0.1";
++  version = "2.1.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "bieniu";
-     repo = "nextdns";
-     tag = version;
--    hash = "sha256-2BT47Dg+1TLDUccdb0Q/r3QzpRURTwFlUORbQpmIJzc=";
-+    hash = "sha256-VTOANFrGOI1XDU/5THWkj/o5AWIpXcPKmOF1IF0I22Y=";
+   src = fetchFromGitHub {
+     owner = "halcy";
+     repo = "Mastodon.py";
+     tag = "v${version}";
+-    hash = "sha256-Sqvn7IIzkGnIjMGek1QS4pLXI+LoKykJsVnr/X1QH7U=";
++    hash = "sha256-aLoAuuUvesXu5D261MTcexixUxZST12fm1kKB/JChWY=";
    };
  
    build-system = [ setuptools ];
+@@ -41,6 +42,7 @@ buildPythonPackage rec {
+ 
+   optional-dependencies = {
+     blurhash = [ blurhash ];
++    grapheme = [ grapheme ];
+     webpush = [
+       http-ece
+       cryptography
+@@ -54,14 +56,14 @@ buildPythonPackage rec {
+     pytest-vcr
+     requests-mock
+   ]
+-  ++ lib.flatten (builtins.attrValues optional-dependencies);
++  ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  disabledTests = [
+-    "test_notifications_dismiss_pre_2_9_2"
+-    "test_status_card_pre_2_9_2"
+-    "test_stream_user_direct"
+-    "test_stream_user_local"
+-  ];
++  # disabledTests = [
++  #   "test_notifications_dismiss_pre_2_9_2"
++  #   "test_status_card_pre_2_9_2"
++  #   "test_stream_user_direct"
++  #   "test_stream_user_local"
++  # ];
+ 
+   pythonImportsCheck = [ "mastodon" ];
+ 
