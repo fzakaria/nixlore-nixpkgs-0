@@ -1,49 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/53] python3Packages.elmax-api: 0.0.6.3 -> 0.0.6.4rc0
-Date: Thu, 04 Sep 2025 14:03:46 +0000
-Message-ID: <440176.patch.08f6e91c2afb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/53] python3Packages.hass-nabucasa: 0.111.2 -> 1.1.0
+Date: Thu, 04 Sep 2025 14:03:47 +0000
+Message-ID: <440176.patch.59cab7f567b4@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/08f6e91c2afbb1eee11395eb4d3918d7a702a82a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/59cab7f567b4c80b1d5aafef5c1414a827baac37
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/albertogeniola/elmax-api/releases/tag/v0.0.6.4rc0
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.1.0
 ---
- pkgs/development/python-modules/elmax-api/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../development/python-modules/hass-nabucasa/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elmax-api/default.nix b/pkgs/development/python-modules/elmax-api/default.nix
-index 706d76da02a0..3f9969637ecc 100644
---- a/pkgs/development/python-modules/elmax-api/default.nix
-+++ b/pkgs/development/python-modules/elmax-api/default.nix
-@@ -5,23 +5,20 @@
-   setuptools,
-   httpx,
-   pyjwt,
--  pythonOlder,
-   websockets,
-   yarl,
- }:
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 9a4a1d87d181..ad8e9bebeae8 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "elmax-api";
--  version = "0.0.6.3";
-+  version = "0.0.6.4rc0";
+   pname = "hass-nabucasa";
+-  version = "0.111.2";
++  version = "1.1.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "albertogeniola";
-     repo = "elmax-api";
-     tag = "v${version}";
--    hash = "sha256-jnm1AFnPxZIgD815ZFxV/i9ar4cZfsYJ0+xDpM3hKmg=";
-+    hash = "sha256-BYVfP8B+p4J4gW+64xh9bT9sDcu/lk0R+MvLsYLwRfQ=";
+   disabled = pythonOlder "3.13";
+@@ -35,9 +35,14 @@ buildPythonPackage rec {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
+     tag = version;
+-    hash = "sha256-64DdjyzeeYI9u8hYP7CwZvLhCcCzztti2DshvtYcxNQ=";
++    hash = "sha256-rQHXidzlxIXG+TIrbdM1oxnOwfi0MFZb7HIDIW6D4Jk=";
    };
  
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "0.0.0" "${version}"
++  '';
++
    build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [
