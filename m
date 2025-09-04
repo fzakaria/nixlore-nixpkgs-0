@@ -1,13 +1,13 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr: fix build by overriding apycula version
-Date: Thu, 04 Sep 2025 06:42:43 +0000
-Message-ID: <439687.c3252156457@nixpkgs.nixlore.dev>
-In-Reply-To: <439687@nixpkgs.nixlore.dev>
-References: <439687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-oracle_25-ea: 25-ea-35 -> 25-ea-36
+Date: Thu, 04 Sep 2025 06:49:44 +0000
+Message-ID: <440044.c3252176012@nixpkgs.nixlore.dev>
+In-Reply-To: <440044@nixpkgs.nixlore.dev>
+References: <440044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439687#issuecomment-3252156457
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440044#issuecomment-3252176012
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,45 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 439687`
-Commit: `59e8cf08d25f86faaed063b4d74903b0dd12c077`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
+Command: `nixpkgs-review pr 440044`
+Commit: `555884bb0bcab0f4ae217a1bac05fbd99ad86a37`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- glasgow
-- glasgow.dist
-- nextpnr
-- nextpnrWithGui
+- graalvmPackages.graalvm-oracle_25-ea
