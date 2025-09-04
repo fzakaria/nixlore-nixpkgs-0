@@ -1,16 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.8.6 -> 0.8.15
-Date: Thu, 04 Sep 2025 18:18:56 +0000
-Message-ID: <440193.c3254979617@nixpkgs.nixlore.dev>
-In-Reply-To: <440193@nixpkgs.nixlore.dev>
-References: <440193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.32.0 -> 0.33.0
+Date: Thu, 04 Sep 2025 18:19:41 +0000
+Message-ID: <440071.merged.1757009981@nixpkgs.nixlore.dev>
+In-Reply-To: <440071@nixpkgs.nixlore.dev>
+References: <440071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440193#issuecomment-3254979617
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440071
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zsol hey, I immediately recognized your username, thanks for your work on LibCST 😄
-That library made the experiments for my master's thesis run without issue, really appreciate it <3
+Merged into master as 3a2b2350053012d4762b178fc7e994250a090dc1.
