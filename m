@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-swap: init at 156, nixos/llama-swap: init module
-Date: Wed, 03 Sep 2025 20:15:38 +0000
-Message-ID: <431871.merged.1756930538@nixpkgs.nixlore.dev>
-In-Reply-To: <431871@nixpkgs.nixlore.dev>
-References: <431871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue.validator: fix deprecated --strict flag
+Date: Thu, 04 Sep 2025 00:38:30 +0000
+Message-ID: <431813.r3182967071@nixpkgs.nixlore.dev>
+In-Reply-To: <431813@nixpkgs.nixlore.dev>
+References: <431813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431871
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431813#pullrequestreview-3182967071
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cf423db940d739681b9454dbe49c9007822851b.
+Approved.
+
+Fixed my build, thanks!
+
+Reviewed-by: aviallon <aviallon@users.noreply.github.com>
