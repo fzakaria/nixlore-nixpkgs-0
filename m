@@ -1,27 +1,17 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftool: init at 0.1.13; sftool-gui: init at 1.0.2
-Date: Thu, 04 Sep 2025 08:35:31 +0000
-Message-ID: <440026.rc2321282116@nixpkgs.nixlore.dev>
-In-Reply-To: <440026.rc2321278977@nixpkgs.nixlore.dev>
-References: <440026@nixpkgs.nixlore.dev> <440026.rc2321278977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.05] slack: add prince213 to maintainers, clean up, 4.45.64 -> 4.45.69
+Date: Thu, 04 Sep 2025 08:35:39 +0000
+Message-ID: <440012.r3184052611@nixpkgs.nixlore.dev>
+In-Reply-To: <440012@nixpkgs.nixlore.dev>
+References: <440012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440026#discussion_r2321282116
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440012#pullrequestreview-3184052611
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sf/sftool/package.nix b/pkgs/by-name/sf/sftool/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+Approved.
 
-thank you very much. i learned a lot
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
