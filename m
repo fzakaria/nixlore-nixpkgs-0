@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otree: 0.6.0 -> 0.6.1
-Date: Thu, 04 Sep 2025 17:07:51 +0000
-Message-ID: <440204.patch.22a939249948@nixpkgs.nixlore.dev>
-In-Reply-To: <440204@nixpkgs.nixlore.dev>
-References: <440204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] signal-desktop: 7.66.0 -> 7.70.0
+Date: Thu, 04 Sep 2025 17:10:53 +0000
+Message-ID: <440205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440204/commits/22a939249948e5138a8ab3de1d6f5f16b2f32ed8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440205
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/otree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/437968 and https://github.com/NixOS/nixpkgs/pull/442176 to release-25.05.
 
-diff --git a/pkgs/by-name/ot/otree/package.nix b/pkgs/by-name/ot/otree/package.nix
-index 2ead2a664d9c..c6f6d040de6c 100644
---- a/pkgs/by-name/ot/otree/package.nix
-+++ b/pkgs/by-name/ot/otree/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "otree";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "fioncat";
-     repo = "otree";
-     tag = "v${version}";
--    hash = "sha256-Pz9iAN5GMJeYYQ7T0QWUfRwvSfreRF8pJR8ctPVFAmA=";
-+    hash = "sha256-a160Mi0VZesU3PQOKrgiN/5yxx82xHtjcMazH5o0LJs=";
-   };
- 
--  cargoHash = "sha256-Uz4oA8maAiUye+FRoVBRuMHoPytr5y8DUfPA4CuMSe4=";
-+  cargoHash = "sha256-ZubL48hXyrBg9K64GsLmRZgdFhDWYbYNH2PhwE9qAQ4=";
- 
-   meta = {
-     description = "Command line tool to view objects (JSON/YAML/TOML/XML) in TUI tree widget";
+- [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  - Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440205
+base-commit: e7b7aee12245de9127b3af86ae049cccd490d7cb
