@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: update build scrpit to sync format with yarn-berry.fetchYarnBerryDeps
-Date: Thu, 04 Sep 2025 13:11:50 +0000
-Message-ID: <438960.rc2322099577@nixpkgs.nixlore.dev>
-In-Reply-To: <438960.patch.7087390a90cc@nixpkgs.nixlore.dev>
-References: <438960@nixpkgs.nixlore.dev> <438960.patch.7087390a90cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chickenPackages.chickenEggs: update
+Date: Thu, 04 Sep 2025 14:42:21 +0000
+Message-ID: <439007.c3254068368@nixpkgs.nixlore.dev>
+In-Reply-To: <439007@nixpkgs.nixlore.dev>
+References: <439007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438960#discussion_r2322099577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439007#issuecomment-3254068368
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
-> @@ -63,13 +75,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +            "mips64el"
-> +            "powerpc64le"
-> +            "ppc64"
-> +            "riscv64"
-> +            "s390"
-> +            "s390x"
-> +            "wasm32"
-> +            "x64"
+Seems to break `nixpkgs-review` eval on Darwin:
 
-Can we keep this to a list of what we realistically need? At least half the platforms are not truly supported.
+```
+       … while evaluating a path segment
+         at /Users/emily/.cache/nixpkgs-review/rev-2b961e85b122cfede8bd81ac81d407dc574ad31f-2/nixpkgs/pkgs/development/compilers/chicken/5/overrides.nix:94:10:
+           93|     // (addToCscOptions [
+           94|       "-I${(lib.getDev pkgs.libglut)}/include"
+             |          ^
+           95|       "-I${(lib.getDev pkgs.libGL)}/include"
+
+       error: cannot coerce null to a string: null
+```
+
+Wondering how the above `nixpkgs-review` runs and CI didn’t catch that. It does have `brokenOnDarwin` (though I wonder if it’s really broken – if it’s just about the deps, then these can be omitted on Darwin as they are built in to the SDK), but eval seems unhappy regardless. cc @wolfgangwalther?
+
+Edit: Ah, I guess the `nixpkgs-review` runs are probably downstream of CI here, since probably few people use local evaluation any more.
