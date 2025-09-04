@@ -1,45 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leamikmik" <leamikmik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamviewer: 15.68.5 -> 15.69.4
-Date: Thu, 04 Sep 2025 11:44:39 +0000
-Message-ID: <440126.patch.c82d3dadc865@nixpkgs.nixlore.dev>
-In-Reply-To: <440126@nixpkgs.nixlore.dev>
-References: <440126@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_feishin_0.12.6_=E2=86=92_0.19.0?=
+Date: Thu, 04 Sep 2025 11:49:39 +0000
+Message-ID: <440127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440126/commits/c82d3dadc865b8ea2f2c88e1499273ed2837c53a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440127
+X-GitHub-Login: leamikmik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index b818a4d19f93..29bcb45dfbd3 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -30,7 +30,7 @@ mkDerivation rec {
-     "out"
-     "dev"
-   ];
--  version = "15.68.5";
-+  version = "15.69.4";
- 
-   src =
-     let
-@@ -39,11 +39,11 @@ mkDerivation rec {
-     {
-       x86_64-linux = fetchurl {
-         url = "${base_url}/teamviewer_${version}_amd64.deb";
--        hash = "sha256-+MTp2ArZTcGFr1YwHIRfBIpjkRm0i9C1Pt5TzDE1SNE=";
-+        hash = "sha256-GNGmqgiu4Vk0X+KndCkEoryFHG/Vv/P2xYdlzUJT1wo=";
-       };
-       aarch64-linux = fetchurl {
-         url = "${base_url}/teamviewer_${version}_arm64.deb";
--        hash = "sha256-3IVZya1WTGl2AtQ2F9jyX2sDLBa2L2/sfsszhyvzu4A=";
-+        hash = "sha256-M6Q6HIp7TgtqzVduMJM1au0i4/hDUUwdIoe3q36YA/0=";
-       };
-     }
-     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+- Unstable (25.11)
+
+### Package name
+
+feishin
+
+### Upstream version
+
+0.19.0
+
+### Nixpkgs version
+
+0.12.6
+
+### Changelog
+
+https://github.com/jeffvli/feishin/releases/tag/v0.19.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@onny 
+@jlbribeiro 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440127
