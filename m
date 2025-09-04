@@ -1,86 +1,123 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] spirv-{headers,tools}: 1.4.321.0 -> 1.4.321.0-unstable-2025-09-03
-Date: Thu, 04 Sep 2025 23:19:18 +0000
-Message-ID: <440272.patch.2a1fe32f3491@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] opencl-clang: 15.0.1 -> 21.1.0
+Date: Thu, 04 Sep 2025 23:19:19 +0000
+Message-ID: <440272.patch.fdb5b45aec96@nixpkgs.nixlore.dev>
 In-Reply-To: <440272@nixpkgs.nixlore.dev>
 References: <440272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440272/commits/2a1fe32f349168950792948664698164699963d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440272/commits/fdb5b45aec968c71368c7359fbedcc0e36074251
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spirv-headers/package.nix         | 9 ++++++---
- pkgs/by-name/sp/spirv-llvm-translator/package.nix | 8 --------
- pkgs/by-name/sp/spirv-tools/package.nix           | 9 ++++++---
- 3 files changed, 12 insertions(+), 14 deletions(-)
+ .../op/opencl-clang/opencl-headers-dir.patch  | 39 +++++++++++++------
+ pkgs/by-name/op/opencl-clang/package.nix      | 10 ++---
+ 2 files changed, 32 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-headers/package.nix b/pkgs/by-name/sp/spirv-headers/package.nix
-index 6a4546588bf3..d4274839edf9 100644
---- a/pkgs/by-name/sp/spirv-headers/package.nix
-+++ b/pkgs/by-name/sp/spirv-headers/package.nix
-@@ -7,13 +7,16 @@
+diff --git a/pkgs/by-name/op/opencl-clang/opencl-headers-dir.patch b/pkgs/by-name/op/opencl-clang/opencl-headers-dir.patch
+index 70343b8ee197..5bf58e107415 100644
+--- a/pkgs/by-name/op/opencl-clang/opencl-headers-dir.patch
++++ b/pkgs/by-name/op/opencl-clang/opencl-headers-dir.patch
+@@ -1,25 +1,40 @@
+ diff --git a/cl_headers/CMakeLists.txt b/cl_headers/CMakeLists.txt
+-index 3dd2ea4..aeae6e9 100644
++index 6c8a73fdf2..fcf52806e7 100644
+ --- a/cl_headers/CMakeLists.txt
+ +++ b/cl_headers/CMakeLists.txt
+-@@ -11,12 +11,14 @@ add_custom_command(
++@@ -18,19 +18,22 @@
+  )
+  endfunction(copy_file)
+  
+ -if(USE_PREBUILT_LLVM)
+--    set(OPENCL_HEADERS_DIR
+--      "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
++-    if(EXISTS "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/")
++-        set(OPENCL_HEADERS_DIR
++-        "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
++-    elseif(EXISTS "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}/")
++-        set(OPENCL_HEADERS_DIR
++-            "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}/include/")
++-    else()
++-        message(FATAL_ERROR "[OPENCL-CLANG] Couldn't find prebuilt LLVM include directory.")
++-    endif()
+ -else(USE_PREBUILT_LLVM)
+ -    set(OPENCL_HEADERS_DIR "${CLANG_SOURCE_DIR}/lib/Headers")
+ -endif(USE_PREBUILT_LLVM)
+ +if(NOT DEFINED OPENCL_HEADERS_DIR)
+-+  if(USE_PREBUILT_LLVM)
+-+      set(OPENCL_HEADERS_DIR
+-+        "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
+-+  else(USE_PREBUILT_LLVM)
+-+      set(OPENCL_HEADERS_DIR "${CLANG_SOURCE_DIR}/lib/Headers")
+-+  endif(USE_PREBUILT_LLVM)
+++    if(USE_PREBUILT_LLVM)
+++        if(EXISTS "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/")
+++            set(OPENCL_HEADERS_DIR
+++            "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}/include/")
+++        elseif(EXISTS "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}/")
+++            set(OPENCL_HEADERS_DIR
+++                "${LLVM_LIBRARY_DIRS}/clang/${LLVM_VERSION_MAJOR}/include/")
+++        else()
+++            message(FATAL_ERROR "[OPENCL-CLANG] Couldn't find prebuilt LLVM include directory.")
+++        endif()
+++    else(USE_PREBUILT_LLVM)
+++        set(OPENCL_HEADERS_DIR "${CLANG_SOURCE_DIR}/lib/Headers")
+++    endif(USE_PREBUILT_LLVM)
+ +endif()
+++
+  copy_file(${OPENCL_HEADERS_DIR}/opencl-c.h opencl-c.h)
+- 
+- add_custom_target (
++ copy_file(${OPENCL_HEADERS_DIR}/opencl-c-base.h opencl-c-base.h)
++ copy_file(${CMAKE_CURRENT_SOURCE_DIR}/module.modulemap module.modulemap)
+diff --git a/pkgs/by-name/op/opencl-clang/package.nix b/pkgs/by-name/op/opencl-clang/package.nix
+index 3b9157221eca..0a7207da6c55 100644
+--- a/pkgs/by-name/op/opencl-clang/package.nix
++++ b/pkgs/by-name/op/opencl-clang/package.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   cmake,
+   git,
+-  llvmPackages_15,
++  llvmPackages_21,
+   spirv-llvm-translator,
+   buildWithPatches ? true,
+ }:
+@@ -21,7 +21,7 @@ let
+       '';
+     });
  
- stdenv.mkDerivation rec {
-   pname = "spirv-headers";
--  version = "1.4.321.0";
-+  version = "1.4.321.0-unstable-2025-09-03";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
--    rev = "vulkan-sdk-${version}";
--    hash = "sha256-LRjMy9xtOErbJbMh+g2IKXfmo/hWpegZM72F8E122oY=";
-+    # The release for Vulkan SDK 1.4.321.0 is missing commits required
-+    # for LLVM 21 support in SPIRV-LLVM-Translator; return to the
-+    # `vulkan-sdk-*` tags on the next stable release.
-+    rev = "54ae32bce772b29a253b18583b86ab813ed1887c";
-+    hash = "sha256-p973iBWBzi31JS0tlbkEb62PQjPFD6nhb2EVyXGMZ+8=";
+-  llvmPkgs = llvmPackages_15;
++  llvmPkgs = llvmPackages_21;
+   inherit (llvmPkgs) llvm;
+   spirv-llvm-translator' = spirv-llvm-translator.override { inherit llvm; };
+   libclang = if buildWithPatches then passthru.libclang else llvmPkgs.libclang;
+@@ -56,13 +56,13 @@ let
+     };
    };
  
-   nativeBuildInputs = [ cmake ];
-diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-index 603c99035382..7fab99fbb4b6 100644
---- a/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-+++ b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-@@ -133,13 +133,5 @@ stdenv.mkDerivation {
-     license = licenses.ncsa;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ gloaming ];
--
--    # For the LLVM 21 build some commits to spirv-headers
--    # are required that didn't make it into the final release of 1.4.321
--    # For example: 9e3836d Add SPV_INTEL_function_variants
--    # Once spirv-headers are released again and updated on nixpkgs,
--    # this will switch over to the nixpkgs version and should no
--    # longer be broken.
--    broken = llvmMajor == "21" && lib.versionOlder spirv-headers.version "1.4.322";
-   };
- }
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index f158e801d2dd..4057fb927a5e 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -9,13 +9,16 @@
+-  version = "15.0.3";
++  version = "21.1.0";
+   src = applyPatches {
+     src = fetchFromGitHub {
+       owner = "intel";
+       repo = "opencl-clang";
+       tag = "v${version}";
+-      hash = "sha256-JkYFmnDh7Ot3Br/818aLN33COEG7+xyOf8OhdoJX9Cw=";
++      hash = "sha256-2v6Bc1DMQ3qtqfQZJcCgLTem4061AYuP7O/zF4A+UBU=";
+     };
  
- stdenv.mkDerivation rec {
-   pname = "spirv-tools";
--  version = "1.4.321.0";
-+  version = "1.4.321.0-unstable-2025-09-03";
+     patches = [
+@@ -103,7 +103,7 @@ stdenv.mkDerivation {
  
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
--    rev = "vulkan-sdk-${version}";
--    hash = "sha256-yAdd/mXY8EJnE0vCu0n/aVxMH9059T/7cAdB9nP1vQQ=";
-+    # The SPIRV-Headers release for Vulkan SDK 1.4.321.0 is missing
-+    # commits required for LLVM 21 support in SPIRV-LLVM-Translator;
-+    # return to the `vulkan-sdk-*` tags on the next stable release.
-+    rev = "f6940d2b8a9dc6de805c48eb3e8bafd65118b25c";
-+    hash = "sha256-s7ivu6xV94hQj2S16TyBzwBCdiV45alFldt2BXxptx8=";
-   };
+   cmakeFlags = [
+     "-DPREFERRED_LLVM_VERSION=${lib.getVersion llvm}"
+-    "-DOPENCL_HEADERS_DIR=${lib.getLib libclang}/lib/clang/${lib.getVersion libclang}/include/"
++    "-DOPENCL_HEADERS_DIR=${lib.getLib libclang}/lib/clang/${lib.versions.major (lib.getVersion libclang)}/include/"
  
-   # The cmake options are sufficient for turning on static building, but not
+     "-DLLVMSPIRV_INCLUDED_IN_LLVM=OFF"
+     "-DSPIRV_TRANSLATOR_DIR=${spirv-llvm-translator'}"
