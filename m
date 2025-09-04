@@ -1,29 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftool: init at 0.1.13; sftool-gui: init at 1.0.2
-Date: Thu, 04 Sep 2025 08:34:10 +0000
-Message-ID: <440026.rc2321278977@nixpkgs.nixlore.dev>
-In-Reply-To: <440026.patch.19393acb7c4e@nixpkgs.nixlore.dev>
-References: <440026@nixpkgs.nixlore.dev> <440026.patch.19393acb7c4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] docker: replace `util-linux` with `util-linuxMinimal`, refactor
+Date: Thu, 04 Sep 2025 08:34:46 +0000
+Message-ID: <439786.r3184049726@nixpkgs.nixlore.dev>
+In-Reply-To: <439786@nixpkgs.nixlore.dev>
+References: <439786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440026#discussion_r2321278977
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439786#pullrequestreview-3184049726
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sf/sftool/package.nix b/pkgs/by-name/sf/sftool/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+Approved.
 
-```suggestion
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-```
+Thanks for this cleanup!
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
