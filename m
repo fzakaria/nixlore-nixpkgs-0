@@ -1,68 +1,55 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envoy: 1.35.1 -> 1.35.2
-Date: Thu, 04 Sep 2025 18:25:05 +0000
-Message-ID: <440221.patch.a5f355657263@nixpkgs.nixlore.dev>
-In-Reply-To: <440221@nixpkgs.nixlore.dev>
-References: <440221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Kernel updates for 2025-09-04
+Date: Thu, 04 Sep 2025 18:25:15 +0000
+Message-ID: <440222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440221/commits/a5f3556572630cc1710e43a34ba575423ec5277c
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440222
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/envoy/0002-nixpkgs-use-system-Go.patch |  4 ++--
- pkgs/by-name/en/envoy/package.nix                      | 10 +++++-----
- 2 files changed, 7 insertions(+), 7 deletions(-)
+https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.16.5
 
-diff --git a/pkgs/by-name/en/envoy/0002-nixpkgs-use-system-Go.patch b/pkgs/by-name/en/envoy/0002-nixpkgs-use-system-Go.patch
-index e4d7e0926092..7982cb746d9f 100644
---- a/pkgs/by-name/en/envoy/0002-nixpkgs-use-system-Go.patch
-+++ b/pkgs/by-name/en/envoy/0002-nixpkgs-use-system-Go.patch
-@@ -10,14 +10,14 @@ Signed-off-by: Luke Granger-Brown <git@lukegb.com>
-  1 file changed, 1 insertion(+), 1 deletion(-)
- 
- diff --git a/bazel/dependency_imports.bzl b/bazel/dependency_imports.bzl
--index 4615eed5c9ade5279f8174cf1bd3987a8b2d52f1..10be4b0b3f65e486c1dc8419337a5cf823431774 100644
-+index ecfe356b3f9c44dbc00877e57b72a675e9e5baf0..10be4b0b3f65e486c1dc8419337a5cf823431774 100644
- --- a/bazel/dependency_imports.bzl
- +++ b/bazel/dependency_imports.bzl
- @@ -24,7 +24,7 @@ load("@rules_rust//rust:defs.bzl", "rust_common")
-  load("@rules_rust//rust:repositories.bzl", "rules_rust_dependencies", "rust_register_toolchains", "rust_repository_set")
-  
-  # go version for rules_go
---GO_VERSION = "1.23.1"
-+-GO_VERSION = "1.24.6"
- +GO_VERSION = "host"
-  
-  JQ_VERSION = "1.7"
-diff --git a/pkgs/by-name/en/envoy/package.nix b/pkgs/by-name/en/envoy/package.nix
-index 327af100c23f..131fff6aaf71 100644
---- a/pkgs/by-name/en/envoy/package.nix
-+++ b/pkgs/by-name/en/envoy/package.nix
-@@ -39,9 +39,9 @@ let
-     # However, the version string is more useful for end-users.
-     # These are contained in a attrset of their own to make it obvious that
-     # people should update both.
--    version = "1.35.1";
--    rev = "6e9539d0366baf85baf9acb3e618cb3384765f13";
--    hash = "sha256-c1c8j/BCRrvAEqjt4EQ/d7zsM1zUe4Qr5EHzpuGblIk=";
-+    version = "1.35.2";
-+    rev = "2c2cd7efd119a5c9028b68a97d88a540248f8d18";
-+    hash = "sha256-HhjIewZMOr9hzcnFPIckfK5PIozqdypSdmYgvb7ccds=";
-   };
- 
-   # these need to be updated for any changes to fetchAttrs
-@@ -50,8 +50,8 @@ let
-       depsHash
-     else
-       {
--        x86_64-linux = "sha256-t4Xv4UGYW5YU0kmv+1rdf2JvM1BYQyNWdtpz6Cdmxm4=";
--        aarch64-linux = "sha256-aIBnNGzc0hTdlTgRyJ7eLnWvHqZ5ywhqOM+mHfH3/18=";
-+        x86_64-linux = "sha256-pih2EaVFDSTaCDpqkVSt39wBFGc4MFrhc1BioeHBp+w=";
-+        aarch64-linux = "sha256-RpgZSsDJctTzqm8M3u0+jyEi51HaNC2RZH0Hrelovo8=";
-       }
-       .${stdenv.system} or (throw "unsupported system ${stdenv.system}");
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440222
+base-commit: 508a626b37ea3dcbae4eeda3c0e06c793801fad9
