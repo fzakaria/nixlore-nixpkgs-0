@@ -1,19 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: Add tests.withChecks passthru to run tests
-Date: Thu, 04 Sep 2025 11:48:07 +0000
-Message-ID: <435033.r3184794978@nixpkgs.nixlore.dev>
-In-Reply-To: <435033@nixpkgs.nixlore.dev>
-References: <435033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pbr: 6.1.1 -> 7.0.1
+Date: Thu, 04 Sep 2025 12:41:21 +0000
+Message-ID: <434819.r3185056719@nixpkgs.nixlore.dev>
+In-Reply-To: <434819@nixpkgs.nixlore.dev>
+References: <434819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435033#pullrequestreview-3184794978
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434819#pullrequestreview-3185056719
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Now looks good to me!
-
-Reviewed-by: balsoft <balsoft@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
