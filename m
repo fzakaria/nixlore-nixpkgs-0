@@ -1,76 +1,56 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/asusd: Fix broken links to asusctl manual
-Date: Thu, 04 Sep 2025 07:46:24 +0000
-Message-ID: <440079.patch.da5e78b83534@nixpkgs.nixlore.dev>
-In-Reply-To: <440079@nixpkgs.nixlore.dev>
-References: <440079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] phpExtensions: update
+Date: Thu, 04 Sep 2025 07:52:49 +0000
+Message-ID: <440080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440079/commits/da5e78b83534cdcaafe97e83dff5cd4a6a3d741b
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440080
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/asusd.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Changelogs look OK.
+They build OK for all interpreter versions we've packaged. Smoketests also pass.
 
-diff --git a/nixos/modules/services/hardware/asusd.nix b/nixos/modules/services/hardware/asusd.nix
-index fccb0c04a5d7..d1f4f3f22a7e 100644
---- a/nixos/modules/services/hardware/asusd.nix
-+++ b/nixos/modules/services/hardware/asusd.nix
-@@ -64,7 +64,7 @@ in
-           default = null;
-           description = ''
-             The content of /etc/asusd/anime.ron.
--            See <https://asus-linux.org/asusctl/#anime-control>.
-+            See <https://asus-linux.org/manual/asusctl-manual/#anime-control>.
-           '';
-         };
- 
-@@ -73,7 +73,7 @@ in
-           default = null;
-           description = ''
-             The content of /etc/asusd/asusd.ron.
--            See <https://asus-linux.org/asusctl/>.
-+            See <https://asus-linux.org/manual/asusctl-manual/>.
-           '';
-         };
- 
-@@ -82,7 +82,7 @@ in
-           default = { };
-           description = ''
-             The content of /etc/asusd/aura_<name>.ron.
--            See <https://asus-linux.org/asusctl/#led-keyboard-control>.
-+            See <https://asus-linux.org/manual/asusctl-manual/#led-keyboard-control>.
-           '';
-         };
- 
-@@ -91,7 +91,7 @@ in
-           default = null;
-           description = ''
-             The content of /etc/asusd/profile.ron.
--            See <https://asus-linux.org/asusctl/#profiles>.
-+            See <https://asus-linux.org/manual/asusctl-manual/#profiles>.
-           '';
-         };
- 
-@@ -100,7 +100,7 @@ in
-           default = null;
-           description = ''
-             The content of /etc/asusd/fan_curves.ron.
--            See <https://asus-linux.org/asusctl/#fan-curves>.
-+            See <https://asus-linux.org/manual/asusctl-manual/#fan-curves>.
-           '';
-         };
- 
-@@ -109,7 +109,7 @@ in
-           default = null;
-           description = ''
-             The content of /etc/asusd/asusd-user-ledmodes.ron.
--            See <https://asus-linux.org/asusctl/#led-keyboard-control>.
-+            See <https://asus-linux.org/manual/asusctl-manual/#led-keyboard-control>.
-           '';
-         };
-       };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440080
+base-commit: a4481fa8c1d6816163c330bb90c1ce6220770ca6
