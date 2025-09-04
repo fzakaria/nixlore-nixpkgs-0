@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cp2k: move grimmeCmake packages in cp2k package file
-Date: Thu, 04 Sep 2025 21:38:31 +0000
-Message-ID: <440159.merged.1757021911@nixpkgs.nixlore.dev>
-In-Reply-To: <440159@nixpkgs.nixlore.dev>
-References: <440159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unstructured: 0.18.13 -> 0.18.14
+Date: Thu, 04 Sep 2025 21:43:49 +0000
+Message-ID: <440206.merged.1757022229@nixpkgs.nixlore.dev>
+In-Reply-To: <440206@nixpkgs.nixlore.dev>
+References: <440206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440159
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440206
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba987202610b7deebd095e8dc313ad49133505c3.
+Merged into master as b86e775eefe9a30b6b595a754b0d7ac8cc90b4a7.
