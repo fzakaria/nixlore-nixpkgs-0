@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.69.1 -> 12.0.0-pre2
+Subject: Re: [PATCH 0/1] sftool: init at 0.1.13; sftool-gui: init at 1.0.2
 Date: Thu, 04 Sep 2025 07:10:15 +0000
-Message-ID: <439699.merged.1756969815@nixpkgs.nixlore.dev>
-In-Reply-To: <439699@nixpkgs.nixlore.dev>
-References: <439699@nixpkgs.nixlore.dev>
+Message-ID: <440026.rc2321070833@nixpkgs.nixlore.dev>
+In-Reply-To: <440026.rc2320643766@nixpkgs.nixlore.dev>
+References: <440026@nixpkgs.nixlore.dev> <440026.rc2320643766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439699
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440026#discussion_r2321070833
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 492ba14ea51549a53ab8c7913f3a69f42399e2b8.
+> diff --git a/pkgs/by-name/sf/sftool-gui/package.nix b/pkgs/by-name/sf/sftool-gui/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  };
+> +  cargoLock = {
+> +
+> +    outputHashes = {
+> +      "sftool-lib-0.1.12" = "sha256-ke+zeLGqBaOsKX6JGgnCBUnb9Zr3++kio6TOm3MGsA8=";
+> +    };
+> +    lockFile = "${src}/src-tauri/Cargo.lock";
+> +  };
+
+thank you
