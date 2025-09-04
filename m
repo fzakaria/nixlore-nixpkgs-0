@@ -1,23 +1,23 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spectral-cube: 0.6.6-unstable-2025-06-11 -> 0.6.6
-Date: Thu, 04 Sep 2025 14:01:34 +0000
-Message-ID: <440123.rc2322290613@nixpkgs.nixlore.dev>
-In-Reply-To: <440123.patch.82808ed101a6@nixpkgs.nixlore.dev>
-References: <440123@nixpkgs.nixlore.dev> <440123.patch.82808ed101a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envoy-bin: 1.35.1 -> 1.35.2
+Date: Thu, 04 Sep 2025 14:02:08 +0000
+Message-ID: <440175.rc2322293196@nixpkgs.nixlore.dev>
+In-Reply-To: <440175.patch.5ca7dc104919@nixpkgs.nixlore.dev>
+References: <440175@nixpkgs.nixlore.dev> <440175.patch.5ca7dc104919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440123#discussion_r2322290613
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440175#discussion_r2322293196
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spectral-cube/default.nix b/pkgs/development/python-modules/spectral-cube/default.nix
-> @@ -25,7 +25,7 @@
->  
->  buildPythonPackage rec {
->    pname = "spectral-cube";
-> -  version = "0.6.6-unstable-2025-06-11";
-> +  version = "0.6.6";
+> diff --git a/pkgs/by-name/en/envoy-bin/update.sh b/pkgs/by-name/en/envoy-bin/update.sh
+> @@ -1,24 +1,24 @@
+>  #!/usr/bin/env nix-shell
+> -#!nix-shell -i bash -p curl gnused gawk nix-prefetch common-updater-scripts jq
+> +#!nix-shell -i bash -p common-updater-scripts coreutils gnused ripgrep
 
-The `# tag =  "v${version}";` line needs below to be uncommented. Also the `rev` line needs to be removed, and the `hash` needs to be updated.
+ripgrep missing was causing the bot to fail
+
+https://r.ryantm.com/log/envoy-bin/2025-08-26.log
