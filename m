@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaru-theme: 25.10.1 -> 25.10.2
-Date: Thu, 04 Sep 2025 13:00:23 +0000
-Message-ID: <440154.patch.fd7c397960eb@nixpkgs.nixlore.dev>
-In-Reply-To: <440154@nixpkgs.nixlore.dev>
-References: <440154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zuban: init at 0.0.21
+Date: Thu, 04 Sep 2025 13:01:01 +0000
+Message-ID: <440133.c3253601395@nixpkgs.nixlore.dev>
+In-Reply-To: <440133@nixpkgs.nixlore.dev>
+References: <440133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440154/commits/fd7c397960eb4a42e044b20c008a3e2366afab3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440133#issuecomment-3253601395
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaru-theme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yaru-theme/package.nix b/pkgs/by-name/ya/yaru-theme/package.nix
-index aa97c2eda20d..c074527301c5 100644
---- a/pkgs/by-name/ya/yaru-theme/package.nix
-+++ b/pkgs/by-name/ya/yaru-theme/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yaru";
--  version = "25.10.1";
-+  version = "25.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "ubuntu";
-     repo = "yaru";
-     rev = version;
--    hash = "sha256-+ZJxzJkWl/yIX1MtpJ72O2phRh4FZY8CTDPAB15jCSU=";
-+    hash = "sha256-3NTqRmAdO3+9e9B7Fe0B9PPeMUBAmin+51cfqAijV0w=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440133`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17464473611
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zuban
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zuban
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zuban
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zuban
