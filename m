@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve: 20.0.1 -> 20.2.1
+Subject: Re: [PATCH 0/1] tailspin: 5.4.5 -> 5.5.0
 Date: Thu, 04 Sep 2025 21:08:07 +0000
-Message-ID: <439617.r3187252288@nixpkgs.nixlore.dev>
-In-Reply-To: <439617@nixpkgs.nixlore.dev>
-References: <439617@nixpkgs.nixlore.dev>
+Message-ID: <440031.merged.1757020087@nixpkgs.nixlore.dev>
+In-Reply-To: <440031@nixpkgs.nixlore.dev>
+References: <440031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439617#pullrequestreview-3187252288
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440031
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-launches fine here
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into master as fb63673d234bf58c28dd7acbba5ac13a50a925b1.
