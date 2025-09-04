@@ -1,55 +1,96 @@
-From: "ProxyVT" <ProxyVT@users.noreply.github.com>
+From: "ProxyVT" <tikit.us@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ariang: add desktop integration
-Date: Thu, 04 Sep 2025 09:19:05 +0000
-Message-ID: <440096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ariang: add desktop integration
+Date: Thu, 04 Sep 2025 09:19:06 +0000
+Message-ID: <440096.patch.389b1333c168@nixpkgs.nixlore.dev>
+In-Reply-To: <440096@nixpkgs.nixlore.dev>
+References: <440096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440096/commits/389b1333c1688f2a3067e125de9d0b310fe3b88a
 X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR enhances usability by allowing users to launch AriaNg from their app menu or terminal, instead of the cumbersome process of manually handling `index.html` or calling it from nix store.
+- Add .desktop file with icon for seamless integration into user's environment
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Make ariang executable via terminal or nix shell
 ---
+ pkgs/by-name/ar/ariang/package.nix | 46 ++++++++++++++++++++++++++----
+ 1 file changed, 41 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440096
-base-commit: e5ebe9be24b627a5e6e07e10886c2047b5e3666f
+diff --git a/pkgs/by-name/ar/ariang/package.nix b/pkgs/by-name/ar/ariang/package.nix
+index 2197cba1b747..06dab7c14e24 100644
+--- a/pkgs/by-name/ar/ariang/package.nix
++++ b/pkgs/by-name/ar/ariang/package.nix
+@@ -2,6 +2,10 @@
+   lib,
+   fetchFromGitHub,
+   buildNpmPackage,
++  copyDesktopItems,
++  imagemagick,
++  xdg-utils,
++  makeDesktopItem,
+   nix-update-script,
+ }:
+ 
+@@ -20,22 +24,54 @@ buildNpmPackage rec {
+ 
+   makeCacheWritable = true;
+ 
++  nativeBuildInputs = [
++    copyDesktopItems
++    imagemagick
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/share
+-    cp -r dist $out/share/ariang
++    cp -r dist $out/share/${pname}
++
++    for size in 16 24 36 48 72; do
++      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
++      magick $out/share/${pname}/tileicon.png -resize ''${size}x''${size} \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/${pname}.png
++    done
++
++    mkdir -p $out/bin
++    makeWrapper ${xdg-utils}/bin/xdg-open $out/bin/${pname} \
++      --add-flags "file://$out/share/${pname}/index.html"
+ 
+     runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "AriaNg";
++      genericName = meta.description;
++      comment = meta.description;
++      exec = pname;
++      icon = pname;
++      terminal = false;
++      type = "Application";
++      categories = [
++        "Network"
++        "WebBrowser"
++      ];
++    })
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Modern web frontend making aria2 easier to use";
+     homepage = "http://ariang.mayswind.net/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ stunkymonkey ];
+-    platforms = platforms.unix;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ stunkymonkey ];
++    platforms = lib.platforms.unix;
+   };
+ }
