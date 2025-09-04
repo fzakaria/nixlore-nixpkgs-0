@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "brightmeows" <brightmeows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_zulip:_5.12.1_?= =?utf-8?q?=E2=86=92_5.12.2?=
-Date: Thu, 04 Sep 2025 10:37:49 +0000
-Message-ID: <439947.merged.1756982269@nixpkgs.nixlore.dev>
-In-Reply-To: <439947@nixpkgs.nixlore.dev>
-References: <439947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Thu, 04 Sep 2025 10:38:42 +0000
+Message-ID: <439591.c3253029738@nixpkgs.nixlore.dev>
+In-Reply-To: <439591@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439947
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#issuecomment-3253029738
+X-GitHub-Login: brightmeows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 65b162a6933ff28fa3747ab510a9ec229c500ddf.
+I'll modify the commit in 2 hours.
