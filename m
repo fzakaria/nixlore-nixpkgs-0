@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.15 -> 0.2.16
-Date: Thu, 04 Sep 2025 06:12:17 +0000
-Message-ID: <439647.c3252076706@nixpkgs.nixlore.dev>
-In-Reply-To: <439647@nixpkgs.nixlore.dev>
-References: <439647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] treewide: remove stringy licenses
+Date: Thu, 04 Sep 2025 06:12:47 +0000
+Message-ID: <439982.r3183582849@nixpkgs.nixlore.dev>
+In-Reply-To: <439982@nixpkgs.nixlore.dev>
+References: <439982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439647#issuecomment-3252076706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439982#pullrequestreview-3183582849
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440062
+I went through the OCaml packages and they seem good. The only question I had was about ocaml_make (see comment)
