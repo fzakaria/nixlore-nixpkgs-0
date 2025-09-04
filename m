@@ -1,69 +1,20 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "me-it-is" <me-it-is@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.lm-eval: relax datasets dependency
-Date: Wed, 03 Sep 2025 23:48:49 +0000
-Message-ID: <439354.c3251149299@nixpkgs.nixlore.dev>
-In-Reply-To: <439354@nixpkgs.nixlore.dev>
-References: <439354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: fix gpu acceleration
+Date: Thu, 04 Sep 2025 00:01:04 +0000
+Message-ID: <439068.c3251165690@nixpkgs.nixlore.dev>
+In-Reply-To: <439068@nixpkgs.nixlore.dev>
+References: <439068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439354#issuecomment-3251149299
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439068#issuecomment-3251165690
+X-GitHub-Login: me-it-is
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439354`
-Commit: `5bbfc4cb40fd60854de77b3fba997cad5c3fa3e6`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.lm-eval
-- python312Packages.lm-eval.dist
-- python313Packages.lm-eval
-- python313Packages.lm-eval.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.lm-eval
-- python312Packages.lm-eval.dist
-- python313Packages.lm-eval
-- python313Packages.lm-eval.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.lm-eval
-- python312Packages.lm-eval.dist
-- python313Packages.lm-eval
-- python313Packages.lm-eval.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- ramalama
-- ramalama.dist
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.lm-eval
-- python312Packages.lm-eval.dist
-- python312Packages.mlx-lm
-- python312Packages.mlx-lm.dist
-- python313Packages.lm-eval
-- python313Packages.lm-eval.dist
-- python313Packages.mlx-lm
-- python313Packages.mlx-lm.dist
+one other issue i just noticed is even though its no longer failing to get the library it still fails to get the EGL display and im not sure why
+```
+105082.070 WebContent(515906): Failed to get EGL display
+105082.070 WebContent(515906): Failed to get EGL display
+105082.071 WebContent(515906): (js warn) "WARNING: Falling back to CPU-only rendering. WebGL support not detected."
+```
