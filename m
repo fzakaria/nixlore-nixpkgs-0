@@ -1,31 +1,29 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/k3s: use writableTmpDirAsHomeHook when pulling Helm charts
-Date: Thu, 04 Sep 2025 13:09:10 +0000
-Message-ID: <440157.patch.afb310579161@nixpkgs.nixlore.dev>
-In-Reply-To: <440157@nixpkgs.nixlore.dev>
-References: <440157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
+Date: Thu, 04 Sep 2025 13:09:24 +0000
+Message-ID: <440120.rc2322090502@nixpkgs.nixlore.dev>
+In-Reply-To: <440120.patch.8efe6dc4f8c7@nixpkgs.nixlore.dev>
+References: <440120@nixpkgs.nixlore.dev> <440120.patch.8efe6dc4f8c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440157/commits/afb3105791615757b1a629af8de0dc2a88492989
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2322090502
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/cluster/k3s/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/warc3-wet-clueweb/default.nix b/pkgs/development/python-modules/warc3-wet-clueweb/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  setuptools,
+> +  wheel,
+> +  fetchFromGitHub,
+> +  pytest,
+> +}:
+> +buildPythonPackage {
+> +  pname = "warc3-clueweb";
+> +  version = "unstable-2020-12-07";
 
-diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-index c5c963696b23..9b54578ef97b 100644
---- a/nixos/modules/services/cluster/k3s/default.nix
-+++ b/nixos/modules/services/cluster/k3s/default.nix
-@@ -82,6 +82,8 @@ let
-         nativeBuildInputs = with pkgs; [
-           kubernetes-helm
-           cacert
-+          # Helm requires HOME to refer to a writable dir
-+          writableTmpDirAsHomeHook
-         ];
-       }
-       ''
+```suggestion
+  version = "2.5-unstable-2020-12-07";
+```
