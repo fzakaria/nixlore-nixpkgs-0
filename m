@@ -1,112 +1,59 @@
 From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] rofi: sort packages and inputs
-Date: Thu, 04 Sep 2025 15:09:11 +0000
-Message-ID: <440189.patch.202dd5b24521@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] rofi: 1.7.9.1 -> 2.0.0
+Date: Thu, 04 Sep 2025 15:09:12 +0000
+Message-ID: <440189.patch.c9f84d4570e4@nixpkgs.nixlore.dev>
 In-Reply-To: <440189@nixpkgs.nixlore.dev>
 References: <440189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440189/commits/202dd5b24521d5d0e244a3d13e17e9ff45931401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440189/commits/c9f84d4570e4d493aed2da1249fb30cc79e4fbbd
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rofi/default.nix | 50 ++++++++++++-------------
- 1 file changed, 25 insertions(+), 25 deletions(-)
+ pkgs/applications/misc/rofi/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index b7e9ea3e707a..d581083e7ac1 100644
+index d581083e7ac1..6ed9b61a8c9d 100644
 --- a/pkgs/applications/misc/rofi/default.nix
 +++ b/pkgs/applications/misc/rofi/default.nix
-@@ -1,30 +1,30 @@
- {
--  stdenv,
--  lib,
-+  bison,
-+  buildPackages,
-+  cairo,
-+  check,
-   fetchFromGitHub,
-+  flex,
-+  git,
-+  glib,
-+  lib,
-+  librsvg,
-+  libstartup_notification,
-+  libxcb,
-+  libxkbcommon,
-   meson,
-   ninja,
--  pkg-config,
--  libxkbcommon,
-+  pandoc,
+@@ -18,6 +18,9 @@
    pango,
-+  pkg-config,
-+  stdenv,
+   pkg-config,
+   stdenv,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
    which,
--  git,
--  cairo,
--  libxcb,
    xcb-imdkit,
-+  xcbutil,
-   xcb-util-cursor,
-   xcbutilkeysyms,
--  xcbutil,
-   xcbutilwm,
-   xcbutilxrm,
--  libstartup_notification,
--  bison,
--  flex,
--  librsvg,
--  check,
--  glib,
--  buildPackages,
--  pandoc,
- }:
+   xcbutil,
+@@ -29,14 +32,14 @@
  
  stdenv.mkDerivation rec {
-@@ -47,33 +47,33 @@ stdenv.mkDerivation rec {
+   pname = "rofi-unwrapped";
+-  version = "1.7.9.1";
++  version = "2.0.0";
  
-   depsBuildBuild = [
-     buildPackages.stdenv.cc
--    pkg-config
-     glib
-+    pkg-config
-   ];
-   nativeBuildInputs = [
-+    bison
-+    flex
-     meson
-     ninja
--    pkg-config
--    flex
--    bison
-     pandoc
-+    pkg-config
-   ];
-   buildInputs = [
--    libxkbcommon
--    pango
-     cairo
-+    check
-     git
-     librsvg
--    check
-     libstartup_notification
+   src = fetchFromGitHub {
+     owner = "davatorium";
+     repo = "rofi";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-HZMVGlK6ig7kWf/exivoiTe9J/SLgjm7VwRm+KgKN44=";
++    hash = "sha256-akKwIYH9OoCh4ZE/bxKPCppxXsUhplvfRjSGsdthFk4=";
+   };
+ 
+   preConfigure = ''
+@@ -67,6 +70,9 @@ stdenv.mkDerivation rec {
      libxcb
-+    libxkbcommon
-+    pango
-+    which
+     libxkbcommon
+     pango
++    wayland
++    wayland-protocols
++    wayland-scanner
+     which
      xcb-imdkit
-+    xcbutil
-     xcb-util-cursor
-     xcbutilkeysyms
--    xcbutil
-     xcbutilwm
-     xcbutilxrm
--    which
-   ];
- 
-   mesonFlags = [ "-Dimdkit=true" ];
+     xcbutil
