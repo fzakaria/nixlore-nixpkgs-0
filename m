@@ -1,29 +1,16 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: update all packages
-Date: Thu, 04 Sep 2025 15:58:13 +0000
-Message-ID: <439288.c3254404048@nixpkgs.nixlore.dev>
-In-Reply-To: <439288@nixpkgs.nixlore.dev>
-References: <439288@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: servo
+Date: Thu, 04 Sep 2025 16:11:15 +0000
+Message-ID: <439547.c3254453216@nixpkgs.nixlore.dev>
+In-Reply-To: <439547@nixpkgs.nixlore.dev>
+References: <439547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439288#issuecomment-3254404048
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439547#issuecomment-3254453216
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 439288`
-Commit: `5b918c8e92724d43fefaa57d4c9db70e461b1a72`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- k3s (k3s_1_33)
-- k3s_1_31
-- k3s_1_32
+Quick & hackily: Using the env var, we could use a `file://` URL and let it point to the downloaded archive
+Probably the proper way: Building mozjs ourselves as an extra package, given that it produces outputs and is meaningfully separable from servo itself?
