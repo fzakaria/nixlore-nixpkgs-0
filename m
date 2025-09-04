@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.translate-toolkit: 3.15.6 -> 3.16.0
-Date: Thu, 04 Sep 2025 13:46:14 +0000
-Message-ID: <440170.patch.2211c04bacc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] weblate: 5.13 -> 5.13.1
+Date: Thu, 04 Sep 2025 13:46:15 +0000
+Message-ID: <440170.patch.3bbb45ce7512@nixpkgs.nixlore.dev>
 In-Reply-To: <440170@nixpkgs.nixlore.dev>
 References: <440170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440170/commits/2211c04bacc15e8735dc4bab92d4f0914f893822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440170/commits/3bbb45ce75125315c986e8e1ae9b8037882fdc4f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.13.1
 ---
- pkgs/development/python-modules/translate-toolkit/default.nix | 4 ++--
+ pkgs/by-name/we/weblate/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-index c4e7fa8a939a..6e67f8f2db17 100644
---- a/pkgs/development/python-modules/translate-toolkit/default.nix
-+++ b/pkgs/development/python-modules/translate-toolkit/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "translate-toolkit";
--  version = "3.15.6";
-+  version = "3.16.0";
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+index 2915bd0c893e..82870d55f22f 100644
+--- a/pkgs/by-name/we/weblate/package.nix
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -27,7 +27,7 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "weblate";
+-  version = "5.13";
++  version = "5.13.1";
  
    pyproject = true;
  
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "translate";
-     repo = "translate";
-     tag = version;
--    hash = "sha256-G6DzpOkyD2FiskHwOhOsgRrZCXQJ9ITjp6PVZd3j9f4=";
-+    hash = "sha256-KKkYVih2iV/UpizqtYfgu5VPeqzKBJuIc2fzPmePndo=";
+@@ -40,7 +40,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "WeblateOrg";
+     repo = "weblate";
+     tag = "weblate-${version}";
+-    hash = "sha256-fx07SmQodgC4bI/zQT6TNcvGYzVoKT42aXpUx5SlUrk=";
++    hash = "sha256-so+bpjuWgyLiSfTCL8+WqGNZYaqnENKXWqiojD47WwU=";
    };
  
-   build-system = [ setuptools-scm ];
+   build-system = with python.pkgs; [ setuptools ];
