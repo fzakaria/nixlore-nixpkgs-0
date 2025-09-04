@@ -1,22 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sini" <sini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI labelling and branch for PRs that rebuild all NixOS tests
-Date: Thu, 04 Sep 2025 18:23:37 +0000
-Message-ID: <437208.c3255002234@nixpkgs.nixlore.dev>
-In-Reply-To: <437208@nixpkgs.nixlore.dev>
-References: <437208@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-persistenced
+Date: Thu, 04 Sep 2025 19:12:07 +0000
+Message-ID: <437066.c3255218751@nixpkgs.nixlore.dev>
+In-Reply-To: <437066@nixpkgs.nixlore.dev>
+References: <437066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437208#issuecomment-3255002234
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437066#issuecomment-3255218751
+X-GitHub-Login: sini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW, one difference from the existing *-updates workflows is that we do backport kernel updates, so we will likely want branches for stable releases too.
+I rolled forward from nixos-unstable to master but I'm still getting the same build failure when setting the nvidia package like this:
+```
+nvidiaPackage = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+        version = "580.65.06";
+        sha256_64bit = "sha256-BLEIZ69YXnZc+/3POe1fS9ESN1vrqwFy6qGHxqpQJP8=";
+        sha256_aarch64 = "sha256-4CrNwNINSlQapQJr/dsbm0/GvGSuOwT/nLnIknAM+cQ=";
+        openSha256 = "sha256-BKe6LQ1ZSrHUOSoV6UCksUE0+TIa0WcCHZv4lagfIgA=";
+        settingsSha256 = "sha256-9PWmj9qG/Ms8Ol5vLQD3Dlhuw4iaFtVHNC0hSyMCU24=";
+        persistencedSha256 = "sha256-ETRfj2/kPbKYX1NzE0dGr/ulMuzbICIpceXdCRDkAxA=";
+      };
+...
+      hardware.nvidia = {
+        forceFullCompositionPipeline = true;
+        modesetting.enable = true;
+        powerManagement.enable = true;
+        open = true;
+        nvidiaSettings = false;
+        nvidiaPersistenced = true;
+        package = nvidiaPackage;
+      };
+```
 
-Had the same thought, but not entirely sure yet. That's why I left this at open questions above.
-
-> Anyway - I don't think we will make any more progress in this discussion. Somebody will just have to make a decision.
-
-Yeah, you're probably right.
-Would suggest we await feedback from the other kernel-maintainers to see if something is wrong with the idea on a more fundamental level though.
+Edit: Its possible that this error still exists for me due to my kernel choice from a third  party flake. I'll look in to that.
