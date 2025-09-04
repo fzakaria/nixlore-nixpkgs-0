@@ -1,56 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] phpExtensions: update
-Date: Thu, 04 Sep 2025 07:52:49 +0000
-Message-ID: <440080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] php8*Extensions.apcu: 5.1.26 -> 5.1.27
+Date: Thu, 04 Sep 2025 07:52:50 +0000
+Message-ID: <440080.patch.b7d73b07fbb5@nixpkgs.nixlore.dev>
+In-Reply-To: <440080@nixpkgs.nixlore.dev>
+References: <440080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440080/commits/b7d73b07fbb554a0f4bbcc1edfca871588c7c407
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs look OK.
-They build OK for all interpreter versions we've packaged. Smoketests also pass.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+ChangeLog: https://github.com/krakjoe/apcu/releases/tag/v5.1.27
 ---
+ pkgs/development/php-packages/apcu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440080
-base-commit: a4481fa8c1d6816163c330bb90c1ce6220770ca6
+diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
+index 33b1b6c0b7f6..3006ed973fb1 100644
+--- a/pkgs/development/php-packages/apcu/default.nix
++++ b/pkgs/development/php-packages/apcu/default.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "5.1.26";
++  version = "5.1.27";
+ in
+ buildPecl {
+   inherit version;
+@@ -16,7 +16,7 @@ buildPecl {
+     owner = "krakjoe";
+     repo = "apcu";
+     rev = "v${version}";
+-    sha256 = "sha256-zJTrFckl7caKAF5/IL9RpVhbwsFZiol6w2GVpNdDdPg=";
++    sha256 = "sha256-kf1d+WLpwhzQVn9pnkXtPPTXI5XaAuIAReI6rDGypB8=";
+   };
+ 
+   buildInputs = [ pcre2 ];
