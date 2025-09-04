@@ -1,53 +1,79 @@
-From: "Gurjaka" <Gurjaka@users.noreply.github.com>
+From: "Gurjaka" <esartia.gurika@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
-Date: Thu, 04 Sep 2025 11:11:27 +0000
-Message-ID: <440120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python313Packages.trec-car-tools: init at unstable-2025-08-31
+Date: Thu, 04 Sep 2025 11:11:28 +0000
+Message-ID: <440120.patch.75fb178d55cc@nixpkgs.nixlore.dev>
+In-Reply-To: <440120@nixpkgs.nixlore.dev>
+References: <440120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/75fb178d55cc651f5ab0b0a44522d6fdb826d1e7
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/trec-car-tools/default.nix | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trec-car-tools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440120
-base-commit: ca87acff9ef0ecdc3268770a61d4b1fbaebb0d1e
+diff --git a/pkgs/development/python-modules/trec-car-tools/default.nix b/pkgs/development/python-modules/trec-car-tools/default.nix
+new file mode 100644
+index 000000000000..4ba79f59f8ee
+--- /dev/null
++++ b/pkgs/development/python-modules/trec-car-tools/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  setuptools,
++  cbor,
++  numpy,
++  fetchFromGitHub,
++}:
++buildPythonPackage {
++  pname = "trec-car-tools";
++  version = "2.6-unstable-2025-08-31";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Gurjaka";
++    repo = "trec-car-tools";
++    rev = "45c13c29d9729b201e09cf8ae5327cf25217d2ed";
++    hash = "sha256-bivSQOSDC3v4Ex/XAHSqjiwKai24h0rcxa6+BpcefOM=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    cbor
++    numpy
++  ];
++
++  pythonImportsCheck = [
++    "trec_car"
++  ];
++
++  meta = {
++    description = "Tools for working with the TREC CAR dataset";
++    homepage = "https://github.com/Gurjaka/trec-car-tools";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ gurjaka ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ee78ffe7ac19..86da973b1543 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18542,6 +18542,8 @@ self: super: with self; {
+ 
+   travispy = callPackage ../development/python-modules/travispy { };
+ 
++  trec-car-tools = callPackage ../development/python-modules/trec-car-tools { };
++
+   trectools = callPackage ../development/python-modules/trectools { };
+ 
+   tree-sitter = callPackage ../development/python-modules/tree-sitter { };
