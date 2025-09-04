@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] slack: add prince213 to maintainers, clean up, 4.45.64 -> 4.45.69
-Date: Wed, 03 Sep 2025 23:26:45 +0000
-Message-ID: <438246.c3251117979@nixpkgs.nixlore.dev>
-In-Reply-To: <438246@nixpkgs.nixlore.dev>
-References: <438246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kustomize: mimic version string from official releases
+Date: Thu, 04 Sep 2025 07:22:48 +0000
+Message-ID: <438451.merged.1756970568@nixpkgs.nixlore.dev>
+In-Reply-To: <438451@nixpkgs.nixlore.dev>
+References: <438451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438246#issuecomment-3251117979
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438451
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440012
+Merged into master as c40910347a9d884ff60f81aa3e19b9e288246354.
