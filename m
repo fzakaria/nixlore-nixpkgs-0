@@ -1,19 +1,29 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs*: remove http-parser dependency
-Date: Thu, 04 Sep 2025 14:43:14 +0000
-Message-ID: <439353.c3254071936@nixpkgs.nixlore.dev>
-In-Reply-To: <439353@nixpkgs.nixlore.dev>
-References: <439353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/eval/compare: add 10.rebuild-nixos-tests label
+Date: Thu, 04 Sep 2025 15:04:12 +0000
+Message-ID: <439255.rc2322492739@nixpkgs.nixlore.dev>
+In-Reply-To: <439255.patch.e3f583c5bf44@nixpkgs.nixlore.dev>
+References: <439255@nixpkgs.nixlore.dev> <439255.patch.e3f583c5bf44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439353#issuecomment-3254071936
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439255#discussion_r2322492739
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do we not need [llhttp](https://github.com/nodejs/llhttp?rgh-link-date=2025-09-04T12%3A50%3A24Z)?
-> 
-> see the pr 252068 I linked above and llhttp references in [nodejs](https://github.com/search?q=repo%3Anodejs%2Fnode%20llhttp&type=code)
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -31,23 +41,35 @@ let
+> [...]
+> +        callTest =
+> +          config:
+> +          if attrNamesOnly then
+> +            hydraJob config.test
+> +          else
+> +            {
+> +              ${system} = hydraJob config.driver;
+> +            };
 
-They have a vendored copy that is used if no shared library is provided. See https://github.com/nodejs/node/tree/main/deps/llhttp
+Is it strictly necessary to go this approach instead of e.g. hardcoding a single system in the evaluation and checking the diff then?
+
+Even though it's supposed to be internal, it seems a little awkward to add `attrNamesOnly` to a (de-facto) public entry-point that only has an effect on a single attribute (nixosTests).
