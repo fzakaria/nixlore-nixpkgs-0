@@ -1,83 +1,102 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] qrscan: drop
-Date: Thu, 04 Sep 2025 23:24:18 +0000
-Message-ID: <440273.patch.76b0460b599a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] hobbes: drop
+Date: Thu, 04 Sep 2025 23:24:19 +0000
+Message-ID: <440273.patch.bdb083a6473e@nixpkgs.nixlore.dev>
 In-Reply-To: <440273@nixpkgs.nixlore.dev>
 References: <440273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/76b0460b599a75c067e4d9fbba1c3898399622ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/bdb083a6473e1a31247fa7832d62e9a919cb9390
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qr/qrscan/package.nix | 45 ------------------------------
+ pkgs/by-name/ho/hobbes/package.nix | 64 ------------------------------
  pkgs/top-level/aliases.nix         |  1 +
- 2 files changed, 1 insertion(+), 45 deletions(-)
- delete mode 100644 pkgs/by-name/qr/qrscan/package.nix
+ 2 files changed, 1 insertion(+), 64 deletions(-)
+ delete mode 100644 pkgs/by-name/ho/hobbes/package.nix
 
-diff --git a/pkgs/by-name/qr/qrscan/package.nix b/pkgs/by-name/qr/qrscan/package.nix
+diff --git a/pkgs/by-name/ho/hobbes/package.nix b/pkgs/by-name/ho/hobbes/package.nix
 deleted file mode 100644
-index bd4a3f528bc2..000000000000
---- a/pkgs/by-name/qr/qrscan/package.nix
+index c89bab84c2ab..000000000000
+--- a/pkgs/by-name/ho/hobbes/package.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,64 +0,0 @@
 -{
--  clang_15,
 -  lib,
--  rustPlatform,
--  fetchFromGitHub,
 -  stdenv,
+-  llvmPackages,
+-  fetchFromGitHub,
+-  cmake,
+-  llvm_12,
+-  ncurses,
+-  readline,
+-  zlib,
+-  libxml2,
+-  python3,
 -}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "qrscan";
--  version = "0.1.9";
+-llvmPackages.stdenv.mkDerivation {
+-  pname = "hobbes";
+-  version = "0-unstable-2025-04-23";
 -
 -  src = fetchFromGitHub {
--    owner = "sayanarijit";
--    repo = "qrscan";
--    rev = "v${version}";
--    hash = "sha256-nAUZUE7NppsCAV8UyR8+OkikT4nJtnamsSVeyNz21EQ=";
+-    owner = "morganstanley";
+-    repo = "hobbes";
+-    rev = "0829030be03d47f91075cbebd0c9565f44bf9911";
+-    hash = "sha256-GZ26XL4++2MWQED2tVWeJ8HFcFQUXnXZ3+JCgdlAXNo=";
 -  };
 -
+-  CXXFLAGS = [
+-    "-Wno-error=missing-template-arg-list-after-template-kw"
+-    "-Wno-error=deprecated-copy"
+-  ];
+-
 -  nativeBuildInputs = [
--    (rustPlatform.bindgenHook.overrideAttrs {
--      libclang = clang_15.cc.lib;
--    })
+-    cmake
 -  ];
 -
--  cargoHash = "sha256-hBDB/Cp8JTk9hF3qDBCb7LicUZdpXHm2i2dsuw5geO4=";
--
--  checkFlags = [
--    # requires filesystem write access
--    "--skip=tests::test_export_files"
--    "--skip=tests::test_scan_from_stdin"
--    "--skip=tests::test_scan_jpeg_file"
--    "--skip=tests::test_scan_no_content"
--    "--skip=tests::test_scan_png_file"
+-  buildInputs = [
+-    llvm_12
+-    ncurses
+-    readline
+-    zlib
+-    libxml2
+-    python3
 -  ];
+-
+-  doCheck = true;
+-  checkTarget = "test";
 -
 -  meta = with lib; {
--    description = "Scan a QR code in the terminal using the system camera or a given image";
--    mainProgram = "qrscan";
--    homepage = "https://github.com/sayanarijit/qrscan";
--    license = licenses.mit;
 -    broken = stdenv.hostPlatform.isDarwin;
--    maintainers = [ maintainers.sayanarijit ];
+-    description = "Language and an embedded JIT compiler";
+-    longDescription = ''
+-      Hobbes is a a language, embedded compiler, and runtime for efficient
+-      dynamic expression evaluation, data storage and analysis.
+-    '';
+-    homepage = "https://github.com/morganstanley/hobbes";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      kthielen
+-      thmzlt
+-    ];
+-    platforms = [
+-      "x86_64-linux"
+-      "x86_64-darwin"
+-    ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index fad65e2c5450..7ef17f7c2217 100644
+index 7ef17f7c2217..73a5d74cd570 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2078,6 +2078,7 @@ mapAliases {
-   qcachegrind = throw "'qcachegrind' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
-   qflipper = qFlipper; # Added 2022-02-11
-   qnial = throw "'qnial' has been removed due to failing to build and being unmaintained"; # Added 2025-06-26
-+  qrscan = throw "qrscan has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-19
-   qscintilla = libsForQt5.qscintilla; # Added 2023-09-20
-   qscintilla-qt6 = qt6Packages.qscintilla; # Added 2023-09-20
-   qt-video-wlr = throw "'qt-video-wlr' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
+@@ -1161,6 +1161,7 @@ mapAliases {
+   hiddify-app = throw "hiddify-app has been removed, since it is unmaintained"; # added 2025-08-20
+   hll2390dw-cups = throw "The hll2390dw-cups package was dropped since it was unmaintained."; # Added 2024-06-21
+   hoarder = throw "'hoarder' has been renamed to 'karakeep'"; # Added 2025-04-21
++  hobbes = throw "hobbes has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-20
+   hmetis = throw "'hmetis' has been removed as it was unmaintained and the upstream was unavailable"; # Added 2025-05-05
+   hop-cli = throw "hop-cli has been removed as the service has been shut-down"; # Added 2024-08-13
+   hpp-fcl = coal; # Added 2024-11-15
