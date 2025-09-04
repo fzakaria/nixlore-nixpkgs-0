@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ratakor" <Ratakor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: 0.28.5 -> 0.28.7
-Date: Thu, 04 Sep 2025 09:58:43 +0000
-Message-ID: <438993.c3252895100@nixpkgs.nixlore.dev>
-In-Reply-To: <438993@nixpkgs.nixlore.dev>
-References: <438993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce multiple versions of ZLS
+Date: Thu, 04 Sep 2025 10:23:37 +0000
+Message-ID: <438854.c3252976704@nixpkgs.nixlore.dev>
+In-Reply-To: <438854@nixpkgs.nixlore.dev>
+References: <438854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438993#issuecomment-3252895100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438854#issuecomment-3252976704
+X-GitHub-Login: Ratakor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440107
+I think that zls versions should all be in one "zls" directory like zig rather than separated, that should also make updating zls package easier.
