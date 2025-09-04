@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/53] python3Packages.aioecowitt: 2025.3.1 -> 2025.9.0
-Date: Thu, 04 Sep 2025 14:03:36 +0000
-Message-ID: <440176.patch.4bf2ba4a8d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/53] python3Packages.aioesphomeapi: 37.2.5 -> 39.0.1
+Date: Thu, 04 Sep 2025 14:03:37 +0000
+Message-ID: <440176.patch.e6df74763b05@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/4bf2ba4a8d02f2d57a92674214b3ee220f103bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/e6df74763b054c7edb0d36e14322e942d40b6fd7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/aioecowitt/releases/tag/2025.9.0
+https://github.com/esphome/aioesphomeapi/releases/tag/v39.0.1
 ---
- pkgs/development/python-modules/aioecowitt/default.nix | 4 ++--
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioecowitt/default.nix b/pkgs/development/python-modules/aioecowitt/default.nix
-index 88f0db5ac7b4..54b86e5fb2d7 100644
---- a/pkgs/development/python-modules/aioecowitt/default.nix
-+++ b/pkgs/development/python-modules/aioecowitt/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index 629aac4e232b..def32636daa8 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "aioecowitt";
--  version = "2025.3.1";
-+  version = "2025.9.0";
+   pname = "aioesphomeapi";
+-  version = "37.2.5";
++  version = "39.0.1";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "aioecowitt";
-     tag = version;
--    hash = "sha256-BAiRonfu3tFf5ZERbWO+MuEsefrOIaGxUExYx5fXZIM=";
-+    hash = "sha256-i8F7vEtuorBHY7/bm+RqnUmb9CR4iopjlyPJPQ5GoMg=";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     owner = "esphome";
+     repo = "aioesphomeapi";
+     tag = "v${version}";
+-    hash = "sha256-+l/tEdraTkNt70sjcGpS/e1uEyudEsJdlqgoHPhMNg0=";
++    hash = "sha256-vBRKngr8Yn9TBAS0bXBetwXJbLPDabOL6nW0oH5Q/U0=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
