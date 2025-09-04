@@ -1,54 +1,66 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add `override` function back to `buildArmTrustedFirmware` results for backward compatibility
-Date: Thu, 04 Sep 2025 07:31:02 +0000
-Message-ID: <440077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildArmTrustedFirmware: use finalAttrs for custom drv args
+Date: Thu, 04 Sep 2025 07:31:03 +0000
+Message-ID: <440077.patch.7b2a9773b56b@nixpkgs.nixlore.dev>
+In-Reply-To: <440077@nixpkgs.nixlore.dev>
+References: <440077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440077/commits/7b2a9773b56ba692194c15ea7d5fb9c9661c0b07
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The work done in 1898fb4be4cc634fa60939683d05574dce436528 introduced a breaking change since the `override` function was removed. This adds back support for that, with an eval warning encouraging users to switch to the more extensible `overrideAttrs` for ATF related build parameters.
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This ensures that the build of the derivation references the final,
+correct values for all custom ATF parameters.
 ---
+ .../build-arm-trusted-firmware.nix            | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440077
-base-commit: a4481fa8c1d6816163c330bb90c1ce6220770ca6
+diff --git a/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix b/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix
+index 7abff55f986d..bb831127d018 100644
+--- a/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix
++++ b/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix
+@@ -34,10 +34,19 @@ lib.extendMkDerivation {
+     # delete hdcp.bin if either: the platform is thought to
+     # not need it or unfreeIncludeHDCPBlob is false
+     let
+-      deleteHDCPBlobBeforeBuild = !platformCanUseHDCPBlob || !unfreeIncludeHDCPBlob;
++      deleteHDCPBlobBeforeBuild = !finalAttrs.platformCanUseHDCPBlob || !unfreeIncludeHDCPBlob;
+     in
+     {
+-      pname = "arm-trusted-firmware${lib.optionalString (platform != null) "-${platform}"}";
++      inherit
++        filesToInstall
++        installDir
++        platform
++        platformCanUseHDCPBlob
++        ;
++
++      pname = "arm-trusted-firmware${
++        lib.optionalString (finalAttrs.platform != null) "-${finalAttrs.platform}"
++      }";
+       version = args.version or "2.13.0";
+ 
+       src =
+@@ -88,7 +97,7 @@ lib.extendMkDerivation {
+         # Passing OpenSSL path according to docs/design/trusted-board-boot-build.rst
+         "OPENSSL_DIR=${openssl}"
+       ]
+-      ++ (lib.optional (platform != null) "PLAT=${platform}")
++      ++ (lib.optional (finalAttrs.platform != null) "PLAT=${finalAttrs.platform}")
+       ++ args.makeFlags or [ ]
+       ++ (lib.warnIf (args ? extraMakeFlags)
+         "buildArmTrustedFirmware now accepts `makeFlags`, please switch from using `extraMakeFlags` to `makeFlags`"
+@@ -98,8 +107,8 @@ lib.extendMkDerivation {
+       installPhase = ''
+         runHook preInstall
+ 
+-        mkdir -p ${installDir}
+-        cp ${lib.concatStringsSep " " filesToInstall} ${installDir}
++        mkdir -p ${finalAttrs.installDir}
++        cp ${lib.concatStringsSep " " finalAttrs.filesToInstall} ${installDir}
+ 
+         runHook postInstall
+       '';
