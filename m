@@ -1,57 +1,41 @@
-From: "RichardJActon" <RichardJActon@users.noreply.github.com>
+From: "Richard J. Acton" <richardjacton@richardjacton.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] globus-cli: init at 3.36.0
-Date: Thu, 04 Sep 2025 12:29:32 +0000
-Message-ID: <440141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Richard J. Acton
+Date: Thu, 04 Sep 2025 12:29:33 +0000
+Message-ID: <440141.patch.a1715bd26945@nixpkgs.nixlore.dev>
+In-Reply-To: <440141@nixpkgs.nixlore.dev>
+References: <440141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440141/commits/a1715bd269458eb85e631ed6ec8f6ed16e1daac0
 X-GitHub-Login: RichardJActon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the [globus-cli](https://github.com/globus/globus-cli) [[docs](https://docs.globus.org/cli/)] application. The [Globus python SDK](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/development/python-modules/globus-sdk/default.nix) that this uses is already packaged in nixpkgs @bot-wxt1221 would you be interested in co-maintaining given you maintain this related package?
-
-> a standalone application that can be installed on the user’s machine and used to access the Globus service. ... provides an interface to Globus services from the shell, and is suited to both interactive and simple scripting use cases.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440141
-base-commit: 5f420f127f1fdeddf478e5212a2a8db692513965
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 18954cc4828b..9fd6a28c812c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21766,6 +21766,18 @@
+     githubId = 10631029;
+     name = "Richard Ipsum";
+   };
++  richardjacton = {
++    email = "richardjacton@richardjacton.net";
++    github = "richardjacton";
++    githubId = 6893043;
++    name = "Richard J. Acton";
++    matrix = "@richardjacton:matrix.org";
++    keys = [
++      {
++        fingerprint = "5EE1 1764 8462 E5A3 610C  1964 8E5D EFCF C330 7916";
++      }
++    ];
++  };
+   richiejp = {
+     email = "io@richiejp.com";
+     github = "richiejp";
