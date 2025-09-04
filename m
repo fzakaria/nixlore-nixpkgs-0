@@ -1,27 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ee: init at 1.5.2
-Date: Thu, 04 Sep 2025 10:06:17 +0000
-Message-ID: <440047.rc2321514278@nixpkgs.nixlore.dev>
-In-Reply-To: <440047.patch.d3410cf27e89@nixpkgs.nixlore.dev>
-References: <440047@nixpkgs.nixlore.dev> <440047.patch.d3410cf27e89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
+Date: Thu, 04 Sep 2025 10:08:06 +0000
+Message-ID: <439791.c3252927341@nixpkgs.nixlore.dev>
+In-Reply-To: <439791@nixpkgs.nixlore.dev>
+References: <439791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440047#discussion_r2321514278
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791#issuecomment-3252927341
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ee/ee/package.nix b/pkgs/by-name/ee/ee/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  src = fetchgit {
-> +    url = "https://git.freebsd.org/src.git";
-> +    tag = "release/14.3.0";
-> +    outputHash = "sha256-nMhHXeoam9VtUuhhi0eoGZfcW9zZhpYQKVYbkAbfgc0=";
-> +    rootDir = "contrib/ee";
-> +  };
-> +
-
-please add nix-update-script
+Yes, you can simply do `nix-shell -A coqPackages_9_0.bignums` (or `nix-shell -A rocqPackages_9_0.bignums` if you don't need the coq wrappers, since bignums already has a proper rocq package)
