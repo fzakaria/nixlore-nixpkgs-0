@@ -1,27 +1,41 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netgen: 6.2.2504 -> 6.2.2505
-Date: Thu, 04 Sep 2025 18:08:27 +0000
-Message-ID: <439375.rc2323032317@nixpkgs.nixlore.dev>
-In-Reply-To: <439375.rc2322959886@nixpkgs.nixlore.dev>
-References: <439375@nixpkgs.nixlore.dev> <439375.rc2322959886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2025.8.1 -> 2025.8.2
+Date: Thu, 04 Sep 2025 18:10:07 +0000
+Message-ID: <439384.c3254937859@nixpkgs.nixlore.dev>
+In-Reply-To: <439384@nixpkgs.nixlore.dev>
+References: <439384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439375#discussion_r2323032317
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439384#issuecomment-3254937859
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netgen/package.nix b/pkgs/by-name/ne/netgen/package.nix
-> @@ -114,11 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      ffmpeg
->      mpi
-> +    python3Packages.pybind11
->    ];
->  
->    propagatedBuildInputs = with python3Packages; [
->      packaging
-> -    pybind11
+## `nixpkgs-review` result
 
-Maybe reduce closure size of netgen, pybind11 is indeed a buildInput for python binding.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439384`
+Commit: `d1292fcdacdb07be36c9ace289371b0f907aca69`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-desktop
