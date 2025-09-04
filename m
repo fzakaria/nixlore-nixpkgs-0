@@ -1,94 +1,115 @@
 From: "Gurjaka" <esartia.gurika@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python313Packages.flag-embedding: init at 1.3.5
-Date: Thu, 04 Sep 2025 11:11:35 +0000
-Message-ID: <440120.patch.aaba2cd45e39@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python313Packages.langchain-qdrant: init at 0.2.0
+Date: Thu, 04 Sep 2025 11:11:36 +0000
+Message-ID: <440120.patch.21ddee554815@nixpkgs.nixlore.dev>
 In-Reply-To: <440120@nixpkgs.nixlore.dev>
 References: <440120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/aaba2cd45e39f8b24d5db5f31fc2aa5b8a01ae2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/21ddee55481536021befcd7cf0566179600b13c3
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flag-embedding/default.nix | 55 +++++++++++++++++++
+ .../langchain-qdrant/default.nix              | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/flag-embedding/default.nix
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/langchain-qdrant/default.nix
 
-diff --git a/pkgs/development/python-modules/flag-embedding/default.nix b/pkgs/development/python-modules/flag-embedding/default.nix
+diff --git a/pkgs/development/python-modules/langchain-qdrant/default.nix b/pkgs/development/python-modules/langchain-qdrant/default.nix
 new file mode 100644
-index 000000000000..b94a0570eb20
+index 000000000000..c64bf4c9061d
 --- /dev/null
-+++ b/pkgs/development/python-modules/flag-embedding/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/langchain-qdrant/default.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
-+  # Build system
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  # Dependencies
-+  transformers,
-+  datasets,
-+  accelerate,
-+  sentence-transformers,
-+  peft,
-+  sentencepiece,
-+  protobuf,
-+  ir-datasets,
++  poetry-core,
++  langchain-core,
++  pytest,
++  freezegun,
++  pytest-mock,
++  syrupy,
++  pytest-watch,
++  pytest-asyncio,
++  requests,
++  pytest-socket,
++  gitUpdater,
++  qdrant-client,
++  pydantic,
 +}:
 +buildPythonPackage rec {
-+  pname = "flag-embedding";
-+  version = "1.3.5";
++  pname = "langchain-qdrant";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "FlagOpen";
-+    repo = "FlagEmbedding";
-+    tag = "v${version}";
-+    hash = "sha256-8W0tezt0MUIyQgeq8r10biGiR8ePmDgiJCBD7oudHuQ=";
++    owner = "langchain-ai";
++    repo = "langchain";
++    tag = "langchain-qdrant==${version}";
++    hash = "sha256-Y8KWaQ8c2agVHGnjRs/T2yBDm0zbFV48K2h/aJ9CDEA=";
 +  };
 +
-+  build-system = [
-+    setuptools
++  sourceRoot = "${src.name}/libs/partners/qdrant";
++
++  build-system = [ poetry-core ];
++
++  pythonRelaxDeps = [
++    # Each component release requests the exact latest core.
++    # That prevents us from updating individual components.
++    "langchain-core"
 +  ];
 +
 +  dependencies = [
-+    transformers
-+    datasets
-+    accelerate
-+    sentence-transformers
-+    peft
-+    sentencepiece
-+    protobuf
-+    ir-datasets
++    qdrant-client
++    pydantic
++    langchain-core
 +  ];
 +
-+  pythonImportsCheck = [
-+    "FlagEmbedding"
++  nativeCheckInputs = [
++    pytest
++    freezegun
++    pytest-mock
++    syrupy
++    pytest-watch
++    pytest-asyncio
++    requests
++    pytest-socket
++    langchain-core
 +  ];
++
++  enabledTestPaths = [ "tests/unit_tests" ];
++
++  pythonImportsCheck = [ "langchain_qdrant" ];
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "langchain-qdrant==";
++  };
 +
 +  meta = {
-+    description = "Retrieval and Retrieval-augmented LLMs";
-+    homepage = "http://www.bge-model.com";
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
++    description = "Integration package connecting Qdrant related classes and LangChain";
++    downloadPage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/qdrant";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gurjaka ];
-+    mainProgram = "flag-embedding";
++    maintainers = with lib.maintainers; [
++      gurjaka
++    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a37a74ea9af..69132ca0b172 100644
+index 69132ca0b172..d97904ada749 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5221,6 +5221,8 @@ self: super: with self; {
+@@ -7944,6 +7944,8 @@ self: super: with self; {
  
-   fjaraskupan = callPackage ../development/python-modules/fjaraskupan { };
+   langchain-perplexity = callPackage ../development/python-modules/langchain-perplexity { };
  
-+  flag-embedding = callPackage ../development/python-modules/flag-embedding { };
++  langchain-qdrant = callPackage ../development/python-modules/langchain-qdrant { };
 +
-   flake8 = callPackage ../development/python-modules/flake8 { };
+   langchain-tests = callPackage ../development/python-modules/langchain-tests { };
  
-   flake8-blind-except = callPackage ../development/python-modules/flake8-blind-except { };
+   langchain-text-splitters = callPackage ../development/python-modules/langchain-text-splitters { };
