@@ -1,34 +1,28 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] envoy-bin: remove adamcstephens as maintainer
-Date: Thu, 04 Sep 2025 13:57:54 +0000
-Message-ID: <440175.patch.cabfc7902162@nixpkgs.nixlore.dev>
-In-Reply-To: <440175@nixpkgs.nixlore.dev>
-References: <440175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irtt: init at 0.9.1
+Date: Thu, 04 Sep 2025 14:00:19 +0000
+Message-ID: <440150.rc2322285651@nixpkgs.nixlore.dev>
+In-Reply-To: <440150.patch.1e9b76630ab9@nixpkgs.nixlore.dev>
+References: <440150@nixpkgs.nixlore.dev> <440150.patch.1e9b76630ab9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440175/commits/cabfc79021627e5533bb7789d2cce29824ed8c0c
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440150#discussion_r2322285651
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately, this makes it unowned
----
- pkgs/by-name/en/envoy-bin/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ir/irtt/package.nix b/pkgs/by-name/ir/irtt/package.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
-index 335bed3c0acc..d901f837c7eb 100644
---- a/pkgs/by-name/en/envoy-bin/package.nix
-+++ b/pkgs/by-name/en/envoy-bin/package.nix
-@@ -65,9 +65,7 @@ stdenv.mkDerivation {
-     description = "Cloud-native edge and service proxy";
-     license = lib.licenses.asl20;
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
--    maintainers = with lib.maintainers; [
--      adamcstephens
--    ];
-+    maintainers = with lib.maintainers; [ ];
-     mainProgram = "envoy";
-     platforms = [
-       "x86_64-linux"
+```suggestion
+buildGoModule (finalAttrs: {
+```
+a bit more convenient (you see exactly where attrs come from) + allows using implicitly set attrs
