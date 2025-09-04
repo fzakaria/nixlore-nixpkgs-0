@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "brightmeows" <brightmeows@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftool: init at 0.1.13; sftool-gui: init at 1.0.2
-Date: Thu, 04 Sep 2025 11:53:13 +0000
-Message-ID: <440026.merged.1756986793@nixpkgs.nixlore.dev>
-In-Reply-To: <440026@nixpkgs.nixlore.dev>
-References: <440026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
+Date: Thu, 04 Sep 2025 12:01:06 +0000
+Message-ID: <439591.c3253352643@nixpkgs.nixlore.dev>
+In-Reply-To: <439591@nixpkgs.nixlore.dev>
+References: <439591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#issuecomment-3253352643
+X-GitHub-Login: brightmeows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a8fd10ae808a8e627575adfbc5753de1dec15ee.
+Modified
