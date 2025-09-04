@@ -1,55 +1,74 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.appium-python-client: init at 5.2.4
-Date: Thu, 04 Sep 2025 09:22:11 +0000
-Message-ID: <440097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.appium-python-client: init at 5.2.4
+Date: Thu, 04 Sep 2025 09:22:12 +0000
+Message-ID: <440097.patch.e1fd483fd77f@nixpkgs.nixlore.dev>
+In-Reply-To: <440097@nixpkgs.nixlore.dev>
+References: <440097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440097/commits/e1fd483fd77f2c5ec9b2187d7331aa649dbc61de
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provides Python bindings for Appium, part of getting Appium in nixpkgs in general :)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../appium-python-client/default.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/appium-python-client/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440097
-base-commit: deb2af31163325cd28f09fe8d6067eb520abc874
+diff --git a/pkgs/development/python-modules/appium-python-client/default.nix b/pkgs/development/python-modules/appium-python-client/default.nix
+new file mode 100644
+index 000000000000..4d59e67e0fb5
+--- /dev/null
++++ b/pkgs/development/python-modules/appium-python-client/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  hatchling,
++  selenium,
++}:
++
++buildPythonPackage rec {
++  pname = "appium-python-client";
++  version = "5.2.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "appium";
++    repo = "python-client";
++    tag = "v${version}";
++    sha256 = "sha256-oZquEwA1iNIVftt9XBdDfCoI3DLh7eM5/ATcrjJL+jA=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    selenium
++  ];
++
++  pythonImportsCheck = [ "appium" ];
++
++  meta = {
++    description = "Cross-platform automation framework for all kinds of apps, built on top of the W3C WebDriver protocol";
++    homepage = "https://appium.io/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ eyjhb ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index acfab6557f9e..45a2c2ca1598 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -801,6 +801,8 @@ self: super: with self; {
+ 
+   appimage = callPackage ../development/python-modules/appimage { };
+ 
++  appium-python-client = callPackage ../development/python-modules/appium-python-client { };
++
+   apple-weatherkit = callPackage ../development/python-modules/apple-weatherkit { };
+ 
+   applicationinsights = callPackage ../development/python-modules/applicationinsights { };
