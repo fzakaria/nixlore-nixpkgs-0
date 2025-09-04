@@ -1,27 +1,19 @@
-From: "yash-garg" <yash-garg@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 25.8.0 -> 25.9.0
-Date: Thu, 04 Sep 2025 04:16:23 +0000
-Message-ID: <440042.c3251768072@nixpkgs.nixlore.dev>
-In-Reply-To: <440042@nixpkgs.nixlore.dev>
-References: <440042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-08-14 -> 0-unstable-2025-09-03
+Date: Thu, 04 Sep 2025 04:17:51 +0000
+Message-ID: <439891.r3183360632@nixpkgs.nixlore.dev>
+In-Reply-To: <439891@nixpkgs.nixlore.dev>
+References: <439891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440042#issuecomment-3251768072
-X-GitHub-Login: yash-garg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439891#pullrequestreview-3183360632
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Confirmed build success on all 4 platforms. Merging...
 
-Command: `nixpkgs-review pr 440042`
-Commit: `e97678020a3953d35f7ccdb63090d9a87c1f87c8`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- actual-server
+Reviewed-by: bryango <bryango@users.noreply.github.com>
