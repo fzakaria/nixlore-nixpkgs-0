@@ -1,48 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pywinbox: fix build
-Date: Thu, 04 Sep 2025 21:59:54 +0000
-Message-ID: <440258.patch.84c321256b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <440258@nixpkgs.nixlore.dev>
-References: <440258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gammaray: 3.1.0 -> 3.2.2
+Date: Thu, 04 Sep 2025 22:00:36 +0000
+Message-ID: <440161.c3255916106@nixpkgs.nixlore.dev>
+In-Reply-To: <440161@nixpkgs.nixlore.dev>
+References: <440161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440258/commits/84c321256b8caf40b31021d7b406a4ba61b21b6e
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440161#issuecomment-3255916106
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywinbox/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pywinbox/default.nix b/pkgs/development/python-modules/pywinbox/default.nix
-index 6d857e11fa22..29d87942bd17 100644
---- a/pkgs/development/python-modules/pywinbox/default.nix
-+++ b/pkgs/development/python-modules/pywinbox/default.nix
-@@ -1,4 +1,5 @@
- {
-+  stdenv,
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -7,6 +8,8 @@
-   ewmhlib,
-   xlib,
-   typing-extensions,
-+  pyobjc-core,
-+  pyobjc-framework-Cocoa,
- }:
- 
- buildPythonPackage rec {
-@@ -27,6 +30,10 @@ buildPythonPackage rec {
-     ewmhlib
-     xlib
-     typing-extensions
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    pyobjc-core
-+    pyobjc-framework-Cocoa
-   ];
- 
-   # requires x session (use ewmhlib)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440161`
+Commit: `a92bf8043857c958bec6ecca18822fd6966e25ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gammaray
