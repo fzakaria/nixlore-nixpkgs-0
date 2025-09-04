@@ -1,13 +1,13 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] platformioPackages: move packages inside to top-level
-Date: Thu, 04 Sep 2025 12:23:42 +0000
-Message-ID: <437191.rc2321916665@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 12:25:17 +0000
+Message-ID: <437191.rc2321922535@nixpkgs.nixlore.dev>
 In-Reply-To: <437191.rc2321849808@nixpkgs.nixlore.dev>
 References: <437191@nixpkgs.nixlore.dev> <437191.rc2321849808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437191#discussion_r2321916665
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437191#discussion_r2321922535
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
 > +  platformioPackages = throw "platformioPackages was removed and its packages where moved to toplevel"; # Added 2025-09-04
 
-Ah, already swapped it over.
+Ah, *that* kind of attrset. WFM.
