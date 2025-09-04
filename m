@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trinity: 1.9-unstable-2024-09-19 -> 1.9-unstable-2025-09-02
-Date: Thu, 04 Sep 2025 23:01:57 +0000
-Message-ID: <440257.closed.1757026917@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 23:02:01 +0000
+Message-ID: <440257.reopened.1757026921@nixpkgs.nixlore.dev>
 In-Reply-To: <440257@nixpkgs.nixlore.dev>
 References: <440257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
