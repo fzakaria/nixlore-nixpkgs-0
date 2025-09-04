@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dissect-hypervisor: 3.18 -> 3.19
-Date: Thu, 04 Sep 2025 10:13:25 +0000
-Message-ID: <440111.patch.b618791cc179@nixpkgs.nixlore.dev>
-In-Reply-To: <440111@nixpkgs.nixlore.dev>
-References: <440111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: move to pkgs/by-name, update
+Date: Thu, 04 Sep 2025 10:14:45 +0000
+Message-ID: <440085.c3252948954@nixpkgs.nixlore.dev>
+In-Reply-To: <440085@nixpkgs.nixlore.dev>
+References: <440085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440111/commits/b618791cc179cbf68ca03e40346edebb12f04dd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440085#issuecomment-3252948954
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/dissect-hypervisor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-index 1e662bfc196f..5647b37bb007 100644
---- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
-+++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-hypervisor";
--  version = "3.18";
-+  version = "3.19";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.hypervisor";
-     tag = version;
--    hash = "sha256-1M9KDbLNFBmB/iSMqRdNlW3WEZugJxhXJJgcijK61kA=";
-+    hash = "sha256-P08gTV/gcwsk1JqwCUHc6jPKAm9MTaCgdmzPxAx23Ts=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440085`
+Commit: [`26fc91e1d122798bceeee1277f6b7055dce5d907`](https://github.com/NixOS/nixpkgs/commit/26fc91e1d122798bceeee1277f6b7055dce5d907) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26fc91e1d122798bceeee1277f6b7055dce5d907..pull/440085/head))
+Merge: [`ab8a4ceff16a26fd0c4f24e01ea2b859f78255d7`](https://github.com/NixOS/nixpkgs/commit/ab8a4ceff16a26fd0c4f24e01ea2b859f78255d7)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17460488629
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cve-bin-tool
+- cve-bin-tool.dist
+- google-cloud-sdk
+- google-cloud-sdk-gce
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- cve-bin-tool
+- cve-bin-tool.dist
+- google-cloud-sdk
+- google-cloud-sdk-gce
