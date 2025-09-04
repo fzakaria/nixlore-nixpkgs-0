@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/invoiceplane: block access to ipconfig.php
-Date: Thu, 04 Sep 2025 08:36:45 +0000
-Message-ID: <439996.c3252516030@nixpkgs.nixlore.dev>
-In-Reply-To: <439996@nixpkgs.nixlore.dev>
-References: <439996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libsmartcols: drop in favor of util-linux
+Date: Thu, 04 Sep 2025 08:37:47 +0000
+Message-ID: <439967.r3184060686@nixpkgs.nixlore.dev>
+In-Reply-To: <439967@nixpkgs.nixlore.dev>
+References: <439967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439996#issuecomment-3252516030
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439967#pullrequestreview-3184060686
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test invoiceplane
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
