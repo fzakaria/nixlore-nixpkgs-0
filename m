@@ -1,15 +1,27 @@
-From: "caffineehacker" <caffineehacker@users.noreply.github.com>
+From: "rickyelopez" <rickyelopez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixDependencies: use `override` only
-Date: Thu, 04 Sep 2025 15:52:41 +0000
-Message-ID: <439943.c3254384348@nixpkgs.nixlore.dev>
-In-Reply-To: <439943@nixpkgs.nixlore.dev>
-References: <439943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-bios-fan-control: init package and module
+Date: Thu, 04 Sep 2025 15:55:05 +0000
+Message-ID: <439978.rc2322651701@nixpkgs.nixlore.dev>
+In-Reply-To: <439978.rc2320630918@nixpkgs.nixlore.dev>
+References: <439978@nixpkgs.nixlore.dev> <439978.rc2320630918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439943#issuecomment-3254384348
-X-GitHub-Login: caffineehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439978#discussion_r2322651701
+X-GitHub-Login: rickyelopez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested this with my config: eval and build succeeded. Without this change eval fails due to the NIX_CFLAGS_COMPILE conflict with env.NIX_CFLAGS_COMPILE.
+> diff --git a/pkgs/by-name/de/dell-bios-fan-control/package.nix b/pkgs/by-name/de/dell-bios-fan-control/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    hash = "sha256-3ihzvwL86c9VJDfGpbWpkOwZ7qU0E5U2UuOeCwPMR1s=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp dell-bios-fan-control $out/bin/dell-bios-fan-control
+
+nice, didn't know that existed, thanks!
