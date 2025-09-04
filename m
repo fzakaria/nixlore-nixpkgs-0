@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/53] home-assistant-custom-lovelace-modules.bubble-card: 3.0.0 -> 3.0.3
-Date: Thu, 04 Sep 2025 14:04:11 +0000
-Message-ID: <440176.patch.535b6a14d7dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/53] home-assistant-custom-components.solax_modbus: 2025.08.3 -> 2025.09.6
+Date: Thu, 04 Sep 2025 14:04:12 +0000
+Message-ID: <440176.patch.d1f556274e35@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/535b6a14d7dc4d97d1a605c4482b5009ad8cd843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/d1f556274e357381a03d209210ec62c4ac4b241a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Clooos/bubble-card/releases/tag/v3.0.3
+https://github.com/wills106/homeassistant-solax-modbus/releases/tag/2025.09.6
 ---
- .../custom-lovelace-modules/bubble-card/package.nix           | 4 ++--
+ .../home-assistant/custom-components/solax_modbus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-index 803be17eb11f..3b1780f31fcb 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage rec {
-   pname = "bubble-card";
--  version = "3.0.0";
-+  version = "3.0.3";
+diff --git a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
+index 6c8a81d454c7..73502c7350b1 100644
+--- a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "wills106";
+   domain = "solax_modbus";
+-  version = "2025.08.3";
++  version = "2025.09.6";
  
    src = fetchFromGitHub {
-     owner = "Clooos";
-     repo = "Bubble-Card";
-     rev = "v${version}";
--    hash = "sha256-a9IfVrP6fGiNf+g3HhG8i2VsP7Y7mjJTr7MYvJJUR9U=";
-+    hash = "sha256-soLeHWDp72C5KzjnkdPVneJrShFVcOHvvVyLPMVpJM0=";
+     owner = "wills106";
+     repo = "homeassistant-solax-modbus";
+     tag = version;
+-    hash = "sha256-wOSIPHIMXbuVIODLKbyE0JJbhKIbvqmUnGVge4cuLf8=";
++    hash = "sha256-FA7OTrXrqlAFH/9nYlV6+35PH1063tqchHM57X206C8=";
    };
  
-   npmDepsHash = "sha256-NSHsw/+dmdc2+yo4/NgT0YMMrCuL8JjRR6MSJ5xQTiE=";
+   dependencies = [ pymodbus ];
