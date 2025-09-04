@@ -1,30 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-constraint: use pyproject, unbreak
-Date: Thu, 04 Sep 2025 00:49:10 +0000
-Message-ID: <440021.c3251243444@nixpkgs.nixlore.dev>
-In-Reply-To: <440021@nixpkgs.nixlore.dev>
-References: <440021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iso-image: add support for `boot.loader.efi.installDeviceTree`
+Date: Thu, 04 Sep 2025 00:49:59 +0000
+Message-ID: <439700.c3251246122@nixpkgs.nixlore.dev>
+In-Reply-To: <439700@nixpkgs.nixlore.dev>
+References: <439700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440021#issuecomment-3251243444
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439700#issuecomment-3251246122
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+By saying "always" i mean if systemd-boot need to use the keyword devicetree in boot entries, it always has to install dtb to EFI partition as systemd-boot can not read ext4/btrfs/xfs in rootfs partition. So the description 
+```
+        Install the devicetree blob specified by `config.hardware.deviceTree.name`
+        to the ESP and instruct systemd-boot to pass this DTB to linux.
+```
+make sense for systemd-boot. However, this is not the case for grub/limine which can load dtb directly from rootfs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Both efi bootloadr (sd-boot,grub,limine) support specifying devicetree when executing the kernel. A more general option name to describle the common behavior would be `boot.loader.efi.loadDeviceTree`: Instruct efi bootloader to load the devicetree blob specified by `config.hardware.deviceTree.name`, for later use by a Linux kernel.
 
-Command: `nixpkgs-review pr 440021 --extra-nixpkgs-config '{  }'`
-Commit: `2a5ae6bf6e8b9baa020ba6902b92cd68f4f893a2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-constraint
-- python312Packages.python-constraint.dist
-- python313Packages.python-constraint
-- python313Packages.python-constraint.dist
+ref 
+- sd-boot: https://uapi-group.org/specifications/specs/boot_loader_specification/#type-1-boot-loader-specification-entries
+- grub: https://www.gnu.org/software/grub/manual/grub/html_node/devicetree.html
+- limine: https://codeberg.org/Limine/Limine/src/commit/e01e8309910dd4c2514ff3e3971a7ee15e0a61bc/CONFIG.md?display=source#L214
