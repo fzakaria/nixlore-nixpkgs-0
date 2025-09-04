@@ -1,51 +1,52 @@
-From: "ProxyVT" <ProxyVT@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ariang: add desktop integration
-Date: Thu, 04 Sep 2025 09:47:26 +0000
-Message-ID: <440096.c3252858811@nixpkgs.nixlore.dev>
-In-Reply-To: <440096@nixpkgs.nixlore.dev>
-References: <440096@nixpkgs.nixlore.dev>
+Subject: freeformType: confusing error message with invalid submodule types
+Date: Thu, 04 Sep 2025 09:47:59 +0000
+Message-ID: <440105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440096#issuecomment-3252858811
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440105
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Using The follwing submodule:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+type.submodule with any freeformType produces confusing error messages.
+```nix
+      {
 
-Command: `nixpkgs-review pr 440096`
-Commit: [`389b1333c1688f2a3067e125de9d0b310fe3b88a`](https://github.com/NixOS/nixpkgs/commit/389b1333c1688f2a3067e125de9d0b310fe3b88a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/389b1333c1688f2a3067e125de9d0b310fe3b88a..pull/440096/head))
-Merge: [`83513be5111a9156700bd58e0e16aa6410d4f9a6`](https://github.com/NixOS/nixpkgs/commit/83513be5111a9156700bd58e0e16aa6410d4f9a6)
+        options.x = mkOption {
+          type = types.submodule ({
+            freeformType = (types.either types.str (types.int)); #<- any type leads to this problem
+          }); 
+        };
 
-Logs: https://github.com/ProxyVT/nixpkgs-review-gha/actions/runs/17459654078
+        config.x = "foo";  # <- mistake
+        # config.x = { foo = "foo"; }; # <- correct value
+      }
+```
+```sh
+       error: A definition for option `x' is not of type `string or signed integer'. TypeError: Definition values:
+       - In `<unknown-file>': "foo"
+```
+As observed, the definition value is a string
+So the error message is simply wrong.
+
+Problematic line:
+```
+          description =
+            if description != null then
+              description
+            else
+              let
+                docsEval = base.extendModules { modules = [ noCheckForDocsModule ]; };
+              in
+              docsEval._module.freeformType.description or name;
+```
+We assume that people always creates attribute sets for modules.
+However if a user accidentially violates (bug in users code) or  doesn't know about that assumption.
+The error message is not helpfull.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ariang
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ariang
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ariang
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ariang
+GitHub: https://github.com/NixOS/nixpkgs/issues/440105
