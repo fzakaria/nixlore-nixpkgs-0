@@ -1,21 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskell.*: Bootstrap & fix on powerpc64
-Date: Thu, 04 Sep 2025 21:45:00 +0000
-Message-ID: <439258.c3255854095@nixpkgs.nixlore.dev>
-In-Reply-To: <439258@nixpkgs.nixlore.dev>
-References: <439258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.5 -> 2.4.1, fix SVG display
+Date: Thu, 04 Sep 2025 22:12:03 +0000
+Message-ID: <439296.rc2323654099@nixpkgs.nixlore.dev>
+In-Reply-To: <439296.rc2320268631@nixpkgs.nixlore.dev>
+References: <439296@nixpkgs.nixlore.dev> <439296.rc2320268631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439258#issuecomment-3255854095
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439296#discussion_r2323654099
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I *completely* understand the concerns and shivers here, *especially* since this isn't a very popular architecture anymore :sweat_smile:.
+> diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
+> @@ -1,42 +1,34 @@
+> [...]
+> -    hash = "sha256-zhTDr4GyE4jridK3ee8ae3v5behMbuo86q9WdrBVqQg=";
+> +    hash = "sha256-nzhhtnKKOHA+Cw1y+BpYsyQklzkDnmFRKGIfaJ/dmaQ=";
+>    };
+>  
+> -  nativeBuildInputs = with python3.pkgs; [
+> +  build-system = [
+>      poetry-core
+> -    wrapQtAppsHook
 
-I'd be fine with keeping this a draft for now. I remember that I started looking into this because *some* Haskell package got pulled in *somewhere* while building things beyond the basic `stdenv`.
-
-> I think the most promising solution for increasing is using the fact that we can cross compile GHC 9.4 completely. The idea would be to create “haskell bootstrap tools” archives from that for other platforms. This would also solve the issue for riscv64-linux etc. However, this is an unproven theory at the moment.
-
-Is there an issue / existing discussion for this somewhere? Would love to know if that idea ever gets somewhere, so I can adjust this accordingly.
+Then try using the hack in `pkgs/by-name/py/pyspread/package.nix`? It's never a good idea to manually construct the wrapper arguments..
