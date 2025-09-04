@@ -1,37 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "u2x1" <u2x1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftool: init at 0.1.13; sftool-gui: init at 1.0.2
-Date: Thu, 04 Sep 2025 08:55:42 +0000
-Message-ID: <440026.rc2321333007@nixpkgs.nixlore.dev>
-In-Reply-To: <440026.patch.19393acb7c4e@nixpkgs.nixlore.dev>
-References: <440026@nixpkgs.nixlore.dev> <440026.patch.19393acb7c4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8852cu: init at `15788c8`
+Date: Thu, 04 Sep 2025 09:14:20 +0000
+Message-ID: <439899.c3252676107@nixpkgs.nixlore.dev>
+In-Reply-To: <439899@nixpkgs.nixlore.dev>
+References: <439899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440026#discussion_r2321333007
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439899#issuecomment-3252676107
+X-GitHub-Login: u2x1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sf/sftool-gui/package.nix b/pkgs/by-name/sf/sftool-gui/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    cargo-tauri.hook
-> +    pnpm.configHook
-> +    nodejs
-> +    pkg-config
-> +    wrapGAppsHook4
-> +    autoPatchelfHook
-> +  ];
+> https://lwn.net/Articles/1032306/, do we need this?
 
-```suggestion
-  nativeBuildInputs = [
-    cargo-tauri.hook
-    pnpm.configHook
-    nodejs
-    pkg-config
-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-    autoPatchelfHook
-    wrapGAppsHook4
-  ];
-```
+Cool... So should we be able to use rtl8852cu after that patch is merged? How long do you think it will take? About a month?
