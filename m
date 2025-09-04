@@ -1,40 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/53] python3Packages.aioamazondevices: 5.0.0 -> 6.0.0
-Date: Thu, 04 Sep 2025 14:03:34 +0000
-Message-ID: <440176.patch.e9537b8cd7ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/53] python3Packages.aioazuredevops: 2.2.1 -> 2.2.2
+Date: Thu, 04 Sep 2025 14:03:35 +0000
+Message-ID: <440176.patch.d1aea678d453@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/e9537b8cd7ae9b95067ec84ae8acc377a5d61bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/d1aea678d4532d03d02724079c3c63450b56dbc5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chemelli74/aioamazondevices/blob/v6.0.0/CHANGELOG.md
+https://github.com/timmo001/aioazuredevops/releases/tag/2.2.2
 ---
- pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aioazuredevops/default.nix      | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
-index 435c52643f15..702b3787cd01 100644
---- a/pkgs/development/python-modules/aioamazondevices/default.nix
-+++ b/pkgs/development/python-modules/aioamazondevices/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/aioazuredevops/default.nix b/pkgs/development/python-modules/aioazuredevops/default.nix
+index 806880082f24..c6fc56cf0a70 100644
+--- a/pkgs/development/python-modules/aioazuredevops/default.nix
++++ b/pkgs/development/python-modules/aioazuredevops/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "aioamazondevices";
--  version = "5.0.0";
-+  version = "6.0.0";
+   pname = "aioazuredevops";
+-  version = "2.2.1";
++  version = "2.2.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aioamazondevices";
-     tag = "v${version}";
--    hash = "sha256-MB7CRYHT4V7JvNFkdX9x/fMRkJrHwF4XnQ2eH0kD8Ng=";
-+    hash = "sha256-PHgYyQInXT7gwgBnKm1FfEUiHygMCcPcFJk0zU5tWOc=";
+   disabled = pythonOlder "3.12";
+@@ -31,14 +31,9 @@ buildPythonPackage rec {
+     owner = "timmo001";
+     repo = "aioazuredevops";
+     tag = version;
+-    hash = "sha256-RZBiFPzYtEoc51T3irVHL9xVlZgACyM2lu1TkMoatqU=";
++    hash = "sha256-0KQHL9DmNeRvEs51XPcncxNzXb+SqYM5xPDvOdKSQMI=";
    };
  
-   build-system = [ poetry-core ];
+-  postPatch = ''
+-    substituteInPlace requirements_setup.txt \
+-      --replace-fail "==" ">="
+-  '';
+-
+   build-system = [
+     incremental
+     setuptools
+@@ -65,6 +60,11 @@ buildPythonPackage rec {
+     "test_get_build"
+   ];
+ 
++  disabledTestPaths = [
++    # https://github.com/timmo001/aioazuredevops/commit/d6278d92937dd47de272ac6371b2d007067763c3
++    "tests/test__version.py"
++  ];
++
+   pytestFlags = [ "--snapshot-update" ];
+ 
+   pythonImportsCheck = [ "aioazuredevops" ];
