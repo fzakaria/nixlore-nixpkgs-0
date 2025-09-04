@@ -1,107 +1,79 @@
-From: "chrisheib" <chrisheib@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: assimp (on zen5)
-Date: Thu, 04 Sep 2025 23:10:03 +0000
-Message-ID: <440270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
+Date: Thu, 04 Sep 2025 23:15:58 +0000
+Message-ID: <440271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440270
-X-GitHub-Login: chrisheib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Implement a wrapper script to translate the `opt(1)` arguments passed by the GHC 9.0.2 binary distribution to the equivalent arguments for the new LLVM pass manager passed by GHC ≥ 9.10 and our soon‐to‐be‐patched compilers. This ensures that the bootstrap of GHC 9.4 continues to work on AArch64.
 
-- Unstable (25.11)
+On an earlier version of this change, I built `haskell.compiler.ghc948` on both `aarch64-linux` and `aarch64-darwin`, and `haskell.compiler.ghc924` on `aarch64-linux` only (it is already broken on Darwin). I confirmed that we get functionally identical store outputs before and after this change, modulo self‐references:
 
-### Steps to reproduce
+    $ cp -a result-before/ before
+    $ cp -a result-after/ after
+    $ chmod -R +w before after
+    $ LANG=C find before -type f -exec \
+        remove-references-to \
+        -t $(readlink result-before) \
+        -t $(readlink result-before-doc) \
+        '{}' ';'
+    $ LANG=C find after -type f -exec \
+        remove-references-to \
+        -t $(readlink result-after) \
+        -t $(readlink result-after-doc) \
+        '{}' ';'
+    # Darwin only: normalize build user UIDs in the archive files…
+    $ LANG=C find before -name '*.a' -exec \
+        sed -i 's/ 360 / 351 /g' '{}' ';'
+    $ diff -r before after
+    # Linux only: the `package.cache` files differ, presumably due to
+    # an unrelated reproducibility issue.
 
-1. set build architecture to zen5:
-```nix
-  nixpkgs.hostPlatform = {
-    gcc.arch = "znver5";
-    gcc.tune = "znver5";
-    system = "x86_64-linux";
-  };
-```
-2. Build an app with dependency on qt like firefox
-3. 
+Therefore, bumping this LLVM dependency did not affect the end result of the bootstrap for the only compilers it is used for.
 
-### Can Hydra reproduce this build failure?
+## Things done
 
-No, Hydra cannot reproduce this build failure.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Link to Hydra build job
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-https://hydra.nixos.org/build/306358698
-
-### Relevant log output
-
-```console
-error: builder for '/nix/store/3ydhf8iwypph38rdw8km4zs0x911ascb-assimp-6.0.2.drv' failed with exit code 1;
-       last 25 log lines:
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/NoExtension (0 ms)
-       > [ RUN      ] ExtensionTests/ExtensionTest.testGetAndHasExtension/NoExtensionAndEmptyVersion
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/NoExtensionAndEmptyVersion (0 ms)
-       > [ RUN      ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndEmptyVersion
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndEmptyVersion (0 ms)
-       > [ RUN      ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndVersion
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndVersion (0 ms)
-       > [ RUN      ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndHashInStem
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndHashInStem (0 ms)
-       > [ RUN      ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndInvalidVersion
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndInvalidVersion (0 ms)
-       > [ RUN      ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndDotAndHashInStem
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithExtensionAndDotAndHashInStem (0 ms)
-       > [ RUN      ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithTwoExtensions
-       > [       OK ] ExtensionTests/ExtensionTest.testGetAndHasExtension/WithTwoExtensions (0 ms)
-       > [----------] 8 tests from ExtensionTests/ExtensionTest (0 ms total)
-       >
-       > [----------] Global test environment tear-down
-       > [==========] 591 tests from 117 test suites ran. (1924 ms total)
-       > [  PASSED  ] 589 tests.
-       > [  FAILED  ] 2 tests, listed below:
-       > [  FAILED  ] AssimpAPITest_aiMatrix3x3.aiMatrix3FromToTest
-       > [  FAILED  ] AssimpAPITest_aiMatrix4x4.aiMatrix4FromToTest
-       >
-       >  2 FAILED TESTS
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.16.4-xanmod1, NixOS, 25.11 (Xantusia), 25.11pre855242.d0fc30899600`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/jv32n0xzky98zyl921bbv59zir6plxrz-nixos/nixos`
-
-### Notify maintainers
-
-Unmaintained as per https://github.com/NixOS/nixpkgs/blob/d0fc30899600b9b3466ddb260fd83deb486c32f1/pkgs/by-name/as/assimp/package.nix#L57
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/440270
+GitHub: https://github.com/NixOS/nixpkgs/pull/440271
+base-commit: a9b869872876db9fe6c4f1d2498cdbab4bfbab2b
