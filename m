@@ -1,47 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: apply patch for CVE-2025-57808
-Date: Thu, 04 Sep 2025 14:57:14 +0000
-Message-ID: <440186.patch.57ee482824ab@nixpkgs.nixlore.dev>
-In-Reply-To: <440186@nixpkgs.nixlore.dev>
-References: <440186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal-update.yaml Warp-Terminal auto update and rebuild.
+Date: Thu, 04 Sep 2025 14:57:50 +0000
+Message-ID: <440135.c3254127432@nixpkgs.nixlore.dev>
+In-Reply-To: <440135@nixpkgs.nixlore.dev>
+References: <440135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440186/commits/57ee482824ab447858efbba7862f010308933956
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440135#issuecomment-3254127432
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/security/advisories/GHSA-mxh2-ccgj-8635
----
- pkgs/by-name/es/esphome/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> Well, this package is still outdated
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 5846a147625b..2553c546ab76 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -3,6 +3,7 @@
-   callPackage,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchpatch,
-   installShellFiles,
-   platformio,
-   esptool,
-@@ -43,6 +44,15 @@ python.pkgs.buildPythonApplication rec {
-     hash = "sha256-vy/wjtl/IbdSOxAUsV4bl7VNEBTetsvIDh2V1gDHSMs=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/esphome/esphome/security/advisories/GHSA-mxh2-ccgj-8635
-+      name = "CVE-2025-57808.patch";
-+      url = "https://github.com/esphome/esphome/commit/2aceb56606ec8afec5f49c92e140c8050a6ccbe5.patch";
-+      hash = "sha256-SLqjjQXM1ABxY0pmNCXgTVzMcsRLKszinvf/ZchacEM=";
-+    })
-+  ];
-+
-   build-systems = with python.pkgs; [
-     setuptools
-     argcomplete
+I assume you mean the update hasn't reached the channel you are using for your system?
+
+To be clear, https://github.com/NixOS/nixpkgs/pull/439546 _has_ been merged into `master`, but at the time of writing isn't in all unstable channels yet.
+
+> When will the update occur?
+
+You can track which channels it has made it to using a "nixpkgs PR tracker", such as https://nixpkgs-tracker.ocfox.me/?pr=439546 or https://nixpk.gs/pr-tracker.html?pr=439546
+
+If you want notifications, there's also a matrix bot that allows you to "subscribe" to merged nixpkgs PRs (`@nixpkgs-bot:maralorn.de`).
