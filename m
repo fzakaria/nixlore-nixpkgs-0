@@ -1,23 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mailman: add package option
-Date: Wed, 03 Sep 2025 22:45:58 +0000
-Message-ID: <427455.rc2320403337@nixpkgs.nixlore.dev>
-In-Reply-To: <427455.rc2223268757@nixpkgs.nixlore.dev>
-References: <427455@nixpkgs.nixlore.dev> <427455.rc2223268757@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 09:21:24 +0000
+Message-ID: <427455.rc2321400376@nixpkgs.nixlore.dev>
+In-Reply-To: <427455.patch.608df331d8fc@nixpkgs.nixlore.dev>
+References: <427455@nixpkgs.nixlore.dev> <427455.patch.608df331d8fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427455#discussion_r2320403337
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427455#discussion_r2321400376
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -117,6 +114,10 @@ in
->          description = "Enable Mailman on this host. Requires an active MTA on the host (e.g. Postfix).";
->        };
->  
-> +      packageSet = lib.mkPackageOption pkgs "mailmanPackages" { } // {
-> +        type = lib.types.raw;
+> @@ -99,9 +99,6 @@ in
+>        stored in the world-readable Nix store.  To continue using
+>        Hyperkitty, you must set services.mailman.hyperkitty.enable = true.
+>      '')
+> -    (lib.mkRemovedOptionModule [ "services" "mailman" "package" ] ''
+> -      Didn't have an effect for several years.
+> -    '')
 
-I changed it to attrs 😅
+There's no harm keeping this, right?
