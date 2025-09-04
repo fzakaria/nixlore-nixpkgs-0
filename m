@@ -1,15 +1,40 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: fix build
-Date: Thu, 04 Sep 2025 08:35:45 +0000
-Message-ID: <439514.merged.1756974945@nixpkgs.nixlore.dev>
-In-Reply-To: <439514@nixpkgs.nixlore.dev>
-References: <439514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai: init at 0.175.0
+Date: Thu, 04 Sep 2025 08:36:18 +0000
+Message-ID: <439443.c3252514571@nixpkgs.nixlore.dev>
+In-Reply-To: <439443@nixpkgs.nixlore.dev>
+References: <439443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439514
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439443#issuecomment-3252514571
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28e8a4a8543dacf3d75fc88f64e66dfcceb21285.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439443`
+Commit: `20f113f1b194aa4f245bf7d595266c46d7c7b06d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python312Packages.crewai
+- python312Packages.crewai.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python312Packages.crewai
+- python312Packages.crewai.dist
