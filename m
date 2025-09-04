@@ -1,29 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
-Date: Thu, 04 Sep 2025 12:44:13 +0000
-Message-ID: <440120.rc2321993770@nixpkgs.nixlore.dev>
-In-Reply-To: <440120.patch.ab8952ce7262@nixpkgs.nixlore.dev>
-References: <440120@nixpkgs.nixlore.dev> <440120.patch.ab8952ce7262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyfetch: 2.0.1 -> 2.0.2
+Date: Thu, 04 Sep 2025 12:44:14 +0000
+Message-ID: <440136.merged.1756989854@nixpkgs.nixlore.dev>
+In-Reply-To: <440136@nixpkgs.nixlore.dev>
+References: <440136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2321993770
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440136
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ir-datasets/default.nix b/pkgs/development/python-modules/ir-datasets/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Provides a common interface to many IR ranking datasets";
-> +    homepage = "https://github.com/allenai/ir_datasets";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ gurjaka ];
-> +    mainProgram = "ir-datasets";
-
-```suggestion
-    mainProgram = "ir_datasets";
-```
+Merged into master as 52c8b991706f32f5cbf055e1cf7d6e8593867abb.
