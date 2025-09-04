@@ -1,105 +1,57 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.cyclonedx-python-lib: fix build
-Date: Thu, 04 Sep 2025 22:52:37 +0000
-Message-ID: <440268.patch.f576436295d1@nixpkgs.nixlore.dev>
-In-Reply-To: <440268@nixpkgs.nixlore.dev>
-References: <440268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.nilearn: 0.12.0 -> 0.12.1
+Date: Thu, 04 Sep 2025 22:58:11 +0000
+Message-ID: <440269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440268/commits/f576436295d1a3f35bda992a531e96f5ae648ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440269
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cyclonedx-python-lib/default.nix          | 39 +++++++------------
- 1 file changed, 14 insertions(+), 25 deletions(-)
+Diff: https://github.com/nilearn/nilearn/compare/0.12.0...0.12.1
 
-diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-index 2b3b5c5c27b8..bc8cc788656e 100644
---- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-+++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-@@ -3,8 +3,8 @@
-   buildPythonPackage,
-   ddt,
-   fetchFromGitHub,
--  importlib-metadata,
-   jsonschema,
-+  referencing,
-   license-expression,
-   lxml,
-   packageurl-python,
-@@ -12,12 +12,8 @@
-   poetry-core,
-   pytestCheckHook,
-   pythonOlder,
--  requirements-parser,
-   sortedcontainers,
--  setuptools,
--  toml,
--  types-setuptools,
--  types-toml,
-+  typing-extensions,
-   xmldiff,
- }:
- 
-@@ -40,25 +36,25 @@ buildPythonPackage rec {
-   build-system = [ poetry-core ];
- 
-   dependencies = [
--    importlib-metadata
--    license-expression
-     packageurl-python
--    requirements-parser
--    setuptools
--    sortedcontainers
--    toml
-     py-serializable
--    types-setuptools
--    types-toml
-+    sortedcontainers
-+    license-expression
-+  ]
-+  ++ lib.optionals (pythonOlder "3.13") [
-+    typing-extensions
-   ];
- 
-   optional-dependencies = {
-     validation = [
-       jsonschema
-+      referencing
-       lxml
--    ];
-+    ]
-+    ++ jsonschema.optional-dependencies.format-nongpl;
-     json-validation = [
-       jsonschema
-+      referencing
-     ];
-     xml-validation = [
-       lxml
-@@ -84,20 +80,13 @@ buildPythonPackage rec {
-     # These tests require network access
-     "test_bom_v1_3_with_metadata_component"
-     "test_bom_v1_4_with_metadata_component"
--    # AssertionError: <ValidationError: "{'algorithm': 'ES256', ...
--    "TestJson"
--  ];
--
--  disabledTestPaths = [
--    # Test failures seem py-serializable related
--    "tests/test_output_xml.py"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python library for generating CycloneDX SBOMs";
-     homepage = "https://github.com/CycloneDX/cyclonedx-python-lib";
-     changelog = "https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/${src.tag}";
--    license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab ];
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ fab ];
-   };
- }
+Changelog: https://github.com/nilearn/nilearn/releases/tag/0.12.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440269
+base-commit: 9c8df65624169d369fe7055e4c073649d93504fa
