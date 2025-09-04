@@ -1,22 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.av: 14.1.0 -> 15.1.0
-Date: Thu, 04 Sep 2025 13:12:27 +0000
-Message-ID: <435224.rc2322102118@nixpkgs.nixlore.dev>
-In-Reply-To: <435224.rc2322091762@nixpkgs.nixlore.dev>
-References: <435224@nixpkgs.nixlore.dev> <435224.rc2322091762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] catch2_3: 3.8.1 -> 3.9.1
+Date: Thu, 04 Sep 2025 20:43:08 +0000
+Message-ID: <435366.c3255581683@nixpkgs.nixlore.dev>
+In-Reply-To: <435366@nixpkgs.nixlore.dev>
+References: <435366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435224#discussion_r2322102118
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435366#issuecomment-3255581683
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
-> @@ -38,6 +44,12 @@ buildPythonPackage rec {
->  
->    buildInputs = [ ffmpeg-headless ];
->  
-> +  env = {
+Bisect says 4b43c35610412b944d76997068a2bf3200539c1a `catch2_3: 3.8.1 -> 3.9.1` this might have broken `spdlog` testsuite in `staging` as:
 
-Opened https://github.com/NixOS/nixpkgs/pull/440158.
+```
+$ nix build --no-link github:NixOS/nixpkgs/staging#spdlog -L
+...
+spdlog> /build/source/tests/test_cfg.cpp:172: FAILED:
+spdlog> due to a fatal error condition:
+spdlog>   SIGSEGV - Segmentation violation signal
+spdlog>
+spdlog> ===============================================================================
+spdlog> test cases: 14 | 13 passed | 1 failed
+spdlog> assertions: 36 | 35 passed | 1 failed
+spdlog>
+spdlog>
+spdlog>
+spdlog> 0% tests passed, 1 tests failed out of 1
+```
