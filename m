@@ -1,39 +1,89 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_nexusmods-app.gameHashes:_ved4b249e2c35952c_?= =?utf-8?q?=E2=86=92_v1a75cea1c1f2efc6?=
-Date: Thu, 04 Sep 2025 20:45:24 +0000
-Message-ID: <440246.patch.ef04dbd2d3a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nexusmods-app: update games.json
+Date: Thu, 04 Sep 2025 20:45:25 +0000
+Message-ID: <440246.patch.ce53d45bf5e9@nixpkgs.nixlore.dev>
 In-Reply-To: <440246@nixpkgs.nixlore.dev>
 References: <440246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440246/commits/ef04dbd2d3a39cb89471e2d8a69efeefe372698a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440246/commits/ce53d45bf5e95bc0c6184c3bf526bea577c28a95
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nexusmods-app/game-hashes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ne/nexusmods-app/vendored/games.json      | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/game-hashes/default.nix b/pkgs/by-name/ne/nexusmods-app/game-hashes/default.nix
-index 6d1cf342d0c1..eee12f0aff09 100644
---- a/pkgs/by-name/ne/nexusmods-app/game-hashes/default.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/game-hashes/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- let
--  release = "ved4b249e2c35952c";
-+  release = "v1a75cea1c1f2efc6";
-   owner = "Nexus-Mods";
-   repo = "game-hashes";
-   repoURL = "https://github.com/${owner}/${repo}";
-@@ -8,7 +8,7 @@ let
-   # Define a binding so that `update-source-version` can find it
-   src = fetchurl {
-     url = "${repoURL}/releases/download/${release}/game_hashes_db.zip";
--    hash = "sha256-9xJ8yfLRkIV0o++NHK2igd2l83/tsgWc5cuwZO2zseY=";
-+    hash = "sha256-LvVOp4vbLwae0CM0CukFoXeNRn0FKXjIhHgbxYwnGnI=";
-     passthru = {
-       inherit
-         src # Also for `update-source-version` support
+diff --git a/pkgs/by-name/ne/nexusmods-app/vendored/games.json b/pkgs/by-name/ne/nexusmods-app/vendored/games.json
+index ffce60e377e0..21ac9a0ace18 100644
+--- a/pkgs/by-name/ne/nexusmods-app/vendored/games.json
++++ b/pkgs/by-name/ne/nexusmods-app/vendored/games.json
+@@ -6,12 +6,12 @@
+     "forum_url": "https://forums.nexusmods.com/games/19-stardew-valley/",
+     "nexusmods_url": "https://www.nexusmods.com/stardewvalley",
+     "genre": "Simulation",
+-    "file_count": 137612,
+-    "downloads": 592183501,
++    "file_count": 139050,
++    "downloads": 600849301,
+     "domain_name": "stardewvalley",
+     "approved_date": 1457432329,
+-    "mods": 24655,
+-    "collections": 3570
++    "mods": 25015,
++    "collections": 2014
+   },
+   {
+     "id": 1704,
+@@ -34,12 +34,12 @@
+     "forum_url": "https://forums.nexusmods.com/games/9-mount-blade-ii-bannerlord/",
+     "nexusmods_url": "https://www.nexusmods.com/mountandblade2bannerlord",
+     "genre": "Strategy",
+-    "file_count": 49182,
+-    "downloads": 111421397,
++    "file_count": 49470,
++    "downloads": 112381081,
+     "domain_name": "mountandblade2bannerlord",
+     "approved_date": 1582898627,
+-    "mods": 6136,
+-    "collections": 321
++    "mods": 6180,
++    "collections": 283
+   },
+   {
+     "id": 3333,
+@@ -48,12 +48,12 @@
+     "forum_url": "https://forums.nexusmods.com/games/1-cyberpunk-2077/",
+     "nexusmods_url": "https://www.nexusmods.com/cyberpunk2077",
+     "genre": "Action",
+-    "file_count": 118327,
+-    "downloads": 825382927,
++    "file_count": 120069,
++    "downloads": 850033001,
+     "domain_name": "cyberpunk2077",
+     "approved_date": 1607433331,
+-    "mods": 16707,
+-    "collections": 1910
++    "mods": 16998,
++    "collections": 1559
+   },
+   {
+     "id": 3474,
+@@ -62,11 +62,11 @@
+     "forum_url": "https://forums.nexusmods.com/games/2-baldurs-gate-3/",
+     "nexusmods_url": "https://www.nexusmods.com/baldursgate3",
+     "genre": "RPG",
+-    "file_count": 100954,
+-    "downloads": 325304689,
++    "file_count": 101960,
++    "downloads": 332531245,
+     "domain_name": "baldursgate3",
+     "approved_date": 1602863114,
+-    "mods": 14186,
+-    "collections": 3703
++    "mods": 14347,
++    "collections": 1788
+   }
+ ]
