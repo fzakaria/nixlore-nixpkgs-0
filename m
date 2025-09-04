@@ -1,86 +1,97 @@
 From: "Gurjaka" <esartia.gurika@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python313Packages.flake8-builtins: init at 3.0.0
-Date: Thu, 04 Sep 2025 11:11:29 +0000
-Message-ID: <440120.patch.ecea1924ef62@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python313Packages.unlzw3: init at 0.2.3
+Date: Thu, 04 Sep 2025 11:11:30 +0000
+Message-ID: <440120.patch.3e0de910e23f@nixpkgs.nixlore.dev>
 In-Reply-To: <440120@nixpkgs.nixlore.dev>
 References: <440120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/ecea1924ef62fb5e2d57cf945cc50816dc2378e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120/commits/3e0de910e23f606d899b79351213fa6fce275580
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flake8-builtins/default.nix               | 47 +++++++++++++++++++
+ .../python-modules/unlzw3/default.nix         | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/flake8-builtins/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unlzw3/default.nix
 
-diff --git a/pkgs/development/python-modules/flake8-builtins/default.nix b/pkgs/development/python-modules/flake8-builtins/default.nix
+diff --git a/pkgs/development/python-modules/unlzw3/default.nix b/pkgs/development/python-modules/unlzw3/default.nix
 new file mode 100644
-index 000000000000..5b8012a90365
+index 000000000000..a28129b30a0d
 --- /dev/null
-+++ b/pkgs/development/python-modules/flake8-builtins/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/unlzw3/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  # Build system
 +  buildPythonPackage,
-+  hatchling,
++  setuptools,
 +  fetchFromGitHub,
-+  # Dependencies
++  # Optional dependencies
 +  flake8,
++  flake8-blind-except,
++  flake8-bugbear,
++  flake8-builtins,
++  mypy,
 +  pytest,
 +  pytestCheckHook,
 +}:
 +buildPythonPackage rec {
-+  pname = "flake8-builtins";
-+  version = "3.0.0";
++  pname = "unlzw3";
++  version = "0.2.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "gforcada";
-+    repo = "flake8-builtins";
-+    tag = version;
-+    hash = "sha256-5fgtbEp9yAEdNoi1zVDfPzm+/+7I2DnuzY6dOsQEkw4=";
++    owner = "scivision";
++    repo = "unlzw3";
++    tag = "v${version}";
++    hash = "sha256-rBqoSclNMUr4SL6JW3msYfDt9tUGgwyQYvt7ol+aurU=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    setuptools
 +  ];
 +
-+  dependencies = [
-+    flake8
-+  ];
++  optional-dependencies = {
++    lint = [
++      flake8
++      flake8-blind-except
++      flake8-bugbear
++      mypy
++      flake8-builtins
++    ];
++    tests = [
++      pytest
++    ];
++  };
 +
 +  pythonImportsCheck = [
-+    "flake8_builtins"
++    "unlzw3"
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pytestFlags = [ "run_tests.py" ];
++  nativeChecksInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "Check for python builtins being used as variables or parameters";
-+    homepage = "https://github.com/gforcada/flake8-builtins";
-+    changelog = "https://github.com/gforcada/flake8-builtins/blob/${src.rev}/CHANGES.rst";
-+    license = lib.licenses.gpl2Only;
++    description = "Pure Python unlzw to open .Z files on any platform running Python";
++    homepage = "https://github.com/scivision/unlzw3";
++    license = lib.licenses.zlib;
 +    maintainers = with lib.maintainers; [ gurjaka ];
++    mainProgram = "unlzw3";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86da973b1543..ab9c3c044558 100644
+index ab9c3c044558..fb5306841349 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5227,6 +5227,8 @@ self: super: with self; {
+@@ -19407,6 +19407,8 @@ self: super: with self; {
  
-   flake8-bugbear = callPackage ../development/python-modules/flake8-bugbear { };
+   unix-ar = callPackage ../development/python-modules/unix-ar { };
  
-+  flake8-builtins = callPackage ../development/python-modules/flake8-builtins { };
++  unlzw3 = callPackage ../development/python-modules/unlzw3 { };
 +
-   flake8-class-newline = callPackage ../development/python-modules/flake8-class-newline { };
+   unpaddedbase64 = callPackage ../development/python-modules/unpaddedbase64 { };
  
-   flake8-debugger = callPackage ../development/python-modules/flake8-debugger { };
+   unrardll = callPackage ../development/python-modules/unrardll { };
