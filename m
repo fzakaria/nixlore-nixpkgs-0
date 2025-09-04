@@ -1,15 +1,27 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-08-14 -> 0-unstable-2025-09-03
-Date: Thu, 04 Sep 2025 04:20:10 +0000
-Message-ID: <439891.c3251774860@nixpkgs.nixlore.dev>
-In-Reply-To: <439891@nixpkgs.nixlore.dev>
-References: <439891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-oracle_25-ea: 25-ea-35 -> 25-ea-36
+Date: Thu, 04 Sep 2025 04:20:12 +0000
+Message-ID: <440044.c3251774926@nixpkgs.nixlore.dev>
+In-Reply-To: <440044@nixpkgs.nixlore.dev>
+References: <440044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439891#issuecomment-3251774860
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440044#issuecomment-3251774926
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440044`
+Commit: `555884bb0bcab0f4ae217a1bac05fbd99ad86a37`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graalvmPackages.graalvm-oracle_25-ea
