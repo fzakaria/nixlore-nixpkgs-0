@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zuban: init at 0.0.21
-Date: Thu, 04 Sep 2025 13:01:01 +0000
-Message-ID: <440133.c3253601395@nixpkgs.nixlore.dev>
-In-Reply-To: <440133@nixpkgs.nixlore.dev>
-References: <440133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbcsr: split outputs -> out, dev
+Date: Thu, 04 Sep 2025 13:03:26 +0000
+Message-ID: <440143.c3253612092@nixpkgs.nixlore.dev>
+In-Reply-To: <440143@nixpkgs.nixlore.dev>
+References: <440143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440133#issuecomment-3253601395
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440143#issuecomment-3253612092
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,34 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 440133`
+Command: `nixpkgs-review pr 440143`
+Commit: [`f9ed5b871bf2deeb872b67dc0f7a2907b8576f4a`](https://github.com/NixOS/nixpkgs/commit/f9ed5b871bf2deeb872b67dc0f7a2907b8576f4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9ed5b871bf2deeb872b67dc0f7a2907b8576f4a..pull/440143/head))
+Merge: [`4aaf696e795f53880faab6bc02d4d0fba6af0ac5`](https://github.com/NixOS/nixpkgs/commit/4aaf696e795f53880faab6bc02d4d0fba6af0ac5)
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17464473611
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17464054558
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- zuban
+- cp2k
+- dbcsr
+- dbcsr.dev
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zuban
+:white_check_mark: *No rebuilds*
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- zuban
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- zuban
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
