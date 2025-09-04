@@ -1,28 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages: move emcasPackages back to all-packages.nix
-Date: Thu, 04 Sep 2025 12:23:27 +0000
-Message-ID: <437197.rc2321915840@nixpkgs.nixlore.dev>
-In-Reply-To: <437197.patch.f845fad06e31@nixpkgs.nixlore.dev>
-References: <437197@nixpkgs.nixlore.dev> <437197.patch.f845fad06e31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformioPackages: move packages inside to top-level
+Date: Thu, 04 Sep 2025 12:23:42 +0000
+Message-ID: <437191.rc2321916665@nixpkgs.nixlore.dev>
+In-Reply-To: <437191.rc2321849808@nixpkgs.nixlore.dev>
+References: <437191@nixpkgs.nixlore.dev> <437191.rc2321849808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437197#discussion_r2321915840
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437191#discussion_r2321916665
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11476,6 +11476,8 @@ with pkgs;
->    emacs-nox = emacs30-nox;
->    emacs-pgtk = emacs30-pgtk;
->  
-> +  emacsPackages = recurseIntoAttrs emacs.pkgs;
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1900,6 +1900,7 @@ mapAliases {
+>    pio = throw "pio has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+>    pipewire_0_2 = throw "pipewire_0_2 has been removed as it is outdated and no longer used"; # Added 2024-07-28
+>    pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
+> +  platformioPackages = throw "platformioPackages was removed and its packages where moved to toplevel"; # Added 2025-09-04
 
-```suggestion
-  emacsPackages = dontRecurseIntoAttrs emacs.pkgs;
-```
-
-We don't want to build it, yet, because of https://github.com/NixOS/nixpkgs/pull/437197/files#r2302378513, which says:
-
-> `emacs.pkgs` is not built on hydra for now. We may decide to build them on hydra in the future, especially if [this issue](https://github.com/NixOS/nixpkgs/issues/324912) is fixed.
+Ah, already swapped it over.
