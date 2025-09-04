@@ -1,49 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yara-x: 0.15.0 -> 1.5.0
-Date: Thu, 04 Sep 2025 18:50:05 +0000
-Message-ID: <440228.patch.529d0f6bfbde@nixpkgs.nixlore.dev>
-In-Reply-To: <440228@nixpkgs.nixlore.dev>
-References: <440228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.68.5 -> 15.69.4
+Date: Thu, 04 Sep 2025 18:50:24 +0000
+Message-ID: <440126.c3255123003@nixpkgs.nixlore.dev>
+In-Reply-To: <440126@nixpkgs.nixlore.dev>
+References: <440126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440228/commits/529d0f6bfbdeb5a8dd4139cd0f69b9a913eafbe5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440126#issuecomment-3255123003
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a56ed509d57a55ea6d5d2d6f1e54a862b382f288)
----
- pkgs/development/python-modules/yara-x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
-index 6d5be2c0fda7..354b3637fa25 100644
---- a/pkgs/development/python-modules/yara-x/default.nix
-+++ b/pkgs/development/python-modules/yara-x/default.nix
-@@ -9,7 +9,7 @@
- }:
- buildPythonPackage rec {
-   pname = "yara-x";
--  version = "0.15.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,14 +18,14 @@ buildPythonPackage rec {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${version}";
--    hash = "sha256-fbuh/SMfOygnuvG9zTZqem4oLaS+5uXScXPhU3aVDjM=";
-+    hash = "sha256-YZmhwHA6PnQb3QXhbWK8cbV0CScbiD5k+HceDcV6iCI=";
-   };
- 
-   buildAndTestSubdir = "py";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src version;
--    hash = "sha256-+dPIujaxDJ7JrtNvX4VjGHFmgtCb1BJpFQL4c3E1/GY=";
-+    hash = "sha256-8LofNTLa3a2dDH72T54HJR/+qArXt+X6OMJIQwmjQIQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440126`
+Commit: [`c82d3dadc865b8ea2f2c88e1499273ed2837c53a`](https://github.com/NixOS/nixpkgs/commit/c82d3dadc865b8ea2f2c88e1499273ed2837c53a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c82d3dadc865b8ea2f2c88e1499273ed2837c53a..pull/440126/head))
+Merge: [`a83c9dd91890d051dbc0a4fb2308154e33ca387f`](https://github.com/NixOS/nixpkgs/commit/a83c9dd91890d051dbc0a4fb2308154e33ca387f)
+
+Logs: https://github.com/c4patino/nixpkgs-review-gha/actions/runs/17473544662
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teamviewer
+- teamviewer.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teamviewer
+- teamviewer.dev
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
