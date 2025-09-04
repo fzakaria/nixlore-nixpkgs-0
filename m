@@ -1,15 +1,15 @@
-From: "brightmeows" <brightmeows@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lampghost: init at 0.3.1
-Date: Thu, 04 Sep 2025 12:01:06 +0000
-Message-ID: <439591.c3253352643@nixpkgs.nixlore.dev>
-In-Reply-To: <439591@nixpkgs.nixlore.dev>
-References: <439591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oslo-i18n: 6.5.1 -> 6.6.0
+Date: Thu, 04 Sep 2025 12:09:41 +0000
+Message-ID: <440011.merged.1756987781@nixpkgs.nixlore.dev>
+In-Reply-To: <440011@nixpkgs.nixlore.dev>
+References: <440011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439591#issuecomment-3253352643
-X-GitHub-Login: brightmeows
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modified
+Merged into master as 8199460f8d1c41e51bacfa1e25d7a2e2f34b38d1.
