@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uvwasi: 0.0.21 -> 0.0.23
-Date: Thu, 04 Sep 2025 18:06:31 +0000
-Message-ID: <439731.merged.1757009191@nixpkgs.nixlore.dev>
-In-Reply-To: <439731@nixpkgs.nixlore.dev>
-References: <439731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: add support for fish
+Date: Thu, 04 Sep 2025 18:09:53 +0000
+Message-ID: <439958.rc2323039233@nixpkgs.nixlore.dev>
+In-Reply-To: <439958.patch.74e12b29abe1@nixpkgs.nixlore.dev>
+References: <439958@nixpkgs.nixlore.dev> <439958.patch.74e12b29abe1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439731
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439958#discussion_r2323039233
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59e054c101e466e871daed74f1df36af3faf7d1d.
+> diff --git a/pkgs/by-name/fz/fzf-git-sh/package.nix b/pkgs/by-name/fz/fzf-git-sh/package.nix
+> @@ -50,17 +52,30 @@ stdenv.mkDerivation rec {
+> [...]
+>      install -D fzf-git.sh $out/share/${pname}/fzf-git.sh
+> +    install -D fzf-git.fish $out/share/${pname}/fzf-git.fish
+> +  '';
+> +
+> +  # Smoke test
+> +  installCheckPhase = ''
+> +    export HOME=$(mktemp -d)
+> +    bash -c "source $out/share/${pname}/fzf-git.sh"
+
+Why isn't this `${bash}/bin/bash`?
