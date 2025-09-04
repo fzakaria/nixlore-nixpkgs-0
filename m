@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ovyerus" <Ovyerus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 2.0.3 -> 2.0.6
-Date: Thu, 04 Sep 2025 02:44:04 +0000
-Message-ID: <440037.patch.affff48a5cd7@nixpkgs.nixlore.dev>
-In-Reply-To: <440037@nixpkgs.nixlore.dev>
-References: <440037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actual-server: 25.8.0 -> 25.9.0
+Date: Thu, 04 Sep 2025 02:54:12 +0000
+Message-ID: <440038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440037/commits/affff48a5cd7107ce36dc87bf65b79ba5e73c8b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440038
+X-GitHub-Login: Ovyerus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update actual-server to the latest version.
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 9ff6abdcfd49..ca9450625962 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -19,16 +19,16 @@ let
-     }:
-     buildGoModule rec {
-       pname = stname;
--      version = "2.0.3";
-+      version = "2.0.6";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         tag = "v${version}";
--        hash = "sha256-s5kW7FJfLSTezG/PvRGEoBBlMhYUoszpduKFKlnCcaU=";
-+        hash = "sha256-BHrZJSNuq4PZI6fgbTCfo2hXUmXW/C0TvWzZRkoiaFU=";
-       };
- 
--      vendorHash = "sha256-Ws++TwmOcWe1ArRuQzIgEIUCHGC30LU4Y4zYUrBkpmA=";
-+      vendorHash = "sha256-iYTAnEy0MqJaTz/cdpteealyviwVrpwDzVigo8nnXqs=";
- 
-       nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-         # Recent versions of macOS seem to require binaries to be signed when
+Changelog: https://actualbudget.org/docs/releases/#2590
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440038
+base-commit: a83637939f8cc98727053a195be96f2afe6d3cd8
