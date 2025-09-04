@@ -1,63 +1,59 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-stac: 0.11.0 -> 0.11.1
-Date: Thu, 04 Sep 2025 13:07:49 +0000
-Message-ID: <440119.c3253632921@nixpkgs.nixlore.dev>
-In-Reply-To: <440119@nixpkgs.nixlore.dev>
-References: <440119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: passthru.airgapImages -> passthru.airgap-images
+Date: Thu, 04 Sep 2025 13:08:04 +0000
+Message-ID: <440155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440119#issuecomment-3253632921
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440155
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes an oversight that happened in https://github.com/NixOS/nixpkgs/pull/434812. Renames all occurrences of `airgapImages` to `airgap-images`. Thanks @superherointj for pointing this out.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Tested with `nix-build -A k3s_1_31.tests`, `nix-build -A k3s_1_32.tests`, and `nix-build -A k3s_1_33.tests`.
 
-Command: `nixpkgs-review pr 440119`
-Commit: [`93bd8f07433e91790b215bbed47a4cc615cc89f4`](https://github.com/NixOS/nixpkgs/commit/93bd8f07433e91790b215bbed47a4cc615cc89f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93bd8f07433e91790b215bbed47a4cc615cc89f4..pull/440119/head))
-Merge: [`4c3e741818015c85509c0507707fbf659df63b05`](https://github.com/NixOS/nixpkgs/commit/4c3e741818015c85509c0507707fbf659df63b05)
+@NixOS/k3s
 
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/17464381299
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 4 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- python312Packages.rio-stac
-- python312Packages.rio-stac.dist
-- python313Packages.rio-stac
-- python313Packages.rio-stac.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.rio-stac
-- python312Packages.rio-stac.dist
-- python313Packages.rio-stac
-- python313Packages.rio-stac.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.rio-stac
-- python312Packages.rio-stac.dist
-- python313Packages.rio-stac
-- python313Packages.rio-stac.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.rio-stac
-- python312Packages.rio-stac.dist
-- python313Packages.rio-stac
-- python313Packages.rio-stac.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440155
+base-commit: 52c8b991706f32f5cbf055e1cf7d6e8593867abb
