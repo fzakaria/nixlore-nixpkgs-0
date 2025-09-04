@@ -1,40 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/53] python3Packages.bleak-esphome: 3.1.0 -> 3.2.0
-Date: Thu, 04 Sep 2025 14:03:43 +0000
-Message-ID: <440176.patch.43dfc161097c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/53] python313Packages.bleak-retry-connector: 4.3.0 -> 4.4.3
+Date: Thu, 04 Sep 2025 14:03:44 +0000
+Message-ID: <440176.patch.6296534f34ed@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/43dfc161097c5cf23f088d72f0b50fd52df374b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/6296534f34ed3ffb2418f0f4bcf881a5e85de749
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bleak-esphome/blob/v3.2.0/CHANGELOG.md
+Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/v4.3.0...v4.4.3
+
+Changelog: https://github.com/bluetooth-devices/bleak-retry-connector/blob/v4.4.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/bleak-esphome/default.nix | 4 ++--
+ .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
-index 78bb0ef27382..4f02686b65a3 100644
---- a/pkgs/development/python-modules/bleak-esphome/default.nix
-+++ b/pkgs/development/python-modules/bleak-esphome/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+index 2a6ebf9bcd95..1c665e12d6e8 100644
+--- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
++++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "bleak-esphome";
--  version = "3.1.0";
-+  version = "3.2.0";
+   pname = "bleak-retry-connector";
+-  version = "4.3.0";
++  version = "4.4.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "bleak-esphome";
+     owner = "Bluetooth-Devices";
+     repo = "bleak-retry-connector";
      tag = "v${version}";
--    hash = "sha256-L2/DtT1vEkP67oktLNix+/+eoVbJoMfUvW6232gSMCM=";
-+    hash = "sha256-3gCh7HSsllTgLeb8jWPUB2+KXu+cuMZ3yeIJVNPBMC4=";
+-    hash = "sha256-NqJBxWuFr+vMOt3Yjwaey7SPII/KNc22NKAb2DLXtKM=";
++    hash = "sha256-/IJBAeb/PdJt0IbLm3RnaHn4o8o1DXN8jGiQtzp7wLg=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];
