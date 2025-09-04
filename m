@@ -1,39 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/53] home-assistant: pin pytraccar at 2.1.1
-Date: Thu, 04 Sep 2025 14:04:20 +0000
-Message-ID: <440176.patch.ef926c17b09a@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/53] Revert "python3Packages.eternalegypt: 0.0.16 -> 0.0.17"
+Date: Thu, 04 Sep 2025 14:04:21 +0000
+Message-ID: <440176.patch.60f9661b81ac@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/ef926c17b09aedeb2f0a60054a1c9955d3ae502b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/60f9661b81ac69ff3b5a48314d9b238020235a96
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+This reverts commit cc5925a8860a86dd63cce49da50928e4e4864ec3.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f02a9123e9a2..fb37253dc9df 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -303,6 +303,16 @@ let
-         };
-       });
+Breaks the home-assistant netgear_lte integration test.
+---
+ pkgs/development/python-modules/eternalegypt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/eternalegypt/default.nix b/pkgs/development/python-modules/eternalegypt/default.nix
+index 14ee157d9e30..e1e103482e62 100644
+--- a/pkgs/development/python-modules/eternalegypt/default.nix
++++ b/pkgs/development/python-modules/eternalegypt/default.nix
+@@ -9,7 +9,7 @@
  
-+      pytraccar = super.pytraccar.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.1.1";
-+
-+        src = fetchFromGitHub {
-+          inherit (oldAttrs.src) owner repo;
-+          tag = version;
-+          hash = "sha256-WTRqYw66iD4bbb1aWJfBI67+DtE1FE4oiuUKpfVqypE=";
-+        };
-+      });
-+
-       # Pinned due to API changes ~1.0
-       vultr = super.vultr.overridePythonAttrs (oldAttrs: rec {
-         version = "0.1.2";
+ buildPythonPackage rec {
+   pname = "eternalegypt";
+-  version = "0.0.17";
++  version = "0.0.16";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "amelchio";
+     repo = "eternalegypt";
+     tag = "v${version}";
+-    hash = "sha256-Qb8s8jU5yn7BIXVIV5cjwE0OnZOWEK8dzTmQDJM22rE=";
++    hash = "sha256-ubKepd3yBaoYrIUe5WCt1zd4CjvU7SeftOR+2cBaEf0=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python API for Netgear LTE modems";
+     homepage = "https://github.com/amelchio/eternalegypt";
+-    changelog = "https://github.com/amelchio/eternalegypt/releases/tag/${src.tag}";
++    changelog = "https://github.com/amelchio/eternalegypt/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
