@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mcjocobe" <mcjocobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runc: 1.3.0 -> 1.3.1
-Date: Thu, 04 Sep 2025 19:31:03 +0000
-Message-ID: <440235.patch.7efa523d40e4@nixpkgs.nixlore.dev>
-In-Reply-To: <440235@nixpkgs.nixlore.dev>
-References: <440235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zuban: init at 0.0.21
+Date: Thu, 04 Sep 2025 19:31:20 +0000
+Message-ID: <440133.rc2323276817@nixpkgs.nixlore.dev>
+In-Reply-To: <440133.rc2323128040@nixpkgs.nixlore.dev>
+References: <440133@nixpkgs.nixlore.dev> <440133.rc2323128040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440235/commits/7efa523d40e46b830134e7f100eddcd93efd52be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440133#discussion_r2323276817
+X-GitHub-Login: mcjocobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/zu/zuban/package.nix b/pkgs/by-name/zu/zuban/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "Mypy-compatible Python Language Server built in Rust";
+> +    homepage = "zubanls.com";
 
-diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
-index f5986ade70e6..70de30901194 100644
---- a/pkgs/by-name/ru/runc/package.nix
-+++ b/pkgs/by-name/ru/runc/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "runc";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     tag = "v${version}";
--    hash = "sha256-oXoDio3l23Z6UyAhb9oDMo1O4TLBbFyLh9sRWXnfLVY=";
-+    hash = "sha256-B7x1J2ijM+/RWzPTldBNhvrGa/8de6Unl47lOS/KxXs=";
-   };
- 
-   vendorHash = null;
+Thanks on it
