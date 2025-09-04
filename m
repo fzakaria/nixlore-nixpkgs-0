@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dell-bios-fan-control: init package and module
-Date: Thu, 04 Sep 2025 02:09:35 +0000
-Message-ID: <439978.rc2320630918@nixpkgs.nixlore.dev>
-In-Reply-To: <439978.patch.b08382f30da3@nixpkgs.nixlore.dev>
-References: <439978@nixpkgs.nixlore.dev> <439978.patch.b08382f30da3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.knx-frontend: 2025.8.21.181525 -> 2025.8.24.205840
+Date: Thu, 04 Sep 2025 02:09:58 +0000
+Message-ID: <440034.merged.1756951798@nixpkgs.nixlore.dev>
+In-Reply-To: <440034@nixpkgs.nixlore.dev>
+References: <440034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439978#discussion_r2320630918
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440034
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/dell-bios-fan-control/package.nix b/pkgs/by-name/de/dell-bios-fan-control/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    hash = "sha256-3ihzvwL86c9VJDfGpbWpkOwZ7qU0E5U2UuOeCwPMR1s=";
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp dell-bios-fan-control $out/bin/dell-bios-fan-control
-
-could probably just use `installBin` here
+Merged into master as 422e558c9f88da9f5bcbcea6b10aaa8f878e44fc.
