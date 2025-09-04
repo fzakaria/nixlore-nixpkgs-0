@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.32.0 -> 0.33.0
-Date: Thu, 04 Sep 2025 12:25:59 +0000
-Message-ID: <440071.r3184981358@nixpkgs.nixlore.dev>
-In-Reply-To: <440071@nixpkgs.nixlore.dev>
-References: <440071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop michaelshmitty
+Date: Thu, 04 Sep 2025 12:26:29 +0000
+Message-ID: <440140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440071#pullrequestreview-3184981358
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440140
+X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This PR removes me from the packages I have introduced/maintained.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440140
+base-commit: 28f16b6e4462c4fa270c3d5757f2fc32cf0e470a
