@@ -1,27 +1,21 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ee: init at 1.5.2
-Date: Thu, 04 Sep 2025 09:34:38 +0000
-Message-ID: <440047.rc2321438898@nixpkgs.nixlore.dev>
-In-Reply-To: <440047.patch.d3410cf27e89@nixpkgs.nixlore.dev>
-References: <440047@nixpkgs.nixlore.dev> <440047.patch.d3410cf27e89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
+Date: Thu, 04 Sep 2025 09:36:08 +0000
+Message-ID: <439791.c3252815871@nixpkgs.nixlore.dev>
+In-Reply-To: <439791@nixpkgs.nixlore.dev>
+References: <439791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440047#discussion_r2321438898
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791#issuecomment-3252815871
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ee/ee/package.nix b/pkgs/by-name/ee/ee/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  NIX_CFLAGS_COMPILE = "-DHAS_UNISTD=1 -DHAS_STDLIB=1 -DHAS_SYS_WAIT=1";
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ee $out/bin/ee
-> +  '';
-> +
-> +  meta = with lib; {
+While running the nix run command you posted
 
-Please avoid using `with lib;`, it's a large scope and slows eval down.
+```
+nix run --impure --expr 'with import ./. {}; jupyter-console.withSingleKernel ((coq-kernel.override { coq = coq_8_20; }).definitionWithPackages (with coqPackages_8_20; [bignums stdlib]))'
+```
+
+I noticed that it's pulling in rocq 9.0, which is different from the override. I think comes from [kernel.nix](https://github.com/codedownio/nixpkgs/blob/7074e21d81aa0a9e69760689dee1f95251a94cf8/pkgs/applications/editors/jupyter-kernels/coq/kernel.nix#L25-L27) which does [not get the override](https://github.com/codedownio/nixpkgs/blob/7074e21d81aa0a9e69760689dee1f95251a94cf8/pkgs/applications/editors/jupyter-kernels/coq/default.nix#L25-L27). You have not touched this, so it is a bit orthogonal to this PR, but I wonder if the version mismatch may cause some trouble?
