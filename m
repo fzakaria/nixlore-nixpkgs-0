@@ -1,47 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/53] python3Packages.pychromecast: 14.0.7 -> 14.0.9
-Date: Thu, 04 Sep 2025 14:03:51 +0000
-Message-ID: <440176.patch.79cd3ac2a4ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/53] python3Packages.python-matter-server: 8.0.0 -> 8.1.0
+Date: Thu, 04 Sep 2025 14:03:52 +0000
+Message-ID: <440176.patch.6b572d12fecf@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/79cd3ac2a4ba497715846e1896b4c0bc522396f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/6b572d12fecf29ffcebc1fe085b7c3ba570848aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/pychromecast/releases/tag/14.0.9
+https://github.com/home-assistant-libs/python-matter-server/releases/tag/8.1.0
 ---
- pkgs/development/python-modules/pychromecast/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/python-matter-server/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index 93ea352b2be7..e85eef588c46 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+index d93f37732779..326dadcfd733 100644
+--- a/pkgs/development/python-modules/python-matter-server/default.nix
++++ b/pkgs/development/python-modules/python-matter-server/default.nix
+@@ -57,7 +57,7 @@ in
  
  buildPythonPackage rec {
-   pname = "pychromecast";
--  version = "14.0.7";
-+  version = "14.0.9";
+   pname = "python-matter-server";
+-  version = "8.0.0";
++  version = "8.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -20,12 +20,12 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.12";
+@@ -66,7 +66,7 @@ buildPythonPackage rec {
      owner = "home-assistant-libs";
-     repo = "pychromecast";
+     repo = "python-matter-server";
      tag = version;
--    hash = "sha256-NB/KXKgmyLAhsL/CD463eNMO8brye5LKVCkkD3EloPU=";
-+    hash = "sha256-SpoVgXJV/9SVAcZXfeqpB3jkt9UUWcY9NBDGeIFhh4w=";
+-    hash = "sha256-9dMcofwvGYBnI+9y7D+TDwz+uLgBVhcS4iVU7AUqclI=";
++    hash = "sha256-g6C0QbnDA6+DMD0a5oWMSGWY4ZXUDJAXSmD05DmHPqI=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--       --replace-fail "setuptools>=65.6,<78.0" setuptools \
-+       --replace-fail "setuptools>=65.6,<81.0" setuptools \
-        --replace-fail "wheel>=0.37.1,<0.46.0" wheel
-   '';
- 
+   patches = [
