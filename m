@@ -1,22 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages: move emcasPackages back to all-packages.nix
-Date: Thu, 04 Sep 2025 12:26:16 +0000
-Message-ID: <437197.rc2321925969@nixpkgs.nixlore.dev>
-In-Reply-To: <437197.rc2321915840@nixpkgs.nixlore.dev>
-References: <437197@nixpkgs.nixlore.dev> <437197.rc2321915840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourceHanPackages: move packages to toplevel only
+Date: Thu, 04 Sep 2025 12:26:25 +0000
+Message-ID: <437190.r3184983288@nixpkgs.nixlore.dev>
+In-Reply-To: <437190@nixpkgs.nixlore.dev>
+References: <437190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437197#discussion_r2321925969
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437190#pullrequestreview-3184983288
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11476,6 +11476,8 @@ with pkgs;
->    emacs-nox = emacs30-nox;
->    emacs-pgtk = emacs30-pgtk;
->  
-> +  emacsPackages = recurseIntoAttrs emacs.pkgs;
+Approved.
 
-Oops, forgot to revert that.
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
