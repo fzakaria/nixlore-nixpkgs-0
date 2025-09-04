@@ -1,31 +1,93 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-git-sh: add support for fish
-Date: Thu, 04 Sep 2025 19:56:10 +0000
-Message-ID: <439958.rc2323361285@nixpkgs.nixlore.dev>
-In-Reply-To: <439958.rc2323039233@nixpkgs.nixlore.dev>
-References: <439958@nixpkgs.nixlore.dev> <439958.rc2323039233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] docker: replace `util-linux` with `util-linuxMinimal`, refactor
+Date: Thu, 04 Sep 2025 20:11:23 +0000
+Message-ID: <439786.c3255441191@nixpkgs.nixlore.dev>
+In-Reply-To: <439786@nixpkgs.nixlore.dev>
+References: <439786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439958#discussion_r2323361285
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439786#issuecomment-3255441191
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fz/fzf-git-sh/package.nix b/pkgs/by-name/fz/fzf-git-sh/package.nix
-> @@ -50,17 +52,30 @@ stdenv.mkDerivation rec {
-> [...]
->      install -D fzf-git.sh $out/share/${pname}/fzf-git.sh
-> +    install -D fzf-git.fish $out/share/${pname}/fzf-git.fish
-> +  '';
-> +
-> +  # Smoke test
-> +  installCheckPhase = ''
-> +    export HOME=$(mktemp -d)
-> +    bash -c "source $out/share/${pname}/fzf-git.sh"
+## `nixpkgs-review` result
 
-I suggest avoiding the spelling of the shell with:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    (source $out/share/${pname}/fzf-git.sh)
-```
+Command: `nixpkgs-review pr 439786`
+Commit: `52ff59d0c6eb0fae101b2200e25e7193b3d5815c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- airlift
+- airlift.dist
+- charliecloud
+- devcontainer
+- docker (docker_28)
+- docker-client
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- gefyra
+- pipework
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- python313Packages.jupyter-repo2docker
+- python313Packages.jupyter-repo2docker.dist
+- tests.devShellTools.nixos
+- wrkflw
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- airlift
+- airlift.dist
+- charliecloud
+- devcontainer
+- docker (docker_28)
+- docker-client
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- gefyra
+- pipework
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- python313Packages.jupyter-repo2docker
+- python313Packages.jupyter-repo2docker.dist
+- tests.devShellTools.nixos
+- wrkflw
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- airlift
+- airlift.dist
+- devcontainer
+- docker (docker-client, docker_28)
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- python313Packages.jupyter-repo2docker
+- python313Packages.jupyter-repo2docker.dist
+- wrkflw
