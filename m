@@ -1,42 +1,46 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildArmTrustedFirmware: add override functionality for backward-compat
-Date: Thu, 04 Sep 2025 07:31:04 +0000
-Message-ID: <440077.patch.cd6cc4f755e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.optee: use overrideAttrs for ATF
+Date: Thu, 04 Sep 2025 07:31:05 +0000
+Message-ID: <440077.patch.362f5d1fa0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <440077@nixpkgs.nixlore.dev>
 References: <440077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440077/commits/cd6cc4f755e444c707402b4b461174e6987d3b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440077/commits/362f5d1fa0b20a440a2535382254feb3011c9bb0
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is just to allow for backward-compatibility of existing
-buildArmTrustedFirmware derivations. The downside of the original
-implementation was that you could not update `prevAttrs`, since
-`overrideAttrs` was not being used. This shim essentially provides the
-same functionality since it calls overrideAttrs without referencing
-`prevAttrs`, and thus it blindly overrides the derivation attrs.
 ---
- .../arm-trusted-firmware/build-arm-trusted-firmware.nix    | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/tests/optee.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix b/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix
-index bb831127d018..81e885b11723 100644
---- a/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix
-+++ b/pkgs/misc/arm-trusted-firmware/build-arm-trusted-firmware.nix
-@@ -119,6 +119,13 @@ lib.extendMkDerivation {
-       # breaks secondary CPU bringup on at least RK3588, maybe others
-       env.NIX_CFLAGS_COMPILE = "-fomit-frame-pointer";
+diff --git a/nixos/tests/optee.nix b/nixos/tests/optee.nix
+index f35f075e882a..0404e42a1d16 100644
+--- a/nixos/tests/optee.nix
++++ b/nixos/tests/optee.nix
+@@ -21,8 +21,8 @@ import ./make-test-python.nix (
+           '';
+         });
  
-+      # TODO: remove this passthru function after some time to allow for soft-deprecation
-+      passthru.override =
-+        overrideArgs:
-+        lib.warn "Using override with buildArmTrustedFirmware is no longer supported, please use overrideAttrs instead" (
-+          finalAttrs.finalPackage.overrideAttrs overrideArgs
-+        );
-+
-       meta = {
-         homepage = "https://github.com/ARM-software/arm-trusted-firmware";
-         description = "Reference implementation of secure world software for ARMv8-A";
+-        bios = armTrustedFirmwareQemu.override {
+-          extraMakeFlags = [
++        bios = armTrustedFirmwareQemu.overrideAttrs (old: {
++          makeFlags = old.makeFlags ++ [
+             "SPD=opteed"
+             "BL32=${opteeQemuAarch64}/tee-header_v2.bin"
+             "BL32_EXTRA1=${opteeQemuAarch64}/tee-pager_v2.bin"
+@@ -36,10 +36,11 @@ import ./make-test-python.nix (
+             "build/qemu/release/fip.bin"
+           ];
+           postInstall = ''
++            ${old.postInstall or ""}
+             dd if=$out/bl1.bin of=$out/bios.bin bs=4096 conv=notrunc
+             dd if=$out/fip.bin of=$out/bios.bin seek=64 bs=4096 conv=notrunc
+           '';
+-        };
++        });
+       in
+       {
+         virtualisation = {
