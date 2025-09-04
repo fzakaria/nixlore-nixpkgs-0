@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Eoghanmc22" <Eoghanmc22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.190.0 -> 3.192.0
-Date: Wed, 03 Sep 2025 21:26:20 +0000
-Message-ID: <435677.merged.1756934780@nixpkgs.nixlore.dev>
-In-Reply-To: <435677@nixpkgs.nixlore.dev>
-References: <435677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-script-exporter: switch to maintained fork
+Date: Thu, 04 Sep 2025 00:09:13 +0000
+Message-ID: <435767.c3251179428@nixpkgs.nixlore.dev>
+In-Reply-To: <435767@nixpkgs.nixlore.dev>
+References: <435767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435677
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435767#issuecomment-3251179428
+X-GitHub-Login: Eoghanmc22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64774ddf830abc9e04fba6b883603071cf7234de.
+Is there anything in particular blocking this from merging? or is there some way i can use these changed in my nix config b4 this gets merged?
