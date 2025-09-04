@@ -1,31 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beammp-launcher: init at 2.7.0
-Date: Thu, 04 Sep 2025 02:04:01 +0000
-Message-ID: <439559.rc2320625814@nixpkgs.nixlore.dev>
-In-Reply-To: <439559.rc2319817192@nixpkgs.nixlore.dev>
-References: <439559@nixpkgs.nixlore.dev> <439559.rc2319817192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-bios-fan-control: init package and module
+Date: Thu, 04 Sep 2025 02:09:35 +0000
+Message-ID: <439978.rc2320630918@nixpkgs.nixlore.dev>
+In-Reply-To: <439978.patch.b08382f30da3@nixpkgs.nixlore.dev>
+References: <439978@nixpkgs.nixlore.dev> <439978.patch.b08382f30da3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439559#discussion_r2320625814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439978#discussion_r2320630918
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beammp-launcher/package.nix b/pkgs/by-name/be/beammp-launcher/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/de/dell-bios-fan-control/package.nix b/pkgs/by-name/de/dell-bios-fan-control/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    installShellFiles
+> +    hash = "sha256-3ihzvwL86c9VJDfGpbWpkOwZ7qU0E5U2UuOeCwPMR1s=";
+> +  };
 > +
-> +    cmake
-> +    curl
-> +    httplib
-> +    nlohmann_json
-> +    openssl
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp dell-bios-fan-control $out/bin/dell-bios-fan-control
 
-Definitely agree that it should be the default, but unfortunately not everything compiles with it set to true by default so its not
-
-I'm not sure with regards to the second question
-
-For the third, definitely keep it in.
+could probably just use `installBin` here
