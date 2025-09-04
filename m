@@ -1,34 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/53] home-assistant-custom-components.yandex-station: disable failing test
-Date: Thu, 04 Sep 2025 14:04:17 +0000
-Message-ID: <440176.patch.ea8a5c897005@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/53] home-assistant: pin livisi at 0.0.25
+Date: Thu, 04 Sep 2025 14:04:18 +0000
+Message-ID: <440176.patch.970e68bcf8af@nixpkgs.nixlore.dev>
 In-Reply-To: <440176@nixpkgs.nixlore.dev>
 References: <440176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/ea8a5c8970059db884bca5d3833f3bc28c1596c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440176/commits/970e68bcf8afff618a83f51d699892a925a9a030
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../custom-components/yandex-station/package.nix             | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/home-assistant/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-index 8eede43ddda6..070cee6db9cd 100644
---- a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-@@ -23,6 +23,11 @@ buildHomeAssistantComponent rec {
-     zeroconf
-   ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 1ac354d6a396..b7923a7d5e23 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -115,6 +115,16 @@ let
+         ];
+       });
  
-+  disabledTests = [
-+    # 'µg/m³' vs 'μg/m³'
-+    "test_sensor_qingping"
-+  ];
++      livisi = super.livisi.overridePythonAttrs (oldAttrs: rec {
++        version = "0.0.25";
++        src = fetchFromGitHub {
++          owner = "planbnet";
++          repo = "livisi";
++          tag = "v${version}";
++          hash = "sha256-kEkbuZmYzxhrbTdo7eZJYu2N2uJtfspgqepplXvSXFg=";
++        };
++      });
 +
-   disabledTestPaths = [
-     # this test seems to be broken
-     "tests/test_local.py::test_track"
+       mcp = super.mcp.overridePythonAttrs (oldAttrs: rec {
+         version = "1.5.0";
+         src = fetchFromGitHub {
