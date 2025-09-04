@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mate.mate-wayland-session: 1.28.3 -> 1.28.4
-Date: Thu, 04 Sep 2025 14:09:27 +0000
-Message-ID: <439858.merged.1756994967@nixpkgs.nixlore.dev>
-In-Reply-To: <439858@nixpkgs.nixlore.dev>
-References: <439858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oslo-context: 6.0.0 -> 6.1.0
+Date: Thu, 04 Sep 2025 14:11:22 +0000
+Message-ID: <440019.merged.1756995082@nixpkgs.nixlore.dev>
+In-Reply-To: <440019@nixpkgs.nixlore.dev>
+References: <440019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439858
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440019
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d2f1c5501a633ee28e63426c4caed2e79a0ac1d.
+Merged into master as e45a4fd18e3f43944bcd0556e4e4b29d7408aced.
