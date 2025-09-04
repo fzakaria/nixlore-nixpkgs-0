@@ -1,74 +1,66 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] mrustc-bootstrap: mark broken
-Date: Thu, 04 Sep 2025 23:24:10 +0000
-Message-ID: <440273.patch.b3aa91b9d9df@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/23]_spirv-llvm-translator:_drop_versions_for_LLVM_14?= =?utf-8?q?=E2=80=9317?=
+Date: Thu, 04 Sep 2025 23:24:11 +0000
+Message-ID: <440273.patch.21edf6c14703@nixpkgs.nixlore.dev>
 In-Reply-To: <440273@nixpkgs.nixlore.dev>
 References: <440273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/b3aa91b9d9df841aa0ee68ede13af10657550ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273/commits/21edf6c14703053c7696802fe6c49044e286735f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/mrustc/bootstrap.nix            | 25 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ .../sp/spirv-llvm-translator/package.nix      | 30 ++-----------------
+ 1 file changed, 2 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
-index c95687257749..51a772ad5f41 100644
---- a/pkgs/development/compilers/mrustc/bootstrap.nix
-+++ b/pkgs/development/compilers/mrustc/bootstrap.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   mrustc,
-   mrustc-minicargo,
--  llvm_12,
-+  #llvm_12,
-   libffi,
-   cmake,
-   perl,
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
-     # for rustc
--    llvm_12
-+    #llvm_12
-     libffi
-     zlib
-     libxml2
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-     # Use shared mrustc/minicargo/llvm instead of rebuilding them
-     "MRUSTC=${mrustc}/bin/mrustc"
-     #"MINICARGO=${mrustc-minicargo}/bin/minicargo"  # FIXME: we need to rebuild minicargo locally so --manifest-overrides is applied
--    "LLVM_CONFIG=${llvm_12.dev}/bin/llvm-config"
-+    #"LLVM_CONFIG=${llvm_12.dev}/bin/llvm-config"
-     "RUSTC_TARGET=${stdenv.targetPlatform.rust.rustcTarget}"
-   ];
- 
-@@ -153,5 +153,24 @@ stdenv.mkDerivation rec {
-       asl20
-     ];
-     platforms = [ "x86_64-linux" ];
-+    # rustc 1.54 only supports LLVM 12, which was removed from Nixpkgs.
-+    # mrustc can bootstrap up to rustc 1.74, which supported LLVM 17,
-+    # which has also been removed.
-+    #
-+    # 1.74 also shipped with the Cranelift backend, so perhaps that
-+    # could be used instead? Alternatively, it may be possible to
-+    # backport the upstream patches to support LLVM 18 to 1.74.
-+    # Assuming LLVM 18 is still in Nixpkgs by the time you read this
-+    # comment, anyway. But if not, then maybe mrustc has been updated
-+    # to support newer rustc versions? Hope springs eternal.
-+    #
-+    # (Note that you still have to “draw the rest of the owl” to
-+    # bootstrap the chain of rustc versions between this bootstrap
-+    # and the version currently used in Nixpkgs, anyway, so this was
-+    # already not useful for bootstrapping a Rust compiler for use with
-+    # Nixpkgs without a lot of additional work. See Guix’s Rust
-+    # bootstrap chain, or the non‐Rust minimal bootstrap in Guix and
-+    # Nixpkgs, for inspiration.)
-+    broken = true;
+diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+index 603c99035382..6689cd7caa60 100644
+--- a/pkgs/by-name/sp/spirv-llvm-translator/package.nix
++++ b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+@@ -36,26 +36,6 @@ let
+       rev = "v${version}";
+       hash = "sha256-rt3RTZut41uDEh0YmpOzH3sOezeEVWtAIGMKCHLSJBw=";
+     };
+-    "17" = rec {
+-      version = "17.0.15";
+-      rev = "v${version}";
+-      hash = "sha256-ETpTQYMMApECDfuRY87HrO/PUxZ13x9dBRJ3ychslUI=";
+-    };
+-    "16" = rec {
+-      version = "16.0.15";
+-      rev = "v${version}";
+-      hash = "sha256-30i73tGl+1KlP92XA0uxdMTydd9EtaQ4SZ0W1kdm1fQ=";
+-    };
+-    "15" = rec {
+-      version = "15.0.15";
+-      rev = "v${version}";
+-      hash = "sha256-kFVDS+qwoG1AXrZ8LytoiLVbZkTGR9sO+Wrq3VGgWNQ=";
+-    };
+-    "14" = rec {
+-      version = "14.0.14";
+-      rev = "v${version}";
+-      hash = "sha256-PW+5w93omLYPZXjRtU4BNY2ztZ86pcjgUQZkrktMq+4=";
+-    };
    };
- }
+ 
+   branch = versions."${llvmMajor}" or (throw "Incompatible LLVM version ${llvmMajor}");
+@@ -70,14 +50,8 @@ stdenv.mkDerivation {
+     inherit (branch) rev hash;
+   };
+ 
+-  patches = lib.optionals (llvmMajor == "14") [
+-    (fetchpatch {
+-      # tries to install llvm-spirv into llvm nix store path
+-      url = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/commit/cce9a2f130070d799000cac42fe24789d2b777ab.patch";
+-      revert = true;
+-      hash = "sha256-GbFacttZRDCgA0jkUoFA4/B3EDn3etweKvM09OwICJ8=";
+-    })
+-  ];
++  # TODO: Remove.
++  patches = [ ];
+ 
+   nativeBuildInputs = [
+     pkg-config
