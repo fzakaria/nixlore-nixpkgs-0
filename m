@@ -1,26 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {crystal_1_14,crystal_1_15,crystal_1_16,crystal_1_17}: bump LLVM; crystal_1_11: drop
-Date: Thu, 04 Sep 2025 13:03:42 +0000
-Message-ID: <439928.rc2322066991@nixpkgs.nixlore.dev>
-In-Reply-To: <439928.rc2321990856@nixpkgs.nixlore.dev>
-References: <439928@nixpkgs.nixlore.dev> <439928.rc2321990856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {electron-source.electron_38,electron_38-bin,electron-chromedriver_38}: init at 38.0.0
+Date: Thu, 04 Sep 2025 13:07:23 +0000
+Message-ID: <439990.c3253630728@nixpkgs.nixlore.dev>
+In-Reply-To: <439990@nixpkgs.nixlore.dev>
+References: <439990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439928#discussion_r2322066991
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439990#issuecomment-3253630728
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -168,11 +169,6 @@ let
->          export threads=$NIX_BUILD_CORES
->          export CRYSTAL_CACHE_DIR=$TMP
->          export MACOSX_DEPLOYMENT_TARGET=10.11
-> -
-> -        # Available since 1.13.0 https://github.com/crystal-lang/crystal/pull/14574
-> -        if [[ -f src/SOURCE_DATE_EPOCH ]]; then
-> -          export SOURCE_DATE_EPOCH="$(<src/SOURCE_DATE_EPOCH)"
-> -        fi
+## `nixpkgs-review` result
 
-Good catch, thank you! Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 439990`
+Commit: `809204b893f6a24aa4b82fbbaa5172863580b70a`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- electron-chromedriver_38
+- electron_38
+- electron_38-bin
+- gclient2nix
