@@ -1,46 +1,59 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
-Date: Thu, 04 Sep 2025 10:25:43 +0000
-Message-ID: <439791.c3252983461@nixpkgs.nixlore.dev>
-In-Reply-To: <439791@nixpkgs.nixlore.dev>
-References: <439791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
+Date: Thu, 04 Sep 2025 10:27:25 +0000
+Message-ID: <439994.c3252989247@nixpkgs.nixlore.dev>
+In-Reply-To: <439994@nixpkgs.nixlore.dev>
+References: <439994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791#issuecomment-3252983461
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994#issuecomment-3252989247
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I tried a `nix-shell` command and found 2 issues:
+## `nixpkgs-review` result
 
-* The Nixpkgs machinery is using `COQPATH` in this case, when it should use `ROCQPATH` (a warning)
-* I get the same problem I've been seeing with `Findlib error: coq-bignums.plugin not found`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This seems like an actual problem with `coqPackages` 9.0 and above in Nixpkgs. What do you think @proux01?
-```
-> nix-shell -p coq_9_0 coqPackages_9_0.bignums                                                                                                                                                                                                               1 ↵
+Command: `nixpkgs-review pr 439994`
+Commit: [`f1cc58525bf85a8d4f0c1c2a93b3522c1c5254cb`](https://github.com/NixOS/nixpkgs/commit/f1cc58525bf85a8d4f0c1c2a93b3522c1c5254cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1cc58525bf85a8d4f0c1c2a93b3522c1c5254cb..pull/439994/head))
+Merge: [`84788997b8bc142fae00fe9886459c6102cea007`](https://github.com/NixOS/nixpkgs/commit/84788997b8bc142fae00fe9886459c6102cea007)
 
-[nix-shell:~/tools/nixpkgs]$ coqtop
-Warning, feedback message received but no listener to handle it!
-Welcome to Rocq 9.0.0
-Warning: Deprecated environment variable COQPATH, use ROCQPATH instead.
-[deprecated-coq-env-var,deprecated-since-9.0,deprecated,default]
-Rocq < Require Import Bignums.BigN.BigN.
-[Loading ML file rocq-runtime.plugins.ring ... done]
-[Loading ML file rocq-runtime.plugins.zify ... done]
-[Loading ML file rocq-runtime.plugins.micromega_core ... done]
-[Loading ML file rocq-runtime.plugins.micromega ... done]
-[Loading ML file rocq-runtime.plugins.btauto ... done]
-[Loading ML file coq-bignums.plugin ... failed]
-Toplevel input, characters 0-33:
-> Require Import Bignums.BigN.BigN.
-> ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Error:
-Findlib error: coq-bignums.plugin not found in:
-/nix/store/6kgrx4jf5v02nimblj7v93h2zjsr0mm7-rocq-9.0.0/lib/coq/../rocq-runtime/..
-/nix/store/4692qc6ajb1v3d0vqiflip5yxl8f594c-ocaml4.14.2-findlib-1.9.8/lib/ocaml/4.14.2/site-lib
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17460779175
 
+---
+### `x86_64-linux`
 
-Rocq < 
-```
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
