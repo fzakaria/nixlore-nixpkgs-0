@@ -1,55 +1,103 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wdomirror: drop
-Date: Thu, 04 Sep 2025 04:34:40 +0000
-Message-ID: <440051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wdomirror: drop
+Date: Thu, 04 Sep 2025 04:34:41 +0000
+Message-ID: <440051.patch.6c8714164bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <440051@nixpkgs.nixlore.dev>
+References: <440051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440051/commits/6c8714164bd421b4d45fd38626a2feb1c3d36d8a
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/progandy/wdomirror is unmaintained
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wd/wdomirror/package.nix | 65 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ 2 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/by-name/wd/wdomirror/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440051
-base-commit: d79f026723d01f7ae0b1dbc3748d783f629ecd70
+diff --git a/pkgs/by-name/wd/wdomirror/package.nix b/pkgs/by-name/wd/wdomirror/package.nix
+deleted file mode 100644
+index fe1599638f79..000000000000
+--- a/pkgs/by-name/wd/wdomirror/package.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  wayland,
+-  wayland-protocols,
+-  fetchpatch,
+-  wayland-scanner,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "wdomirror";
+-  version = "0-unstable-2021-01-08";
+-
+-  src = fetchFromGitHub {
+-    owner = "progandy";
+-    repo = "wdomirror";
+-    rev = "e4a4934e6f739909fbf346cbc001c72690b5c906";
+-    sha256 = "1fz0sajhdjqas3l6mpik8w1k15wbv65hgh9r9vdgfqvw5l6cx7jv";
+-  };
+-
+-  patches = [
+-    # https://github.com/progandy/wdomirror/pull/7
+-    (fetchpatch {
+-      url = "https://github.com/progandy/wdomirror/commit/142632208e9ea2b4a4ebd784532efdb8cad7b87c.patch";
+-      hash = "sha256-MG71IEwRAjjacAkRoB7Tn45+FbY7LAqTDkVJkoWuQUU=";
+-    })
+-  ];
+-
+-  strictDeps = true;
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    wayland-scanner
+-  ];
+-
+-  buildInputs = [
+-    wayland
+-    wayland-protocols
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -m755 -D wdomirror $out/bin/wdomirror
+-    runHook postInstall
+-  '';
+-
+-  postPatch = ''
+-    substituteInPlace meson.build \
+-      --replace "werror=true" "werror=false"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Mirrors an output of a wlroots compositor to a window";
+-    homepage = "https://github.com/progandy/wdomirror";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ jpas ];
+-    mainProgram = "wdomirror";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c47470549d1e..84bf5b0f3bf3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2456,6 +2456,7 @@ mapAliases {
+   wkhtmltopdf-bin = wkhtmltopdf; # Added 2024-07-17
+   wlroots_0_16 = throw "'wlroots_0_16' has been removed in favor of newer versions"; # Added 2024-07-14
+   wlroots = wlroots_0_19; # wlroots is unstable, we must keep depending on 'wlroots_0_*', convert to package after a stable(1.x) release
++  wdomirror = throw "'wdomirror' has been removed as it is unmaintained upstream, Consider using 'wl-mirror' instead"; # Added 2025-09-04
+   wordpress6_3 = throw "'wordpress6_3' has been removed in favor of the latest version"; # Added 2024-08-03
+   wordpress6_4 = throw "'wordpress6_4' has been removed in favor of the latest version"; # Added 2024-08-03
+   wordpress6_5 = wordpress_6_5; # Added 2024-08-03
