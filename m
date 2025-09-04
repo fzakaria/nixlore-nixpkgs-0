@@ -1,15 +1,30 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "MortenSlingsby" <MortenSlingsby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.51.0 -> 2.51.1
-Date: Thu, 04 Sep 2025 18:30:30 +0000
-Message-ID: <440212.merged.1757010630@nixpkgs.nixlore.dev>
-In-Reply-To: <440212@nixpkgs.nixlore.dev>
-References: <440212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltalake: 0.25.5 -> 1.1.2
+Date: Thu, 04 Sep 2025 18:30:51 +0000
+Message-ID: <440208.c3255033114@nixpkgs.nixlore.dev>
+In-Reply-To: <440208@nixpkgs.nixlore.dev>
+References: <440208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440212
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440208#issuecomment-3255033114
+X-GitHub-Login: MortenSlingsby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc8700edb0ed2313b0472a3e1ad724e40c018ee0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440208`
+Commit: `868dc921b40733cb49dbbb5bee2c18a12af5629f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.deltalake
+- python312Packages.deltalake.dist
+- python313Packages.deltalake
+- python313Packages.deltalake.dist
