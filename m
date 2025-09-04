@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.05] chromium,chromedriver: 139.0.7258.154 -> 140.0.7339.80
-Date: Thu, 04 Sep 2025 14:44:04 +0000
-Message-ID: <440001.merged.1756997044@nixpkgs.nixlore.dev>
-In-Reply-To: <440001@nixpkgs.nixlore.dev>
-References: <440001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylibjpeg: 2.0.1 -> 2.1.0
+Date: Thu, 04 Sep 2025 14:52:31 +0000
+Message-ID: <440055.merged.1756997551@nixpkgs.nixlore.dev>
+In-Reply-To: <440055@nixpkgs.nixlore.dev>
+References: <440055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440001
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440055
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3b83429e33d744c495c31733c7609f6f9a0bb3a6.
+Merged into master as eda2cb9b8076251f1e87ce5c0fea92cf11a33ea9.
