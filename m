@@ -1,42 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1454 -> 3.0.1455
-Date: Thu, 04 Sep 2025 05:12:05 +0000
-Message-ID: <440057.patch.4a48b92b805b@nixpkgs.nixlore.dev>
-In-Reply-To: <440057@nixpkgs.nixlore.dev>
-References: <440057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadnix: 1.2.1 -> 1.3.1
+Date: Thu, 04 Sep 2025 05:18:51 +0000
+Message-ID: <440056.c3251923871@nixpkgs.nixlore.dev>
+In-Reply-To: <440056@nixpkgs.nixlore.dev>
+References: <440056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440057/commits/4a48b92b805b40d48077dd4cae0f119323c8933b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440056#issuecomment-3251923871
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.0.1454...3.0.1455
+## `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1455/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440056`
+
+Logs: https://github.com/yapxuan/nixpkgs-review-gha/actions/runs/17453949141
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index c2d788fb1f63..73815459a5af 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1454";
-+  version = "3.0.1455";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-VSBWWrNlQygXX9pW4T/eb3FpJNcOmx6DCHQbpLUmB/I=";
-+    hash = "sha256-MU5nvCZ86JvA+/2D29UVVqO45Wemr9uvvrtpeHTGS7E=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- deadnix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deadnix
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- deadnix
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- deadnix
