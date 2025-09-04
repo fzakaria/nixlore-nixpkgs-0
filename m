@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ci: `eval.baseline` does not execute on Darwin
-Date: Thu, 04 Sep 2025 06:29:13 +0000
-Message-ID: <440002.c3252121174@nixpkgs.nixlore.dev>
-In-Reply-To: <440002@nixpkgs.nixlore.dev>
-References: <440002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/nextcloud: Pass OC_PASS and NC_PASS environment variables to nextcloud-occ
+Date: Thu, 04 Sep 2025 06:30:41 +0000
+Message-ID: <440004.r3183651470@nixpkgs.nixlore.dev>
+In-Reply-To: <440004@nixpkgs.nixlore.dev>
+References: <440004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440002#issuecomment-3252121174
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440004#pullrequestreview-3183651470
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/406307
+Approved.
+
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
