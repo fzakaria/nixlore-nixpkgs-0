@@ -1,19 +1,60 @@
-From: "Sirius902" <Sirius902@users.noreply.github.com>
+From: "GearKite" <GearKite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: archipelago: The Wind Waker Client can't find Dolphin Emulator
-Date: Fri, 05 Sep 2025 20:04:22 +0000
-Message-ID: <440284.c3259604971@nixpkgs.nixlore.dev>
-In-Reply-To: <440284@nixpkgs.nixlore.dev>
-References: <440284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gancio_1.26.1_=E2=86=92_1.27.0?=
+Date: Fri, 05 Sep 2025 20:06:53 +0000
+Message-ID: <440508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440284#issuecomment-3259604971
-X-GitHub-Login: Sirius902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440508
+X-GitHub-Login: GearKite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the version with wrapper should still be called `dolphin-emu`, while the unwrapped executable is called `.dolphin-emu-wrapped`. It's confusing, but you should always be using `dolphin-emu`.
+### Nixpkgs version
 
-@pyrox0 Yes but what matters here is the name of the unwrapped executable, not the wrapper. If you do `nix run nixpkgs#dolphin-emu` and then `cat "/proc/$(pgrep dolphin)/comm"` (which is the same file `dolphin-memory-engine` checks) then you'll see the output is `.dolphin-emu-wr` and so the process isn't found by `dolphin-memory-engine`.
+- Unstable (25.11)
 
-However, this isn't relevant to the issue since I'm just trying to get the Flatpak version of Dolphin working which doesn't have this issue and is able to have its memory read without `CAP_SYS_PTRACE`. The issue here is the environment the Archipelago AppImage is executed in won't allow The Wind Waker Client to find Flatpak Dolphin Emulator.
+### Package name
+
+gancio
+
+### Upstream version
+
+1.27.0
+
+### Nixpkgs version
+
+1.26.1
+
+### Changelog
+
+https://gancio.org/changelog
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jbgi 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440508
