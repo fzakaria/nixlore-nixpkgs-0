@@ -1,34 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] linux_6_6: 6.6.103 -> 6.6.104
-Date: Fri, 05 Sep 2025 06:06:28 +0000
-Message-ID: <440331.patch.8bd011e4d80e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] linux_6_1: 6.1.149 -> 6.1.150
+Date: Fri, 05 Sep 2025 06:06:29 +0000
+Message-ID: <440331.patch.ab8e6bb3ddea@nixpkgs.nixlore.dev>
 In-Reply-To: <440331@nixpkgs.nixlore.dev>
 References: <440331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440331/commits/8bd011e4d80e1e8ae2df8df021e3754e02ac14ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440331/commits/ab8e6bb3ddea485ff56b7a5ceb1b58ef8e357189
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bb37cf3516f94c8cd6bc367d0793484175c4fd3)
+(cherry picked from commit 438634830b6aea8a96da67fb873e1d39115b9de5)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 8589e393c252..d679090089a8 100644
+index d679090089a8..ce03d7838db6 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
+@@ -5,8 +5,8 @@
+         "lts": false
+     },
+     "6.1": {
+-        "version": "6.1.149",
+-        "hash": "sha256:0fdyfxw80zhkwh29m5v7xfmbyks5wi6isdq6bv96cn4ssfw0dsf4",
++        "version": "6.1.150",
++        "hash": "sha256:1vr4g32y74jl43hlp2jh708mp2qg4zwqh1bwa3xl9dg2136gy6q0",
          "lts": true
      },
-     "6.6": {
--        "version": "6.6.103",
--        "hash": "sha256:13mi8blsw0gps586qbvh7ga5r9pv9jld4fkbp9vaaaz6qcwdv26j",
-+        "version": "6.6.104",
-+        "hash": "sha256:0sp32nlvglmf1fgapkks6x1xkcmc75i13lfzvjnvmyhscsfjyxra",
-         "lts": true
-     },
-     "6.12": {
+     "5.15": {
