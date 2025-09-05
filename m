@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {intel-compute-runtime{,-legacy1},intel-graphics-compiler}: drop; opencl-clang: 15.0.1 -> 21.1.0
-Date: Fri, 05 Sep 2025 00:11:31 +0000
-Message-ID: <440272.r3187579599@nixpkgs.nixlore.dev>
-In-Reply-To: <440272@nixpkgs.nixlore.dev>
-References: <440272@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: assimp (on zen5)
+Date: Fri, 05 Sep 2025 00:23:36 +0000
+Message-ID: <440270.c3256594358@nixpkgs.nixlore.dev>
+In-Reply-To: <440270@nixpkgs.nixlore.dev>
+References: <440270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440272#pullrequestreview-3187579599
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440270#issuecomment-3256594358
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am greatly disappointed about the stance NixOS thinks about planned obsolescence and that my just ~5 year old hardware is to old to properly support all forms of hardware acceleration on it.
+Workaround: Build only this package without the architecture arguments.
+
+overlays/plain-pkgs.nix:
+```nix
+self: super:
+let
+  # import the channel's nixpkgs as a separate instance without architecture-specific arguments
+  pkgsPlain = import <nixpkgs> { system = "x86_64-linux"; };
+in
+{
+  assimp = pkgsPlain.assimp;
+}
+```
+config.nix:
+```nix
+
+  nixpkgs = {
+    overlays = [
+      (import ./overlays/plain-pkgs.nix)
+    ];
+  };
+```
