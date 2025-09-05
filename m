@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpgme2: init at 2.0.1; gpgmepp, gpgmepy: init at 2.0.0
-Date: Fri, 05 Sep 2025 15:51:19 +0000
-Message-ID: <434821.c3258854619@nixpkgs.nixlore.dev>
-In-Reply-To: <434821@nixpkgs.nixlore.dev>
-References: <434821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {irods,irods-icommands}: 4.3.3 -> 5.0.1
+Date: Fri, 05 Sep 2025 15:55:58 +0000
+Message-ID: <434776.c3258868426@nixpkgs.nixlore.dev>
+In-Reply-To: <434776@nixpkgs.nixlore.dev>
+References: <434776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434821#issuecomment-3258854619
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434776#issuecomment-3258868426
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5837
+Thank you for the review!
