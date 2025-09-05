@@ -1,15 +1,22 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs: /run/user/1000/emacs owned by root:
-Date: Fri, 05 Sep 2025 13:47:31 +0000
-Message-ID: <439877.closed.1757080051@nixpkgs.nixlore.dev>
-In-Reply-To: <439877@nixpkgs.nixlore.dev>
-References: <439877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stamina: fix build, add missing test dependency
+Date: Fri, 05 Sep 2025 13:47:51 +0000
+Message-ID: <439866.rc2325153856@nixpkgs.nixlore.dev>
+In-Reply-To: <439866.rc2323533001@nixpkgs.nixlore.dev>
+References: <439866@nixpkgs.nixlore.dev> <439866.rc2323533001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439877
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439866#discussion_r2325153856
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/development/python-modules/stamina/default.nix b/pkgs/development/python-modules/stamina/default.nix
+> @@ -34,6 +35,7 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [
+>      tenacity
+> +    dirty-equals
+
+good catch!
