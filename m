@@ -1,15 +1,61 @@
-From: "Nuxssss" <Nuxssss@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] [25.05] zeal: migrate to pkgs/by-name, use qt6 (#439086)
-Date: Fri, 05 Sep 2025 23:21:41 +0000
-Message-ID: <440540.patch.a0e5f3364c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] maintainers: drop chrpinedo
+Date: Fri, 05 Sep 2025 23:21:42 +0000
+Message-ID: <440540.patch.b04e603de3d7@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/a0e5f3364c1d2f668e6bd4ea4b3c48fc6e7255c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/b04e603de3d75495a611c75f7508ba3baf3a2107
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a0e5f3364c1d2f668e6bd4ea4b3c48fc6e7255c8 is a merge and has no patch of its own.]
+GitHub account doesn't exist anymore.
+
+(cherry picked from commit bfb483e7a72c437097311fc22e3aa8895f27e13b)
+---
+ maintainers/maintainer-list.nix                     | 5 -----
+ pkgs/development/python-modules/curlify/default.nix | 1 -
+ pkgs/tools/misc/pricehist/default.nix               | 1 -
+ 3 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6933c1bfb0f4..e165bd676cbd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4537,11 +4537,6 @@
+     githubId = 2245737;
+     name = "Christopher Mark Poole";
+   };
+-  chrpinedo = {
+-    github = "chrpinedo";
+-    githubId = 2324630;
+-    name = "Christian Pinedo";
+-  };
+   chuahou = {
+     email = "human+github@chuahou.dev";
+     github = "chuahou";
+diff --git a/pkgs/development/python-modules/curlify/default.nix b/pkgs/development/python-modules/curlify/default.nix
+index 8dfec8890269..7e1500b72d37 100644
+--- a/pkgs/development/python-modules/curlify/default.nix
++++ b/pkgs/development/python-modules/curlify/default.nix
+@@ -23,6 +23,5 @@ buildPythonPackage {
+     description = "Convert python requests request object to cURL command";
+     homepage = "https://github.com/ofw/curlify";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ chrpinedo ];
+   };
+ }
+diff --git a/pkgs/tools/misc/pricehist/default.nix b/pkgs/tools/misc/pricehist/default.nix
+index cf5eb82a00ec..ffa4760ec903 100644
+--- a/pkgs/tools/misc/pricehist/default.nix
++++ b/pkgs/tools/misc/pricehist/default.nix
+@@ -46,6 +46,5 @@ buildPythonApplication rec {
+     homepage = "https://gitlab.com/chrisberkhout/pricehist";
+     license = licenses.mit;
+     mainProgram = "pricehist";
+-    maintainers = with maintainers; [ chrpinedo ];
+   };
+ }
