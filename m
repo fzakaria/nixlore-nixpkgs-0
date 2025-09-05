@@ -1,17 +1,17 @@
-From: "asininemonkey" <asininemonkey@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: 0.14.4 -> 0.14.5
-Date: Fri, 05 Sep 2025 19:19:15 +0000
-Message-ID: <440496.r3190519469@nixpkgs.nixlore.dev>
-In-Reply-To: <440496@nixpkgs.nixlore.dev>
-References: <440496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smolagents: 1.21.2 -> 1.21.3
+Date: Fri, 05 Sep 2025 19:20:20 +0000
+Message-ID: <440488.r3190522615@nixpkgs.nixlore.dev>
+In-Reply-To: <440488@nixpkgs.nixlore.dev>
+References: <440488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440496#pullrequestreview-3190519469
-X-GitHub-Login: asininemonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440488#pullrequestreview-3190522615
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
