@@ -1,27 +1,15 @@
-From: "heichro" <heichro@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-inkjet-printer-workforce-840-series: init at 1.0.0
-Date: Thu, 04 Sep 2025 14:53:19 +0000
-Message-ID: <428670.rc2322464201@nixpkgs.nixlore.dev>
-In-Reply-To: <428670.rc2299034575@nixpkgs.nixlore.dev>
-References: <428670@nixpkgs.nixlore.dev> <428670.rc2299034575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nebula: enable reloadable configuration
+Date: Fri, 05 Sep 2025 12:21:12 +0000
+Message-ID: <428961.c3258161137@nixpkgs.nixlore.dev>
+In-Reply-To: <428961@nixpkgs.nixlore.dev>
+References: <428961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428670#discussion_r2322464201
-X-GitHub-Login: heichro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428961#issuecomment-3258161137
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix b/pkgs/by-name/ep/epson-inkjet-printer-workforce-840-series/package.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +    license = with lib.licenses; [
-> +      lgpl21
-> +      epson
-> +    ];
-> +    maintainers = with lib.maintainers; [ heichro ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "i686-linux"
-
-The `i686-linux` part has been removed accordingly.
+The systemd block was moved because a `let`/`in` was inserted before it. I could try to inline the `let`/`in` parts however they bloated the code itself too much imo, when colocated with `environment.etc`.
