@@ -1,51 +1,72 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "Braian A. Diez" <bdiez19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amass: 4.2.0 -> 5.0.1, fix build issues
-Date: Fri, 05 Sep 2025 18:52:57 +0000
-Message-ID: <440491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amass: 4.2.0 -> 5.0.1, fix build issues
+Date: Fri, 05 Sep 2025 18:52:58 +0000
+Message-ID: <440491.patch.3d7c3425c915@nixpkgs.nixlore.dev>
+In-Reply-To: <440491@nixpkgs.nixlore.dev>
+References: <440491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440491/commits/3d7c3425c9150b86edb3d547836690fd574c3933
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates the `amass` package to a newer version and revises its build configuration to improve dependency management and simplify outputs. The most significant changes are the version upgrade, changes to build inputs, and removal of custom wordlist handling.
-
-**Version and Dependency Updates:**
-
-* Upgraded `amass` from version `4.2.0` to `5.0.1`, updating both the source and vendor hashes to match the new release.
-* Added `pkg-config` to `nativeBuildInputs` and `libpostalWithData` to `buildInputs` to ensure proper compilation with required libraries without issues:
-```bash
-# amass binary
-ERR   Error loading transliteration module, dir=(null)
-   at libpostal_setup_datadir (libpostal.c:290) errno: No such file or directory
-```
-**Build and Output Simplification:**
-
-* Removed the custom `wordlists` output and associated `postInstall` script that copied and compressed wordlist files; the package now only produces the default output because wordlists doesn't exists anymore.
-* Deleted the documentation note about the location of wordlists in the package description.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/440491
-base-commit: 006090512ba1a52b570815f96aeda2ae1f2005fc
+ pkgs/by-name/am/amass/package.nix | 26 ++++++++------------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/am/amass/package.nix b/pkgs/by-name/am/amass/package.nix
+index 79b8444fa112..ccf26c2cbabe 100644
+--- a/pkgs/by-name/am/amass/package.nix
++++ b/pkgs/by-name/am/amass/package.nix
+@@ -2,31 +2,24 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  pkg-config,
++  libpostalWithData,
+ }:
+-
+ buildGoModule rec {
+   pname = "amass";
+-  version = "4.2.0";
++  version = "5.0.1";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ libpostalWithData ];
+ 
+   src = fetchFromGitHub {
+     owner = "OWASP";
+     repo = "Amass";
+     tag = "v${version}";
+-    hash = "sha256-lhvU2fUnjQ+D+EZDRircNg/np4Ynk+HzOBgxT1L8BaQ=";
++    hash = "sha256-uAuBWzEwppnmYacfPI7MZUW+7PdSs3EqYm1WQI4fthQ=";
+   };
+ 
+-  vendorHash = "sha256-PdFIWK4yBh8Bb9mzYdU2h7pDPK8FZMhu8meTd9snP48=";
+-
+-  outputs = [
+-    "out"
+-    "wordlists"
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $wordlists
+-    cp -R examples/wordlists/*.txt $wordlists
+-    gzip $wordlists/*.txt
+-  '';
++  vendorHash = "sha256-/AowoZfOk2tib996oC2hsMnzbe/CVbCBesTWXp6xE6Y=";
+ 
+   # https://github.com/OWASP/Amass/issues/640
+   doCheck = false;
+@@ -40,9 +33,6 @@ buildGoModule rec {
+       uses the IP addresses obtained during resolution to discover associated
+       netblocks and ASNs. All the information is then used to build maps of the
+       target networks.
+-
+-      Amass ships with a set of wordlist (to be used with the amass -w flag)
+-      that are found under the wordlists output.
+     '';
+     homepage = "https://owasp.org/www-project-amass/";
+     changelog = "https://github.com/OWASP/Amass/releases/tag/v${version}";
