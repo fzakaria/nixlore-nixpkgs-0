@@ -1,216 +1,99 @@
 From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/otterwiki: add module
-Date: Fri, 05 Sep 2025 20:17:30 +0000
-Message-ID: <440513.patch.46541bf20247@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] tests/otterwiki: add test
+Date: Fri, 05 Sep 2025 20:17:31 +0000
+Message-ID: <440513.patch.04d2e13d8320@nixpkgs.nixlore.dev>
 In-Reply-To: <440513@nixpkgs.nixlore.dev>
 References: <440513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440513/commits/46541bf20247a4c411786949412441045c615d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440513/commits/04d2e13d832061ef88e701c5af929c6aa4214a84
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/otterwiki.nix | 178 ++++++++++++++++++
- 2 files changed, 179 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/otterwiki.nix
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/otterwiki.nix             | 40 +++++++++++++++++++++++++++
+ pkgs/by-name/ot/otterwiki/package.nix |  2 ++
+ 3 files changed, 43 insertions(+)
+ create mode 100644 nixos/tests/otterwiki.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 99778c1f4792..f7fbbc98da5a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1725,6 +1725,7 @@
-   ./services/web-apps/opencloud.nix
-   ./services/web-apps/openvscode-server.nix
-   ./services/web-apps/openwebrx.nix
-+  ./services/web-apps/otterwiki.nix
-   ./services/web-apps/outline.nix
-   ./services/web-apps/pairdrop.nix
-   ./services/web-apps/part-db.nix
-diff --git a/nixos/modules/services/web-apps/otterwiki.nix b/nixos/modules/services/web-apps/otterwiki.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e3537516dff6..8f0df4c33237 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1226,6 +1226,7 @@ in
+   os-prober = handleTestOn [ "x86_64-linux" ] ./os-prober.nix { };
+   osquery = handleTestOn [ "x86_64-linux" ] ./osquery.nix { };
+   osrm-backend = runTest ./osrm-backend.nix;
++  otterwiki = runTest ./otterwiki.nix;
+   outline = runTest ./outline.nix;
+   overlayfs = runTest ./overlayfs.nix;
+   overseerr = runTest ./overseerr.nix;
+diff --git a/nixos/tests/otterwiki.nix b/nixos/tests/otterwiki.nix
 new file mode 100644
-index 000000000000..6d5237bca306
+index 000000000000..4acfd84b79a5
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/otterwiki.nix
-@@ -0,0 +1,178 @@
++++ b/nixos/tests/otterwiki.nix
+@@ -0,0 +1,40 @@
++{ lib, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.otterwiki;
-+  mapToUnits = f: lib.mapAttrs' (name: inst: lib.nameValuePair inst.process.unit (f inst));
-+  secretKeyFile = inst: "/var/lib/${inst.process.unit}/secret.cfg";
-+
-+  gunicornInstanceOptions =
-+    { config, ... }@moduleArgs:
-+    lib.recursiveUpdate (import ../web-servers/gunicorn/instance-options.nix moduleArgs) {
-+      options.process.unit.default = "otterwiki-${config._module.args.name}";
-+    };
-+
-+  instanceOptions =
-+    { config, ... }@moduleArgs:
-+    {
-+      options = {
-+        inherit ((gunicornInstanceOptions moduleArgs).options) process socket;
-+
-+        package = lib.mkPackageOption pkgs "otterwiki" { };
-+
-+        repository = lib.mkOption {
-+          type = lib.types.str;
-+          default = "/var/lib/${config.process.unit}/repository";
-+          description = ''
-+            Path to the Git repository for the wiki content.
-+
-+            If this path is outside of the service's private data directory,
-+            it is also necessary to also add it to
-+            `systemd.services.''${config.process.unit}.serviceConfig.BindPaths`.
-+          '';
-+        };
-+
-+        databaseUri = lib.mkOption {
-+          type = lib.types.str;
-+          default = "sqlite:////var/lib/${config.process.unit}/db.sqlite";
-+          description = ''
-+            SQLAlchemy database connection URI.
-+            Defaults to using an independent SQLite database.
-+
-+            If using a file or UNIX socket outside of the service's private data directory,
-+            it is also necessary to also add it to
-+            `systemd.services.''${config.process.unit}.serviceConfig.BindPaths`.
-+          '';
-+        };
-+
-+        settings = lib.mkOption {
-+          type = lib.types.attrsOf lib.types.str;
-+          default = { };
-+          example = {
-+            SITE_NAME = "Otterwiki";
-+          };
-+          description = ''
-+            Configuration for Otter Wiki.
-+            See <https://otterwiki.com/Configuration>.
-+
-+            A cookie secret is automatically generated at first start.
-+          '';
-+        };
-+
-+        environmentFile = lib.mkOption {
-+          type = lib.types.nullOr lib.types.path;
-+          default = null;
-+          description = ''
-+            Path to an environment file.
-+            This is suitable for supplying secrets such as the SMTP credentials.
-+          '';
-+        };
-+      };
-+    };
-+
-+in
-+{
-+  options.services.otterwiki.instances = lib.mkOption {
-+    type = lib.types.attrsOf (lib.types.submodule instanceOptions);
-+    default = { };
-+    description = "Configuration for instances of Otter Wiki.";
-+  };
-+
-+  config = {
-+    services.gunicorn.instances = mapToUnits (inst: {
-+      inherit (inst) process socket;
-+      app.package = inst.package;
-+    }) cfg.instances;
-+
-+    systemd.services = mapToUnits (inst: {
-+      environment = {
-+        REPOSITORY = inst.repository;
-+        SQLALCHEMY_DATABASE_URI = inst.databaseUri;
-+        OTTERWIKI_SETTINGS = secretKeyFile inst;
-+      }
-+      // inst.settings;
-+
-+      path = [ pkgs.git ];
-+
-+      preStart = ''
-+        # generate cookie secret
-+        if [[ ! -f ${lib.escapeShellArg (secretKeyFile inst)} ]]; then
-+          (
-+            echo -n "SECRET_KEY='"
-+            head -c128 /dev/urandom | tr -dc A-Za-z0-9
-+            echo "'"
-+          ) > ${lib.escapeShellArg (secretKeyFile inst)}
-+        fi
-+
-+        # init wiki repo
-+        if [[ ! -d ${lib.escapeShellArg inst.repository} ]]; then
-+          mkdir -p $(dirname ${lib.escapeShellArg inst.repository})
-+          git init --initial-branch=main ${lib.escapeShellArg inst.repository}
-+        fi
-+      '';
-+
-+      serviceConfig = {
-+        EnvironmentFile = lib.mkIf (inst.environmentFile != null) inst.environmentFile;
-+        StateDirectory = inst.process.unit;
-+
-+        StateDirectoryMode = "0700";
-+        UMask = "0077";
-+
-+        TemporaryFileSystem = [ "/:ro" ];
-+        BindPaths = [ ];
-+        BindReadOnlyPaths = [ "/nix/store" ];
-+
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        ProtectKernelTunables = true;
-+        ProtectControlGroups = true;
-+        RestrictSUIDSGID = true;
-+
-+        ProtectKernelModules = true;
-+        SystemCallArchitectures = "native";
-+        PrivateMounts = true;
-+
-+        LockPersonality = true;
-+        ProtectHostname = true;
-+        RestrictRealtime = true;
-+
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+
-+        CapabilityBoundingSet = "";
-+        NoNewPrivileges = true;
-+
-+        RestrictAddressFamilies = [
-+          "AF_UNIX"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+
-+        # needed to bind inet sockets and send emails
-+        PrivateNetwork = lib.mkDefault false;
-+
-+        MemoryDenyWriteExecute = true;
-+        PrivateUsers = true;
-+
-+        SystemCallErrorNumber = "EPERM";
-+        SystemCallFilter = [ "@system-service" ];
-+
-+        ProtectKernelLogs = true;
-+        DevicePolicy = "closed";
-+        ProtectClock = true;
-+        ProtectProc = "noaccess";
-+        ProcSubset = "pid";
-+        RestrictNamespaces = true;
-+        RemoveIPC = true;
-+      };
-+    }) cfg.instances;
-+  };
++  name = "otterwiki";
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ euxane ];
 +  };
++
++  nodes.machine =
++    { config, ... }:
++    {
++      services.otterwiki.instances."test" = {
++        settings = {
++          SITE_NAME = "My test wiki";
++          READ_ACCESS = "ANONYMOUS";
++        };
++
++        socket = {
++          inherit (config.services.nginx) user group;
++        };
++      };
++
++      services.nginx = {
++        enable = true;
++        recommendedProxySettings = true;
++        virtualHosts."localhost".locations."/" = {
++          proxyPass = "http://unix:${config.services.otterwiki.instances."test".socket.address}";
++        };
++      };
++    };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("nginx.service")
++    machine.wait_for_open_port(80)
++    machine.succeed("curl -sSf localhost | grep -q 'Your Otter Wiki is up and running.'")
++    machine.shutdown()
++  '';
 +}
+diff --git a/pkgs/by-name/ot/otterwiki/package.nix b/pkgs/by-name/ot/otterwiki/package.nix
+index 8b8cebd598c3..58d4d563daf0 100644
+--- a/pkgs/by-name/ot/otterwiki/package.nix
++++ b/pkgs/by-name/ot/otterwiki/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   nix-update-script,
++  nixosTests,
+   python3,
+   fetchPypi,
+ }:
+@@ -60,6 +61,7 @@ python.pkgs.buildPythonApplication rec {
+     inherit python;
+     wsgiModule = "otterwiki.server:app";
+     updateScript = nix-update-script { };
++    tests.simple = nixosTests.otterwiki;
+   };
+ 
+   meta = {
