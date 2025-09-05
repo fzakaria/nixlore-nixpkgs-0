@@ -1,27 +1,24 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Fri, 05 Sep 2025 01:26:25 +0000
-Message-ID: <433247.rc2323895283@nixpkgs.nixlore.dev>
-In-Reply-To: <433247.patch.e639fdfb9b45@nixpkgs.nixlore.dev>
-References: <433247@nixpkgs.nixlore.dev> <433247.patch.e639fdfb9b45@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 01:38:53 +0000
+Message-ID: <433247.rc2323907092@nixpkgs.nixlore.dev>
+In-Reply-To: <433247.rc2314741201@nixpkgs.nixlore.dev>
+References: <433247@nixpkgs.nixlore.dev> <433247.rc2314741201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2323895283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#discussion_r2323907092
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lib3mf/default.nix b/pkgs/development/python-modules/lib3mf/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "3MFConsortium";
-> +    repo = "lib3mf_python";
-> +    rev = "f460ae8588fa2ccc4afd247d5a57778536e47ec3"; # untagged 2.4.1
-> +    hash = "sha256-dVFbHin8rGxCWhrcTvL+YqfU/k/9Pu773nlC1l7wPHQ=";
-> +  };
-> +
-> +  pyproject = true;
+> diff --git a/pkgs/development/python-modules/cadquery-ocp/cmake-fixes-7_9.patch b/pkgs/development/python-modules/cadquery-ocp/cmake-fixes-7_9.patch
 
-Same as trianglesolver, put `pyproject = true;` right behind pname,version as most python-module do. (and also make a blank line before src)
+Can we build pythonPackages.cadquery-ocp with only one derivation,
+Ref (might get 502 bad gateway as the server is unstable):
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=python-ocp-git
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=python-ocp
+
+Building pythonPackages.cadquery-ocp is essentially copy *.so from pybound-ocp to ${python.sitePackages}. We can add metaInfo like python3Packages.vtk does.
+https://github.com/NixOS/nixpkgs/blob/d0fc30899600b9b3466ddb260fd83deb486c32f1/pkgs/development/libraries/vtk/generic.nix#L238-L251
+By which mean, we can avoid use of ocp-build-system.
