@@ -1,17 +1,27 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vmm-clock_0.2.1_=E2=86=92_0.2.2?=
-Date: Fri, 05 Sep 2025 16:26:23 +0000
-Message-ID: <438497.c3258954077@nixpkgs.nixlore.dev>
-In-Reply-To: <438497@nixpkgs.nixlore.dev>
-References: <438497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 9.33.0 -> 9.34.0
+Date: Fri, 05 Sep 2025 17:50:06 +0000
+Message-ID: <438413.c3259267160@nixpkgs.nixlore.dev>
+In-Reply-To: <438413@nixpkgs.nixlore.dev>
+References: <438413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438497#issuecomment-3258954077
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438413#issuecomment-3259267160
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something funky happened.. It looks like the 0.2.1 AND 0.2.2 tag both contain this commit now: https://github.com/voutilad/vmm_clock/commit/0a92f3e586c0fb4b66d8392ff0bcfde591f8b605
+## `nixpkgs-review` result
 
-If you try to update .. the hashes are the same for the tags..
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 438413`
+Commit: `6f587345b64f9acb67c262d7e2e2d192c2866bbf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eslint
