@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] clickhouse: 25.7.5.34-stable -> 25.8.2.29-lts
-Date: Fri, 05 Sep 2025 08:59:14 +0000
-Message-ID: <439142.r3188445223@nixpkgs.nixlore.dev>
-In-Reply-To: <439142@nixpkgs.nixlore.dev>
-References: <439142@nixpkgs.nixlore.dev>
+Subject: Re: (how to approach) the deprecation of `buildComposerProject`
+Date: Fri, 05 Sep 2025 09:03:30 +0000
+Message-ID: <439119.c3257624728@nixpkgs.nixlore.dev>
+In-Reply-To: <439119@nixpkgs.nixlore.dev>
+References: <439119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439142#pullrequestreview-3188445223
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439119#issuecomment-3257624728
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm at NixCon trying to help @thevar1able get this PR into a mergable stage. @jpds are you at NixCon also?
+There shouldn't be any packages using old builder in nixpkgs and documentation was updated to use v2 a while ago.
