@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate ruby packages to by-name and update
-Date: Fri, 05 Sep 2025 15:59:40 +0000
-Message-ID: <434244.merged.1757087980@nixpkgs.nixlore.dev>
-In-Reply-To: <434244@nixpkgs.nixlore.dev>
-References: <434244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: remove
+Date: Fri, 05 Sep 2025 21:19:39 +0000
+Message-ID: <434207.c3259779328@nixpkgs.nixlore.dev>
+In-Reply-To: <434207@nixpkgs.nixlore.dev>
+References: <434207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434244
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434207#issuecomment-3259779328
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01368d6a54eac03670e79ba620c5172849a711f6.
+will self-merge in about a week if nobody opposes
