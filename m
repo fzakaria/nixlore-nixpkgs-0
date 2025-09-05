@@ -1,40 +1,52 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] amazon-ssm-agent: use `makeBinaryWrapper`
-Date: Fri, 05 Sep 2025 05:50:09 +0000
-Message-ID: <440327.patch.9febf43ee0b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] amazon-ssm-agent: use `versionCheckHook`
+Date: Fri, 05 Sep 2025 05:50:10 +0000
+Message-ID: <440327.patch.c3c8966e8a10@nixpkgs.nixlore.dev>
 In-Reply-To: <440327@nixpkgs.nixlore.dev>
 References: <440327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440327/commits/9febf43ee0b82f2ec19ef669146435fb5989630e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440327/commits/c3c8966e8a1021d47369bdd8ef4afd8a5f048700
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/am/amazon-ssm-agent/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index 146b76d69842..cd4cfdadf91a 100644
+index cd4cfdadf91a..50760dd8d76a 100644
 --- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
 +++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   writeShellScriptBin,
-   buildGoModule,
--  makeWrapper,
-+  makeBinaryWrapper,
-   darwin,
-   fetchFromGitHub,
-   coreutils,
-@@ -63,7 +63,7 @@ buildGoModule (finalAttrs: {
-   ];
+@@ -12,9 +12,7 @@
+   dmidecode,
+   bashInteractive,
+   nix-update-script,
+-  nixosTests,
+-  testers,
+-  amazon-ssm-agent,
++  versionCheckHook,
+ }:
  
-   nativeBuildInputs = [
--    makeWrapper
-+    makeBinaryWrapper
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.DarwinTools
+ let
+@@ -154,14 +152,11 @@ buildGoModule (finalAttrs: {
+       --prefix PATH : "${lib.makeBinPath [ bashInteractive ]}"
+   '';
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
+   passthru = {
+-    tests = {
+-      inherit (nixosTests) amazon-ssm-agent;
+-      version = testers.testVersion {
+-        package = amazon-ssm-agent;
+-        command = "amazon-ssm-agent --version";
+-      };
+-    };
+     updateScript = nix-update-script { };
+   };
+ 
