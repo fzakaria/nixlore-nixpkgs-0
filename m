@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deepdiff: 8.5.0 -> 8.6.1
-Date: Fri, 05 Sep 2025 10:32:30 +0000
-Message-ID: <440116.c3257883381@nixpkgs.nixlore.dev>
-In-Reply-To: <440116@nixpkgs.nixlore.dev>
-References: <440116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.12.3 -> 1.12.4
+Date: Fri, 05 Sep 2025 10:37:17 +0000
+Message-ID: <440215.r3188853120@nixpkgs.nixlore.dev>
+In-Reply-To: <440215@nixpkgs.nixlore.dev>
+References: <440215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440116#issuecomment-3257883381
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440215#pullrequestreview-3188853120
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really familiar with the package.  Maybe `.meta.maintainers` will say (already pinged here), but I expect many people are busy this weekend with NixCon.org
+Approved.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
