@@ -1,98 +1,107 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] installShellFiles: Add elvish support to installShellCompletion
-Date: Fri, 05 Sep 2025 14:38:05 +0000
-Message-ID: <440440.patch.4285dd1981b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] installShellFiles.tests: Add elvish to tests
+Date: Fri, 05 Sep 2025 14:38:06 +0000
+Message-ID: <440440.patch.1afd58fe4767@nixpkgs.nixlore.dev>
 In-Reply-To: <440440@nixpkgs.nixlore.dev>
 References: <440440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440440/commits/4285dd1981b5186e2512586cd3ec5410e05fd6f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440440/commits/1afd58fe47678ad92ae43a5673618d2b8a52d6cb
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no standard path for completions with that shell, hence I
-settled on using `$out/share/elvish/completions` as it "looks right".
 ---
- pkgs/by-name/in/installShellFiles/setup-hook.sh | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../in/installShellFiles/tests/install-completion-cmd.nix    | 5 ++++-
+ .../in/installShellFiles/tests/install-completion-fifo.nix   | 4 +++-
+ .../installShellFiles/tests/install-completion-inference.nix | 4 +++-
+ .../in/installShellFiles/tests/install-completion-name.nix   | 5 ++++-
+ 4 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/in/installShellFiles/setup-hook.sh b/pkgs/by-name/in/installShellFiles/setup-hook.sh
-index 7835e320b6cb..e89e64a828e4 100644
---- a/pkgs/by-name/in/installShellFiles/setup-hook.sh
-+++ b/pkgs/by-name/in/installShellFiles/setup-hook.sh
-@@ -103,9 +103,9 @@ installManPage() {
- # installShellCompletion [--cmd <name>] ([--bash|--fish|--zsh] [--name <name>] <path>)...
- #
- # Each path is installed into the appropriate directory for shell completions for the given shell.
--# If one of `--bash`, `--fish`, `--zsh`, or `--nushell` is given the path is assumed to belong to
--# that shell. Otherwise the file extension will be examined to pick a shell. If the shell is
--# unknown a warning will be logged and the command will return a non-zero status code after
-+# If one of `--bash`, `--fish`, `--zsh`, `--elvish`, or `--nushell` is given the path is assumed
-+# to belong to that shell. Otherwise the file extension will be examined to pick a shell. If the
-+# shell is unknown a warning will be logged and the command will return a non-zero status code after
- # processing any remaining paths. Any of the shell flags will affect all subsequent paths (unless
- # another shell flag is given).
- #
-@@ -135,6 +135,7 @@ installManPage() {
- # renaming is involved:
- #
- #   installShellCompletion --bash --name foobar.bash share/completions.bash
-+#   installShellCompletion --elvish --name foobar share/completions.elv
- #   installShellCompletion --fish --name foobar.fish share/completions.fish
- #   installShellCompletion --nushell --name foobar share/completions.nu
- #   installShellCompletion --zsh --name _foobar share/completions.zsh
-@@ -143,8 +144,9 @@ installManPage() {
- #
- #   installShellCompletion --cmd foobar \
- #     --bash <($out/bin/foobar --bash-completion) \
-+#     --elvish <($out/bin/foobar --elvish-completion) \
- #     --fish <($out/bin/foobar --fish-completion) \
--#     --nushell <($out/bin/foobar --nushell-completion)
-+#     --nushell <($out/bin/foobar --nushell-completion) \
- #     --zsh <($out/bin/foobar --zsh-completion)
- #
- # If any argument is `--` the remaining arguments will be treated as paths.
-@@ -154,7 +156,7 @@ installShellCompletion() {
-         # Parse arguments
-         if (( parseArgs )); then
-             case "$arg" in
--            --bash|--fish|--zsh|--nushell)
-+            --bash|--elvish|--fish|--zsh|--nushell)
-                 shell=${arg#--}
-                 continue;;
-             --name)
-@@ -200,7 +202,7 @@ installShellCompletion() {
-         elif [[ -p "$arg" ]]; then
-             # this is a named fd or fifo
-             if [[ -z "$curShell" ]]; then
--                nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --bash, --fish, --zsh, or --nushell"
-+                nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --bash, --fish, --zsh, --elvish, or --nushell"
-                 return 1
-             elif [[ -z "$name" && -z "$cmdname" ]]; then
-                 nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --cmd or --name"
-@@ -214,6 +216,7 @@ installShellCompletion() {
-                 # auto-detect the shell
-                 case "$argbase" in
-                 ?*.bash) curShell=bash;;
-+                ?*.elv) curShell=elvish;;
-                 ?*.fish) curShell=fish;;
-                 ?*.nu) curShell=nushell;;
-                 ?*.zsh) curShell=zsh;;
-@@ -237,6 +240,7 @@ installShellCompletion() {
-         elif [[ -n "$cmdname" ]]; then
-             case "$curShell" in
-             bash|fish) outName=$cmdname.$curShell;;
-+            elvish) outName=$cmdname.elv;;
-             nushell) outName=$cmdname.nu;;
-             zsh) outName=_$cmdname;;
-             *)
-@@ -248,6 +252,7 @@ installShellCompletion() {
-         local sharePath
-         case "$curShell" in
-         bash) sharePath=bash-completion/completions;;
-+        elvish) sharePath=elvish/completions;;
-         fish) sharePath=fish/vendor_completions.d;;
-         nushell) sharePath=nushell/vendor/autoload;;
-         zsh)
+diff --git a/pkgs/by-name/in/installShellFiles/tests/install-completion-cmd.nix b/pkgs/by-name/in/installShellFiles/tests/install-completion-cmd.nix
+index 78bf08277832..cef1dfffe2c2 100644
+--- a/pkgs/by-name/in/installShellFiles/tests/install-completion-cmd.nix
++++ b/pkgs/by-name/in/installShellFiles/tests/install-completion-cmd.nix
+@@ -15,16 +15,19 @@ runCommandLocal "install-shell-files--install-completion-cmd"
+     echo baz > baz.fish
+     echo qux > qux.fish
+     echo buzz > buzz.nu
++    echo corge > corge.elv
+ 
+     installShellCompletion \
+       --cmd foobar --bash foo.bash \
+       --zsh bar.zsh \
+       --fish baz.fish --name qux qux.fish \
+-      --nushell --cmd buzzbar buzz.nu
++      --nushell --cmd buzzbar buzz.nu \
++      --elvish --cmd grault corge.elv
+ 
+     cmp foo.bash $out/share/bash-completion/completions/foobar.bash
+     cmp bar.zsh $out/share/zsh/site-functions/_foobar
+     cmp baz.fish $out/share/fish/vendor_completions.d/foobar.fish
+     cmp qux.fish $out/share/fish/vendor_completions.d/qux
+     cmp buzz.nu $out/share/nushell/vendor/autoload/buzzbar.nu
++    cmp corge.elv $out/share/elvish/completions/grault.elv
+   ''
+diff --git a/pkgs/by-name/in/installShellFiles/tests/install-completion-fifo.nix b/pkgs/by-name/in/installShellFiles/tests/install-completion-fifo.nix
+index d9a4d98b9422..1427d424a0f5 100644
+--- a/pkgs/by-name/in/installShellFiles/tests/install-completion-fifo.nix
++++ b/pkgs/by-name/in/installShellFiles/tests/install-completion-fifo.nix
+@@ -14,10 +14,12 @@ runCommandLocal "install-shell-files--install-completion-fifo"
+       --bash --name foo.bash <(echo foo) \
+       --zsh --name _foo <(echo bar) \
+       --fish --name foo.fish <(echo baz) \
+-      --nushell --name foo.nu <(echo bucks)
++      --nushell --name foo.nu <(echo bucks) \
++      --elvish --name foo.elv <(echo qux)
+ 
+     [[ $(<$out/share/bash-completion/completions/foo.bash) == foo ]] || { echo "foo.bash comparison failed"; exit 1; }
+     [[ $(<$out/share/zsh/site-functions/_foo) == bar ]] || { echo "_foo comparison failed"; exit 1; }
+     [[ $(<$out/share/fish/vendor_completions.d/foo.fish) == baz ]] || { echo "foo.fish comparison failed"; exit 1; }
+     [[ $(<$out/share/nushell/vendor/autoload/foo.nu) == bucks ]] || { echo "foo.nu comparison failed"; exit 1; }
++    [[ $(<$out/share/elvish/completions/foo.elv) == qux ]] || { echo "foo.elv comparison failed"; exit 1; }
+   ''
+diff --git a/pkgs/by-name/in/installShellFiles/tests/install-completion-inference.nix b/pkgs/by-name/in/installShellFiles/tests/install-completion-inference.nix
+index e9b87e028eea..42c239fdaef1 100644
+--- a/pkgs/by-name/in/installShellFiles/tests/install-completion-inference.nix
++++ b/pkgs/by-name/in/installShellFiles/tests/install-completion-inference.nix
+@@ -14,11 +14,13 @@ runCommandLocal "install-shell-files--install-completion-inference"
+     echo bar > bar.zsh
+     echo baz > baz.fish
+     echo buzz > buzz.nu
++    echo corge > corge.elv
+ 
+-    installShellCompletion foo.bash bar.zsh baz.fish buzz.nu
++    installShellCompletion foo.bash bar.zsh baz.fish buzz.nu corge.elv
+ 
+     cmp foo.bash $out/share/bash-completion/completions/foo.bash
+     cmp bar.zsh $out/share/zsh/site-functions/_bar
+     cmp baz.fish $out/share/fish/vendor_completions.d/baz.fish
+     cmp buzz.nu $out/share/nushell/vendor/autoload/buzz.nu
++    cmp corge.elv $out/share/elvish/completions/corge.elv
+   ''
+diff --git a/pkgs/by-name/in/installShellFiles/tests/install-completion-name.nix b/pkgs/by-name/in/installShellFiles/tests/install-completion-name.nix
+index ebf09f5b207e..fd276d1c0d24 100644
+--- a/pkgs/by-name/in/installShellFiles/tests/install-completion-name.nix
++++ b/pkgs/by-name/in/installShellFiles/tests/install-completion-name.nix
+@@ -14,15 +14,18 @@ runCommandLocal "install-shell-files--install-completion-name"
+     echo bar > bar
+     echo baz > baz
+     echo bucks > bucks
++    echo corge > corge
+ 
+     installShellCompletion \
+       --bash --name foobar.bash foo \
+       --zsh --name _foobar bar \
+       --fish baz \
+-      --nushell --name foobar.nu bucks
++      --nushell --name foobar.nu bucks \
++      --elvish --name grault.elv corge
+ 
+     cmp foo $out/share/bash-completion/completions/foobar.bash
+     cmp bar $out/share/zsh/site-functions/_foobar
+     cmp baz $out/share/fish/vendor_completions.d/baz
+     cmp bucks $out/share/nushell/vendor/autoload/foobar.nu
++    cmp corge $out/share/elvish/completions/grault.elv
+   ''
