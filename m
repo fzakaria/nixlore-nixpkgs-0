@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_editline:_1.17.1_=E2=86=92_1.17.1-unstable-2025?= =?utf-8?q?-05-24?=
-Date: Fri, 05 Sep 2025 16:45:22 +0000
-Message-ID: <440469.reopened.1757090722@nixpkgs.nixlore.dev>
-In-Reply-To: <440469@nixpkgs.nixlore.dev>
-References: <440469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xen: mark qemu as hiPrio
+Date: Fri, 05 Sep 2025 16:45:51 +0000
+Message-ID: <440465.c3259041180@nixpkgs.nixlore.dev>
+In-Reply-To: <440465@nixpkgs.nixlore.dev>
+References: <440465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440465#issuecomment-3259041180
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+An alternative approach would be to rename qemu-system-i386 binary to qemu-system-xen or xen-qemu-system-i386 to avoid such collisions, but we would still want to keep the current name for compatibility with the current wiki, so this commit would still be relevant
