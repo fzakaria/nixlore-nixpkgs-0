@@ -1,35 +1,30 @@
 From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] wip
-Date: Fri, 05 Sep 2025 15:45:37 +0000
-Message-ID: <440454.patch.eb5b0a392ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mheard for mock tnc
+Date: Fri, 05 Sep 2025 15:45:38 +0000
+Message-ID: <440454.patch.8e325d26f528@nixpkgs.nixlore.dev>
 In-Reply-To: <440454@nixpkgs.nixlore.dev>
 References: <440454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440454/commits/eb5b0a392ce8435fb2c5ffba92a95f525bbad2b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440454/commits/8e325d26f5283d37e3c43759c5882b6787a53627
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ax25/axports.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ nixos/tests/ax25.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/networking/ax25/axports.nix b/nixos/modules/services/networking/ax25/axports.nix
-index 5c6853b5e4eb..aaee77afcaef 100644
---- a/nixos/modules/services/networking/ax25/axports.nix
-+++ b/nixos/modules/services/networking/ax25/axports.nix
-@@ -144,10 +144,9 @@ in
-           Type = "exec";
-           ExecStart = "${portCfg.package}/bin/kissattach ${portCfg.tty} ${portName}";
-           # kissattach has a race condition that can sometimes lead to dependent services
--          # being unable to start when the ax* device has not yet been created. ax* device
--          # numbering doesn't seem to be declarative so for now well sleep.
-+          # being unable to start when the ax* device has not yet been created.
-           ExecStartPost = pkgs.writeShellScript "wait-for-ax25-axports" ''
--            sleep 2
-+            until ${pkgs.iproute2}/bin/ip --json link show | ${pkgs.jq}/bin/jq -re '.[] | select(.address == "${portCfg.callsign}") | .ifname'; do sleep 0.5; done
-           '';
-         };
-         postStart = optionalString (portCfg.kissParams != null) ''
+diff --git a/nixos/tests/ax25.nix b/nixos/tests/ax25.nix
+index 085cada23d69..33af75d926a5 100644
+--- a/nixos/tests/ax25.nix
++++ b/nixos/tests/ax25.nix
+@@ -42,6 +42,7 @@ let
+       before = [
+         "ax25-kissattach-${port}.service"
+         "axlisten.service"
++        "mheard.service"
+       ];
+       after = [ "network.target" ];
+       serviceConfig = {
