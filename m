@@ -1,27 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Fri, 05 Sep 2025 16:33:25 +0000
-Message-ID: <440410.rc2325541986@nixpkgs.nixlore.dev>
-In-Reply-To: <440410.rc2325530557@nixpkgs.nixlore.dev>
-References: <440410@nixpkgs.nixlore.dev> <440410.rc2325530557@nixpkgs.nixlore.dev>
+Subject: Missing Documentation: ovpn-dco
+Date: Fri, 05 Sep 2025 16:33:36 +0000
+Message-ID: <440466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#discussion_r2325541986
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440466
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -242,16 +224,16 @@ in
-> [...]
-> -            bb.packages.ghc963
-> +            bb.packages.ghc967
->            else if stdenv.buildPlatform.isDarwin then
->              # it seems like the GHC 9.6.* bindists are built with a different
->              # toolchain than we are using (which I'm guessing from the fact
->              # that 9.6.4 bindists pass linker flags our ld doesn't support).
->              # With both 9.6.3 and 9.6.4 binary it is impossible to link against
->              # the clock package (probably a hsc2hs problem).
+### Describe the problem
 
-I kicked off a build with `ghc963Binary`.
+how can I assign the "ovpn" module the nickname "ovpn-dco"? openvpn3 requires "ovpn-dco", but "ovpn" is assembled and loaded. we only managed to find out that there is no direct way in nixos...
+```
+  boot.kernelModules = [ "ovpn" ];
+  boot.extraModprobeConfig = ''
+    options kvm_amd nested=1
+    alias ovpn-dco ovpn
+  '';
+```
+```
+ lsmod | grep ovpn
+ovpn                  110592  0
+ip6_udp_tunnel         16384  1 ovpn
+udp_tunnel             32768  1 ovpn
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440466
