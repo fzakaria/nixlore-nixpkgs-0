@@ -1,32 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-09-04
-Date: Fri, 05 Sep 2025 09:18:27 +0000
-Message-ID: <440368.c3257668369@nixpkgs.nixlore.dev>
-In-Reply-To: <440368@nixpkgs.nixlore.dev>
-References: <440368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk-dicom: init at 0.8.17
+Date: Fri, 05 Sep 2025 09:21:19 +0000
+Message-ID: <440340.c3257676425@nixpkgs.nixlore.dev>
+In-Reply-To: <440340@nixpkgs.nixlore.dev>
+References: <440340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440368#issuecomment-3257668369
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440340#issuecomment-3257676425
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+How does vtk find vtk-dicom in this case? I used it for https://github.com/eidelen/DicomToMesh which required vtk built with vtk-dicom. From the readme:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> If you use VTK 6, 7 or 8, you have to build vtk-dicom separately. From on VTK 9, vtk-dicom is part of the vtk project - you can enable the corresponding module when building VTK
 
-Command: `nixpkgs-review --package linux_xanmod --package linux_xanmod_latest`
-Commit: `3206990410e7fc865619486213f84ee5e3996dd2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
-- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
+So it could be that debian just doesn't have fresh VTK, which looks like the case from https://sources.debian.org/src/vtk
