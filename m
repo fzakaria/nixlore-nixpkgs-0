@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.38.5 -> 1.41.2
-Date: Fri, 05 Sep 2025 13:14:52 +0000
-Message-ID: <440179.c3258319844@nixpkgs.nixlore.dev>
-In-Reply-To: <440179@nixpkgs.nixlore.dev>
-References: <440179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.5.1 -> 2.5.3
+Date: Fri, 05 Sep 2025 13:22:12 +0000
+Message-ID: <440211.merged.1757078532@nixpkgs.nixlore.dev>
+In-Reply-To: <440211@nixpkgs.nixlore.dev>
+References: <440211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440179#issuecomment-3258319844
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440211
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can just make the changes requested, and then run `git commit --amend`, edit the message accordingly, and `git push --force-with-lease`.
+Merged into master as 10c7d704f544852a7c39a38c2fc785006f2b6e21.
