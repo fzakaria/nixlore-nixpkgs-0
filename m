@@ -1,43 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Varun Narravula" <varun@snare.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] flyctl: 0.3.171 -> 0.3.172
-Date: Fri, 05 Sep 2025 23:21:33 +0000
-Message-ID: <440540.patch.4e2bc0c7bce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] optnix: init at 0.2.0
+Date: Fri, 05 Sep 2025 23:21:34 +0000
+Message-ID: <440540.patch.df76d0f26e28@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/4e2bc0c7bce2f54ecaa39ccee5e601ecd3fcefd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/df76d0f26e283ba458cfbed7672c46fb1b0fb130
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 355729e522032d1380183fac696c505e425c55a0)
+(cherry picked from commit a3b6807072b871ae45c9ea492d571bcf892d5360)
 ---
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/optnix/package.nix | 59 ++++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/op/optnix/package.nix
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index c1c6a35329a6..3e4f3e2488a3 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.171";
-+  version = "0.3.172";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-9FJ/n2LoTrQmcO+J3eXxexggFhvP22yYFbrryd0rGtM=";
-+    hash = "sha256-jKzlKOdE+SrCzY81ciI9sKN0iiFZMsKp04A+1TV1+i0=";
-   };
- 
--  vendorHash = "sha256-uXCy/8HkwqGnQEoNtyOErLw9byG8SWc5YdzYZXwjhW4=";
-+  vendorHash = "sha256-D6b+dLoE4IdhsmnWILe7Thkggq3p0ur4C3BOz7Cuk98=";
- 
-   subPackages = [ "." ];
- 
+diff --git a/pkgs/by-name/op/optnix/package.nix b/pkgs/by-name/op/optnix/package.nix
+new file mode 100644
+index 000000000000..81892cdd1b7f
+--- /dev/null
++++ b/pkgs/by-name/op/optnix/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildGoModule,
++  installShellFiles,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "optnix";
++  version = "0.2.0";
++  src = fetchFromGitHub {
++    owner = "water-sucks";
++    repo = "optnix";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CI0D70oP4usQXh39wm2z+s9QKQaaHFB6og3B/VHaAiY=";
++  };
++
++  vendorHash = "sha256-/rV21mX6VrJj39M6dBw4ubp6+O47hxeLn0ZcsG6Ujno=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  env = {
++    CGO_ENABLED = 0;
++    VERSION = finalAttrs.version;
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    make all
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 ./optnix -t $out/bin
++
++    runHook postInstall
++  '';
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd optnix \
++      --bash <($out/bin/optnix --completion bash) \
++      --fish <($out/bin/optnix --completion fish) \
++      --zsh <($out/bin/optnix --completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/water-sucks/optnix";
++    description = "Options searcher for Nix module systems";
++    changelog = "https://github.com/water-sucks/optnix/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ water-sucks ];
++    mainProgram = "optnix";
++  };
++})
