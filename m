@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuir: 1.31.0 -> 1.31.1
-Date: Fri, 05 Sep 2025 10:57:05 +0000
-Message-ID: <436443.c3257944691@nixpkgs.nixlore.dev>
-In-Reply-To: <436443@nixpkgs.nixlore.dev>
-References: <436443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-machete: 0.9.0 -> 0.9.1
+Date: Fri, 05 Sep 2025 10:58:09 +0000
+Message-ID: <436343.c3257946983@nixpkgs.nixlore.dev>
+In-Reply-To: <436343@nixpkgs.nixlore.dev>
+References: <436343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436443#issuecomment-3257944691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436343#issuecomment-3257946983
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 436443`
-Commit: `88b0ebe026c8a6f0b0977edec04e7199bed0af0e`
+Command: `nixpkgs-review pr 436343`
+Commit: `b5c602cc5d81669c4160ef0ba9c8b3d7ab7c4659`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- tuir
-- tuir.dist
+- cargo-machete
