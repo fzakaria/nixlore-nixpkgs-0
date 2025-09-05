@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] LycheeSlicer: fix missing libxshmfence
-Date: Fri, 05 Sep 2025 14:44:02 +0000
-Message-ID: <439733.merged.1757083442@nixpkgs.nixlore.dev>
-In-Reply-To: <439733@nixpkgs.nixlore.dev>
-References: <439733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {crystal_1_14,crystal_1_15,crystal_1_16,crystal_1_17}: bump LLVM; crystal_1_11: drop
+Date: Fri, 05 Sep 2025 15:10:07 +0000
+Message-ID: <439928.c3258708164@nixpkgs.nixlore.dev>
+In-Reply-To: <439928@nixpkgs.nixlore.dev>
+References: <439928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439733
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439928#issuecomment-3258708164
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2ae60c9c8386afa304d3839315e8625f5ad7bbd6.
+Yeah, sounds like `mint` is just flaky in general, going by https://hydra.nixos.org/job/nixpkgs/trunk/mint.x86_64-linux. Thanks for the review!
