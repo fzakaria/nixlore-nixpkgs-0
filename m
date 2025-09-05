@@ -1,15 +1,33 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] thunderbird-140-unwrapped: 140.5.0esr -> 140.6.0esr (#470176)
-Date: Fri, 05 Sep 2025 01:58:22 +0000
-Message-ID: <440298.patch.ac1fd72ec0fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] vscode-extensions.sourcegraph.amp: 0.0.1764950983 -> 0.0.1765541481
+Date: Fri, 05 Sep 2025 01:58:23 +0000
+Message-ID: <440298.patch.20a51a91e480@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/ac1fd72ec0fdc8300b11ac55625c5a8b24c9ac46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/20a51a91e480631b436cdde2897987487e8aaa7e
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ac1fd72ec0fdc8300b11ac55625c5a8b24c9ac46 is a merge and has no patch of its own.]
+---
+ .../editors/vscode/extensions/sourcegraph.amp/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix b/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
+index 76d4e7c08d93..a1528991e58c 100644
+--- a/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
+@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     publisher = "sourcegraph";
+     name = "amp";
+-    version = "0.0.1764950983";
+-    hash = "sha256-ydP5axyMbTt+h/cSuwOsFDj3Lm3sGtEi/ZKQELXzrpo=";
++    version = "0.0.1765541481";
++    hash = "sha256-LE4IsnLa5fI5hdhrrMzqhdomvDa6gMpTPtQ+xkGSyWo=";
+   };
+ 
+   meta = {
