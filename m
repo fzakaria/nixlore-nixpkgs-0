@@ -1,60 +1,29 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_quake-injector_06_=E2=86=92_07?=
-Date: Fri, 05 Sep 2025 23:45:25 +0000
-Message-ID: <440545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
+Date: Fri, 05 Sep 2025 23:45:57 +0000
+Message-ID: <440534.rc2326275539@nixpkgs.nixlore.dev>
+In-Reply-To: <440534.patch.92c3937bc7ee@nixpkgs.nixlore.dev>
+References: <440534@nixpkgs.nixlore.dev> <440534.patch.92c3937bc7ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440545
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#discussion_r2326275539
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/op/opencl-clang/package.nix b/pkgs/by-name/op/opencl-clang/package.nix
+> @@ -2,58 +2,74 @@
+> [...]
+>  
+>    passthru = rec {
+> +    inherit
+> +      llvmPkgs
+> +      llvm
+> +      libclang
+> +      patchesOut
+> +      ;
 
-- Unstable (25.11)
+Since you said `opencl-clang` is only used for `intel-graphics-compiler`, maybe it should be inlined into that package, too? I think it’s best to avoid exposing this single‐purpose LLVM build accessibly outside of `passthru.tests`, and the two derivations seem quite coupled, from what you’ve said.
 
-### Package name
-
-quake-injector
-
-### Upstream version
-
-07
-
-### Nixpkgs version
-
-06
-
-### Changelog
-
-https://github.com/hrehfeld/QuakeInjector/releases/tag/alpha07
-
-### Additional context
-
-Current version in nixpkgs is unable to download anything post-2023 due to usage of outdated API.
-
-### Notify maintainers
-
-@theobori
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/440545
+But as I said in the initial comment, it’s likely you don’t even need a separate package here…
