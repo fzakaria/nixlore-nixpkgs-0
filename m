@@ -1,27 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: 20250801_a -> 20250901_a
-Date: Fri, 05 Sep 2025 08:58:23 +0000
-Message-ID: <440058.c3257605659@nixpkgs.nixlore.dev>
-In-Reply-To: <440058@nixpkgs.nixlore.dev>
-References: <440058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otree: 0.6.0 -> 0.6.1
+Date: Fri, 05 Sep 2025 09:01:22 +0000
+Message-ID: <440204.r3188564271@nixpkgs.nixlore.dev>
+In-Reply-To: <440204@nixpkgs.nixlore.dev>
+References: <440204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440058#issuecomment-3257605659
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440204#pullrequestreview-3188564271
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440058`
-Commit: `f69149eb5fa3a931210af11a18091a041de811ac`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gildas
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
