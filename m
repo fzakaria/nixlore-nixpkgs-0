@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: add optional nushell, powershell, elvish and fig completions
-Date: Fri, 05 Sep 2025 13:53:37 +0000
-Message-ID: <440124.rc2325169161@nixpkgs.nixlore.dev>
-In-Reply-To: <440124.patch.47113d9a44c8@nixpkgs.nixlore.dev>
-References: <440124@nixpkgs.nixlore.dev> <440124.patch.47113d9a44c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 6.1.1 -> 6.1.3, update forks
+Date: Fri, 05 Sep 2025 13:54:01 +0000
+Message-ID: <440225.c3258439807@nixpkgs.nixlore.dev>
+In-Reply-To: <440225@nixpkgs.nixlore.dev>
+References: <440225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440124#discussion_r2325169161
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440225#issuecomment-3258439807
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rb/rbw/package.nix b/pkgs/by-name/rb/rbw/package.nix
-> @@ -54,6 +51,27 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +        install -d "$out/$dir"
-> +        printf '%s\n' "$payload" > "$out/$dir/$file"
-> +        echo "rbw: wrote $gen completion to $dir/$file" >&2
-> +      else
-> +        echo "rbw: $gen completion not supported; skipping" >&2
-> +      fi
-> +    done
-> +  ''
-
-#384084 means we need _some_ of this code, but #428168 means that at least nushell support can just use `installShellCompletion`.
+64gram 1.1.78 released in the [telegram channel](https://t.me/tg_x64), based on telegram-desktop 6.1.2. Not yet pushed to github so waiting for that in order to update.
