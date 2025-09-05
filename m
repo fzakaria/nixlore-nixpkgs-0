@@ -1,27 +1,27 @@
 From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python313Packages.{trec-car-tools, flake8-builtins, unlzw3, warc3-wet, warc3-wet-clueweb, zlib-state, ir-datasets, flag-embedding, langchain-qdrant}: init
-Date: Fri, 05 Sep 2025 12:22:31 +0000
-Message-ID: <440120.rc2324950760@nixpkgs.nixlore.dev>
-In-Reply-To: <440120.rc2322039374@nixpkgs.nixlore.dev>
-References: <440120@nixpkgs.nixlore.dev> <440120.rc2322039374@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 12:24:16 +0000
+Message-ID: <440120.rc2324954282@nixpkgs.nixlore.dev>
+In-Reply-To: <440120.rc2322082692@nixpkgs.nixlore.dev>
+References: <440120@nixpkgs.nixlore.dev> <440120.rc2322082692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2324950760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440120#discussion_r2324954282
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trec-car-tools/default.nix b/pkgs/development/python-modules/trec-car-tools/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/python-modules/warc3-wet-clueweb/default.nix b/pkgs/development/python-modules/warc3-wet-clueweb/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
 > +}:
 > +buildPythonPackage {
-> +  pname = "trec-car-tools";
-> +  version = "unstable-2025-08-31";
+> +  pname = "warc3-clueweb";
+> +  version = "unstable-2020-12-07";
 > +  pyproject = true;
 > +
 > +  src = fetchFromGitHub {
-> +    owner = "Gurjaka";
+> +    owner = "gurjaka";
 
-um, I don't understand what you mean. I tried `postPatch`, but couldn't really get it to work. Do you have some time to help out? I don't really want to maintain the fork as well :D
+not really, but couldn't find a better way O.O
