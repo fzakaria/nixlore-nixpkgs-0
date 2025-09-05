@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyais: 2.13.1 -> 2.13.2
-Date: Fri, 05 Sep 2025 11:40:16 +0000
-Message-ID: <440369.merged.1757072416@nixpkgs.nixlore.dev>
-In-Reply-To: <440369@nixpkgs.nixlore.dev>
-References: <440369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] doxx: init at 0-unstable-2025-08-18
+Date: Fri, 05 Sep 2025 11:42:11 +0000
+Message-ID: <440399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440369
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440399
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e325df9bfb683b81473941dfe86a3ad9701d328a.
+Bot-based backport to `release-25.05`, triggered by a label in #434616.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440399
+base-commit: 94a37bd8dbde37d9fe2de3e050cbb826cb93fa5f
