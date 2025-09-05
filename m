@@ -1,40 +1,162 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bidsschematools: 1.0.14 -> 1.1.0
-Date: Fri, 05 Sep 2025 23:51:31 +0000
-Message-ID: <440547.patch.32f53c82ecd3@nixpkgs.nixlore.dev>
-In-Reply-To: <440547@nixpkgs.nixlore.dev>
-References: <440547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttfautohint: fix build on darwin
+Date: Fri, 05 Sep 2025 23:59:45 +0000
+Message-ID: <440348.c3260091996@nixpkgs.nixlore.dev>
+In-Reply-To: <440348@nixpkgs.nixlore.dev>
+References: <440348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440547/commits/32f53c82ecd3dbbec6968810f9f90e9b40aa7580
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440348#issuecomment-3260091996
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bidsschematools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/bidsschematools/default.nix b/pkgs/development/python-modules/bidsschematools/default.nix
-index 015bf64f8832..e4b7642bb168 100644
---- a/pkgs/development/python-modules/bidsschematools/default.nix
-+++ b/pkgs/development/python-modules/bidsschematools/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "bidsschematools";
--  version = "1.0.14";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "bidsschematools";
-     inherit version;
--    hash = "sha256-Kj3vxue6dGdFV2gzYr6SBa3D1s/X+KV/izWR6kMKOKE=";
-+    hash = "sha256-cVVfI2Sie6ase/+Gm1GB/2SqGAxeVnJRgLQwEmJ8DgY=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440348`
+Commit: `31d3212492fa37cba38ca32049621d3c1a5609f0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 65 packages built:
+
+- advi
+- aporetic
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- eb-garamond
+- fira-math
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- jetbrains-mono
+- ne
+- notonoto
+- notonoto-35
+- notonoto-console
+- notonoto-hs
+- notonoto-hs-35
+- notonoto-hs-console
+- nuweb
+- python312Packages.fontmake
+- python312Packages.fontmake.dist
+- python312Packages.gftools
+- python312Packages.gftools.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python312Packages.ttfautohint-py
+- python312Packages.ttfautohint-py.dist
+- python313Packages.fontmake
+- python313Packages.fontmake.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- python313Packages.ttfautohint-py
+- python313Packages.ttfautohint-py.dist
+- smc-chilanka
+- smc-manjari
+- tests.texlive.allLanguages.etex
+- tests.texlive.allLanguages.latex
+- tests.texlive.allLanguages.luatex
+- tests.texlive.binaries
+- tests.texlive.dvipng.basic
+- tests.texlive.dvisvgm
+- tests.texlive.hyphen-base
+- tests.texlive.shebangs
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- ttfautohint
+- ttfautohint-nox
+- yosys-bluespec
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 65 packages built:
+
+- advi
+- aporetic
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- eb-garamond
+- fira-math
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- jetbrains-mono
+- ne
+- notonoto
+- notonoto-35
+- notonoto-console
+- notonoto-hs
+- notonoto-hs-35
+- notonoto-hs-console
+- nuweb
+- python312Packages.fontmake
+- python312Packages.fontmake.dist
+- python312Packages.gftools
+- python312Packages.gftools.dist
+- python312Packages.notobuilder
+- python312Packages.notobuilder.dist
+- python312Packages.ttfautohint-py
+- python312Packages.ttfautohint-py.dist
+- python313Packages.fontmake
+- python313Packages.fontmake.dist
+- python313Packages.gftools
+- python313Packages.gftools.dist
+- python313Packages.notobuilder
+- python313Packages.notobuilder.dist
+- python313Packages.ttfautohint-py
+- python313Packages.ttfautohint-py.dist
+- smc-chilanka
+- smc-manjari
+- tests.texlive.allLanguages.etex
+- tests.texlive.allLanguages.latex
+- tests.texlive.allLanguages.luatex
+- tests.texlive.binaries
+- tests.texlive.dvipng.basic
+- tests.texlive.dvisvgm
+- tests.texlive.hyphen-base
+- tests.texlive.shebangs
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- ttfautohint
+- ttfautohint-nox
+- yosys-bluespec
