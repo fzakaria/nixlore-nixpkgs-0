@@ -1,15 +1,19 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_qpdf_11.10.1_=E2=86=92_12.2.0?=
-Date: Fri, 05 Sep 2025 15:49:35 +0000
-Message-ID: <440149.c3258849721@nixpkgs.nixlore.dev>
-In-Reply-To: <440149@nixpkgs.nixlore.dev>
-References: <440149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rofi: 1.7.9.1 -> 2.0.0
+Date: Fri, 05 Sep 2025 15:50:08 +0000
+Message-ID: <440189.r3189893484@nixpkgs.nixlore.dev>
+In-Reply-To: <440189@nixpkgs.nixlore.dev>
+References: <440189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440149#issuecomment-3258849721
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440189#pullrequestreview-3189893484
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually that program ***rocks***. I might pick up maintenance
+Approved.
+
+I test it on my machine and it works well.
+
+Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>
