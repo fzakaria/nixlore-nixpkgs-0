@@ -1,63 +1,55 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 3.8.174 -> 3.8.193
-Date: Fri, 05 Sep 2025 06:27:06 +0000
-Message-ID: <440335.c3257218504@nixpkgs.nixlore.dev>
-In-Reply-To: <440335@nixpkgs.nixlore.dev>
-References: <440335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.dynaconf: Fix spurious check failures
+Date: Fri, 05 Sep 2025 06:30:02 +0000
+Message-ID: <440338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440335#issuecomment-3257218504
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440338
+X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+These tests can't be run in parallel as some of them modify env variables. Remove pytest-xdist plugin, so that we don't have spurious build failures
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 440335`
-Commit: [`7c6b85df39222a65c3b72411629ce7bb6241d786`](https://github.com/NixOS/nixpkgs/commit/7c6b85df39222a65c3b72411629ce7bb6241d786) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c6b85df39222a65c3b72411629ce7bb6241d786..pull/440335/head))
-Merge: [`7ab8f549a3c2afe058be4502f092ea96288c8c06`](https://github.com/NixOS/nixpkgs/commit/7ab8f549a3c2afe058be4502f092ea96288c8c06)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/17485229409
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440338
+base-commit: c46f18dfb2f01caf2adca479e8076147bef63069
