@@ -1,41 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edl: 3.52.1-unstable-2025-07-31 -> 3.52.1-unstable-2025-09-04
-Date: Fri, 05 Sep 2025 12:16:50 +0000
-Message-ID: <440409.patch.dcacd9bd9685@nixpkgs.nixlore.dev>
-In-Reply-To: <440409@nixpkgs.nixlore.dev>
-References: <440409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc963: drop
+Date: Fri, 05 Sep 2025 12:21:07 +0000
+Message-ID: <440410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440409/commits/dcacd9bd9685afbe1ec2bb5b839d0cc3babe0080
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Latest 9.6.x minor release is 9.6.7, which is also in Stackage 22.44.
 
-diff --git a/pkgs/by-name/ed/edl/package.nix b/pkgs/by-name/ed/edl/package.nix
-index 942f23467886..6a59c67e3207 100644
---- a/pkgs/by-name/ed/edl/package.nix
-+++ b/pkgs/by-name/ed/edl/package.nix
-@@ -8,15 +8,15 @@
- 
- python3Packages.buildPythonPackage {
-   pname = "edl";
--  version = "3.52.1-unstable-2025-07-31";
-+  version = "3.52.1-unstable-2025-09-04";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bkerler";
-     repo = "edl";
--    rev = "502db9c439b0d748ca38b86e02765290cae9873e";
-+    rev = "035b8be6de2b2e98a2edfc4d19e084c468e9ff20";
-     fetchSubmodules = true;
--    hash = "sha256-C4/cYGopg+d/gAT3k79Xu5tmkBiUO2Za0pE921wV+k4=";
-+    hash = "sha256-cQCLQquLZIWi4h1/84fzPRs+/3dkF6mrfXHC+8Fe7+w=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Thus, dropping according to the GHC Deprecation Policy.
+
+This requires to change the bootstrap for GHC 9.8.x and GHC 9.10.x on some platforms.
+
+## Things done
+
+- Built on platform:
+  - :heavy_check_mark: aarch64-darwin
+  - :grey_question: armv7l-linux: tried on the aarch64 community builder, but segfaults in `ghc8107Binary` already, so unrelated to this PR.
+  - :grey_question: powerpc64le-linux: don't have a system available & proposed to drop in #440400
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440410
+base-commit: 15409f994714341a4ad114bf9adbd6d33bf7ba90
