@@ -1,70 +1,67 @@
-From: "PhiliPdB" <phlpdbrn@gmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] digikam: 8.6.0 -> 8.7.0, fix cuda build
-Date: Fri, 05 Sep 2025 16:10:23 +0000
-Message-ID: <440463.patch.2ee903023054@nixpkgs.nixlore.dev>
-In-Reply-To: <440463@nixpkgs.nixlore.dev>
-References: <440463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] radicle-desktop: init at 0.8.0
+Date: Fri, 05 Sep 2025 16:17:41 +0000
+Message-ID: <440402.c3258931459@nixpkgs.nixlore.dev>
+In-Reply-To: <440402@nixpkgs.nixlore.dev>
+References: <440402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440463/commits/2ee903023054d67c400d2cee2ce5f7bb35766286
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440402#issuecomment-3258931459
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://invent.kde.org/graphics/digikam/-/blob/v8.7.0/NEWS
-fixes #426836
----
- pkgs/by-name/di/digikam/package.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
-index 9c0d01fd5838..d322d8b807bf 100644
---- a/pkgs/by-name/di/digikam/package.nix
-+++ b/pkgs/by-name/di/digikam/package.nix
-@@ -4,7 +4,6 @@
-   lib,
-   fetchFromGitLab,
-   fetchgit,
--  fetchpatch,
- 
-   cmake,
-   ninja,
-@@ -63,25 +62,18 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "digikam";
--  version = "8.6.0";
-+  version = "8.7.0";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "graphics";
-     repo = "digikam";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-CMyvNOAlIqD6OeqUquQ+/sOiBXmEowZe3/qmaXxh0X0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9t6tXrege3A5x5caUEfho23Pin7dON+e6x94rXC8XYE=";
-   };
- 
-   patches = [
-     ./disable-tests-download.patch
--
--    # Fix build with Qt 6.9
--    # FIXME: remove in next update
--    (fetchpatch {
--      url = "https://invent.kde.org/graphics/digikam/-/commit/325b19fc7f0d04cdc1308f235c207c1ab43e945d.patch";
--      hash = "sha256-bsxaNuLuU9MyDRmenOqO4JuzsbpUvfKQwcSCDfLHoWQ=";
--    })
-   ];
- 
-   strictDeps = true;
-@@ -104,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # build inputs.
- 
-   buildInputs = [
--    opencv
-+    opencv.cxxdev
-     libtiff
-     libpng
-     # TODO: Figure out how on earth to get it to pick up libjpeg8 for
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440402`
+Commit: [`80302a496ae7732863a1143ffcc5833a26ead6c5`](https://github.com/NixOS/nixpkgs/commit/80302a496ae7732863a1143ffcc5833a26ead6c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80302a496ae7732863a1143ffcc5833a26ead6c5..pull/440402/head))
+Merge: [`b7c48d42c23b8cf6aa739301f39b0e0917619efd`](https://github.com/NixOS/nixpkgs/commit/b7c48d42c23b8cf6aa739301f39b0e0917619efd)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/17497985372
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-440402-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vzd4qc3xqxayrz1i3njapz6rrfr6qzvj-radicle-desktop-0.8.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-440402-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/7dmgan8alisn6gf80jzr8h254mm2n9s1-radicle-desktop-0.8.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radicle-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radicle-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
