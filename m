@@ -1,17 +1,15 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoind: 29.0 -> 29.1
-Date: Fri, 05 Sep 2025 09:47:14 +0000
-Message-ID: <440372.c3257747686@nixpkgs.nixlore.dev>
-In-Reply-To: <440372@nixpkgs.nixlore.dev>
-References: <440372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.08.27.08.11.stable_04 -> 0.2025.09.03.08.11.stable_03
+Date: Fri, 05 Sep 2025 09:48:08 +0000
+Message-ID: <440361.merged.1757065688@nixpkgs.nixlore.dev>
+In-Reply-To: <440361@nixpkgs.nixlore.dev>
+References: <440361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440372#issuecomment-3257747686
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440361
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just saw https://github.com/NixOS/nixpkgs/pull/425555, so probably need to update guix.sigs too. Will look into it. 
-
-cc @emmanuelrosa
+Merged into master as 2221d387458f7b1bb836b9992e68444491045ba4.
