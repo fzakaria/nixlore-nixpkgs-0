@@ -1,40 +1,55 @@
-From: =?utf-8?q?Gunnar_=C3=9E=C3=B3r_Magn=C3=BAsson?= <gunnar@magnusson.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] libnats-c: fix CMake _IMPORT_PREFIX
-Date: Fri, 05 Sep 2025 01:57:15 +0000
-Message-ID: <440298.patch.0eaeed139ab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] windsurf: 1.12.39 -> 1.12.43
+Date: Fri, 05 Sep 2025 01:57:16 +0000
+Message-ID: <440298.patch.18638d239dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/0eaeed139ab069e834291671fa57541adc9714d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/18638d239dfc991c6c622e5ce762ebe810faf624
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generated cnats-config.cmake file looks for include files under $out
-but should look for them under $dev. Fix this in the same way as, for
-example, in [1]. See [2] for other instances.
-
-[1] https://github.com/NixOS/nixpkgs/pull/424658
-[2] https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue%20_import_prefix
 ---
- pkgs/by-name/li/libnats-c/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/wi/windsurf/info.json | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/li/libnats-c/package.nix b/pkgs/by-name/li/libnats-c/package.nix
-index b071dd050ac5..4fc6f8938002 100644
---- a/pkgs/by-name/li/libnats-c/package.nix
-+++ b/pkgs/by-name/li/libnats-c/package.nix
-@@ -40,6 +40,11 @@ stdenv.mkDerivation rec {
-       --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
-   '';
- 
-+  postFixup = ''
-+    substituteInPlace $dev/lib/cmake/cnats/cnats-config.cmake \
-+      --replace-fail "_IMPORT_PREFIX \"$out\"" "_IMPORT_PREFIX \"$dev\""
-+  '';
-+
-   meta = {
-     description = "C API for the NATS messaging system";
-     homepage = "https://github.com/nats-io/nats.c";
+diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
+index 58c13b7a6617..18789b43ec93 100644
+--- a/pkgs/by-name/wi/windsurf/info.json
++++ b/pkgs/by-name/wi/windsurf/info.json
+@@ -1,20 +1,20 @@
+ {
+   "aarch64-darwin": {
+-    "version": "1.12.39",
+-    "vscodeVersion": "1.105.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/10ebfa84f4e8b018ef2459063f0293b8e9ac01da/Windsurf-darwin-arm64-1.12.39.zip",
+-    "sha256": "1f1af7d5dcaf1314f86a8082dcc28406bca86b92a29048ef296107cdea72a74e"
++    "version": "1.12.43",
++    "vscodeVersion": "1.106.0",
++    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/8b6a7c68fb76075b29a085605ef19c1d660a258e/Windsurf-darwin-arm64-1.12.43.zip",
++    "sha256": "17c080308b63ee72ba70655082f0a9e586755cc6616038b72d2b362450bc7cad"
+   },
+   "x86_64-darwin": {
+-    "version": "1.12.39",
+-    "vscodeVersion": "1.105.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/10ebfa84f4e8b018ef2459063f0293b8e9ac01da/Windsurf-darwin-x64-1.12.39.zip",
+-    "sha256": "f422f2148be8e1d824abcd5ed18c86838d5edbb7f91244dcc51e142e9b5ac743"
++    "version": "1.12.43",
++    "vscodeVersion": "1.106.0",
++    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/8b6a7c68fb76075b29a085605ef19c1d660a258e/Windsurf-darwin-x64-1.12.43.zip",
++    "sha256": "87d53b2dc977975a7876eaac3fe2306520e40ffb1e022dd11585ffedc68721c8"
+   },
+   "x86_64-linux": {
+-    "version": "1.12.39",
+-    "vscodeVersion": "1.105.0",
+-    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/10ebfa84f4e8b018ef2459063f0293b8e9ac01da/Windsurf-linux-x64-1.12.39.tar.gz",
+-    "sha256": "ce36ec8697ca7c9768678b99b9b8b364d33a044afed242931fea14f544581c68"
++    "version": "1.12.43",
++    "vscodeVersion": "1.106.0",
++    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/8b6a7c68fb76075b29a085605ef19c1d660a258e/Windsurf-linux-x64-1.12.43.tar.gz",
++    "sha256": "c7f3c83561e40c63b36eff39bcfe8591250e735da3ecc2b29c277b8e04856825"
+   }
+ }
