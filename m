@@ -1,15 +1,33 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.aiogram: 3.22.0 -> 3.23.0 (#470104)
-Date: Fri, 05 Sep 2025 01:58:13 +0000
-Message-ID: <440298.patch.4fc9247d708d@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] thunderbird-140-unwrapped: 140.5.0esr -> 140.6.0esr
+Date: Fri, 05 Sep 2025 01:58:14 +0000
+Message-ID: <440298.patch.14962bd05dd5@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/4fc9247d708dc9dec85dcea69c6c98715563ec26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/14962bd05dd59cb4a6e02c7aca3fa0e89c42eb84
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4fc9247d708dc9dec85dcea69c6c98715563ec26 is a merge and has no patch of its own.]
+---
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index a39ee4b78846..885111c9af86 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -100,8 +100,8 @@ rec {
+   thunderbird-140 = common {
+     applicationName = "Thunderbird ESR";
+ 
+-    version = "140.5.0esr";
+-    sha512 = "ce0d0ab4715831656e6c841d75a69109db6d64b4151ab69ecc954f1d3a045abf64e641e0fa46113cc7f3149bfe237687d4c11de1c14d013ce76e55679cadb1c5";
++    version = "140.6.0esr";
++    sha512 = "817a807381fa0b5e5e2c3f961931855788649ed596b1c6773ec5b0d6715e90df137ab0f755408a9137b5573169c2e2040bf6a01c4ecdb9a8b010e6c43dbb6381";
+ 
+     updateScript = callPackage ./update.nix {
+       attrPath = "thunderbirdPackages.thunderbird-140";
