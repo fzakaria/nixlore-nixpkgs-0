@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doxx: init at 0-unstable-2025-08-18
-Date: Fri, 05 Sep 2025 11:42:12 +0000
-Message-ID: <434616.c3258055421@nixpkgs.nixlore.dev>
-In-Reply-To: <434616@nixpkgs.nixlore.dev>
-References: <434616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: enable xwidgets support on Darwin
+Date: Fri, 05 Sep 2025 12:31:37 +0000
+Message-ID: <434941.c3258189494@nixpkgs.nixlore.dev>
+In-Reply-To: <434941@nixpkgs.nixlore.dev>
+References: <434941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434616#issuecomment-3258055421
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434941#issuecomment-3258189494
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440399
+Classic rebase + force-push. I vote for a single commit blob.
+
+A good commit message, summarizing changes like a changelog, should be enough.
