@@ -1,52 +1,63 @@
-From: "ISibboI" <ISibboI@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request: nixos/tribler
-Date: Fri, 05 Sep 2025 06:24:43 +0000
-Message-ID: <440337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 3.8.174 -> 3.8.193
+Date: Fri, 05 Sep 2025 06:27:06 +0000
+Message-ID: <440335.c3257218504@nixpkgs.nixlore.dev>
+In-Reply-To: <440335@nixpkgs.nixlore.dev>
+References: <440335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440337
-X-GitHub-Login: ISibboI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440335#issuecomment-3257218504
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the proposed module
+Command: `nixpkgs-review pr 440335`
+Commit: [`7c6b85df39222a65c3b72411629ce7bb6241d786`](https://github.com/NixOS/nixpkgs/commit/7c6b85df39222a65c3b72411629ce7bb6241d786) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c6b85df39222a65c3b72411629ce7bb6241d786..pull/440335/head))
+Merge: [`7ab8f549a3c2afe058be4502f092ea96288c8c06`](https://github.com/NixOS/nixpkgs/commit/7ab8f549a3c2afe058be4502f092ea96288c8c06)
 
-Since version 8, tribler comes with a webinterface by default. Now that the update to version 8 of the nix package is complete (#363228), it would be nice to have it available as a service for easy use on e.g. a home server.
-
-It would be great for the service to create the necessary tribler systemd unit, such that it serves the webinterface at the default port, without opening the firewall or anything.
-
-Note that tribler requires an orderly shutdown, because if it is just aborted, it forgets part of what it has downloaded.
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@mkg20001 @mlaradji @xvapx
+Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/17485229409
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/440337
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
