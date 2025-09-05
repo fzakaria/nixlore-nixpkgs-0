@@ -1,17 +1,27 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpipe: 18.0.1 -> 18.4
-Date: Fri, 05 Sep 2025 13:03:18 +0000
-Message-ID: <440249.r3189282546@nixpkgs.nixlore.dev>
-In-Reply-To: <440249@nixpkgs.nixlore.dev>
-References: <440249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.napari-npe2: fix build
+Date: Fri, 05 Sep 2025 13:04:31 +0000
+Message-ID: <440266.rc2325044417@nixpkgs.nixlore.dev>
+In-Reply-To: <440266.rc2324821895@nixpkgs.nixlore.dev>
+References: <440266@nixpkgs.nixlore.dev> <440266.rc2324821895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440249#pullrequestreview-3189282546
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440266#discussion_r2325044417
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
+> @@ -37,15 +37,17 @@ buildPythonPackage rec {
+> [...]
+> -    pytomlpp
+> -    pyyaml
+> +    tomli-w
+>      rich
+>      typer
+> -    tomli-w
+> +  ]
+> +  ++ lib.optionals (pythonOlder "3.11") [
 
-Reviewed-by: crschnick <crschnick@users.noreply.github.com>
+We still have python310 in tree? Just not built by hydra.
