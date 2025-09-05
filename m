@@ -1,24 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add tunnels type for i2pd module
-Date: Fri, 05 Sep 2025 23:21:26 +0000
-Message-ID: <440540.r3191036597@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] forgejo-lts: 11.0.3 -> 11.0.4
+Date: Fri, 05 Sep 2025 23:21:27 +0000
+Message-ID: <440540.patch.2857912ba0fe@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540#pullrequestreview-3191036597
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/2857912ba0fe59a458b1d70b94135c80ff8f26f2
+X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+changelog: https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/11.0.4.md
+(cherry picked from commit ae6b720f9cccebdb9bf8adfe510a430642e4775d)
+---
+ pkgs/by-name/fo/forgejo/lts.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The PR's base branch is set to `master`, but 7921 commits from the `release-25.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.05 HEAD)
-  git rebase --onto b965e4c283060415956ccd39eee4ca34a6a56cf8 fe83bbdde2ccdc2cb9573aa846abe8363f79a97a
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
+index 197afc0e9f67..35f170128a49 100644
+--- a/pkgs/by-name/fo/forgejo/lts.nix
++++ b/pkgs/by-name/fo/forgejo/lts.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+-  version = "11.0.3";
+-  hash = "sha256-tHanxcxpxVYKd28onKJnuB/Qtee2gop3yKjXJ+i9X4o=";
++  version = "11.0.4";
++  hash = "sha256-RI6eCJx1QTDkzY1oFKwCQyOrRXMd0TFihWofC4ZCv44=";
+   npmDepsHash = "sha256-wsjosyZ5J5mU7ixbWjXnbqkvgnOE0dGz81vVqaI61go=";
+-  vendorHash = "sha256-5eaPdvU2NbCgbL+rcCqzphTESLHGbGZ3MgtXknCjrSc=";
++  vendorHash = "sha256-Zfjp6EKiO74wYgvc85AwtDg+3Nf7lEa1ZKQMMcYPM34=";
+   lts = true;
+   nixUpdateExtraArgs = [
+     "--override-filename"
