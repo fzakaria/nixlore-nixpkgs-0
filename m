@@ -1,8 +1,8 @@
 From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.docling-mcp: init at 1.2.0
-Date: Fri, 05 Sep 2025 07:00:14 +0000
-Message-ID: <440342.closed.1757055614@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 07:00:29 +0000
+Message-ID: <440342.reopened.1757055629@nixpkgs.nixlore.dev>
 In-Reply-To: <440342@nixpkgs.nixlore.dev>
 References: <440342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
