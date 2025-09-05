@@ -1,42 +1,41 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] haskellPackages.postgrest: 13.0.0 -> 13.0.4
-Date: Fri, 05 Sep 2025 23:22:25 +0000
-Message-ID: <440540.patch.1bb90a21dbe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] postgrest: 13.0.4 -> 13.0.5
+Date: Fri, 05 Sep 2025 23:22:26 +0000
+Message-ID: <440540.patch.cbe4381a2c06@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/1bb90a21dbe0cf98aa002de6c2b4aa177565d582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/cbe4381a2c06fd9f2aeb518855ddf06345d04f61
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just fixes some regressions in v13.
+Release Notes:
+https://github.com/PostgREST/postgrest/releases/tag/v13.0.5
 
-Changelog:
-https://github.com/PostgREST/postgrest/blob/v13.0.4/CHANGELOG.md
-(cherry picked from commit ffcada9749c35bfb4a5ddef74693a66ec1d82672)
+(cherry picked from commit 826d9716e2bcae236d1dfef80cafb6c9a3de7adb)
 ---
  pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e41297e2b756..307fa8349c71 100644
+index 307fa8349c71..9ed6f173a35a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
 @@ -2799,12 +2799,12 @@ self: super:
          doJailbreak
          # 2022-12-02: Hackage release lags behind actual releases: https://github.com/PostgREST/postgrest/issues/2275
          (overrideSrc rec {
--          version = "13.0.0";
-+          version = "13.0.4";
+-          version = "13.0.4";
++          version = "13.0.5";
            src = pkgs.fetchFromGitHub {
              owner = "PostgREST";
              repo = "postgrest";
              rev = "v${version}";
--            hash = "sha256-j+WlY7D3hkPHIjiyCFenC5trF31L05gEPptCwOVil6U=";
-+            hash = "sha256-Y9Nxfs2w3Iinx61Om7dd+R8TTsK12oWD+3vki3WUz9Y=";
+-            hash = "sha256-Y9Nxfs2w3Iinx61Om7dd+R8TTsK12oWD+3vki3WUz9Y=";
++            hash = "sha256-5gBXQPU1pMwbpL+6DnWzAnilohH0JETNkES6sBP8tdM=";
            };
          })
        ];
