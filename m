@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {irods,irods-icommands}: 4.3.3 -> 5.0.1
-Date: Fri, 05 Sep 2025 11:30:31 +0000
-Message-ID: <434776.c3258027249@nixpkgs.nixlore.dev>
-In-Reply-To: <434776@nixpkgs.nixlore.dev>
-References: <434776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doxx: init at 0-unstable-2025-08-18
+Date: Fri, 05 Sep 2025 11:34:49 +0000
+Message-ID: <434616.r3189022751@nixpkgs.nixlore.dev>
+In-Reply-To: <434616@nixpkgs.nixlore.dev>
+References: <434616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434776#issuecomment-3258027249
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434616#pullrequestreview-3189022751
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bzizou Do you think you'll have time to take a look at this? It's one of the few remaining blockers for https://github.com/NixOS/nixpkgs/pull/440273 :)
+Approved.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
