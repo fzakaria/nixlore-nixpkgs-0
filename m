@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-rest-api: 4.13.0 -> 4.14.1
-Date: Fri, 05 Sep 2025 17:27:00 +0000
-Message-ID: <440476.patch.ad4196d655a7@nixpkgs.nixlore.dev>
-In-Reply-To: <440476@nixpkgs.nixlore.dev>
-References: <440476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk-dicom: init at 0.8.17
+Date: Fri, 05 Sep 2025 17:28:14 +0000
+Message-ID: <440340.c3259217039@nixpkgs.nixlore.dev>
+In-Reply-To: <440340@nixpkgs.nixlore.dev>
+References: <440340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440476/commits/ad4196d655a7a52cf201489fbf959eebfe40ac5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440340#issuecomment-3259217039
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-rest-api/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chirpstack-rest-api/package.nix b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-index 166cdb035dc9..f1f69318444c 100644
---- a/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "chirpstack-rest-api";
--  version = "4.13.0";
-+  version = "4.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
-     repo = "chirpstack-rest-api";
-     rev = "v${version}";
--    hash = "sha256-uJF8VZO3hAdjcvmc370Gw1qJqmOlYCzRJNYYGUImKgE=";
-+    hash = "sha256-DHDrnChRikVDJhdCcoHlFn3sYfjEvWpzUsMkuIoqQiw=";
-   };
- 
--  vendorHash = "sha256-rnlsWvA98OT6gd4yw7kF5h+6obQ3UwmZLldujEOIWBw=";
-+  vendorHash = "sha256-BthdLFhzrAiZTI/afsNgKhgCj1QQHabU37sH9ovIDdU=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440340 -p vtk-dicom -p vtk-dicom.tests.python -p vtk-dicom.tests.cmake-config`
+Commit: [`422eea6503dfd17a47b9a916392dfae490d395aa`](https://github.com/NixOS/nixpkgs/commit/422eea6503dfd17a47b9a916392dfae490d395aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/422eea6503dfd17a47b9a916392dfae490d395aa..pull/440340/head))
+Merge: [`ce7da3e24213ca010c7d2522a721a8cc395048b6`](https://github.com/NixOS/nixpkgs/commit/ce7da3e24213ca010c7d2522a721a8cc395048b6)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/17494724892
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vtk-dicom
+- vtk-dicom.tests.cmake-config
+- vtk-dicom.tests.python
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vtk-dicom
+- vtk-dicom.tests.cmake-config
+- vtk-dicom.tests.python
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- vtk-dicom
+- vtk-dicom.tests.cmake-config
+- vtk-dicom.tests.python
