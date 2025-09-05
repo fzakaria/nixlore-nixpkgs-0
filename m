@@ -1,15 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 6.1.1 -> 6.1.3, update forks
-Date: Fri, 05 Sep 2025 13:54:01 +0000
-Message-ID: <440225.c3258439807@nixpkgs.nixlore.dev>
-In-Reply-To: <440225@nixpkgs.nixlore.dev>
-References: <440225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyrun: 25.9.0-pre-release.1-unstable-2025-08-19 -> 25.9.0
+Date: Fri, 05 Sep 2025 13:54:53 +0000
+Message-ID: <440213.r3189479481@nixpkgs.nixlore.dev>
+In-Reply-To: <440213@nixpkgs.nixlore.dev>
+References: <440213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440225#issuecomment-3258439807
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440213#pullrequestreview-3189479481
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-64gram 1.1.78 released in the [telegram channel](https://t.me/tg_x64), based on telegram-desktop 6.1.2. Not yet pushed to github so waiting for that in order to update.
+Approved.
+
+LGTM
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
