@@ -1,75 +1,55 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "k2on" <k2on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plakar: init at 1.0.3
-Date: Fri, 05 Sep 2025 13:49:46 +0000
-Message-ID: <440426.patch.f8d0dc70c010@nixpkgs.nixlore.dev>
-In-Reply-To: <440426@nixpkgs.nixlore.dev>
-References: <440426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wakapi: 1.14.1 -> 1.15.0
+Date: Fri, 05 Sep 2025 13:50:22 +0000
+Message-ID: <440427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440426/commits/f8d0dc70c010667499743a164bf415015a1d5c3c
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440427
+X-GitHub-Login: k2on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Alexis Hildebrandt <afh@surryhill.net>
-Co-authored-by: qzylinra <225773816+qzylinra@users.noreply.github.com>
----
- pkgs/by-name/pl/plakar/package.nix | 48 ++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/pl/plakar/package.nix
+https://github.com/muety/wakapi/releases/tag/2.15.0
 
-diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
-new file mode 100644
-index 000000000000..120526a43037
---- /dev/null
-+++ b/pkgs/by-name/pl/plakar/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  stdenv,
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  fuse,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "plakar";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "PlakarKorp";
-+    repo = "plakar";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4fJB00poA06aQC//zw6L0bRXa8KauFJfZbniCu+vrac=";
-+  };
-+
-+  vendorHash = "sha256-UxTETtR7LNOavIS2oJRVKx/Ns2bvzJe+Enh8xFhM2mI=";
-+
-+  buildInputs = [
-+    fuse
-+  ];
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        # mount: fusermount: exec: "fusermount": executable file not found in $PATH
-+        "TestExecuteCmdMountDefault"
-+      ]
-+      ++ lib.optionals stdenv.isDarwin [
-+        "TestBTreeScanMemory"
-+        "TestBTreeScanPebble"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-+  meta = {
-+    mainProgram = "plakar";
-+    description = "Encrypted, queryable backups for engineers based on an immutable data store and portable archives";
-+    homepage = "https://www.plakar.io";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [
-+      heph2
-+      qbit
-+    ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440427
+base-commit: e2ed84df05112b867a8a67ec7eb59c4524bb77ee
