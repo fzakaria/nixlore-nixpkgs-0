@@ -1,41 +1,68 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] linux/hardened/patches/6.12: v6.12.34-hardened1 -> v6.12.41-hardened1
-Date: Fri, 05 Sep 2025 23:21:23 +0000
-Message-ID: <440540.patch.be5e42da13df@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] postfix-tlspol: 1.8.15 -> 1.8.16
+Date: Fri, 05 Sep 2025 23:21:24 +0000
+Message-ID: <440540.patch.f36fdd634d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/be5e42da13df98d8cf431fb16dc51e22d31132aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/f36fdd634d2dd433e6abf9d583ecbf2f209aceb9
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a09f85b9e7e569877ac240be35ec348e4229321b)
+https://github.com/Zuplu/postfix-tlspol/releases/tag/v1.8.16
+(cherry picked from commit 609cad27ad25a6cf91d8a3b08f7c9bbedec1ff2c)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/mail/postfix-tlspol.nix | 15 ++++++---------
+ pkgs/by-name/po/postfix-tlspol/package.nix     |  4 ++--
+ 2 files changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 0b7cf6152e63..014c4611b487 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,12 +42,12 @@
-     "6.12": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.12.34-hardened1.patch",
--            "sha256": "1aw8r52gbxp53sgl4pwv51axw0kmgh3ib6gfvw81dlyaajmlbm6b",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.12.34-hardened1/linux-hardened-v6.12.34-hardened1.patch"
-+            "name": "linux-hardened-v6.12.41-hardened1.patch",
-+            "sha256": "1a0gc03nr0aiy2zadg6hfy718nlb2k8p5h5ymvwsdl6kblxi9f47",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.12.41-hardened1/linux-hardened-v6.12.41-hardened1.patch"
-         },
--        "sha256": "0kf2f3r96npzs01kdq3q2ag7zg8l3avfyqwv5qbs9v373wwgxwx7",
--        "version": "6.12.34"
-+        "sha256": "09qfpxyxi3z8cd64r2r5mxvh54a5sx8p5mk4d50y4ga2k6pa66bb",
-+        "version": "6.12.41"
-     },
-     "6.6": {
-         "patch": {
+diff --git a/nixos/modules/services/mail/postfix-tlspol.nix b/nixos/modules/services/mail/postfix-tlspol.nix
+index e7104d79b4fe..0841e7b6943a 100644
+--- a/nixos/modules/services/mail/postfix-tlspol.nix
++++ b/nixos/modules/services/mail/postfix-tlspol.nix
+@@ -94,16 +94,13 @@ in
+ 
+           dns = {
+             address = mkOption {
+-              type = types.str;
+-              default = if config.networking.resolvconf.useLocalResolver then "127.0.0.1:53" else null;
+-              defaultText = literalExpression ''
+-                if config.networking.resolvconf.useLocalResolver then
+-                  "127.0.0.1:53"
+-                else
+-                  null
+-              '';
++              type = with types; nullOr str;
++              default = null;
++              example = "127.0.0.1:53";
+               description = ''
+-                IP and port to your DNS resolver
++                IP and port to your DNS resolver.
++
++                Uses resolvers from /etc/resolv.conf if unset.
+ 
+                 ::: {.note}
+                 The configured DNS resolver must validate DNSSEC signatures.
+diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
+index 488d31bba16f..fb549cfde552 100644
+--- a/pkgs/by-name/po/postfix-tlspol/package.nix
++++ b/pkgs/by-name/po/postfix-tlspol/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "postfix-tlspol";
+-  version = "1.8.15";
++  version = "1.8.16";
+ 
+   src = fetchFromGitHub {
+     owner = "Zuplu";
+     repo = "postfix-tlspol";
+     tag = "v${version}";
+-    hash = "sha256-DqFBXU9b6TOujG464Ww4iAA04NA5j0z9N00F7mbV92Q=";
++    hash = "sha256-Yndu5QpPxAVbkatJDa1yqkEfnJr5M5lLImtMKvt9juQ=";
+   };
+ 
+   vendorHash = null;
