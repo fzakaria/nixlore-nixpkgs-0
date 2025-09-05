@@ -1,39 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] re-isearch: 2.20220925.4.0a-unstable-2025-11-27 -> 2.20220925.4.0a-unstable-2025-12-10
-Date: Fri, 05 Sep 2025 01:57:47 +0000
-Message-ID: <440298.patch.8c18a0f10f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] ghostfolio: 2.221.0 -> 2.222.0
+Date: Fri, 05 Sep 2025 01:57:48 +0000
+Message-ID: <440298.patch.b2787e134dbb@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/8c18a0f10f6f4f9b52281ce0e7de1171d642fe02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/b2787e134dbb207b5e8973f63e991fb4e7704e61
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/re-isearch/package.nix | 6 +++---
+ pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/re-isearch/package.nix b/pkgs/by-name/re/re-isearch/package.nix
-index df58a6e17820..a77146ec8962 100644
---- a/pkgs/by-name/re/re-isearch/package.nix
-+++ b/pkgs/by-name/re/re-isearch/package.nix
+diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
+index 708ee6f12bbb..e06c6b78197a 100644
+--- a/pkgs/by-name/gh/ghostfolio/package.nix
++++ b/pkgs/by-name/gh/ghostfolio/package.nix
 @@ -11,13 +11,13 @@
  
- stdenv.mkDerivation {
-   pname = "re-Isearch";
--  version = "2.20220925.4.0a-unstable-2025-11-27";
-+  version = "2.20220925.4.0a-unstable-2025-12-10";
+ buildNpmPackage rec {
+   pname = "ghostfolio";
+-  version = "2.221.0";
++  version = "2.222.0";
  
    src = fetchFromGitHub {
-     owner = "re-Isearch";
-     repo = "re-Isearch";
--    rev = "e782ece4acc1f0011eaca16c099868839d903dc8";
--    hash = "sha256-PZnRikX2G815tZAnyKaQXr7+yzazjakQEXjoVMTF55Q=";
-+    rev = "dfd0c39f62d83708b72ebc9332e7029c1d9be5b6";
-+    hash = "sha256-BGlpXOL5TBui+5OTaxLAsiRCIcp9Rg8J2IFtXn6EeoU=";
+     owner = "ghostfolio";
+     repo = "ghostfolio";
+     tag = version;
+-    hash = "sha256-hcFzcaa8SpwecyPeDbKE2/hnANUFP4EiUzJCs5Ybkyc=";
++    hash = "sha256-pMkmjGRdJjkEDMf9k7QqYIwkUX9LaeovQYG2i+vmOtE=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -27,7 +27,7 @@ buildNpmPackage rec {
+     '';
    };
  
-   patches = [
+-  npmDepsHash = "sha256-fzY/gf65u5iQe/J+7p46lSp4uAEZ21nr+L0OB9GyWxk=";
++  npmDepsHash = "sha256-7Xf3Yn4fC+Jjc/UFu+cg9cVwiYK/VMasZwPOIJu771o=";
+ 
+   nativeBuildInputs = [
+     prisma
