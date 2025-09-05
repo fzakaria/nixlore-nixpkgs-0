@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pylibjpeg-rle: init at 2.1.0
-Date: Thu, 04 Sep 2025 16:18:19 +0000
-Message-ID: <434880.c3254481540@nixpkgs.nixlore.dev>
-In-Reply-To: <434880@nixpkgs.nixlore.dev>
-References: <434880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter335: fix android build
+Date: Fri, 05 Sep 2025 00:23:39 +0000
+Message-ID: <435027.c3256594438@nixpkgs.nixlore.dev>
+In-Reply-To: <435027@nixpkgs.nixlore.dev>
+References: <435027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434880#issuecomment-3254481540
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435027#issuecomment-3256594438
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+~~Hey, I'm testing this PR in CI (see run [here](https://github.com/limwa/nix-registry/actions/runs/17479576781/job/49647613325)) and it seems to be failing with an error related to the Kotlin daemon when building an APK.~~
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5835
+I'll try to look into this later, but thought I'd let you know!
+
+EDIT: it appears that building an APK is somewhat flaky in GA, but the job ended up passing after another try.
