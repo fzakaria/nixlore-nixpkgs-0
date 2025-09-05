@@ -1,15 +1,35 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-mcp: init at 1.2.0
-Date: Fri, 05 Sep 2025 07:00:29 +0000
-Message-ID: <440342.reopened.1757055629@nixpkgs.nixlore.dev>
-In-Reply-To: <440342@nixpkgs.nixlore.dev>
-References: <440342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheating-daddy: init at 0.4
+Date: Fri, 05 Sep 2025 07:02:17 +0000
+Message-ID: <440341.c3257289020@nixpkgs.nixlore.dev>
+In-Reply-To: <440341@nixpkgs.nixlore.dev>
+References: <440341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440342
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440341#issuecomment-3257289020
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440341`
+Commit: `60c5585cd16490dc717b59384dbfadf219e24297`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cheating-daddy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cheating-daddy
