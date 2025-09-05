@@ -1,23 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angle: mirror libglvnd library names
-Date: Fri, 05 Sep 2025 11:51:40 +0000
-Message-ID: <440054.rc2324889517@nixpkgs.nixlore.dev>
-In-Reply-To: <440054.patch.a355fa78f3ad@nixpkgs.nixlore.dev>
-References: <440054@nixpkgs.nixlore.dev> <440054.patch.a355fa78f3ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.3.2 -> 1.4.3.3
+Date: Fri, 05 Sep 2025 12:00:24 +0000
+Message-ID: <439936.c3258099264@nixpkgs.nixlore.dev>
+In-Reply-To: <439936@nixpkgs.nixlore.dev>
+References: <439936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440054#discussion_r2324889517
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439936#issuecomment-3258099264
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
-> @@ -95,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
->      # On darwin during linking:
->      # clang++: error: argument unused during compilation: '-stdlib=libc++'
->      "treat_warnings_as_errors=false"
-> +    "angle_egl_extension=\"${shlExt}.1.1.0\""
-> +    "angle_glesv2_extension=\"${shlExt}.2.1.0\""
+The test failed before as well and it runs fine outside of the test sandbox.
+Not sure how to fix it unfortunately, `patchelf --add-rpath "${vulkan-loader}/lib" --add-needed "libvulkan.so" $out/bin/deqp-vk` only resulted in
+```
+bin/deqp-vk: bin/deqp-vk: no version information available (required by bin/deqp-vk)
+```
 
-Are these numbers something we need to keep updated by hand? e.g. `2.1.0`
+@NixOS/nixpkgs-merge-bot merge
