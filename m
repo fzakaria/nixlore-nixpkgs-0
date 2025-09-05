@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcurse: 4.8.1 -> 4.8.2
-Date: Fri, 05 Sep 2025 10:50:16 +0000
-Message-ID: <437663.c3257927867@nixpkgs.nixlore.dev>
-In-Reply-To: <437663@nixpkgs.nixlore.dev>
-References: <437663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2025.8.0 -> 2025.8.1
+Date: Fri, 05 Sep 2025 10:59:13 +0000
+Message-ID: <437850.c3257949374@nixpkgs.nixlore.dev>
+In-Reply-To: <437850@nixpkgs.nixlore.dev>
+References: <437850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437663#issuecomment-3257927867
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437850#issuecomment-3257949374
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 437663`
-Commit: `713e8b46a96d808a9b694c2a48a8b9342f3462bb`
+Command: `nixpkgs-review pr 437850`
+Commit: `cb2eae952ac49ea465d8ba522b7a54a0068b41b9`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- calcurse
+- cloudflared
