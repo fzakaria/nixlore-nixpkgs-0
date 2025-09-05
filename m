@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_perlPackages.Tirex:_0.7.1_=E2=86=92_0.8.0?=
-Date: Fri, 05 Sep 2025 11:21:39 +0000
-Message-ID: <431033.merged.1757071299@nixpkgs.nixlore.dev>
-In-Reply-To: <431033@nixpkgs.nixlore.dev>
-References: <431033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrizer: 0.2 -> 0.3
+Date: Fri, 05 Sep 2025 14:46:12 +0000
+Message-ID: <430623.c3258615863@nixpkgs.nixlore.dev>
+In-Reply-To: <430623@nixpkgs.nixlore.dev>
+References: <430623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431033
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430623#issuecomment-3258615863
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 062fa9cae78344d7acc943793975543dbfa4556a.
+You may want to try `fetchpatch` instead of `fetchpatch2`; c.f. a similar fix here: https://github.com/NixOS/nixpkgs/pull/437544
