@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.11.0 -> 1.12.1
-Date: Fri, 05 Sep 2025 08:11:07 +0000
-Message-ID: <440354.c3257466957@nixpkgs.nixlore.dev>
-In-Reply-To: <440354@nixpkgs.nixlore.dev>
-References: <440354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox4: 4.0beta26 -> 4.0beta30
+Date: Fri, 05 Sep 2025 08:11:38 +0000
+Message-ID: <440351.r3188421936@nixpkgs.nixlore.dev>
+In-Reply-To: <440351@nixpkgs.nixlore.dev>
+References: <440351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440354#issuecomment-3257466957
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440351#pullrequestreview-3188421936
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
