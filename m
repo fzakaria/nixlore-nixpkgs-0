@@ -1,17 +1,31 @@
-From: "lenianiva" <lenianiva@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] concourse: init at 7.14.2
-Date: Fri, 05 Sep 2025 18:09:56 +0000
-Message-ID: <440052.c3259313966@nixpkgs.nixlore.dev>
-In-Reply-To: <440052@nixpkgs.nixlore.dev>
-References: <440052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
+Date: Fri, 05 Sep 2025 18:10:48 +0000
+Message-ID: <439994.rc2325742442@nixpkgs.nixlore.dev>
+In-Reply-To: <439994.rc2325683434@nixpkgs.nixlore.dev>
+References: <439994@nixpkgs.nixlore.dev> <439994.rc2325683434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052#issuecomment-3259313966
-X-GitHub-Login: lenianiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994#discussion_r2325742442
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also see the docs (last checklist item) on the right amount of commits (one per each new unit) and title format (`PACKAGE: CHANGES` or `nixos/MODULE: CHANGES`)
+> diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix b/pkgs/by-name/fl/floorp-bin-unwrapped/package.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +  ''
+> +  + (
+> +    if stdenv.hostPlatform.isDarwin then
+> +      ''
+> +        mkdir -p $out/Applications
+> +        mv Firefox*.app "$out/Applications/Floorp.app"
 
-Should I rewrite the commit history after I get all the unit tests running? There are some minor issues I haven't resolved yet, hence the commit history.
+Thanks for the review and testing! 
+
+> The built package doesn't start though
+
+I will be able to test myself on a x86_64-based Mac on Monday probably, so I can debug it by myself if needed.
