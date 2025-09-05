@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2025-08-09 -> 0-unstable-2025-09-03
-Date: Fri, 05 Sep 2025 08:19:47 +0000
-Message-ID: <440227.merged.1757060387@nixpkgs.nixlore.dev>
-In-Reply-To: <440227@nixpkgs.nixlore.dev>
-References: <440227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] google-chrome: 139.0.7258.154 -> 140.0.7339.80
+Date: Fri, 05 Sep 2025 08:20:32 +0000
+Message-ID: <440065.merged.1757060432@nixpkgs.nixlore.dev>
+In-Reply-To: <440065@nixpkgs.nixlore.dev>
+References: <440065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440065
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba1cc9284ec9f766e31bac51fe1142f7cbfbbeef.
+Merged into release-25.05 as 3261432fe3ac35edfcd32c4d2873096ca00eab69.
