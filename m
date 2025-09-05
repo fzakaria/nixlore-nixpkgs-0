@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.napari-npe2: fix build
-Date: Fri, 05 Sep 2025 13:04:31 +0000
-Message-ID: <440266.rc2325044417@nixpkgs.nixlore.dev>
-In-Reply-To: <440266.rc2324821895@nixpkgs.nixlore.dev>
-References: <440266@nixpkgs.nixlore.dev> <440266.rc2324821895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.38.5 -> 1.41.2
+Date: Fri, 05 Sep 2025 13:14:52 +0000
+Message-ID: <440179.c3258319844@nixpkgs.nixlore.dev>
+In-Reply-To: <440179@nixpkgs.nixlore.dev>
+References: <440179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440266#discussion_r2325044417
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440179#issuecomment-3258319844
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
-> @@ -37,15 +37,17 @@ buildPythonPackage rec {
-> [...]
-> -    pytomlpp
-> -    pyyaml
-> +    tomli-w
->      rich
->      typer
-> -    tomli-w
-> +  ]
-> +  ++ lib.optionals (pythonOlder "3.11") [
-
-We still have python310 in tree? Just not built by hydra.
+You can just make the changes requested, and then run `git commit --amend`, edit the message accordingly, and `git push --force-with-lease`.
