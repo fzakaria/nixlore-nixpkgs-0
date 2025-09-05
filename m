@@ -1,15 +1,15 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.3.3 -> 6.4.3
-Date: Wed, 03 Sep 2025 16:22:44 +0000
-Message-ID: <427944.c3249929080@nixpkgs.nixlore.dev>
-In-Reply-To: <427944@nixpkgs.nixlore.dev>
-References: <427944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra, ghidra-bin: 11.3.2 -> 11.4.2
+Date: Fri, 05 Sep 2025 16:05:03 +0000
+Message-ID: <427883.merged.1757088303@nixpkgs.nixlore.dev>
+In-Reply-To: <427883@nixpkgs.nixlore.dev>
+References: <427883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427944#issuecomment-3249929080
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427883
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm packaging 6.4.3 for Solus and I've found it is so similar to 6.4.2 that updating should be as simple as updating the source version and hash, so I'm not too worried about this PR taking a bit more time to merge.
+Merged into master as e52c82911eed6d0760560ae1d4624bb1917d8841.
