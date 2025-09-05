@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] terraform-providers.hashicorp_kubernetes: 3.0.0 -> 3.0.1
-Date: Fri, 05 Sep 2025 01:57:25 +0000
-Message-ID: <440298.patch.db1ae4a19039@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.plotnine: 0.15.1 -> 0.15.2
+Date: Fri, 05 Sep 2025 01:57:26 +0000
+Message-ID: <440298.patch.7fb6d7ffc7ef@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/db1ae4a190391d8d658913f1fc34b67ad67fb3bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/7fb6d7ffc7ef7081b588cc5e5e1f74edb7d25d7e
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/has2k1/plotnine/compare/v0.15.1...v0.15.2
+
+Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.15.2
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ pkgs/development/python-modules/plotnine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index dd5afdd4978b..ba3578ca0365 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -597,11 +597,11 @@
-     "vendorHash": "sha256-SsEWNIBkgcdTlSrB4hIvRmhMv2eJ2qQaPUmiN09A+NM="
-   },
-   "hashicorp_kubernetes": {
--    "hash": "sha256-v68Tg6X+fM41dWAWY/b3RSRhzm7l7n25tKwDktFXxu0=",
-+    "hash": "sha256-/piMr4HFTKyZdWPtS9B1NB4TK8v0jtn9PIjHuGRSmtM=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-kubernetes",
--    "rev": "v3.0.0",
-+    "rev": "v3.0.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-IDsGPzNsVPIHWEyhfIkaNaPOrhnk/4XI1UsrIPwcq/M="
-   },
+diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
+index 18111cc80ac7..0a71ca5c0759 100644
+--- a/pkgs/development/python-modules/plotnine/default.nix
++++ b/pkgs/development/python-modules/plotnine/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "plotnine";
+-  version = "0.15.1";
++  version = "0.15.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "has2k1";
+     repo = "plotnine";
+     tag = "v${version}";
+-    hash = "sha256-vYrfA7x/64VHHbcgpvQZ1kyHM0jTS9Cx9a8NzVgs4og=";
++    hash = "sha256-JjSBcPRMmxAIoQsr8ESfgcf+EWBLsq1H+q56iyD3X84=";
+   };
+ 
+   build-system = [ setuptools-scm ];
