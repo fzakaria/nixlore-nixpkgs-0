@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Nuxssss" <Nuxssss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
+Subject: [PATCH 040/100] [Backport release-25.05] optnix: init at 0.2.0 (#439038)
 Date: Fri, 05 Sep 2025 23:21:48 +0000
-Message-ID: <440534.rc2326220225@nixpkgs.nixlore.dev>
-In-Reply-To: <440534.r3191022053@nixpkgs.nixlore.dev>
-References: <440534@nixpkgs.nixlore.dev> <440534.r3191022053@nixpkgs.nixlore.dev>
+Message-ID: <440540.patch.d33c6d2747ae@nixpkgs.nixlore.dev>
+In-Reply-To: <440540@nixpkgs.nixlore.dev>
+References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#discussion_r2326220225
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/d33c6d2747ae78b83281371ddf98216c9b47d023
+X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencl-clang/llvm/compiler-rt/default.nix b/pkgs/by-name/op/opencl-clang/llvm/compiler-rt/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +  '');
-> +
-> +  sourceRoot = "${finalAttrs.src.name}/compiler-rt";
-> +
-> +  patches =
-> +
-> +    [
-> +      ./X86-support-extension.patch # Add support for i486 i586 i686 by reusing i386 config
-
-Only relevant for 32‐bit x86.
+[nixlore: commit d33c6d2747ae78b83281371ddf98216c9b47d023 is a merge and has no patch of its own.]
