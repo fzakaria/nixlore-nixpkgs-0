@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] gitlogue: 0.5.0 -> 0.6.0
-Date: Fri, 05 Sep 2025 01:58:25 +0000
-Message-ID: <440298.patch.5644a110aa8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] aldente: 1.36.1 -> 1.36.2
+Date: Fri, 05 Sep 2025 01:58:26 +0000
+Message-ID: <440298.patch.804126a6c081@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/5644a110aa8fc8df9a4612e9d14469e5a7029b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/804126a6c0817a40e5aa8a859dbc6400e01e2fc8
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitlogue/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/aldente/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlogue/package.nix b/pkgs/by-name/gi/gitlogue/package.nix
-index 09c274598dd1..97d4e98fbf38 100644
---- a/pkgs/by-name/gi/gitlogue/package.nix
-+++ b/pkgs/by-name/gi/gitlogue/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/al/aldente/package.nix b/pkgs/by-name/al/aldente/package.nix
+index 8058f86d8305..27cd0341e2c0 100644
+--- a/pkgs/by-name/al/aldente/package.nix
++++ b/pkgs/by-name/al/aldente/package.nix
+@@ -8,11 +8,11 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitlogue";
--  version = "0.5.0";
-+  version = "0.6.0";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "aldente";
+-  version = "1.36.1";
++  version = "1.36.2";
  
-   src = fetchFromGitHub {
-     owner = "unhappychoice";
-     repo = "gitlogue";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OKRgtWa1HbUgczuS0EdMgosuKPaZJhzIfjwKZAAaBCs=";
-+    hash = "sha256-tcq0TIB9Mfm3kt2PInMto7g2VNpDsOvBiQGNP8+nFvY=";
+   src = fetchurl {
+     url = "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/releases/download/${finalAttrs.version}/AlDente.dmg";
+-    hash = "sha256-iouXZv6dfLGawWtDH+/wGOogDjUoqp55BE2ADAAos0o=";
++    hash = "sha256-VeNEONO7wachGgCFDybH4tGaz58xlTG10S/rvm/S/Tc=";
    };
  
--  cargoHash = "sha256-cq1bjOxuGJDRLoO0p5tmGF4IjUojXF52p/n6mugPdPg=";
-+  cargoHash = "sha256-RZ+JiMy0zHu8aEn4ytRmFcvASRcsHDVK9ls77W7ann0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   dontBuild = true;
