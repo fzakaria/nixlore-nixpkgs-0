@@ -1,25 +1,19 @@
-From: "harvidsen" <harvidsen@users.noreply.github.com>
+From: "aravinda0" <aravinda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltalake: 0.25.5 -> 1.1.2
-Date: Fri, 05 Sep 2025 14:33:18 +0000
-Message-ID: <440208.rc2325271757@nixpkgs.nixlore.dev>
-In-Reply-To: <440208.patch.72c55a08cfbf@nixpkgs.nixlore.dev>
-References: <440208@nixpkgs.nixlore.dev> <440208.patch.72c55a08cfbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.qtile-bonsai: 0.5.0 -> 0.6.0
+Date: Fri, 05 Sep 2025 14:34:11 +0000
+Message-ID: <440121.rc2325274263@nixpkgs.nixlore.dev>
+In-Reply-To: <440121.patch.0a1b8b83172e@nixpkgs.nixlore.dev>
+References: <440121@nixpkgs.nixlore.dev> <440121.patch.0a1b8b83172e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440208#discussion_r2325271757
-X-GitHub-Login: harvidsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440121#discussion_r2325274263
+X-GitHub-Login: aravinda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
-> @@ -61,10 +62,14 @@ buildPythonPackage rec {
->      pytestCheckHook
->      pandas
->      polars
-> +    deprecated
-> +    arro3-core
+> diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
+> @@ -7,27 +7,26 @@
+>    strenum,
 
-These should already be included when they are in `dependencies`. So they are not needed here.
-```suggestion
-```
+This should also be removed now. As of v0.6.0 the officially supported Python versions are >=3.12, and so the package code is already updated to directly import `strenum` stuff from the `enum` module in the stdlib.
