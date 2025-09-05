@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: PixiEditor
-Date: Fri, 05 Sep 2025 03:34:16 +0000
-Message-ID: <430314.c3256963042@nixpkgs.nixlore.dev>
-In-Reply-To: <430314@nixpkgs.nixlore.dev>
-References: <430314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: fix build when cross-compiling to the musl libc
+Date: Fri, 05 Sep 2025 11:31:17 +0000
+Message-ID: <430413.c3258029114@nixpkgs.nixlore.dev>
+In-Reply-To: <430413@nixpkgs.nixlore.dev>
+References: <430413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430314#issuecomment-3256963042
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430413#issuecomment-3258029114
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And refer to the PR mentioned above, even if it's for another language, you can still see how to write a PR.
+Thanks, built from master and your PR and confirmed it fixes the issue :)
