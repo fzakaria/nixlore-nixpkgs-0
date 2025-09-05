@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regctl: 0.9.1 -> 0.9.2
-Date: Fri, 05 Sep 2025 20:47:02 +0000
-Message-ID: <440517.patch.4256b1c3f805@nixpkgs.nixlore.dev>
-In-Reply-To: <440517@nixpkgs.nixlore.dev>
-References: <440517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 1.14.1 -> 1.15.0
+Date: Fri, 05 Sep 2025 20:48:20 +0000
+Message-ID: <440427.r3190753153@nixpkgs.nixlore.dev>
+In-Reply-To: <440427@nixpkgs.nixlore.dev>
+References: <440427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440517/commits/4256b1c3f805257eee226de4ccede3e3320e7052
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440427#pullrequestreview-3190753153
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 2fff212348a7..012d0361db4b 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -18,16 +18,16 @@ in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.9.1";
-+  version = "0.9.2";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-OPBnks4Y3bumjChLGjJBeow9+HXs1pTIOK4XuQKCd70=";
-+    sha256 = "sha256-m7gN6Rpj/p726a3yG0dMSOL536N7KTKwiXbckcS67GM=";
-   };
--  vendorHash = "sha256-1jJ0iJSGYy1blbbA+WUqJE6wqEWvvdLu/g89BgMMJfI=";
-+  vendorHash = "sha256-uWlZHQ2LKPdKBsct6t8ZPNk3MzrVzpm9+Ny51wYDZZA=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440427`
+Commit: `6febf91f11fd424d60a52f0eac5bd324f1298279`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wakapi
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
