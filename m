@@ -1,38 +1,39 @@
-From: "crertel" <chris@kedagital.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] lmstudio: 0.3.23.3 -> 0.3.24.6
-Date: Fri, 05 Sep 2025 23:22:36 +0000
-Message-ID: <440540.patch.d81145a0f85a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] easyrsa: 3.2.3 -> 3.2.4
+Date: Fri, 05 Sep 2025 23:22:37 +0000
+Message-ID: <440540.patch.f4b2746db8a8@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/d81145a0f85af089cf9190e0d40551ab4f8bd929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/f4b2746db8a895f4bb72e523e3a657d1346c25c5
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a29f3139624c601eea7dce9a314c1eac54ac8daa)
+(cherry picked from commit 7082943360f5f195c472f4e57bd6a5595affacc1)
 ---
- pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ea/easyrsa/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 1f3d4c6dbdd4..d7f236d48efc 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,10 +7,10 @@
- let
-   pname = "lmstudio";
+diff --git a/pkgs/by-name/ea/easyrsa/package.nix b/pkgs/by-name/ea/easyrsa/package.nix
+index a45bf2306e77..54cf6d87c256 100644
+--- a/pkgs/by-name/ea/easyrsa/package.nix
++++ b/pkgs/by-name/ea/easyrsa/package.nix
+@@ -9,13 +9,13 @@
  
--  version_aarch64-darwin = "0.3.23-3";
--  hash_aarch64-darwin = "sha256-Jfx4Fx9mlrdGckE2ML3eTQHfgglEELOYJYxibRiAB7c=";
--  version_x86_64-linux = "0.3.23-3";
--  hash_x86_64-linux = "sha256-FG3CzD6UjuPYXImjTkKTozpTQVGk8JLqxhJxTS9qjuo=";
-+  version_aarch64-darwin = "0.3.24-6";
-+  hash_aarch64-darwin = "sha256-1SNiyxpjEaxzlIcotgNiCW3LLIqRI55jTKzj2T9PtNs=";
-+  version_x86_64-linux = "0.3.24-6";
-+  hash_x86_64-linux = "sha256-TjfrNPr8xRUOmRRx2rLJEh3D/kV3OOfqgRTVstOd6AE=";
+ stdenv.mkDerivation rec {
+   pname = "easyrsa";
+-  version = "3.2.3";
++  version = "3.2.4";
  
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+   src = fetchFromGitHub {
+     owner = "OpenVPN";
+     repo = "easy-rsa";
+     rev = "v${version}";
+-    hash = "sha256-TAJAwvcIkAB4YShK9NItw14UTvuxtNd/OxLDkO8p0d0=";
++    hash = "sha256-X/EXiiSLDSxxSSNnb6lkPsvdA0vSp/zPN+wSNuUMzrg=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
