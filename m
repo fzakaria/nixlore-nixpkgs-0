@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mohammad Rafiq" <rafiq@rrv.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] beam26Packages.ex_doc: 0.39.2 -> 0.39.3
-Date: Fri, 05 Sep 2025 01:57:28 +0000
-Message-ID: <440298.patch.5e225965b854@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] maintainers: add rrvsh
+Date: Fri, 05 Sep 2025 01:57:29 +0000
+Message-ID: <440298.patch.6ed760b4e931@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/5e225965b854a6ef5c6af5c7902018cb80cbd18b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/6ed760b4e931ccdd4cd607cf744d418d49350167
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/ex_doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
-index 882951a8ee40..0c7ed7bb9daa 100644
---- a/pkgs/development/beam-modules/ex_doc/default.nix
-+++ b/pkgs/development/beam-modules/ex_doc/default.nix
-@@ -14,12 +14,12 @@
- 
- let
-   pname = "ex_doc";
--  version = "0.39.2";
-+  version = "0.39.3";
-   src = fetchFromGitHub {
-     owner = "elixir-lang";
-     repo = "${pname}";
-     rev = "v${version}";
--    hash = "sha256-khQIYS7iHOODlLMwFYPJTVE0MNia/gwYcin9ITpwttY=";
-+    hash = "sha256-LLy4gemj3oiMbZKc9ZUWY3g2fyY1Rvxjtzx/sbAp8JE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2bf8b3069d0d..d407e231cd06 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22682,6 +22682,12 @@
+     keys = [ { fingerprint = "7DCA 5615 8AB2 621F 2F32  9FF4 1C7C E491 479F A273"; } ];
+     name = "Rahul Butani";
    };
- in
- mixRelease {
++  rrvsh = {
++    email = "rafiq@rrv.sh";
++    github = "rrvsh";
++    githubId = 20300874;
++    name = "Mohammad Rafiq";
++  };
+   rseichter = {
+     email = "nixos.org@seichter.de";
+     github = "rseichter";
