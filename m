@@ -1,368 +1,181 @@
-From: "Pavel Sobolev" <contact@paveloom.dev>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] treewide: remove `paveloom` as maintainer
-Date: Fri, 05 Sep 2025 23:22:40 +0000
-Message-ID: <440540.patch.b2e397ff89e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] warp-plus: 1.2.6 -> 1.2.6-unstable-2025-08-13
+Date: Fri, 05 Sep 2025 23:22:41 +0000
+Message-ID: <440540.patch.e9c4bf977a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/b2e397ff89e4011c2d92e79264466608b289df2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/e9c4bf977a3d467382925705892c8ee534055bca
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f685a226649044b3016bc4726974bf114fae3ea6)
----
- maintainers/maintainer-list.nix                             | 6 ------
- nixos/tests/flaresolverr.nix                                | 2 +-
- nixos/tests/whisparr.nix                                    | 2 +-
- pkgs/by-name/cp/cppcheck/package.nix                        | 5 +----
- pkgs/by-name/ea/earthlyls/package.nix                       | 2 +-
- pkgs/by-name/ed/eddie/package.nix                           | 2 +-
- pkgs/by-name/fl/flaresolverr/package.nix                    | 2 +-
- pkgs/by-name/fo/fopnu/package.nix                           | 2 +-
- pkgs/by-name/gr/gr-framework/package.nix                    | 2 +-
- pkgs/by-name/io/ios-safari-remote-debug/package.nix         | 2 +-
- pkgs/by-name/io/ios-webkit-debug-proxy/package.nix          | 5 +----
- pkgs/by-name/la/lazygit/package.nix                         | 1 -
- pkgs/by-name/me/mesonlsp/package.nix                        | 2 +-
- pkgs/by-name/mo/mold/package.nix                            | 5 +----
- pkgs/by-name/pv/pvs-studio/package.nix                      | 2 +-
- pkgs/by-name/st/streamrip/package.nix                       | 2 +-
- pkgs/by-name/su/substudy/package.nix                        | 2 +-
- pkgs/by-name/su/subtitleedit/package.nix                    | 2 +-
- pkgs/by-name/tr/tracy/package.nix                           | 1 -
- pkgs/by-name/un/undetected-chromedriver/package.nix         | 2 +-
- pkgs/by-name/vt/vtfedit/package.nix                         | 2 +-
- pkgs/by-name/wa/warp-plus/package.nix                       | 2 +-
- pkgs/by-name/wh/whisparr/package.nix                        | 2 +-
- pkgs/development/python-modules/pyqtdarktheme/default.nix   | 2 +-
- .../python-modules/undetected-chromedriver/default.nix      | 2 +-
- 25 files changed, 22 insertions(+), 39 deletions(-)
+fix version test
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a11a5e35c1b1..1e1371b8e988 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18961,12 +18961,6 @@
-     name = "Michael Bergmeister";
-     githubId = 53442728;
-   };
--  paveloom = {
--    email = "contact@paveloom.dev";
--    github = "paveloom";
--    githubId = 49961859;
--    name = "Pavel Sobolev";
--  };
-   pawelchcki = {
-     email = "pawel.chcki@gmail.com";
-     github = "pawelchcki";
-diff --git a/nixos/tests/flaresolverr.nix b/nixos/tests/flaresolverr.nix
-index 0cec7adf6d6b..ba198ef74560 100644
---- a/nixos/tests/flaresolverr.nix
-+++ b/nixos/tests/flaresolverr.nix
-@@ -2,7 +2,7 @@ import ./make-test-python.nix (
-   { lib, ... }:
-   {
-     name = "flaresolverr";
--    meta.maintainers = with lib.maintainers; [ paveloom ];
-+    meta.maintainers = with lib.maintainers; [ ];
- 
-     nodes.machine =
-       { pkgs, ... }:
-diff --git a/nixos/tests/whisparr.nix b/nixos/tests/whisparr.nix
-index 3d528a21c6e2..4ae150460c46 100644
---- a/nixos/tests/whisparr.nix
-+++ b/nixos/tests/whisparr.nix
-@@ -2,7 +2,7 @@ import ./make-test-python.nix (
-   { lib, ... }:
-   {
-     name = "whisparr";
--    meta.maintainers = [ lib.maintainers.paveloom ];
-+    meta.maintainers = [ ];
- 
-     nodes.machine =
-       { pkgs, ... }:
-diff --git a/pkgs/by-name/cp/cppcheck/package.nix b/pkgs/by-name/cp/cppcheck/package.nix
-index 464631b171da..b7edb7089491 100644
---- a/pkgs/by-name/cp/cppcheck/package.nix
-+++ b/pkgs/by-name/cp/cppcheck/package.nix
-@@ -116,10 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "http://cppcheck.sourceforge.net";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [
--      joachifm
--      paveloom
--    ];
-+    maintainers = with lib.maintainers; [ joachifm ];
-     platforms = lib.platforms.unix;
-   };
- })
-diff --git a/pkgs/by-name/ea/earthlyls/package.nix b/pkgs/by-name/ea/earthlyls/package.nix
-index 7ecfea36f8fe..b2646abeddf0 100644
---- a/pkgs/by-name/ea/earthlyls/package.nix
-+++ b/pkgs/by-name/ea/earthlyls/package.nix
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/glehmann/earthlyls/releases/tag/${version}";
-     license = lib.licenses.mit;
-     mainProgram = "earthlyls";
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
-diff --git a/pkgs/by-name/ed/eddie/package.nix b/pkgs/by-name/ed/eddie/package.nix
-index 735a3268aafa..104733fdb62a 100644
---- a/pkgs/by-name/ed/eddie/package.nix
-+++ b/pkgs/by-name/ed/eddie/package.nix
-@@ -138,7 +138,7 @@ buildDotnetModule rec {
-     homepage = "https://eddie.website";
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "eddie-ui";
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.linux;
-   };
- }
-diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
-index 8ee30bdfc468..0e271efaed0c 100644
---- a/pkgs/by-name/fl/flaresolverr/package.nix
-+++ b/pkgs/by-name/fl/flaresolverr/package.nix
-@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/FlareSolverr/FlareSolverr/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = licenses.mit;
-     mainProgram = "flaresolverr";
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
-     inherit (undetected-chromedriver.meta) platforms;
-   };
- })
-diff --git a/pkgs/by-name/fo/fopnu/package.nix b/pkgs/by-name/fo/fopnu/package.nix
-index db2a9a89a9b7..4f354d0d16f6 100644
---- a/pkgs/by-name/fo/fopnu/package.nix
-+++ b/pkgs/by-name/fo/fopnu/package.nix
-@@ -48,7 +48,7 @@ stdenvNoCC.mkDerivation rec {
-     license = licenses.unfree;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     mainProgram = "fopnu";
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
-diff --git a/pkgs/by-name/gr/gr-framework/package.nix b/pkgs/by-name/gr/gr-framework/package.nix
-index 51d63e78d187..86f7c5e9ea79 100644
---- a/pkgs/by-name/gr/gr-framework/package.nix
-+++ b/pkgs/by-name/gr/gr-framework/package.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-     description = "GR framework is a graphics library for visualisation applications";
-     homepage = "https://gr-framework.org";
-     license = licenses.mit;
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/by-name/io/ios-safari-remote-debug/package.nix b/pkgs/by-name/io/ios-safari-remote-debug/package.nix
-index 216c4ed15cdd..47f3f6d973ad 100644
---- a/pkgs/by-name/io/ios-safari-remote-debug/package.nix
-+++ b/pkgs/by-name/io/ios-safari-remote-debug/package.nix
-@@ -35,6 +35,6 @@ buildGoModule rec {
-     homepage = "https://git.gay/besties/ios-safari-remote-debug";
-     license = lib.licenses.agpl3Plus;
-     mainProgram = "ios-safari-remote-debug";
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-   };
- }
-diff --git a/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix b/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix
-index 416af017b6cd..82595e3be187 100644
---- a/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix
-+++ b/pkgs/by-name/io/ios-webkit-debug-proxy/package.nix
-@@ -74,9 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/google/ios-webkit-debug-proxy/releases/tag/${finalAttrs.src.rev}";
-     license = licenses.bsd3;
-     mainProgram = "ios_webkit_debug_proxy";
--    maintainers = with maintainers; [
--      abustany
--      paveloom
--    ];
-+    maintainers = with maintainers; [ abustany ];
-   };
- })
-diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
-index be2c602dd987..271a53f9dcc6 100644
---- a/pkgs/by-name/la/lazygit/package.nix
-+++ b/pkgs/by-name/la/lazygit/package.nix
-@@ -45,7 +45,6 @@ buildGoModule rec {
-       Br1ght0ne
-       equirosa
-       khaneliman
--      paveloom
-       starsep
-       sigmasquadron
-     ];
-diff --git a/pkgs/by-name/me/mesonlsp/package.nix b/pkgs/by-name/me/mesonlsp/package.nix
-index 4eb8247f813f..e8c9957eeb6b 100644
---- a/pkgs/by-name/me/mesonlsp/package.nix
-+++ b/pkgs/by-name/me/mesonlsp/package.nix
-@@ -164,7 +164,7 @@ stdenv'.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/JCWasmx86/mesonlsp/releases/tag/v${finalAttrs.version}";
-     license = licenses.gpl3Plus;
-     mainProgram = "mesonlsp";
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.unix;
-     # ../src/liblog/log.cpp:41:7: error: call to 'format' is ambiguous
-     broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
-diff --git a/pkgs/by-name/mo/mold/package.nix b/pkgs/by-name/mo/mold/package.nix
-index 8bb3e4b2578a..071423dd9cc0 100644
---- a/pkgs/by-name/mo/mold/package.nix
-+++ b/pkgs/by-name/mo/mold/package.nix
-@@ -129,9 +129,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.unix;
-     broken = stdenv.hostPlatform.isDarwin;
-     mainProgram = "mold";
--    maintainers = with lib.maintainers; [
--      azahi
--      paveloom
--    ];
-+    maintainers = with lib.maintainers; [ azahi ];
-   };
- })
-diff --git a/pkgs/by-name/pv/pvs-studio/package.nix b/pkgs/by-name/pv/pvs-studio/package.nix
-index 626b4e16f7d1..8789344023e5 100644
---- a/pkgs/by-name/pv/pvs-studio/package.nix
-+++ b/pkgs/by-name/pv/pvs-studio/package.nix
-@@ -77,6 +77,6 @@ stdenv.mkDerivation rec {
-       "x86_64-linux"
-     ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-   };
- }
-diff --git a/pkgs/by-name/st/streamrip/package.nix b/pkgs/by-name/st/streamrip/package.nix
-index 9fa90e8b6603..262c50c9d374 100644
---- a/pkgs/by-name/st/streamrip/package.nix
-+++ b/pkgs/by-name/st/streamrip/package.nix
-@@ -66,7 +66,7 @@ python3Packages.buildPythonApplication rec {
-     description = "Scriptable music downloader for Qobuz, Tidal, SoundCloud, and Deezer";
-     homepage = "https://github.com/nathom/streamrip";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
-     mainProgram = "rip";
-   };
- }
-diff --git a/pkgs/by-name/su/substudy/package.nix b/pkgs/by-name/su/substudy/package.nix
-index d7991dd24e21..618597ec23c2 100644
---- a/pkgs/by-name/su/substudy/package.nix
-+++ b/pkgs/by-name/su/substudy/package.nix
-@@ -42,6 +42,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "http://www.randomhacks.net/substudy";
-     license = licenses.asl20;
-     mainProgram = "substudy";
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/by-name/su/subtitleedit/package.nix b/pkgs/by-name/su/subtitleedit/package.nix
-index 03aab4482d4d..94df0b0f7225 100644
---- a/pkgs/by-name/su/subtitleedit/package.nix
-+++ b/pkgs/by-name/su/subtitleedit/package.nix
-@@ -95,6 +95,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.all;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/by-name/tr/tracy/package.nix b/pkgs/by-name/tr/tracy/package.nix
-index c0be4f8f2c1b..93c962e8fad0 100644
---- a/pkgs/by-name/tr/tracy/package.nix
-+++ b/pkgs/by-name/tr/tracy/package.nix
-@@ -124,7 +124,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [
-       mpickering
-       nagisa
--      paveloom
-     ];
-     platforms = platforms.linux ++ lib.optionals (!withWayland) platforms.darwin;
-   };
-diff --git a/pkgs/by-name/un/undetected-chromedriver/package.nix b/pkgs/by-name/un/undetected-chromedriver/package.nix
-index 844bbe3b069c..4bf725552fad 100644
---- a/pkgs/by-name/un/undetected-chromedriver/package.nix
-+++ b/pkgs/by-name/un/undetected-chromedriver/package.nix
-@@ -38,6 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = chromedriver.meta // {
-     description = "Custom Selenium ChromeDriver that passes all bot mitigation systems";
-     mainProgram = "undetected-chromedriver";
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-   };
- })
-diff --git a/pkgs/by-name/vt/vtfedit/package.nix b/pkgs/by-name/vt/vtfedit/package.nix
-index 77ee821ad7e4..6b8792452727 100644
---- a/pkgs/by-name/vt/vtfedit/package.nix
-+++ b/pkgs/by-name/vt/vtfedit/package.nix
-@@ -75,6 +75,6 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.lgpl21Plus;
-     inherit (wine.meta) platforms;
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-   };
- }
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit 943d380f81967b1c11a58e5eb400e21ab7c0a079)
+---
+ pkgs/by-name/wa/warp-plus/fix-endpoints.patch | 95 +++++++++++++++++++
+ pkgs/by-name/wa/warp-plus/package.nix         | 21 ++--
+ 2 files changed, 110 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/wa/warp-plus/fix-endpoints.patch
+
+diff --git a/pkgs/by-name/wa/warp-plus/fix-endpoints.patch b/pkgs/by-name/wa/warp-plus/fix-endpoints.patch
+new file mode 100644
+index 000000000000..177509d38064
+--- /dev/null
++++ b/pkgs/by-name/wa/warp-plus/fix-endpoints.patch
+@@ -0,0 +1,95 @@
++From b1bc81051810899189b071349443d82fdc1caebe Mon Sep 17 00:00:00 2001
++From: NImaism <nima.gholamyy@gmail.com>
++Date: Sat, 16 Aug 2025 22:20:15 +0330
++Subject: [PATCH] fix: warp endpoints issues
++
++---
++ app/app.go               | 18 ++++++++++++++----
++ cmd/warp-plus/rootcmd.go | 10 ----------
++ 2 files changed, 14 insertions(+), 14 deletions(-)
++
++diff --git a/app/app.go b/app/app.go
++index 770c58b536e11be3ebdb098c54cf74228139cb51..0197655d681539ed1dd1915ed65107cb7c007b17 100644
++--- a/app/app.go
+++++ b/app/app.go
++@@ -56,6 +56,16 @@ func RunWarp(ctx context.Context, l *slog.Logger, opts WarpOptions) error {
++ 		return errors.New("must provide country for psiphon")
++ 	}
++ 
+++	if opts.Endpoint == "" {
+++		ident, err := warp.LoadOrCreateIdentity(l, path.Join(opts.CacheDir, "primary"), opts.License)
+++		if err != nil {
+++			l.Error("failed to load or create primary warp identity")
+++			return err
+++		}
+++
+++		opts.Endpoint = ident.Config.Peers[0].Endpoint.V4[:len(ident.Config.Peers[0].Endpoint.V4)-2] + ":500"
+++	}
+++
++ 	// Decide Working Scenario
++ 	endpoints := []string{opts.Endpoint, opts.Endpoint}
++ 
++@@ -96,7 +106,7 @@ func RunWarp(ctx context.Context, l *slog.Logger, opts WarpOptions) error {
++ 	case opts.Gool:
++ 		l.Info("running in warp-in-warp (gool) mode")
++ 		// run warp in warp
++-		warpErr = runWarpInWarp(ctx, l, opts, endpoints)
+++		warpErr = runWarpInWarp(ctx, l, opts, endpoints[0])
++ 	default:
++ 		l.Info("running in normal warp mode")
++ 		// just run primary warp on bindAddress
++@@ -237,7 +247,7 @@ func runWarp(ctx context.Context, l *slog.Logger, opts WarpOptions, endpoint str
++ 	return nil
++ }
++ 
++-func runWarpInWarp(ctx context.Context, l *slog.Logger, opts WarpOptions, endpoints []string) error {
+++func runWarpInWarp(ctx context.Context, l *slog.Logger, opts WarpOptions, endpoint string) error {
++ 	// make primary identity
++ 	ident1, err := warp.LoadOrCreateIdentity(l, path.Join(opts.CacheDir, "primary"), opts.License)
++ 	if err != nil {
++@@ -254,7 +264,7 @@ func runWarpInWarp(ctx context.Context, l *slog.Logger, opts WarpOptions, endpoi
++ 
++ 	// Enable trick and keepalive on all peers in config
++ 	for i, peer := range conf.Peers {
++-		peer.Endpoint = endpoints[0]
+++		peer.Endpoint = endpoint
++ 		peer.Trick = true
++ 		peer.KeepAlive = 5
++ 
++@@ -297,7 +307,7 @@ func runWarpInWarp(ctx context.Context, l *slog.Logger, opts WarpOptions, endpoi
++ 	}
++ 
++ 	// Create a UDP port forward between localhost and the remote endpoint
++-	addr, err := wiresocks.NewVtunUDPForwarder(ctx, netip.MustParseAddrPort("127.0.0.1:0"), endpoints[0], tnet1, singleMTU)
+++	addr, err := wiresocks.NewVtunUDPForwarder(ctx, netip.MustParseAddrPort("127.0.0.1:0"), endpoint, tnet1, singleMTU)
++ 	if err != nil {
++ 		return err
++ 	}
++diff --git a/cmd/warp-plus/rootcmd.go b/cmd/warp-plus/rootcmd.go
++index 87642c3708d5084d89771808c0ff7e96f6da1014..87eec817a35390cae4b66ad51fd152fce55670f6 100644
++--- a/cmd/warp-plus/rootcmd.go
+++++ b/cmd/warp-plus/rootcmd.go
++@@ -13,7 +13,6 @@ import (
++ 	"github.com/adrg/xdg"
++ 	"github.com/bepass-org/warp-plus/app"
++ 	p "github.com/bepass-org/warp-plus/psiphon"
++-	"github.com/bepass-org/warp-plus/warp"
++ 	"github.com/bepass-org/warp-plus/wiresocks"
++ 	"github.com/peterbourgon/ff/v4"
++ 	"github.com/peterbourgon/ff/v4/ffval"
++@@ -205,15 +204,6 @@ func (c *rootConfig) exec(ctx context.Context, args []string) error {
++ 		opts.Scan = &wiresocks.ScanOptions{V4: c.v4, V6: c.v6, MaxRTT: c.rtt}
++ 	}
++ 
++-	// If the endpoint is not set, choose a random warp endpoint
++-	if opts.Endpoint == "" {
++-		addrPort, err := warp.RandomWarpEndpoint(c.v4, c.v6)
++-		if err != nil {
++-			fatal(l, err)
++-		}
++-		opts.Endpoint = addrPort.String()
++-	}
++-
++ 	go func() {
++ 		if err := app.RunWarp(ctx, l, opts); err != nil {
++ 			fatal(l, err)
 diff --git a/pkgs/by-name/wa/warp-plus/package.nix b/pkgs/by-name/wa/warp-plus/package.nix
-index e783ca677f56..0bd38a45d10a 100644
+index 0bd38a45d10a..72d0d2c97def 100644
 --- a/pkgs/by-name/wa/warp-plus/package.nix
 +++ b/pkgs/by-name/wa/warp-plus/package.nix
-@@ -47,7 +47,7 @@ buildGoModule rec {
-     description = "Warp + Psiphon, an anti censorship utility for Iran";
-     homepage = "https://github.com/bepass-org/warp-plus";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-     mainProgram = "warp-plus";
-     # Doesn't work with Go toolchain >1.22, runtime error:
-     # 'panic: tls.ConnectionState doesn't match'
-diff --git a/pkgs/by-name/wh/whisparr/package.nix b/pkgs/by-name/wh/whisparr/package.nix
-index 157ae52dede6..db6896b7d4b9 100644
---- a/pkgs/by-name/wh/whisparr/package.nix
-+++ b/pkgs/by-name/wh/whisparr/package.nix
-@@ -91,6 +91,6 @@ stdenv.mkDerivation rec {
-     ];
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-     mainProgram = "Whisparr";
--    maintainers = [ lib.maintainers.paveloom ];
-+    maintainers = [ ];
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "warp-plus";
+-  version = "1.2.6";
++  version = "1.2.6-unstable-2025-08-13";
+ 
+   src = fetchFromGitHub {
+     owner = "bepass-org";
+     repo = "warp-plus";
+-    rev = "v${version}";
+-    hash = "sha256-Zi428QI0DBIPEywXPi0TwDQWJuQyQcB6N5nqtYkkpHk=";
++    rev = "08d43e9e4c079534e47ba19fb2965c968c9621b2";
++    hash = "sha256-MHz8b1whSzUJO0YogxMPuXMaQRfR+xxSYhFxq412EmE=";
    };
- }
-diff --git a/pkgs/development/python-modules/pyqtdarktheme/default.nix b/pkgs/development/python-modules/pyqtdarktheme/default.nix
-index 2d4841227071..872e22d6ef1a 100644
---- a/pkgs/development/python-modules/pyqtdarktheme/default.nix
-+++ b/pkgs/development/python-modules/pyqtdarktheme/default.nix
-@@ -58,6 +58,6 @@ buildPythonPackage rec {
-     description = "Flat dark theme for PySide and PyQt";
-     homepage = "https://pyqtdarktheme.readthedocs.io/en/stable";
-     license = licenses.mit;
--    maintainers = with maintainers; [ paveloom ];
-+    maintainers = with maintainers; [ ];
+ 
+-  vendorHash = "sha256-cCMbda2dVZypGqy9zoh0D3lVHWw/HNbCaSe0Nj5wL6s=";
++  vendorHash = "sha256-GmxiQk50iQoH2J/qUVvl9RBz6aIQp8RURqTzrl6NdCY=";
+ 
+   ldflags = [
+     "-s"
+@@ -27,10 +27,16 @@ buildGoModule rec {
+     "-X main.version=${version}"
+   ];
+ 
++  patches = [
++    # https://github.com/bepass-org/warp-plus/pull/291
++    ./fix-endpoints.patch
++  ];
++
+   checkFlags =
+     let
+       # Skip tests that require network access
+       skippedTests = [
++        "TestStdNetBindReceiveFuncAfterClose"
+         "TestConcurrencySafety"
+         "TestNoiseHandshake"
+         "TestTwoDevicePing"
+@@ -39,8 +45,11 @@ buildGoModule rec {
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
+-    tests.version = testers.testVersion { package = warp-plus; };
++    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++    tests.version = testers.testVersion {
++      package = warp-plus;
++      command = "warp-plus version";
++    };
    };
- }
-diff --git a/pkgs/development/python-modules/undetected-chromedriver/default.nix b/pkgs/development/python-modules/undetected-chromedriver/default.nix
-index bcb349bfe36d..7a96528c4f83 100644
---- a/pkgs/development/python-modules/undetected-chromedriver/default.nix
-+++ b/pkgs/development/python-modules/undetected-chromedriver/default.nix
-@@ -49,6 +49,6 @@ buildPythonPackage {
-     description = "Python library for the custom Selenium ChromeDriver that passes all bot mitigation systems";
-     homepage = "https://github.com/ultrafunkamsterdam/undetected-chromedriver";
-     license = licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ paveloom ];
-+    maintainers = with lib.maintainers; [ ];
-   };
- }
+ 
+   meta = {
