@@ -1,35 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nss_latest: 3.115 -> 3.115.1
-Date: Fri, 05 Sep 2025 06:07:11 +0000
-Message-ID: <440333.patch.d0d639f7e9aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nss_3_114: 3.114 -> 3.114.1
+Date: Fri, 05 Sep 2025 06:07:12 +0000
+Message-ID: <440333.patch.6639bebdc239@nixpkgs.nixlore.dev>
 In-Reply-To: <440333@nixpkgs.nixlore.dev>
 References: <440333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440333/commits/d0d639f7e9aa5ab235dbbe8b4cb704d91673d1ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440333/commits/6639bebdc2393d60b61d1122f9cbaeb8e2ec8949
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_115_1.rst
-(cherry picked from commit a623867fd2aed070924d13505814eec634a9af3e)
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_114_1.rst
+(cherry picked from commit 324bee70162126c8c3ee60ce71fb74041f5ebc88)
 ---
- pkgs/development/libraries/nss/latest.nix | 4 ++--
+ pkgs/development/libraries/nss/3_114.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 5711746540b7..85caeb11d41c 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
+diff --git a/pkgs/development/libraries/nss/3_114.nix b/pkgs/development/libraries/nss/3_114.nix
+index 92b0671c8a79..af578ffeb2e4 100644
+--- a/pkgs/development/libraries/nss/3_114.nix
++++ b/pkgs/development/libraries/nss/3_114.nix
+@@ -1,6 +1,6 @@
  import ./generic.nix {
--  version = "3.115";
--  hash = "sha256-8PeFeaIOtjBZJLBx3ONwZlK5SaLnjKEFoZWvVsu/3tA=";
-+  version = "3.115.1";
-+  hash = "sha256-SuXNqRW0lBPioYxmoGa3ZbfxC7ud6TW3xVpakVwtm14=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
+-  version = "3.114";
+-  hash = "sha256-YVtXk1U9JtqfOH7+m/+bUI/yXJcydqjjGbCy/5xbMe8=";
++  version = "3.114.1";
++  hash = "sha256-xs7G5MHOd6mPVpBfDd2fFG2qw+5KypBTPqErbl0zfrk=";
+   filename = "3_114.nix";
+   versionRegex = "NSS_(3)_(114)(?:_(\\d+))?_RTM";
  }
