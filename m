@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libation: 12.5.1 -> 12.5.3
-Date: Fri, 05 Sep 2025 11:09:40 +0000
-Message-ID: <440391.patch.ef73eb4a43ba@nixpkgs.nixlore.dev>
-In-Reply-To: <440391@nixpkgs.nixlore.dev>
-References: <440391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5-threadsafe: fix cmake flag, disable c++ api.
+Date: Fri, 05 Sep 2025 11:10:21 +0000
+Message-ID: <440306.rc2324798236@nixpkgs.nixlore.dev>
+In-Reply-To: <440306.patch.b17f1938a1cd@nixpkgs.nixlore.dev>
+References: <440306@nixpkgs.nixlore.dev> <440306.patch.b17f1938a1cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440391/commits/ef73eb4a43ba350e46d3a18afc7d5b72177a285f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440306#discussion_r2324798236
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libation/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+> @@ -23,8 +23,11 @@
+> [...]
+>  
+>  # cpp and mpi options are mutually exclusive
+> -# (--enable-unsupported could be used to force the build)
+> +# "-DALLOW_UNSUPPORTED=ON" could be used to force the build.
+>  assert !cppSupport || !mpiSupport;
+> +# cpp and threadsafe are mutually exclusive
+> +# "-DALLOW_UNSUPPORTED=ON" could be used to force the build.
+> +assert !cppSupport || !threadsafe;
 
-diff --git a/pkgs/by-name/li/libation/package.nix b/pkgs/by-name/li/libation/package.nix
-index a2a65bf2cbc2..50ccd53cff4e 100644
---- a/pkgs/by-name/li/libation/package.nix
-+++ b/pkgs/by-name/li/libation/package.nix
-@@ -13,13 +13,13 @@
- 
- buildDotnetModule rec {
-   pname = "libation";
--  version = "12.5.1";
-+  version = "12.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "rmcrackan";
-     repo = "Libation";
-     tag = "v${version}";
--    hash = "sha256-X+87r1ObQ1qrnPfhuUR4aZdCdnTOC8udbJ22tr3zKEQ=";
-+    hash = "sha256-4XBbpjxcC5SWLGz0SLKF70G6Gk5bKqKvEwD/My7siUA=";
-   };
- 
-   sourceRoot = "${src.name}/Source";
+```suggestion
+```
+We do not need that assert here. CMake will complain about it and fail if built with both turned on.
+If we keep that assert `-DALLOW_UNSUPPORTED=ON` is not even an option, since we get an evaluation failure,
+before we even get to `cmakeConfigPhase`.
+(The above cpp/mpi-related assert is old code that we should remove at some point for the same reason).
