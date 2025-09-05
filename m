@@ -1,10 +1,12 @@
-From: "chrisosaurus" <chrisosaurus@users.noreply.github.com>
+From: "Chris Hall" <followingthepath@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf5-threadsafe: fix cmake flag, disable c++ api.
-Date: Fri, 05 Sep 2025 02:57:39 +0000
-Message-ID: <440306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf5-threadsafe: fix cmake flag, disable c++ api.
+Date: Fri, 05 Sep 2025 02:57:40 +0000
+Message-ID: <440306.patch.b17f1938a1cd@nixpkgs.nixlore.dev>
+In-Reply-To: <440306@nixpkgs.nixlore.dev>
+References: <440306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440306/commits/b17f1938a1cdadacf54b0b5a35251c01c933bd52
 X-GitHub-Login: chrisosaurus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,10 +17,14 @@ Short:
  - disable unsupported c++ api in hdf5-threadsafe.
 
 Breaking:
-Note: this bug means that historically nixpkgs was building hdf5-threadsafe without threadsafety enabled, but with c++ support. C++ and threadsafe are unsupported, so this fix is a slight breaking change if downstream users were relying on hdf5-threadsafe exposing the c++ api. If we instead want to expose both c++ and threadsafe, we would need "-DALLOW_UNSUPPORTED=ON", but then we are exposing a combination not supported or tested by upstream.
+Note: this bug means that historically nixpkgs was building hdf5-threadsafe without threadsafety enabled, but with c++ support.
+C++ and threadsafe are unsupported, so this fix is a slight breaking change if downstream users were relying on hdf5-threadsafe exposing the c++ api.
+If we instead want to expose both c++ and threadsafe, we would need "-DALLOW_UNSUPPORTED=ON", but then we are exposing a combination not supported or tested by upstream.
 
 Related:
-typo introduced in https://github.com/NixOS/nixpkgs/commit/cbd4d659e34c27cae5f48d7fdf6b2863f6492e6f in the transition to cmake `"--enable-threadsafe"` was changed to `"-DDHDF5_ENABLE_THREADSAFE:BOOL=ON"`. Note the double `D`, the correct syntax is `-DFLAG_NAME=VALUE`.
+typo introduced in https://github.com/NixOS/nixpkgs/commit/cbd4d659e34c27cae5f48d7fdf6b2863f6492e6f
+in the transition to cmake `"--enable-threadsafe"` was changed to `"-DDHDF5_ENABLE_THREADSAFE:BOOL=ON"`.
+Note the double `D`, the correct syntax is `-DFLAG_NAME=VALUE`.
 
 C++ was enabled by default in https://github.com/NixOS/nixpkgs/commit/9046690c73d913972e510566f03fad33fbe7eaf1
 
@@ -45,10 +51,12 @@ CMake Warning:
 
 [...]
 ```
+
 ```
 $ git grep -ni 'DHDF5_ENABLE_THREADSAFE'
 pkgs/tools/misc/hdf5/default.nix:93:    "-DDHDF5_ENABLE_THREADSAFE:BOOL=ON"
 ```
+
 We can see the correct version of this flag in the hdf5 repo
 ```
 $ git grep -ni 'HDF5_ENABLE_THREADSAFE'
@@ -57,7 +65,9 @@ $ git grep -ni 'HDF5_ENABLE_THREADSAFE'
 CMakeBuildOptions.cmake:59:option (HDF5_ENABLE_THREADSAFE "Enable thread-safety" OFF)
 [...]
 ```
+
 after this fix we can again inspect the cmake output, and we no longer see a warning for this unsupported variable
+
 ```
 $ nix build .#legacyPackages.aarch64-darwin.hdf5-threadsafe
 $ nix log $(nix eval --raw .#legacyPackages.aarch64-darwin.hdf5-threadsafe.drvPath)
@@ -80,52 +90,55 @@ CMake Warning:
 
 [...]
 ```
+
 if we try to compile with both cppSupport and threadsafe we receive
 ```
 > CMake Error at CMakeLists.txt:959 (message):
 >    **** C++ and thread-safety options are not supported, override with ALLOW_UNSUPPORTED option ****
 ```
+
 Testing:
 Builds clean on aarch64-darwin and x86_64-linux.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/misc/hdf5/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix  | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440306
-base-commit: 464137e82d6da4490332a132bc9b842cd3d30b7b
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 8ab43953fcb7..5ffe4f810dcd 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -23,7 +23,7 @@
+ }:
+ 
+ # cpp and mpi options are mutually exclusive
+-# (--enable-unsupported could be used to force the build)
++# "-DALLOW_UNSUPPORTED=ON" could be used to force the build.
+ assert !cppSupport || !mpiSupport;
+ 
+ let
+@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+   ++ lib.optional javaSupport "-DHDF5_BUILD_JAVA=ON"
+   ++ lib.optional usev110Api "-DDEFAULT_API_VERSION=v110"
+   ++ lib.optionals threadsafe [
+-    "-DDHDF5_ENABLE_THREADSAFE:BOOL=ON"
++    "-DHDF5_ENABLE_THREADSAFE:BOOL=ON"
+     "-DHDF5_BUILD_HL_LIB=OFF"
+   ]
+   # broken in nixpkgs since around 1.14.3 -> 1.14.4.3
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d0f3c1ad7c5..19248c92995a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3139,7 +3139,10 @@ with pkgs;
+     cppSupport = false;
+   };
+ 
+-  hdf5-threadsafe = hdf5.override { threadsafe = true; };
++  hdf5-threadsafe = hdf5.override {
++    cppSupport = false;
++    threadsafe = true;
++  };
+ 
+   heaptrack = kdePackages.callPackage ../development/tools/profiling/heaptrack { };
+ 
