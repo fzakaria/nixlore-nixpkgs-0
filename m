@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livekit: 1.9.0 -> 1.9.1
-Date: Fri, 05 Sep 2025 20:00:54 +0000
-Message-ID: <440507.patch.8db2ca7f99eb@nixpkgs.nixlore.dev>
-In-Reply-To: <440507@nixpkgs.nixlore.dev>
-References: <440507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.689 -> 0.690
+Date: Fri, 05 Sep 2025 20:01:31 +0000
+Message-ID: <440503.c3259598661@nixpkgs.nixlore.dev>
+In-Reply-To: <440503@nixpkgs.nixlore.dev>
+References: <440503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440507/commits/8db2ca7f99ebae07d2ce73ac7f588d5b90a28af9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440503#issuecomment-3259598661
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/livekit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/livekit/package.nix b/pkgs/by-name/li/livekit/package.nix
-index 9ee557bd80cb..c9b1672d534c 100644
---- a/pkgs/by-name/li/livekit/package.nix
-+++ b/pkgs/by-name/li/livekit/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "livekit";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "livekit";
-     repo = "livekit";
-     rev = "v${version}";
--    hash = "sha256-xj0K9DaLXrj7U9zlaaAOMu7HFkTvn6P9PBb83j26D70=";
-+    hash = "sha256-seh7LXxHGsdXZFy1I/XukvOS9XTO+OxGycPNxJmaIm0=";
-   };
- 
--  vendorHash = "sha256-3zrP84YkPRn4NC3l9XRhtNraX8G5WnRxo2CNOmMfVJs=";
-+  vendorHash = "sha256-EbxiiCpl/txIrnKpqP8EI4UZGZMyUt9bcTIAiUl64sk=";
- 
-   subPackages = [ "cmd/server" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440503`
+Commit: [`9ef2c066bcd646e21c7c0a813d441e867132231b`](https://github.com/NixOS/nixpkgs/commit/9ef2c066bcd646e21c7c0a813d441e867132231b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ef2c066bcd646e21c7c0a813d441e867132231b..pull/440503/head))
+Merge: [`77ca492aed2d618bc428fb5c9d531752884c77de`](https://github.com/NixOS/nixpkgs/commit/77ca492aed2d618bc428fb5c9d531752884c77de)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/17502867993
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- luau
