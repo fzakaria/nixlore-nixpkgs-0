@@ -1,47 +1,38 @@
-From: "savalet" <savinien.petitjean@gmail.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] winbox4: 4.0beta26 -> 4.0beta30
-Date: Fri, 05 Sep 2025 07:52:49 +0000
-Message-ID: <440351.patch.55b491064bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <440351@nixpkgs.nixlore.dev>
-References: <440351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-mcp: init at 1.2.0
+Date: Fri, 05 Sep 2025 07:55:06 +0000
+Message-ID: <440342.c3257421876@nixpkgs.nixlore.dev>
+In-Reply-To: <440342@nixpkgs.nixlore.dev>
+References: <440342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440351/commits/55b491064bb73ca2b63bfa9b32df86c92053db1f
-X-GitHub-Login: savalet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440342#issuecomment-3257421876
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/winbox4/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
-index 5b4104c16603..3d1ca7922e82 100644
---- a/pkgs/by-name/wi/winbox4/package.nix
-+++ b/pkgs/by-name/wi/winbox4/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "winbox";
--  version = "4.0beta26";
-+  version = "4.0beta30";
- 
-   metaCommon = {
-     description = "Graphical configuration utility for RouterOS-based devices";
-@@ -23,13 +23,13 @@ let
-   x86_64-zip = callPackage ./build-from-zip.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-m0+ofS1j6NaGW5ArldAn2dLUh0hfxtvEIRdRMKA1vc4=";
-+    hash = "sha256-/o9ErRY8/b4IkfyDxVjOb5TamninybyR4xvijszpDd0=";
-   };
- 
-   x86_64-dmg = callPackage ./build-from-dmg.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-3IrRDdNHzGyqLc2Ba5+WIpDN9CyCUvC8Q8Y0hMFazBk=";
-+    hash = "sha256-wSwUvCyr5Q0B6I8zfACvVszPG+EvNEk/MEFYaMLa9dY=";
-   };
- in
- (if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440342`
+Commit: `178370d2ef6dd9bbddf82302ed3f6a96f95c5dbe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- docling-serve (python313Packages.docling-serve)
+- docling-serve.dist (python313Packages.docling-serve.dist)
+- python312Packages.docling-mcp
+- python312Packages.docling-mcp.dist
+- python312Packages.docling-serve
+- python312Packages.docling-serve.dist
+- python312Packages.mellea
+- python312Packages.mellea.dist
+- python313Packages.docling-mcp
+- python313Packages.docling-mcp.dist
+- python313Packages.mellea
+- python313Packages.mellea.dist
