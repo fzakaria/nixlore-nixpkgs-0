@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mame: 0.279 -> 0.280
-Date: Fri, 05 Sep 2025 05:36:06 +0000
-Message-ID: <440326.patch.b3b99889415c@nixpkgs.nixlore.dev>
-In-Reply-To: <440326@nixpkgs.nixlore.dev>
-References: <440326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flux-build: init at 3.0.10
+Date: Fri, 05 Sep 2025 05:37:04 +0000
+Message-ID: <440282.c3257130479@nixpkgs.nixlore.dev>
+In-Reply-To: <440282@nixpkgs.nixlore.dev>
+References: <440282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440326/commits/b3b99889415c73ee67ccd785618478e4466cfa0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440282#issuecomment-3257130479
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/mame/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
-index 0f025c97987c..d2645f8513bc 100644
---- a/pkgs/applications/emulators/mame/default.nix
-+++ b/pkgs/applications/emulators/mame/default.nix
-@@ -37,14 +37,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mame";
--  version = "0.279";
-+  version = "0.280";
-   srcVersion = builtins.replaceStrings [ "." ] [ "" ] version;
- 
-   src = fetchFromGitHub {
-     owner = "mamedev";
-     repo = "mame";
-     rev = "mame${srcVersion}";
--    hash = "sha256-EMb2GK/9KBvZw3HqZwLeqzmQLpgIzJocipzR+F3vUMg=";
-+    hash = "sha256-+bXohqzecHvXt9DKPbBBQoq9RX/LPX0O6kJf64wIrW8=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440282`
+Commit: [`571ce7dcbce9741983c2bd34b28836acc012252d`](https://github.com/NixOS/nixpkgs/commit/571ce7dcbce9741983c2bd34b28836acc012252d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/571ce7dcbce9741983c2bd34b28836acc012252d..pull/440282/head))
+Merge: [`76c63ffd0437b8292c817c7749b34aea47e77c23`](https://github.com/NixOS/nixpkgs/commit/76c63ffd0437b8292c817c7749b34aea47e77c23)
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/17484360337
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flux-build
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flux-build
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flux-build
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- flux-build
