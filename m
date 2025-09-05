@@ -1,17 +1,17 @@
-From: "Captain-Leftovers" <Captain-Leftovers@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: PixiEditor
-Date: Fri, 05 Sep 2025 02:14:51 +0000
-Message-ID: <430314.c3256842012@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 02:57:19 +0000
+Message-ID: <430314.c3256916145@nixpkgs.nixlore.dev>
 In-Reply-To: <430314@nixpkgs.nixlore.dev>
 References: <430314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430314#issuecomment-3256842012
-X-GitHub-Login: Captain-Leftovers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430314#issuecomment-3256916145
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hm guys is there a guide i can learn from on how to package myself
-i want to package some other open source stuff that is not available for nix
-but its so much information i cant find a good learning resource on how to package something and maintain it
+> is there a guide i can learn from on how to package myself
+
+Yes! Take a look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
