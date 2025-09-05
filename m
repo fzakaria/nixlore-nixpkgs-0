@@ -1,21 +1,19 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang: not pulled from cache using nixos-unstable instead of nixpks-unstable
-Date: Fri, 05 Sep 2025 08:25:25 +0000
-Message-ID: <440352.c3257507320@nixpkgs.nixlore.dev>
-In-Reply-To: <440352@nixpkgs.nixlore.dev>
-References: <440352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.9.1 -> 1.9.4
+Date: Fri, 05 Sep 2025 08:26:47 +0000
+Message-ID: <440318.r3188464995@nixpkgs.nixlore.dev>
+In-Reply-To: <440318@nixpkgs.nixlore.dev>
+References: <440318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440352#issuecomment-3257507320
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440318#pullrequestreview-3188464995
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-...
-└───nixpkgs: github:NixOS/nixpkgs/c6a788f552b7b7af703b1a29802a7233c0067908?narHash=sha256-6n/n1GZQ/vi%2BLhFXMSyoseKdNfc2QQaSBXJdgamrbkE%3D (2025-09-03 14:58:13)
-$ darwin-version --nixpkgs-revision
-c6a788f552b7b7af703b1a29802a7233c0067908
-$ nix build nixpkgs#clang
-```
+Approved.
+
+LGTM, builds okay. There is also #437845 as draft but needs to be bumped to 1.9.4 if this one by bot is not merged.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
