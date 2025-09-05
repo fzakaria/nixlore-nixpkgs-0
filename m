@@ -1,55 +1,36 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libwebm: 1.0.0.31 -> 1.0.0.32
-Date: Fri, 05 Sep 2025 12:23:44 +0000
-Message-ID: <440411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libwebm: fix updateScript
+Date: Fri, 05 Sep 2025 12:23:45 +0000
+Message-ID: <440411.patch.583601bad4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <440411@nixpkgs.nixlore.dev>
+References: <440411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440411/commits/583601bad4c1e099999e4a2c549e7f6c62d674ec
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/webmproject/libwebm/compare/libwebm-1.0.0.31...libwebm-1.0.0.32
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libwebm/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440411
-base-commit: e80147480939ff81079d9ea0aa1f3f89cab1c17a
+diff --git a/pkgs/by-name/li/libwebm/package.nix b/pkgs/by-name/li/libwebm/package.nix
+index ec93af05e410..6a584a58cd50 100644
+--- a/pkgs/by-name/li/libwebm/package.nix
++++ b/pkgs/by-name/li/libwebm/package.nix
+@@ -37,7 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DBUILD_SHARED_LIBS=ON"
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^libwebm-(.+)$"
++    ];
++  };
+ 
+   meta = {
+     description = "WebM file parser";
