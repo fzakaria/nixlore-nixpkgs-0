@@ -1,17 +1,17 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: fails to build
-Date: Fri, 05 Sep 2025 08:27:57 +0000
-Message-ID: <440210.c3257515372@nixpkgs.nixlore.dev>
-In-Reply-To: <440210@nixpkgs.nixlore.dev>
-References: <440210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-search-tv: 2.1.8 -> 2.2.0
+Date: Fri, 05 Sep 2025 08:30:22 +0000
+Message-ID: <440274.r3188474890@nixpkgs.nixlore.dev>
+In-Reply-To: <440274@nixpkgs.nixlore.dev>
+References: <440274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440210#issuecomment-3257515372
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440274#pullrequestreview-3188474890
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is CUDA supposed to change the firefox build? You have some overrides, like global override for onnx or something?
+Approved.
 
-and if you don't have overrides, suddenly building locally is the first sign something is off.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
