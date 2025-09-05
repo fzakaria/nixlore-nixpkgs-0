@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.xone: 0.4.3 -> 0.4.4
-Date: Fri, 05 Sep 2025 23:12:58 +0000
-Message-ID: <440538.patch.22a0c9cabe82@nixpkgs.nixlore.dev>
-In-Reply-To: <440538@nixpkgs.nixlore.dev>
-References: <440538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
+Date: Fri, 05 Sep 2025 23:13:45 +0000
+Message-ID: <440534.rc2326213913@nixpkgs.nixlore.dev>
+In-Reply-To: <440534.r3191022053@nixpkgs.nixlore.dev>
+References: <440534@nixpkgs.nixlore.dev> <440534.r3191022053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440538/commits/22a0c9cabe82613bfbdca91d11d7f1e80825e3bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#discussion_r2326213913
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/xone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/op/opencl-clang/llvm/clang/default.nix b/pkgs/by-name/op/opencl-clang/llvm/clang/default.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +    cp -r ${monorepoSrc}/clang "$out"
+> +    cp -r ${monorepoSrc}/clang-tools-extra "$out"
+> +  '';
+> +
+> +  sourceRoot = "${finalAttrs.src.name}/clang";
+> +
+> +  patches = [
+> +    ./purity.patch
 
-diff --git a/pkgs/os-specific/linux/xone/default.nix b/pkgs/os-specific/linux/xone/default.nix
-index b465aec91378..7ff30d8a4118 100644
---- a/pkgs/os-specific/linux/xone/default.nix
-+++ b/pkgs/os-specific/linux/xone/default.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xone";
--  version = "0.4.3";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "dlundqvist";
-     repo = "xone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ab/OlVezruvccKzcM4Ews6ydAJ8r64XfkPlFYpUycLQ=";
-+    hash = "sha256-1X2GNQb3Ia61w+IxMnl4XSAYdt1vhYYcSowP52XsUVM=";
-   };
- 
-   setSourceRoot = ''
+Unlikely to be relevant in a GPU compiler library context.
