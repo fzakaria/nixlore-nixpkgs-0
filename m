@@ -1,32 +1,27 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] netbox_4_3: mark as EOL
-Date: Fri, 05 Sep 2025 11:56:58 +0000
-Message-ID: <440403.patch.497793b53596@nixpkgs.nixlore.dev>
-In-Reply-To: <440403@nixpkgs.nixlore.dev>
-References: <440403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jira-cli-go: 1.6.0 -> 1.7.0
+Date: Fri, 05 Sep 2025 11:59:41 +0000
+Message-ID: <440392.c3258097416@nixpkgs.nixlore.dev>
+In-Reply-To: <440392@nixpkgs.nixlore.dev>
+References: <440392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440403/commits/497793b53596cadf0d1171a712f34a206407a14b
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440392#issuecomment-3258097416
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbox_4_3/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netbox_4_3/package.nix b/pkgs/by-name/ne/netbox_4_3/package.nix
-index 81af0510f3ae..dc5807639598 100644
---- a/pkgs/by-name/ne/netbox_4_3/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_3/package.nix
-@@ -121,6 +121,9 @@ py.pkgs.buildPythonApplication rec {
-     description = "IP address management (IPAM) and data center infrastructure management (DCIM) tool";
-     mainProgram = "netbox";
-     license = lib.licenses.asl20;
-+    knownVulnerabilities = [
-+      "Netbox Version ${version} is EOL; please upgrade by following the current release notes instructions"
-+    ];
-     maintainers = with lib.maintainers; [
-       minijackson
-       raitobezarius
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440392`
+Commit: `9e8fac63068d022f71ac88853ccd383a62791212`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jira-cli-go
