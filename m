@@ -1,55 +1,40 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: fix rust-gdb, rust-gdbgui and rust-lldb on cross compilers
-Date: Fri, 05 Sep 2025 17:55:00 +0000
-Message-ID: <440482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: fix rust-gdb, rust-gdbgui and rust-lldb on cross compilers
+Date: Fri, 05 Sep 2025 17:55:01 +0000
+Message-ID: <440482.patch.b8fa8e32b08e@nixpkgs.nixlore.dev>
+In-Reply-To: <440482@nixpkgs.nixlore.dev>
+References: <440482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440482/commits/b8fa8e32b08eb59138dedcb488a2d65961e5e6d2
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows rust-gdb, rust-gdbgui and rust-lldb to be used on cross.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Since cross compilers can also build code for the build platform, we
+should also install these debug scripts so they are available just like
+in our non-cross rustc.
 ---
+ pkgs/development/compilers/rust/rustc.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440482
-base-commit: b599843bad24621dcaa5ab60dac98f9b0eb1cabe
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 0754f7ec3521..98a74b022549 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -291,11 +291,11 @@ stdenv.mkDerivation (finalAttrs: {
+         runHook preInstall
+ 
+         python ./x.py --keep-stage=0 --stage=1 install library/std
+-        mkdir -v $out/bin $doc $man
+-        ln -s ${rustc.unwrapped}/bin/{rustc,rustdoc} $out/bin
+-        ln -s ${rustc.unwrapped}/libexec $out
++        mkdir -v $doc $man
++        ln -s ${rustc.unwrapped}/{bin,libexec} $out
+         rm -rf -v $out/lib/rustlib/{manifest-rust-std-,}${stdenv.hostPlatform.rust.rustcTargetSpec}
+         ln -s ${rustc.unwrapped}/lib/rustlib/{manifest-rust-std-,}${stdenv.hostPlatform.rust.rustcTargetSpec} $out/lib/rustlib/
++        ln -s ${rustc.unwrapped}/lib/rustlib/etc $out/lib/rustlib/
+         echo rust-std-${stdenv.hostPlatform.rust.rustcTargetSpec} >> $out/lib/rustlib/components
+         lndir ${rustc.doc} $doc
+         lndir ${rustc.man} $man
