@@ -1,39 +1,55 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flux-build: init at 3.0.10
-Date: Fri, 05 Sep 2025 05:10:45 +0000
-Message-ID: <440282.rc2324115856@nixpkgs.nixlore.dev>
-In-Reply-To: <440282.patch.95d4c6bc0b9b@nixpkgs.nixlore.dev>
-References: <440282@nixpkgs.nixlore.dev> <440282.patch.95d4c6bc0b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ansible_2_{16,17}: fix build
+Date: Fri, 05 Sep 2025 05:10:48 +0000
+Message-ID: <440320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440282#discussion_r2324115856
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440320
+X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flux-build/package.nix b/pkgs/by-name/fl/flux-build/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    description = "Build and test kustomize overlays with Flux HelmRelease templating";
-> +    homepage = "https://github.com/DoodleScheduling/flux-build";
-> +    license = licenses.asl20;
-> +    changelog = "https://github.com/DoodleScheduling/flux-build/releases/tag/v${version}";
-> +    mainProgram = "flux-build";
-> +    maintainers = with maintainers; [ MNThomson ];
-> +    platforms = platforms.unix;
-> +  };
+strict wheel dependency is not yet added for old ansible releases, hence substituteInPlace fails
 
-```suggestion
-  meta = {
-    description = "Build and test kustomize overlays with Flux HelmRelease templating";
-    homepage = "https://github.com/DoodleScheduling/flux-build";
-    license = lib.licenses.asl20;
-    changelog = "https://github.com/DoodleScheduling/flux-build/releases/tag/v${finalAttrs.version}";
-    mainProgram = "flux-build";
-    maintainers = with lib.maintainers; [ MNThomson ];
-    platforms = lib.platforms.unix;
-  };
-```
-1. `with` (especially `with lib`) before attrsets was abused to death in the past and is now frowned upon; before lists it's fine 
-2. it's better placed at the bottom of the package recipe
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440320
+base-commit: 31dd02fc7410cc97d71165d596f08d21bab7497f
