@@ -1,53 +1,70 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "Konstantin Bogdanov" <konstantin@clickhouse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse, clickhouse-lts: fix darwin build
-Date: Fri, 05 Sep 2025 22:58:07 +0000
-Message-ID: <440536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse, clickhouse-lts: fix darwin build
+Date: Fri, 05 Sep 2025 22:58:08 +0000
+Message-ID: <440536.patch.49afc40622b3@nixpkgs.nixlore.dev>
+In-Reply-To: <440536@nixpkgs.nixlore.dev>
+References: <440536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440536/commits/49afc40622b34a5518e4b11062d62789c8ff5249
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/clickhouse/generic.nix | 32 +++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440536
-base-commit: 97c81f0c08fc56c6858d7ce80d62a5c201365eba
+diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+index 2fd4c47dd1cd..dd3378440f32 100644
+--- a/pkgs/by-name/cl/clickhouse/generic.nix
++++ b/pkgs/by-name/cl/clickhouse/generic.nix
+@@ -90,29 +90,33 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+ 
+   dontCargoSetupPostUnpack = true;
+ 
+-  # Should not be necessary after 25.9
+-  patches = lib.optional (lib.versions.majorMinor version == "25.8") (fetchpatch {
+-    url = "https://github.com/ClickHouse/ClickHouse/commit/67a42b78cdf1c793e78c1adbcc34162f67044032.patch";
+-    sha256 = "7VF+JSztqTWD+aunCS3UVNxlRdwHc2W5fNqzDyeo3Fc=";
+-  });
++  patches =
++    lib.optional (lib.versions.majorMinor version == "25.8") (fetchpatch {
++      # Disable building WASM lexer
++      url = "https://github.com/ClickHouse/ClickHouse/commit/67a42b78cdf1c793e78c1adbcc34162f67044032.patch";
++      sha256 = "7VF+JSztqTWD+aunCS3UVNxlRdwHc2W5fNqzDyeo3Fc=";
++    })
++    ++
++
++      lib.optional (lib.versions.majorMinor version == "25.8" && stdenv.hostPlatform.isDarwin)
++        (fetchpatch {
++          # Do not intercept memalign on darwin
++          url = "https://github.com/ClickHouse/ClickHouse/commit/0cfd2dbe981727fb650f3b9935f5e7e7e843180f.patch";
++          sha256 = "1iNYZbugX2g2dxNR1ZiUthzPnhLUR8g118aG23yhgUo=";
++        });
+ 
+   postPatch = ''
+     patchShebangs src/ utils/
+-
+-    sed -i 's|/usr/bin/env perl|"${lib.getExe perl}"|' contrib/openssl-cmake/CMakeLists.txt
+-
+-    substituteInPlace utils/list-licenses/list-licenses.sh \
+-      --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
+-  ''
+-  + lib.optionalString (lib.versions.majorMinor version <= "25.6") ''
+-    substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
+-       --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace cmake/tools.cmake \
+       --replace-fail 'gfind' 'find' \
+       --replace-fail 'ggrep' 'grep' \
+       --replace-fail '--ld-path=''${LLD_PATH}' '-fuse-ld=lld'
++
++    substituteInPlace utils/list-licenses/list-licenses.sh \
++      --replace-fail 'gfind' 'find' \
++      --replace-fail 'ggrep' 'grep'
+   ''
+   # Rust is handled by cmake
+   + lib.optionalString rustSupport ''
