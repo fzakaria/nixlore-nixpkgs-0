@@ -1,42 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.django_5_2: enable tests on Darwin
-Date: Fri, 05 Sep 2025 13:47:00 +0000
-Message-ID: <440425.patch.624a189c3eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.django_5_2: 5.2.3 -> 5.2.4
+Date: Fri, 05 Sep 2025 13:47:01 +0000
+Message-ID: <440425.patch.8dfec64acbce@nixpkgs.nixlore.dev>
 In-Reply-To: <440425@nixpkgs.nixlore.dev>
 References: <440425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440425/commits/624a189c3eaf76b14ca5e4b5bd21bf8d724c9461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440425/commits/8dfec64acbce8c2789e10d64ed39b99164ce1e74
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a3d6aec4498af790189e80c5b70a98d5c38a429)
+https://docs.djangoproject.com/en/5.2/releases/5.2.4/
+(cherry picked from commit 06c86c501b0a26c44f82a9f14af05835da7a8261)
 ---
- pkgs/development/python-modules/django/5_2.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/django/5_2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django/5_2.nix b/pkgs/development/python-modules/django/5_2.nix
-index 228a1aaf4b24..3ad1162a1c42 100644
+index 3ad1162a1c42..be65dc7fdbdc 100644
 --- a/pkgs/development/python-modules/django/5_2.nix
 +++ b/pkgs/development/python-modules/django/5_2.nix
-@@ -109,8 +109,6 @@ buildPythonPackage rec {
-   ]
-   ++ lib.flatten (lib.attrValues optional-dependencies);
+@@ -43,7 +43,7 @@
  
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
-   preCheck = ''
-     # make sure the installed library gets imported
-     rm -rf django
-@@ -128,7 +126,8 @@ buildPythonPackage rec {
-     runHook preCheck
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.2.3";
++  version = "5.2.4";
+   pyproject = true;
  
-     pushd tests
--    ${python.interpreter} runtests.py --settings=test_sqlite
-+    # without --parallel=1, tests fail with an "unexpected error due to a database lock" on Darwin
-+    ${python.interpreter} runtests.py --settings=test_sqlite ${lib.optionalString stdenv.hostPlatform.isDarwin "--parallel=1"}
-     popd
+   disabled = pythonOlder "3.10";
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-P2WnWkQbzqHNzlIac8boe2VIe2IBdCIB5J6av6J0nvg=";
++    hash = "sha256-0AtH3vyEeQUKep17j5koiUi/ACgLc9JLMxkwWovCkvE=";
+   };
  
-     runHook postCheck
+   patches =
