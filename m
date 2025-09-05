@@ -1,41 +1,46 @@
-From: "rczb" <rc-zb@outlook.com>
+From: "novahahn" <novahahn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-wanxiang: correct description
-Date: Fri, 05 Sep 2025 12:04:27 +0000
-Message-ID: <440404.patch.0fd6f799b975@nixpkgs.nixlore.dev>
-In-Reply-To: <440404@nixpkgs.nixlore.dev>
-References: <440404@nixpkgs.nixlore.dev>
+Subject: Missing Documentation: factoriolab
+Date: Fri, 05 Sep 2025 12:05:07 +0000
+Message-ID: <440405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440404/commits/0fd6f799b975a34ecd86fbc82bec58c03153ef12
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440405
+X-GitHub-Login: novahahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-wanxiang/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### Describe the problem
 
-diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index c01ee22ee0d9..6eb8b7411401 100644
---- a/pkgs/by-name/ri/rime-wanxiang/package.nix
-+++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -32,13 +32,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "Feature-rich pinyin schema for Rime, basic edition";
-+    description = "Feature-rich pinyin schema for Rime";
-     longDescription = ''
--      万象拼音基础版 is a basic quanpin and shuangpin input schema for Rime based on
-+      万象拼音 is a quanpin and shuangpin input schema for Rime based on
-       [万象 dictionaries and grammar models](https://github.com/amzxyz/RIME-LMDG),
-       supporting traditional shuangpin as well as tonal schemata such as 自然龙 and
-       龙码.
- 
-+      This package is built from the upstream repository snapshots, and includes
-+      all the auxiliary encodings.
-+
-       The schema requires to work the grammar model `wanxiang-lts-zh-hans.gram`.
-       However, this file is
-       [released](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS) by
+I haven't been able to find documentation on how to run the package factoriolab. It does not provide a binary and the instructions upstream (https://github.com/factoriolab/factoriolab#running-locally) are not applicable either.
+
+### Proposed solution
+
+```markdown
+
+```
+
+### Notify maintainers
+
+@PatrickDaG 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
+- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440405
