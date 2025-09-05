@@ -1,15 +1,16 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tageditor: switch to using Qt6
-Date: Fri, 05 Sep 2025 10:55:09 +0000
-Message-ID: <439085.merged.1757069709@nixpkgs.nixlore.dev>
-In-Reply-To: <439085@nixpkgs.nixlore.dev>
-References: <439085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clickhouse: 25.7.5.34-stable -> 25.8.2.29-lts
+Date: Fri, 05 Sep 2025 10:55:46 +0000
+Message-ID: <439142.c3257941770@nixpkgs.nixlore.dev>
+In-Reply-To: <439142@nixpkgs.nixlore.dev>
+References: <439142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439085
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439142#issuecomment-3257941770
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b31fa95546e814ad94a042da566c5b7f68048fff.
+@philiptaron patch is now added via `fetchpatch`, thanks for the tip!
+@jpds I'll bump `lts` package separately and remove unnecessary leftovers.
