@@ -1,57 +1,83 @@
-From: "AgentElement" <AgentElement@users.noreply.github.com>
+From: "agentelement" <agentelement@agentelement.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rocmPackages: add gfx1151 to gpuTargets
-Date: Fri, 05 Sep 2025 08:36:17 +0000
-Message-ID: <440359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rocmPackages: add gfx1151 to gpuTargets
+Date: Fri, 05 Sep 2025 08:36:18 +0000
+Message-ID: <440359.patch.8873d34b3bba@nixpkgs.nixlore.dev>
+In-Reply-To: <440359@nixpkgs.nixlore.dev>
+References: <440359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440359/commits/8873d34b3bbafde6f42f1068060604968ff05d92
 X-GitHub-Login: AgentElement
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add support for the Strix Halo platform.
-
-The only addition here is the inclusion of gfx1151 to five rocm-modules nix files; the version of rocm that nix ships with already supports this hardware.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/rocm-modules/6/clr/default.nix            | 1 +
+ pkgs/development/rocm-modules/6/composable_kernel/base.nix | 1 +
+ pkgs/development/rocm-modules/6/default.nix                | 1 +
+ pkgs/development/rocm-modules/6/rocblas/default.nix        | 1 +
+ pkgs/development/rocm-modules/6/rocsolver/default.nix      | 1 +
+ 5 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440359
-base-commit: 4f7531da8984637233c05791cb6f33359b3ccc36
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index 566863dec35c..11a8cd244743 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -236,6 +236,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "1100"
+       "1101"
+       "1102"
++      "1151" # Strix Halo
+       "1200" # RX 9070
+       "1201" # RX 9070 XT
+     ] (target: "gfx${target}");
+diff --git a/pkgs/development/rocm-modules/6/composable_kernel/base.nix b/pkgs/development/rocm-modules/6/composable_kernel/base.nix
+index 251efb63946d..4964e4b02604 100644
+--- a/pkgs/development/rocm-modules/6/composable_kernel/base.nix
++++ b/pkgs/development/rocm-modules/6/composable_kernel/base.nix
+@@ -25,6 +25,7 @@
+       "gfx1100"
+       "gfx1101"
+       "gfx1102"
++      "gfx1151"
+       "gfx1200"
+       "gfx1201"
+     ]
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index a113ce0925ac..8f6893fc1823 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -497,6 +497,7 @@ outer
+     "gfx1100"
+     "gfx1101"
+     "gfx1102"
++    "gfx1151"
+   ];
+   gfx12 = scopeForArches [
+     "gfx1200"
+diff --git a/pkgs/development/rocm-modules/6/rocblas/default.nix b/pkgs/development/rocm-modules/6/rocblas/default.nix
+index 350e8bfc3fcf..b155bfebcc86 100644
+--- a/pkgs/development/rocm-modules/6/rocblas/default.nix
++++ b/pkgs/development/rocm-modules/6/rocblas/default.nix
+@@ -52,6 +52,7 @@
+       "gfx1100"
+       "gfx1101"
+       "gfx1102"
++      "gfx1151"
+       "gfx1200"
+       "gfx1201"
+     ]
+diff --git a/pkgs/development/rocm-modules/6/rocsolver/default.nix b/pkgs/development/rocm-modules/6/rocsolver/default.nix
+index b2f3764d2e0b..f5daea4de5db 100644
+--- a/pkgs/development/rocm-modules/6/rocsolver/default.nix
++++ b/pkgs/development/rocm-modules/6/rocsolver/default.nix
+@@ -27,6 +27,7 @@
+       "gfx1100"
+       "gfx1101"
+       "gfx1102"
++      "gfx1151"
+       "gfx1200"
+       "gfx1201"
+     ]
