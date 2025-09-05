@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-state-metrics: 2.16.0 -> 2.17.0
-Date: Fri, 05 Sep 2025 19:47:53 +0000
-Message-ID: <439251.c3259565194@nixpkgs.nixlore.dev>
-In-Reply-To: <439251@nixpkgs.nixlore.dev>
-References: <439251@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvpn
+Date: Fri, 05 Sep 2025 21:16:48 +0000
+Message-ID: <439299.c3259772337@nixpkgs.nixlore.dev>
+In-Reply-To: <439299@nixpkgs.nixlore.dev>
+References: <439299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439251#issuecomment-3259565194
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439299#issuecomment-3259772337
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+if you switch to nixpkgs-unstable instead of presumably nixos-unstable, does this still happen?
