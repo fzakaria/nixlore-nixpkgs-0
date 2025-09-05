@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] doxx: init at 0-unstable-2025-08-18
-Date: Fri, 05 Sep 2025 11:42:11 +0000
-Message-ID: <440399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yiyu
+Date: Fri, 05 Sep 2025 11:42:12 +0000
+Message-ID: <440399.patch.d55baf6a4954@nixpkgs.nixlore.dev>
+In-Reply-To: <440399@nixpkgs.nixlore.dev>
+References: <440399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440399/commits/d55baf6a495487bb9b295a69b5bd07e259138230
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #434616.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a370573342456896cfb393d89e2edb510a93fb5e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/440399
-base-commit: 94a37bd8dbde37d9fe2de3e050cbb826cb93fa5f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6a9a6b717480..20cb81b6c184 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27115,6 +27115,12 @@
+     github = "YisuiDenghua";
+     githubId = 102890144;
+   };
++  yiyu = {
++    email = "yiyuzhou19@gmail.com";
++    name = "Yiyu Zhou";
++    github = "yzhou216";
++    githubId = 50000936;
++  };
+   yl3dy = {
+     email = "aleksandr.kiselyov@gmail.com";
+     github = "yl3dy";
