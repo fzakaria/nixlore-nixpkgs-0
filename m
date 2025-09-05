@@ -1,55 +1,43 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ttfautohint: fix build on darwin
-Date: Fri, 05 Sep 2025 07:35:43 +0000
-Message-ID: <440348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ttfautohint: fix build on darwin
+Date: Fri, 05 Sep 2025 07:35:44 +0000
+Message-ID: <440348.patch.31d3212492fa@nixpkgs.nixlore.dev>
+In-Reply-To: <440348@nixpkgs.nixlore.dev>
+References: <440348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440348/commits/31d3212492fa37cba38ca32049621d3c1a5609f0
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix https://github.com/NixOS/nixpkgs/pull/439185#issuecomment-3257145128
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/misc/ttfautohint/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440348
-base-commit: d6b63672d7c9b6d9200c68fcbaaaec12ffb7d660
+diff --git a/pkgs/tools/misc/ttfautohint/default.nix b/pkgs/tools/misc/ttfautohint/default.nix
+index ae01868bb405..4b9c579ba8fc 100644
+--- a/pkgs/tools/misc/ttfautohint/default.nix
++++ b/pkgs/tools/misc/ttfautohint/default.nix
+@@ -25,18 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
+       echo "${finalAttrs.version}" > VERSION
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      echo '#define VERSION "${finalAttrs.version}"' > version
++      substituteInPlace configure --replace-fail "macx-g++" "macx-clang"
+     '';
+ 
+-  postAutoreconf = ''
+-    substituteInPlace configure --replace-fail "macx-g++" "macx-clang"
+-  '';
+-
+   nativeBuildInputs = [
+     pkg-config
+-    autoreconfHook
+     perl
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoreconfHook ]
+   ++ lib.optionals enableGUI [ libsForQt5.qt5.wrapQtAppsHook ];
+ 
+   buildInputs = [
