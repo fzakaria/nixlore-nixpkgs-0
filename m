@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyais: 2.13.1 -> 2.13.2
-Date: Fri, 05 Sep 2025 09:24:57 +0000
-Message-ID: <440369.patch.67021ef70348@nixpkgs.nixlore.dev>
-In-Reply-To: <440369@nixpkgs.nixlore.dev>
-References: <440369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.08.27.08.11.stable_04 -> 0.2025.09.03.08.11.stable_03
+Date: Fri, 05 Sep 2025 09:25:46 +0000
+Message-ID: <440361.c3257689173@nixpkgs.nixlore.dev>
+In-Reply-To: <440361@nixpkgs.nixlore.dev>
+References: <440361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440369/commits/67021ef70348ad01a41821db881aec6a72722ec7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440361#issuecomment-3257689173
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyais/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyais/default.nix b/pkgs/development/python-modules/pyais/default.nix
-index 9eba9db3c2fb..17ffd08d4aae 100644
---- a/pkgs/development/python-modules/pyais/default.nix
-+++ b/pkgs/development/python-modules/pyais/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyais";
--  version = "2.13.1";
-+  version = "2.13.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "M0r13n";
-     repo = "pyais";
-     tag = "v${version}";
--    hash = "sha256-T6ibxUt62oZ1obokdFIU9l0hmtCMnZzc/YOIK2QUcCE=";
-+    hash = "sha256-CLsUVARpyxOshvrHY+NoVi0HSvn1R02jDnMqn0sRGgM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440361`
+Commit: `a067290d64a210985493f6a51b32366260e5866c`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal
