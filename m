@@ -1,18 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ojsef39" <ojsef39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/lxd: fails to start VMs
-Date: Fri, 05 Sep 2025 12:24:39 +0000
-Message-ID: <440382.c3258170361@nixpkgs.nixlore.dev>
-In-Reply-To: <440382@nixpkgs.nixlore.dev>
-References: <440382@nixpkgs.nixlore.dev>
+Subject: Re: clang: not pulled from cache using nixos-unstable instead of nixpks-unstable
+Date: Fri, 05 Sep 2025 12:27:41 +0000
+Message-ID: <440352.c3258178636@nixpkgs.nixlore.dev>
+In-Reply-To: <440352@nixpkgs.nixlore.dev>
+References: <440352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440382#issuecomment-3258170361
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440352#issuecomment-3258178636
+X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d recommend a third option instead, which is use Incus. 
-The Incus project strives for multi distro support, so frequently merges patches for things like new qemu fixes even for LTS. 
+quick update, i just looked into nix-tree and there i can see 19.1.7 so ig it was copied from cache, interesting
 
-Trying to downgrade qemu may be non-trivial and could expose users to security issues if any occur in the older qemu.
+edit: i can confirm that this works by going back to nixos-unstable, then it will try to build it locally again. then again using nixpkgs-unstable works perfectly fine for some reason IF i disable podman/podman-compose (different issue ig)
