@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] teamviewer: 15.67.4 -> 15.69.4
-Date: Fri, 05 Sep 2025 18:18:29 +0000
-Message-ID: <440485.closed.1757096309@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 18:18:30 +0000
+Message-ID: <440485.reopened.1757096310@nixpkgs.nixlore.dev>
 In-Reply-To: <440485@nixpkgs.nixlore.dev>
 References: <440485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
