@@ -1,54 +1,38 @@
-From: "Nuxssss" <Nuxssss@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Add tunnels type for i2pd module
-Date: Fri, 05 Sep 2025 23:21:08 +0000
-Message-ID: <440540@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] mattermostLatest: 10.10.1 -> 10.11.1
+Date: Fri, 05 Sep 2025 23:21:09 +0000
+Message-ID: <440540.patch.0c88c0fa6bf7@nixpkgs.nixlore.dev>
+In-Reply-To: <440540@nixpkgs.nixlore.dev>
+References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/0c88c0fa6bf780ec9883f70002690b1db7030b32
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added options services.i2pd.outTunnels.\<name>.type and services.i2pd.inTunnels.\<name>.type in accordance with the i2pd documentation https://i2pd.readthedocs.io/en/latest/user-guide/tunnels/
-Previously, tunnel types were hardcoded; the previously hardcoded values are now the default.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit b8f4e2b88a75b098efb5b664d26c177a929139de)
 ---
+ pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440540
-base-commit: 1f642e9888c213af26dd21ea27bde10edc832a36
+diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
+index 69d2dcf29a24..21467244b2a9 100644
+--- a/pkgs/by-name/ma/mattermostLatest/package.nix
++++ b/pkgs/by-name/ma/mattermostLatest/package.nix
+@@ -11,10 +11,10 @@ mattermost.override {
+     # and make sure the version regex is up to date here.
+     # Ensure you also check ../mattermost/package.nix for ESR releases.
+     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
+-    version = "10.10.1";
+-    srcHash = "sha256-tPjwtbGzg1G9fWoo8UC82RLm2GOQhvtQiw4vXKxz2ww=";
+-    vendorHash = "sha256-hsTmqwISOln2YlMXNBXKu4iPwWsLEyoe5IIth9lYjbM=";
+-    npmDepsHash = "sha256-Uv2lqcz2AV/gJJFWSN5cSP7JYgnEJBXzexruKqNU7p4=";
++    version = "10.11.1";
++    srcHash = "sha256-iWznWqnsPDcq9hZqnPHCxqsOJESolVWDC6413hitFpk=";
++    vendorHash = "sha256-Lqa463LLy41aaRbrtJFclfOj55vLjK4pWFAFLzX3TJE=";
++    npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
+     lockfileOverlay = ''
+       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
+     '';
