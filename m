@@ -1,17 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deepdiff: 8.5.0 -> 8.6.1
-Date: Fri, 05 Sep 2025 10:22:11 +0000
-Message-ID: <440116.c3257852407@nixpkgs.nixlore.dev>
-In-Reply-To: <440116@nixpkgs.nixlore.dev>
-References: <440116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gitignore-parser: 0.1.12 -> 0.1.13
+Date: Fri, 05 Sep 2025 10:22:42 +0000
+Message-ID: <440275.r3188799749@nixpkgs.nixlore.dev>
+In-Reply-To: <440275@nixpkgs.nixlore.dev>
+References: <440275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440116#issuecomment-3257852407
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440275#pullrequestreview-3188799749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat This should be backported. Do you think I should bump the version to 8.6.1 or apply a patch to 8.4.3 (should apply cleanly)?
+Approved.
 
-PS: I'm the reporter of the vulnerability upstream
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
