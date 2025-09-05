@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.dosbox-pure: 0-unstable-2025-08-03 -> 0-unstable-2025-09-04
-Date: Fri, 05 Sep 2025 05:57:41 +0000
-Message-ID: <440329.patch.e58ee3645292@nixpkgs.nixlore.dev>
-In-Reply-To: <440329@nixpkgs.nixlore.dev>
-References: <440329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tome2: fix build (hash)
+Date: Fri, 05 Sep 2025 05:57:56 +0000
+Message-ID: <440330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440329/commits/e58ee36452929bc96bfe44cdc2f8b6ef47c9d939
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440330
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/dosbox-pure.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Resolves #440230
+just changes the hash
 
-diff --git a/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix b/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-index e66f399e6dd4..60fb722ef0c1 100644
---- a/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-+++ b/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "dosbox-pure";
--  version = "0-unstable-2025-08-03";
-+  version = "0-unstable-2025-09-04";
- 
-   src = fetchFromGitHub {
-     owner = "schellingb";
-     repo = "dosbox-pure";
--    rev = "935b33b892b55ab5e12a093795a6563af9eacb78";
--    hash = "sha256-19ehYyVOnYg3b1cvuznYn3zB9rhp2xULKhdFN/FKE4U=";
-+    rev = "a1c81ef494d2ac7a136b330edecbe855fb38b18a";
-+    hash = "sha256-jMJCEoSQi1svbXLyKc4+TRubw7zDpqeql0pstaLs7O4=";
-   };
- 
-   hardeningDisable = [ "format" ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440330
+base-commit: 5bdcc888361c30db87c2d99f7795ac2a91c9aa11
