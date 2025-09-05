@@ -1,37 +1,39 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] buildRebar3: copy src for use in mix deps
-Date: Fri, 05 Sep 2025 01:58:03 +0000
-Message-ID: <440298.patch.c05324bf11c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.cf-xarray: 0.10.9 -> 0.10.10
+Date: Fri, 05 Sep 2025 01:58:04 +0000
+Message-ID: <440298.patch.710a054fe333@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/c05324bf11c6c8c8f976538b34267a49676bae0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/710a054fe333e97e116e5fb2c1def6334034af44
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/build-rebar3.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/cf-xarray/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
-index 77b40461f80e..f59856953af4 100644
---- a/pkgs/development/beam-modules/build-rebar3.nix
-+++ b/pkgs/development/beam-modules/build-rebar3.nix
-@@ -89,6 +89,14 @@ let
-         ''
-         + postPatch;
+diff --git a/pkgs/development/python-modules/cf-xarray/default.nix b/pkgs/development/python-modules/cf-xarray/default.nix
+index d7d5638c63e3..b1072b4aca8c 100644
+--- a/pkgs/development/python-modules/cf-xarray/default.nix
++++ b/pkgs/development/python-modules/cf-xarray/default.nix
+@@ -24,14 +24,14 @@
  
-+        preConfigure = ''
-+          # Copy the source so it can be used by mix projects
-+          # do this before building to avoid build artifacts but after patching
-+          # to include any modifications
-+          mkdir -p $out/src
-+          cp -r "." "$out/src"
-+        '';
-+
-         buildPhase = ''
-           runHook preBuild
-           HOME=. rebar3 bare compile --paths "."
+ buildPythonPackage rec {
+   pname = "cf-xarray";
+-  version = "0.10.9";
++  version = "0.10.10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xarray-contrib";
+     repo = "cf-xarray";
+     tag = "v${version}";
+-    hash = "sha256-tYs+aZp/QbM166KNj4MjIjqS6LcuDCyXwghSoF5rj4M=";
++    hash = "sha256-t6b4Tog0BLk5y+wi3QH6IKLbJSKw5NkLa3kJRtSBKRs=";
+   };
+ 
+   build-system = [
