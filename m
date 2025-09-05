@@ -1,18 +1,15 @@
-From: "timholl" <timholl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/lxd: fails to start VMs
-Date: Fri, 05 Sep 2025 10:27:06 +0000
-Message-ID: <440382.c3257867049@nixpkgs.nixlore.dev>
-In-Reply-To: <440382@nixpkgs.nixlore.dev>
-References: <440382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.vectorchord: fix building with gcc.arch alderlake
+Date: Fri, 05 Sep 2025 10:27:20 +0000
+Message-ID: <440281.c3257867591@nixpkgs.nixlore.dev>
+In-Reply-To: <440281@nixpkgs.nixlore.dev>
+References: <440281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440382#issuecomment-3257867049
-X-GitHub-Login: timholl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440281#issuecomment-3257867591
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my limited understanding, possible options may be
-
-- Pin the QEMU version to the one that the LTS version is intended for and tested against (conceptually the best option?).
-- Ask the LXD maintainers to include [the fix](https://github.com/canonical/lxd/issues/15771) into their LTS and wait for the next release
+These were regular builds without any `gcc.arch` settings, so just confirming that nothing is broken for the plain config.
