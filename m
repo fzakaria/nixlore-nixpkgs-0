@@ -1,17 +1,19 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papeer: 0.8.4 -> 0.8.5
-Date: Fri, 05 Sep 2025 23:14:50 +0000
-Message-ID: <440502.r3191030147@nixpkgs.nixlore.dev>
-In-Reply-To: <440502@nixpkgs.nixlore.dev>
-References: <440502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
+Date: Fri, 05 Sep 2025 23:15:31 +0000
+Message-ID: <440534.rc2326215181@nixpkgs.nixlore.dev>
+In-Reply-To: <440534.r3191022053@nixpkgs.nixlore.dev>
+References: <440534@nixpkgs.nixlore.dev> <440534.r3191022053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440502#pullrequestreview-3191030147
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#discussion_r2326215181
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opencl-clang/llvm/clang/clang-at-least-16-LLVMgold-path.patch b/pkgs/by-name/op/opencl-clang/llvm/clang/clang-at-least-16-LLVMgold-path.patch
+> @@ -0,0 +1,14 @@
+> +diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Per the filename, this is only used for LLVM ≥ 16, so this is an unreferenced file.
