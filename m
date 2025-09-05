@@ -1,15 +1,27 @@
-From: "Nuxssss" <Nuxssss@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_[Backport_release-25.05]_nixos/glitchtip:_fix_s?= =?utf-8?q?ourcemap_uploads,_add_=E2=80=A6?=
-Date: Fri, 05 Sep 2025 23:22:20 +0000
-Message-ID: <440540.patch.c4b3f85ffb65@nixpkgs.nixlore.dev>
-In-Reply-To: <440540@nixpkgs.nixlore.dev>
-References: <440540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
+Date: Fri, 05 Sep 2025 23:22:21 +0000
+Message-ID: <440534.rc2326220803@nixpkgs.nixlore.dev>
+In-Reply-To: <440534.r3191022053@nixpkgs.nixlore.dev>
+References: <440534@nixpkgs.nixlore.dev> <440534.r3191022053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/c4b3f85ffb65c15b63560e84fbcae3f7eaa71e47
-X-GitHub-Login: Nuxssss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#discussion_r2326220803
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c4b3f85ffb65c15b63560e84fbcae3f7eaa71e47 is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/op/opencl-clang/llvm/compiler-rt/default.nix b/pkgs/by-name/op/opencl-clang/llvm/compiler-rt/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +
+> +    [
+> +      ./X86-support-extension.patch # Add support for i486 i586 i686 by reusing i386 config
+> +      # ld-wrapper dislikes `-rpath-link //nix/store`, so we normalize away the
+> +      # extra `/`.
+> +      ./normalize-var.patch
+> +      # Fix build on armv6l
+> +      ./armv6-no-ldrexd-strexd.patch
+
+Only relevant for ARMv6.
