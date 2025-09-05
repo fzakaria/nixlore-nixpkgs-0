@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-08-03 -> 0-unstable-2025-09-04
+Subject: Re: libuv: fails to build on aarch64-darwin
 Date: Fri, 05 Sep 2025 08:35:20 +0000
-Message-ID: <440329.merged.1757061320@nixpkgs.nixlore.dev>
-In-Reply-To: <440329@nixpkgs.nixlore.dev>
-References: <440329@nixpkgs.nixlore.dev>
+Message-ID: <440343.c3257537846@nixpkgs.nixlore.dev>
+In-Reply-To: <440343@nixpkgs.nixlore.dev>
+References: <440343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440329
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440343#issuecomment-3257537846
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa3fc4d2e81741ba659d9adaf5612700be828a58.
+> can't reproduce. what do your flake inputs look like?
+
+@fmbearmf, thanks for checking on your side.
+
+Please see https://github.com/sheeeng/nix to reproduce this issue.
+
+Also, reported to https://github.com/libuv/libuv/issues/4880.
