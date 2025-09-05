@@ -1,15 +1,15 @@
 From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Backport_to_Stable:_waybar_0.13.0_=E2=86=92_0.14.0?=
-Date: Fri, 05 Sep 2025 02:18:08 +0000
-Message-ID: <440195.c3256846744@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 02:18:52 +0000
+Message-ID: <440195.c3256847783@nixpkgs.nixlore.dev>
 In-Reply-To: <440195@nixpkgs.nixlore.dev>
 References: <440195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440195#issuecomment-3256846744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440195#issuecomment-3256847783
 X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added backport label to the update PR
+#440300
