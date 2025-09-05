@@ -1,55 +1,46 @@
-From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
+From: "scarlet-storm" <12461256+scarlet-storm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansible_2_{16,17}: fix build
-Date: Fri, 05 Sep 2025 05:10:48 +0000
-Message-ID: <440320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible_2_{16,17}: fix build
+Date: Fri, 05 Sep 2025 05:10:49 +0000
+Message-ID: <440320.patch.87f48c0d0930@nixpkgs.nixlore.dev>
+In-Reply-To: <440320@nixpkgs.nixlore.dev>
+References: <440320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440320/commits/87f48c0d09309333a123dcc4406f80d71825f0b6
 X-GitHub-Login: scarlet-storm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strict wheel dependency is not yet added for old ansible releases, hence substituteInPlace fails
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+strict wheel dependency is not present in older ansible releases,
+hence substituteInPlace fails
 ---
+ pkgs/development/python-modules/ansible/core.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440320
-base-commit: 31dd02fc7410cc97d71165d596f08d21bab7497f
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index db257a1a51db..bb46a3672f05 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -50,16 +50,11 @@ buildPythonPackage rec {
+     patchShebangs --build packaging/cli-doc/build.py
+ 
+     SETUPTOOLS_PATTERN='"setuptools[0-9 <>=.,]+"'
+-    PYPROJECT=$(cat pyproject.toml)
+-    if [[ "$PYPROJECT" =~ $SETUPTOOLS_PATTERN ]]; then
+-      echo "setuptools replace: ''${BASH_REMATCH[0]}"
+-      echo "''${PYPROJECT//''${BASH_REMATCH[0]}/'"setuptools"'}" > pyproject.toml
+-    else
+-      exit 2
+-    fi
+-
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "wheel == 0.45.1" wheel
++    WHEEL_PATTERN='"wheel[0-9 <>=.,]+"'
++    echo "Patching pyproject.toml"
++    # print replaced patterns to stdout
++    sed -r -i -e 's/'"$SETUPTOOLS_PATTERN"'/"setuptools"/w /dev/stdout' \
++      -e 's/'"$WHEEL_PATTERN"'/"wheel"/w /dev/stdout' pyproject.toml
+   '';
+ 
+   nativeBuildInputs = [
