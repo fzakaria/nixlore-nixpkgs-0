@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fiddler-everywhere: 7.2.0 -> 7.3.0
-Date: Fri, 05 Sep 2025 09:41:17 +0000
-Message-ID: <440375.patch.bfc8c0409534@nixpkgs.nixlore.dev>
-In-Reply-To: <440375@nixpkgs.nixlore.dev>
-References: <440375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-insta: 1.43.1 -> 1.43.2
+Date: Fri, 05 Sep 2025 09:41:21 +0000
+Message-ID: <440304.c3257731895@nixpkgs.nixlore.dev>
+In-Reply-To: <440304@nixpkgs.nixlore.dev>
+References: <440304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440375/commits/bfc8c0409534ad7f7170669716225497da4ecf63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440304#issuecomment-3257731895
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fiddler-everywhere/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/fiddler-everywhere/package.nix b/pkgs/by-name/fi/fiddler-everywhere/package.nix
-index ec334cb05ed2..bdfac5e09e92 100644
---- a/pkgs/by-name/fi/fiddler-everywhere/package.nix
-+++ b/pkgs/by-name/fi/fiddler-everywhere/package.nix
-@@ -8,11 +8,11 @@
- 
- let
-   pname = "fiddler-everywhere";
--  version = "7.2.0";
-+  version = "7.3.0";
- 
-   src = fetchurl {
-     url = "https://downloads.getfiddler.com/linux/fiddler-everywhere-${version}.AppImage";
--    hash = "sha256-Sv8xlyAas3NCRY5ZL1fOXuAG8PjP3ovm7Q7wWRq1jmU=";
-+    hash = "sha256-M1SMWtIdgYpC+cwrN8Z6T+7tj4y07hho3akuy9j/l98=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440304`
+Commit: `ec5f3b80902b638e6fba954123049f315ecd1324`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-insta
