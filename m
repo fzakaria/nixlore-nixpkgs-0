@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_editline:_1.17.1_=E2=86=92_1.17.1-unstable-2025?= =?utf-8?q?-05-24?=
-Date: Fri, 05 Sep 2025 16:51:42 +0000
-Message-ID: <440469.reopened.1757091102@nixpkgs.nixlore.dev>
-In-Reply-To: <440469@nixpkgs.nixlore.dev>
-References: <440469@nixpkgs.nixlore.dev>
+Subject: Re: zed-editor: Required dependency package-version-server not installed
+Date: Fri, 05 Sep 2025 16:52:01 +0000
+Message-ID: <440455.c3259092887@nixpkgs.nixlore.dev>
+In-Reply-To: <440455@nixpkgs.nixlore.dev>
+References: <440455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440455#issuecomment-3259092887
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Somewhat a duplicate of https://github.com/NixOS/nixpkgs/issues/421750 although it concerns a different language server
