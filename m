@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nss: 3.114 -> 3.114.1; 3.115 -> 3.115.1
-Date: Fri, 05 Sep 2025 06:07:10 +0000
-Message-ID: <436911.c3257176770@nixpkgs.nixlore.dev>
-In-Reply-To: <436911@nixpkgs.nixlore.dev>
-References: <436911@nixpkgs.nixlore.dev>
+Subject: Re: postgresql.pg_config: sysconfdir not pointing at NixOS configuration's postgresql.conf
+Date: Fri, 05 Sep 2025 06:33:47 +0000
+Message-ID: <436992.c3257230309@nixpkgs.nixlore.dev>
+In-Reply-To: <436992@nixpkgs.nixlore.dev>
+References: <436992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436911#issuecomment-3257176770
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436992#issuecomment-3257230309
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440333
+> TL;DR: you have to separately add the `postgresql.pg_config` package. Some of the rationale for this is described in the ticket.
+
+Yeah, that's a different issue. OP already did it correctly, as you can see from their code snippet - they are using `.pg_config`. This issue is about the value of `sysconfdir`.
