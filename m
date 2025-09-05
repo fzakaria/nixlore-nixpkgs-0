@@ -1,35 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cheating-daddy: init at 0.4
-Date: Fri, 05 Sep 2025 07:02:17 +0000
-Message-ID: <440341.c3257289020@nixpkgs.nixlore.dev>
-In-Reply-To: <440341@nixpkgs.nixlore.dev>
-References: <440341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dynaconf: Fix spurious check failures
+Date: Fri, 05 Sep 2025 07:08:23 +0000
+Message-ID: <440338.r3188249730@nixpkgs.nixlore.dev>
+In-Reply-To: <440338@nixpkgs.nixlore.dev>
+References: <440338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440341#issuecomment-3257289020
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440338#pullrequestreview-3188249730
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440341`
-Commit: `60c5585cd16490dc717b59384dbfadf219e24297`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cheating-daddy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cheating-daddy
+Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
