@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbootxyz-efi: 2.0.82 -> 2.0.87; modernize
-Date: Fri, 05 Sep 2025 16:01:23 +0000
-Message-ID: <428898.merged.1757088083@nixpkgs.nixlore.dev>
-In-Reply-To: <428898@nixpkgs.nixlore.dev>
-References: <428898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.18.7 -> 2.19.0
+Date: Fri, 05 Sep 2025 19:57:49 +0000
+Message-ID: <428656.c3259590718@nixpkgs.nixlore.dev>
+In-Reply-To: <428656@nixpkgs.nixlore.dev>
+References: <428656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428898
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428656#issuecomment-3259590718
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e4f63a7bc01927d44d538e32da0c0ec4dab5512.
+Closing here, as https://github.com/NixOS/nixpkgs/pull/435368 superseeded it already.
