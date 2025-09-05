@@ -2,14 +2,14 @@ From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jira-cli-go: 1.6.0 -> 1.7.0
 Date: Fri, 05 Sep 2025 19:18:15 +0000
-Message-ID: <440461.c3259477625@nixpkgs.nixlore.dev>
+Message-ID: <440461.closed.1757099895@nixpkgs.nixlore.dev>
 In-Reply-To: <440461@nixpkgs.nixlore.dev>
 References: <440461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440461#issuecomment-3259477625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440461
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/440392
+Closed without merging.
