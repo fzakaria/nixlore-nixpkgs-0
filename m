@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] docker: replace `util-linux` with `util-linuxMinimal`, refactor
-Date: Fri, 05 Sep 2025 19:34:16 +0000
-Message-ID: <439786.merged.1757100856@nixpkgs.nixlore.dev>
-In-Reply-To: <439786@nixpkgs.nixlore.dev>
-References: <439786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stamina: fix build, add missing test dependency
+Date: Fri, 05 Sep 2025 19:34:44 +0000
+Message-ID: <439866.c3259523342@nixpkgs.nixlore.dev>
+In-Reply-To: <439866@nixpkgs.nixlore.dev>
+References: <439866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439786
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439866#issuecomment-3259523342
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43cf20f03201b836aee825ed60bdd0e4675ac457.
+https://github.com/NixOS/nixpkgs/pull/439826
