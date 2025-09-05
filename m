@@ -1,69 +1,43 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doxx: init at 0-unstable-2025-08-18 (#434616)
-Date: Fri, 05 Sep 2025 11:42:13 +0000
-Message-ID: <440399.patch.3666c4d261a1@nixpkgs.nixlore.dev>
-In-Reply-To: <440399@nixpkgs.nixlore.dev>
-References: <440399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc865Binary: drop
+Date: Fri, 05 Sep 2025 11:47:37 +0000
+Message-ID: <440400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440399/commits/3666c4d261a1d950a6129d333d6e18bcea8fda66
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440400
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: kirillrdy <kirillrdy@gmail.com>
-(cherry picked from commit c9a3a473d50be544ab2496d87daab916fb2d35ca)
----
- pkgs/by-name/do/doxx/package.nix | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/do/doxx/package.nix
+This was used for bootstrapping GHC on powerpc64le, but it's unclear whether that actually still works. It makes no sense to pretend to support it, when it's most likely broken, but we can't even verify.
 
-diff --git a/pkgs/by-name/do/doxx/package.nix b/pkgs/by-name/do/doxx/package.nix
-new file mode 100644
-index 000000000000..d9d25fa6824f
---- /dev/null
-+++ b/pkgs/by-name/do/doxx/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "doxx";
-+  version = "0-unstable-2025-08-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "bgreenwell";
-+    repo = "doxx";
-+    rev = "5c957470de1fa937cf96cd847286e2d3ee37cbee";
-+    hash = "sha256-ZCvb8FnGdpzEDqYCIFjg+hiO3OZNnZ2+dSDVLx+crTU=";
-+  };
-+
-+  cargoHash = "sha256-1i+IAQc55HYrqJm3Hx0frphSQp7jYGa6i0eOvHVMdCI=";
-+
-+  postInstall = ''
-+    rm $out/bin/generate_test_docs
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal document viewer for .docx files";
-+    longDescription = ''
-+      `doxx` is a lightning-fast, terminal-native document viewer for
-+      Microsoft Word files. Built with Rust for performance and
-+      reliability, it brings Word documents to your command line with
-+      beautiful rendering, smart table support, and powerful export
-+      capabilities.
-+    '';
-+    homepage = "https://github.com/bgreenwell/doxx";
-+    changelog = "https://github.com/bgreenwell/doxx/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "doxx";
-+  };
-+})
+Also the bootstrap chain will be broken once we drop GHC 8.10.7, so we might as well drop the whole thing.
+
+Discussed in https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323103456
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440400
+base-commit: a3f5d83229c23047905ee63df774b46ae31bedfd
