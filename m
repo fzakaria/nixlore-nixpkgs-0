@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikita Pedorich" <pedorich.n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] ghostfolio: 2.221.0 -> 2.222.0
-Date: Fri, 05 Sep 2025 01:57:48 +0000
-Message-ID: <440298.patch.b2787e134dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] nixos/n8n: add package option
+Date: Fri, 05 Sep 2025 01:57:49 +0000
+Message-ID: <440298.patch.eed3706aa7c7@nixpkgs.nixlore.dev>
 In-Reply-To: <440298@nixpkgs.nixlore.dev>
 References: <440298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/b2787e134dbb207b5e8973f63e991fb4e7704e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298/commits/eed3706aa7c780557974796ccc1df73200f13fd1
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/n8n.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 708ee6f12bbb..e06c6b78197a 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
+index 60c4e1cfd3f7..e54d9c19f745 100644
+--- a/nixos/modules/services/misc/n8n.nix
++++ b/nixos/modules/services/misc/n8n.nix
+@@ -20,6 +20,8 @@ in
+   options.services.n8n = {
+     enable = lib.mkEnableOption "n8n server";
  
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.221.0";
-+  version = "2.222.0";
++    package = lib.mkPackageOption pkgs "n8n" { };
++
+     openFirewall = lib.mkOption {
+       type = lib.types.bool;
+       default = false;
+@@ -89,7 +91,7 @@ in
+       };
+       serviceConfig = {
+         Type = "simple";
+-        ExecStart = "${pkgs.n8n}/bin/n8n";
++        ExecStart = lib.getExe cfg.package;
+         Restart = "on-failure";
+         StateDirectory = "n8n";
  
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-hcFzcaa8SpwecyPeDbKE2/hnANUFP4EiUzJCs5Ybkyc=";
-+    hash = "sha256-pMkmjGRdJjkEDMf9k7QqYIwkUX9LaeovQYG2i+vmOtE=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-fzY/gf65u5iQe/J+7p46lSp4uAEZ21nr+L0OB9GyWxk=";
-+  npmDepsHash = "sha256-7Xf3Yn4fC+Jjc/UFu+cg9cVwiYK/VMasZwPOIJu771o=";
- 
-   nativeBuildInputs = [
-     prisma
