@@ -1,71 +1,17 @@
-From: "Cobalt" <cobalt@cobalt.rocks>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squid: 7.0.1 -> 7.1
-Date: Fri, 05 Sep 2025 14:54:21 +0000
-Message-ID: <440445.patch.e9b46252cadc@nixpkgs.nixlore.dev>
-In-Reply-To: <440445@nixpkgs.nixlore.dev>
-References: <440445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 1.14.1 -> 1.15.0
+Date: Fri, 05 Sep 2025 14:54:36 +0000
+Message-ID: <440427.rc2325326216@nixpkgs.nixlore.dev>
+In-Reply-To: <440427@nixpkgs.nixlore.dev>
+References: <440427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440445/commits/e9b46252cadc2b47fa0db3f8c7850c18d0515cdd
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440427#discussion_r2325326216
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please refer to
-https://github.com/squid-cache/squid/releases/tag/SQUID_7_1 for the full
-changelog
----
- pkgs/by-name/sq/squid/package.nix | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/by-name/sq/squid/package.nix b/pkgs/by-name/sq/squid/package.nix
-index 56bb9d698eb8..7d33a4abff0d 100644
---- a/pkgs/by-name/sq/squid/package.nix
-+++ b/pkgs/by-name/sq/squid/package.nix
-@@ -17,16 +17,15 @@
-   ipv6 ? true,
-   nixosTests,
- }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "squid";
--  version = "7.0.1";
-+  version = "7.1";
- 
-   src = fetchurl {
-     url = "https://github.com/squid-cache/squid/releases/download/SQUID_${
-       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-     }/squid-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Bw3Y5iGtItRdcAYF6xnSysG2zae3PwTzRXjTw/2N35s=";
-+    hash = "sha256-djtaeFYc7cTkdjT6QrjmuNRsh8lJoVG056wjltL5feo=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -81,17 +80,16 @@ stdenv.mkDerivation (finalAttrs: {
-     cd test-suite/
-   '';
- 
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/bin $out/libexec $out/etc $out/share
-+  # exit from test-suite/ dir back to src root for correct makefile
-+  postCheck = ''
-     cd ..
--    cp src/squid $out/bin
--    cp src/unlinkd $out/libexec
--    cp src/mime.conf.default $out/etc/mime.conf
--    cp src/log/file/log_file_daemon $out/libexec
--    cp -r icons $out/share
--    cp -r errors $out/share
--    runHook postInstall
-+  '';
-+
-+  # remove unusual nixos paths (pre-made /var dirs, config grammar) and rename sbin output
-+  postInstall = ''
-+    rm -r $out/var
-+    rm $out/share/mib.txt
-+    mv $out/sbin $out/bin
-   '';
- 
-   passthru.tests.squid = nixosTests.squid;
+this commit should be made in a separate PR since it is unrelated to this one
