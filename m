@@ -1,17 +1,17 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvpn
-Date: Fri, 05 Sep 2025 04:52:43 +0000
-Message-ID: <439299.c3257060171@nixpkgs.nixlore.dev>
-In-Reply-To: <439299@nixpkgs.nixlore.dev>
-References: <439299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 143.0b2 -> 143.0b7
+Date: Fri, 05 Sep 2025 05:43:18 +0000
+Message-ID: <439486.c3257139049@nixpkgs.nixlore.dev>
+In-Reply-To: <439486@nixpkgs.nixlore.dev>
+References: <439486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439299#issuecomment-3257060171
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439486#issuecomment-3257139049
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it's coming from this? https://github.com/ymatsiuk/awsvpnclient/blob/main/openvpn.nix#L5
+> ERROR: Requested 'nss >= 3.115.1' but version of NSS is 3.115.0
 
-i thought it was that too, but it builds just fine even when overriding the nixpkgs input. it could still be that though.
+https://hydra.nixos.org/build/306687828/nixlog/1/tail
