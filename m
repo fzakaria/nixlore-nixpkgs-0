@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
-Date: Fri, 05 Sep 2025 07:47:23 +0000
-Message-ID: <440271.c3257403515@nixpkgs.nixlore.dev>
-In-Reply-To: <440271@nixpkgs.nixlore.dev>
-References: <440271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ckzg: 2.1.1 -> 2.1.2
+Date: Fri, 05 Sep 2025 07:52:51 +0000
+Message-ID: <440263.r3188364276@nixpkgs.nixlore.dev>
+In-Reply-To: <440263@nixpkgs.nixlore.dev>
+References: <440263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#issuecomment-3257403515
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440263#pullrequestreview-3188364276
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should target `haskell-updates` with this, even though that means it might take a tad longer. That's because otherwise we will have to resolve the conflicts with #439323, #422342 and #381265 much later, when merging between haskell-updates and staging etc. That's assuming that the current staging cycle will still take a while due to x86_64-darwin rebuilds - and then we're off to another round of staging-25.05 - so before this would get to us via staging, it would still take a few weeks.
+Approved.
+
+Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>
