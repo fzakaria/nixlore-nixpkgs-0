@@ -1,53 +1,27 @@
-From: "Max Koon" <22125083+k2on@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakapi: 1.14.1 -> 1.15.0
-Date: Fri, 05 Sep 2025 13:50:23 +0000
-Message-ID: <440427.patch.6febf91f11fd@nixpkgs.nixlore.dev>
-In-Reply-To: <440427@nixpkgs.nixlore.dev>
-References: <440427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flux-build: init at 3.0.10
+Date: Fri, 05 Sep 2025 13:56:49 +0000
+Message-ID: <440282.rc2325178077@nixpkgs.nixlore.dev>
+In-Reply-To: <440282.patch.95d4c6bc0b9b@nixpkgs.nixlore.dev>
+References: <440282@nixpkgs.nixlore.dev> <440282.patch.95d4c6bc0b9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440427/commits/6febf91f11fd424d60a52f0eac5bd324f1298279
-X-GitHub-Login: k2on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440282#discussion_r2325178077
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wakapi/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/fl/flux-build/package.nix b/pkgs/by-name/fl/flux-build/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    homepage = "https://github.com/DoodleScheduling/flux-build";
+> +    license = lib.licenses.asl20;
+> +    changelog = "https://github.com/DoodleScheduling/flux-build/releases/tag/v${finalAttrs.version}";
+> +    mainProgram = "flux-build";
+> +    maintainers = with lib.maintainers; [ MNThomson ];
+> +    platforms = lib.platforms.unix;
+> +  };
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/by-name/wa/wakapi/package.nix b/pkgs/by-name/wa/wakapi/package.nix
-index dc15445ed5ef..aa9e12607053 100644
---- a/pkgs/by-name/wa/wakapi/package.nix
-+++ b/pkgs/by-name/wa/wakapi/package.nix
-@@ -1,14 +1,14 @@
- {
-   lib,
--  buildGoModule,
-+  buildGoLatestModule,
-   fetchFromGitHub,
-   nixosTests,
-   nix-update-script,
- }:
- let
--  version = "2.14.1";
-+  version = "2.15.0";
- in
--buildGoModule {
-+buildGoLatestModule {
-   pname = "wakapi";
-   inherit version;
- 
-@@ -16,10 +16,10 @@ buildGoModule {
-     owner = "muety";
-     repo = "wakapi";
-     tag = version;
--    hash = "sha256-ujHrb9yXUbUYB0JGftrdTfEeFakgwGJ7EH6e1KnyrnI=";
-+    hash = "sha256-tRLZV8vZEvPq5hsUhj5h3AtSGvYXm1SXc+w3CRZFIRU=";
-   };
- 
--  vendorHash = "sha256-eaaU8vqTpgtSSfaaFDg4Bo06lTjvqLkVuidkq25tjb4=";
-+  vendorHash = "sha256-912x6LwitYXdjWpP75Xoc56JXadeLQZuESSyLoaJcU0=";
- 
-   # Not a go module required by the project, contains development utilities
-   excludedPackages = [ "scripts" ];
+`passthru`s are normally put right above `meta`
