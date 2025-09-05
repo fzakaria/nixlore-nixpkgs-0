@@ -1,59 +1,98 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] installShellFiles: Add elvish support to installShellCompletion
-Date: Fri, 05 Sep 2025 14:38:04 +0000
-Message-ID: <440440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] installShellFiles: Add elvish support to installShellCompletion
+Date: Fri, 05 Sep 2025 14:38:05 +0000
+Message-ID: <440440.patch.4285dd1981b5@nixpkgs.nixlore.dev>
+In-Reply-To: <440440@nixpkgs.nixlore.dev>
+References: <440440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440440/commits/4285dd1981b5186e2512586cd3ec5410e05fd6f4
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Opening this PR to get the conversation going on #384084 for elvish.
-
-Unfortunately I couldn't find documentation on what the standard directory is to package completions for elvish, hence I settled on `$out/share/elvish/completions`. Feel free to bikeshed on this choice (we'll need to make the same one for most missing shells...).
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 There is no standard path for completions with that shell, hence I
 settled on using `$out/share/elvish/completions` as it "looks right".
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/440440
-base-commit: b285f888ebae45bd00ef87f09d2b32b2536a9f8d
+ pkgs/by-name/in/installShellFiles/setup-hook.sh | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/in/installShellFiles/setup-hook.sh b/pkgs/by-name/in/installShellFiles/setup-hook.sh
+index 7835e320b6cb..e89e64a828e4 100644
+--- a/pkgs/by-name/in/installShellFiles/setup-hook.sh
++++ b/pkgs/by-name/in/installShellFiles/setup-hook.sh
+@@ -103,9 +103,9 @@ installManPage() {
+ # installShellCompletion [--cmd <name>] ([--bash|--fish|--zsh] [--name <name>] <path>)...
+ #
+ # Each path is installed into the appropriate directory for shell completions for the given shell.
+-# If one of `--bash`, `--fish`, `--zsh`, or `--nushell` is given the path is assumed to belong to
+-# that shell. Otherwise the file extension will be examined to pick a shell. If the shell is
+-# unknown a warning will be logged and the command will return a non-zero status code after
++# If one of `--bash`, `--fish`, `--zsh`, `--elvish`, or `--nushell` is given the path is assumed
++# to belong to that shell. Otherwise the file extension will be examined to pick a shell. If the
++# shell is unknown a warning will be logged and the command will return a non-zero status code after
+ # processing any remaining paths. Any of the shell flags will affect all subsequent paths (unless
+ # another shell flag is given).
+ #
+@@ -135,6 +135,7 @@ installManPage() {
+ # renaming is involved:
+ #
+ #   installShellCompletion --bash --name foobar.bash share/completions.bash
++#   installShellCompletion --elvish --name foobar share/completions.elv
+ #   installShellCompletion --fish --name foobar.fish share/completions.fish
+ #   installShellCompletion --nushell --name foobar share/completions.nu
+ #   installShellCompletion --zsh --name _foobar share/completions.zsh
+@@ -143,8 +144,9 @@ installManPage() {
+ #
+ #   installShellCompletion --cmd foobar \
+ #     --bash <($out/bin/foobar --bash-completion) \
++#     --elvish <($out/bin/foobar --elvish-completion) \
+ #     --fish <($out/bin/foobar --fish-completion) \
+-#     --nushell <($out/bin/foobar --nushell-completion)
++#     --nushell <($out/bin/foobar --nushell-completion) \
+ #     --zsh <($out/bin/foobar --zsh-completion)
+ #
+ # If any argument is `--` the remaining arguments will be treated as paths.
+@@ -154,7 +156,7 @@ installShellCompletion() {
+         # Parse arguments
+         if (( parseArgs )); then
+             case "$arg" in
+-            --bash|--fish|--zsh|--nushell)
++            --bash|--elvish|--fish|--zsh|--nushell)
+                 shell=${arg#--}
+                 continue;;
+             --name)
+@@ -200,7 +202,7 @@ installShellCompletion() {
+         elif [[ -p "$arg" ]]; then
+             # this is a named fd or fifo
+             if [[ -z "$curShell" ]]; then
+-                nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --bash, --fish, --zsh, or --nushell"
++                nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --bash, --fish, --zsh, --elvish, or --nushell"
+                 return 1
+             elif [[ -z "$name" && -z "$cmdname" ]]; then
+                 nixErrorLog "${FUNCNAME[0]}: named pipe requires one of --cmd or --name"
+@@ -214,6 +216,7 @@ installShellCompletion() {
+                 # auto-detect the shell
+                 case "$argbase" in
+                 ?*.bash) curShell=bash;;
++                ?*.elv) curShell=elvish;;
+                 ?*.fish) curShell=fish;;
+                 ?*.nu) curShell=nushell;;
+                 ?*.zsh) curShell=zsh;;
+@@ -237,6 +240,7 @@ installShellCompletion() {
+         elif [[ -n "$cmdname" ]]; then
+             case "$curShell" in
+             bash|fish) outName=$cmdname.$curShell;;
++            elvish) outName=$cmdname.elv;;
+             nushell) outName=$cmdname.nu;;
+             zsh) outName=_$cmdname;;
+             *)
+@@ -248,6 +252,7 @@ installShellCompletion() {
+         local sharePath
+         case "$curShell" in
+         bash) sharePath=bash-completion/completions;;
++        elvish) sharePath=elvish/completions;;
+         fish) sharePath=fish/vendor_completions.d;;
+         nushell) sharePath=nushell/vendor/autoload;;
+         zsh)
