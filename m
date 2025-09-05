@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 2.1.1 -> 2.2.2
-Date: Thu, 04 Sep 2025 21:10:34 +0000
-Message-ID: <438766.c3255692272@nixpkgs.nixlore.dev>
-In-Reply-To: <438766@nixpkgs.nixlore.dev>
-References: <438766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ncps: 0.2.0 -> 0.3.0 with checkPhase fixes
+Date: Fri, 05 Sep 2025 01:00:37 +0000
+Message-ID: <438680.c3256639576@nixpkgs.nixlore.dev>
+In-Reply-To: <438680@nixpkgs.nixlore.dev>
+References: <438680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438766#issuecomment-3255692272
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438680#issuecomment-3256639576
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mise appears to be a regression from master
+@sokai yes eventually; I wanted to use it few more days myself to ensure it won't break existing installations. Plus, I was hoping to get #438684 out as well.
