@@ -1,22 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Fri, 05 Sep 2025 20:51:31 +0000
-Message-ID: <440273.rc2326027365@nixpkgs.nixlore.dev>
-In-Reply-To: <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev> <440273.patch.2dac87bbdecf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] teamviewer: 15.67.4 -> 15.69.4
+Date: Fri, 05 Sep 2025 20:57:51 +0000
+Message-ID: <440485.c3259728950@nixpkgs.nixlore.dev>
+In-Reply-To: <440485@nixpkgs.nixlore.dev>
+References: <440485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2326027365
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440485#issuecomment-3259728950
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-> @@ -19,47 +19,35 @@
->  stdenv.mkDerivation (
->    finalAttrs:
->    let
-> +    # TODO: Is this still relevant?
-
-probably not
+Thanks
