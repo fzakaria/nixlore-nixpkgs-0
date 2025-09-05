@@ -1,27 +1,54 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Nuxssss" <Nuxssss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
-Date: Fri, 05 Sep 2025 23:24:19 +0000
-Message-ID: <440534.rc2326222317@nixpkgs.nixlore.dev>
-In-Reply-To: <440534.r3191022053@nixpkgs.nixlore.dev>
-References: <440534@nixpkgs.nixlore.dev> <440534.r3191022053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/i2pd: add tunnel type options
+Date: Fri, 05 Sep 2025 23:25:53 +0000
+Message-ID: <440542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#discussion_r2326222317
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440542
+X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencl-clang/llvm/compiler-rt/default.nix b/pkgs/by-name/op/opencl-clang/llvm/compiler-rt/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    "out"
-> +    "dev"
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace cmake/builtin-config-ix.cmake \
-> +      --replace-fail 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-> +  '';
+Added options services.i2pd.outTunnels.<name>.type and services.i2pd.inTunnels.<name>.type in accordance with the i2pd documentation https://i2pd.readthedocs.io/en/latest/user-guide/tunnels/
+Previously, tunnel types were hardcoded; the previously hardcoded values are now the default.
 
-Only relevant for 32‐bit x86.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440542
+base-commit: 2e5124eae518805236ecae1c73951ad1063c782a
