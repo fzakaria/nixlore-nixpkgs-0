@@ -1,19 +1,17 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
-Date: Fri, 05 Sep 2025 16:24:38 +0000
-Message-ID: <439994.c3258949876@nixpkgs.nixlore.dev>
-In-Reply-To: <439994@nixpkgs.nixlore.dev>
-References: <439994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpaw: fix darwin build
+Date: Fri, 05 Sep 2025 16:42:59 +0000
+Message-ID: <439784.c3259019570@nixpkgs.nixlore.dev>
+In-Reply-To: <439784@nixpkgs.nixlore.dev>
+References: <439784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994#issuecomment-3258949876
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439784#issuecomment-3259019570
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to do the same for chaotic-nyx, but also found out that deno-only projects cannot really get vendored
+> We should see the results shortly actually. Once we confirm that the `x86_64-linux` and `aarch64-linux` builds are working I can just rerun the `*-darwin` builds so that we have a faster loop. Not perfect but its the best we can do without a mac unfortunately.
 
-There _is_ https://github.com/NixOS/nixpkgs/pull/419255 .. but even with that merged it would be still unfeasible to build at least Floorp from source. They put together a really complicated build flow with 12.x, and we'd basically have to completely NIH and somehow fit it into the Nix model.
-
-Anyway - thanks for the review! I took the liberty to take your jq script and accomodate the darwin universal bundle a bit better (so that we can just directly use it with `stdenv.hostPlatform.system` on the nix side), hope you don't mind :+1:
+When I was in school, we had to wait hours for the printouts to come back. ;) Makes you really good at debugging, though.
