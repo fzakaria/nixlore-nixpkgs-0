@@ -1,18 +1,17 @@
-From: "BigGold1310" <BigGold1310@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.38.5 -> 1.41.2
-Date: Fri, 05 Sep 2025 06:34:27 +0000
-Message-ID: <440179.c3257231415@nixpkgs.nixlore.dev>
-In-Reply-To: <440179@nixpkgs.nixlore.dev>
-References: <440179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 4.0.47 -> 4.2.6
+Date: Fri, 05 Sep 2025 06:35:27 +0000
+Message-ID: <440244.r3188169708@nixpkgs.nixlore.dev>
+In-Reply-To: <440244@nixpkgs.nixlore.dev>
+References: <440244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440179#issuecomment-3257231415
-X-GitHub-Login: BigGold1310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440244#pullrequestreview-3188169708
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered & @dtomvan Thank you for the inputs and pointing me to the right direction to solve the issue. I propose that we update with this PR to 1.39.4 and I will create a new one to update from 1.39.4 to 1.40.1.
-Would that work for you?
+Approved.
 
-@flemzord Would that work for you as well?
+Reviewed-by: datafoo <datafoo@users.noreply.github.com>
