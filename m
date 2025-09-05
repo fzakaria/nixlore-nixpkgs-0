@@ -1,22 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs-macport: 29.4 -> 30.2
-Date: Fri, 05 Sep 2025 04:56:07 +0000
-Message-ID: <440245.r3187981532@nixpkgs.nixlore.dev>
-In-Reply-To: <440245@nixpkgs.nixlore.dev>
-References: <440245@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: assimp (on zen5)
+Date: Fri, 05 Sep 2025 04:56:15 +0000
+Message-ID: <440270.c3257064510@nixpkgs.nixlore.dev>
+In-Reply-To: <440270@nixpkgs.nixlore.dev>
+References: <440270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440245#pullrequestreview-3187981532
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440270#issuecomment-3257064510
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should add a release note entry due to breaking changes between 29 and 30.
+the fact that it's failing on a matrix test indicates that it's likely a compiler bug, considering znver5's optimizations are mostly to do with vector instructions. 
 
----
+```
+TEST_F(AssimpAPITest_aiMatrix3x3, aiMatrix3FromToTest) {
+    // Use predetermined vectors to prevent running into division by zero.
+    const auto from = aiVector3D(1,2,1).Normalize(), to = aiVector3D(-1,1,1).Normalize();
+    aiMatrix3x3::FromToMatrix(from, to, result_cpp);
+    aiMatrix3FromTo(&result_c, &from, &to);
+    EXPECT_EQ(result_cpp, result_c);
+}
+```
 
-Note for `emacs-macport` users:
-- Please consider becoming its maintainers.  It has no maintainers currently.
-- Please review or/and test this PR.
-- Do you think it is a good idea to move to this fork?
+i'd wager this is an upstream or gcc bug.
