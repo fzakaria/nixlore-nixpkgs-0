@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zipline: 4.2.3 -> 4.3.0
-Date: Fri, 05 Sep 2025 19:31:27 +0000
-Message-ID: <440500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zipline: 4.2.3 -> 4.3.0
+Date: Fri, 05 Sep 2025 19:31:28 +0000
+Message-ID: <440500.patch.ccb4d54897ab@nixpkgs.nixlore.dev>
+In-Reply-To: <440500@nixpkgs.nixlore.dev>
+References: <440500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440500/commits/ccb4d54897ab5d4940801e35c57b558b8696705d
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/diced/zipline/releases/tag/v4.3.0
 Diff: https://github.com/diced/zipline/compare/v4.2.3...v4.3.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/zi/zipline/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440500
-base-commit: 62e115e96d0591b18bd15d86894de1076d6c0f71
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index c215bfe4dbab..8ae1bd49ffe2 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -5,6 +5,7 @@
+   pnpm_10,
+   nodejs_24,
+   makeWrapper,
++  prisma,
+   prisma-engines,
+   ffmpeg,
+   openssl,
+@@ -48,13 +49,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zipline";
+-  version = "4.2.3";
++  version = "4.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "diced";
+     repo = "zipline";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WyL/ItY/hvmBDRBB063QAIATPT51bPChkFKH7i32sz0=";
++    hash = "sha256-/UNSAvXfVeybFGFFQaVklAbKGT64pa37DmUilzo5ss4=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git_head
+@@ -62,10 +63,15 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/lib/db/migration/index.ts \
++      --replace-fail "pnpm prisma" ${lib.getExe' prisma "prisma"}
++  '';
++
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    fetcherVersion = 1;
+-    hash = "sha256-LDLcde+p0wjy1BddiNxJwFLS/7O9jGpMNapojZIipeA=";
++    fetcherVersion = 2;
++    hash = "sha256-TCbtaxc8AEpFhaHpK+NIrLPR6dQ+iFIEfEfwKob61yI=";
+   };
+ 
+   buildInputs = [
+@@ -106,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir -p $out/{bin,share/zipline}
+ 
+-    cp -r build generated node_modules prisma .next mimes.json code.json package.json $out/share/zipline
++    cp -r build node_modules prisma mimes.json code.json package.json $out/share/zipline
+ 
+     mkBin() {
+       makeWrapper ${lib.getExe nodejs_24} "$out/bin/$1" \
