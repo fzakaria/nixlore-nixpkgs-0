@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.2.0esr -> 140.2.1esr
-Date: Fri, 05 Sep 2025 03:42:25 +0000
-Message-ID: <440139.c3256972262@nixpkgs.nixlore.dev>
-In-Reply-To: <440139@nixpkgs.nixlore.dev>
-References: <440139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-macport: 29.4 -> 30.2
+Date: Fri, 05 Sep 2025 04:56:07 +0000
+Message-ID: <440245.r3187981532@nixpkgs.nixlore.dev>
+In-Reply-To: <440245@nixpkgs.nixlore.dev>
+References: <440245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440139#issuecomment-3256972262
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440245#pullrequestreview-3187981532
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #440312
+Maybe we should add a release note entry due to breaking changes between 29 and 30.
+
+---
+
+Note for `emacs-macport` users:
+- Please consider becoming its maintainers.  It has no maintainers currently.
+- Please review or/and test this PR.
+- Do you think it is a good idea to move to this fork?
