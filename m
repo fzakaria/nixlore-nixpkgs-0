@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-multiplatform-musl.perl
-Date: Fri, 05 Sep 2025 11:31:25 +0000
-Message-ID: <428187.closed.1757071885@nixpkgs.nixlore.dev>
-In-Reply-To: <428187@nixpkgs.nixlore.dev>
-References: <428187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immersed: 10.6.0 -> 10.9.0
+Date: Fri, 05 Sep 2025 16:02:13 +0000
+Message-ID: <428373.merged.1757088133@nixpkgs.nixlore.dev>
+In-Reply-To: <428373@nixpkgs.nixlore.dev>
+References: <428373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428187
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428373
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as dd390f87dbb140444a87616d636acd8d6740b1be.
