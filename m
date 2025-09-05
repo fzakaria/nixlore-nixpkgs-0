@@ -1,19 +1,31 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: factoriolab
-Date: Fri, 05 Sep 2025 12:34:20 +0000
-Message-ID: <440405.c3258196524@nixpkgs.nixlore.dev>
-In-Reply-To: <440405@nixpkgs.nixlore.dev>
-References: <440405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyrituals: 0.0.6 -> 0.0.7
+Date: Fri, 05 Sep 2025 12:35:18 +0000
+Message-ID: <440328.c3258199151@nixpkgs.nixlore.dev>
+In-Reply-To: <440328@nixpkgs.nixlore.dev>
+References: <440328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440405#issuecomment-3258196524
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440328#issuecomment-3258199151
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm not sure what to do here. The Package just builds the static files needed to host factoriolab. To  "run" it, if you can call it that, you just need to use any webserver( nginx, python http.server, etc.) and point it at the built package.
+## `nixpkgs-review` result
 
-This just feels like to little to warrant an extra documentation section, or module, but I understand your point, if you're not familiar with either the package, or webservers in general it's not obvious what to do with the package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Not sure what the typical way here is, how to make it clear how the package is meant to be used.
+Command: `nixpkgs-review pr 440328`
+Commit: `9f0356ca43a006dc06363991237fc363314641f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.rituals_perfume_genie
+- python312Packages.pyrituals
+- python312Packages.pyrituals.dist
+- python313Packages.pyrituals
+- python313Packages.pyrituals.dist
