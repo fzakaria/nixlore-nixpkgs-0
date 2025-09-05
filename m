@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roxctl: 4.8.2 -> 4.8.3
-Date: Fri, 05 Sep 2025 19:06:31 +0000
-Message-ID: <440419.r3190490720@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 19:06:36 +0000
+Message-ID: <440419.merged.1757099196@nixpkgs.nixlore.dev>
 In-Reply-To: <440419@nixpkgs.nixlore.dev>
 References: <440419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440419#pullrequestreview-3190490720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440419
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ff514addef06589377dc745eb821e83eaa909005.
