@@ -1,69 +1,55 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] docs: Update installShellFiles docs for Elvish completions
-Date: Fri, 05 Sep 2025 14:38:07 +0000
-Message-ID: <440440.patch.a8538d8dc563@nixpkgs.nixlore.dev>
-In-Reply-To: <440440@nixpkgs.nixlore.dev>
-References: <440440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: hardcode electron version in dictionaries URL
+Date: Fri, 05 Sep 2025 14:38:33 +0000
+Message-ID: <440441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440440/commits/a8538d8dc563e4dafd7ae9c0beea9aa226969219
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440441
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/hooks/installShellFiles.section.md | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+fixes https://github.com/NixOS/nixpkgs/issues/440394
 
-diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
-index 14cf63eb98e2..fddb000df8eb 100644
---- a/doc/hooks/installShellFiles.section.md
-+++ b/doc/hooks/installShellFiles.section.md
-@@ -89,15 +89,15 @@ The `installShellCompletion` function takes one or more paths to shell
- completion files.
- 
- By default it will autodetect the shell type from the completion file extension,
--but you may also specify it by passing one of `--bash`, `--fish`, `--zsh`, or
--`--nushell`. These flags apply to all paths listed after them (up until another
--shell flag is given). Each path may also have a custom installation name
--provided by providing a flag `--name NAME` before the path. If this flag is not
--provided, zsh completions will be renamed automatically such that `foobar.zsh`
--becomes `_foobar`. A root name may be provided for all paths using the flag
--`--cmd NAME`; this synthesizes the appropriate name depending on the shell
--(e.g. `--cmd foo` will synthesize the name `foo.bash` for bash and `_foo` for
--zsh).
-+but you may also specify it by passing one of `--bash`, `--fish`, `--zsh`,
-+`--elvish` or `--nushell`. These flags apply to all paths listed after them (up
-+until another shell flag is given). Each path may also have a custom
-+installation name provided by providing a flag `--name NAME` before the path. If
-+this flag is not provided, zsh completions will be renamed automatically such
-+that `foobar.zsh` becomes `_foobar`. A root name may be provided for all paths
-+using the flag `--cmd NAME`; this synthesizes the appropriate name depending on
-+the shell (e.g. `--cmd foo` will synthesize the name `foo.bash` for bash and
-+`_foo` for zsh).
- 
- ### Example Usage {#installshellfiles-installshellcompletion-exampleusage}
- 
-@@ -107,11 +107,12 @@ zsh).
-   postInstall = ''
-     # explicit behavior
-     installShellCompletion --bash --name foobar.bash share/completions.bash
-+    installShellCompletion --elvish --name foobar share/completions.elv
-     installShellCompletion --fish --name foobar.fish share/completions.fish
-     installShellCompletion --nushell --name foobar share/completions.nu
-     installShellCompletion --zsh --name _foobar share/completions.zsh
-     # implicit behavior
--    installShellCompletion share/completions/foobar.{bash,fish,zsh,nu}
-+    installShellCompletion share/completions/foobar.{bash,fish,zsh,elv,nu}
-   '';
- }
- ```
-@@ -135,6 +136,7 @@ failure. To prevent this, guard the completion generation commands.
-     # using process substitution
-     installShellCompletion --cmd foobar \
-       --bash <($out/bin/foobar --bash-completion) \
-+      --elvish <($out/bin/foobar --elvish-completion) \
-       --fish <($out/bin/foobar --fish-completion) \
-       --nushell <($out/bin/foobar --nushell-completion) \
-       --zsh <($out/bin/foobar --zsh-completion)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440441
+base-commit: 5b786a4e70ea76cf1061056c88a39f711d765e69
