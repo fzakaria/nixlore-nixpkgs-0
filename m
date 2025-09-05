@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.spotinst: 1.225.1 -> 1.226.0
-Date: Fri, 05 Sep 2025 18:56:41 +0000
-Message-ID: <440357.merged.1757098601@nixpkgs.nixlore.dev>
-In-Reply-To: <440357@nixpkgs.nixlore.dev>
-References: <440357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] matrix-alertmanager-receiver: 2025.8.27 -> 2025.9.3
+Date: Fri, 05 Sep 2025 18:57:04 +0000
+Message-ID: <440350.merged.1757098624@nixpkgs.nixlore.dev>
+In-Reply-To: <440350@nixpkgs.nixlore.dev>
+References: <440350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440350
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f072dc3a9d3b70eb2ec189ca1a5e2a543f76b750.
+Merged into release-25.05 as 179d88835b3b23e7b459380f060104b62753d64e.
