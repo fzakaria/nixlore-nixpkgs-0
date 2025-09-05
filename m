@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tageditor: switch to using Qt6
-Date: Fri, 05 Sep 2025 09:43:59 +0000
-Message-ID: <439085.r3188686555@nixpkgs.nixlore.dev>
-In-Reply-To: <439085@nixpkgs.nixlore.dev>
-References: <439085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
+Date: Fri, 05 Sep 2025 10:26:03 +0000
+Message-ID: <439323.c3257864382@nixpkgs.nixlore.dev>
+In-Reply-To: <439323@nixpkgs.nixlore.dev>
+References: <439323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439085#pullrequestreview-3188686555
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323#issuecomment-3257864382
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I merged the uncontroversial changes for GHC 9.4.x, 9.6.x and 9.8.x to haskell-updates already. This PR now only contains the changes to GHC 9.10.x and 9.12.x.
