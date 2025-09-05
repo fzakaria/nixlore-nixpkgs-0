@@ -1,97 +1,216 @@
 From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] otterwiki: init at 2.17.3
-Date: Fri, 05 Sep 2025 20:17:29 +0000
-Message-ID: <440513.patch.f5403c55a994@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/otterwiki: add module
+Date: Fri, 05 Sep 2025 20:17:30 +0000
+Message-ID: <440513.patch.46541bf20247@nixpkgs.nixlore.dev>
 In-Reply-To: <440513@nixpkgs.nixlore.dev>
 References: <440513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440513/commits/f5403c55a9948f28e9f307e9268930db053f5880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440513/commits/46541bf20247a4c411786949412441045c615d2b
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ot/otterwiki/package.nix | 72 +++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/ot/otterwiki/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/web-apps/otterwiki.nix | 178 ++++++++++++++++++
+ 2 files changed, 179 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/otterwiki.nix
 
-diff --git a/pkgs/by-name/ot/otterwiki/package.nix b/pkgs/by-name/ot/otterwiki/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 99778c1f4792..f7fbbc98da5a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1725,6 +1725,7 @@
+   ./services/web-apps/opencloud.nix
+   ./services/web-apps/openvscode-server.nix
+   ./services/web-apps/openwebrx.nix
++  ./services/web-apps/otterwiki.nix
+   ./services/web-apps/outline.nix
+   ./services/web-apps/pairdrop.nix
+   ./services/web-apps/part-db.nix
+diff --git a/nixos/modules/services/web-apps/otterwiki.nix b/nixos/modules/services/web-apps/otterwiki.nix
 new file mode 100644
-index 000000000000..8b8cebd598c3
+index 000000000000..6d5237bca306
 --- /dev/null
-+++ b/pkgs/by-name/ot/otterwiki/package.nix
-@@ -0,0 +1,72 @@
++++ b/nixos/modules/services/web-apps/otterwiki.nix
+@@ -0,0 +1,178 @@
 +{
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  python3,
-+  fetchPypi,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  python = python3;
++  cfg = config.services.otterwiki;
++  mapToUnits = f: lib.mapAttrs' (name: inst: lib.nameValuePair inst.process.unit (f inst));
++  secretKeyFile = inst: "/var/lib/${inst.process.unit}/secret.cfg";
++
++  gunicornInstanceOptions =
++    { config, ... }@moduleArgs:
++    lib.recursiveUpdate (import ../web-servers/gunicorn/instance-options.nix moduleArgs) {
++      options.process.unit.default = "otterwiki-${config._module.args.name}";
++    };
++
++  instanceOptions =
++    { config, ... }@moduleArgs:
++    {
++      options = {
++        inherit ((gunicornInstanceOptions moduleArgs).options) process socket;
++
++        package = lib.mkPackageOption pkgs "otterwiki" { };
++
++        repository = lib.mkOption {
++          type = lib.types.str;
++          default = "/var/lib/${config.process.unit}/repository";
++          description = ''
++            Path to the Git repository for the wiki content.
++
++            If this path is outside of the service's private data directory,
++            it is also necessary to also add it to
++            `systemd.services.''${config.process.unit}.serviceConfig.BindPaths`.
++          '';
++        };
++
++        databaseUri = lib.mkOption {
++          type = lib.types.str;
++          default = "sqlite:////var/lib/${config.process.unit}/db.sqlite";
++          description = ''
++            SQLAlchemy database connection URI.
++            Defaults to using an independent SQLite database.
++
++            If using a file or UNIX socket outside of the service's private data directory,
++            it is also necessary to also add it to
++            `systemd.services.''${config.process.unit}.serviceConfig.BindPaths`.
++          '';
++        };
++
++        settings = lib.mkOption {
++          type = lib.types.attrsOf lib.types.str;
++          default = { };
++          example = {
++            SITE_NAME = "Otterwiki";
++          };
++          description = ''
++            Configuration for Otter Wiki.
++            See <https://otterwiki.com/Configuration>.
++
++            A cookie secret is automatically generated at first start.
++          '';
++        };
++
++        environmentFile = lib.mkOption {
++          type = lib.types.nullOr lib.types.path;
++          default = null;
++          description = ''
++            Path to an environment file.
++            This is suitable for supplying secrets such as the SMTP credentials.
++          '';
++        };
++      };
++    };
 +
 +in
-+python.pkgs.buildPythonApplication rec {
-+  pname = "otterwiki";
-+  version = "2.17.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "redimp";
-+    repo = "otterwiki";
-+    tag = "v${version}";
-+    hash = "sha256-qvSA2SrU2TD2tEb4LS1d2piKC6k3QSBNvR0a7tLGMYA=";
++{
++  options.services.otterwiki.instances = lib.mkOption {
++    type = lib.types.attrsOf (lib.types.submodule instanceOptions);
++    default = { };
++    description = "Configuration for instances of Otter Wiki.";
 +  };
 +
-+  build-system = with python.pkgs; [ setuptools ];
++  config = {
++    services.gunicorn.instances = mapToUnits (inst: {
++      inherit (inst) process socket;
++      app.package = inst.package;
++    }) cfg.instances;
 +
-+  pythonRelaxDeps = true;
-+  dependencies = with python.pkgs; [
-+    werkzeug
-+    flask-login
-+    flask-mail
-+    sqlalchemy
-+    flask-sqlalchemy
-+    flask
-+    jinja2
-+    gitpython
-+    cython
++    systemd.services = mapToUnits (inst: {
++      environment = {
++        REPOSITORY = inst.repository;
++        SQLALCHEMY_DATABASE_URI = inst.databaseUri;
++        OTTERWIKI_SETTINGS = secretKeyFile inst;
++      }
++      // inst.settings;
 +
-+    # app depends on a version of mistune older than the one in nixpkgs
-+    (mistune.overridePythonAttrs (oldAttrs: rec {
-+      version = "2.0.5";
-+      src = fetchPypi {
-+        inherit (oldAttrs) pname;
-+        inherit version;
-+        hash = "sha256-AkYRPLJJLbh1xr5Wl0p8iTMzvybNkokchfYxUc7gnTQ=";
++      path = [ pkgs.git ];
++
++      preStart = ''
++        # generate cookie secret
++        if [[ ! -f ${lib.escapeShellArg (secretKeyFile inst)} ]]; then
++          (
++            echo -n "SECRET_KEY='"
++            head -c128 /dev/urandom | tr -dc A-Za-z0-9
++            echo "'"
++          ) > ${lib.escapeShellArg (secretKeyFile inst)}
++        fi
++
++        # init wiki repo
++        if [[ ! -d ${lib.escapeShellArg inst.repository} ]]; then
++          mkdir -p $(dirname ${lib.escapeShellArg inst.repository})
++          git init --initial-branch=main ${lib.escapeShellArg inst.repository}
++        fi
++      '';
++
++      serviceConfig = {
++        EnvironmentFile = lib.mkIf (inst.environmentFile != null) inst.environmentFile;
++        StateDirectory = inst.process.unit;
++
++        StateDirectoryMode = "0700";
++        UMask = "0077";
++
++        TemporaryFileSystem = [ "/:ro" ];
++        BindPaths = [ ];
++        BindReadOnlyPaths = [ "/nix/store" ];
++
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        RestrictSUIDSGID = true;
++
++        ProtectKernelModules = true;
++        SystemCallArchitectures = "native";
++        PrivateMounts = true;
++
++        LockPersonality = true;
++        ProtectHostname = true;
++        RestrictRealtime = true;
++
++        ProtectSystem = "strict";
++        ProtectHome = true;
++
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
++
++        RestrictAddressFamilies = [
++          "AF_UNIX"
++          "AF_INET"
++          "AF_INET6"
++        ];
++
++        # needed to bind inet sockets and send emails
++        PrivateNetwork = lib.mkDefault false;
++
++        MemoryDenyWriteExecute = true;
++        PrivateUsers = true;
++
++        SystemCallErrorNumber = "EPERM";
++        SystemCallFilter = [ "@system-service" ];
++
++        ProtectKernelLogs = true;
++        DevicePolicy = "closed";
++        ProtectClock = true;
++        ProtectProc = "noaccess";
++        ProcSubset = "pid";
++        RestrictNamespaces = true;
++        RemoveIPC = true;
 +      };
-+    }))
-+
-+    pygments
-+    pillow
-+    pyyaml
-+    unidiff
-+    beautifulsoup4
-+    pluggy
-+    regex
-+    feedgen
-+  ];
-+
-+  passthru = {
-+    inherit python;
-+    wsgiModule = "otterwiki.server:app";
-+    updateScript = nix-update-script { };
++    }) cfg.instances;
 +  };
 +
 +  meta = {
-+    description = "Minimalistic wiki powered by python, markdown and git";
-+    homepage = "https://otterwiki.com/";
-+    changelog = "https://github.com/redimp/otterwiki/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ euxane ];
 +  };
 +}
