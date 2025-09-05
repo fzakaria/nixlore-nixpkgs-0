@@ -1,33 +1,22 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ncps: enable race testing
-Date: Fri, 05 Sep 2025 07:19:12 +0000
-Message-ID: <440345.patch.b347afe9d99a@nixpkgs.nixlore.dev>
-In-Reply-To: <440345@nixpkgs.nixlore.dev>
-References: <440345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] ncps: Update the module for ncps v0.3.0
+Date: Fri, 05 Sep 2025 07:20:37 +0000
+Message-ID: <440346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440345/commits/b347afe9d99adc7d4ce3f0ee59614d26b090c15b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440346
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d864ef8aff5948522f0fd9a2b42b7689cf370ba2)
----
- pkgs/by-name/nc/ncps/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #438684.
 
-diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
-index 58c49623c9cc..640b305de913 100644
---- a/pkgs/by-name/nc/ncps/package.nix
-+++ b/pkgs/by-name/nc/ncps/package.nix
-@@ -22,7 +22,9 @@ let
-     ];
- 
-     vendorHash = "sha256-5QpzU+cy14cdR5Oi2vwA+BbMSTPMXlhyq9RpzbMsRZQ=";
-+
-     doCheck = true;
-+    checkFlags = [ "-race" ];
- 
-     nativeBuildInputs = [
-       dbmate # used for testing
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+Requires #440345
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440346
+base-commit: 48d406fb9cfab74f643d3a9cc0017eec4c4e0b5c
