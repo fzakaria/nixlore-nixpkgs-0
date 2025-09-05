@@ -1,40 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.imeon-inverter-api: 0.3.14 -> 0.3.16
-Date: Fri, 05 Sep 2025 23:41:16 +0000
-Message-ID: <440543.patch.2122ea3f1992@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.millheater: 0.12.5 -> 0.13.1
+Date: Fri, 05 Sep 2025 23:41:17 +0000
+Message-ID: <440543.patch.e08fc596f283@nixpkgs.nixlore.dev>
 In-Reply-To: <440543@nixpkgs.nixlore.dev>
 References: <440543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440543/commits/2122ea3f1992b390632828ee6744df1d7a91e13e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440543/commits/e08fc596f283f616ece39d8c800fd92f2aa7d72c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Imeon-Inverters-for-Home-Assistant/inverter-api/releases/tag/0.3.16
+https://github.com/Danielhiversen/pymill/releases/tag/0.13.1
 ---
- .../development/python-modules/imeon-inverter-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/millheater/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imeon-inverter-api/default.nix b/pkgs/development/python-modules/imeon-inverter-api/default.nix
-index be30b1c7fd05..5290f7b6bb40 100644
---- a/pkgs/development/python-modules/imeon-inverter-api/default.nix
-+++ b/pkgs/development/python-modules/imeon-inverter-api/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
+index 9be5871e551d..030d7aea1c1a 100644
+--- a/pkgs/development/python-modules/millheater/default.nix
++++ b/pkgs/development/python-modules/millheater/default.nix
+@@ -4,13 +4,14 @@
+   async-timeout,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pyjwt,
+   pythonOlder,
+   setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "imeon-inverter-api";
--  version = "0.3.14";
-+  version = "0.3.16";
+   pname = "millheater";
+-  version = "0.12.5";
++  version = "0.13.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Imeon-Inverters-for-Home-Assistant";
-     repo = "inverter-api";
-     tag = version;
--    hash = "sha256-zjG9rcKdV+o5M3yIRaxz93sP3u4Vfs8JhSSYzKdQi2I=";
-+    hash = "sha256-zaGmzp9uOzjtDxca1EWGKQ/PYsKqMldv5mnxQlwfcX4=";
+   disabled = pythonOlder "3.10";
+@@ -19,7 +20,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pymill";
+     tag = version; # https://github.com/Danielhiversen/pymill/issues/87
+-    hash = "sha256-DGMG6LabfKGmQ6MDm/skqeQuOhSlr1ssZ2Z7fItzOt0=";
++    hash = "sha256-fdKMX85uo5L/1ko5aXHzLcWbr24StzRV38jjEbeRRkw=";
    };
  
-   build-system = [ pdm-pep517 ];
+   build-system = [ setuptools ];
+@@ -27,6 +28,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     async-timeout
++    pyjwt
+   ];
+ 
+   # Project has no tests
