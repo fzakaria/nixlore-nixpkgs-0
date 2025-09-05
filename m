@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI: Prevent accidentally removing attrs without alias
-Date: Fri, 05 Sep 2025 19:19:03 +0000
-Message-ID: <440457.c3259479468@nixpkgs.nixlore.dev>
-In-Reply-To: <440457@nixpkgs.nixlore.dev>
-References: <440457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terramate: 0.14.4 -> 0.14.5
+Date: Fri, 05 Sep 2025 19:19:15 +0000
+Message-ID: <440496.r3190519469@nixpkgs.nixlore.dev>
+In-Reply-To: <440496@nixpkgs.nixlore.dev>
+References: <440496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440457#issuecomment-3259479468
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440496#pullrequestreview-3190519469
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can debate fail vs. neutral on the eventual PR after it's implemented.
+Approved.
+
+Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>
