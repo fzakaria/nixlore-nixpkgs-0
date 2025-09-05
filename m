@@ -1,27 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eslint: 9.33.0 -> 9.34.0
-Date: Fri, 05 Sep 2025 17:50:06 +0000
-Message-ID: <438413.c3259267160@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 17:50:10 +0000
+Message-ID: <438413.merged.1757094610@nixpkgs.nixlore.dev>
 In-Reply-To: <438413@nixpkgs.nixlore.dev>
 References: <438413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438413#issuecomment-3259267160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438413
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 438413`
-Commit: `6f587345b64f9acb67c262d7e2e2d192c2866bbf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eslint
+Merged into master as 610eccade10bb2411a94ebdce09bf355a4488206.
