@@ -1,17 +1,15 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mdsf
-Date: Fri, 05 Sep 2025 05:09:09 +0000
-Message-ID: <440134.c3257083756@nixpkgs.nixlore.dev>
-In-Reply-To: <440134@nixpkgs.nixlore.dev>
-References: <440134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/tpm2, tpm2-tss, tpm2-pytss: improve usability of TPM2 FAPI
+Date: Fri, 05 Sep 2025 05:30:16 +0000
+Message-ID: <440251.c3257119868@nixpkgs.nixlore.dev>
+In-Reply-To: <440251@nixpkgs.nixlore.dev>
+References: <440251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440134#issuecomment-3257083756
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440251#issuecomment-3257119868
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fails the same for arm64 darwin
-
-https://hydra.nixos.org/build/306430269/nixlog/4
+OP, please read the contribution docs (last checklist item) on title conventions (they're the same for commits and PRs).
