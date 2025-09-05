@@ -1,56 +1,68 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-sdk-crypto-nodejs: 0.3.0-beta.1 -> 0.4.0-beta.1, matrix-hookshot: 7.0.0 -> 7.1.0
-Date: Fri, 05 Sep 2025 12:13:05 +0000
-Message-ID: <440406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-sdk-crypto-nodejs: 0.3.0-beta.1-unstable-2025-02-11 -> 0.4.0-beta.1
+Date: Fri, 05 Sep 2025 12:13:06 +0000
+Message-ID: <440406.patch.2a8ca4b1f99c@nixpkgs.nixlore.dev>
+In-Reply-To: <440406@nixpkgs.nixlore.dev>
+References: <440406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440406/commits/2a8ca4b1f99c39e21c3e28bd701ebe721503b6c0
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/matrix-org/matrix-hookshot/releases/tag/7.1.0
-Git changelog: https://github.com/matrix-org/matrix-hookshot/compare/7.0.0...7.1.0
+Release notes: https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/tag/v0.4.0-beta.1
+Git changelog: https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/compare/v0.3.0-beta.1...v0.4.0-beta.1
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
+ .../ma/matrix-sdk-crypto-nodejs/package.nix      | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440406
-base-commit: 90a49d004a4d94f505e72debf4ff13af45f57044
+diff --git a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+index e40aa7e6d11d..f5b7644f5ce6 100644
+--- a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
++++ b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+@@ -10,20 +10,20 @@
+   libiconv,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "matrix-sdk-crypto-nodejs";
+-  version = "0.3.0-beta.1-unstable-2025-02-11";
++  version = "0.4.0-beta.1";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "matrix-rust-sdk-crypto-nodejs";
+-    rev = "f74a37e9c8f5af005119464a3501346b8c22695f";
+-    hash = "sha256-QHKFD9PPUXMb78GjSabk3vWnd5DIhTjtBZL8e/Tuw0g=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Rl0xtaEj2RnW9HPN94hjETwiMInxT1XGa1BocldQAPs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
+-    hash = "sha256-hKuFu8T7zCXlmiG7k3WJsLSDYhIu6vT5la+AZOmz8EM=";
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-4AC+l52I8Z3sXiViNPe6GLCl1Z+GpqjbwkcFX6BhxDA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    local -r outPath="$out/lib/node_modules/@matrix-org/${pname}"
++    local -r outPath="$out/lib/node_modules/@matrix-org/${finalAttrs.pname}"
+     mkdir -p "$outPath"
+     cp package.json index.js index.d.ts matrix-sdk-crypto.*.node "$outPath"
+ 
+@@ -67,4 +67,4 @@ stdenv.mkDerivation rec {
+     # napi_build doesn't handle most cross-compilation configurations
+     broken = (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) || stdenv.hostPlatform.isStatic;
+   };
+-}
++})
