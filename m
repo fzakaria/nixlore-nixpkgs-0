@@ -1,31 +1,29 @@
-From: "winston" <hey@winston.sh>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wasmtime: fix cargoShortTarget platform
-Date: Fri, 05 Sep 2025 19:38:51 +0000
-Message-ID: <440501.patch.dfd0030eaba4@nixpkgs.nixlore.dev>
-In-Reply-To: <440501@nixpkgs.nixlore.dev>
-References: <440501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-v2ray-plugin: 1.3.1 -> 1.3.2-unstable-2025-09-05
+Date: Fri, 05 Sep 2025 19:39:16 +0000
+Message-ID: <440317.rc2325902145@nixpkgs.nixlore.dev>
+In-Reply-To: <440317.patch.2e99f02952bb@nixpkgs.nixlore.dev>
+References: <440317@nixpkgs.nixlore.dev> <440317.patch.2e99f02952bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440501/commits/dfd0030eaba4c04c85e0ab298fd2cb9cba126b31
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440317#discussion_r2325902145
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sh/shadowsocks-v2ray-plugin/package.nix b/pkgs/by-name/sh/shadowsocks-v2ray-plugin/package.nix
+> @@ -6,26 +6,25 @@
+> [...]
+>  buildGoModule rec {
+>    pname = "shadowsocks-v2ray-plugin";
+> -  version = "1.3.1";
+> -  # Version 1.3.2 has runtime failures with Go 1.19
+> -  # https://github.com/NixOS/nixpkgs/issues/219343
+> -  # https://github.com/shadowsocks/v2ray-plugin/issues/292
+> -  # nixpkgs-update: no auto update
+> +  version = "2025-09-05";
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index d91920bb6051..806036cadfef 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall =
-     let
--      inherit (stdenv.targetPlatform.rust) cargoShortTarget;
-+      inherit (stdenv.hostPlatform.rust) cargoShortTarget;
-     in
-     ''
-       moveToOutput lib $dev
+```suggestion
+  version = "1.3.2-unstable-2025-09-05";
+```
