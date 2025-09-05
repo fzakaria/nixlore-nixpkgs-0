@@ -1,17 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.181 -> 580.82.09
-Date: Fri, 05 Sep 2025 00:45:41 +0000
-Message-ID: <439793.c3256622977@nixpkgs.nixlore.dev>
-In-Reply-To: <439793@nixpkgs.nixlore.dev>
-References: <439793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {crystal_1_14,crystal_1_15,crystal_1_16,crystal_1_17}: bump LLVM; crystal_1_11: drop
+Date: Fri, 05 Sep 2025 01:07:46 +0000
+Message-ID: <439928.c3256673771@nixpkgs.nixlore.dev>
+In-Reply-To: <439928@nixpkgs.nixlore.dev>
+References: <439928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439793#issuecomment-3256622977
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439928#issuecomment-3256673771
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll be able to test this extensively next week, don’t have my NVIDIA machine on me right now.
+Good enough for me :)
 
-@nilathedragon Could you please not run the exact same nixpkgs-review run as someone else (see above)? It just creates noise in the comments. Thanks!
+I will leave this for a few days for other reviewers to take a look at.
