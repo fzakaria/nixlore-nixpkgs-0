@@ -1,32 +1,33 @@
 From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ncps: remove subPackages to build and check all sub-packages
-Date: Fri, 05 Sep 2025 07:19:11 +0000
-Message-ID: <440345.patch.c684ea3f2050@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ncps: enable race testing
+Date: Fri, 05 Sep 2025 07:19:12 +0000
+Message-ID: <440345.patch.b347afe9d99a@nixpkgs.nixlore.dev>
 In-Reply-To: <440345@nixpkgs.nixlore.dev>
 References: <440345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440345/commits/c684ea3f20508ecf461fc64d6c1ac85031556e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440345/commits/b347afe9d99adc7d4ce3f0ee59614d26b090c15b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d211f7b57e290e3d8a0153ca09a0081290b911eb)
+(cherry picked from commit d864ef8aff5948522f0fd9a2b42b7689cf370ba2)
 ---
- pkgs/by-name/nc/ncps/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/nc/ncps/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/nc/ncps/package.nix b/pkgs/by-name/nc/ncps/package.nix
-index 910ed715dadf..58c49623c9cc 100644
+index 58c49623c9cc..640b305de913 100644
 --- a/pkgs/by-name/nc/ncps/package.nix
 +++ b/pkgs/by-name/nc/ncps/package.nix
-@@ -21,8 +21,6 @@ let
-       "-X github.com/kalbasit/ncps/cmd.Version=v${finalAttrs.version}"
+@@ -22,7 +22,9 @@ let
      ];
  
--    subPackages = [ "." ];
--
      vendorHash = "sha256-5QpzU+cy14cdR5Oi2vwA+BbMSTPMXlhyq9RpzbMsRZQ=";
++
      doCheck = true;
++    checkFlags = [ "-race" ];
  
+     nativeBuildInputs = [
+       dbmate # used for testing
