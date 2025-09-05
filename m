@@ -1,31 +1,53 @@
-From: "ngysling" <ngysling@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] discord-rich-presence-plex: init at v2.15.0
-Date: Fri, 05 Sep 2025 15:51:28 +0000
-Message-ID: <440453.c3258855081@nixpkgs.nixlore.dev>
-In-Reply-To: <440453@nixpkgs.nixlore.dev>
-References: <440453@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gcc:_14_=E2=86=92_15?=
+Date: Fri, 05 Sep 2025 15:53:04 +0000
+Message-ID: <440456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440453#issuecomment-3258855081
-X-GitHub-Login: ngysling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440456
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having trouble using nixfmt. I'm following the instructions in the failing test
-nix-shell --run treefmt gives me a SomeThingsFailToEvaluate error:
-`        > traversed 48920 files
-       > emitted 44124 files for processing
-       > formatted 43100 files (1 changed) in 1m3.174s
-       > Error: failed to finalise formatting: formatting failures detected
-       For full logs, run:
-         nix log /nix/store/3x3radcqhyinyhg1w58fgfbm5wjiykjq-treefmt-check.drv
-Some files are not properly formatted
-Please format them by going to the Nixpkgs root directory and running one of:
-  nix-shell --run treefmt
-  nix develop --command treefmt
-  nix fmt
-Make sure your branch is up to date with master; rebase if not.
-If you're having trouble, please ping @NixOS/nix-formatting`
+## Things done
 
-@NixOS/nix-formatting
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440456
+base-commit: cd30ec64c3d236eebea5178400e24cdefab9608b
