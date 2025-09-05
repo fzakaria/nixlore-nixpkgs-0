@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python313Packages.botocore-stubs: 1.40.22 -> 1.40.24
+Subject: [PATCH 1/1] libretro.play: 0-unstable-2025-08-20 -> 0-unstable-2025-08-25
 Date: Fri, 05 Sep 2025 12:32:19 +0000
-Message-ID: <440413.patch.6e8ba2c98440@nixpkgs.nixlore.dev>
-In-Reply-To: <440413@nixpkgs.nixlore.dev>
-References: <440413@nixpkgs.nixlore.dev>
+Message-ID: <440414.patch.fba013cf83fd@nixpkgs.nixlore.dev>
+In-Reply-To: <440414@nixpkgs.nixlore.dev>
+References: <440414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440413/commits/6e8ba2c9844019c4b58265525cda50108eac0b90
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440414/commits/fba013cf83fd510fe8f138e177dc33494e08f430
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/libretro/cores/play.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 0897fd501deb..4350a3cd5a45 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
+index 08944442c849..59c700913f2b 100644
+--- a/pkgs/applications/emulators/libretro/cores/play.nix
++++ b/pkgs/applications/emulators/libretro/cores/play.nix
+@@ -14,13 +14,13 @@
+ }:
+ mkLibretroCore {
+   core = "play";
+-  version = "0-unstable-2025-08-20";
++  version = "0-unstable-2025-08-25";
  
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.40.22";
-+  version = "1.40.24";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-y24G5tSY4WkVl3H91bjYkh9PAZFj4Jke5OSgKM6I+EU=";
-+    hash = "sha256-JfM6Yla2Boeagi8ZfP5C6BV6dJxsg6hqHDwejpeEYqo=";
+   src = fetchFromGitHub {
+     owner = "jpd002";
+     repo = "Play-";
+-    rev = "7062c5e67a4a90b75fe1d0221c43f678a0d049b6";
+-    hash = "sha256-PnZNcy69o0Fi2gfC7gDXyo6wUykdG4NxKumEl9P8K9Y=";
++    rev = "fe54d0a413f8e7268bc8a321e691a562edd6b257";
++    hash = "sha256-d+bVkM8BsZ9eiHaSNCC4b156EjOqyQn93lOyy6FLbks=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ setuptools ];
