@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Kernel updates for 2025-09-04
-Date: Fri, 05 Sep 2025 06:05:33 +0000
-Message-ID: <440222.merged.1757052333@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 06:06:26 +0000
+Message-ID: <440222.c3257175391@nixpkgs.nixlore.dev>
 In-Reply-To: <440222@nixpkgs.nixlore.dev>
 References: <440222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440222
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440222#issuecomment-3257175391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cee321e6a6c272e31ef573b0ea13877883dc6137.
+Successfully created backport PR for `release-25.05`:
+- #440331
