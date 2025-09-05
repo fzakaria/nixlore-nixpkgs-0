@@ -1,68 +1,54 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] ci/eval/compare: ping maintainers of removed packages
-Date: Fri, 05 Sep 2025 23:21:55 +0000
-Message-ID: <440540.patch.7dd8ed0a7013@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] ci/eval/compare: remove package validity check
+Date: Fri, 05 Sep 2025 23:21:56 +0000
+Message-ID: <440540.patch.f6634a667038@nixpkgs.nixlore.dev>
 In-Reply-To: <440540@nixpkgs.nixlore.dev>
 References: <440540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/7dd8ed0a70132310fc19a044d94e2973a38093c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440540/commits/f6634a6670386d5dd57d40ae5913441a50104dd7
 X-GitHub-Login: Nuxssss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change pings maintainers of actually removed packages, aka where
-the package's expression is deleted.
+This should not be necessary anymore, because packages that fail to
+evaluate should already be filtered out by the attrpath generation step
+in main eval.
 
-This will not ping maintainers of packages that become invisible,
-because a (transitive) dependency of them is marked as insecure or
-broken.
-
-(cherry picked from commit 540e188796bfdb9580218f3be979a372023c27e7)
+(cherry picked from commit 0753aa45805ec81f120a6d059979623ad3581416)
 ---
- ci/eval/compare/default.nix     | 2 ++
- ci/eval/compare/maintainers.nix | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ ci/eval/compare/maintainers.nix | 18 +-----------------
+ 1 file changed, 1 insertion(+), 17 deletions(-)
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index 9060d357d662..b338d8f82d6d 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -78,6 +78,7 @@ let
-   diffAttrs = builtins.fromJSON (builtins.readFile "${combinedDir}/combined-diff.json");
- 
-   rebuildsPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.rebuilds;
-+  removedPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.removed;
- 
-   changed-paths =
-     let
-@@ -117,6 +118,7 @@ let
-   maintainers = callPackage ./maintainers.nix { } {
-     changedattrs = lib.attrNames (lib.groupBy (a: a.name) rebuildsPackagePlatformAttrs);
-     changedpathsjson = touchedFilesJson;
-+    removedattrs = lib.attrNames (lib.groupBy (a: a.name) removedPackagePlatformAttrs);
-     inherit byName;
-   };
- in
 diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 43ae050acba4..6c4be96dddbf 100644
+index 6c4be96dddbf..ec3dc2dcc837 100644
 --- a/ci/eval/compare/maintainers.nix
 +++ b/ci/eval/compare/maintainers.nix
-@@ -5,6 +5,7 @@
- {
-   changedattrs,
-   changedpathsjson,
-+  removedattrs,
-   byName ? false,
- }:
- let
-@@ -24,7 +25,7 @@ let
-   enrichedAttrs = builtins.map (name: {
-     path = lib.splitString "." name;
+@@ -27,25 +27,9 @@ let
      name = name;
--  }) changedattrs;
-+  }) (changedattrs ++ removedattrs);
+   }) (changedattrs ++ removedattrs);
  
-   validPackageAttributes = builtins.filter (
+-  validPackageAttributes = builtins.filter (
+-    pkg:
+-    if (lib.attrsets.hasAttrByPath pkg.path pkgs) then
+-      (
+-        let
+-          value = lib.attrsets.attrByPath pkg.path null pkgs;
+-        in
+-        if (builtins.tryEval value).success then
+-          if value != null then true else builtins.trace "${pkg.name} exists but is null" false
+-        else
+-          builtins.trace "Failed to access ${pkg.name} even though it exists" false
+-      )
+-    else
+-      builtins.trace "Failed to locate ${pkg.name}." false
+-  ) enrichedAttrs;
+-
+   attrsWithPackages = builtins.map (
+     pkg: pkg // { package = lib.attrsets.attrByPath pkg.path null pkgs; }
+-  ) validPackageAttributes;
++  ) enrichedAttrs;
+ 
+   attrsWithMaintainers = builtins.map (
      pkg:
