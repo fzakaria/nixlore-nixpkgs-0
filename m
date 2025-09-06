@@ -1,15 +1,18 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsLLVM.linuxPackages: kernel module fixes
-Date: Sat, 06 Sep 2025 14:28:00 +0000
-Message-ID: <440075.c3262281333@nixpkgs.nixlore.dev>
-In-Reply-To: <440075@nixpkgs.nixlore.dev>
-References: <440075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rofi: 1.7.9.1 -> 2.0.0
+Date: Sat, 06 Sep 2025 14:54:44 +0000
+Message-ID: <440189.c3262341316@nixpkgs.nixlore.dev>
+In-Reply-To: <440189@nixpkgs.nixlore.dev>
+References: <440189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440075#issuecomment-3262281333
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440189#issuecomment-3262341316
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though the nvidia module itself is working fine, the `.settings` building against pkgsLLVM is catastrophic, see https://github.com/NixOS/nixpkgs/issues/440546
+Thank you for your feedback!
+
+I've added aliases to throw evaluation errors to show the user that he needs to switch to the non `*-wayland` versions of the dropped packagaes.
+And I've added those package to the release notes under "Backwards Incompatibilities".
