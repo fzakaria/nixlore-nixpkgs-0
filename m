@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
-Date: Sat, 06 Sep 2025 16:51:13 +0000
-Message-ID: <439791.c3262604610@nixpkgs.nixlore.dev>
-In-Reply-To: <439791@nixpkgs.nixlore.dev>
-References: <439791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpaw: fix darwin build
+Date: Sat, 06 Sep 2025 19:45:26 +0000
+Message-ID: <439784.c3263157353@nixpkgs.nixlore.dev>
+In-Reply-To: <439784@nixpkgs.nixlore.dev>
+References: <439784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791#issuecomment-3262604610
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439784#issuecomment-3263157353
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainer approved so let's go
+Thank you @afh for helping me fixing this <3 NixCon
