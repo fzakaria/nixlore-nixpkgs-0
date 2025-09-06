@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CherryKitten" <CherryKitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam26Packages.livebook: 0.17.0 -> 0.17.1
-Date: Sat, 06 Sep 2025 19:14:00 +0000
-Message-ID: <440744.patch.3728d766ae90@nixpkgs.nixlore.dev>
-In-Reply-To: <440744@nixpkgs.nixlore.dev>
-References: <440744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotosocial: 0.19.1 -> 0.19.2
+Date: Sat, 06 Sep 2025 19:18:37 +0000
+Message-ID: <440745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440744/commits/3728d766ae90a7ef0d643ca1ae1e46aaec43c161
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440745
+X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/livebook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
+Update gotosocial to 0.19.2
+https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.19.2
 
-diff --git a/pkgs/development/beam-modules/livebook/default.nix b/pkgs/development/beam-modules/livebook/default.nix
-index 448d12d796c7..44e536cd0eaa 100644
---- a/pkgs/development/beam-modules/livebook/default.nix
-+++ b/pkgs/development/beam-modules/livebook/default.nix
-@@ -9,7 +9,7 @@
- 
- beamPackages.mixRelease rec {
-   pname = "livebook";
--  version = "0.17.0";
-+  version = "0.17.1";
- 
-   inherit (beamPackages) elixir;
- 
-@@ -21,13 +21,13 @@ beamPackages.mixRelease rec {
-     owner = "livebook-dev";
-     repo = "livebook";
-     tag = "v${version}";
--    hash = "sha256-bdz6ufli+WC+3Fpd9uFK+OKOmL2Ogvmr5qsI85N1vgg=";
-+    hash = "sha256-TQbSqavpJqasQsuLSvCdrkL7DZK56c7FHp5ABhK9noA=";
-   };
- 
-   mixFodDeps = beamPackages.fetchMixDeps {
-     pname = "mix-deps-${pname}";
-     inherit src version;
--    hash = "sha256-YyNrERVomIPaBJVKPTc5ZbWzaJk6b87RAC4QkBDicoQ=";
-+    hash = "sha256-18fmaNuu2KqTGhBBd+pSBfgnrHiqzXc3CMdSpC5lFs8=";
-   };
- 
-   postInstall = ''
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440745
+base-commit: c513a7205af5c2bb443bd280ad69c66b3f3f9e9e
