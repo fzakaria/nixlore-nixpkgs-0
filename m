@@ -1,67 +1,68 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_041/100]_libpeas2:_2.0.7_=E2=86=92_2.1.0?=
-Date: Sat, 06 Sep 2025 17:35:05 +0000
-Message-ID: <440720.patch.dd229d70a24d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_042/100]_template-glib:_3.36.3_=E2=86=92_3.37.1?=
+Date: Sat, 06 Sep 2025 17:35:06 +0000
+Message-ID: <440720.patch.18d54daf2f38@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/dd229d70a24da826ec3e0611a072bd610a9ca092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/18d54daf2f3826260394122017f64803346fcc86
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libpeas/-/compare/2.0.7...2.1.0
+https://gitlab.gnome.org/GNOME/template-glib/-/compare/3.36.3...3.37.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/libpeas/2.x.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/te/template-glib/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpeas/2.x.nix b/pkgs/development/libraries/libpeas/2.x.nix
-index 5ea842c86ce1..c34508bf8080 100644
---- a/pkgs/development/libraries/libpeas/2.x.nix
-+++ b/pkgs/development/libraries/libpeas/2.x.nix
-@@ -15,7 +15,7 @@
-   glib,
-   lua5_1,
-   python3,
--  spidermonkey_128,
-+  spidermonkey_140,
+diff --git a/pkgs/by-name/te/template-glib/package.nix b/pkgs/by-name/te/template-glib/package.nix
+index e4a1a4034d25..78181dd9347a 100644
+--- a/pkgs/by-name/te/template-glib/package.nix
++++ b/pkgs/by-name/te/template-glib/package.nix
+@@ -13,13 +13,13 @@
+   gettext,
    gnome,
+   gtk-doc,
+-  docbook_xsl,
++  docbook-xsl-nons,
+   docbook_xml_dtd_43,
  }:
  
-@@ -24,7 +24,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libpeas";
--  version = "2.0.7";
-+  version = "2.1.0";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "template-glib";
+-  version = "3.36.3";
++  version = "3.37.1";
  
    outputs = [
      "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+   ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-HpqdaXYdIQnv9bfBHYyWtIZ8z6yiuSHt7UlAEZJ2nsk=";
-+    hash = "sha256-DcWB9P4pdU+xFK3G9GoEIyAMER4IweWtCHGeVcQY3pc=";
+-    url = "mirror://gnome/sources/template-glib/${lib.versions.majorMinor version}/template-glib-${version}.tar.xz";
+-    hash = "sha256-1SizWyz5Dgfa5Q4l4S+62w6wSPV/1RUc+fbpjM4d8g4=";
++    url = "mirror://gnome/sources/template-glib/${lib.versions.majorMinor finalAttrs.version}/template-glib-${finalAttrs.version}.tar.xz";
++    hash = "sha256-16xEMdWUe6KSCGx+R7iK6Kzb7A+PjTiyvbiIoL3MBhw=";
    };
  
-   patches = [
-@@ -65,12 +65,12 @@ stdenv.mkDerivation rec {
-     luaEnv
-     python3
-     python3.pkgs.pygobject3
--    spidermonkey_128
-+    spidermonkey_140
+   nativeBuildInputs = [
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     vala
+     glib
+     gtk-doc
+-    docbook_xsl
++    docbook-xsl-nons
+     docbook_xml_dtd_43
+     gobject-introspection
    ];
- 
-   propagatedBuildInputs = [
-     # Required by libpeas-2.pc
--    gobject-introspection
-+    glib
-   ];
- 
-   mesonFlags = [
+@@ -71,4 +71,4 @@ stdenv.mkDerivation rec {
+     teams = [ teams.gnome ];
+     platforms = platforms.unix;
+   };
+-}
++})
