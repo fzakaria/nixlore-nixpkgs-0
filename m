@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvista: 0.46.2 -> 0.46.3
-Date: Sat, 06 Sep 2025 20:22:00 +0000
-Message-ID: <440666.merged.1757190120@nixpkgs.nixlore.dev>
-In-Reply-To: <440666@nixpkgs.nixlore.dev>
-References: <440666@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: polkit native privilege escalation
+Date: Sat, 06 Sep 2025 20:25:54 +0000
+Message-ID: <440701.c3263185778@nixpkgs.nixlore.dev>
+In-Reply-To: <440701@nixpkgs.nixlore.dev>
+References: <440701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440666
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440701#issuecomment-3263185778
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa0076096be201a703ab8caf1de3dc06b2f843a0.
+I think this is more of a feature request for `switch-to-activation` to support Polkit since it is the only part of the whole process that actually needs root.
+
+There are probably some changes needed in `nixos-rebuild-ng` but they would be minimal.
