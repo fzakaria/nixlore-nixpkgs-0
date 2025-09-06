@@ -1,61 +1,37 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] nixos/tests/budgie: Adjust to Budgie 10.9.3
-Date: Sat, 06 Sep 2025 17:35:54 +0000
-Message-ID: <440720.patch.99f1e097ed11@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nixos/gnome-initial-setup: Create group
+Date: Sat, 06 Sep 2025 17:35:55 +0000
+Message-ID: <440720.patch.1ce3226d1579@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/99f1e097ed110d51be4ffec2932d0ea5c3c3e4eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/1ce3226d1579a8d5143664f96e519d29ed1498fb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restore the wait_for_x test since our XDG_CURRENT_DESKTOP changed.
-See the `session_is_systemd_aware` part in
-nixos/modules/services/x11/display-managers/default.nix.
----
- nixos/tests/budgie.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+User is now created dynamically by GDM (though we did not create it ourselves previously):
 
-diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
-index b003e1c65240..6fbf13ca9111 100644
---- a/nixos/tests/budgie.nix
-+++ b/nixos/tests/budgie.nix
-@@ -42,13 +42,7 @@
-     in
-     ''
-       with subtest("Wait for login"):
--          # wait_for_x() checks graphical-session.target, which is expected to be
--          # inactive on Budgie before Budgie manages user session with systemd.
--          # https://github.com/BuddiesOfBudgie/budgie-desktop/blob/39e9f0895c978f76/src/session/budgie-desktop.in#L16
--          #
--          # Previously this was unconditionally touched by xsessionWrapper but was
--          # changed in #233981 (we have Budgie:GNOME in XDG_CURRENT_DESKTOP).
--          # machine.wait_for_x()
-+          machine.wait_for_x()
-           machine.wait_until_succeeds('journalctl -t budgie-session-binary --grep "Entering running state"')
-           machine.wait_for_file("${user.home}/.Xauthority")
-           machine.succeed("xauth merge ${user.home}/.Xauthority")
-@@ -58,8 +52,9 @@
-           machine.succeed("getfacl -p /dev/dri/card0 | grep -q ${user.name}")
+https://github.com/GNOME/gnome-initial-setup/commit/3ced516c03c5267d0b11dc8649e837f05fc8bfa3
+---
+ .../modules/services/desktops/gnome/gnome-initial-setup.nix  | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix b/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix
+index e0241f02b969..81779c282db2 100644
+--- a/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix
++++ b/nixos/modules/services/desktops/gnome/gnome-initial-setup.nix
+@@ -89,6 +89,11 @@ in
+     programs.dconf.profiles.gnome-initial-setup.databases = [
+       "${pkgs.gnome-initial-setup}/share/gnome-initial-setup/initial-setup-dconf-defaults"
+     ];
++
++    users = {
++      # TODO: switch to using provided gnome-initial-setup sysusers.d
++      groups.gnome-initial-setup = { };
++    };
+   };
  
-       with subtest("Check if Budgie session components actually start"):
--          for i in ["budgie-daemon", "budgie-panel", "budgie-wm", "budgie-desktop-view", "gsd-media-keys"]:
--              machine.wait_until_succeeds(f"pgrep -f {i}")
-+          for i in ["budgie-daemon", "budgie-panel", "budgie-wm", "bsd-media-keys", "gsd-xsettings"]:
-+              machine.wait_until_succeeds(f"pgrep {i}")
-+          machine.wait_until_succeeds("pgrep -xf /run/current-system/sw/bin/org.buddiesofbudgie.budgie-desktop-view")
-           # We don't check xwininfo for budgie-wm.
-           # See https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1155312754
-           machine.wait_for_window("budgie-daemon")
-@@ -67,7 +62,7 @@
- 
-       with subtest("Check if various environment variables are set"):
-           cmd = "xargs --null --max-args=1 echo < /proc/$(pgrep -xf /run/current-system/sw/bin/budgie-wm)/environ"
--          machine.succeed(f"{cmd} | grep 'XDG_CURRENT_DESKTOP' | grep 'Budgie:GNOME'")
-+          machine.succeed(f"{cmd} | grep 'XDG_CURRENT_DESKTOP' | grep 'Budgie'")
-           machine.succeed(f"{cmd} | grep 'BUDGIE_PLUGIN_DATADIR' | grep '${pkgs.budgie-desktop-with-plugins.pname}'")
-           # From the nixos/budgie module
-           machine.succeed(f"{cmd} | grep 'SSH_AUTH_SOCK' | grep 'gcr'")
+ }
