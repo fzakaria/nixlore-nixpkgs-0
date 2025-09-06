@@ -1,27 +1,439 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
-Date: Sat, 06 Sep 2025 18:46:34 +0000
-Message-ID: <440410.rc2328197216@nixpkgs.nixlore.dev>
-In-Reply-To: <440410.rc2328193830@nixpkgs.nixlore.dev>
-References: <440410@nixpkgs.nixlore.dev> <440410.rc2328193830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oslo-serialization: 5.7.0 -> 5.8.0
+Date: Sat, 06 Sep 2025 19:00:11 +0000
+Message-ID: <440431.c3263033435@nixpkgs.nixlore.dev>
+In-Reply-To: <440431@nixpkgs.nixlore.dev>
+References: <440431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#discussion_r2328197216
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440431#issuecomment-3263033435
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -267,18 +235,11 @@ in
-> [...]
-> -          else if stdenv.buildPlatform.isDarwin then
-> -            # it seems like the GHC 9.6.* bindists are built with a different
-> -            # toolchain than we are using (which I'm guessing from the fact
-> -            # that 9.6.4 bindists pass linker flags our ld doesn't support).
-> -            # With both 9.6.3 and 9.6.4 binary it is impossible to link against
-> -            # the clock package (probably a hsc2hs problem).
-> -            bb.packages.ghc963
-> +            bb.packages.ghc967
+## `nixpkgs-review` result
 
-Nope, good catch. Can't test these anyway, but still adjusted them for consistency before removal. These lines might as well not be there anymore once we merge this. Fixed, thanks.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440431`
+Commit: [`98f901242725287079670f1178b86566db35ff8f`](https://github.com/NixOS/nixpkgs/commit/98f901242725287079670f1178b86566db35ff8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98f901242725287079670f1178b86566db35ff8f..pull/440431/head))
+Merge: [`43d7635e8570135afbc2235d82ba92155caf5c9b`](https://github.com/NixOS/nixpkgs/commit/43d7635e8570135afbc2235d82ba92155caf5c9b)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/17517772950
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 98 packages built:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- barbicanclient.dist (python313Packages.python-barbicanclient.dist)
+- heatclient (python313Packages.python-heatclient)
+- heatclient.dist (python313Packages.python-heatclient.dist)
+- magnumclient (python313Packages.python-magnumclient)
+- magnumclient.dist (python313Packages.python-magnumclient.dist)
+- manilaclient (python313Packages.python-manilaclient)
+- manilaclient.dist (python313Packages.python-manilaclient.dist)
+- mistralclient (python313Packages.python-mistralclient)
+- mistralclient.dist (python313Packages.python-mistralclient.dist)
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python313Packages.python-openstackclient.dist)
+- python312Packages.osc-placement
+- python312Packages.osc-placement.dist
+- python312Packages.oslo-log
+- python312Packages.oslo-log.dist
+- python312Packages.oslo-metrics
+- python312Packages.oslo-metrics.dist
+- python312Packages.oslo-serialization
+- python312Packages.oslo-serialization.dist
+- python312Packages.osprofiler
+- python312Packages.osprofiler.dist
+- python312Packages.python-aodhclient
+- python312Packages.python-aodhclient.dist
+- python312Packages.python-barbicanclient
+- python312Packages.python-barbicanclient.dist
+- python312Packages.python-cinderclient
+- python312Packages.python-cinderclient.dist
+- python312Packages.python-designateclient
+- python312Packages.python-designateclient.dist
+- python312Packages.python-heatclient
+- python312Packages.python-heatclient.dist
+- python312Packages.python-keystoneclient
+- python312Packages.python-keystoneclient.dist
+- python312Packages.python-magnumclient
+- python312Packages.python-magnumclient.dist
+- python312Packages.python-manilaclient
+- python312Packages.python-manilaclient.dist
+- python312Packages.python-mistralclient
+- python312Packages.python-mistralclient.dist
+- python312Packages.python-neutronclient
+- python312Packages.python-neutronclient.dist
+- python312Packages.python-novaclient
+- python312Packages.python-novaclient.dist
+- python312Packages.python-octaviaclient
+- python312Packages.python-octaviaclient.dist
+- python312Packages.python-openstackclient
+- python312Packages.python-openstackclient.dist
+- python312Packages.python-swiftclient
+- python312Packages.python-swiftclient.dist
+- python312Packages.python-troveclient
+- python312Packages.python-troveclient.dist
+- python312Packages.python-watcherclient
+- python312Packages.python-watcherclient.dist
+- python312Packages.python-zaqarclient
+- python312Packages.python-zaqarclient.dist
+- python312Packages.python-zunclient
+- python312Packages.python-zunclient.dist
+- python312Packages.tempest
+- python312Packages.tempest.dist
+- python313Packages.osc-placement
+- python313Packages.osc-placement.dist
+- python313Packages.oslo-log
+- python313Packages.oslo-log.dist
+- python313Packages.oslo-metrics
+- python313Packages.oslo-metrics.dist
+- python313Packages.oslo-serialization
+- python313Packages.oslo-serialization.dist
+- python313Packages.osprofiler
+- python313Packages.osprofiler.dist
+- python313Packages.python-aodhclient
+- python313Packages.python-aodhclient.dist
+- python313Packages.python-cinderclient
+- python313Packages.python-cinderclient.dist
+- python313Packages.python-designateclient
+- python313Packages.python-designateclient.dist
+- python313Packages.python-keystoneclient
+- python313Packages.python-keystoneclient.dist
+- python313Packages.python-novaclient
+- python313Packages.python-novaclient.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- swiftclient (python313Packages.python-swiftclient)
+- swiftclient.dist (python313Packages.python-swiftclient.dist)
+- troveclient (python313Packages.python-troveclient)
+- troveclient.dist (python313Packages.python-troveclient.dist)
+- watcherclient (python313Packages.python-watcherclient)
+- watcherclient.dist (python313Packages.python-watcherclient.dist)
+- python313Packages.python-zaqarclient
+- python313Packages.python-zaqarclient.dist
+- zunclient (python313Packages.python-zunclient)
+- zunclient.dist (python313Packages.python-zunclient.dist)
+- python313Packages.tempest
+- python313Packages.tempest.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 98 packages built:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- barbicanclient.dist (python313Packages.python-barbicanclient.dist)
+- heatclient (python313Packages.python-heatclient)
+- heatclient.dist (python313Packages.python-heatclient.dist)
+- magnumclient (python313Packages.python-magnumclient)
+- magnumclient.dist (python313Packages.python-magnumclient.dist)
+- manilaclient (python313Packages.python-manilaclient)
+- manilaclient.dist (python313Packages.python-manilaclient.dist)
+- mistralclient (python313Packages.python-mistralclient)
+- mistralclient.dist (python313Packages.python-mistralclient.dist)
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python313Packages.python-openstackclient.dist)
+- python312Packages.osc-placement
+- python312Packages.osc-placement.dist
+- python312Packages.oslo-log
+- python312Packages.oslo-log.dist
+- python312Packages.oslo-metrics
+- python312Packages.oslo-metrics.dist
+- python312Packages.oslo-serialization
+- python312Packages.oslo-serialization.dist
+- python312Packages.osprofiler
+- python312Packages.osprofiler.dist
+- python312Packages.python-aodhclient
+- python312Packages.python-aodhclient.dist
+- python312Packages.python-barbicanclient
+- python312Packages.python-barbicanclient.dist
+- python312Packages.python-cinderclient
+- python312Packages.python-cinderclient.dist
+- python312Packages.python-designateclient
+- python312Packages.python-designateclient.dist
+- python312Packages.python-heatclient
+- python312Packages.python-heatclient.dist
+- python312Packages.python-keystoneclient
+- python312Packages.python-keystoneclient.dist
+- python312Packages.python-magnumclient
+- python312Packages.python-magnumclient.dist
+- python312Packages.python-manilaclient
+- python312Packages.python-manilaclient.dist
+- python312Packages.python-mistralclient
+- python312Packages.python-mistralclient.dist
+- python312Packages.python-neutronclient
+- python312Packages.python-neutronclient.dist
+- python312Packages.python-novaclient
+- python312Packages.python-novaclient.dist
+- python312Packages.python-octaviaclient
+- python312Packages.python-octaviaclient.dist
+- python312Packages.python-openstackclient
+- python312Packages.python-openstackclient.dist
+- python312Packages.python-swiftclient
+- python312Packages.python-swiftclient.dist
+- python312Packages.python-troveclient
+- python312Packages.python-troveclient.dist
+- python312Packages.python-watcherclient
+- python312Packages.python-watcherclient.dist
+- python312Packages.python-zaqarclient
+- python312Packages.python-zaqarclient.dist
+- python312Packages.python-zunclient
+- python312Packages.python-zunclient.dist
+- python312Packages.tempest
+- python312Packages.tempest.dist
+- python313Packages.osc-placement
+- python313Packages.osc-placement.dist
+- python313Packages.oslo-log
+- python313Packages.oslo-log.dist
+- python313Packages.oslo-metrics
+- python313Packages.oslo-metrics.dist
+- python313Packages.oslo-serialization
+- python313Packages.oslo-serialization.dist
+- python313Packages.osprofiler
+- python313Packages.osprofiler.dist
+- python313Packages.python-aodhclient
+- python313Packages.python-aodhclient.dist
+- python313Packages.python-cinderclient
+- python313Packages.python-cinderclient.dist
+- python313Packages.python-designateclient
+- python313Packages.python-designateclient.dist
+- python313Packages.python-keystoneclient
+- python313Packages.python-keystoneclient.dist
+- python313Packages.python-novaclient
+- python313Packages.python-novaclient.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- swiftclient (python313Packages.python-swiftclient)
+- swiftclient.dist (python313Packages.python-swiftclient.dist)
+- troveclient (python313Packages.python-troveclient)
+- troveclient.dist (python313Packages.python-troveclient.dist)
+- watcherclient (python313Packages.python-watcherclient)
+- watcherclient.dist (python313Packages.python-watcherclient.dist)
+- python313Packages.python-zaqarclient
+- python313Packages.python-zaqarclient.dist
+- zunclient (python313Packages.python-zunclient)
+- zunclient.dist (python313Packages.python-zunclient.dist)
+- python313Packages.tempest
+- python313Packages.tempest.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 98 packages built:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- barbicanclient.dist (python313Packages.python-barbicanclient.dist)
+- heatclient (python313Packages.python-heatclient)
+- heatclient.dist (python313Packages.python-heatclient.dist)
+- magnumclient (python313Packages.python-magnumclient)
+- magnumclient.dist (python313Packages.python-magnumclient.dist)
+- manilaclient (python313Packages.python-manilaclient)
+- manilaclient.dist (python313Packages.python-manilaclient.dist)
+- mistralclient (python313Packages.python-mistralclient)
+- mistralclient.dist (python313Packages.python-mistralclient.dist)
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python313Packages.python-openstackclient.dist)
+- python312Packages.osc-placement
+- python312Packages.osc-placement.dist
+- python312Packages.oslo-log
+- python312Packages.oslo-log.dist
+- python312Packages.oslo-metrics
+- python312Packages.oslo-metrics.dist
+- python312Packages.oslo-serialization
+- python312Packages.oslo-serialization.dist
+- python312Packages.osprofiler
+- python312Packages.osprofiler.dist
+- python312Packages.python-aodhclient
+- python312Packages.python-aodhclient.dist
+- python312Packages.python-barbicanclient
+- python312Packages.python-barbicanclient.dist
+- python312Packages.python-cinderclient
+- python312Packages.python-cinderclient.dist
+- python312Packages.python-designateclient
+- python312Packages.python-designateclient.dist
+- python312Packages.python-heatclient
+- python312Packages.python-heatclient.dist
+- python312Packages.python-keystoneclient
+- python312Packages.python-keystoneclient.dist
+- python312Packages.python-magnumclient
+- python312Packages.python-magnumclient.dist
+- python312Packages.python-manilaclient
+- python312Packages.python-manilaclient.dist
+- python312Packages.python-mistralclient
+- python312Packages.python-mistralclient.dist
+- python312Packages.python-neutronclient
+- python312Packages.python-neutronclient.dist
+- python312Packages.python-novaclient
+- python312Packages.python-novaclient.dist
+- python312Packages.python-octaviaclient
+- python312Packages.python-octaviaclient.dist
+- python312Packages.python-openstackclient
+- python312Packages.python-openstackclient.dist
+- python312Packages.python-swiftclient
+- python312Packages.python-swiftclient.dist
+- python312Packages.python-troveclient
+- python312Packages.python-troveclient.dist
+- python312Packages.python-watcherclient
+- python312Packages.python-watcherclient.dist
+- python312Packages.python-zaqarclient
+- python312Packages.python-zaqarclient.dist
+- python312Packages.python-zunclient
+- python312Packages.python-zunclient.dist
+- python312Packages.tempest
+- python312Packages.tempest.dist
+- python313Packages.osc-placement
+- python313Packages.osc-placement.dist
+- python313Packages.oslo-log
+- python313Packages.oslo-log.dist
+- python313Packages.oslo-metrics
+- python313Packages.oslo-metrics.dist
+- python313Packages.oslo-serialization
+- python313Packages.oslo-serialization.dist
+- python313Packages.osprofiler
+- python313Packages.osprofiler.dist
+- python313Packages.python-aodhclient
+- python313Packages.python-aodhclient.dist
+- python313Packages.python-cinderclient
+- python313Packages.python-cinderclient.dist
+- python313Packages.python-designateclient
+- python313Packages.python-designateclient.dist
+- python313Packages.python-keystoneclient
+- python313Packages.python-keystoneclient.dist
+- python313Packages.python-novaclient
+- python313Packages.python-novaclient.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- swiftclient (python313Packages.python-swiftclient)
+- swiftclient.dist (python313Packages.python-swiftclient.dist)
+- troveclient (python313Packages.python-troveclient)
+- troveclient.dist (python313Packages.python-troveclient.dist)
+- watcherclient (python313Packages.python-watcherclient)
+- watcherclient.dist (python313Packages.python-watcherclient.dist)
+- python313Packages.python-zaqarclient
+- python313Packages.python-zaqarclient.dist
+- zunclient (python313Packages.python-zunclient)
+- zunclient.dist (python313Packages.python-zunclient.dist)
+- python313Packages.tempest
+- python313Packages.tempest.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 98 packages built:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- barbicanclient.dist (python313Packages.python-barbicanclient.dist)
+- heatclient (python313Packages.python-heatclient)
+- heatclient.dist (python313Packages.python-heatclient.dist)
+- magnumclient (python313Packages.python-magnumclient)
+- magnumclient.dist (python313Packages.python-magnumclient.dist)
+- manilaclient (python313Packages.python-manilaclient)
+- manilaclient.dist (python313Packages.python-manilaclient.dist)
+- mistralclient (python313Packages.python-mistralclient)
+- mistralclient.dist (python313Packages.python-mistralclient.dist)
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python313Packages.python-openstackclient.dist)
+- python312Packages.osc-placement
+- python312Packages.osc-placement.dist
+- python312Packages.oslo-log
+- python312Packages.oslo-log.dist
+- python312Packages.oslo-metrics
+- python312Packages.oslo-metrics.dist
+- python312Packages.oslo-serialization
+- python312Packages.oslo-serialization.dist
+- python312Packages.osprofiler
+- python312Packages.osprofiler.dist
+- python312Packages.python-aodhclient
+- python312Packages.python-aodhclient.dist
+- python312Packages.python-barbicanclient
+- python312Packages.python-barbicanclient.dist
+- python312Packages.python-cinderclient
+- python312Packages.python-cinderclient.dist
+- python312Packages.python-designateclient
+- python312Packages.python-designateclient.dist
+- python312Packages.python-heatclient
+- python312Packages.python-heatclient.dist
+- python312Packages.python-keystoneclient
+- python312Packages.python-keystoneclient.dist
+- python312Packages.python-magnumclient
+- python312Packages.python-magnumclient.dist
+- python312Packages.python-manilaclient
+- python312Packages.python-manilaclient.dist
+- python312Packages.python-mistralclient
+- python312Packages.python-mistralclient.dist
+- python312Packages.python-neutronclient
+- python312Packages.python-neutronclient.dist
+- python312Packages.python-novaclient
+- python312Packages.python-novaclient.dist
+- python312Packages.python-octaviaclient
+- python312Packages.python-octaviaclient.dist
+- python312Packages.python-openstackclient
+- python312Packages.python-openstackclient.dist
+- python312Packages.python-swiftclient
+- python312Packages.python-swiftclient.dist
+- python312Packages.python-troveclient
+- python312Packages.python-troveclient.dist
+- python312Packages.python-watcherclient
+- python312Packages.python-watcherclient.dist
+- python312Packages.python-zaqarclient
+- python312Packages.python-zaqarclient.dist
+- python312Packages.python-zunclient
+- python312Packages.python-zunclient.dist
+- python312Packages.tempest
+- python312Packages.tempest.dist
+- python313Packages.osc-placement
+- python313Packages.osc-placement.dist
+- python313Packages.oslo-log
+- python313Packages.oslo-log.dist
+- python313Packages.oslo-metrics
+- python313Packages.oslo-metrics.dist
+- python313Packages.oslo-serialization
+- python313Packages.oslo-serialization.dist
+- python313Packages.osprofiler
+- python313Packages.osprofiler.dist
+- python313Packages.python-aodhclient
+- python313Packages.python-aodhclient.dist
+- python313Packages.python-cinderclient
+- python313Packages.python-cinderclient.dist
+- python313Packages.python-designateclient
+- python313Packages.python-designateclient.dist
+- python313Packages.python-keystoneclient
+- python313Packages.python-keystoneclient.dist
+- python313Packages.python-novaclient
+- python313Packages.python-novaclient.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- swiftclient (python313Packages.python-swiftclient)
+- swiftclient.dist (python313Packages.python-swiftclient.dist)
+- troveclient (python313Packages.python-troveclient)
+- troveclient.dist (python313Packages.python-troveclient.dist)
+- watcherclient (python313Packages.python-watcherclient)
+- watcherclient.dist (python313Packages.python-watcherclient.dist)
+- python313Packages.python-zaqarclient
+- python313Packages.python-zaqarclient.dist
+- zunclient (python313Packages.python-zunclient)
+- zunclient.dist (python313Packages.python-zunclient.dist)
+- python313Packages.tempest
+- python313Packages.tempest.dist
