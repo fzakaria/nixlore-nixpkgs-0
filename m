@@ -1,81 +1,129 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_084/100]_rygel:_0.44.2_=E2=86=92_45.rc?=
-Date: Sat, 06 Sep 2025 17:35:48 +0000
-Message-ID: <440720.patch.813af585cfe1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_085/100]_mutter:_48.4_=E2=86=92_49.rc?=
+Date: Sat, 06 Sep 2025 17:35:49 +0000
+Message-ID: <440720.patch.d515e4400a30@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/813af585cfe13bb3d56c659be5e60f122afc4b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/d515e4400a306868677a8c050a28431f10c09f77
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/rygel/-/compare/rygel-0.44.2...45.rc
+https://gitlab.gnome.org/GNOME/mutter/-/compare/48.4...49.rc
 
+Co-authored-by: Bobby Rong <rjl931189261@126.com>
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/ry/rygel/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/mu/mutter/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ry/rygel/package.nix b/pkgs/by-name/ry/rygel/package.nix
-index ee3bb60d9310..efabb63ef3eb 100644
---- a/pkgs/by-name/ry/rygel/package.nix
-+++ b/pkgs/by-name/ry/rygel/package.nix
-@@ -11,7 +11,7 @@
-   libxml2,
-   libxslt,
-   gobject-introspection,
--  wrapGAppsHook3,
-+  wrapGAppsHook4,
-   wrapGAppsNoGuiHook,
-   python3,
-   gdk-pixbuf,
-@@ -25,7 +25,7 @@
-   libsoup_3,
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 840ed7f1d55e..01d48528b4b5 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -19,7 +19,6 @@
+   libadwaita,
+   libxcvt,
+   libGL,
+-  libICE,
    libX11,
-   withGtk ? true,
--  gtk3,
-+  gtk4,
-   libmediaart,
-   pipewire,
-   sqlite,
-@@ -38,7 +38,7 @@
+   libXcomposite,
+   libXcursor,
+@@ -27,8 +26,6 @@
+   libXext,
+   libXfixes,
+   libXi,
+-  libXtst,
+-  libxkbfile,
+   xkeyboard_config,
+   libxkbcommon,
+   libxcb,
+@@ -39,9 +36,11 @@
+   libdrm,
+   libgbm,
+   libei,
++  libepoxy,
+   libdisplay-info,
+   gsettings-desktop-schemas,
+   glib,
++  libglycin,
+   atk,
+   gtk4,
+   fribidi,
+@@ -72,7 +71,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rygel";
--  version = "0.44.2";
-+  version = "45.rc";
+   pname = "mutter";
+-  version = "48.4";
++  version = "49.rc";
  
-   # TODO: split out lib
    outputs = [
-@@ -47,8 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+     "out"
+@@ -83,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
--    url = "mirror://gnome/sources/rygel/${lib.versions.majorMinor finalAttrs.version}/rygel-${finalAttrs.version}.tar.xz";
--    hash = "sha256-eW7uSUzfYNwr+CsAuPmaFLocfPQNKUSBf/DBqmBz1aA=";
-+    url = "mirror://gnome/sources/rygel/${lib.versions.major finalAttrs.version}/rygel-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-9quoTAm+RdiGcR/5I5tQ4k6T+ulI+nWScD0pfbNDzus=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-EYnPfmPMh8/dHzqG6PFNl8M9ap2iVPI+gWVVSbbFDZM=";
++    hash = "sha256-nwBnr8bHV2kwNloLpW1zb6rVsqbejsmQiby2vPYpIVA=";
    };
  
-   patches = [
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxml2
-     libxslt # for xsltproc
-     gobject-introspection
--    (if withGtk then wrapGAppsHook3 else wrapGAppsNoGuiHook)
-+    (if withGtk then wrapGAppsHook4 else wrapGAppsNoGuiHook)
-     python3
-   ];
+   mesonFlags = [
+@@ -131,6 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cairo
+     egl-wayland
+     glib
++    libglycin
+     gnome-desktop
+     gnome-settings-daemon
+     gsettings-desktop-schemas
+@@ -139,8 +139,10 @@ stdenv.mkDerivation (finalAttrs: {
+     harfbuzz
+     libcanberra
+     libdrm
++    libadwaita
+     libgbm
+     libei
++    libepoxy
+     libdisplay-info
+     libGL
+     libgudev
+@@ -159,7 +161,6 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland-protocols
+     # X11 client
+     gtk4
+-    libICE
+     libX11
+     libXcomposite
+     libXcursor
+@@ -167,8 +168,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libXext
+     libXfixes
+     libXi
+-    libXtst
+-    libxkbfile
+     xkeyboard_config
+     libxkbcommon
+     libxcb
+@@ -176,8 +175,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libXinerama
+     libXau
  
-@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tinysparql
-     shared-mime-info
-   ]
--  ++ lib.optionals withGtk [ gtk3 ]
-+  ++ lib.optionals withGtk [ gtk4 ]
-   ++ (with gst_all_1; [
-     gstreamer
-     gst-editing-services
+-    # for gdctl shebang
++    # for gdctl and gnome-service-client shebangs
+     (python3.withPackages (pp: [
++      pp.dbus-python
+       pp.pygobject3
+       pp.argcomplete
+     ]))
+@@ -206,7 +206,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
+ 
+   passthru = {
+-    libmutter_api_version = "16"; # bumped each dev cycle
++    libmutter_api_version = "17"; # bumped each dev cycle
+     libdir = "${finalAttrs.finalPackage}/lib/mutter-${finalAttrs.passthru.libmutter_api_version}";
+ 
+     tests = {
