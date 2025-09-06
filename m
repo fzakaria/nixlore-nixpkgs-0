@@ -1,17 +1,20 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gns3-server: disable test_project.py test
-Date: Sat, 06 Sep 2025 12:23:45 +0000
-Message-ID: <440240.r3192533581@nixpkgs.nixlore.dev>
-In-Reply-To: <440240@nixpkgs.nixlore.dev>
-References: <440240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-macport: 29.4 -> 30.2
+Date: Sat, 06 Sep 2025 12:25:20 +0000
+Message-ID: <440245.r3192537840@nixpkgs.nixlore.dev>
+In-Reply-To: <440245@nixpkgs.nixlore.dev>
+References: <440245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440240#pullrequestreview-3192533581
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440245#pullrequestreview-3192537840
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dani0854 <dani0854@users.noreply.github.com>
+Thanks for the PR, and for stepping up as a maintainer.
+Your help is very much appreciated!
+
+Reviewed-by: panchoh <panchoh@users.noreply.github.com>
