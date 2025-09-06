@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc865Binary: drop
-Date: Sat, 06 Sep 2025 22:33:45 +0000
-Message-ID: <440400.rc2328390503@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 22:35:08 +0000
+Message-ID: <440400.rc2328390775@nixpkgs.nixlore.dev>
 In-Reply-To: <440400.rc2327745650@nixpkgs.nixlore.dev>
 References: <440400@nixpkgs.nixlore.dev> <440400.rc2327745650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440400#discussion_r2328390503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440400#discussion_r2328390775
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -            bb.packages.ghc902Binary;
 > +          if stdenv.buildPlatform.isAarch32 then bb.packages.ghc8107Binary else bb.packages.ghc902Binary;
 
-Let's do it bit by bit.
+> we can drop 8.10.7 bindist and 9.2.8 from source, too
 
-armv7l and ppc64le are going to be the victims of this.
+Even with subopt, there is not really a way to get 9.2 with a recent enough LLVM version.
