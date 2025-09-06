@@ -1,55 +1,78 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant-custom-components.heatmiserneo: init at 3.2.2
-Date: Sat, 06 Sep 2025 13:04:59 +0000
-Message-ID: <440662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.async-property: init at 0.2.2
+Date: Sat, 06 Sep 2025 13:05:00 +0000
+Message-ID: <440662.patch.4b73768dc484@nixpkgs.nixlore.dev>
+In-Reply-To: <440662@nixpkgs.nixlore.dev>
+References: <440662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440662/commits/4b73768dc4846bb2159ff60be35eca4e5771b8c9
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added home-assistant-custom-components.heatmiserneo and python dependency neohubapi, which depends on async-property. async-property is not very maintained, but it's hopefully stable enough to package safely (i've been using it for a couple of years).
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/async-property/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/async-property/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440662
-base-commit: 62a276d4cd78acb7a07bb3a26e603a07ecadf655
+diff --git a/pkgs/development/python-modules/async-property/default.nix b/pkgs/development/python-modules/async-property/default.nix
+new file mode 100644
+index 000000000000..19144b68e993
+--- /dev/null
++++ b/pkgs/development/python-modules/async-property/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest-asyncio,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "async-property";
++  version = "0.2.2";
++  pyproject = true;
++  build-system = [ setuptools ];
++
++  src = fetchFromGitHub {
++    owner = "ryananguiano";
++    repo = "async_property";
++    rev = "v${version}";
++    sha256 = "sha256-Bn8PDAGNLeL3/g6mB9lGQm1jblHIOJl2w248McJ3oaE=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "pytest-runner" ""
++  '';
++
++  nativeCheckInputs = [
++    pytest-asyncio
++  ];
++
++  pythonImportsCheck = [ "async_property" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/ryananguiano/async_property";
++    description = "Python decorator for async properties";
++    license = licenses.mit;
++    maintainers = with maintainers; [ graham33 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 868696153ff8..51f92164079b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1033,6 +1033,8 @@ self: super: with self; {
+ 
+   async-modbus = callPackage ../development/python-modules/async-modbus { };
+ 
++  async-property = callPackage ../development/python-modules/async-property { };
++
+   async-stagger = callPackage ../development/python-modules/async-stagger { };
+ 
+   async-timeout = callPackage ../development/python-modules/async-timeout { };
