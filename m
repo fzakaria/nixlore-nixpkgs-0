@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytest-mock: 3.14.1 -> 3.15.0
-Date: Sat, 06 Sep 2025 02:27:41 +0000
-Message-ID: <440569.closed.1757125661@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 02:27:42 +0000
+Message-ID: <440569.reopened.1757125662@nixpkgs.nixlore.dev>
 In-Reply-To: <440569@nixpkgs.nixlore.dev>
 References: <440569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
