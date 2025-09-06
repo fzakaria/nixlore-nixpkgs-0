@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.golang.go: 0.48.0 -> 0.50.0
-Date: Sat, 06 Sep 2025 20:27:49 +0000
-Message-ID: <440731.merged.1757190469@nixpkgs.nixlore.dev>
-In-Reply-To: <440731@nixpkgs.nixlore.dev>
-References: <440731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.19.1 -> 0.19.2
+Date: Sat, 06 Sep 2025 20:35:02 +0000
+Message-ID: <440745.merged.1757190902@nixpkgs.nixlore.dev>
+In-Reply-To: <440745@nixpkgs.nixlore.dev>
+References: <440745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440731
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440745
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce089d3d5004f1d54441f6a79797c3bb1b431510.
+Merged into master as 212459c31986e0cce5d154bb471580ac51129b7a.
