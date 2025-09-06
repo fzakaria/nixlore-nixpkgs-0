@@ -1,17 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: polkit native privilege escalation
-Date: Sat, 06 Sep 2025 17:39:57 +0000
-Message-ID: <440701.c3262752779@nixpkgs.nixlore.dev>
-In-Reply-To: <440701@nixpkgs.nixlore.dev>
-References: <440701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlclient: 4.18.0-3768 -> 4.19.0-4005
+Date: Sat, 06 Sep 2025 17:40:00 +0000
+Message-ID: <440575.rc2328021655@nixpkgs.nixlore.dev>
+In-Reply-To: <440575.patch.1a4943a67fab@nixpkgs.nixlore.dev>
+References: <440575@nixpkgs.nixlore.dev> <440575.patch.1a4943a67fab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440701#issuecomment-3262752779
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440575#discussion_r2328021655
+X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in fact, adding polkit support as you describe wouldn’t solve the issue that you still need to run as root, so run0 support would be ideal.
+> diff --git a/pkgs/by-name/tl/tlclient/package.nix b/pkgs/by-name/tl/tlclient/package.nix
+> @@ -9,71 +9,64 @@
+> [...]
+> -      maintainers = with lib.maintainers; [ felixalbrigtsen ];
+> -      platforms = with lib.platforms; linux ++ darwin ++ windows;
+> -      broken = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64);
+> -      mainProgram = "tlclient";
+> +  meta = {
+> +    description = "Linux remote desktop client built on open source technology";
+> +    license = {
+> +      fullName = "Cendio End User License Agreement 3.2";
 
-(I don’t recall offhand, but I don’t think nixos-rebuild supports privilege escalation before switch at all? Besides, yours is failing during eval, so… hm.)
+The license at https://www.cendio.com/thinlinc/docs/legal/eula/ is no longer versioned, and this should probably be changed to "Cendio end-user license agreement". [Old version, archived](https://web.archive.org/web/20250211212712/https://www.cendio.com/thinlinc/docs/legal/eula/)
