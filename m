@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] globus-cli: init at 3.36.0
-Date: Sat, 06 Sep 2025 08:06:48 +0000
-Message-ID: <440141.merged.1757146008@nixpkgs.nixlore.dev>
-In-Reply-To: <440141@nixpkgs.nixlore.dev>
-References: <440141@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.kmail: kmail fails to start with segmentation fault
+Date: Sat, 06 Sep 2025 09:36:14 +0000
+Message-ID: <440118.c3261699562@nixpkgs.nixlore.dev>
+In-Reply-To: <440118@nixpkgs.nixlore.dev>
+References: <440118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440141
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440118#issuecomment-3261699562
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619cedb721a2b5e40b4beebf6596ae30e8d53e39.
+Can you post your entire configuration?
