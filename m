@@ -1,15 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] animeko: drop
-Date: Sat, 06 Sep 2025 14:19:59 +0000
-Message-ID: <435204.c3262264764@nixpkgs.nixlore.dev>
-In-Reply-To: <435204@nixpkgs.nixlore.dev>
-References: <435204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.9.0 -> 4.10.0
+Date: Sat, 06 Sep 2025 14:40:11 +0000
+Message-ID: <435511.c3262310944@nixpkgs.nixlore.dev>
+In-Reply-To: <435511@nixpkgs.nixlore.dev>
+References: <435511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435204#issuecomment-3262264764
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435511#issuecomment-3262310944
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, "unmaintained" here means there's no maintainer in nixpkgs, not upstream. The reasoning stems from the fact that it was added to fdroid, which may be outdated, vague, and possibly inappropriate. The package was added and maintained without sufficient consideration for upstream's wishes. I believe it should be added only when upstream is ready. Hopefully, upstream will review this package to see if it meets upstream expectations.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 435511`
+Commit: `fc2627665df4f815f2409effcaf7bb0f427e303c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- cinny-desktop
+
+  :white_check_mark: 1 package built:
+
+- cinny (cinny-unwrapped)
