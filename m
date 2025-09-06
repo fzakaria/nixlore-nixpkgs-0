@@ -1,8 +1,8 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencode: 0.6.3 -> 0.6.4
-Date: Sat, 06 Sep 2025 07:57:39 +0000
-Message-ID: <440598.closed.1757145459@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 07:57:43 +0000
+Message-ID: <440598.reopened.1757145463@nixpkgs.nixlore.dev>
 In-Reply-To: <440598@nixpkgs.nixlore.dev>
 References: <440598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
