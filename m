@@ -1,22 +1,55 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] llvmPackages_{12,13,14,15,16,17}: drop
-Date: Sat, 06 Sep 2025 17:22:38 +0000
-Message-ID: <440273.rc2327984633@nixpkgs.nixlore.dev>
-In-Reply-To: <440273.rc2326027365@nixpkgs.nixlore.dev>
-References: <440273@nixpkgs.nixlore.dev> <440273.rc2326027365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: 11.0.10 -> 11.0.11
+Date: Sat, 06 Sep 2025 17:24:04 +0000
+Message-ID: <440526.c3262686754@nixpkgs.nixlore.dev>
+In-Reply-To: <440526@nixpkgs.nixlore.dev>
+References: <440526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440273#discussion_r2327984633
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440526#issuecomment-3262686754
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-> @@ -19,47 +19,35 @@
->  stdenv.mkDerivation (
->    finalAttrs:
->    let
-> +    # TODO: Is this still relevant?
+## `nixpkgs-review` result
 
-Will drop it, as many other derivations don’t have it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440526`
+Commit: [`a77e6da395cdcb7300ce5e8919daf6bd878c386b`](https://github.com/NixOS/nixpkgs/commit/a77e6da395cdcb7300ce5e8919daf6bd878c386b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a77e6da395cdcb7300ce5e8919daf6bd878c386b..pull/440526/head))
+Merge: [`be03c869aea5cf7fa25459b208118b8919ec5fec`](https://github.com/NixOS/nixpkgs/commit/be03c869aea5cf7fa25459b208118b8919ec5fec)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/17517321862
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
