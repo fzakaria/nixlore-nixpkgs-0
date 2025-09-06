@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
-Date: Sat, 06 Sep 2025 14:15:12 +0000
-Message-ID: <440271.c3262256087@nixpkgs.nixlore.dev>
-In-Reply-To: <440271@nixpkgs.nixlore.dev>
-References: <440271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-macport: 29.4 -> 30.2
+Date: Sat, 06 Sep 2025 14:22:13 +0000
+Message-ID: <440245.rc2327525457@nixpkgs.nixlore.dev>
+In-Reply-To: <440245.patch.0919966ec74f@nixpkgs.nixlore.dev>
+References: <440245@nixpkgs.nixlore.dev> <440245.patch.0919966ec74f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#issuecomment-3262256087
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440245#discussion_r2327525457
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should merge this onto the fastest branch possible and then cherry pick the changes onto haskell-updates (or the other way around) so we get better visibility (though it is somewhat pointless since the problems are unlikely to become apparent on x86_64-linux) and avoid painful merge conflicts later.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -68,13 +68,14 @@ let
+> [...]
+> +          tailored for macOS. Moved to a fork of the latter starting with emacs v30 as the
+> +          original project seems to be currently dormant.
+>          '';
+>          changelog =
+>            {
+>              "mainline" = "https://www.gnu.org/savannah-checkouts/gnu/emacs/news/NEWS.${version}";
+> -            "macport" = "https://bitbucket.org/mituharu/emacs-mac/raw/${rev}/NEWS-mac";
+> +            "macport" = "https://github.com/jdtsmith/emacs-mac/blob/emacs-mac-30_1_exp/NEWS-mac";
 
-I would prefer not to break master if we can avoid it. We can of course split out the bindist changes and target staging (if you're using that for the LLVM changes as well). If we take too long reviewing the other batch of changes, so be it.
+Would be ideal to keep this tied to the version.
