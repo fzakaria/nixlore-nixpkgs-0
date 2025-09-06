@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: init at 1.0.3
-Date: Sat, 06 Sep 2025 13:22:18 +0000
-Message-ID: <440426.rc2327383901@nixpkgs.nixlore.dev>
-In-Reply-To: <440426.patch.f8d0dc70c010@nixpkgs.nixlore.dev>
-References: <440426@nixpkgs.nixlore.dev> <440426.patch.f8d0dc70c010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightway: init at 0-unstable-2025-09-04
+Date: Sat, 06 Sep 2025 13:23:27 +0000
+Message-ID: <440535.merged.1757165007@nixpkgs.nixlore.dev>
+In-Reply-To: <440535@nixpkgs.nixlore.dev>
+References: <440535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440426#discussion_r2327383901
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440535
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  vendorHash = "sha256-r8zE1mwoPOcsMeUsm1Rfq5XQ6Rze/gmcMwilzfM4xOk=";
-> +
-> +  buildInputs = [
-> +    fuse
-> +  ];
-> +
-> +  # mount: fusermount: exec: "fusermount": executable file not found in $PATH
-> +  checkPhase = ''
-
-add preCheck/postCheck
+Merged into master as dd61a18a7e31e2e99f826434e4c88edfa80ffd35.
