@@ -1,17 +1,27 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: init at 0.3.4
-Date: Sat, 06 Sep 2025 01:38:27 +0000
-Message-ID: <432759.r3191246662@nixpkgs.nixlore.dev>
-In-Reply-To: <432759@nixpkgs.nixlore.dev>
-References: <432759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava-dashboards: init at 0.0.0.dev20250929
+Date: Sat, 06 Sep 2025 09:55:48 +0000
+Message-ID: <432770.rc2326751795@nixpkgs.nixlore.dev>
+In-Reply-To: <432770.rc2311457857@nixpkgs.nixlore.dev>
+References: <432770@nixpkgs.nixlore.dev> <432770.rc2311457857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432759#pullrequestreview-3191246662
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432770#discussion_r2326751795
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fava-dashboards/default.nix b/pkgs/development/python-modules/fava-dashboards/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    hatch-vcs
+> +    hatchling
+> +  ];
+> +
+> +  doCheck = false;
 
-Reviewed-by: Rishabh5321 <Rishabh5321@users.noreply.github.com>
+I've removed it completely and updated the package. It seems the tests are not failing anymore.
