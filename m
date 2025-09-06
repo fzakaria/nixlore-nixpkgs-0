@@ -1,40 +1,78 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "perihelion00" <perihelion00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages: improve error messages of removed/renamed packages
-Date: Sat, 06 Sep 2025 08:34:25 +0000
-Message-ID: <440620.patch.d654c1e45d33@nixpkgs.nixlore.dev>
-In-Reply-To: <440620@nixpkgs.nixlore.dev>
-References: <440620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] apophenia: init at 1.0
+Date: Sat, 06 Sep 2025 08:35:32 +0000
+Message-ID: <440621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440620/commits/d654c1e45d335dc5bd887e29cf0027f41751b215
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440621
+X-GitHub-Login: perihelion00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Deprecated is usually the term for stuff that's about to be removed,
-  but the attributes are removed _already_. Make this difference
-  explicit.
+**apophenia: init at 1.0**
 
-* Add php8XPackages. prefix to each error, as done by Piotr in #440408.
+Adds Apophenia statistical C library (pkg branch).
+
+* Homepage: [http://apophenia.info/](http://apophenia.info/)
+* License: GPL-2.0-or-later
+* Maintainer: @perihelion00
+
+### Notes
+
+* Uses `fetchFromGitHub` at `rev = "pkg"`.
+* `enableParallelBuilding = true`.
+* Adds `gsl.dev` and `sqlite.dev` as `buildInputs` and `propagatedBuildInputs`.
+* Fixes upstream `.pc` for smooth use in pure shells:
+
+  * Ensures `Cflags: -I$out/include`.
+  * Vendors `gsl.pc` and `sqlite3.pc` into `$out/lib/pkgconfig/` so `Requires:` resolves without extra env.
+* Verified `pkg-config --cflags --libs apophenia` and a trivial compile work in a pure shell.
+
+Build/usage sanity:
+```sh
+nix-build -A apophenia
+nix-shell -I nixpkgs=. --pure -p apophenia pkg-config --run "pkg-config --cflags --libs apophenia"
+nix-shell -I nixpkgs=. --pure -p apophenia gcc --run '
+cat > t.c <<EOF
+#include <apop.h>
+int main(){ return 0; }
+EOF
+gcc t.c $(pkg-config --cflags --libs apophenia)
+'
+```
 ---
- pkgs/top-level/php-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 7f752445b5b2..62e415bcd610 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -257,9 +257,9 @@ lib.makeScope pkgs.newScope (
-       psalm = callPackage ../development/php-packages/psalm { };
-     }
-     // lib.optionalAttrs config.allowAliases {
--      phpcbf = throw "`phpcbf` is now deprecated, use `php-codesniffer` instead which contains both `phpcs` and `phpcbf`.";
--      phpcs = throw "`phpcs` is now deprecated, use `php-codesniffer` instead which contains both `phpcs` and `phpcbf`.";
--      psysh = throw "`php8${lib.versions.minor php.version}Packages.psysh` is now deprecated, use `psysh`";
-+      phpcbf = throw "`php8${lib.versions.minor php.version}Packages.phpcbf` has been removed, use `php-codesniffer` instead which contains both `phpcs` and `phpcbf`.";
-+      phpcs = throw "`php8${lib.versions.minor php.version}Packages.phpcs` has been removed, use `php-codesniffer` instead which contains both `phpcs` and `phpcbf`.";
-+      psysh = throw "`php8${lib.versions.minor php.version}Packages.psysh` has been removed, use `psysh`";
-     };
- 
-     # This is a set of PHP extensions meant to be used in php.buildEnv
+## Things done
+
+* Built on platform:
+
+  * [x] x86\_64-linux
+  * [ ] aarch64-linux
+  * [ ] x86\_64-darwin
+  * [ ] aarch64-darwin
+* Tested, as applicable:
+
+  * [ ] [[NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)] in \[nixos/tests].
+  * [ ] [[Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)] at `passthru.tests`.
+  * [ ] Tests in \[lib/tests] or \[pkgs/test] for functions and "core" functionality.
+* [ ] Ran `nixpkgs-review` on this PR. See [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)].
+* [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+* Nixpkgs Release Notes
+
+  * [ ] Package update: when the change is major or breaking.
+* NixOS Release Notes
+
+  * [ ] Module addition: when adding a new NixOS module.
+  * [ ] Module update: when the change is significant.
+* [x] Fits \[CONTRIBUTING.md], \[pkgs/README.md], \[maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+Additional reviewers: happy to adjust if maintainers prefer not to vendor `.pc` files; alternative is to rely solely on propagation and upstream `.pc` behavior.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440621
+base-commit: 5b786a4e70ea76cf1061056c88a39f711d765e69
