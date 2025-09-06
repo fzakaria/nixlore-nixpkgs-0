@@ -1,17 +1,16 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages: add gfx1151 to gpuTargets
-Date: Sat, 06 Sep 2025 14:04:50 +0000
-Message-ID: <440359.c3262234318@nixpkgs.nixlore.dev>
-In-Reply-To: <440359@nixpkgs.nixlore.dev>
-References: <440359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightway: init at 0-unstable-2025-09-04
+Date: Sat, 06 Sep 2025 14:10:51 +0000
+Message-ID: <440535.c3262247973@nixpkgs.nixlore.dev>
+In-Reply-To: <440535@nixpkgs.nixlore.dev>
+References: <440535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440359#issuecomment-3262234318
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440535#issuecomment-3262247973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think adding gfx1151 to the list of broken arches to skip in torch would resolve the failures.
-
-https://github.com/NixOS/nixpkgs/blob/a3f5d83229c23047905ee63df774b46ae31bedfd/pkgs/development/python-modules/torch/source/default.nix#L187-L190
+Successfully created backport PR for `release-25.05`:
+- #440677
