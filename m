@@ -1,24 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rofi: 1.7.9.1 -> 2.0.0
-Date: Sat, 06 Sep 2025 21:17:38 +0000
-Message-ID: <440189.rc2328368339@nixpkgs.nixlore.dev>
-In-Reply-To: <440189.rc2328364742@nixpkgs.nixlore.dev>
-References: <440189@nixpkgs.nixlore.dev> <440189.rc2328364742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
+Date: Sat, 06 Sep 2025 21:25:23 +0000
+Message-ID: <440271.closed.1757193923@nixpkgs.nixlore.dev>
+In-Reply-To: <440271@nixpkgs.nixlore.dev>
+References: <440271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440189#discussion_r2328368339
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -137,6 +137,10 @@
->  
->  - `pulsemeeter` has been updated to `2.0.0`. The configuration file from older versions has to be deleted. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/theRealCarneiro/pulsemeeter/releases/tag/v2.0.0).
->  
-> +- `rofi` has been updated to `2.0.0`. `rofi-wayland` has been merged into `rofi` and `rofi-wayland-unwrapped` has been merged into `rofi-unwrapped`. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/davatorium/rofi/releases/tag/2.0.0).
-> +
-> +- `rofi` has been updated to `2.0.0`. `rofi-emoji-wayland` has been merged into `rofi-emoji`. For more information and instructions see the [v2.0.0 changelog entry](https://github.com/davatorium/rofi/releases/tag/2.0.0).
-
-What would be your suggested notes for `rofi-wayland` and `rofi-wayland-unwrapped`?
+Closed without merging.
