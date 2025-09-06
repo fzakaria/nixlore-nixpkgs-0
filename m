@@ -1,61 +1,60 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] perfect_dark: un-vendor gzip; refactor derivation builder; add updateScript
-Date: Sat, 06 Sep 2025 17:28:21 +0000
-Message-ID: <440718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perfect_dark: refactor
+Date: Sat, 06 Sep 2025 17:28:22 +0000
+Message-ID: <440718.patch.e0c39cc421c7@nixpkgs.nixlore.dev>
+In-Reply-To: <440718@nixpkgs.nixlore.dev>
+References: <440718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440718/commits/e0c39cc421c7d0b7f4f6dd8ace085e266f5d6396
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a follow-up to #306767, this PR improves upon the derivation further:
-
-- Un-vendors gzip in the source output which allows for dropping the `lib.licenses.gpl3Plus` attribute from `meta.licenses`
-- Misc improvements to the builder.
-- Adds a `passthru.updateScript` that works with the modified fetcher.
-
-No obvious regressions detected when running or building perfect dark.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Use sdl2-compat attribute instead of SDL2
+- Remove `hardeningEnable` attribute
+- Limit `patchShebangs` to `tools/assetmgr`
 ---
+ pkgs/by-name/pe/perfect_dark/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440718
-base-commit: 4514d4a548a5d717910f9157c4cc39c402e5f365
+diff --git a/pkgs/by-name/pe/perfect_dark/package.nix b/pkgs/by-name/pe/perfect_dark/package.nix
+index e393d6083504..dd8e61090bf6 100644
+--- a/pkgs/by-name/pe/perfect_dark/package.nix
++++ b/pkgs/by-name/pe/perfect_dark/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  SDL2,
++  sdl2-compat,
+   cmake,
+   libGL,
+   pkg-config,
+@@ -34,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # Fails to build if not set:
+   hardeningDisable = [ "format" ];
+-  hardeningEnable = [ "pie" ];
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "ROMID" romID)
+@@ -47,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    SDL2
++    sdl2-compat
+     libGL
+     zlib
+   ];
+@@ -72,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   preConfigure = ''
+-    patchShebangs --build .
++    patchShebangs --build tools/assetmgr
+   '';
+ 
+   installPhase = ''
