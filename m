@@ -1,49 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy: 1.1.05 -> 1.1.07
-Date: Sat, 06 Sep 2025 20:35:37 +0000
-Message-ID: <440757.c3263190191@nixpkgs.nixlore.dev>
-In-Reply-To: <440757@nixpkgs.nixlore.dev>
-References: <440757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] gotosocial: 0.19.1 -> 0.19.2
+Date: Sat, 06 Sep 2025 20:35:42 +0000
+Message-ID: <440767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440757#issuecomment-3263190191
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #440745.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 440757`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/17519243368
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- ventoy
-- ventoy-full
-- ventoy-full-gtk
-- ventoy-full-qt
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- ventoy
-- ventoy-full
-- ventoy-full-gtk
-- ventoy-full-qt
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/440767
+base-commit: 88469b5caaa9851b2f60fc57fb1f82494406539e
