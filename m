@@ -1,62 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_snapshot:_48.0.1_=E2=86=92_49.rc?=
-Date: Sat, 06 Sep 2025 17:35:38 +0000
-Message-ID: <440720.patch.24b0e245309c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_075/100]_gtkmm4:_4.18.0_=E2=86=92_4.19.1?=
+Date: Sat, 06 Sep 2025 17:35:39 +0000
+Message-ID: <440720.patch.e85cf1677eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/24b0e245309c2ed89015182362175d8cb13c6ccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/e85cf1677eb6de0d61b31550f016dcef9f94adb7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/snapshot/-/compare/48.0.1...49.rc
+https://gitlab.gnome.org/GNOME/gtkmm/-/compare/4.18.0...4.19.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/sn/snapshot/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gtkmm/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snapshot/package.nix b/pkgs/by-name/sn/snapshot/package.nix
-index 9bc4466f3252..8fd1f8bc095f 100644
---- a/pkgs/by-name/sn/snapshot/package.nix
-+++ b/pkgs/by-name/sn/snapshot/package.nix
-@@ -19,6 +19,7 @@
-   gtk4,
-   libadwaita,
-   libcamera,
-+  lcms2,
-   libseccomp,
-   pipewire,
-   gnome,
-@@ -26,16 +27,16 @@
+diff --git a/pkgs/development/libraries/gtkmm/4.x.nix b/pkgs/development/libraries/gtkmm/4.x.nix
+index 69db33598e17..3c8cce02a639 100644
+--- a/pkgs/development/libraries/gtkmm/4.x.nix
++++ b/pkgs/development/libraries/gtkmm/4.x.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snapshot";
--  version = "48.0.1";
-+  version = "49.rc";
+ stdenv.mkDerivation rec {
+   pname = "gtkmm";
+-  version = "4.18.0";
++  version = "4.19.1";
+ 
+   outputs = [
+     "out"
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/snapshot/${lib.versions.major finalAttrs.version}/snapshot-${finalAttrs.version}.tar.xz";
--    hash = "sha256-OTF2hZogt9I138MDAxuiDGhkQRBpiNyRHdkbe21m4f0=";
-+    hash = "sha256-S7ivkP/sn/MmIS8ElqA336J3/v6fj5sPAWYpQQ3hK0M=";
+     url = "mirror://gnome/sources/gtkmm/${lib.versions.majorMinor version}/gtkmm-${version}.tar.xz";
+-    hash = "sha256-LuMcFUefxNjpWLA8i1+7yOF7wSLCovVESXtOBWGeM+w=";
++    hash = "sha256-K0Q9378M8oxL7ORHpbumICjEnfRcyxs/Q4o6PgvKMao=";
    };
  
-   patches = [
-     # Fix paths in glycin library
--    libglycin.passthru.glycinPathsPatch
-+    libglycin.passthru.glycin3PathsPatch
-   ];
- 
-   cargoVendorDir = "vendor";
-@@ -63,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gtk4
-     libadwaita
-     libcamera # for the gstreamer plugin
-+    lcms2
-     libseccomp
-     pipewire # for device provider
-   ];
+   nativeBuildInputs = [
