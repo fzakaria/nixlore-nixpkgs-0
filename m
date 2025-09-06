@@ -1,85 +1,59 @@
 From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.neohubapi: init at 3.1
-Date: Sat, 06 Sep 2025 13:05:01 +0000
-Message-ID: <440662.patch.6c5e1dba2279@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant-custom-components.heatmiserneo: init at 3.2.2
+Date: Sat, 06 Sep 2025 13:05:02 +0000
+Message-ID: <440662.patch.2a89744178bb@nixpkgs.nixlore.dev>
 In-Reply-To: <440662@nixpkgs.nixlore.dev>
 References: <440662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440662/commits/6c5e1dba22797af0a7587a1f5fe31be6fea86c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440662/commits/2a89744178bbb9e25acc18a242e0a88c8862a6fd
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/neohubapi/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/neohubapi/default.nix
+ .../heatmiserneo/package.nix                  | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix
 
-diff --git a/pkgs/development/python-modules/neohubapi/default.nix b/pkgs/development/python-modules/neohubapi/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix b/pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix
 new file mode 100644
-index 000000000000..768d406b2f9d
+index 000000000000..6cf4923ab040
 --- /dev/null
-+++ b/pkgs/development/python-modules/neohubapi/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitLab,
-+  async-property,
-+  pytest-asyncio,
-+  setuptools,
-+  websockets,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  neohubapi,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "neohubapi";
-+  version = "3.1";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "MindrustUK";
++  domain = "heatmiserneo";
++  version = "3.2.2";
 +
-+  src = fetchFromGitLab {
-+    owner = "neohubapi";
-+    repo = "neohubapi";
-+    rev = "v${version}";
-+    hash = "sha256-niRDUiKtpDq6mTlSln2tMrUDN2WRaRRbQQk3gaRIAUc=";
++  src = fetchFromGitHub {
++    inherit owner;
++    repo = "Heatmiser-for-home-assistant";
++    tag = "v${version}";
++    hash = "sha256-74VELIDrZOLnQELej0iwnXQIqZAdr0O5IrWWgOBW8zc=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+  ];
-+
 +  dependencies = [
-+    async-property
-+    websockets
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+  ];
-+
-+  pythonImportsCheck = [
-+    "neohubapi"
++    neohubapi
 +  ];
 +
 +  meta = {
-+    description = "Async library to communicate with Heatmiser NeoHub 2 API";
-+    homepage = "https://gitlab.com/neohubapi/neohubapi/";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ ];
++    changelog = "https://github.com/MindrustUK/Heatmiser-for-home-assistant/releases/tag/v${version}/docs/changelog.md";
++    description = "An integration for Home Assistant to add support for Heatmiser's Neo-Hub and 'Neo' range of products.";
++    homepage = "https://github.com/MindrustUK/Heatmiser-for-home-assistant";
++    maintainers = with lib.maintainers; [ graham33 ];
++    license = with lib.licenses; [
++      asl20
++      gpl2Only
++    ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51f92164079b..cff108413ba1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10319,6 +10319,8 @@ self: super: with self; {
- 
-   neo4j = callPackage ../development/python-modules/neo4j { };
- 
-+  neohubapi = callPackage ../development/python-modules/neohubapi { };
-+
-   neoteroi-mkdocs = callPackage ../development/python-modules/neoteroi-mkdocs { };
- 
-   nessclient = callPackage ../development/python-modules/nessclient { };
