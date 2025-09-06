@@ -1,43 +1,106 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_062/100]_sysprof:_48.0_=E2=86=92_49.rc?=
-Date: Sat, 06 Sep 2025 17:35:26 +0000
-Message-ID: <440720.patch.b06c41162523@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_063/100]_gnome-settings-daemon:_48.1_=E2=86=92_49.rc?=
+Date: Sat, 06 Sep 2025 17:35:27 +0000
+Message-ID: <440720.patch.c2a2645ab053@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/b06c4116252308bba7d079cac622c5e2e534eec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/c2a2645ab053329dad39a705f1627a63148b0313
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/sysprof/-/compare/48.0...49.rc
+https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/compare/48.1...49.rc
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/tools/profiling/sysprof/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gn/gnome-settings-daemon/package.nix      | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index 1b3d449a3d20..d6b5719a6d8f 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon/package.nix b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+index 11d273c81492..3dcb8a7abb95 100644
+--- a/pkgs/by-name/gn/gnome-settings-daemon/package.nix
++++ b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+@@ -10,13 +10,12 @@
+   gnome,
+   perl,
+   gettext,
+-  gtk3,
+   glib,
+   libnotify,
+   libgnomekbd,
+   libpulseaudio,
+   alsa-lib,
+-  libcanberra-gtk3,
++  libcanberra,
+   upower,
+   colord,
+   libgweather,
+@@ -25,15 +24,14 @@
+   geoclue2,
+   systemd,
+   libgudev,
+-  libwacom,
+   libxslt,
+   libxml2,
+   modemmanager,
+   networkmanager,
+   gnome-desktop,
+   geocode-glib_2,
+-  docbook_xsl,
+-  wrapGAppsHook3,
++  docbook-xsl-nons,
++  wrapGAppsNoGuiHook,
+   python3,
+   tzdata,
+   gcr_4,
+@@ -44,11 +42,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "sysprof";
--  version = "48.0";
+   pname = "gnome-settings-daemon";
+-  version = "48.1";
 +  version = "49.rc";
  
-   outputs = [
-     "out"
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/sysprof/${lib.versions.major finalAttrs.version}/sysprof-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Gw8DgPLzBwi6h4KTIaBv7h2zbfqHeXu/B/CnrPRJjRg=";
-+    hash = "sha256-Y4ZkKMR7rSOlCTowWq85bFpPgqDtSz5RWPZYCalx1JA=";
+     url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.major finalAttrs.version}/gnome-settings-daemon-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-OGCi6iFNy8tmAK56HjNYpTiSFQh7w+SkfO4/h7ruBi4=";
++    hash = "sha256-p/eJy5lZZfamZBKrUTkGTuRblwHTpCNQ/i5amP9oPAI=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -74,14 +72,13 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     libxml2
+     libxslt
+-    docbook_xsl
+-    wrapGAppsHook3
++    docbook-xsl-nons
++    wrapGAppsNoGuiHook
+     python3
+     udevCheckHook
+   ];
+ 
+   buildInputs = [
+-    gtk3
+     glib
+     gsettings-desktop-schemas
+     modemmanager
+@@ -91,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gnome-desktop
+     libpulseaudio
+     alsa-lib
+-    libcanberra-gtk3
++    libcanberra
+     upower
+     colord
+     libgweather
+@@ -99,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+     geocode-glib_2
+     geoclue2
+     libgudev
+-    libwacom
+     gcr_4
+   ]
+   ++ lib.optionals withSystemd [
