@@ -1,15 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitea: use systemd-notify, use watchdog
-Date: Sat, 06 Sep 2025 11:30:23 +0000
-Message-ID: <440644.c3261912912@nixpkgs.nixlore.dev>
-In-Reply-To: <440644@nixpkgs.nixlore.dev>
-References: <440644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 143.0b7 -> 143.0b8
+Date: Sat, 06 Sep 2025 11:30:45 +0000
+Message-ID: <440647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440644#issuecomment-3261912912
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick Likewise, hmu at matrix :)
+Bot-based backport to `release-25.05`, triggered by a label in #440128.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440647
+base-commit: 45383f94363163e40d0dbb23df91011e331557be
