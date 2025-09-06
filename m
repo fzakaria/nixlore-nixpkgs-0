@@ -1,21 +1,27 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-pattern-library: fix build, add missing dependency
-Date: Sat, 06 Sep 2025 20:30:57 +0000
-Message-ID: <439864.r3193886123@nixpkgs.nixlore.dev>
-In-Reply-To: <439864@nixpkgs.nixlore.dev>
-References: <439864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
+Date: Sat, 06 Sep 2025 20:31:03 +0000
+Message-ID: <439994.rc2328356537@nixpkgs.nixlore.dev>
+In-Reply-To: <439994.rc2327495331@nixpkgs.nixlore.dev>
+References: <439994@nixpkgs.nixlore.dev> <439994.rc2327495331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439864#pullrequestreview-3193886123
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994#discussion_r2328356537
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -926,6 +926,8 @@ mapAliases {
+>    forgejo-actions-runner = forgejo-runner; # Added 2024-04-04
+>    fornalder = throw "'fornalder' has been removed as it is unmaintained upstream"; # Added 2025-01-25
+>    foundationdb71 = throw "foundationdb71 has been removed; please upgrade to foundationdb73"; # Added 2024-12-28
+> +  floorp = throw "floorp has been replaced with floorp-bin, as building from upstream sources has become unfeasible starting with version 12.x";
 
-Thanks for the PR.
+Added the date comment, thanks for noticing!
 
-From what I can see, `jinja2` is [not a direct dependency of django-pattern-library](https://github.com/torchbox/django-pattern-library/blob/main/pyproject.toml), but is transitive through `mkdocs`, which is only used as dev dependency (to run the tests).
+> Seems like this should be moved up a line above the comment about date of removal for the package below. 
 
-Could you please update your PR to add `mkdocs` as a check dependency instead of jinja2 as runtime dependency?
+Where exactly do you mean by this?
+I've sorted them in alphabetically now, as I wasn't sure (and that seems to be the ~general approach there?)
