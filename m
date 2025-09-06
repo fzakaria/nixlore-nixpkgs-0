@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wasbeer" <wasbeer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.castor: 0.26.0 -> 0.27.0
-Date: Sat, 06 Sep 2025 08:56:15 +0000
-Message-ID: <440626.patch.a5a88651752e@nixpkgs.nixlore.dev>
-In-Reply-To: <440626@nixpkgs.nixlore.dev>
-References: <440626@nixpkgs.nixlore.dev>
+Subject: Update Request: spotifyplayer 0.20.7->0.21.0
+Date: Sat, 06 Sep 2025 09:00:43 +0000
+Message-ID: <440627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440626/commits/a5a88651752e8db4a18fa290c64dd2fcdfe689a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440627
+X-GitHub-Login: wasbeer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/castor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-index 52fa0e4b74b7..2d4000abe649 100644
---- a/pkgs/development/php-packages/castor/default.nix
-+++ b/pkgs/development/php-packages/castor/default.nix
-@@ -9,16 +9,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "castor";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolicode";
-     repo = "castor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Aktr7mU2KP8Io6H0qXii1sVYkgb8wArYIgJ+OFb+/ao=";
-+    hash = "sha256-ot4akuKhNtEXukiDSy69q75phx6EvkJsL0XHAN+el+M=";
-   };
- 
--  vendorHash = "sha256-CAsDHwv+oLoiLJ4pUdVvq4w8wD0QsIfYG/AIXASETqI=";
-+  vendorHash = "sha256-S5NCV3wd/EA282NA0Wbtj7gbZw9YU835cr5CmpAnapc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Unstable (25.11)
+
+### Package name
+
+spotify-player
+
+### Upstream version
+
+0.21.0
+
+### Nixpkgs version
+
+25.05
+
+### Changelog
+
+https://github.com/aome510/spotify-player/releases/tag/v0.21.0
+
+### Additional context
+
+Now based on Librespot 0.7.0 which incorporates a fix for the recently changed Spotify authentication.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440627
