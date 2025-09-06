@@ -1,23 +1,17 @@
-From: "sigmike" <sigmike@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monado: segfault on startup
-Date: Sat, 06 Sep 2025 14:19:42 +0000
-Message-ID: <439075.c3262264515@nixpkgs.nixlore.dev>
-In-Reply-To: <439075@nixpkgs.nixlore.dev>
-References: <439075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc{9102,9122}: drop
+Date: Sat, 06 Sep 2025 14:20:58 +0000
+Message-ID: <439323.c3262266798@nixpkgs.nixlore.dev>
+In-Reply-To: <439323@nixpkgs.nixlore.dev>
+References: <439323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439075#issuecomment-3262264515
-X-GitHub-Login: sigmike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439323#issuecomment-3262266798
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #0  0x00007ff7272148ce _ZN6vortex13CVrController27CreateBooleanInputComponentEN2vr11EVRButtonIdEbRKSs (driver_lighthouse.so + 0x2148ce)
-                                           
-I also had this error and Sapphire in the Linux VR Adventures discord told me:
+Fair enough. Although the arguments for keeping it seem sufficiently weak that “saving having to do another build to test whether it is actually blocking something” is enough for me, personally 😅
 
-> you need to either update monado (use the one from nixpkgs-xr) or grab an older version of steamvr
-
-I added https://github.com/nix-community/nixpkgs-xr and this crash was gone.
-
-But that's unrelated to this github issue.
+(This can target `master` too?)
