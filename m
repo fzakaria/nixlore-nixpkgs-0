@@ -1,19 +1,28 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumps: 5.8.0 -> 5.8.1
-Date: Sat, 06 Sep 2025 07:29:56 +0000
-Message-ID: <439776.r3191681563@nixpkgs.nixlore.dev>
-In-Reply-To: <439776@nixpkgs.nixlore.dev>
-References: <439776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: disable flaky test case
+Date: Sat, 06 Sep 2025 09:26:08 +0000
+Message-ID: <439758.c3261688228@nixpkgs.nixlore.dev>
+In-Reply-To: <439758@nixpkgs.nixlore.dev>
+References: <439758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439776#pullrequestreview-3191681563
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439758#issuecomment-3261688228
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Command: `nixpkgs-review pr 439758`
+Commit: `7345911857a415a7d3f6f960846e0ac5cc08c785`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
