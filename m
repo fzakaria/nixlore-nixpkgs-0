@@ -1,204 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python313Packages.litestar: refactor
-Date: Sat, 06 Sep 2025 22:17:28 +0000
-Message-ID: <440778.patch.bca042ad9c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.weaviate-client: add deprecation
+Date: Sat, 06 Sep 2025 22:17:29 +0000
+Message-ID: <440778.patch.f922c3c1ee32@nixpkgs.nixlore.dev>
 In-Reply-To: <440778@nixpkgs.nixlore.dev>
 References: <440778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440778/commits/bca042ad9c05c6448eb0b8ca80175b0850e5d3eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440778/commits/f922c3c1ee32bc2fa6066a32bc8a6c62f7537c0f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable failing tests
 ---
- .../python-modules/litestar/default.nix       | 107 ++++++++++++++----
- 1 file changed, 82 insertions(+), 25 deletions(-)
+ .../weaviate-client/default.nix               | 42 +++++++++++--------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/litestar/default.nix b/pkgs/development/python-modules/litestar/default.nix
-index ed087bbc005d..f8c95329e9b5 100644
---- a/pkgs/development/python-modules/litestar/default.nix
-+++ b/pkgs/development/python-modules/litestar/default.nix
-@@ -7,37 +7,55 @@
-   hatchling,
- 
-   # dependencies
-+  annotated-types,
-   anyio,
-   asyncpg,
-+  attrs,
-+  brotli,
-   click,
-   cryptography,
-   fsspec,
+diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
+index 6f94a76e928b..9a5ada4dc0f3 100644
+--- a/pkgs/development/python-modules/weaviate-client/default.nix
++++ b/pkgs/development/python-modules/weaviate-client/default.nix
+@@ -2,26 +2,27 @@
+   lib,
+   authlib,
+   buildPythonPackage,
++  deprecation,
++  fastapi,
+   fetchFromGitHub,
+-  grpcio,
++  flask,
+   grpcio-health-checking,
+   grpcio-tools,
++  grpcio,
++  h5py,
    httpx,
-   jinja2,
-+  jsbeautifier,
-   litestar-htmx,
-   mako,
-+  minijinja,
-+  fast-query-parsers,
-   msgspec,
-   multidict,
-+  multipart,
-   picologging,
-   polyfactory,
-+  piccolo,
-+  prometheus-client,
-   psutil,
-+  opentelemetry-instrumentation-asgi,
-   psycopg,
-+  pydantic-extra-types,
-+  pydantic,
-+  email-validator,
-+  pyjwt,
-   pyyaml,
-   redis,
--  rich,
-   rich-click,
-+  rich,
-+  structlog,
-   time-machine,
--  trio,
-   typing-extensions,
-+  uvicorn,
-+  valkey,
- 
-   # tests
--  pytestCheckHook,
-+  httpx-sse,
++  litestar,
++  numpy,
++  pandas,
++  polars,
+   pydantic,
 +  pytest-asyncio,
-   pytest-lazy-fixtures,
--  pytest-xdist,
-   pytest-mock,
--  pytest-asyncio,
--  pytest-timeout,
-   pytest-rerunfailures,
-+  pytest-timeout,
-+  pytest-xdist,
++  pytest-httpserver,
 +  pytestCheckHook,
-+  trio,
-   versionCheckHook,
+   pythonOlder,
+   requests,
+   setuptools-scm,
+   validators,
+-  pytestCheckHook,
+-  numpy,
+-  pytest-httpserver,
+-  pandas,
+-  polars,
+-  h5py,
+-  litestar,
+-  pytest-asyncio,
+-  flask,
+-  fastapi,
  }:
  
-@@ -53,61 +71,100 @@ buildPythonPackage rec {
-     hash = "sha256-67O/NxPBBLa1QfH1o9laOAQEin8jRA8SkcV7QEzCjI0=";
-   };
- 
--  build-system = [
--    hatchling
--  ];
-+  build-system = [ hatchling ];
+ buildPythonPackage rec {
+@@ -48,19 +49,20 @@ buildPythonPackage rec {
  
    dependencies = [
-     anyio
-     asyncpg
-     click
--    cryptography
-+    fast-query-parsers
-     fsspec
+     authlib
+-    grpcio
++    deprecation
++    fastapi
+     flask
++    grpcio
+     grpcio-health-checking
+     grpcio-tools
+     h5py
      httpx
--    jinja2
-     litestar-htmx
--    mako
-     msgspec
-     multidict
--    picologging
-+    multipart
-     polyfactory
-     psutil
--    psycopg
-     pyyaml
--    redis
-     rich
-     rich-click
--    time-machine
--    trio
-     typing-extensions
+-    pydantic
+-    numpy
+     litestar
+-    fastapi
++    numpy
++    pandas
+     polars
++    pydantic
+     requests
+-    pandas
+     validators
    ];
  
-+  optional-dependencies = {
-+    annotated-types = [ annotated-types ];
-+    attrs = [ attrs ];
-+    brotli = [ brotli ];
-+    cli = [
-+      jsbeautifier
-+      uvicorn
-+    ];
-+    cryptography = [ cryptography ];
-+    htmx = [ litestar-htmx ];
-+    jinja = [ jinja2 ];
-+    jwt = [
-+      cryptography
-+      pyjwt
-+    ];
-+    mako = [ mako ];
-+    minijinja = [ minijinja ];
-+    opentelemetry = [ opentelemetry-instrumentation-asgi ];
-+    piccolo = [ piccolo ];
-+    picologging = [ picologging ];
-+    polyfactory = [ polyfactory ];
-+    prometheus = [ prometheus-client ];
-+    pydantic = [
-+      pydantic
-+      email-validator
-+      pydantic-extra-types
-+    ];
-+    redis = [ redis ] ++ redis.optional-dependencies.hiredis;
-+    # sqlalchemy = [ advanced-alchemy ];
-+    structlog = [ structlog ];
-+    valkey = [ valkey ] ++ valkey.optional-dependencies.libvalkey;
-+    yaml = [ pyyaml ];
-+  };
-+
-   nativeCheckInputs = [
--    pytestCheckHook
-+    httpx-sse
-+    pytest-asyncio
-     pytest-lazy-fixtures
--    pytest-xdist
-     pytest-mock
--    pytest-asyncio
--    pytest-timeout
-     pytest-rerunfailures
-+    pytest-timeout
-+    pytest-xdist
-+    pytestCheckHook
-+    time-machine
-+    trio
-     versionCheckHook
+@@ -80,11 +82,15 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # Need network
+-    "test_bearer_token"
+     "test_auth_header_with_catchall_proxy"
++    "test_bearer_token"
++    "test_client_with_extra_options"
++    "test_integration_config"
++    "test_refresh_async"
++    "test_refresh_of_refresh_async"
++    "test_refresh_of_refresh"
+     "test_token_refresh_timeout"
+     "test_with_simple_auth_no_oidc_via_api_key"
+-    "test_client_with_extra_options"
    ];
-+
-   versionCheckProgramArg = "version";
  
-   __darwinAllowLocalNetworking = true;
- 
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
-+
    enabledTestPaths = [
--    # Follow github CI
-+    # Follow GitHub CI
-     "docs/examples/"
-   ];
- 
-+  disabledTests = [
-+    # StartupError
-+    "test_subprocess_async_client"
-+  ];
-+
-   meta = {
-+    description = "Production-ready, Light, Flexible and Extensible ASGI API framework";
-     homepage = "https://litestar.dev/";
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-     changelog = "https://github.com/litestar-org/litestar/releases/tag/${src.tag}";
--    description = "Production-ready, Light, Flexible and Extensible ASGI API framework";
-     license = lib.licenses.mit;
-     mainProgram = "litestar";
-+    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-+    platforms = lib.platforms.unix;
-   };
- }
