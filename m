@@ -1,36 +1,27 @@
-From: "mksafavi" <mksafavi@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lms: override ExecStart
-Date: Sat, 06 Sep 2025 07:22:05 +0000
-Message-ID: <440607.patch.1d9f880ee06e@nixpkgs.nixlore.dev>
-In-Reply-To: <440607@nixpkgs.nixlore.dev>
-References: <440607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] uvwasi: 0.0.21 -> 0.0.23
+Date: Sat, 06 Sep 2025 07:22:06 +0000
+Message-ID: <440604.c3261489334@nixpkgs.nixlore.dev>
+In-Reply-To: <440604@nixpkgs.nixlore.dev>
+References: <440604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440607/commits/1d9f880ee06e45b937134eb294aed5066625a290
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440604#issuecomment-3261489334
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/lms.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/audio/lms.nix b/nixos/modules/services/audio/lms.nix
-index b506fb88a7ff..8bfa017e191d 100644
---- a/nixos/modules/services/audio/lms.nix
-+++ b/nixos/modules/services/audio/lms.nix
-@@ -102,12 +102,10 @@ in
-       systemd.services.lmsd = {
-         enable = true;
-         wantedBy = [ "multi-user.target" ];
--        script = ''
--          ${pkgs.lms}/bin/lms ${generateConfig "lms.conf" cfg.settings}
--        '';
-         serviceConfig = {
-           User = config.users.users.lms.name;
-           Group = config.users.groups.lms.name;
-+          ExecStart = lib.mkForce "${pkgs.lms}/bin/lms ${generateConfig "lms.conf" cfg.settings}";
-         };
-       };
-       networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440604`
+Commit: `d1c01cf0f8a22b70b0c78047dadff6efafaa91cf`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uvwasi
