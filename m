@@ -1,28 +1,15 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs-macport: 29.4 -> 30.2
-Date: Sat, 06 Sep 2025 06:25:28 +0000
-Message-ID: <440245.c3261286446@nixpkgs.nixlore.dev>
-In-Reply-To: <440245@nixpkgs.nixlore.dev>
-References: <440245@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mdsf
+Date: Sat, 06 Sep 2025 07:04:25 +0000
+Message-ID: <440134.c3261444170@nixpkgs.nixlore.dev>
+In-Reply-To: <440134@nixpkgs.nixlore.dev>
+References: <440134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440245#issuecomment-3261286446
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440134#issuecomment-3261444170
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440245`
-Commit: `7895ef8e5ce74b3c0d12ec5ce6b289dd9972d3f4`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- emacs-macport (emacs30-macport)
-- nixpkgs-manual
+try nixpkgs-unstable instead of nixos-unstable
