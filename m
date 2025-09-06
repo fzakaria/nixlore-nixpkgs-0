@@ -1,53 +1,61 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steel: 0-unstable-2025-06-15 -> 0-unstable-2025-08-30
-Date: Sat, 06 Sep 2025 19:06:57 +0000
-Message-ID: <440743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steel: 0-unstable-2025-06-15 -> 0-unstable-2025-08-30
+Date: Sat, 06 Sep 2025 19:06:58 +0000
+Message-ID: <440743.patch.3ec491e21e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <440743@nixpkgs.nixlore.dev>
+References: <440743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440743/commits/3ec491e21e8c6a99d353e098fa4ee575fb1dd212
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/steel/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440743
-base-commit: 4355de94bbef3b9b554c449e4101912f764c3e15
+diff --git a/pkgs/by-name/st/steel/package.nix b/pkgs/by-name/st/steel/package.nix
+index 3be8c2bb4062..f50cfd89e236 100644
+--- a/pkgs/by-name/st/steel/package.nix
++++ b/pkgs/by-name/st/steel/package.nix
+@@ -19,16 +19,16 @@
+ }:
+ rustPlatform.buildRustPackage {
+   pname = "steel";
+-  version = "0-unstable-2025-06-15";
++  version = "0-unstable-2025-08-30";
+ 
+   src = fetchFromGitHub {
+     owner = "mattwparas";
+     repo = "steel";
+-    rev = "123adb314702d6520f8ab04115e79308d2400c38";
+-    hash = "sha256-o1RZBlAGUht0Q7UVF+yPlrWW7B016fpBBcoaxuzRQo4=";
++    rev = "c24b1f36012850e54375c9421d7289aae6fc528e";
++    hash = "sha256-zKdIPW2r/8l1Qo+4nGToAk1+3PuT+M/norYw3+ywfhI=";
+   };
+ 
+-  cargoHash = "sha256-/vPDVVOhLO7mnULyU8QLW+YHh+kGd+BSiPi55jrOWps=";
++  cargoHash = "sha256-a7wene1oI2lhMUo8iguosXyk1G12bhrEdK7IJ/WgRq4=";
+ 
+   nativeBuildInputs = [
+     curl
+@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage {
+   ]
+   ++ lib.optionals includeForge [
+     "--package"
+-    "forge"
++    "steel-forge"
+   ];
+ 
+   # Tests are disabled since they always fail when building with Nix
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage {
+   postInstall = ''
+     mkdir -p $out/lib/steel
+ 
+-    substituteInPlace cogs/installer/download.scm \
++    substituteInPlace crates/forge/installer/download.scm \
+       --replace-fail '"cargo-steel-lib"' '"$out/bin/cargo-steel-lib"'
+ 
+     pushd cogs
