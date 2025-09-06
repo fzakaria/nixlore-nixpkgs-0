@@ -1,52 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_030/100]_gnome-console:_48.0.1_=E2=86=92_49.rc?=
-Date: Sat, 06 Sep 2025 17:34:54 +0000
-Message-ID: <440720.patch.8077c2f3bc65@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_031/100]_gnome-tweaks:_46.1_=E2=86=92_49.rc?=
+Date: Sat, 06 Sep 2025 17:34:55 +0000
+Message-ID: <440720.patch.c129840e6518@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/8077c2f3bc6541c4e6ce4a18fab17ef4c14229fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/c129840e65183b3376987b3bc8ab716f799e81cf
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/console/-/compare/48.0.1...49.rc
+https://gitlab.gnome.org/GNOME/gnome-tweaks/-/compare/46.1...49.rc
 
-Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/by-name/gn/gnome-console/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnome-tweaks/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-console/package.nix b/pkgs/by-name/gn/gnome-console/package.nix
-index ead44457a72e..54c1887035a9 100644
---- a/pkgs/by-name/gn/gnome-console/package.nix
-+++ b/pkgs/by-name/gn/gnome-console/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  appstream,
-   gettext,
-   gnome,
-   libgtop,
-@@ -20,14 +21,15 @@
+diff --git a/pkgs/by-name/gn/gnome-tweaks/package.nix b/pkgs/by-name/gn/gnome-tweaks/package.nix
+index 7bdf8bcf9f2a..fc9b15f063aa 100644
+--- a/pkgs/by-name/gn/gnome-tweaks/package.nix
++++ b/pkgs/by-name/gn/gnome-tweaks/package.nix
+@@ -28,12 +28,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-console";
--  version = "48.0.1";
+ python3Packages.buildPythonApplication rec {
+   pname = "gnome-tweaks";
+-  version = "46.1";
 +  version = "49.rc";
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-console/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-AY6Qjk2uvPyxUNTxuyjZgnKqnRTWgV6vjaRfiJ2wXEk=";
-+    hash = "sha256-+TP+13m/fP2HPZ93NfZwSdXyEhWlRGiMGuO+ULGQZsk=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-LxkqcIX71oQ+z4JXFtnaIeyScgKRSeo18+FZ4Kwwm4A=";
++    hash = "sha256-NON85In7878A8EIlO2wDW1/K5ZyVuOVSuKBgT+TpKfQ=";
    };
  
    nativeBuildInputs = [
-+    appstream
-     desktop-file-utils
-     gettext
-     meson
+@@ -84,7 +84,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "gnome-tweaks";
+     };
+   };
+ 
