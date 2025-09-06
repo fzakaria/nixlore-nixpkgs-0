@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix rust-gdb, rust-gdbgui and rust-lldb on cross compilers
-Date: Sat, 06 Sep 2025 10:31:21 +0000
-Message-ID: <440482.c3261788362@nixpkgs.nixlore.dev>
-In-Reply-To: <440482@nixpkgs.nixlore.dev>
-References: <440482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: fix darwin build
+Date: Sat, 06 Sep 2025 10:43:39 +0000
+Message-ID: <440536.rc2326886693@nixpkgs.nixlore.dev>
+In-Reply-To: <440536.rc2326583814@nixpkgs.nixlore.dev>
+References: <440536@nixpkgs.nixlore.dev> <440536.rc2326583814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440482#issuecomment-3261788362
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440536#discussion_r2326886693
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They don't need to be wrapped?
+> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+> @@ -90,29 +90,34 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # Do not intercept memalign on darwin
+> +    (lib.optional (lib.versions.majorMinor version == "25.8" && stdenv.hostPlatform.isDarwin)
+> +      (fetchpatch {
+> +        url = "https://github.com/ClickHouse/ClickHouse/commit/0cfd2dbe981727fb650f3b9935f5e7e7e843180f.patch";
+> +        sha256 = "1iNYZbugX2g2dxNR1ZiUthzPnhLUR8g118aG23yhgUo=";
+> +      })
+> +    )
+> +  ];
+
+Why?
