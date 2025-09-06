@@ -1,54 +1,79 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu-vm: retain gcroots while qemu is running
-Date: Sat, 06 Sep 2025 03:11:53 +0000
-Message-ID: <440579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu-vm: retain gcroots while qemu is running
+Date: Sat, 06 Sep 2025 03:11:54 +0000
+Message-ID: <440579.patch.e1fea19b1307@nixpkgs.nixlore.dev>
+In-Reply-To: <440579@nixpkgs.nixlore.dev>
+References: <440579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440579/commits/e1fea19b13073252e3bc83037ae622083dd5f5b9
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This will help nix to detect liveness for the toplevel while VM is
+running.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Note: At the moment, NixCpp doesn't read envvars on Darwin; Lix does
+since 2.90.0. On Linux, either implementation should work.
 ---
+ nixos/modules/virtualisation/qemu-vm.nix | 45 ++++++++++++++----------
+ 1 file changed, 27 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440579
-base-commit: ebda2229b07dfff2d372273f664c342ea75758ba
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index e1ea79fbf61d..c7908686cc8f 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -169,24 +169,33 @@ let
+         TMPDIR=$(mktemp -d nix-vm.XXXXXXXXXX --tmpdir)
+     fi
+ 
+-    ${lib.optionalString (cfg.useNixStoreImage) ''
+-      echo "Creating Nix store image..."
+-
+-      ${import ../../lib/erofs-store-image.nix {
+-        inherit hostPkgs;
+-        storePaths = "${
+-          hostPkgs.closureInfo {
+-            rootPaths = [
+-              config.system.build.toplevel
+-              regInfo
+-            ];
+-          }
+-        }/store-paths";
+-        label = nixStoreFilesystemLabel;
+-        destination = ''"$TMPDIR"/store.img'';
+-      }}
+-      echo "Created Nix store image."
+-    ''}
++    ${
++      if cfg.useNixStoreImage then
++        ''
++          echo "Creating Nix store image..."
++
++          ${import ../../lib/erofs-store-image.nix {
++            inherit hostPkgs;
++            storePaths = "${
++              hostPkgs.closureInfo {
++                rootPaths = [
++                  config.system.build.toplevel
++                  regInfo
++                ];
++              }
++            }/store-paths";
++            label = nixStoreFilesystemLabel;
++            destination = ''"$TMPDIR"/store.img'';
++          }}
++
++          echo "Created Nix store image."
++        ''
++      else
++        ''
++          # Retain gcroots in the host Nix store while the VM is running.
++          export NIX_GCROOTS="${concatStringsSep ":" config.virtualisation.additionalPaths}"
++        ''
++    }
+ 
+     # Create a directory for exchanging data with the VM.
+     mkdir -p "$TMPDIR/xchg"
