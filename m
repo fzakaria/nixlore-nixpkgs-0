@@ -1,27 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.29.0 -> 0.30.0
-Date: Sat, 06 Sep 2025 11:22:21 +0000
-Message-ID: <440601.c3261901374@nixpkgs.nixlore.dev>
-In-Reply-To: <440601@nixpkgs.nixlore.dev>
-References: <440601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitea: use systemd-notify, use watchdog
+Date: Sat, 06 Sep 2025 11:23:03 +0000
+Message-ID: <440644.c3261902492@nixpkgs.nixlore.dev>
+In-Reply-To: <440644@nixpkgs.nixlore.dev>
+References: <440644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440601#issuecomment-3261901374
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440644#issuecomment-3261902492
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 440601`
-Commit: `8f86d3dbabf3608a59b93818f2b06c251463ac34`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex
+Thanks for the PR ❤️ If you are at nixcon lmk, I'd love to say hey.
