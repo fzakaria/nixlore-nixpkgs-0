@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yaramod: 4.4.1 -> 4.5.0
-Date: Sat, 06 Sep 2025 21:13:11 +0000
-Message-ID: <440773.patch.8f29006d9a98@nixpkgs.nixlore.dev>
-In-Reply-To: <440773@nixpkgs.nixlore.dev>
-References: <440773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] haskell.compiler.ghc{948,967,984,9102,9103,9121,9122}: backport patches for LLVM support
+Date: Sat, 06 Sep 2025 21:21:01 +0000
+Message-ID: <440774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440773/commits/8f29006d9a98d4702db4fe9a346862e0469f3fa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yaramod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The rebuild‐heavy portion of https://github.com/NixOS/nixpkgs/pull/440271. Only the last commit is relevant here, and is all that this one will contain, once the previous PR is merged. See the commit message for details.
 
-diff --git a/pkgs/development/python-modules/yaramod/default.nix b/pkgs/development/python-modules/yaramod/default.nix
-index aa7405725368..7049bf0e6a23 100644
---- a/pkgs/development/python-modules/yaramod/default.nix
-+++ b/pkgs/development/python-modules/yaramod/default.nix
-@@ -21,14 +21,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "yaramod";
--  version = "4.4.1";
-+  version = "4.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "avast";
-     repo = "yaramod";
-     tag = "v${version}";
--    hash = "sha256-mI/NIgBs/amV7DRJEfclR5LcYOc8/2d1tmP+bWcULhw=";
-+    hash = "sha256-iIPMwN/kHrbN3ca+IJdyIfvrsnwiiflQY/gHAT3p+S4=";
-   };
- 
-   postPatch = ''
+I have not built all of these GHCs again on top of the LLVM 20 bump; some amount of re‐verification would be appreciated.
+
+Not sure whether this should target `staging` or `haskell-updates`; I’ll defer to @NixOS/haskell on that one.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440774
+base-commit: 477d01d3574bf1fe88f9a1d4d30849972355822b
