@@ -1,55 +1,82 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xiaomi-cloud-tokens-extractor: init at 1.4.0
-Date: Sat, 06 Sep 2025 05:39:02 +0000
-Message-ID: <440592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xiaomi-cloud-tokens-extractor: init at 1.4.0
+Date: Sat, 06 Sep 2025 05:39:03 +0000
+Message-ID: <440592.patch.0c893cb64411@nixpkgs.nixlore.dev>
+In-Reply-To: <440592@nixpkgs.nixlore.dev>
+References: <440592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440592/commits/0c893cb64411565a7097d3f0c43b1b7f516c51bc
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Xiaomi-cloud-tokens-extractor, which is used to extract encryption key for Xiaomi smart home IoT devices, so they can be adapted by Home Assistant.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../xiaomi-cloud-tokens-extractor/package.nix | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/xi/xiaomi-cloud-tokens-extractor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440592
-base-commit: d4ec3eea7d56a7f468ddc232ca0131e09c025ace
+diff --git a/pkgs/by-name/xi/xiaomi-cloud-tokens-extractor/package.nix b/pkgs/by-name/xi/xiaomi-cloud-tokens-extractor/package.nix
+new file mode 100644
+index 000000000000..3af301eb8c86
+--- /dev/null
++++ b/pkgs/by-name/xi/xiaomi-cloud-tokens-extractor/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++}:
++let
++  pname = "xiaomi-cloud-tokens-extractor";
++  version = "1.4.0";
++in
++python3Packages.buildPythonApplication {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "PiotrMachowski";
++    repo = "Xiaomi-cloud-tokens-extractor";
++    tag = "v${version}";
++    hash = "sha256-ssaNjYB4JkshnMtPjxdiTOa80O3f69ytPLvjRqzx20o=";
++  };
++
++  pyproject = false;
++
++  dependencies = with python3Packages; [
++    requests
++    pycryptodome
++    charset-normalizer
++    pillow
++    colorama
++  ];
++
++  dontBuild = true;
++  doCheck = false;
++
++  postPatch = ''
++    chmod +x token_extractor.py
++
++    # Add shebang so we can patch it
++    sed -i -e '1i#!/usr/bin/python' token_extractor.py
++    patchShebangs token_extractor.py
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/bin"
++    cp token_extractor.py "$out/bin/"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor";
++    description = "Retrieves tokens for all devices connected to Xiaomi cloud and encryption keys for BLE devices";
++    mainProgram = "token_extractor.py";
++    maintainers = with lib.maintainers; [ MakiseKurisu ];
++    license = lib.licenses.mit;
++  };
++}
