@@ -1,59 +1,56 @@
-From: "Graham Bennett" <graham@grahambennett.org>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant-custom-components.heatmiserneo: init at 3.2.2
-Date: Sat, 06 Sep 2025 13:05:02 +0000
-Message-ID: <440662.patch.2a89744178bb@nixpkgs.nixlore.dev>
-In-Reply-To: <440662@nixpkgs.nixlore.dev>
-References: <440662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft: drop
+Date: Sat, 06 Sep 2025 13:08:29 +0000
+Message-ID: <440663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440662/commits/2a89744178bbb9e25acc18a242e0a88c8862a6fd
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440663
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../heatmiserneo/package.nix                  | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix
+The package has been broken for over a year and multiple major minecraft releases. There are better launchers for minecraft like prismlauncher.
+## Things done
 
-diff --git a/pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix b/pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix
-new file mode 100644
-index 000000000000..6cf4923ab040
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/heatmiserneo/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  neohubapi,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "MindrustUK";
-+  domain = "heatmiserneo";
-+  version = "3.2.2";
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = "Heatmiser-for-home-assistant";
-+    tag = "v${version}";
-+    hash = "sha256-74VELIDrZOLnQELej0iwnXQIqZAdr0O5IrWWgOBW8zc=";
-+  };
-+
-+  dependencies = [
-+    neohubapi
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/MindrustUK/Heatmiser-for-home-assistant/releases/tag/v${version}/docs/changelog.md";
-+    description = "An integration for Home Assistant to add support for Heatmiser's Neo-Hub and 'Neo' range of products.";
-+    homepage = "https://github.com/MindrustUK/Heatmiser-for-home-assistant";
-+    maintainers = with lib.maintainers; [ graham33 ];
-+    license = with lib.licenses; [
-+      asl20
-+      gpl2Only
-+    ];
-+  };
-+}
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] redstone32-linux
+  - :x: redstone64-linux
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440663
+base-commit: 9bdcfbf9915d75a96cbccc4daa9b2185b9918643
