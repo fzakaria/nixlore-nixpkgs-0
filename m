@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theinhumaneme" <theinhumaneme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plaid-python: 36.0.0 -> 36.1.0
-Date: Sat, 06 Sep 2025 21:01:11 +0000
-Message-ID: <440771.patch.5e0eb4c4882c@nixpkgs.nixlore.dev>
-In-Reply-To: <440771@nixpkgs.nixlore.dev>
-References: <440771@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gemini-cli_0.2.2_=E2=86=920.3.4?=
+Date: Sat, 06 Sep 2025 21:02:28 +0000
+Message-ID: <440772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440771/commits/5e0eb4c4882c0019f2c3fad4cd14a69c2deec239
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440772
+X-GitHub-Login: theinhumaneme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index c4053d4371cf..10f113d5c3f5 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "plaid-python";
--  version = "36.0.0";
-+  version = "36.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "plaid_python";
-     inherit version;
--    hash = "sha256-l3Lc4Qn3+XE7qKwRwWkZtiP9EURL/lahp3yV4upCsyw=";
-+    hash = "sha256-3TQ6jGsf+2ebYnAxRTKs4JrijDf3ojyfS4iBAMAG8FU=";
-   };
- 
-   build-system = [ setuptools ];
+Unstable (25.11)
+
+### Package name
+
+gemini-cli
+
+### Upstream version
+
+0.3.4
+
+### Nixpkgs version
+
+0.2.2
+
+### Changelog
+
+https://github.com/google-gemini/gemini-cli/releases/tag/v0.3.4
+
+### Additional context
+
+The package is too old and a minor version behind :)
+
+### Notify maintainers
+
+@FlameFlag @taranarmo
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/440772
