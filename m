@@ -1,24 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.internetarchive: 5.5.0 -> 5.5.1
-Date: Sat, 06 Sep 2025 02:09:34 +0000
-Message-ID: <440553.c3260212388@nixpkgs.nixlore.dev>
-In-Reply-To: <440553@nixpkgs.nixlore.dev>
-References: <440553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: hardcode electron version in dictionaries URL
+Date: Sat, 06 Sep 2025 02:41:34 +0000
+Message-ID: <440441.rc2326388718@nixpkgs.nixlore.dev>
+In-Reply-To: <440441.patch.dc3a9ed143c6@nixpkgs.nixlore.dev>
+References: <440441@nixpkgs.nixlore.dev> <440441.patch.dc3a9ed143c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440553#issuecomment-3260212388
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440441#discussion_r2326388718
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -112,6 +112,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      }
+>    );
+> 
+> +  postPatch = ''
+> +    substituteInPlace app/updateDefaultSession.ts \
+> +      --replace-fail "\''${process.versions.electron}" "`jq -r '.devDependencies.electron' < package.json`"
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-440553-to-release-25.05 origin/release-25.05
-cd .worktree/backport-440553-to-release-25.05
-git switch --create backport-440553-to-release-25.05
-git cherry-pick -x 11ceb529cbf610cd1ea75653a043478cc0eacf6d
-```
+Please add a comment explaining what this does, in particular that we use the *wrong* version of electron on purpose because otherwise dictionary URLs might 404.
