@@ -1,15 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jportaudio: init at 0-unstable-2025-10-24
-Date: Sat, 06 Sep 2025 16:24:22 +0000
-Message-ID: <439674.c3262545175@nixpkgs.nixlore.dev>
-In-Reply-To: <439674@nixpkgs.nixlore.dev>
-References: <439674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-kernel: fix breakage from Python 3 update and handle Rocq update
+Date: Sat, 06 Sep 2025 16:50:16 +0000
+Message-ID: <439791.rc2327917437@nixpkgs.nixlore.dev>
+In-Reply-To: <439791.patch.65a57fec2f23@nixpkgs.nixlore.dev>
+References: <439791@nixpkgs.nixlore.dev> <439791.patch.65a57fec2f23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439674#issuecomment-3262545175
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439791#discussion_r2327917437
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/java i think we might need your assistance here (cuz I don't like the explicit `cmake` and `make` calls)
+> diff --git a/pkgs/applications/editors/jupyter-kernels/coq/default.nix b/pkgs/applications/editors/jupyter-kernels/coq/default.nix
+> @@ -60,10 +71,27 @@ rec {
+> [...]
+> +        );
+> +      }
+> +    ];
+> +  };
+> +
+> +in
+> +
+> +launcher.overrideAttrs (_oldAttrs: {
+
+FIY: you can use just `overrideAttrs({ })` I think
