@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.6.1 -> 0.6.2
-Date: Sat, 06 Sep 2025 09:39:56 +0000
-Message-ID: <439822.c3261704284@nixpkgs.nixlore.dev>
-In-Reply-To: <439822@nixpkgs.nixlore.dev>
-References: <439822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mado: init at 0.3.0
+Date: Sat, 06 Sep 2025 09:46:43 +0000
+Message-ID: <439569.r3191966285@nixpkgs.nixlore.dev>
+In-Reply-To: <439569@nixpkgs.nixlore.dev>
+References: <439569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439822#issuecomment-3261704284
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439569#pullrequestreview-3191966285
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
