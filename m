@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isl_0_27: init at 0.27
-Date: Sat, 06 Sep 2025 04:56:00 +0000
-Message-ID: <440585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isl_0_27: init at 0.27
+Date: Sat, 06 Sep 2025 04:56:01 +0000
+Message-ID: <440585.patch.49e06b12d99e@nixpkgs.nixlore.dev>
+In-Reply-To: <440585@nixpkgs.nixlore.dev>
+References: <440585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440585/commits/49e06b12d99edff3737d4ab45cba9394b034422a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,44 @@ Changes:
 - https://groups.google.com/g/isl-announce/c/GkHKH-nVWw8
 - https://groups.google.com/g/isl-announce/c/_yQ27dRgf7w
 - https://groups.google.com/g/isl-announce/c/8lpal5tZdgU
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/isl/0.27.0.nix | 11 +++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/development/libraries/isl/0.27.0.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/440585
-base-commit: 4e7c3a4a08d5fa16cb0160a2ddc544013e6a1d38
+diff --git a/pkgs/development/libraries/isl/0.27.0.nix b/pkgs/development/libraries/isl/0.27.0.nix
+new file mode 100644
+index 000000000000..8b798c05cdd7
+--- /dev/null
++++ b/pkgs/development/libraries/isl/0.27.0.nix
+@@ -0,0 +1,11 @@
++import ./generic.nix rec {
++  version = "0.27";
++  urls = [
++    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
++    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
++  ];
++  sha256 = "sha256-bYurtZ57Zy6Mt4cOh08/e4E7bgDmrz+LBPdXmWVkPVw=";
++  configureFlags = [
++    "--with-gcc-arch=generic" # don't guess -march=/mtune=
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a22e6e96f0d..673a346063f4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3223,11 +3223,13 @@ with pkgs;
+       isl_0_20 = callPackage ../development/libraries/isl/0.20.0.nix { };
+       isl_0_23 = callPackage ../development/libraries/isl/0.23.0.nix { };
+       isl_0_24 = callPackage ../development/libraries/isl/0.24.0.nix { };
++      isl_0_27 = callPackage ../development/libraries/isl/0.27.0.nix { };
+     })
+     isl
+     isl_0_20
+     isl_0_23
+     isl_0_24
++    isl_0_27
+     ;
+ 
+   jackett = callPackage ../servers/jackett { };
