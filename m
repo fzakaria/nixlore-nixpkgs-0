@@ -1,25 +1,15 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.build123d: init at 0.10.0
-Date: Sat, 06 Sep 2025 03:47:15 +0000
-Message-ID: <433247.c3260335078@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 05:39:30 +0000
+Message-ID: <433247.c3261021354@nixpkgs.nixlore.dev>
 In-Reply-To: <433247@nixpkgs.nixlore.dev>
 References: <433247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#issuecomment-3260335078
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433247#issuecomment-3261021354
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree with python3Packages.{trianglesolver,lib3mf}. They are easy to verify and get merged by other commiter if moved to a seperate PR.
-> 
-> 
-> 
-> The main argument is about building python3Packages.cadquery-ocp.
-> 
-> The recipe has two intermediate derivation and additional source from [ocp-build-system](https://github.com/CadQuery/ocp-build-system). I think we should refine python3Packages.cadquery-ocp in a seperate PR.
-
-I'm not opposed to splitting this up into multiple PRs, but I'd like to emphasize that trianglesolver and lib3mf are not used elsewhere in nixpkgs. In my mind these derivations are a package deal; if for some reason we're unable to merge cadquery-ocp or build123d there won't be much of a reason to maintain their dependencies.
-
-I'd also prefer to finish whatever changes you'd like across the whole set in this PR just so I'm not stuck with keeping three PRs synced. I won't have much bandwidth to keep up with these review cycles in the coming weeks. I'm happy to split things off once you're generally happy.
+I dont have the commit bit, but i can help reviewing build123d and ask for commit once the recipe is clear and nixpkgs-review happy. Seperate pr with less commits will be more likely reviewed/merged by community. If you worry about python3Packages.build123 not fully merged into nixpkgs. We can go first with python3Packages.cadquery-ocp. I will give it  a try to package python3Packages.cadquery-ocp as a standalone derivation so i know what happned during configurePhase/buildPhase.
