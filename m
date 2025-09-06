@@ -1,52 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskell.compiler.ghc948: use `autoreconfHook`
-Date: Sat, 06 Sep 2025 21:21:03 +0000
-Message-ID: <440774.patch.6664f3137c2e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_haskell.compiler.ghc948:_don=E2=80=99t_patch_both_`?= =?utf-8?q?aclocal.m4`_and_`configure`?=
+Date: Sat, 06 Sep 2025 21:21:04 +0000
+Message-ID: <440774.patch.5923f1f1e2d2@nixpkgs.nixlore.dev>
 In-Reply-To: <440774@nixpkgs.nixlore.dev>
 References: <440774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774/commits/6664f3137c2ee106bb6ea12eb7b88e0382cad50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440774/commits/5923f1f1e2d266d6d59954afa87012a1746d36f3
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This matches the Hadrian build, and will be required for the LLVM
-support backports.
+`autoreconfHook` will handle the latter now.
 ---
- .../compilers/ghc/common-make-native-bignum.nix           | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/ghc/common-make-native-bignum.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-index 90c8d762df95..c116c6121e12 100644
+index c116c6121e12..3d147fe986e0 100644
 --- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
 +++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-@@ -14,14 +14,12 @@
+@@ -476,8 +476,7 @@ stdenv.mkDerivation (
+       grep linux-musl llvm-targets | sed 's/^/  /'
  
-   # build-tools
-   bootPkgs,
--  autoconf,
--  automake,
-+  autoreconfHook,
-   coreutils,
-   fetchpatch,
-   fetchurl,
-   perl,
-   python3,
--  m4,
-   sphinx,
-   xattr,
-   autoSignDarwinBinariesHook,
-@@ -546,10 +544,8 @@ stdenv.mkDerivation (
-     dontAddExtraLibs = true;
- 
-     nativeBuildInputs = [
-+      autoreconfHook
-       perl
--      autoconf
--      automake
--      m4
-       python3
-       bootPkgs.alex
-       bootPkgs.happy
+       echo "And now patching to preserve '-musleabi' as done with '-gnueabi'"
+-      # (aclocal.m4 is actual source, but patch configure as well since we don't re-gen)
+-      for x in configure aclocal.m4; do
++      for x in aclocal.m4; do
+         substituteInPlace $x \
+           --replace '*-android*|*-gnueabi*)' \
+                     '*-android*|*-gnueabi*|*-musleabi*)'
