@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss2email: fix build
-Date: Sat, 06 Sep 2025 11:38:21 +0000
-Message-ID: <437305.c3261923648@nixpkgs.nixlore.dev>
-In-Reply-To: <437305@nixpkgs.nixlore.dev>
-References: <437305@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-persistenced
+Date: Sat, 06 Sep 2025 17:11:40 +0000
+Message-ID: <437066.c3262648943@nixpkgs.nixlore.dev>
+In-Reply-To: <437066@nixpkgs.nixlore.dev>
+References: <437066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437305#issuecomment-3261923648
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437066#issuecomment-3262648943
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I'm still getting the same build failure when setting the nvidia package like this:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5840
+could it be due to `open = true;`?
