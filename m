@@ -1,60 +1,55 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "jakobgetz" <jakobgetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.1.0 -> 0.2.0
-Date: Sat, 06 Sep 2025 15:06:35 +0000
-Message-ID: <440679.c3262367037@nixpkgs.nixlore.dev>
-In-Reply-To: <440679@nixpkgs.nixlore.dev>
-References: <440679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.colorize-pinyin: init at 2.1.1
+Date: Sat, 06 Sep 2025 15:11:04 +0000
+Message-ID: <440688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440679#issuecomment-3262367037
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440688
+X-GitHub-Login: jakobgetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Added python package colorize pinyin. Needed for pyglossary.
 
-Have fix build : https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17515795954/attempts/1#summary-49753296188
+## Things done
 
-selinux_no_auto_detect.diff :
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-diff --git a/GNUmakefile b/GNUmakefile
-index 20dc731d3..400e5b84f 100644
---- a/GNUmakefile
-+++ b/GNUmakefile
-@@ -69,19 +69,6 @@ TOYBOX_SRC  := $(TOYBOX_ROOT)/toybox-$(TOYBOX_VER)
- #------------------------------------------------------------------------
- OS ?= $(shell uname -s)
- 
--ifdef SELINUX_ENABLED
--	override SELINUX_ENABLED := 0
--# Now check if we should enable it (only on non-Windows)
--	ifneq ($(OS),Windows_NT)
--		ifeq ($(shell if [ -x /sbin/selinuxenabled ] && /sbin/selinuxenabled 2>/dev/null; then echo 0; else echo 1; fi),0)
--			override SELINUX_ENABLED := 1
--$(info /sbin/selinuxenabled successful)
--	    else
--$(info SELINUX_ENABLED=1 but /sbin/selinuxenabled failed)
--		endif
--	endif
--endif
--
- # Possible programs
- PROGS       := \
- 	base32 \
-@@ -200,8 +187,10 @@ endif
- 
- ifneq ($(OS),Windows_NT)
- 	PROGS := $(PROGS) $(UNIX_PROGS)
-+	ifeq ($(SELINUX_ENABLED),1)
- # Build the selinux command even if not on the system
--	PROGS := $(PROGS) $(SELINUX_PROGS)
-+		PROGS := $(PROGS) $(SELINUX_PROGS)
-+	endif
- # Always use external libstdbuf when building with make (Unix only)
- 	CARGOFLAGS += --features feat_external_libstdbuf
- endif
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Best Regards
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/440688
+base-commit: cb4d42c3c6f2fcaa8142d93f32ef2820db02e1cc
