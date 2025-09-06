@@ -1,91 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_034/100]_yelp:_42.3_=E2=86=92_49.rc?=
-Date: Sat, 06 Sep 2025 17:34:58 +0000
-Message-ID: <440720.patch.8061cdd1467f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_035/100]_gnome-boxes:_48.0_=E2=86=92_49.rc.1?=
+Date: Sat, 06 Sep 2025 17:34:59 +0000
+Message-ID: <440720.patch.2d4ade3e0f58@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/8061cdd1467f916040e1f831d76f54fa79df9cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/2d4ade3e0f5861cae159d30f66157417d6f336a7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/yelp/-/compare/42.3...49.rc
+https://gitlab.gnome.org/GNOME/gnome-boxes/-/compare/48.0...49.rc.1
 
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/ye/yelp/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/by-name/gn/gnome-boxes/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ye/yelp/package.nix b/pkgs/by-name/ye/yelp/package.nix
-index ca376a4359f5..4e87d6b382fc 100644
---- a/pkgs/by-name/ye/yelp/package.nix
-+++ b/pkgs/by-name/ye/yelp/package.nix
-@@ -2,20 +2,21 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  desktop-file-utils,
-   gettext,
-   itstool,
-   meson,
-   ninja,
-   pkg-config,
--  wrapGAppsHook3,
-+  wrapGAppsHook4,
-   bzip2,
-   glib,
--  gtk3,
--  libhandy,
-+  gtk4,
-+  libadwaita,
-   libxml2,
-   libxslt,
-   sqlite,
--  webkitgtk_4_1,
-+  webkitgtk_6_0,
-   xz,
-   yelp-xsl,
-   gnome,
-@@ -23,31 +24,32 @@
+diff --git a/pkgs/by-name/gn/gnome-boxes/package.nix b/pkgs/by-name/gn/gnome-boxes/package.nix
+index a5bc86e04ea0..1ab7e42b5733 100644
+--- a/pkgs/by-name/gn/gnome-boxes/package.nix
++++ b/pkgs/by-name/gn/gnome-boxes/package.nix
+@@ -50,11 +50,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yelp";
--  version = "42.3";
-+  version = "49.rc";
+ stdenv.mkDerivation rec {
+   pname = "gnome-boxes";
+-  version = "48.0";
++  version = "49.rc.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/yelp/${lib.versions.major finalAttrs.version}/yelp-${finalAttrs.version}.tar.xz";
--    hash = "sha256-JszEImeanmp6OqCD2Q/Ns0f18jAL4+AUMaMNDN0qiaM=";
-+    hash = "sha256-C0j4gV1tYn4oR0hooW4SLEqNjoi8IP++yEJ2bFqQYsg=";
+     url = "mirror://gnome/sources/gnome-boxes/${lib.versions.major version}/gnome-boxes-${version}.tar.xz";
+-    hash = "sha256-0F9fQlaPr79tiHcRYbBu1fc51DEhJ41BjK6VxW5RPq0=";
++    hash = "sha256-/cqOCR8CtSC+R7Y7kVhFV/GCWWb2jjnqTqsl6FxET8U=";
    };
  
-   nativeBuildInputs = [
-+    desktop-file-utils
-     gettext
-     itstool
-     meson
-     ninja
-     pkg-config
--    wrapGAppsHook3
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = [
-     bzip2
-     glib
--    gtk3
--    libhandy
-+    gtk4
-+    libadwaita
-     libxml2
-     libxslt
-     sqlite
--    webkitgtk_4_1
-+    webkitgtk_6_0
-     xz
-     yelp-xsl
-   ];
+   patches = [
