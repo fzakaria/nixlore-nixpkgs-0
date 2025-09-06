@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] signal-desktop: 7.66.0 -> 7.70.0
-Date: Sat, 06 Sep 2025 09:54:25 +0000
-Message-ID: <440205.c3261724800@nixpkgs.nixlore.dev>
-In-Reply-To: <440205@nixpkgs.nixlore.dev>
-References: <440205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixVersions.nix_2_28: 2.28.4 -> 2.28.5
+Date: Sat, 06 Sep 2025 10:26:22 +0000
+Message-ID: <440074.merged.1757154382@nixpkgs.nixlore.dev>
+In-Reply-To: <440074@nixpkgs.nixlore.dev>
+References: <440074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440205#issuecomment-3261724800
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440074
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failure on `x86_64-linux` is due to it trying to build electron and timing out, `aarch64-linux` is the [usual thing](https://github.com/NixOS/nixpkgs/pull/426448#issuecomment-3124456540). I've verified manually that the tests pass.
+Merged into release-25.05 as a474ab79b384d9fa7a96d308d092a762ceba7aec.
