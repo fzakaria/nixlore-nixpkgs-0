@@ -1,15 +1,15 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ostui: init at 1.0.4
-Date: Sat, 06 Sep 2025 20:14:35 +0000
-Message-ID: <440684.c3263180385@nixpkgs.nixlore.dev>
-In-Reply-To: <440684@nixpkgs.nixlore.dev>
-References: <440684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvista: 0.46.2 -> 0.46.3
+Date: Sat, 06 Sep 2025 20:22:00 +0000
+Message-ID: <440666.merged.1757190120@nixpkgs.nixlore.dev>
+In-Reply-To: <440666@nixpkgs.nixlore.dev>
+References: <440666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440684#issuecomment-3263180385
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440666
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. As far as I can tell the problem is that `positionSeconds` is of type float64, but the `SeekAbsolute` method on the `ControlledPlayer` is expecting an `int`; so one of the two needs to be modified.
+Merged into master as fa0076096be201a703ab8caf1de3dc06b2f843a0.
