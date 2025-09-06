@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libheif: use absolute binary path in thumbnailer file
-Date: Thu, 04 Sep 2025 14:30:34 +0000
-Message-ID: <427112.c3254017744@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 21:43:55 +0000
+Message-ID: <427112.c3263237909@nixpkgs.nixlore.dev>
 In-Reply-To: <427112@nixpkgs.nixlore.dev>
 References: <427112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427112#issuecomment-3254017744
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427112#issuecomment-3263237909
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kuflierl Would you mind taking a look at the updated PR?
+Just to be sure, is "pkgs/desktops/xfce/core/tumbler/default.nix" correct? it seems to still use libheif.out.
