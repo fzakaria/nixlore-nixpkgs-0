@@ -1,15 +1,17 @@
-From: "benbot" <benbot@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monado: segfault on startup
-Date: Sat, 06 Sep 2025 12:25:10 +0000
-Message-ID: <439075.c3262053039@nixpkgs.nixlore.dev>
-In-Reply-To: <439075@nixpkgs.nixlore.dev>
-References: <439075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maude: 3.5 -> 3.5.1
+Date: Sat, 06 Sep 2025 12:28:42 +0000
+Message-ID: <439373.c3262058968@nixpkgs.nixlore.dev>
+In-Reply-To: <439373@nixpkgs.nixlore.dev>
+References: <439373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439075#issuecomment-3262053039
-X-GitHub-Login: benbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439373#issuecomment-3262058968
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those of us following along, @sigmike how were you able to add that build option in your nix config?
+This regressed `tamarin-prover`: https://hydra.nixos.org/build/306667693
+
+Upstream does not appear to have PR/issue about maude 3.5.1 support yet.
