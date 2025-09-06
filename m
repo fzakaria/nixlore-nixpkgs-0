@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moltenvk: 1.3.0 -> 1.4.0
-Date: Sat, 06 Sep 2025 19:35:42 +0000
-Message-ID: <437755.c3263130970@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 19:38:07 +0000
+Message-ID: <437755.c3263137581@nixpkgs.nixlore.dev>
 In-Reply-To: <437755@nixpkgs.nixlore.dev>
 References: <437755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437755#issuecomment-3263130970
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437755#issuecomment-3263137581
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode what specific testing, if any, should be done before this can merge?
+I would normally test Wine, but if other applications work, it should be fine.
