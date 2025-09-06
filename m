@@ -1,22 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] floorp: drop, replace with floorp-bin; init at 12.1.4
-Date: Sat, 06 Sep 2025 14:08:58 +0000
-Message-ID: <439994.rc2327495331@nixpkgs.nixlore.dev>
-In-Reply-To: <439994.patch.6a1ef1c2b861@nixpkgs.nixlore.dev>
-References: <439994@nixpkgs.nixlore.dev> <439994.patch.6a1ef1c2b861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2025.08.10-20 -> 2025.09.01-6
+Date: Sat, 06 Sep 2025 14:09:24 +0000
+Message-ID: <440045.merged.1757167764@nixpkgs.nixlore.dev>
+In-Reply-To: <440045@nixpkgs.nixlore.dev>
+References: <440045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439994#discussion_r2327495331
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440045
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -926,6 +926,8 @@ mapAliases {
->    forgejo-actions-runner = forgejo-runner; # Added 2024-04-04
->    fornalder = throw "'fornalder' has been removed as it is unmaintained upstream"; # Added 2025-01-25
->    foundationdb71 = throw "foundationdb71 has been removed; please upgrade to foundationdb73"; # Added 2024-12-28
-> +  floorp = throw "floorp has been replaced with floorp-bin, as building from upstream sources has become unfeasible starting with version 12.x";
-
-Seems like this should be moved up a line above the comment about date of removal for the package below. And also maybe add a date comment of your own?
+Merged into master as b705fea678f74ed3d68089dd1676cc0aaa6e3db7.
