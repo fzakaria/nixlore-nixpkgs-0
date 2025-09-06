@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pkgs/development/compilers/llvm:_add_replacemen?= =?utf-8?q?t_entrypoint_using_mak=E2=80=A6?=
-Date: Sat, 06 Sep 2025 16:01:28 +0000
-Message-ID: <436350.c3262488888@nixpkgs.nixlore.dev>
-In-Reply-To: <436350@nixpkgs.nixlore.dev>
-References: <436350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] application-title-bar: 0.8.5 -> 0.8.6
+Date: Sat, 06 Sep 2025 19:14:29 +0000
+Message-ID: <436554.c3263072095@nixpkgs.nixlore.dev>
+In-Reply-To: <436554@nixpkgs.nixlore.dev>
+References: <436554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436350#issuecomment-3262488888
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436554#issuecomment-3263072095
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying the extra commit in #440697 gets rid of the rocmPackages rebuild. If that seems like an acceptable way to unblock this it works for me. I can follow up with a rocmPackages rebuilding PR that drops the bug-for-bug rebuild avoidance.
+@NixOS/nixpkgs-merge-bot merge
