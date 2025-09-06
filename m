@@ -1,17 +1,17 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "joshheinrichs-shopify" <joshheinrichs-shopify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paretosecurity: 0.3.2 -> 0.3.3
-Date: Sat, 06 Sep 2025 12:02:44 +0000
-Message-ID: <435578.c3261960748@nixpkgs.nixlore.dev>
-In-Reply-To: <435578@nixpkgs.nixlore.dev>
-References: <435578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: 1.6.7 -> 1.6.8
+Date: Sat, 06 Sep 2025 14:19:44 +0000
+Message-ID: <435956.r3192865238@nixpkgs.nixlore.dev>
+In-Reply-To: <435956@nixpkgs.nixlore.dev>
+References: <435956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435578#issuecomment-3261960748
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435956#pullrequestreview-3192865238
+X-GitHub-Login: joshheinrichs-shopify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Test is failing on aarch64-linux
+Approved.
 
-Not sure why. I tested locally on aarch64-linux and the test passes.
+Reviewed-by: joshheinrichs-shopify <joshheinrichs-shopify@users.noreply.github.com>
