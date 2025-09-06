@@ -1,47 +1,41 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perfect_dark: un-vendor gzip
-Date: Sat, 06 Sep 2025 17:28:23 +0000
-Message-ID: <440718.patch.9f54dda83a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] perfect_dark: add `unstableGitUpdater`
+Date: Sat, 06 Sep 2025 17:28:24 +0000
+Message-ID: <440718.patch.1b885219da43@nixpkgs.nixlore.dev>
 In-Reply-To: <440718@nixpkgs.nixlore.dev>
 References: <440718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440718/commits/9f54dda83a8ea28e5bf674f30cb1e32db5d93c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440718/commits/1b885219da43cf78b967ddcdd03eb7883e04df28
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/perfect_dark/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/pe/perfect_dark/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/pe/perfect_dark/package.nix b/pkgs/by-name/pe/perfect_dark/package.nix
-index dd8e61090bf6..44005b8e02d2 100644
+index 44005b8e02d2..3d2976c808e2 100644
 --- a/pkgs/by-name/pe/perfect_dark/package.nix
 +++ b/pkgs/by-name/pe/perfect_dark/package.nix
-@@ -27,7 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fgsfdsfgs";
-     repo = "perfect_dark";
-     rev = "bb4fcffeb5dc382fce4c609897a2e82590d7d709";
--    hash = "sha256-XLmAjwEzz4fPpHuk3IBmhhDfiuudwMTnYgVe6Wcfdsg=";
-+    hash = "sha256-naWE+oWgvrd4CSoBm6W4em60baTWn4uSnKbWh8WKPDM=";
-+
-+    postFetch = ''
-+      pushd $out
-+      rm tools/gzip
-+      rm -r tools/mkrom
-+      popd
-+    '';
-   };
+@@ -8,6 +8,7 @@
+   pkg-config,
+   python3,
+   zlib,
++  unstableGitUpdater,
+   romID ? "ntsc-final",
+ }:
+ let
+@@ -97,6 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   enableParallelBuilding = true;
-@@ -113,8 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = with lib.licenses; [
-       # perfect_dark, khrplatform.h, port/fast3d
-       mit
--      # Vendored source code and binaries of 'gzip'.
--      gpl3Plus
-       # Derivative work of "Perfect Dark" © 2000 Rare Ltd.
-       unfree
-     ];
++  passthru = {
++    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++  };
++
+   meta = {
+     description = "Modern cross-platform port of Perfect Dark";
+     longDescription = ''
