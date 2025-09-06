@@ -1,15 +1,27 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sm64coopdx_1.3.0_=E2=86=92_1.3.2?=
-Date: Sat, 06 Sep 2025 17:05:22 +0000
-Message-ID: <440239.closed.1757178322@nixpkgs.nixlore.dev>
-In-Reply-To: <440239@nixpkgs.nixlore.dev>
-References: <440239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: bump LLVM by wrapping `opt(1)`
+Date: Sat, 06 Sep 2025 17:11:48 +0000
+Message-ID: <440271.rc2327958090@nixpkgs.nixlore.dev>
+In-Reply-To: <440271.patch.fb5a523d141f@nixpkgs.nixlore.dev>
+References: <440271@nixpkgs.nixlore.dev> <440271.patch.fb5a523d141f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440239
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440271#discussion_r2327958090
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/ghc/subopt.bash b/pkgs/development/compilers/ghc/subopt.bash
+> @@ -0,0 +1,80 @@
+> [...]
+> +    -enable-new-pm=0)
+> +      shift 1
+> +      ;;
+> +    -mem2reg)
+> +      expect "$2" -globalopt
+> +      expect "$3" -lower-expect
+> +      expect "$4" -enable-tbaa
+> +      expect "$5" -tbaa
+
+Lucky that the order of the -tbaa stuff is consistent :)
