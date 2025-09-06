@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.8.1 -> 1.9.0
-Date: Sat, 06 Sep 2025 18:31:30 +0000
-Message-ID: <440353.merged.1757183490@nixpkgs.nixlore.dev>
-In-Reply-To: <440353@nixpkgs.nixlore.dev>
-References: <440353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc963: drop
+Date: Sat, 06 Sep 2025 18:33:09 +0000
+Message-ID: <440410.c3262956047@nixpkgs.nixlore.dev>
+In-Reply-To: <440410@nixpkgs.nixlore.dev>
+References: <440410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440353
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440410#issuecomment-3262956047
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1fd1eba94854ba2af45d47b610d2066436fc5d3.
+> Now I’m wondering if the thing where 9.4 needs 9.0 to bootstrap got fixed and we don’t need `subopt.bash` for AArch64 after all…
+
+I think this was answered by @sternenseemann in https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323188133. Being a good citizen I still tried - and failed, ofc. So I do think we still need 9.0 to bootstrap 9.4.
