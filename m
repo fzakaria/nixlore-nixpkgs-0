@@ -1,32 +1,43 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] remove nixStatic from nix.passthru.tests
-Date: Sat, 06 Sep 2025 14:43:56 +0000
-Message-ID: <440681.patch.9e95acea1b8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nix: remove deprecated fuse-ld=gold linker
+Date: Sat, 06 Sep 2025 14:43:57 +0000
+Message-ID: <440681.patch.c27c3257aeca@nixpkgs.nixlore.dev>
 In-Reply-To: <440681@nixpkgs.nixlore.dev>
 References: <440681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681/commits/9e95acea1b8c786bae07d1b46b98caa87093fe5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681/commits/c27c3257aecacc93b1698dd2765666180ca94f2c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Binutils deprecated the gold linker, so do we.
+We already did this a while ago in the nix repository since we switched to mold for development.
 ---
- pkgs/tools/package-management/nix/tests.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../nix/modular/packaging/components.nix             | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/tests.nix b/pkgs/tools/package-management/nix/tests.nix
-index c9c7ddf2f0c0..5a7e9c245c86 100644
---- a/pkgs/tools/package-management/nix/tests.nix
-+++ b/pkgs/tools/package-management/nix/tests.nix
-@@ -56,7 +56,8 @@
+diff --git a/pkgs/tools/package-management/nix/modular/packaging/components.nix b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+index 67d96fa6e253..bbca2d7e7d44 100644
+--- a/pkgs/tools/package-management/nix/modular/packaging/components.nix
++++ b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+@@ -151,18 +151,6 @@ let
+     ];
+     separateDebugInfo = !stdenv.hostPlatform.isStatic;
+     hardeningDisable = lib.optional stdenv.hostPlatform.isStatic "pie";
+-    env =
+-      prevAttrs.env or { }
+-      // lib.optionalAttrs (
+-        stdenv.isLinux
+-        && !(stdenv.hostPlatform.isStatic && stdenv.system == "aarch64-linux")
+-        && !(
+-          stdenv.buildPlatform.config != stdenv.hostPlatform.config
+-          && stdenv.hostPlatform.system == "powerpc64-linux"
+-        )
+-        && !(stdenv.system == "loongarch64-linux")
+-        && !(stdenv.hostPlatform.useLLVM or false)
+-      ) { LDFLAGS = "-fuse-ld=gold"; };
    };
- }
- // lib.optionalAttrs stdenv.hostPlatform.isLinux {
--  nixStatic = pkgsStatic.nixVersions.${self_attribute_name};
-+  # unfortunally nixpkgs pkgsStatic is too often broken including the dependency closure of nix
-+  # nixStatic = pkgsStatic.nixVersions.${self_attribute_name};
  
-   # Basic smoke tests that needs to pass when upgrading nix.
-   # Note that this test does only test the nixVersions.stable attribute.
+   mesonLibraryLayer = finalAttrs: prevAttrs: {
