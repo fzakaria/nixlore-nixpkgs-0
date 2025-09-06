@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ci: `eval.baseline` does not execute on Darwin
-Date: Sat, 06 Sep 2025 10:57:39 +0000
-Message-ID: <440002.c3261850548@nixpkgs.nixlore.dev>
-In-Reply-To: <440002@nixpkgs.nixlore.dev>
-References: <440002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: update acceptable rebuild count
+Date: Sat, 06 Sep 2025 11:27:24 +0000
+Message-ID: <439708.merged.1757158044@nixpkgs.nixlore.dev>
+In-Reply-To: <439708@nixpkgs.nixlore.dev>
+References: <439708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440002#issuecomment-3261850548
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439708
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I don’t recall you even bringing this up?)
+Merged into master as 236974010ed150192d0022c4332423acb0040b9e.
