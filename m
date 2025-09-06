@@ -1,43 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_058/100]_gtksourceview5:_5.16.0_=E2=86=92_5.17.1?=
-Date: Sat, 06 Sep 2025 17:35:22 +0000
-Message-ID: <440720.patch.13e494975c67@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_059/100]_gnome-online-accounts:_3.54.5_=E2=86=92_3.55.2?=
+Date: Sat, 06 Sep 2025 17:35:23 +0000
+Message-ID: <440720.patch.293e1df69913@nixpkgs.nixlore.dev>
 In-Reply-To: <440720@nixpkgs.nixlore.dev>
 References: <440720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/13e494975c6751017563cf3a7b429bc35a45e786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440720/commits/293e1df6991346070c92fd9e227ace795020ca69
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtksourceview/-/compare/5.16.0...5.17.1
+https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.54.5...3.55.2
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gtksourceview/5.x.nix | 4 ++--
+ pkgs/by-name/gn/gnome-online-accounts/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
-index 433dca535864..9cd5ccca89cc 100644
---- a/pkgs/development/libraries/gtksourceview/5.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/5.x.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/by-name/gn/gnome-online-accounts/package.nix b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+index 8b4093837284..647806b0c82a 100644
+--- a/pkgs/by-name/gn/gnome-online-accounts/package.nix
++++ b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+@@ -32,7 +32,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gtksourceview";
--  version = "5.16.0";
-+  version = "5.17.1";
+   pname = "gnome-online-accounts";
+-  version = "3.54.5";
++  version = "3.55.2";
  
    outputs = [
      "out"
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtksourceview/${lib.versions.majorMinor finalAttrs.version}/gtksourceview-${finalAttrs.version}.tar.xz";
--    hash = "sha256-qzXUIBAvPosFXdO4ZC06SCCfiIGJ5iVND/tLan6MNWY=";
-+    hash = "sha256-dA3pr74iuzHb2FMrizMeeVPOY5YcCuEtEvrkLVAQFgc=";
+     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-6PEntTIpWimRLRwAc0kx35r/pOv8RK0N5cKWw9J9LJU=";
++    hash = "sha256-kdAkhWw4AEwrL+b9rVoBh+aoBv8+HtIAILk0Dg1ICu8=";
    };
  
-   patches = [
+   mesonFlags = [
