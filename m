@@ -1,32 +1,47 @@
-From: "scarlet-storm" <scarlet-storm@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dynaconf: Fix spurious check failures
-Date: Sat, 06 Sep 2025 03:43:01 +0000
-Message-ID: <440338.c3260319263@nixpkgs.nixlore.dev>
-In-Reply-To: <440338@nixpkgs.nixlore.dev>
-References: <440338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-graphics-compiler: move opencl-clang into the package
+Date: Sat, 06 Sep 2025 03:47:42 +0000
+Message-ID: <440534.c3260337168@nixpkgs.nixlore.dev>
+In-Reply-To: <440534@nixpkgs.nixlore.dev>
+References: <440534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440338#issuecomment-3260319263
-X-GitHub-Login: scarlet-storm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440534#issuecomment-3260337168
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 440338`
-Commit: `d625bb78e0ea3a7f5bfec694232f62491525b6e4`
+Command: `nixpkgs-review pr 440534`
+Commit: [`f9b5e9fc4c3d373ddf5a350b487e3645aff288ff`](https://github.com/NixOS/nixpkgs/commit/f9b5e9fc4c3d373ddf5a350b487e3645aff288ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9b5e9fc4c3d373ddf5a350b487e3645aff288ff..pull/440534/head))
+Merge: [`f031b5f632d7adf68845015f43e819a6ac92e1db`](https://github.com/NixOS/nixpkgs/commit/f031b5f632d7adf68845015f43e819a6ac92e1db)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17506145542
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 6 packages built:
 
-- ansible-doctor
-- ansible-doctor.dist
-- python312Packages.dynaconf
-- python312Packages.dynaconf.dist
-- python313Packages.dynaconf
-- python313Packages.dynaconf.dist
+- intel-compute-runtime
+- intel-compute-runtime-legacy1
+- intel-compute-runtime-legacy1.drivers
+- intel-compute-runtime.drivers
+- intel-graphics-compiler
+- opencl-clang
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
