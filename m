@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melange: 0.31.0 -> 0.31.1
-Date: Sat, 06 Sep 2025 09:27:42 +0000
-Message-ID: <440633.patch.d353651e11cb@nixpkgs.nixlore.dev>
-In-Reply-To: <440633@nixpkgs.nixlore.dev>
-References: <440633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-lsp: 0.10.0 -> 0.13.0
+Date: Sat, 06 Sep 2025 09:31:19 +0000
+Message-ID: <440623.c3261694438@nixpkgs.nixlore.dev>
+In-Reply-To: <440623@nixpkgs.nixlore.dev>
+References: <440623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440633/commits/d353651e11cb813df70dbb413b925c8670965a14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440623#issuecomment-3261694438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melange/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/melange/package.nix b/pkgs/by-name/me/melange/package.nix
-index e0c2a882337f..bd918575e3ef 100644
---- a/pkgs/by-name/me/melange/package.nix
-+++ b/pkgs/by-name/me/melange/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "melange";
--  version = "0.31.0";
-+  version = "0.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "melange";
-     rev = "v${version}";
--    hash = "sha256-tNMnS0fq7uqIbfQkjj84SA3L4EFGvnRjIOHRZBptK5M=";
-+    hash = "sha256-yCBzeGvGKjYFTkWSPGuFSDH4j+NhfooZgTAVkMHTHsI=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 440623`
+Commit: [`7b5999a191a53d3f2c2b7faba806746c8d780b91`](https://github.com/NixOS/nixpkgs/commit/7b5999a191a53d3f2c2b7faba806746c8d780b91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b5999a191a53d3f2c2b7faba806746c8d780b91..pull/440623/head))
+Merge: [`57364d1774b59d80e3e90febf61260c82e458138`](https://github.com/NixOS/nixpkgs/commit/57364d1774b59d80e3e90febf61260c82e458138)
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/17512577772
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- postgres-lsp
