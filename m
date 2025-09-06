@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs-macport: 29.4 -> 30.2
-Date: Sat, 06 Sep 2025 14:25:06 +0000
-Message-ID: <440245.c3262274844@nixpkgs.nixlore.dev>
-In-Reply-To: <440245@nixpkgs.nixlore.dev>
-References: <440245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsLLVM.linuxPackages: kernel module fixes
+Date: Sat, 06 Sep 2025 14:28:00 +0000
+Message-ID: <440075.c3262281333@nixpkgs.nixlore.dev>
+In-Reply-To: <440075@nixpkgs.nixlore.dev>
+References: <440075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440245#issuecomment-3262274844
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440075#issuecomment-3262281333
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good in general to me, by the way. Thanks for taking up maintenance of this.
+Though the nvidia module itself is working fine, the `.settings` building against pkgsLLVM is catastrophic, see https://github.com/NixOS/nixpkgs/issues/440546
